@@ -11,7 +11,7 @@ import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
 import { Button } from "@/components/ui/button";
 
 const FULL =
-  '<div className="flex flex-col gap-2 rounded-lg border bg-card p-4"><p className="type-nav text-foreground">Order shipped</p><p className="type-small text-muted-foreground">Arrives Thursday</p></div>';
+  '<div className="flex flex-col gap-2 rounded-lg bg-muted p-4"><p className="type-nav text-foreground">Order shipped</p><p className="type-small text-muted-foreground">Arrives Thursday</p></div>';
 
 export function JsxPreviewPlayground() {
   const [length, setLength] = React.useState(FULL.length);
@@ -50,7 +50,7 @@ export function JsxPreviewStateGrid() {
       <StateCell label="loading" note="isStreaming: open tags are closed for you">
         <JSXPreview
           isStreaming
-          jsx='<div className="rounded-lg border bg-card p-4"><p className="type-nav text-foreground">Order shipp'
+          jsx='<div className="rounded-lg bg-muted p-4"><p className="type-nav text-foreground">Order shipp'
         >
           <JSXPreviewContent />
           <JSXPreviewError />

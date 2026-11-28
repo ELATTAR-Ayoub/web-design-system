@@ -25,7 +25,7 @@ function PressSpecimen() {
       <div
         role="button"
         tabIndex={0}
-        className="press flex h-10 w-32 items-center rounded-md border border-border bg-card px-3 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="press flex h-10 w-32 items-center rounded-md bg-muted px-3 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <span className="type-small text-foreground">Row</span>
       </div>
@@ -57,7 +57,7 @@ export const spec: ComponentDocSpec = {
       render: <PressSpecimen />,
       source: `<Button variant="outline">Button</Button>
 <Badge variant="outline" className="press cursor-pointer">Badge</Badge>
-<div role="button" tabIndex={0} className="press rounded-md border border-border bg-card">Row</div>
+<div role="button" tabIndex={0} className="press rounded-md bg-muted">Row</div>
 <Card role="button" tabIndex={0} className="press cursor-pointer">Card</Card>`,
     },
     {

@@ -40,7 +40,7 @@ export const spec: ComponentDocSpec = {
           is for. */}
           {/* The trigger in the row it acts on, not floating in space: a
               reader sees what is at stake before the dialog restates it. */}
-          <div className="flex w-full max-w-md items-center justify-between gap-4 rounded-lg border border-border bg-card px-4 py-3">
+          <div className="flex w-full max-w-md items-center justify-between gap-4 rounded-lg bg-muted px-4 py-3">
             <div className="min-w-0">
               <p className="type-body truncate text-foreground">Eclipse Vault — 12 cards</p>
               <p className="type-small text-muted-foreground">Estimated $2,481.00 at today&rsquo;s floor</p>
@@ -294,7 +294,7 @@ export function CloseAccount() {
                 is exactly what was exercised (and is exercised in this
                 system&rsquo;s own component tests) to reach that state:
               </p>
-              <pre className="type-code mt-3 overflow-x-auto rounded-lg border border-border bg-card p-4 text-muted-foreground">
+              <pre className="type-code mt-3 overflow-x-auto rounded-lg bg-muted p-4 text-muted-foreground">
 {`<DangerZone
   onDelete={() =>
     Promise.reject(new Error("The billing service is offline."))

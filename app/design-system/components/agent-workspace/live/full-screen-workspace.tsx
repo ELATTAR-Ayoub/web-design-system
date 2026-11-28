@@ -35,7 +35,7 @@ function FullScreenInner() {
 
       <ConversationPickerRow conversation={picker.conversation} onSelect={picker.select} onReplay={picker.replay} />
 
-      <div className="min-h-0 w-full flex-1 overflow-hidden rounded-xl border border-border">
+      <div className="min-h-0 w-full flex-1 overflow-hidden rounded-xl bg-muted">
         <LiveWorkspace
           key={`${picker.conversation}-${picker.replayCount}`}
           conversation={picker.conversation}

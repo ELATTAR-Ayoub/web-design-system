@@ -37,10 +37,17 @@ Quick orientation:
 - There is no product family. Add yours beside `ui/` and `agent/`, never inside
   `ui/`.
 
+The look is the reading system — `docs/reading-system.md` gives the class
+recipe for every component; RULES §1–§4 is the law behind it.
+
 Non-negotiables: nothing is hardcoded · one vocabulary, and it is shadcn's ·
-light and dark are both complete · action acts, value pays · the brand ramps are
-named for their role, never their hue · only `-ink` carries text, and it differs
-per theme · glow is rationed · money out is never red.
+light and dark are both complete, and follow the system setting · grey first,
+colour for signal (green better, amber alert, red harm; no other hue) · one
+accent, `action`, re-accented in three lines per theme · only `-ink` carries
+text · space and fill, never lines · two shadows, `shadow-sm` and `shadow-lg` ·
+Geist for everything, Geist Serif for the page title only, no mono outside code
+samples, 12px floor · `type-label` owns uppercase · motion on `ease-enter`,
+nothing overshoots · money out is never red.
 
 **Nothing is hardcoded.** No hex, no `rgba()`, no `text-[13px]`, no
 `tracking-[0.1em]`, no `rounded-[14px]`, no `duration-[220ms]` — anywhere except

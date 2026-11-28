@@ -16,7 +16,7 @@ function Menubar({
     <MenubarPrimitive.Root
       data-slot="menubar"
       className={cn(
-        "flex min-h-8 items-center gap-0.5 rounded-lg border p-1",
+        "flex min-h-8 items-center gap-0.5",
         className
       )}
       {...props}
@@ -58,7 +58,7 @@ function MenubarTrigger({
     <MenubarPrimitive.Trigger
       data-slot="menubar-trigger"
       className={cn(
-        "flex min-h-8 items-center rounded-md px-3 type-nav outline-hidden select-none hover:bg-muted aria-expanded:bg-muted",
+        "flex min-h-8 items-center rounded-md px-2.5 type-small text-muted-foreground select-none transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:bg-accent aria-expanded:text-foreground data-[state=open]:bg-accent data-[state=open]:text-foreground",
         className
       )}
       {...props}
@@ -80,7 +80,7 @@ function MenubarContent({
         align={align}
         alignOffset={alignOffset}
         sideOffset={sideOffset}
-        className={cn("z-50 max-h-(--radix-menubar-content-available-height) min-w-36 origin-(--radix-menubar-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-2 text-popover-foreground shadow-md ring-1 ring-foreground/10 data-open:anim-open data-closed:anim-close", className )}
+        className={cn("z-50 max-h-(--radix-menubar-content-available-height) min-w-36 origin-(--radix-menubar-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-2 text-popover-foreground shadow-lg data-open:anim-open data-closed:anim-close", className )}
         {...props}
       />
     </MenubarPortal>
@@ -106,7 +106,7 @@ function MenubarItem({
       data-variant={variant}
       disabled={disabled}
       className={cn(
-        "group/menubar-item relative flex cursor-default items-center gap-2 rounded-md px-3 py-2 type-nav outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:pl-9 data-[variant=destructive]:text-destructive-ink data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive-ink dark:data-[variant=destructive]:focus:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive-ink!",
+        "group/menubar-item relative flex cursor-default items-center gap-2 rounded-md px-2.5 py-1.75 type-small text-muted-foreground outline-hidden transition-colors duration-fast ease-enter select-none focus:bg-accent focus:text-foreground not-data-[variant=destructive]:focus:**:text-foreground data-inset:pl-9 data-[variant=destructive]:text-destructive-ink data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive-ink data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive-ink!",
         className
       )}
       {...props}
@@ -145,13 +145,13 @@ function MenubarCheckboxItem({
       data-inset={inset}
       disabled={disabled}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-md py-2 pr-3 pl-9 type-nav outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:pl-9 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "relative flex cursor-default items-center gap-2 rounded-md py-1.75 pr-2.5 pl-9 type-small text-muted-foreground data-[state=checked]:text-foreground outline-hidden transition-colors duration-fast ease-enter select-none focus:bg-accent focus:text-foreground focus:**:text-foreground data-inset:pl-9 data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       checked={checked}
       {...props}
     >
-      <span className="pointer-events-none absolute left-1.5 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4">
+      <span className="pointer-events-none absolute left-2.5 flex size-4 items-center justify-center text-action-ink [&_svg:not([class*='size-'])]:size-4">
         <MenubarPrimitive.ItemIndicator>
           <Icon icon={CheckIcon}
           />
@@ -192,12 +192,12 @@ function MenubarRadioItem({
       data-inset={inset}
       disabled={disabled}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-md py-2 pr-3 pl-9 type-nav outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:pl-9 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative flex cursor-default items-center gap-2 rounded-md py-1.75 pr-2.5 pl-9 type-small text-muted-foreground data-[state=checked]:text-foreground outline-hidden transition-colors duration-fast ease-enter select-none focus:bg-accent focus:text-foreground focus:**:text-foreground data-inset:pl-9 data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
     >
-      <span className="pointer-events-none absolute left-1.5 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4">
+      <span className="pointer-events-none absolute left-2.5 flex size-4 items-center justify-center text-action-ink [&_svg:not([class*='size-'])]:size-4">
         <MenubarPrimitive.ItemIndicator>
           <Icon icon={CheckIcon}
           />
@@ -233,7 +233,7 @@ function MenubarLabel({
       data-slot="menubar-label"
       data-inset={inset}
       className={cn(
-        "px-3 py-2 type-nav data-inset:pl-9",
+        "px-2.5 pt-2 pb-1 type-xsmall text-muted-foreground data-inset:pl-9",
         className
       )}
       {...props}
@@ -248,7 +248,7 @@ function MenubarSeparator({
   return (
     <MenubarPrimitive.Separator
       data-slot="menubar-separator"
-      className={cn("-mx-2 my-2 h-px bg-border", className)}
+      className={cn("pt-2", className)}
       {...props}
     />
   )
@@ -262,7 +262,7 @@ function MenubarShortcut({
     <span
       data-slot="menubar-shortcut"
       className={cn(
-        "ml-auto type-small text-muted-foreground group-focus/menubar-item:text-accent-foreground",
+        "ml-auto type-xsmall text-muted-foreground group-focus/menubar-item:text-foreground",
         className
       )}
       {...props}
@@ -289,7 +289,7 @@ function MenubarSubTrigger({
       data-slot="menubar-sub-trigger"
       data-inset={inset}
       className={cn(
-        "flex cursor-default items-center gap-2 rounded-md px-3 py-2 type-nav outline-none select-none focus:bg-accent focus:text-accent-foreground data-inset:pl-9 data-open:bg-accent data-open:text-accent-foreground [&_svg:not([class*='size-'])]:size-4",
+        "flex cursor-default items-center gap-2 rounded-md px-2.5 py-1.75 type-small text-muted-foreground outline-hidden transition-colors duration-fast ease-enter select-none focus:bg-accent focus:text-foreground data-inset:pl-9 data-open:bg-accent data-open:text-foreground [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -307,7 +307,7 @@ function MenubarSubContent({
   return (
     <MenubarPrimitive.SubContent
       data-slot="menubar-sub-content"
-      className={cn("z-50 max-h-(--radix-menubar-content-available-height) min-w-40 origin-(--radix-menubar-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-2 text-popover-foreground shadow-lg ring-1 ring-foreground/10 data-open:anim-open data-closed:anim-close", className )}
+      className={cn("z-50 max-h-(--radix-menubar-content-available-height) min-w-40 origin-(--radix-menubar-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-2 text-popover-foreground shadow-lg data-open:anim-open data-closed:anim-close", className )}
       {...props}
     />
   )

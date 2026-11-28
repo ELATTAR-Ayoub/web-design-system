@@ -191,7 +191,7 @@ export const spec: ComponentDocSpec = {
                 any. The same sources also feed the inline citation badges inside the text (see ai-inline-citation).
               </p>
               <p className="mt-3">
-                The vendored changes: the text colour was <code className="type-code">text-primary</code>, the action ramp&apos;s fill shade, which
+                The vendored changes: the text colour was <code className="type-code">text-primary</code>, the accent&apos;s fill shade, which
                 fails contrast in one theme, so it takes <code className="type-code">text-action-ink</code>; the trigger gets a 44px hit area; and
                 the hand-rolled enter, exit, slide and fade classes on the content are gone, because the Collapsible already animates from the
                 measured Radix height and the extras were a second, conflicting animation.

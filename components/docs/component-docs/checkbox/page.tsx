@@ -28,7 +28,7 @@ export const spec: ComponentDocSpec = {
       description:
         "A checkbox is a control inside a row, not a standalone element — the label is what makes it usable, so the preview shows the two together.",
       render: (
-        <div className="w-full max-w-sm space-y-4 rounded-lg border border-border bg-card p-4">
+        <div className="w-full max-w-sm space-y-4 rounded-lg bg-muted p-4">
           <Field orientation="horizontal">
             <Checkbox id="preview-terms" defaultChecked />
             <FieldLabel htmlFor="preview-terms">
@@ -87,7 +87,7 @@ export function TermsField() {
       id: "examples",
       title: "Examples",
       description:
-        "Checkbox used for filters, bulk card selection and terms acceptance. Selection is blue, always.",
+        "Checkbox used for filters, bulk card selection and terms acceptance. Selection is the accent, always.",
       label: "Common compositions",
       render: (
         <div className="space-y-6">
@@ -116,20 +116,20 @@ export function TermsField() {
           </Panel>
 
           <Panel label="Bulk selection header">
-            <div className="max-w-lg space-y-px overflow-hidden rounded-lg border border-border">
-              <div className="flex items-center gap-3 bg-muted px-4 py-3">
+            <div className="flex max-w-lg flex-col gap-1.5">
+              <div className="flex items-center gap-3 rounded-lg px-4 py-3">
                 <Checkbox checked="indeterminate" aria-label="Select all cards" />
                 <span className="type-small text-foreground">3 of 12 cards selected</span>
-                <span className="type-number-sm ml-auto text-action-ink">$2,481.00</span>
+                <span className="type-number-sm ml-auto text-foreground">$2,481.00</span>
               </div>
               {["Voidwing Ascendant", "Emberlash Prime", "Tidecaller"].map((n) => (
-                <div key={n} className="flex items-center gap-3 bg-action/12 px-4 py-3">
+                <div key={n} className="flex items-center gap-3 rounded-lg bg-accent px-4 py-3">
                   <Checkbox defaultChecked aria-label={n} />
                   <span className="type-small text-foreground">{n}</span>
                 </div>
               ))}
               {["Stonewarden", "Glasswing Drift"].map((n) => (
-                <div key={n} className="flex items-center gap-3 bg-background px-4 py-3">
+                <div key={n} className="flex items-center gap-3 rounded-lg bg-muted px-4 py-3">
                   <Checkbox aria-label={n} />
                   <span className="type-small text-muted-foreground">{n}</span>
                 </div>
@@ -138,7 +138,7 @@ export function TermsField() {
             <p className="type-small mt-5 text-muted-foreground">
               The indeterminate state is what makes a bulk header honest — it says
               &ldquo;some&rdquo; rather than lying with checked or unchecked. Selected rows
-              also take the blue tint, so selection reads without inspecting the box.
+              also step to the accent fill, so selection reads without inspecting the box.
             </p>
           </Panel>
         </div>

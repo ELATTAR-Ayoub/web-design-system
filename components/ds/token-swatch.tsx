@@ -122,12 +122,13 @@ export function SpacingStep({
   const base = useTokenValue("--spacing");
   const px = base ? Number.parseFloat(base) * 16 * steps : null;
   return (
-    <span className={cn("type-number-base text-foreground", className)}>
-      {px === null || Number.isNaN(px) ? "—" : `${px}px`}
+    <span className={cn("type-number-sm text-foreground", className)}>
+      {px === null || Number.isNaN(px) ? "" : `${px}px`}
     </span>
   );
 }
 
+/** A token's value as the browser resolves it, in the current theme. */
 export function TokenValue({
   token,
   className,
@@ -136,13 +137,10 @@ export function TokenValue({
   className?: string;
 }) {
   const value = useTokenValue(token);
-  return (
-    <span className={cn("type-number-sm text-muted-foreground", className)}>
-      {value ?? "—"}
-    </span>
-  );
+  return <span className={cn("type-xsmall text-muted-foreground", className)}>{value ?? ""}</span>;
 }
 
+/** Contrast of a text token on a surface token, measured in the current theme. */
 export function ContrastBadge({
   token,
   against = "--background",
@@ -153,66 +151,84 @@ export function ContrastBadge({
   className?: string;
 }) {
   const ratio = useContrast(token, against);
-  if (ratio === null)
-    return <span className={cn("type-small text-muted-foreground", className)}>—</span>;
+  if (ratio === null) return <span className={cn("type-small text-muted-foreground", className)} />;
 
   const verdict =
     ratio >= 7
-      ? { label: "AAA", tone: "text-action-ink" }
+      ? { label: "AAA", tone: "text-success-ink" }
       : ratio >= 4.5
-        ? { label: "AA", tone: "text-action-ink" }
+        ? { label: "AA", tone: "text-success-ink" }
         : ratio >= 3
-          ? { label: "AA large / UI only", tone: "text-action-ink" }
+          ? { label: "Large text and graphics only", tone: "text-warning-ink" }
           : { label: "Fails", tone: "text-destructive-ink" };
 
   return (
-    <span className={cn("type-small text-muted-foreground", className)}>
-      Contrast {ratio.toFixed(1)}:1 ·{" "}
+    <span className={cn("type-small tabular text-muted-foreground", className)}>
+      <span className="type-nav text-foreground">{ratio.toFixed(1)}:1</span>{" "}
       <span className={verdict.tone}>{verdict.label}</span>
     </span>
   );
 }
 
-export function TokenSwatch({
-  token,
-  name,
-  use,
-  measure = true,
-}: {
-  token: string;
-  name: string;
-  use: string;
-  measure?: boolean;
-}) {
+/** The lightness of a neutral step, read from the live value. */
+function Lightness({ token }: { token: string }) {
+  const value = useTokenValue(token);
+  const l = value ? /oklch\(\s*([\d.]+)/.exec(value)?.[1] : null;
+  return <span className="type-xsmall text-muted-foreground">{l ? `L ${l}` : ""}</span>;
+}
+
+export const NEUTRAL_STEPS = [
+  { step: "50", token: "--neutral-50" },
+  { step: "100", token: "--neutral-100" },
+  { step: "200", token: "--neutral-200" },
+  { step: "300", token: "--neutral-300" },
+  { step: "400", token: "--neutral-400" },
+  { step: "500", token: "--neutral-500" },
+  { step: "600", token: "--neutral-600" },
+  { step: "700", token: "--neutral-700" },
+  { step: "800", token: "--neutral-800" },
+  { step: "900", token: "--neutral-900" },
+  { step: "950", token: "--neutral-950" },
+] as const;
+
+/** The shadcn neutral scale, 50 to 950: eleven swatches, each labelled with its
+ *  step and the lightness the stylesheet gives it. */
+export function NeutralRamp() {
   return (
-    <div className="grid items-center gap-4 p-4 sm:grid-cols-[5.5rem_minmax(0,13rem)_1fr] sm:gap-6">
-      <div
-        className="h-16 rounded-lg border border-input sm:h-14"
-        style={{ background: `var(${token})` }}
-      />
-      <div>
-        <p className="type-h4 text-foreground">{name}</p>
-        <TokenValue token={token} className="mt-1 block" />
-        <p className="type-number-sm mt-1 text-action-ink">{token}</p>
-      </div>
-      <div>
-        <p className="type-small text-muted-foreground">{use}</p>
-        {measure && <ContrastBadge token={token} className="mt-2 block" />}
-      </div>
+    <div className="grid grid-cols-6 gap-1 sm:grid-cols-11">
+      {NEUTRAL_STEPS.map(({ step, token }) => (
+        <div key={step} className="flex min-w-0 flex-col gap-1">
+          <i
+            className="block h-16 rounded-sm ring-1 ring-foreground/10 ring-inset"
+            style={{ background: `var(${token})` }}
+          />
+          <span className="type-nav text-foreground">{step}</span>
+          <Lightness token={token} />
+        </div>
+      ))}
     </div>
   );
 }
 
-export function TokenSwatchList({
-  tokens,
+/** A small square painted with a token, resolved inside one theme block. */
+export function ThemeSwatch({
+  token,
+  theme,
+  label,
 }: {
-  tokens: { token: string; name: string; use: string; measure?: boolean }[];
+  token: string;
+  theme: "light" | "dark";
+  label: string;
 }) {
   return (
-    <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
-      {tokens.map((t) => (
-        <TokenSwatch key={t.token} {...t} />
-      ))}
-    </div>
+    <span className="inline-flex items-center gap-2 whitespace-nowrap">
+      <span className={cn(theme, "inline-flex")}>
+        <i
+          className="block size-4 rounded-sm ring-1 ring-foreground/20 ring-inset"
+          style={{ background: `var(${token})` }}
+        />
+      </span>
+      <span className="type-xsmall text-foreground">{label}</span>
+    </span>
   );
 }

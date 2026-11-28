@@ -139,7 +139,7 @@ describe("PromptInput", () => {
       );
 
       const label = screen.getByText("Files");
-      expect(label.className).toContain("type-nav");
+      expect(label.className).toContain("type-label");
       expect(label.className).not.toMatch(/\btext-xs\b/);
 
       const item = screen.getByText("readme.md");

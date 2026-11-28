@@ -29,70 +29,75 @@ import {
   MONTHS_DESKTOP_MOBILE,
   PLOT,
 } from "./data";
+import { ChartFigure } from "./source";
 
 export function AreaDefault() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={DESKTOP_CONFIG} className={PLOT}>
-      <AreaChart
-        accessibilityLayer
-        data={MONTHS_DESKTOP}
-        margin={{ left: 12, right: 12 }}
-      >
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="month"
-          tickLine={false}
-          axisLine={false}
-          tickMargin={8}
-          tickFormatter={(value: string) => value.slice(0, 3)}
-        />
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent indicator="line" />}
-          {...motion}
-        />
-        <Area
-          dataKey="desktop"
-          type="natural"
-          fill="var(--color-chart-1)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-1)"
-          {...motion}
-        />
-      </AreaChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={DESKTOP_CONFIG} className={PLOT}>
+        <AreaChart
+          accessibilityLayer
+          data={MONTHS_DESKTOP}
+          margin={{ left: 12, right: 12 }}
+        >
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="month"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            tickFormatter={(value: string) => value.slice(0, 3)}
+          />
+          <ChartTooltip
+            cursor={false}
+            content={<ChartTooltipContent indicator="line" />}
+            {...motion}
+          />
+          <Area
+            dataKey="desktop"
+            type="natural"
+            fill="var(--color-chart-1)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-1)"
+            {...motion}
+          />
+        </AreaChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function AreaLinear() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={DESKTOP_CONFIG} className={PLOT}>
-      <AreaChart accessibilityLayer data={MONTHS_DESKTOP} margin={{ left: 12, right: 12 }}>
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="month"
-          tickLine={false}
-          axisLine={false}
-          tickMargin={8}
-          tickFormatter={(value: string) => value.slice(0, 3)}
-        />
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent indicator="dot" hideLabel />}
-          {...motion}
-        />
-        <Area
-          dataKey="desktop"
-          type="linear"
-          fill="var(--color-chart-1)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-1)"
-          {...motion}
-        />
-      </AreaChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={DESKTOP_CONFIG} className={PLOT}>
+        <AreaChart accessibilityLayer data={MONTHS_DESKTOP} margin={{ left: 12, right: 12 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="month"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            tickFormatter={(value: string) => value.slice(0, 3)}
+          />
+          <ChartTooltip
+            cursor={false}
+            content={<ChartTooltipContent indicator="dot" hideLabel />}
+            {...motion}
+          />
+          <Area
+            dataKey="desktop"
+            type="linear"
+            fill="var(--color-chart-1)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-1)"
+            {...motion}
+          />
+        </AreaChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -103,68 +108,72 @@ const AREA_STEP_CONFIG = {
 export function AreaStep() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={AREA_STEP_CONFIG} className={PLOT}>
-      <AreaChart accessibilityLayer data={MONTHS_DESKTOP} margin={{ left: 12, right: 12 }}>
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="month"
-          tickLine={false}
-          axisLine={false}
-          tickMargin={8}
-          tickFormatter={(value: string) => value.slice(0, 3)}
-        />
-        <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
-        <Area
-          dataKey="desktop"
-          type="step"
-          fill="var(--color-chart-1)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-1)"
-          {...motion}
-        />
-      </AreaChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={AREA_STEP_CONFIG} className={PLOT}>
+        <AreaChart accessibilityLayer data={MONTHS_DESKTOP} margin={{ left: 12, right: 12 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="month"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            tickFormatter={(value: string) => value.slice(0, 3)}
+          />
+          <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
+          <Area
+            dataKey="desktop"
+            type="step"
+            fill="var(--color-chart-1)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-1)"
+            {...motion}
+          />
+        </AreaChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function AreaStacked() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={DESKTOP_MOBILE_CONFIG} className={PLOT}>
-      <AreaChart accessibilityLayer data={MONTHS_DESKTOP_MOBILE} margin={{ left: 12, right: 12 }}>
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="month"
-          tickLine={false}
-          axisLine={false}
-          tickMargin={8}
-          tickFormatter={(value: string) => value.slice(0, 3)}
-        />
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent indicator="dot" />}
-          {...motion}
-        />
-        <Area
-          dataKey="mobile"
-          type="natural"
-          stackId="a"
-          fill="var(--color-chart-2)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-2)"
-          {...motion}
-        />
-        <Area
-          dataKey="desktop"
-          type="natural"
-          stackId="a"
-          fill="var(--color-chart-1)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-1)"
-          {...motion}
-        />
-      </AreaChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={DESKTOP_MOBILE_CONFIG} className={PLOT}>
+        <AreaChart accessibilityLayer data={MONTHS_DESKTOP_MOBILE} margin={{ left: 12, right: 12 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="month"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            tickFormatter={(value: string) => value.slice(0, 3)}
+          />
+          <ChartTooltip
+            cursor={false}
+            content={<ChartTooltipContent indicator="dot" />}
+            {...motion}
+          />
+          <Area
+            dataKey="mobile"
+            type="natural"
+            stackId="a"
+            fill="var(--color-chart-2)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-2)"
+            {...motion}
+          />
+          <Area
+            dataKey="desktop"
+            type="natural"
+            stackId="a"
+            fill="var(--color-chart-1)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-1)"
+            {...motion}
+          />
+        </AreaChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -185,97 +194,101 @@ const AREA_STACKED_EXPAND_CONFIG = {
 export function AreaStackedExpand() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={AREA_STACKED_EXPAND_CONFIG} className={PLOT}>
-      <AreaChart
-        accessibilityLayer
-        data={AREA_STACKED_EXPAND_DATA}
-        margin={{ left: 12, right: 12, top: 12 }}
-        stackOffset="expand"
-      >
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="month"
-          tickLine={false}
-          axisLine={false}
-          tickMargin={8}
-          tickFormatter={(value: string) => value.slice(0, 3)}
-        />
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent indicator="line" />}
-          {...motion}
-        />
-        <Area
-          dataKey="other"
-          type="natural"
-          stackId="a"
-          fill="var(--color-chart-3)"
-          fillOpacity={0.1}
-          stroke="var(--color-chart-3)"
-          {...motion}
-        />
-        <Area
-          dataKey="mobile"
-          type="natural"
-          stackId="a"
-          fill="var(--color-chart-2)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-2)"
-          {...motion}
-        />
-        <Area
-          dataKey="desktop"
-          type="natural"
-          stackId="a"
-          fill="var(--color-chart-1)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-1)"
-          {...motion}
-        />
-      </AreaChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={AREA_STACKED_EXPAND_CONFIG} className={PLOT}>
+        <AreaChart
+          accessibilityLayer
+          data={AREA_STACKED_EXPAND_DATA}
+          margin={{ left: 12, right: 12, top: 12 }}
+          stackOffset="expand"
+        >
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="month"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            tickFormatter={(value: string) => value.slice(0, 3)}
+          />
+          <ChartTooltip
+            cursor={false}
+            content={<ChartTooltipContent indicator="line" />}
+            {...motion}
+          />
+          <Area
+            dataKey="other"
+            type="natural"
+            stackId="a"
+            fill="var(--color-chart-3)"
+            fillOpacity={0.1}
+            stroke="var(--color-chart-3)"
+            {...motion}
+          />
+          <Area
+            dataKey="mobile"
+            type="natural"
+            stackId="a"
+            fill="var(--color-chart-2)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-2)"
+            {...motion}
+          />
+          <Area
+            dataKey="desktop"
+            type="natural"
+            stackId="a"
+            fill="var(--color-chart-1)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-1)"
+            {...motion}
+          />
+        </AreaChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function AreaLegend() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={DESKTOP_MOBILE_CONFIG} className={PLOT}>
-      <AreaChart accessibilityLayer data={MONTHS_DESKTOP_MOBILE} margin={{ left: 12, right: 12 }}>
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="month"
-          tickLine={false}
-          axisLine={false}
-          tickMargin={8}
-          tickFormatter={(value: string) => value.slice(0, 3)}
-        />
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent indicator="line" />}
-          {...motion}
-        />
-        <Area
-          dataKey="mobile"
-          type="natural"
-          stackId="a"
-          fill="var(--color-chart-2)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-2)"
-          {...motion}
-        />
-        <Area
-          dataKey="desktop"
-          type="natural"
-          stackId="a"
-          fill="var(--color-chart-1)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-1)"
-          {...motion}
-        />
-        <ChartLegend content={<ChartLegendContent />} />
-      </AreaChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={DESKTOP_MOBILE_CONFIG} className={PLOT}>
+        <AreaChart accessibilityLayer data={MONTHS_DESKTOP_MOBILE} margin={{ left: 12, right: 12 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="month"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            tickFormatter={(value: string) => value.slice(0, 3)}
+          />
+          <ChartTooltip
+            cursor={false}
+            content={<ChartTooltipContent indicator="line" />}
+            {...motion}
+          />
+          <Area
+            dataKey="mobile"
+            type="natural"
+            stackId="a"
+            fill="var(--color-chart-2)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-2)"
+            {...motion}
+          />
+          <Area
+            dataKey="desktop"
+            type="natural"
+            stackId="a"
+            fill="var(--color-chart-1)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-1)"
+            {...motion}
+          />
+          <ChartLegend content={<ChartLegendContent />} />
+        </AreaChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -287,135 +300,141 @@ const AREA_ICONS_CONFIG = {
 export function AreaIcons() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={AREA_ICONS_CONFIG} className={PLOT}>
-      <AreaChart accessibilityLayer data={MONTHS_DESKTOP_MOBILE} margin={{ left: 12, right: 12 }}>
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="month"
-          tickLine={false}
-          axisLine={false}
-          tickMargin={8}
-          tickFormatter={(value: string) => value.slice(0, 3)}
-        />
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent indicator="line" />}
-          {...motion}
-        />
-        <Area
-          dataKey="mobile"
-          type="natural"
-          stackId="a"
-          fill="var(--color-chart-2)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-2)"
-          {...motion}
-        />
-        <Area
-          dataKey="desktop"
-          type="natural"
-          stackId="a"
-          fill="var(--color-chart-1)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-1)"
-          {...motion}
-        />
-        <ChartLegend content={<ChartLegendContent />} />
-      </AreaChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={AREA_ICONS_CONFIG} className={PLOT}>
+        <AreaChart accessibilityLayer data={MONTHS_DESKTOP_MOBILE} margin={{ left: 12, right: 12 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="month"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            tickFormatter={(value: string) => value.slice(0, 3)}
+          />
+          <ChartTooltip
+            cursor={false}
+            content={<ChartTooltipContent indicator="line" />}
+            {...motion}
+          />
+          <Area
+            dataKey="mobile"
+            type="natural"
+            stackId="a"
+            fill="var(--color-chart-2)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-2)"
+            {...motion}
+          />
+          <Area
+            dataKey="desktop"
+            type="natural"
+            stackId="a"
+            fill="var(--color-chart-1)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-1)"
+            {...motion}
+          />
+          <ChartLegend content={<ChartLegendContent />} />
+        </AreaChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function AreaGradient() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={DESKTOP_MOBILE_CONFIG} className={PLOT}>
-      <AreaChart accessibilityLayer data={MONTHS_DESKTOP_MOBILE} margin={{ left: 12, right: 12 }}>
-        <defs>
-          {/* Ids are namespaced per variant. `AreaInteractive` below defines a
-              `desktop`/`mobile` gradient pair too, and every one of these
-              charts renders on the page at once — a duplicate SVG id resolves
-              `url(#…)` to whichever element the browser saw first, silently
-              painting the wrong (or right-by-luck) gradient on the other
-              chart. Not a token issue; a plain HTML-id collision the registry
-              doesn't have to think about because its docs render one demo at
-              a time. */}
-          <linearGradient id="ds-area-gradient-desktop" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="var(--color-chart-1)" stopOpacity={0.8} />
-            <stop offset="95%" stopColor="var(--color-chart-1)" stopOpacity={0.1} />
-          </linearGradient>
-          <linearGradient id="ds-area-gradient-mobile" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="var(--color-chart-2)" stopOpacity={0.8} />
-            <stop offset="95%" stopColor="var(--color-chart-2)" stopOpacity={0.1} />
-          </linearGradient>
-        </defs>
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="month"
-          tickLine={false}
-          axisLine={false}
-          tickMargin={8}
-          tickFormatter={(value: string) => value.slice(0, 3)}
-        />
-        <ChartTooltip cursor={false} content={<ChartTooltipContent />} {...motion} />
-        <Area
-          dataKey="mobile"
-          type="natural"
-          stackId="a"
-          fill="url(#ds-area-gradient-mobile)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-2)"
-          {...motion}
-        />
-        <Area
-          dataKey="desktop"
-          type="natural"
-          stackId="a"
-          fill="url(#ds-area-gradient-desktop)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-1)"
-          {...motion}
-        />
-      </AreaChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={DESKTOP_MOBILE_CONFIG} className={PLOT}>
+        <AreaChart accessibilityLayer data={MONTHS_DESKTOP_MOBILE} margin={{ left: 12, right: 12 }}>
+          <defs>
+            {/* Ids are namespaced per variant. `AreaInteractive` below defines a
+                `desktop`/`mobile` gradient pair too, and every one of these
+                charts renders on the page at once — a duplicate SVG id resolves
+                `url(#…)` to whichever element the browser saw first, silently
+                painting the wrong (or right-by-luck) gradient on the other
+                chart. Not a token issue; a plain HTML-id collision the registry
+                doesn't have to think about because its docs render one demo at
+                a time. */}
+            <linearGradient id="ds-area-gradient-desktop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="var(--color-chart-1)" stopOpacity={0.8} />
+              <stop offset="95%" stopColor="var(--color-chart-1)" stopOpacity={0.1} />
+            </linearGradient>
+            <linearGradient id="ds-area-gradient-mobile" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="var(--color-chart-2)" stopOpacity={0.8} />
+              <stop offset="95%" stopColor="var(--color-chart-2)" stopOpacity={0.1} />
+            </linearGradient>
+          </defs>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="month"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            tickFormatter={(value: string) => value.slice(0, 3)}
+          />
+          <ChartTooltip cursor={false} content={<ChartTooltipContent />} {...motion} />
+          <Area
+            dataKey="mobile"
+            type="natural"
+            stackId="a"
+            fill="url(#ds-area-gradient-mobile)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-2)"
+            {...motion}
+          />
+          <Area
+            dataKey="desktop"
+            type="natural"
+            stackId="a"
+            fill="url(#ds-area-gradient-desktop)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-1)"
+            {...motion}
+          />
+        </AreaChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function AreaAxes() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={DESKTOP_MOBILE_CONFIG} className={PLOT}>
-      <AreaChart accessibilityLayer data={MONTHS_DESKTOP_MOBILE} margin={{ left: -20, right: 12 }}>
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="month"
-          tickLine={false}
-          axisLine={false}
-          tickMargin={8}
-          tickFormatter={(value: string) => value.slice(0, 3)}
-        />
-        <YAxis tickLine={false} axisLine={false} tickMargin={8} tickCount={3} />
-        <ChartTooltip cursor={false} content={<ChartTooltipContent />} {...motion} />
-        <Area
-          dataKey="mobile"
-          type="natural"
-          stackId="a"
-          fill="var(--color-chart-2)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-2)"
-          {...motion}
-        />
-        <Area
-          dataKey="desktop"
-          type="natural"
-          stackId="a"
-          fill="var(--color-chart-1)"
-          fillOpacity={0.4}
-          stroke="var(--color-chart-1)"
-          {...motion}
-        />
-      </AreaChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={DESKTOP_MOBILE_CONFIG} className={PLOT}>
+        <AreaChart accessibilityLayer data={MONTHS_DESKTOP_MOBILE} margin={{ left: -20, right: 12 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="month"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            tickFormatter={(value: string) => value.slice(0, 3)}
+          />
+          <YAxis tickLine={false} axisLine={false} tickMargin={8} tickCount={3} />
+          <ChartTooltip cursor={false} content={<ChartTooltipContent />} {...motion} />
+          <Area
+            dataKey="mobile"
+            type="natural"
+            stackId="a"
+            fill="var(--color-chart-2)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-2)"
+            {...motion}
+          />
+          <Area
+            dataKey="desktop"
+            type="natural"
+            stackId="a"
+            fill="var(--color-chart-1)"
+            fillOpacity={0.4}
+            stroke="var(--color-chart-1)"
+            {...motion}
+          />
+        </AreaChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -462,62 +481,64 @@ export function AreaInteractive() {
   const filtered = DAILY_VISITS.filter((item) => new Date(item.date) >= startDate);
 
   return (
-    <ChartContainer config={AREA_INTERACTIVE_CONFIG} className={PLOT}>
-      <AreaChart data={filtered}>
-        <defs>
-          <linearGradient id="ds-area-interactive-desktop" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="var(--color-chart-1)" stopOpacity={0.8} />
-            <stop offset="95%" stopColor="var(--color-chart-1)" stopOpacity={0.1} />
-          </linearGradient>
-          <linearGradient id="ds-area-interactive-mobile" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="var(--color-chart-2)" stopOpacity={0.8} />
-            <stop offset="95%" stopColor="var(--color-chart-2)" stopOpacity={0.1} />
-          </linearGradient>
-        </defs>
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="date"
-          tickLine={false}
-          axisLine={false}
-          tickMargin={8}
-          minTickGap={32}
-          tickFormatter={(value: string) =>
-            new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric" })
-          }
-        />
-        <ChartTooltip
-          cursor={false}
-          content={
-            <ChartTooltipContent
-              labelFormatter={(value) =>
-                new Date(value as string).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                })
-              }
-              indicator="dot"
-            />
-          }
-          {...motion}
-        />
-        <Area
-          dataKey="mobile"
-          type="natural"
-          stackId="a"
-          fill="url(#ds-area-interactive-mobile)"
-          stroke="var(--color-chart-2)"
-          {...motion}
-        />
-        <Area
-          dataKey="desktop"
-          type="natural"
-          stackId="a"
-          fill="url(#ds-area-interactive-desktop)"
-          stroke="var(--color-chart-1)"
-          {...motion}
-        />
-        <ChartLegend content={<ChartLegendContent />} />
-      </AreaChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={AREA_INTERACTIVE_CONFIG} className={PLOT}>
+        <AreaChart data={filtered}>
+          <defs>
+            <linearGradient id="ds-area-interactive-desktop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="var(--color-chart-1)" stopOpacity={0.8} />
+              <stop offset="95%" stopColor="var(--color-chart-1)" stopOpacity={0.1} />
+            </linearGradient>
+            <linearGradient id="ds-area-interactive-mobile" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="var(--color-chart-2)" stopOpacity={0.8} />
+              <stop offset="95%" stopColor="var(--color-chart-2)" stopOpacity={0.1} />
+            </linearGradient>
+          </defs>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="date"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            minTickGap={32}
+            tickFormatter={(value: string) =>
+              new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric" })
+            }
+          />
+          <ChartTooltip
+            cursor={false}
+            content={
+              <ChartTooltipContent
+                labelFormatter={(value) =>
+                  new Date(value as string).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                  })
+                }
+                indicator="dot"
+              />
+            }
+            {...motion}
+          />
+          <Area
+            dataKey="mobile"
+            type="natural"
+            stackId="a"
+            fill="url(#ds-area-interactive-mobile)"
+            stroke="var(--color-chart-2)"
+            {...motion}
+          />
+          <Area
+            dataKey="desktop"
+            type="natural"
+            stackId="a"
+            fill="url(#ds-area-interactive-desktop)"
+            stroke="var(--color-chart-1)"
+            {...motion}
+          />
+          <ChartLegend content={<ChartLegendContent />} />
+        </AreaChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }

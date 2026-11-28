@@ -7,8 +7,9 @@ import { durationMs } from "@/lib/motion/spring";
 describe("usePresence", () => {
   beforeEach(() => {
     // jsdom has no stylesheet, so `durationMs` would read every token as 0.
-    document.documentElement.style.setProperty("--duration-slow", "400ms");
-    document.documentElement.style.setProperty("--duration-fast", "150ms");
+    // The reading system's scale: anim-enter on slow, anim-exit on normal.
+    document.documentElement.style.setProperty("--duration-slow", "700ms");
+    document.documentElement.style.setProperty("--duration-normal", "420ms");
     vi.useFakeTimers();
   });
   afterEach(() => vi.useRealTimers());
@@ -23,7 +24,7 @@ describe("usePresence", () => {
     rerender({ open: false });
     expect(result.current).toMatchObject({ mounted: true, phase: "exit", className: "anim-exit" });
 
-    act(() => vi.advanceTimersByTime(durationMs("fast")));
+    act(() => vi.advanceTimersByTime(durationMs("normal")));
     expect(result.current.mounted).toBe(false);
   });
 
@@ -31,7 +32,7 @@ describe("usePresence", () => {
     const { result, rerender } = renderHook(({ open }) => usePresence(open), { initialProps: { open: true } });
     rerender({ open: false });
     rerender({ open: true });
-    act(() => vi.advanceTimersByTime(durationMs("fast")));
+    act(() => vi.advanceTimersByTime(durationMs("normal")));
     expect(result.current.mounted).toBe(true);
     expect(result.current.phase).toBe("enter");
   });

@@ -2,7 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
-// recharts types accept only keyword easings, so the --ease-out curve cannot be passed through.
+// recharts types accept only keyword easings, so --ease-enter cannot be passed
+// through; "ease-out" is the nearest keyword and, like it, never overshoots.
 export type ChartEasing =
   | "ease"
   | "ease-in"
@@ -13,7 +14,7 @@ export type ChartEasing =
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 // Server-render fallbacks only; in the browser the token is read.
-const SSR_DURATION_MS = 400;
+const SSR_DURATION_MS = 700; // --duration-slow: a data change
 const EASING: ChartEasing = "ease-out";
 
 function subscribeReducedMotion(onChange: () => void) {

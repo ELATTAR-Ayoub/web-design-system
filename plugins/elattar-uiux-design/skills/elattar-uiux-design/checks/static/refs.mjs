@@ -144,10 +144,10 @@ const NON_COLOUR_KEYWORDS = new Set([
   // from-/via-/to- gradient positions
   "0%", "50%", "100%",
   // our own type scale — text-<size> is a font size, not a colour. One key per
-  // role in the nineteen-role contract, plus Tailwind's own steps.
-  "display", "h1", "h2", "h3", "h4", "h5", "lead", "body", "small", "nav", "badge", "cta",
-  "code", "identifier", "number-sm", "number-base", "number-md", "number-lg",
-  "number-xl",
+  // role in the reading system's type contract, plus Tailwind's own steps.
+  "title", "display", "h1", "h2", "h3", "h4", "h5", "lead", "body", "small", "nav", "cta",
+  "xsmall", "label", "code", "identifier", "number-sm", "number-base", "number-md",
+  "number-lg", "number-xl",
   "xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl",
   // CSS values that appear as bare strings in style objects, e.g.
   // `{ boxSizing: "border-box" }` — a value, not a class.
@@ -373,6 +373,9 @@ for (const { rel, text } of sources) {
         if (colourNames.has(name) || NON_COLOUR_KEYWORDS.has(name)) continue;
         // Width and size utilities share these prefixes: border-2, ring-3.
         if (/^\d/.test(name) || /^[trblxyse]$/.test(name)) continue;
+        // `outline-offset-2`, `ring-offset-2`, `border-spacing-0`, `ring-inset`:
+        // geometry, not colour.
+        if (/^(?:offset|spacing)-/.test(name) || name === "inset") continue;
         if (/^\[|^\(/.test(name)) continue;
         findings.push({
           file: rel,

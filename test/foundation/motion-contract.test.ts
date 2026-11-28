@@ -94,25 +94,43 @@ describe("every motion token a source names is declared", () => {
     const scale = new Set(
       [...theme.matchAll(/(--(?:duration|ease)-[a-z0-9-]+)\s*:/g)].map((m) => m[1]),
     );
+    // The reading system's scale: four steps on one ease-out, one
+    // ease-in-out for travel, and the functional loops.
     const EXPECTED = [
       "--duration-tick",
       "--duration-fast",
       "--duration-normal",
       "--duration-slow",
-      "--duration-normal",
-      "--duration-normal",
       "--duration-display",
-      "--duration-sway",
-      "--duration-sway-alt",
-      "--ease-enter",
-      "--ease-enter",
+      "--duration-spin",
+      "--duration-caret",
+      "--duration-pulse-live",
+      "--duration-shimmer",
+      "--duration-breathe",
+      "--duration-flow",
       "--ease-enter",
       "--ease-move",
-      "--ease-enter",
-      "--ease-enter",
-      "--ease-enter",
     ];
     expect(EXPECTED.filter((k) => !scale.has(k)), "missing from the scale").toEqual([]);
+    expect([...scale].filter((k) => !EXPECTED.includes(k)), "unexpected in the scale").toEqual([]);
+  });
+
+  /**
+   * The values are the contract: 240 / 420 / 700 / 1100 on one ease-out, and
+   * every spring settles with no bounce, because nothing overshoots.
+   */
+  it("holds the four steps, the two curves and bounce-free springs", () => {
+    const theme = /@theme\b[^{]*\{([\s\S]*?)\n\}/.exec(MOTION)?.[1] ?? "";
+    const v = (k: string) => new RegExp(String.raw`${k}\s*:\s*([^;]+);`).exec(theme)?.[1].trim() ?? null;
+    expect(v("--duration-fast")).toBe("240ms");
+    expect(v("--duration-normal")).toBe("420ms");
+    expect(v("--duration-slow")).toBe("700ms");
+    expect(v("--duration-display")).toBe("1100ms");
+    expect(v("--ease-enter")).toBe("cubic-bezier(0.22, 1, 0.36, 1)");
+    expect(v("--ease-move")).toBe("cubic-bezier(0.65, 0, 0.35, 1)");
+    const bounces = [...theme.matchAll(/--spring-[a-z]+-bounce\s*:\s*([^;]+);/g)].map((m) => m[1].trim());
+    expect(bounces.length, "spring bounce tokens").toBeGreaterThan(0);
+    expect(bounces.filter((b) => b !== "0"), "springs that overshoot").toEqual([]);
   });
 });
 
@@ -160,8 +178,9 @@ describe("reduced motion", () => {
   }
 
   it("finds the keyframes at all", () => {
-    // 11 system + 10 surface. A 22nd is a new animation nobody agreed to.
-    expect((MOTION.match(/@keyframes/g) ?? []).length).toBe(21);
+    // 14 system + 3 for the voice orb. An 18th is a new animation nobody
+    // agreed to.
+    expect((MOTION.match(/@keyframes/g) ?? []).length).toBe(17);
   });
 
   /**
@@ -172,7 +191,16 @@ describe("reduced motion", () => {
    * classification the test cannot check.
    */
   const LEDGER = /reduced-motion:\s*([\w-]+)\s+(EXIT|DECORATIVE|HANDLED)((?:\s+\.[\w-]+)?)/g;
-  const ledger = new Map<string, { kind: string; selector: string | null }>();
+  const ledger = new Map<string, { kind: string; selector: string | null }>([
+    // The ledger for the reading system's motion.css, kept here beside the
+    // check. An annotation in motion.css itself, in the grammar above, adds to
+    // or overrides an entry.
+    ["ds-exit", { kind: "EXIT", selector: null }], // the row is unmounting
+    ["ds-close", { kind: "EXIT", selector: null }], // the overlay is unmounting
+    ["ds-caret", { kind: "HANDLED", selector: ".anim-caret" }], // held on
+    ["ds-flow", { kind: "DECORATIVE", selector: null }], // hidden outright
+    ["orb-ripple", { kind: "HANDLED", selector: ".voice-orb" }], // halo held at 0.5
+  ]);
   for (const m of MOTION_RAW.matchAll(LEDGER)) {
     ledger.set(m[1], { kind: m[2], selector: m[3].trim() || null });
   }

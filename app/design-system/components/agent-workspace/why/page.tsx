@@ -23,9 +23,9 @@ import { GeneratedImageStill } from "@/components/docs/component-docs/agent-gene
 import { SparkFieldSpecimen } from "@/components/docs/component-docs/agent-spark-field/spark-field-specimen";
 
 export const metadata: Metadata = {
-  title: "Why these components — Agent Workspace — Elattar's Design System",
+  title: "Why these components · Agent Workspace · Elattar's Design System",
   description:
-    "One card per part of the AgentWorkspace — Vercel AI Elements restyled to the system, and the parts built here — and the licence they ship under.",
+    "One card per part of the AgentWorkspace: Vercel AI Elements restyled to the system, the parts built here, and the licence they ship under.",
 };
 
 type WhyCardData = {
@@ -40,7 +40,7 @@ type WhyCardData = {
 
 function WhyCard({ title, catalogName, whatItIs, whereUsed, whyChosen, whatChanged, specimen }: WhyCardData) {
   return (
-    <article className="flex min-w-0 flex-col gap-5 rounded-xl border border-border bg-card p-6">
+    <article className="flex min-w-0 flex-col gap-5 rounded-xl bg-muted p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="type-h4 text-foreground">{title}</h3>
         <Button asChild size="sm" variant="ghost">
@@ -53,7 +53,7 @@ function WhyCard({ title, catalogName, whatItIs, whereUsed, whyChosen, whatChang
           growing to fit it and blowing out the grid track (min-w-0 above
           only stops the ARTICLE from stretching the track — the specimen
           itself still needs somewhere to overflow TO). */}
-      <div className="min-w-0 overflow-x-auto">{specimen}</div>
+      <div className="min-w-0 overflow-x-auto rounded-lg bg-background p-4">{specimen}</div>
 
       <dl className="flex flex-col gap-4">
         <div>
@@ -84,7 +84,7 @@ const AI_ELEMENTS_CARDS: WhyCardData[] = [
     specimen: <MessagePreview />,
     whatItIs: "A turn: the user's bubble, or the agent's answer as markdown with its action row underneath.",
     whereUsed: "Every turn in the thread (workspace-thread.tsx, workspace-reply.tsx). The answer is MessageResponse; copy, regenerate, read aloud and Open in… (when you pass `openIn`) are MessageActions.",
-    whyChosen: "It renders an agent's markdown as it streams — half-written code fences and links included — which a hand-built bubble would have to re-solve.",
+    whyChosen: "It renders an agent's markdown as it streams, half-written code fences and links included, which a hand-built bubble would have to re-solve.",
     whatChanged: "The answer is the system's .prose: headings, lists and cells take the type roles instead of Streamdown's own classes; links ask first in an AlertDialog; code uses the --code-* roles; a failed diagram is an Alert.",
   },
   {
@@ -93,14 +93,14 @@ const AI_ELEMENTS_CARDS: WhyCardData[] = [
     specimen: <ReasoningPlayground />,
     whatItIs: "The model's thinking, open while it streams and folded into “Thought for N seconds” when it ends.",
     whereUsed: "The top of a reply that thought before answering (workspace-reply.tsx).",
-    whyChosen: "It owns the open-while-thinking, close-when-done behaviour and the duration line — the part of a status row worth keeping, without a separate row.",
+    whyChosen: "It owns the open-while-thinking, close-when-done behaviour and the duration line: the part of a status row worth keeping, without a separate row.",
     whatChanged: "Type and colour on the system roles, the trigger's hit area restored to 44px, and “1 second” in the singular.",
   },
   {
     title: "Chain of Thought",
     catalogName: "ai-chain-of-thought",
     specimen: <ChainOfThoughtPreview />,
-    whatItIs: "The steps an agent took, in order, each with its status — searches with their results, tool calls with their output.",
+    whatItIs: "The steps an agent took, in order, each with its status: searches with their results, tool calls with their output.",
     whereUsed: "Under the reasoning in a reply: one step per tool call (workspace-reply.tsx). It replaced the old Activity column.",
     whyChosen: "Status belongs in the reply that has it. A chain of steps reads the work where it happened, instead of in a side panel the reader has to look away to.",
     whatChanged: "Restyled to the system, with a 44px trigger; the steps take the run's own statuses through reply-model.ts.",
@@ -111,7 +111,7 @@ const AI_ELEMENTS_CARDS: WhyCardData[] = [
     specimen: <ToolPreview />,
     whatItIs: "One tool call: its name, its state, its input and its output, collapsible.",
     whereUsed: "Each step of the chain (workspace-reply.tsx); a typed result picks a richer output component instead of plain JSON.",
-    whyChosen: "Seven states, from waiting on input to denied, cover everything a call goes through — the run model maps onto them in one tested adapter (toolState in reply-model.ts).",
+    whyChosen: "Seven states, from waiting on input to denied, cover everything a call goes through. The run model maps onto them in one tested adapter (toolState in reply-model.ts).",
     whatChanged: "State badges on the -ink roles, so a running, failed or denied call reads in both themes.",
   },
   {
@@ -120,14 +120,14 @@ const AI_ELEMENTS_CARDS: WhyCardData[] = [
     specimen: <ConfirmationPreview />,
     whatItIs: "An approval asked inside the tool that needs it: Approve or Decline, then the recorded answer.",
     whereUsed: "Inside the Tool that waits on the reader, and for a run's plan (run-inline.tsx).",
-    whyChosen: "The question sits beside the thing it is about — not in a separate approvals list where the reader has to match a request to its call.",
+    whyChosen: "The question sits beside the thing it is about, not in a separate approvals list where the reader has to match a request to its call.",
     whatChanged: "A quiet record once answered (no alert chrome on a decision already made), and the actions on the system's Button sizes.",
   },
   {
     title: "Terminal and the output family",
     catalogName: "ai-terminal",
     specimen: <TerminalPreview />,
-    whatItIs: "Command output with ANSI colour — one of fourteen output components a typed tool result can ask for.",
+    whatItIs: "Command output with ANSI colour, one of fourteen output components a typed tool result can ask for.",
     whereUsed: "workspace-outputs.tsx: a result with kind \"terminal\", \"test-results\", \"stack-trace\", \"commit\", \"web-preview\" and so on renders its own component; anything else falls back to the plain Tool output.",
     whyChosen: "A test run, a crash or a diff is easier to read as itself than as JSON. The typed contract (tool-output.ts) checks each shape before it is trusted.",
     whatChanged: "ANSI colours mapped onto the -ink roles (terminal-colors, rendered by our TerminalText), code on the --code-* roles, and a web preview accepts only http(s).",
@@ -166,7 +166,7 @@ const AI_ELEMENTS_CARDS: WhyCardData[] = [
     whatItIs: "Messages waiting behind a busy agent: reorder, remove, send one now.",
     whereUsed: "Docked on top of the composer while messages wait (RunQueue in run-inline.tsx).",
     whyChosen: "A message sent while the agent works should wait in sight, attached to the box it was typed in.",
-    whatChanged: "Only queued messages — the plan is not repeated there — on the system's elevation ladder.",
+    whatChanged: "Only queued messages, without repeating the plan, on a filled surface.",
   },
   {
     title: "Canvas (workflow)",
@@ -184,7 +184,7 @@ const AI_ELEMENTS_CARDS: WhyCardData[] = [
     whatItIs: "The composer: attachments, the message, a tools row and Send.",
     whereUsed: "WorkspaceComposer (workspace-composer.tsx), one + menu (files, sources, skills), @ and / palettes, Search, the model, Effort, the context meter, the mic beside Send.",
     whyChosen: "File handling, drag-and-drop and submit-or-stop are solved; the workspace adds only what its transport needs.",
-    whatChanged: "A rounded rectangle rather than a pill (a tall pill clips its own placeholder on a phone), filled chips, and a compact phone layout — only +, the mic and Send in the box.",
+    whatChanged: "A rounded rectangle rather than a pill (a tall pill clips its own placeholder on a phone), filled chips, and a compact phone layout: only +, the mic and Send in the box.",
   },
   {
     title: "Context",
@@ -228,12 +228,12 @@ export default function AgentWorkspaceWhyPage() {
   return (
     <>
       <DsPageHeader
-        eyebrow="COMPONENTS / AGENT"
+        eyebrow="Components · Agent"
         title="Why these components"
-        blurb="One card per part of the AgentWorkspace — Vercel AI Elements restyled to the system, and the parts built here. Each says what it is, where it sits, why it beats the part beside it, and what changed from its source."
+        blurb="One card per part of the AgentWorkspace: Vercel AI Elements restyled to the system, and the parts built here. Each says what it is, where it sits, why it beats the part beside it, and what changed from its source."
       />
 
-      <div className="mb-10 flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 pt-6">
         <Button asChild size="lg" variant="secondary">
           <Link href={docRoute("agent-workspace")}>Back to the live workspace</Link>
         </Button>
@@ -241,22 +241,23 @@ export default function AgentWorkspaceWhyPage() {
 
       <DsSection
         id="ai-elements"
-        title="From Vercel AI Elements — the workspace"
+        toc="From AI Elements"
+        title="The workspace is composed from Vercel AI Elements"
         description="The AgentWorkspace is composed from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md), vendored and restyled to this system's tokens, with the parts built here. Each part has its own page; the full map is the workspace page's Anatomy."
       >
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-3 lg:grid-cols-2">
           {AI_ELEMENTS_CARDS.map((card) => (
             <WhyCard key={card.title} {...card} />
           ))}
         </div>
       </DsSection>
 
-      <DsSection id="licence" title="Licence">
-        <Note tone="action" title="Apache-2.0">
+      <DsSection id="licence" toc="Licence" title="AI Elements ships under Apache-2.0">
+        <Note title="Apache-2.0">
           Vercel AI Elements ships under Apache-2.0. The vendored parts live in <Code>components/ai-elements/</Code>{" "}
           with their licence and attribution in <Code>components/ai-elements/NOTICE.md</Code>, and every restyled file
-          keeps its header naming its source. The parts built here — the effort slider, the spark field, the voice orb and the
-          generated-image frame — are
+          keeps its header naming its source. The parts built here, the effort slider, the spark field, the voice orb and the
+          generated-image frame, are
           this system&rsquo;s own and carry no upstream licence.
         </Note>
       </DsSection>

@@ -33,14 +33,14 @@ export function PreviewCode({
   const hasCode = Boolean(source);
 
   return (
-    <div className={cn("overflow-hidden rounded-xl border border-border bg-card", className)}>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted px-5 py-3">
+    <div className={cn("min-w-0 rounded-xl bg-muted p-1.5", className)}>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2">
         <span id={headingId} className="type-label text-muted-foreground">
           {label}
         </span>
 
         <div className="flex items-center gap-4">
-          {note && <span className="type-number-sm text-muted-foreground">{note}</span>}
+          {note && <span className="type-xsmall text-muted-foreground">{note}</span>}
           {hasCode && (
             <ToggleGroup
               data-slot="preview-code-toggle"
@@ -51,7 +51,7 @@ export function PreviewCode({
               onValueChange={(next) => {
                 if (next === "preview" || next === "code") setView(next);
               }}
-              aria-label={`${label} — preview or code`}
+              aria-label={`${label}: preview or code`}
             >
               <ToggleGroupItem value="preview">Preview</ToggleGroupItem>
               <ToggleGroupItem value="code">Code</ToggleGroupItem>
@@ -68,17 +68,17 @@ export function PreviewCode({
       <div
         data-slot="preview-stage"
         hidden={view !== "preview"}
-        className={cn("bg-background", flush ? "" : "p-4 sm:p-6", stageClassName)}
+        className={cn("overflow-hidden rounded-lg bg-background", flush ? "" : "p-4 sm:p-6", stageClassName)}
       >
         {children}
       </div>
 
       {hasCode && (
-        <div hidden={view !== "code"} className="bg-background">
+        <div hidden={view !== "code"}>
           <CodeBlock
             code={source!}
             language={language}
-            className="max-h-(--height-doc-code) overflow-auto rounded-none border-0 scrollbar-thin"
+            className="max-h-(--height-doc-code) overflow-auto rounded-lg scrollbar-thin"
           />
         </div>
       )}

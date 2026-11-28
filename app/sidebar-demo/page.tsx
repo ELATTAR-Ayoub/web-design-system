@@ -203,7 +203,7 @@ export default function SidebarDemoPage() {
       </Sidebar>
 
       <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-3 border-b border-border px-6">
+        <header className="flex h-14 shrink-0 items-center gap-3 px-6">
           <SidebarTrigger />
           <span className="type-small text-muted-foreground">{active}</span>
           <div className="ml-auto flex items-center gap-2">
@@ -217,7 +217,7 @@ export default function SidebarDemoPage() {
 
         <div className="flex-1 p-6">
           <div className="mb-8 flex flex-wrap items-center gap-3">
-            <Button variant="outline" size="sm" asChild>
+            <Button variant="secondary" size="sm" asChild>
               <Link href="/design-system/components/sidebar">
                 <Icon icon={ArrowLeft} />
                 Back to Sidebar
@@ -225,7 +225,7 @@ export default function SidebarDemoPage() {
             </Button>
           </div>
 
-          <section className="mb-8 rounded-xl border border-border bg-card p-4">
+          <section className="mb-8 rounded-xl bg-muted p-5">
             <h2 className="type-h4 text-foreground">Shell settings</h2>
             <div className="mt-4 flex flex-wrap gap-x-8 gap-y-5">
               <ShellSetting
@@ -269,8 +269,8 @@ export default function SidebarDemoPage() {
                 <Badge variant="outline">2</Badge>
                 <span>
                   <strong className="text-foreground">The rail.</strong> The
-                  strip down the panel&rsquo;s right edge is a hit target —
-                  click anywhere on it to toggle without aiming.
+                  strip down the panel&rsquo;s right edge is a hit target
+                  along its whole length.
                 </span>
               </li>
               <li className="type-small flex gap-3 text-muted-foreground">

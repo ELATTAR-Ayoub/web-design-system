@@ -29,7 +29,7 @@ export const spec: ComponentDocSpec = {
       source: `const [layout, setLayout] = useState<Layout>({ list: 40, detail: 60 });
 
 <ResizablePanelGroup
-  className="min-h-56 rounded-lg border border-border"
+  className="min-h-56 rounded-lg bg-muted"
   onLayoutChanged={(next) => setLayout(next)}
 >
   <ResizablePanel id="list" defaultSize={40} minSize={25}>
@@ -60,7 +60,7 @@ export const spec: ComponentDocSpec = {
 
 export function AdminSplitView() {
   return (
-    <ResizablePanelGroup className="min-h-56 rounded-lg border border-border">
+    <ResizablePanelGroup className="min-h-56 rounded-lg bg-muted">
       <ResizablePanel defaultSize={40} minSize={25}>
         <CardList />
       </ResizablePanel>
@@ -83,7 +83,7 @@ export function AdminSplitView() {
         <Panel label="Vertical split" className="max-w-md">
           <ResizablePanelGroup
             orientation="vertical"
-            className="min-h-56 rounded-lg border border-border"
+            className="min-h-56 rounded-lg bg-muted"
           >
             <ResizablePanel defaultSize={50} minSize={25}>
               <div className="h-full bg-background p-5">
@@ -92,14 +92,14 @@ export function AdminSplitView() {
             </ResizablePanel>
             <ResizableHandle withHandle aria-label="Resize the top pane" />
             <ResizablePanel defaultSize={50}>
-              <div className="h-full bg-card p-5">
+              <div className="h-full bg-muted p-5">
                 <p className="type-small text-muted-foreground">Bottom pane</p>
               </div>
             </ResizablePanel>
           </ResizablePanelGroup>
         </Panel>
       ),
-      source: `<ResizablePanelGroup orientation="vertical" className="min-h-56 rounded-lg border border-border">
+      source: `<ResizablePanelGroup orientation="vertical" className="min-h-56 rounded-lg bg-muted">
   <ResizablePanel defaultSize={50} minSize={25}>{/* top */}</ResizablePanel>
   <ResizableHandle withHandle aria-label="Resize the top pane" />
   <ResizablePanel defaultSize={50}>{/* bottom */}</ResizablePanel>

@@ -119,7 +119,7 @@ function AutonomySection({
             <Label
               key={mode}
               htmlFor={`workspace-autonomy-${mode}`}
-              className="flex min-h-(--size-target-min) cursor-pointer items-center gap-3 rounded-md px-2 py-2 hover:bg-secondary has-disabled:cursor-not-allowed"
+              className="flex min-h-(--size-target-min) cursor-pointer items-center gap-3 rounded-md px-2 py-2 transition-colors duration-fast hover:bg-accent has-disabled:cursor-not-allowed"
             >
               <RadioGroupItem id={`workspace-autonomy-${mode}`} value={mode} />
               <Icon icon={detail.icon} size="md" tone="muted" aria-hidden />

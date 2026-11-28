@@ -54,11 +54,7 @@ function EffectBlock({ section }: { section: EffectSection }) {
 function SourceBlock({ code, language = "tsx" }: { code: string; language?: string }) {
   return (
     <div className="mt-4">
-      <CodeBlock
-        code={code}
-        language={language}
-        className="rounded-lg border border-border"
-      />
+      <CodeBlock code={code} language={language} />
     </div>
   );
 }
@@ -76,7 +72,7 @@ function deliveryFor(entry: ContractEntry): {
     return {
       headline: "Delivered by a package, not by the registry",
       detail:
-        "This capability is not an Elattar component. It is documented here so it can be found under its own name — but it is behaviour you get from a dependency the project already has, and wrapping it in a React component would add a file that does nothing.",
+        "This capability is not an Elattar component. It is documented here so it can be found under its own name, but it is behaviour you get from a dependency the project already has, and wrapping it in a React component would add a file that does nothing.",
     };
   }
 
@@ -154,12 +150,13 @@ function InstallBlock({
 
 function DisclosureBlocks({ section }: { section: DisclosureSection }) {
   return (
-    <div className="space-y-8">
+    <div className="flex flex-col gap-10">
       {section.blocks.map((block, index) => (
         <div
           key={block.anchor ?? block.label ?? index}
           id={block.anchor}
-          className={block.anchor ? "scroll-mt-(--scroll-offset)" : undefined}
+          data-toc={block.anchor && block.label ? block.label : undefined}
+          data-toc-depth={block.anchor && block.label ? "2" : undefined}
         >
           {block.label && (
             <h3 className="type-h4 mb-3 text-foreground">{block.label}</h3>
@@ -216,7 +213,7 @@ export function SourceMeta({
       items={[
         {
           k: "Source",
-          v: sourcePath ? <Code>{sourcePath}</Code> : "No source file — see Installation.",
+          v: sourcePath ? <Code>{sourcePath}</Code> : "No source file. Installation says how it is delivered.",
         },
         {
           k: "Exports",
@@ -228,7 +225,7 @@ export function SourceMeta({
                 ))}
               </span>
             ) : (
-              "None — this capability has no JavaScript surface."
+              "None. This capability has no JavaScript surface."
             ),
         },
       ]}

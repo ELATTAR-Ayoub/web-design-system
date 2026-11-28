@@ -23,7 +23,7 @@ component.
 | **rest** | The default. | — |
 | **hover** | "This is interactive." | Applied to non-interactive things, which promises an affordance that is not there. |
 | **focus-visible** | The same information hover gives, for a keyboard. | Removed because it "looks heavy". Never remove it. `:focus-visible` is always on and always the action colour. |
-| **pressed** | "I registered that." Instant in, springy out. | Missing, so a slow action feels broken for the 300ms before anything else happens. |
+| **pressed** | "I registered that." A colour step at 240ms; nothing shrinks or bounces. | Missing, so a slow action feels broken for the 300ms before anything else happens. |
 | **loading** | "It is happening, and here is roughly how much." | A spinner where a skeleton belongs, or vice versa — see below. |
 | **success** | "It worked" — the outcome, not just the click. | Only the control changes, so the user is unsure the *thing* happened. |
 | **error** | What failed, and what to do about it. | Not drawn at all, so the failure is silent. |
@@ -53,9 +53,9 @@ where the real content is a `<p>` or other text element: `Skeleton` renders a
 guard here passes. Pass **`as="span"`** where the placeholder stands in for
 words, and swap the *wrapper* too where the whole block is loading.
 
-**One swap, not two.** Use `anim-enter` on the arriving content. It springs,
-because content replaced content in the same slot — that is what the utility is
-for. Fading the skeleton out and then fading the content in animates one thing
+**One swap, not two.** Use `anim-enter` on the arriving content: it rises
+once, because content replaced content in the same slot — that is what the
+utility is for. Fading the skeleton out and then fading the content in animates one thing
 twice and reads as a glitch.
 
 ## Feedback: every action needs two signals

@@ -83,7 +83,7 @@ function onSell() {
       id: "variants",
       title: "Variants",
       description:
-        "Five types. Each sets two hues on the bloom and nothing else — bloom-cosmic is shared with Alert, two layers drifting at different speeds (a deep field over 18s, a brighter near field over 11s) so the surface reads as two distances instead of one flat wash. It is CSS rather than a ShaderSurface because sonner builds the live toast and offers nowhere to mount a canvas, and a 160×72 zone renders at 80×36 — too few pixels for a noise field.",
+        "Five types on one surface. Every toast is the same popover fill with shadow-lg and no border; the type shows only on the glyph, green for done, amber for alert, red for harm, and grey for everything else.",
       label: "All five types",
       render: (
         <ToastPreviewStack>
@@ -178,7 +178,7 @@ toast.promise(requestWithdrawal(), {
                 },
                 {
                   k: "toastOptions.classNames.toast",
-                  v: '"cn-toast bloom-cosmic", fixed — every visual rule lives in the .cn-toast block in globals.css.',
+                  v: '"cn-toast", fixed. Every visual rule lives in the .cn-toast block in styles/utilities.css.',
                 },
                 {
                   k: "...props (ToasterProps, forwarded to sonner)",

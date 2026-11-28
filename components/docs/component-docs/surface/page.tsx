@@ -6,18 +6,29 @@ import { meta } from "./meta";
 
 function SurfaceSpecimen() {
   return (
-    <Row>
-      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-input bg-card">
-        <span className="type-label text-muted-foreground">pressed</span>
+    <Row className="w-full items-start">
+      <div className="flex w-full max-w-xs flex-col gap-3 rounded-xl bg-muted p-5">
+        <p className="type-label text-muted-foreground">Group</p>
+        <div className="rounded-lg bg-background px-4 py-3">
+          <p className="type-nav text-foreground">Tile on the group</p>
+          <p className="type-xsmall text-muted-foreground">bg-background, rounded-lg</p>
+        </div>
+        <div className="rounded-lg bg-background px-4 py-3">
+          <p className="type-nav text-foreground">A second tile</p>
+          <p className="type-xsmall text-muted-foreground">A gap separates them</p>
+        </div>
       </div>
-      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-input bg-card">
-        <span className="type-label text-muted-foreground">btn</span>
+      <div className="flex w-full max-w-xs flex-col gap-1.5">
+        <div className="rounded-lg bg-muted px-4.5 py-3.5 transition-colors duration-fast ease-enter hover:bg-accent">
+          <p className="type-small text-foreground">A row that can be hovered</p>
+        </div>
+        <div className="rounded-lg bg-muted px-4.5 py-3.5 transition-colors duration-fast ease-enter hover:bg-accent">
+          <p className="type-small text-foreground">Another row, no rule between</p>
+        </div>
       </div>
-      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-transparent bg-primary">
-        <span className="type-label text-primary-foreground">btn-primary</span>
-      </div>
-      <div className="ramp-chip flex h-16 w-28 items-center justify-center rounded-full bg-action/12">
-        <span className="type-label text-action-ink">chip</span>
+      <div className="w-full max-w-56 rounded-xl bg-popover p-2 shadow-lg">
+        <p className="rounded-md px-2.5 py-1.75 type-small text-muted-foreground">Floating surface</p>
+        <p className="rounded-md bg-accent px-2.5 py-1.75 type-nav text-foreground">shadow-lg only here</p>
       </div>
     </Row>
   );
@@ -26,10 +37,10 @@ function SurfaceSpecimen() {
 export const spec: ComponentDocSpec = {
   name: "surface",
   omitted: {
-    api: "Surface is a set of box-shadow utility classes read straight off the ladder in styles/tokens.css, not a component with a props signature — Classes below is the API in the only form this capability has: a class name and the tokens it reads. There is no JavaScript export to table.",
-    states: "The ladder has no interaction states of its own to be in — IS the pressed state a control's own :active rule swaps to, documented on that control's page (Button, Switch, Checkbox) where it is paired with the element it presses.",
-    keyboard: "A box-shadow utility is never focused and never receives a key — keyboard behaviour belongs to whatever control the shadow is applied to, not to the shadow itself.",
-    responsive: "Every value in the shadow ladder is a fixed set of offsets and blur radii in styles/tokens.css with no breakpoint or container query attached — the same renders identically at 375px and 1920px. Only the element wearing it can have responsive behaviour.",
+    api: "Surface is a set of fill, radius and shadow utilities from styles/tokens.css, not a component with props. Classes below is the whole API: a class name and when to reach for it.",
+    states: "A fill has no states of its own. The one change it takes, `hover:bg-accent` on a row that can be chosen, belongs to that row and is documented on its own page.",
+    keyboard: "A fill is never focused. Keyboard behaviour belongs to the control that sits on the surface.",
+    responsive: "Fills, radii and the two shadows are fixed values with no breakpoint. Only the element wearing them reflows.",
   },
   sections: [
     {
@@ -37,11 +48,20 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Effect",
       description:
-        "The geometry is fixed across the ladder; only the ink changes per theme, because a shadow tuned for near-black reads as dirt on white. Pressed is a sunken socket (inset). btn and btn-primary are a raised control with an inner top highlight and an inner bottom shade — the same light-from-above idea at chip scale, paired with ramp-chip's gradient.",
-      appliedAs: " · · · · · · ·",
+        "Three surfaces, none of them bordered. A muted group holds background tiles; a stack of muted rows is separated by a gap; a popover floats with shadow-lg. Nothing else in the system casts a shadow.",
+      appliedAs: "bg-muted · bg-background · rounded-xl · shadow-lg",
       render: <SurfaceSpecimen />,
-      source: `<div className="rounded-lg border border-input bg-card">Sunken socket</div>
-<div className="rounded-lg border border-input bg-card">Raised control</div>`,
+      source: `<div className="flex flex-col gap-3 rounded-xl bg-muted p-5">
+  <div className="rounded-lg bg-background px-4 py-3">Tile on the group</div>
+  <div className="rounded-lg bg-background px-4 py-3">A second tile</div>
+</div>
+
+<div className="flex flex-col gap-1.5">
+  <div className="rounded-lg bg-muted px-4.5 py-3.5 hover:bg-accent">A row</div>
+  <div className="rounded-lg bg-muted px-4.5 py-3.5 hover:bg-accent">Another row</div>
+</div>
+
+<div className="rounded-xl bg-popover p-2 shadow-lg">Floating surface</div>`,
     },
     {
       kind: "install",
@@ -53,13 +73,15 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        " is what an Input, Select or Textarea sits in; is what a raised control (the outline Button, a Slider thumb) reads as. Pick the pair for the control's actual physical read, not for emphasis.",
+        "Reach for a fill when content needs to read as one group. Separate items with a gap, never a rule. An input or tile placed on a muted surface takes bg-background so it still reads as its own thing.",
       language: "tsx",
-      code: `// A sunken text field: Input wears
-<Input />
+      code: `// A card is a filled group, not a bordered box
+<section className="rounded-xl bg-muted p-5">
+  <Input className="bg-background" />
+</section>
 
-// A raised, physically pressable control: the outline Button wears
-<Button variant="outline">Action</Button>`,
+// Only a surface that floats above the page casts a shadow
+<div className="rounded-xl bg-popover p-2 shadow-lg">{/* menu */}</div>`,
     },
     {
       kind: "disclosure",
@@ -70,14 +92,14 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "", v: "inset 0 2px 5px, inset 0 1px 2px — the sunken socket every text input and track sits in." },
-                { k: "", v: "Inner top highlight + inner bottom shade + two ambient layers — a neutral raised control (outline Button, a knob)." },
-                { k: "", v: "Same shape as, cast in the action colour instead of neutral ink — the default Button, a checked Checkbox/Radio/Switch." },
-                { k: "", v: "Same shape again, cast in the value colour — the premium Button, value-coloured progress." },
-                { k: "", v: "The pressed state any of the three raised shadows moves to on :active — inset, no ambient layer, reads as sunk rather than lifted." },
-                { k: "", v: "The badge-scale version of — a smaller inner highlight/shade pair for a 20px pill, paired with the ramp-chip gradient utility." },
-                { k: " /", v: "A side-walled key that travels down into its socket on press — see the press effect page for the utility (press) that animates between them." },
-                { k: "Tokens read", v: "--rim, --rim-strong, --ink-1 through --ink-4, --wall, plus --color-action / --color-action for the two coloured variants — every one redefined per theme so the geometry never has to change." },
+                { k: "bg-muted", v: "The group fill: a card, a callout, an accordion, a list row, a code-free preview. Paired with rounded-xl and p-5 (or p-4.5)." },
+                { k: "bg-background", v: "A tile, input or row sitting inside a muted group, at rounded-lg. The step back to the page colour is what separates it." },
+                { k: "bg-accent", v: "The hover fill of anything that can be chosen, and the current item in a list or nav." },
+                { k: "bg-popover", v: "Menus, popovers, dialogs and sheets. The only surfaces that take shadow-lg." },
+                { k: "shadow-sm", v: "A thumb on a track, or a node lifted off its fill. Never a card." },
+                { k: "shadow-lg", v: "Popover, tooltip, menu, dialog and the ink figure: things that float above the page." },
+                { k: "rounded-xl / rounded-lg", v: "14px for a group, 10px for a tile inside it. rounded-2xl (18px) for a dialog, a figure or a drop zone." },
+                { k: "No border", v: "A border survives only where it is the control itself: a focus ring, the dashed inferred mark, a selection ring." },
               ]}
             />
           ),
@@ -92,11 +114,10 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-body text-muted-foreground">
-              Depth alone must never be the only signal that a control is
-              interactive or that it changed state — a shadow shift is easy to
-              miss and invisible under forced-colours modes. Pair a
-              press or a focus change with a
-              border or text change that survives high-contrast rendering.
+              A fill is a visual grouping only. Give the group a real structure
+              too: a heading, a list, or a landmark, so a screen reader hears
+              the same grouping a sighted reader sees. Under forced colours the
+              fills drop out; the gaps and headings still carry the grouping.
             </p>
           ),
         },
@@ -110,11 +131,9 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <Note tone="action">
-              Not applicable to the tokens themselves — a box-shadow value has
-              no motion of its own. Whichever transition utility a control
-              pairs with a shadow swap (press, press, press) is what
-              prefers-reduced-motion governs, documented on those effects&rsquo;
-              own pages.
+              Fills do not move. The hover colour change on a row runs at
+              duration-fast and is shortened by the reduced-motion rule in
+              motion.css like every other transition.
             </Note>
           ),
         },

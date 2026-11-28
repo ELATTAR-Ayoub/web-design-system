@@ -97,7 +97,7 @@ const renderAttachmentImage = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       alt={filename || "Image"}
-      className="size-full rounded object-cover"
+      className="size-full rounded-sm object-cover"
       height={20}
       src={url}
       width={20}
@@ -184,17 +184,17 @@ export const Attachment = ({
       <div
         className={cn(
           "group relative",
-          variant === "grid" && "size-24 overflow-hidden rounded-lg",
+          variant === "grid" && "size-24 overflow-hidden rounded-xl",
           variant === "inline" && [
             "flex h-8 cursor-pointer select-none items-center gap-1.5",
             // Vendored change: a filled chip, so it reads as a thing in the message box rather than an outline drawn on the box's own surface.
-            "rounded-md border border-border bg-secondary px-1.5 text-secondary-foreground",
-            "type-nav transition-colors",
-            "hover:bg-accent hover:text-accent-foreground",
+            "rounded-md bg-muted px-1.5 text-foreground",
+            "type-nav transition-colors duration-fast ease-enter",
+            "hover:bg-accent",
           ],
           variant === "list" && [
-            "flex w-full items-center gap-3 rounded-lg border p-3",
-            "hover:bg-accent/50",
+            "flex w-full items-center gap-3 rounded-2xl bg-background px-4 py-3.5 shadow-sm",
+            "transition-transform duration-fast ease-enter hover:-translate-y-0.5",
           ],
           className
         )}
@@ -241,8 +241,8 @@ export const AttachmentPreview = ({
       className={cn(
         "flex shrink-0 items-center justify-center overflow-hidden",
         variant === "grid" && "size-full bg-muted",
-        variant === "inline" && "size-5 rounded bg-background",
-        variant === "list" && "size-12 rounded bg-muted",
+        variant === "inline" && "size-5 rounded-sm bg-background",
+        variant === "list" && "size-10 rounded-lg bg-muted",
         className
       )}
       {...props}
@@ -317,11 +317,11 @@ export const AttachmentRemove = ({
         className={cn(
           variant === "grid" && [
             "absolute top-0 right-0 p-0 hover:bg-transparent",
-            "opacity-0 transition-opacity group-hover:opacity-100",
+            "opacity-0 transition-opacity duration-fast ease-enter group-hover:opacity-100 focus-visible:opacity-100",
           ],
           variant === "inline" && [
             "-m-2.5 p-0 hover:bg-transparent",
-            "opacity-0 transition-opacity group-hover:opacity-100",
+            "opacity-0 transition-opacity duration-fast ease-enter group-hover:opacity-100 focus-visible:opacity-100",
           ],
           isList && "shrink-0",
           className
@@ -338,9 +338,9 @@ export const AttachmentRemove = ({
           ) : (
             <span
               className={cn(
-                "grid place-items-center rounded-full group-hover/button:bg-secondary",
+                "grid place-items-center rounded-full group-hover/button:bg-accent",
                 variant === "grid"
-                  ? "size-6 bg-background/80 backdrop-blur-sm group-hover/button:bg-background"
+                  ? "size-6 bg-background shadow-sm"
                   : "size-5"
               )}
             >
@@ -382,7 +382,7 @@ export const AttachmentHoverCardContent = ({
 }: AttachmentHoverCardContentProps) => (
   <HoverCardContent
     align={align}
-    className={cn("w-auto p-2", className)}
+    className={cn("w-auto rounded-xl p-2", className)}
     {...props}
   />
 );

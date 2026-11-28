@@ -71,8 +71,10 @@ describe("media-scrim: the utility is real and sets both the ramp and the foregr
     expect(match, "@utility media-scrim not found in styles/utilities.css").not.toBeNull();
     // The ramp: a linear-gradient background.
     expect(match?.[1]).toMatch(/background-image:\s*linear-gradient/);
-    // The theme-independent ink pair, so composed copy never lands foreground-on-foreground.
-    expect(match?.[1]).toMatch(/color:\s*var\(--media-foreground\)/);
+    // The ramp is the ink surface, dark in both themes, and the copy is the
+    // ink foreground — so composed copy never lands foreground-on-foreground.
+    expect(match?.[1]).toMatch(/var\(--ink-bg\)/);
+    expect(match?.[1]).toMatch(/color:\s*var\(--ink-fg\)/);
   });
 });
 

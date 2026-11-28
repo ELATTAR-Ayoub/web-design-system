@@ -34,25 +34,25 @@ export function AcquiredDateFilterSpecimen() {
         selected={date}
         onSelect={setDate}
         defaultMonth={TODAY}
-        className="rounded-lg border border-border bg-card p-3"
+        className="rounded-lg bg-muted p-3"
       />
       <div>
         <p className="type-small mb-3 text-muted-foreground">
           {date ? `Acquired ${format(date, "d MMM yyyy")}` : "All acquisitions"}
         </p>
         {filtered.length > 0 ? (
-          <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+          <ul className="flex flex-col gap-1 overflow-hidden rounded-xl bg-muted p-2">
             {filtered.map((c) => (
               <li key={c.name} className="flex items-center justify-between gap-3 px-3 py-2.5">
                 <span className="type-small truncate text-foreground">{c.name}</span>
-                <span className="type-number-sm shrink-0 text-action-ink">
+                <span className="type-number-sm shrink-0 text-foreground">
                   ${c.price.toFixed(2)}
                 </span>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="type-small rounded-lg border border-dashed border-border p-4 text-muted-foreground">
+          <p className="type-small rounded-xl bg-muted p-4 text-muted-foreground">
             Nothing acquired that day.
           </p>
         )}

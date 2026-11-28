@@ -34,7 +34,7 @@ function SiteFooter({
   return (
     <footer
       data-slot="site-footer"
-      className={cn("mt-auto border-t border-border bg-background", className)}
+      className={cn("mt-auto bg-muted", className)}
       {...props}
     >
       <PageContainer className="py-16">
@@ -69,7 +69,7 @@ function SiteFooter({
         </div>
 
         {(legal.length > 0 || legalNote) && (
-          <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-16 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             {legalNote && <p className="type-small">{legalNote}</p>}
             {legal.length > 0 && (
               <nav aria-label="Legal">

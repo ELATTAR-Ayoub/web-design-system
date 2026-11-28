@@ -121,13 +121,13 @@ export function PaymentMethodRow() {
           <Item variant="outline">
             <ItemContent>
               <ItemTitle>outline</ItemTitle>
-              <ItemDescription>border-border</ItemDescription>
+              <ItemDescription>bg-muted, no border</ItemDescription>
             </ItemContent>
           </Item>
           <Item variant="muted">
             <ItemContent>
               <ItemTitle>muted</ItemTitle>
-              <ItemDescription>bg-muted/50</ItemDescription>
+              <ItemDescription>bg-muted</ItemDescription>
             </ItemContent>
           </Item>
         </div>

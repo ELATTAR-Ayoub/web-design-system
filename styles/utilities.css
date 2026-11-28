@@ -7,6 +7,134 @@
    canvas, the reply's markdown, the voice orb, and two dotted grounds.
    ========================================================================= */
 
+/* ── Optical spacing ──────────────────────────────────────────────────────────
+   One spacing decision per control, everything else derived, so the visible
+   space around a label, an icon or both is equal on every side at any size.
+
+   --py   the ONLY input: block padding. Set by `optical-xs|sm|md|lg`.
+   --px   derived: py plus the half-leading the text already carries above and
+          below its capitals, so the space beside the text LOOKS like the
+          space above it.                       px = py + (1lh − 1cap) / 2
+   --pad  px plus what a round end steals (zero on a rectangle, see
+          `optical-pill`). Used for inline padding AND the gap, so text to
+          edge, text to icon and text to text read the same.
+   icon   any size (`--icon-size`, default 1rem; `<Icon>` sets its own).
+          margin-inline pulls it in so it sits exactly as far from the edge
+          and from the text as it does from the top: py + (1lh − size) / 2.
+          An icon-only control is therefore a square, or a circle as a pill.
+
+   Order-free and RTL-safe: no rule depends on which child comes first.
+   Source: DS Information, reels 08 and 02. */
+@utility optical {
+  /* `--py` comes from a size utility; md when none is set. Not declared here,
+     so the size class never races this one in the cascade. */
+  --py: var(--py-size, var(--py-md));
+  --px: calc(var(--py) + (var(--lh) - var(--cap)) / 2);
+  --pad: calc(var(--px) + var(--curve-pad, 0px));
+  /* A border is part of the geometry: it is taken out of the padding so a
+     bordered control is exactly as tall as a filled one. */
+  padding-block: calc(var(--py) - var(--optical-border, 0px));
+  padding-inline: calc(var(--pad) - var(--optical-border, 0px));
+  column-gap: var(--pad);
+  /* One line of text plus the padding, even when there is no text: an
+     icon-only control comes out square (a circle as a pill). */
+  min-block-size: calc(2 * var(--py) + var(--lh));
+
+  & > svg,
+  & > [data-optical-icon] {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex-shrink: 0;
+    margin-inline: calc(var(--py) - var(--pad) + (var(--lh) - var(--icon-size)) / 2);
+  }
+}
+
+/* For a control that draws a hairline border. */
+@utility optical-bordered {
+  --optical-border: 1px;
+}
+
+@utility optical-xs {
+  --py-size: var(--py-xs);
+}
+
+@utility optical-sm {
+  --py-size: var(--py-sm);
+}
+
+@utility optical-md {
+  --py-size: var(--py-md);
+}
+
+@utility optical-lg {
+  --py-size: var(--py-lg);
+}
+
+@utility optical-xl {
+  --py-size: var(--py-xl);
+}
+
+/* The glyph size a container gives its raw svg children, on the Icon scale
+   (components/ui/icon.tsx). `<Icon size>` overrides it on the glyph itself. */
+@utility glyph-xs {
+  --icon-size: 0.75rem;
+}
+
+@utility glyph-sm {
+  --icon-size: 0.875rem;
+}
+
+@utility glyph-md {
+  --icon-size: 1rem;
+}
+
+@utility glyph-lg {
+  --icon-size: 1.25rem;
+}
+
+@utility glyph-xl {
+  --icon-size: 1.5rem;
+}
+
+/* A pill: the radius is the real half-height, never 999px, and the text end
+   gets back the area the round cap took: r²(1 − π/4) / half-height, which for
+   a full pill is r(1 − π/4). */
+@utility optical-pill {
+  --pill: calc(var(--py) + var(--lh) / 2);
+  --curve-pad: calc(var(--pill) * var(--curve-loss) * var(--curve-compensation));
+  border-radius: var(--pill);
+}
+
+/* An icon (or avatar, or dot) beside text that may wrap: a callout, a toast,
+   a list row, a dialog header. The marker sits on the FIRST line, centred in
+   its line box, with the same space on every side; markers of different
+   sizes share one centre axis down a list. Source: reel 05. */
+@utility optical-row {
+  --py: var(--py-size, var(--py-lg));
+  --px: calc(var(--py) + (var(--lh) - var(--cap)) / 2);
+  display: flex;
+  align-items: flex-start;
+  padding: var(--py) var(--px);
+  column-gap: var(--px);
+
+  & > svg,
+  & > [data-optical-icon] {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex-shrink: 0;
+    margin-block: calc((var(--lh) - var(--icon-size)) / 2);
+    margin-inline: calc((var(--cap) - var(--icon-size)) / 2);
+  }
+}
+
+/* The same inline rhythm without the box: a header or footer band whose
+   padding is already set, so text in it clears the edge by what it clears the
+   top. Applies `--px` as inline padding only. */
+@utility optical-inline {
+  --px: calc(var(--py-size, var(--py-lg)) + (var(--lh) - var(--cap)) / 2);
+  padding-inline: var(--px);
+}
+
 /* ── Dot grid ─────────────────────────────────────────────────────────────────
    The ground under a node graph or a drop zone. An 18px grid of 1px dots in
    the foreground, held back. On an ink figure the owner sets `--dot-ink`. */

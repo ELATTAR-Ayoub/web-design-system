@@ -54,9 +54,14 @@ function PaginationLink({
   return (
     <Button
       asChild
-      variant={isActive ? "outline" : "ghost"}
+      variant="ghost"
       size={size}
-      className={cn(disabled && "pointer-events-none opacity-50", className)}
+      className={cn(
+        "rounded-md type-small",
+        isActive && "bg-accent type-nav text-foreground",
+        disabled && "pointer-events-none opacity-40",
+        className
+      )}
     >
       <a
         // An <a> without href has no role; keep the inert end announced as a link.
@@ -124,7 +129,7 @@ function PaginationEllipsis({
       aria-hidden
       data-slot="pagination-ellipsis"
       className={cn(
-        "flex size-8 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
+        "flex size-8 items-center justify-center text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

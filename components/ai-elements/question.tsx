@@ -170,7 +170,7 @@ export const Question = ({
     <QuestionContext.Provider value={contextValue}>
       <form
         className={cn(
-          "space-y-4 rounded-lg border bg-background p-4",
+          "space-y-4 rounded-2xl bg-muted p-5",
           className
         )}
         onSubmit={handleSubmit}
@@ -247,12 +247,13 @@ export const QuestionOption = ({
   return (
     <Button
       aria-checked={isSelected}
-      className={cn("h-auto whitespace-normal", className)}
+      // Vendored change: an unchosen option is a filled tile on the question's muted surface, not an outline.
+      className={cn("h-auto whitespace-normal", !variant && !isSelected && "bg-background hover:bg-accent", className)}
       disabled={question.disabled || disabled}
       onClick={handleClick}
       role={role}
       type="button"
-      variant={variant ?? (isSelected ? "default" : "outline")}
+      variant={variant ?? (isSelected ? "default" : "secondary")}
       {...props}
     >
       {children ?? value}

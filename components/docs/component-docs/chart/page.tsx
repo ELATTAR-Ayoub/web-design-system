@@ -140,7 +140,7 @@ const config = {
       id: "tokens",
       title: "Chart tokens",
       description:
-        "Declared once per theme in app/globals.css, and mirrored between them on purpose: 2 and 3 swap, and so do 4 and 5, so the reading order of a stack survives the theme flip instead of inverting with it. There is no sixth token, and adding one needs a written reason.",
+        "Three greys in order of weight and a track, declared once per theme in styles/tokens.css. Grey first: a series takes a hue only when it is a signal, and then it borrows a state token (destructive for harm, success for better). There is no fourth series colour, and adding one needs a written reason.",
       blocks: [
         {
           body: (
@@ -148,23 +148,19 @@ const config = {
               items={[
                 {
                   k: "--chart-1",
-                  v: "Action. The primary series in both themes — the one the reader is meant to follow.",
+                  v: "The heaviest grey. The primary series, the one the reader is meant to follow.",
                 },
                 {
                   k: "--chart-2",
-                  v: "Action, one step away. Dark in light mode, bright in dark mode — mirrored so the second series stays the second-loudest on either surface.",
+                  v: "The middle grey. The second series, second-loudest on either surface.",
                 },
                 {
                   k: "--chart-3",
-                  v: "Action, the other step. Bright in light mode, dark in dark mode.",
+                  v: "The lightest series grey. The third series, or the rest of a stack.",
                 },
                 {
-                  k: "--chart-4",
-                  v: "Value. The lime ramp enters here, which is why a fourth series reads as a different kind of quantity rather than a fourth shade of the same one.",
-                },
-                {
-                  k: "--chart-5",
-                  v: "Value, one step away. Mirrored between the themes exactly as 2 and 3 are.",
+                  k: "--chart-track",
+                  v: "The empty part of a bar, meter or radial: the ground a series is measured against.",
                 },
               ]}
             />
@@ -174,13 +170,13 @@ const config = {
           body: (
             <p className="type-small text-muted-foreground">
               Series colours name <Code>var(--color-chart-1)</Code> …{" "}
-              <Code>-5</Code> directly, in data and in a{" "}
+              <Code>-3</Code> directly, in data and in a{" "}
               <Code>ChartConfig</Code> alike. shadcn&rsquo;s own{" "}
               <Code>ChartStyle</Code> mints a per-container{" "}
               <Code>--color-&lt;seriesKey&gt;</Code> so one config can carry a
               light value and a dark one; this system does not need that
               second layer, because <Code>--chart-1</Code> …{" "}
-              <Code>-5</Code> are already declared once in each theme block. A
+              <Code>-3</Code> are already declared once in each theme block. A
               fill naming a per-series indirection copied from a shadcn
               example reaches a custom property that exists only inside a
               runtime-injected <Code>&lt;style&gt;</Code> tag —{" "}
@@ -371,7 +367,7 @@ const iconConfig = {
               <span className="type-small text-muted-foreground">kcal</span>
             </div>
             {index === 1 && (
-              <div className="mt-1.5 flex basis-full items-center border-t pt-1.5 type-nav text-foreground">
+              <div className="mt-1.5 flex basis-full items-center pt-1.5 type-nav text-foreground">
                 Total
                 <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-foreground">
                   {item.payload.running + item.payload.swimming}
@@ -469,7 +465,6 @@ const iconConfig = {
 <Bar dataKey="sealed" {...motion} />
 <ChartTooltip content={<ChartTooltipContent />} {...motion} />`}
               language="tsx"
-              className="rounded-lg border border-border"
             />
           ),
         },
@@ -515,7 +510,7 @@ const iconConfig = {
         },
         {
           body: (
-            <Note tone="value" title="The tooltip takes the same motion, and its default only looked right">
+            <Note tone="action" title="The tooltip takes the same motion, and its default only looked right">
               Recharts&rsquo; own default for <Code>Tooltip</Code> is{" "}
               <Code>animationDuration: 400</Code> — exactly what{" "}
               <Code>--duration-slow</Code> is worth today, which is a
@@ -530,7 +525,7 @@ const iconConfig = {
         },
         {
           body: (
-            <Note tone="value" title="Two SSR fallbacks restate token values, on purpose">
+            <Note tone="action" title="Two SSR fallbacks restate token values, on purpose">
               <Code>chart-motion.ts</Code> carries a millisecond constant
               (400) and the easing keyword as server fallbacks. §0 would
               normally forbid restating a token, but{" "}
@@ -745,14 +740,13 @@ const iconConfig = {
               </span>
               <span className="mt-3 block">
                 <strong>Pie labels took their slice&rsquo;s colour.</strong>{" "}
-                Against <Code>--background</Code> the five chart tokens measure{" "}
-                <strong>4.34 · 10.75 · 1.88 · 13.19 · 3.98</strong> in dark and{" "}
-                <strong>4.58 · 10.58 · 1.85 · 4.99 · 1.51</strong> in light.
-                Three of five fail as text in dark, two in light. A fill is not
-                text and is not held to that threshold, which is exactly why a
-                chart token must not be reused as a label colour — the labelled
-                Pie variant sets <Code>--foreground</Code> for its label instead
-                and keeps the slice colour on the leader line only.
+                The three chart greys are fills, and the lighter two are
+                deliberately too faint to pass as text against{" "}
+                <Code>--background</Code>. A fill is not text and is not held
+                to that threshold, which is exactly why a chart token must not
+                be reused as a label colour. The labelled Pie variant sets{" "}
+                <Code>--foreground</Code> for its label instead and keeps the
+                slice colour on the leader line only.
               </span>
             </Note>
           ),

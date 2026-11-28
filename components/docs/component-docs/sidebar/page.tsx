@@ -181,13 +181,13 @@ export const spec: ComponentDocSpec = {
       flush: true,
       render: (
         <div className="grid lg:grid-cols-[1fr_20rem]">
-          <div className="relative isolate h-160 transform-gpu overflow-hidden border-b border-border lg:border-r lg:border-b-0 [&_[data-slot=sidebar-container]]:h-full">
+          <div className="relative isolate h-160 transform-gpu overflow-hidden [&_[data-slot=sidebar-container]]:h-full">
             <SidebarProvider className="h-full min-h-0">
               <Sidebar collapsible="icon">
                 <CompleteFixture />
               </Sidebar>
               <SidebarInset>
-                <header className="flex h-16 shrink-0 items-center gap-3 border-b border-border px-6">
+                <header className="flex h-16 shrink-0 items-center gap-3 px-6">
                   <SidebarTrigger />
                   <span className="type-label text-muted-foreground">Eclipse Vault</span>
                 </header>
@@ -247,7 +247,7 @@ export const spec: ComponentDocSpec = {
     </SidebarFooter>
   </Sidebar>
   <SidebarInset>
-    <header className="flex h-16 items-center gap-3 border-b border-border px-6">
+    <header className="flex h-16 items-center gap-3 px-6">
       <SidebarTrigger />
     </header>
     {children}
@@ -308,7 +308,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-16 items-center gap-3 border-b border-border px-6">
+        <header className="flex h-16 items-center gap-3 px-6">
           <SidebarTrigger />
         </header>
         {children}
@@ -331,7 +331,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <p className="type-small mb-3 text-muted-foreground">
               Menu button variant — every Button variant is available on a
               row; the default is ghost, not Button&rsquo;s own default, so a
-              column of rows is not a wall of primary blue.
+              column of rows is not a wall of accent pills.
             </p>
             <StateGrid cols={4}>
               {BUTTON_VARIANTS.map((variant) => (

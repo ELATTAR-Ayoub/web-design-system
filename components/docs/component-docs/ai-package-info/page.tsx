@@ -54,7 +54,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "A rounded-lg bordered card on bg-card with p-4: the header row with the package icon and name, then the version row." },
+                { k: "rest", v: "A filled rounded-2xl bg-muted surface with px-4.5 py-4 and no border: the header row with the package icon and name, then the version row." },
                 { k: "hover", v: "N/A: nothing in it is interactive." },
                 { k: "focus-visible", v: "N/A: nothing focusable." },
                 { k: "pressed", v: "N/A: nothing pressable." },
@@ -89,7 +89,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "Base classes: rounded-lg border bg-card p-4." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "Base classes: rounded-2xl bg-muted px-4.5 py-4." },
                 { k: "name", v: "string, required. Shown by PackageInfoName." },
                 { k: "currentVersion?", v: "string. The version being moved from." },
                 { k: "newVersion?", v: "string. The version being moved to." },
@@ -154,7 +154,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A region separated by a top border: mt-3 border-t pt-3." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "A background tile inside the muted card: mt-3 rounded-xl bg-background p-4." },
               ]}
             />
           ),

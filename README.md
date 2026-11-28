@@ -1,6 +1,6 @@
 # Elattar's Design System
 
-A token-driven design system in light and dark, built to be lifted into other products — every colour, size, radius and curve comes from a token, enforced at build time.
+A token-driven design system in light and dark, built to be lifted into other products — every colour, size, radius and curve comes from a token, enforced at build time. Its look is **the reading system**: Geist, the shadcn neutral scale, one accent, three signal hues and an ink instrument surface, made for pages that carry long text, charts and diagrams.
 
 **→ [`/design-system`](http://localhost:3000/design-system) is the live reference** (`npm run dev` first). **→ [`/design-system/docs/introduction`](http://localhost:3000/design-system/docs/introduction)** is the rendered documentation — start there for the three ideas that explain the rest. **→ Read [`RULES.md`](RULES.md) before writing any UI** — every rule for this codebase is in that one file, and §10 covers taking the system into a new project. **→ [`CHANGELOG.md`](CHANGELOG.md)** records what changed in the current migration, including breaking type-role renames.
 
@@ -30,11 +30,13 @@ export function Example() {
 }
 ```
 
-Every base component reads tokens — `bg-card`, not `bg-zinc-900` — so a rebrand is an edit to `styles/tokens.css`, not a sweep through the component tree.
+Every base component reads tokens — `bg-card`, not `bg-neutral-900` — so a rebrand is an edit to `styles/tokens.css`, not a sweep through the component tree.
+
+The foundation item cannot carry binary files, so copy `public/fonts/geist-variable.woff2`, `public/fonts/geist-serif-variable.woff2` and `public/fonts/OFL.txt` into your project's `public/fonts/` by hand; `styles/tokens.css` already declares the `@font-face` rules that load them.
 
 ## Architecture
 
-**Nothing is hardcoded.** No hex, no `rgba()`, no `text-[13px]`, no `duration-[220ms]`, no Tailwind stock palette — anywhere except four files under `styles/`, which is where the system is defined: `styles/tokens.css` (colour, radius, shadow, spacing), `styles/typeset.css` (the 19 type roles), `styles/motion.css` (durations, easing, named animations) and `styles/utilities.css` (the sanctioned effects). `app/globals.css` is the entry `components.json` names — it imports the four in that order and holds nothing else.
+**Nothing is hardcoded.** No hex, no `rgba()`, no `text-[13px]`, no `duration-[220ms]`, no Tailwind stock palette — anywhere except four files under `styles/`, which is where the system is defined: `styles/tokens.css` (the faces, colour, radius, the two shadows, layout measures), `styles/typeset.css` (the 21 type roles and the prose flow), `styles/motion.css` (durations, easing, named animations) and `styles/utilities.css` (the sanctioned effects). `app/globals.css` is the entry `components.json` names — it imports the four in that order and holds nothing else.
 
 This is enforced, not aspirational: `npm run check:tokens` fails the build on any hardcoded literal, across every file including the vendored shadcn components. `npm run check:refs` is its mirror — it catches a reference that resolves to **nothing** (an unknown Tailwind class, an undeclared `var()`, a `.type-*` that does not exist), which is otherwise completely silent in a browser.
 
@@ -42,9 +44,13 @@ The exhaustive component ledger and repeatable browser checks are recorded in [`
 
 **Stack:** Next.js 16 · React 19 · TypeScript · Tailwind v4 (CSS-first `@theme`) · shadcn/ui on Radix · next-themes · three.js · Lucide
 
-**The two brand ramps are named for their role, not their hue.** `--color-action-*` is the thing that acts — buttons, links, focus, selection, the agent. `--color-value-*` is the thing that is worth something — balances, rewards, rankings, premium actions. They are blue and lime today; they have been other colours, and not one component knew or had to change, because no component names a hue.
+**Grey first, colour for signal.** The surfaces and text are the shadcn neutral scale, with zero chroma. Green means done or better, amber means alert, red means harm; nothing else gets a hue. Charts use three greys and a track. Groups are made with space and fill, never lines: no separators, no row rules, no bordered cards.
 
-**Light and dark are both complete.** Every token, every shadow, every textured effect. `next-themes` sets `.dark` on `<html>`; `:root` is light; dark is the default because it is the mode this system was drawn in. The piece that makes it work is **`--color-action-ink` / `--color-value-ink`**: the text-safe end of a ramp is a *different shade in each theme*, so nothing that renders a glyph ever names an end of the ramp — it writes `text-action-ink` and the theme block answers. **If a colour needs a `dark:` variant, the token is wrong.**
+**One accent, named for its role.** `--action` is whatever the theme accents with — the primary button, the selected item, the filled meter, the changed node — and `primary` and `agent` are aliases of it. In this theme it is near-black on light and near-white on dark. **Re-accenting the whole system is three lines per theme block** (`--action`, `--action-foreground`, `--action-ink`), because no component names a hue.
+
+**Light and dark are both complete**, and the theme follows the reader's system setting: `next-themes` sets `.dark` on `<html>`; `:root` is light. Only `-ink` carries text: each state hue's text form is the hue mixed toward the foreground, so `text-success-ink` reads in either theme. Tooltips, code and instrument figures sit on the ink surface, which is dark in both. **If a colour needs a `dark:` variant, the token is wrong.**
+
+**Typography:** Geist for everything, Geist Serif for the page title only, monospace for code samples only, tabular figures throughout, 12px as the floor. **Motion:** 240 / 420 / 700 / 1100ms on one ease-out curve, nothing overshoots.
 
 ### What's here
 
@@ -52,10 +58,10 @@ The exhaustive component ledger and repeatable browser checks are recorded in [`
 |---|---|
 | `/design-system` | Hub — foundations index, component families, the hard rules |
 | `/design-system/docs/*` | Rendered documentation — introduction, installation, theming, typeset, CLI, registry, skills, changelog |
-| `/design-system/colors` | Surfaces, the action and value ramps, text, semantic states, measured contrast ratios in both themes |
-| `/design-system/typography` | The two-face system, all 19 type-role specimens, tabular-numeral proof |
-| `/design-system/spacing` | 8-point scale, radius ladder, elevation, 12-column grid, breakpoints |
-| `/design-system/shadows` | Ambient depth and machine surfaces, and the ink tokens that make both work on either theme |
+| `/design-system/colors` | The neutral scale, surfaces, the accent, the three states and their `-ink`, chart greys, the ink surface, measured contrast ratios in both themes |
+| `/design-system/typography` | Geist and Geist Serif, all 21 type-role specimens, tabular-numeral proof |
+| `/design-system/spacing` | The 4px ladder, the radius steps, the app shell, breakpoints |
+| `/design-system/shadows` | The two shadows, and the fills that make most surfaces need none |
 | `/design-system/motion` | Durations, easing curves and named animations — all running live |
 | `/design-system/icons` | The `Icon` component and the curated glyph set, one meaning per glyph |
 | `/design-system/components/base` | shadcn primitives restyled through tokens |
@@ -85,11 +91,12 @@ The hard rules in short:
 
 1. Nothing is hardcoded — the four `styles/*.css` files are the only ones with literals
 2. One vocabulary, and it is shadcn's
-3. Action acts, value pays — never swapped
-4. Only `-ink` carries text, and it differs per theme
-5. Inter for words; Geist Mono for code, identifiers and figures
-6. Glow is rationed: selected, celebrated, premium, reward
-7. Money out is not red — red means error
+3. Grey first, colour for signal — green better, amber alert, red harm
+4. One accent, `action`; re-accent in three lines per theme
+5. Only `-ink` carries text
+6. Space and fill, never lines; two shadows, `sm` and `lg`
+7. Geist for words and numbers; the serif for the page title only; 12px is the floor
+8. Money out is not red — red means harm
 
 Before opening a change, run `npm run verify` and `npm run docs:validate`; both are enforced in CI.
 

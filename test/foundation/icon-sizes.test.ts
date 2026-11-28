@@ -55,9 +55,23 @@ describe("every icon tone is a token, never a raw colour", () => {
    * class-shaped rule already fails the build on it, and this states the same
    * contract at the one component that decides an icon's colour.
    */
-  it("gives every state tone the -ink end of its ramp", () => {
-    for (const tone of ["action", "value", "success", "warning", "info", "error"] as const) {
+  it("gives the accent and every state tone its -ink end", () => {
+    for (const tone of ["action", "success", "warning", "error"] as const) {
       expect(ICON_TONES[tone], tone).toMatch(/-ink$/);
     }
+  });
+
+  /**
+   * Grey first, colour for signal: the reading system has no info hue and no
+   * value hue. A tone kept by those names for compatibility must land on the
+   * accent or on a grey, never on a hue of its own.
+   */
+  it("gives no tone a hue outside the accent and the three states", () => {
+    const tones = ICON_TONES as Record<string, string>;
+    const hued = Object.entries(tones).filter(
+      ([, cls]) => /-ink$/.test(cls) && !/^text-(?:action|success|warning|destructive)-ink$/.test(cls),
+    );
+    expect(hued, "tones on a retired hue").toEqual([]);
+    if ("info" in tones) expect(tones.info).toMatch(/^text-(?:foreground|muted-foreground)$/);
   });
 });

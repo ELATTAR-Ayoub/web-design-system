@@ -51,7 +51,7 @@ export function OpenPackSpecimen() {
       </Button>
 
       {pull && status === "done" && (
-        <div className="rounded-xl border border-border bg-card p-5 text-left">
+        <div className="rounded-xl bg-muted p-5 text-left">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="type-h4 text-foreground">{pull.name}</p>
@@ -64,7 +64,7 @@ export function OpenPackSpecimen() {
               {pull.rarity}
             </Badge>
           </div>
-          <p className="type-number-lg mt-4 text-action-ink">{pull.value}</p>
+          <p className="type-number-lg mt-4 text-foreground">{pull.value}</p>
         </div>
       )}
 

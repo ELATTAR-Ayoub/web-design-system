@@ -278,7 +278,7 @@ function LiveSpecimenInner({ fullScreenHref }: { fullScreenHref?: string }) {
         fullScreenHref={fullScreenHref}
       />
 
-      <div className="h-180 w-full min-w-0 overflow-hidden rounded-xl border border-border">
+      <div className="h-180 w-full min-w-0 overflow-hidden rounded-xl bg-muted">
         <LiveWorkspace
           key={`${picker.conversation}-${picker.replayCount}`}
           conversation={picker.conversation}
@@ -299,7 +299,7 @@ function LiveSpecimenInner({ fullScreenHref }: { fullScreenHref?: string }) {
 export function WorkspaceLiveSpecimen({ fullScreenHref }: { fullScreenHref?: string }) {
   return (
     <React.Suspense
-      fallback={<div className="h-180 w-full rounded-xl border border-border bg-card" aria-hidden />}
+      fallback={<div className="h-180 w-full rounded-xl bg-muted" aria-hidden />}
     >
       <LiveSpecimenInner fullScreenHref={fullScreenHref} />
     </React.Suspense>

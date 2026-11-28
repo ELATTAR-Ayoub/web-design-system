@@ -14,7 +14,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A dark glass sphere with a lit body, two reflections turning against each other, a highlight and a rim light. Pick a state: idle breathes slowly, listening sends a ring out, thinking spins its reflections fast, speaking pulses unevenly, asleep dims and slows right down.",
+        "An ink sphere in greys: a lit body, one slow reflection and a highlight. Idle breathes slowly, listening sends a ring out, thinking spins its reflections fast, speaking pulses unevenly, asleep dims and slows right down.",
       label: "VoiceOrb",
       render: (
         <Panel label="Voice Orb" note="Switch the state">
@@ -107,7 +107,7 @@ if (voiceState !== "idle" && shown !== voiceState) setShown(voiceState);
                 { k: "state?", v: "VoiceOrbState — \"idle\" (default), \"listening\", \"thinking\", \"speaking\" or \"asleep\"." },
                 { k: "className?", v: "string — on the root. Size it here (size-8 by default); the layers fill it." },
                 { k: "...props", v: "React.ComponentProps<\"div\"> — the rest goes to the root element." },
-                { k: "Elements", v: "The root (data-slot=\"voice-orb\", data-state, role=\"img\", aria-label=\"Voice: <state>\") holds an aria-hidden halo ring and the clipped body; the body holds two reflection layers (flow, flow-alt) and the shine (highlight, rim light, edge shade). The voice-orb utility sets each state's pace and motion." },
+                { k: "Elements", v: "The root (data-slot=\"voice-orb\", data-state, role=\"img\", aria-label=\"Voice: <state>\") holds an aria-hidden halo ring and the clipped body; the body holds two reflection layers (flow, flow-alt) and the shine (the highlight). The voice-orb utility sets each state's pace and motion." },
               ]}
             />
           ),
@@ -126,7 +126,7 @@ if (voiceState !== "idle" && shown !== voiceState) setShown(voiceState);
                 { k: "Roles and names", v: "One image named \"Voice: <state>\"; the layers inside are hidden from assistive technology. The name changes with the state, so a screen reader that re-reads the image hears the change." },
                 { k: "Keyboard", v: "Not focusable and takes no pointer events of its own." },
                 { k: "Reduced motion", v: "The system's reduced-motion rule stops the motion. Listening keeps a still ring around the orb, speaking stays slightly enlarged and asleep stays dimmed, so the states still read." },
-                { k: "Contrast", v: "The orb is a mark with no text. It is a dark glass object in both themes, so it reads on light and dark surfaces alike; its reflections take the agent colour." },
+                { k: "Contrast", v: "The orb is a mark with no text. It is an ink object in both themes, so it reads on light and dark surfaces alike; its reflection is a grey, not a hue." },
               ]}
             />
           ),

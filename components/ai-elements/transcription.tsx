@@ -103,10 +103,11 @@ export const TranscriptionSegment = ({
     // Vendored change: raw <button> replaced by the system Button (ghost); `[font:inherit]` keeps the body role of the transcript on each word.
     <Button
       className={cn(
-        "inline h-auto min-h-0 w-auto justify-start rounded-none bg-transparent p-0 text-left [font:inherit] whitespace-normal hover:bg-transparent active:bg-transparent",
+        "inline h-auto min-h-0 w-auto justify-start rounded-none bg-transparent p-0 text-left [font:inherit] whitespace-normal transition-colors duration-fast ease-enter hover:bg-transparent active:bg-transparent",
         isActive && "text-action-ink",
-        isPast && "text-muted-foreground",
-        !(isActive || isPast) && "text-muted-foreground/60",
+        // Vendored change: every grey is readable — read words are the foreground, words still to come are the muted grey (upstream faded them to 60%).
+        isPast && "text-foreground",
+        !(isActive || isPast) && "text-muted-foreground",
         onSeek && "cursor-pointer hover:text-foreground",
         !onSeek && "cursor-default",
         className

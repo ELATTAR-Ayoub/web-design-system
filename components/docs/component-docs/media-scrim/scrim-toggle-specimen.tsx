@@ -30,7 +30,7 @@ export function ScrimToggleSpecimen() {
           <p className="type-small opacity-90">12 cards · opens in 2 days</p>
         </figcaption>
       </figure>
-      <Label className="justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3">
+      <Label className="justify-between gap-3 rounded-lg bg-muted px-4 py-3">
         <span className="type-small text-foreground">Scrim</span>
         <Switch
           checked={scrim}

@@ -4,362 +4,155 @@ import {
   DsPageHeader,
   DsSection,
   Meta,
-  Note,
   PageFootNav,
-  Panel,
 } from "@/components/ds/kit";
-import { SpacingStep, TokenValue } from "@/components/ds/token-swatch";
-import { findCategory } from "@/lib/ds/nav";
+import { SpacingStep } from "@/components/ds/token-swatch";
 
-const { category } = findCategory("foundations", "spacing");
+const SPACING = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24];
 
-const spacing = [
-  { px: 4, cls: "1", use: "Icon-to-label inside a badge. Pip gaps." },
-  { px: 8, cls: "2", use: "Between related controls. Chip gaps." },
-  { px: 12, cls: "3", use: "Inside compact rows. Grid gutters on mobile." },
-  { px: 16, cls: "4", use: "Default card padding. Standard grid gutter." },
-  { px: 24, cls: "6", use: "Card padding on desktop. Between cards in a grid." },
-  { px: 32, cls: "8", use: "Between modules inside a section." },
-  { px: 40, cls: "10", use: "Section inner spacing." },
-  { px: 48, cls: "12", use: "Between page sections." },
-  { px: 64, cls: "16", use: "Between major page sections." },
-  { px: 80, cls: "20", use: "Above and below a hero. The largest step." },
+const LEVELS = [
+  { k: "96 · between sections", v: "pt-(--gap-section). Every section of a page starts this far below the last." },
+  { k: "20 · between paragraphs", v: "gap-5. Paragraphs, a heading and its body, the parts of a section." },
+  { k: "8 · inside a group", v: "gap-2. Rows of a list, tiles of a grid, a label and its value." },
 ];
 
-const radii = [
-  { name: "xs", token: "--radius-sm", use: "Tips and swatches only — a tooltip arrow, a chart legend key. Nothing with content in it should be this sharp." },
-  { name: "sm", token: "--radius-sm", use: "Badges, pips, small chips, inline code." },
-  { name: "md", token: "--radius-md", use: "Buttons, inputs, rows, dropdown items. The default, and what --radius resolves to." },
-  { name: "lg", token: "--radius-lg", use: "Cards, pack cards, collectible tiles, panels." },
-  { name: "xl", token: "--radius-xl", use: "Large cards, dialogs, feature panels." },
-  { name: "2xl", token: "--radius-2xl", use: "Promotional panels, pack stage." },
-  { name: "3xl", token: "--radius-2xl", use: "The landing hero panel. The container ladder's last normal step." },
-  { name: "4xl", token: "--radius-2xl", use: "The soft slab. One shape only: a full-width panel on a narrow column, where the card IS the content. Never beside lg cards in a grid." },
-  { name: "pill", token: "--radius-2xl", use: "Controls — buttons, inputs, badges, chips, avatars, the live indicator." },
-];
-
-const elevation = [
-  {
-    token: "--shadow-sm",
-    cls: "shadow-sm",
-    use: "Resting rows, chips, table headers. Barely there.",
-  },
-  {
-    token: "--shadow-sm",
-    cls: "shadow-sm",
-    use: "Cards and pack cards at rest.",
-  },
-  {
-    token: "--shadow-lg",
-    cls: "shadow-lg",
-    use: "Hovered cards, popovers, dropdowns, sticky bars.",
-  },
-  {
-    token: "--shadow-lg",
-    cls: "shadow-lg",
-    use: "Dialogs, drawers, the pack-opening stage.",
-  },
+const RADII = [
+  { name: "sm", px: "6", cls: "rounded-sm", use: "Inline code, a swatch, a small key" },
+  { name: "md", px: "8", cls: "rounded-md", use: "Nav items, menu items, icon buttons" },
+  { name: "lg", px: "10", cls: "rounded-lg", use: "Rows, inputs, tiles inside a surface" },
+  { name: "xl", px: "14", cls: "rounded-xl", use: "Surfaces, callouts, code, the pager" },
+  { name: "2xl", px: "18", cls: "rounded-2xl", use: "Figures, dialogs, nodes" },
+  { name: "full", px: "", cls: "rounded-full", use: "Buttons, badges, segmented controls" },
 ];
 
 export default function SpacingPage() {
   return (
     <>
       <DsPageHeader
-        eyebrow="Sections"
-        title={category.title}
-        blurb={category.blurb}
-        contents={category.contents}
+        eyebrow="Foundations"
+        title="Spacing and layout"
+        blurb="A 4px base. Space grows with the level of the group, corners grow with the size of the surface, and the app shell keeps one reading column."
+        meta={[
+          { k: "Base", v: "4px" },
+          { k: "Section", v: "96" },
+          { k: "Radius", v: "6 to 18, and full" },
+          { k: "Column", v: "704" },
+        ]}
       />
 
       <DsSection
         id="scale"
-        title="Spacing scale"
-        description="An 8-point system with a 4px half-step for tight interior spacing. Tailwind's default 0.25rem unit already matches, so the class number is simply the pixel value divided by four."
+        toc="Spacing scale"
+        title="Every gap is a multiple of 4"
+        description="The class number is the pixel value divided by four, so gap-5 is 20 and pt-24 is 96."
       >
-        <div className="overflow-hidden rounded-xl border border-border bg-card">
-          {spacing.map((s) => (
-            <div
-              key={s.px}
-              className="grid items-center gap-4 border-b border-border px-6 py-4 last:border-b-0 sm:grid-cols-[4rem_5rem_1fr] sm:gap-6"
-            >
-              <SpacingStep steps={Number(s.cls)} />
-              <span className="type-number-sm text-action-ink">
-                gap-{s.cls}
-              </span>
-              <span className="flex items-center gap-4">
-                <span
-                  className="h-3 shrink-0 rounded-sm bg-action"
-                  style={{ width: `calc(var(--spacing) * ${s.cls})` }}
-                />
-                <span className="type-small text-muted-foreground">{s.use}</span>
-              </span>
+        <div className="flex flex-col gap-1.5">
+          {SPACING.map((step) => (
+            <div key={step} className="grid grid-cols-[4.5rem_3.5rem_minmax(0,1fr)] items-center gap-4">
+              <span className="type-xsmall text-foreground">space-{step}</span>
+              <SpacingStep steps={step} className="text-muted-foreground" />
+              <span
+                className="anim-grow-x block h-3 rounded-sm bg-action-ink"
+                style={{ width: `calc(var(--spacing) * ${step})`, "--enter-stage": step } as React.CSSProperties}
+              />
             </div>
           ))}
         </div>
-        <Note tone="error" title="The only spacing rule" className="mt-4">
-          If a gap is not on this scale, it is wrong. There is no 18px, no 30px
-          and no 50px anywhere in the product.
-        </Note>
+      </DsSection>
+
+      <DsSection
+        id="levels"
+        toc="Levels"
+        title="Space grows with the level of the group"
+        description="Groups are made with space and fill, never with lines. The bigger the group, the more room around it."
+      >
+        <Meta items={LEVELS} />
       </DsSection>
 
       <DsSection
         id="radius"
-        title="Radius ladder"
-        description="Radius encodes size: the bigger the surface, the softer the corner. This overrides shadcn's computed radius scale with explicit values."
+        toc="Radius"
+        title="Corners soften as the surface grows"
+        description={
+          <>
+            One base, <Code>--radius</Code> at 10px, and steps either side of it.
+          </>
+        }
       >
-        <Panel label="Nine steps" note="Painted with the token, valued by the browser">
-          <div className="flex flex-wrap gap-5">
-            {radii.map((r) => (
-              <div key={r.name} className="w-36">
-                <div
-                  className="grid h-24 place-items-center border border-input bg-muted"
-                  style={{ borderRadius: `var(${r.token})` }}
-                >
-                  <TokenValue token={r.token} />
-                </div>
-                <p className="type-number-sm mt-3 text-action-ink">
-                  rounded-{r.name}
-                </p>
-                <p className="type-small mt-1 text-muted-foreground">{r.use}</p>
-              </div>
-            ))}
-          </div>
-        </Panel>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {RADII.map((r) => (
+            <div key={r.name} className="flex flex-col items-start gap-3 rounded-xl bg-muted p-5">
+              <i className={`block size-16 bg-background ring-[1.5px] ring-action-ink ring-inset ${r.cls}`} />
+              <span className="type-nav text-foreground">
+                {r.name}
+                {r.px && <span className="text-muted-foreground"> · {r.px}</span>}
+              </span>
+              <span className="type-xsmall text-muted-foreground">{r.use}</span>
+            </div>
+          ))}
+        </div>
       </DsSection>
 
       <DsSection
-        id="elevation"
-        title="Elevation"
-        description="Four neutral depth steps, plus two glows that are strictly rationed. On a near-black background a shadow reads as a soft darkening, so depth mostly comes from the surface ladder — shadows only confirm it."
+        id="layout"
+        toc="Layout"
+        title="Views, one reading column, on this page"
+        description="The app shell stays on every page. Under 1200px the right column goes. Under 900px the views open as a drawer."
       >
-        <Panel label="Neutral depth">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {elevation.map((e) => (
-              <div key={e.token}>
-                <div
-                  className={`grid h-24 place-items-center rounded-lg border border-border bg-card ${e.cls}`}
-                >
-                  <span className="type-number-sm text-muted-foreground">{e.cls}</span>
-                </div>
-                <p className="type-number-sm mt-3 text-action-ink">{e.token}</p>
-                <p className="type-small mt-1 text-muted-foreground">{e.use}</p>
-              </div>
-            ))}
+        <div className="grid h-52 grid-cols-[15fr_44fr_15fr] gap-2" aria-hidden>
+          <div className="flex min-w-0 flex-col gap-1 rounded-lg bg-muted p-3">
+            <b className="type-nav text-foreground">Views</b>
+            <span className="type-xsmall text-muted-foreground">240px · sticky</span>
           </div>
-        </Panel>
-
-        <Panel label="Rationed glow" note="Selected · rare · premium only" className="mt-4">
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div>
-              <div className="glow-action grid h-24 place-items-center rounded-lg border border-action/40 bg-card">
-                <span className="type-number-sm text-action-ink">
-                  glow-action
-                </span>
-              </div>
-              <p className="type-small mt-3 text-muted-foreground">
-                Selected pack, focused primary CTA, active opening stage. Signals{" "}
-                <em>this is the thing you chose</em>.
-              </p>
-            </div>
-            <div>
-              <div className="glow-value grid h-24 place-items-center rounded-lg border border-action/40 bg-card">
-                <span className="type-number-sm text-action-ink">glow-value</span>
-              </div>
-              <p className="type-small mt-3 text-muted-foreground">
-                Legendary or mythic reveal, reward unlock, premium action.
-                Signals <em>this is worth something</em>.
-              </p>
-            </div>
+          <div className="flex min-w-0 flex-col gap-1 rounded-lg bg-accent p-3">
+            <b className="type-nav text-foreground">Reading column</b>
+            <span className="type-xsmall text-muted-foreground">max 704px · centred</span>
           </div>
-        </Panel>
-      </DsSection>
-
-      <DsSection
-        id="grid"
-        title="Grid and content width"
-        description="Desktop-first on a 1440px frame. Content is capped so that grids never stretch into unreadable rows on ultrawide displays. Every measure below is a token; this section used to state three of them as prose only, which meant a container had nothing to read and an arbitrary max-width was the only way to obey it."
-      >
+          <div className="flex min-w-0 flex-col gap-1 rounded-lg bg-muted p-3">
+            <b className="type-nav text-foreground">On this page</b>
+            <span className="type-xsmall text-muted-foreground">240px · sticky</span>
+          </div>
+        </div>
         <Meta
+          className="mt-5"
           items={[
-            {
-              k: "Design frame",
-              v: "1440px wide — the canvas everything is composed against. Not a token: it is the canvas, not a measure anything renders at.",
-            },
-            {
-              k: "--width-shell",
-              v: (
-                <>
-                  <TokenValue token="--width-shell" /> — the outer frame the
-                  sidebar and main column share on the documentation site.
-                </>
-              ),
-            },
-            {
-              k: "--width-page",
-              v: (
-                <>
-                  <TokenValue token="--width-page" /> — the cap for
-                  customer-facing pages: FAQ, about, contact, help, legal. This
-                  row read 1320px for as long as the section existed, while the
-                  token has always resolved to something else; it is measured
-                  now rather than remembered.
-                </>
-              ),
-            },
-            {
-              k: "--width-content",
-              v: (
-                <>
-                  <TokenValue token="--width-content" /> — a documentation
-                  column: copy with specimens, panels and tables beside it.
-                </>
-              ),
-            },
-            {
-              k: "--width-prose",
-              v: (
-                <>
-                  <TokenValue token="--width-prose" /> — a reading column
-                  carrying nothing but sentences. See Typography → Prose.
-                </>
-              ),
-            },
-            {
-              k: "--width-rail",
-              v: (
-                <>
-                  <TokenValue token="--width-rail" /> — a table of contents, an
-                  anchor list, an article&rsquo;s metadata column. Not
-                  --width-sidebar: that one collapses to an icon rail, which a
-                  rail beside prose never does.
-                </>
-              ),
-            },
-            {
-              k: "--height-site-header",
-              v: (
-                <>
-                  <TokenValue token="--height-site-header" /> — every sticky
-                  header. --scroll-offset derives from it, so an anchored
-                  heading cannot land underneath one.
-                </>
-              ),
-            },
-            {
-              k: "Page margin",
-              v: "px-6 md:px-8 lg:px-12 — 24px mobile · 32px tablet · 48px desktop. All on the scale above.",
-            },
-            { k: "Columns", v: "12-column grid on desktop, 24px gutters." },
+            { k: "--width-prose", v: "44rem, 704px. The reading column: text, figures and tables, about 70 characters a line." },
+            { k: "--width-rail", v: "15rem, 240px. The views column and the on-this-page column." },
+            { k: "--height-site-header", v: "3.5rem, 56px. The top bar. Anchors land below it through --scroll-offset." },
+            { k: "--width-content", v: "1080px. A component page, which carries specimens beside its text." },
           ]}
         />
-
-        <Panel label="12 columns · 24px gutters" className="mt-4">
-          <div className="grid grid-cols-12 gap-6">
-            {Array.from({ length: 12 }).map((_, i) => (
-              <div
-                key={i}
-                className="grid h-20 place-items-center rounded-sm bg-action/12"
-              >
-                <span className="type-number-sm text-action-ink">{i + 1}</span>
-              </div>
-            ))}
-          </div>
-        </Panel>
       </DsSection>
 
       <DsSection
         id="breakpoints"
-        title="Breakpoints"
-        description="Tailwind's stock scale, unmodified, and these are the real numbers rather than an intent. This section described a 1200px desktop boundary that no breakpoint has ever fired at; the values below are the ones every component in this repository is actually written against."
+        toc="Breakpoints"
+        title="Two widths change the shell"
+        description="Everything else reflows inside the column."
       >
         <Meta
           items={[
-            { k: "sm — 640px", v: "The first column split. Two-up state grids, side-by-side panels." },
-            { k: "md — 768px", v: "The mobile boundary, and the one the old prose got right. Tables stop becoming card lists; the section spacing steps up." },
-            { k: "lg — 1024px", v: "The documentation sidebar appears; page gutters reach 48px." },
-            { k: "xl — 1280px", v: "The true desktop layout switch. Four-up grids, full 12 columns." },
-            {
-              k: "2xl — 1536px",
-              v: (
-                <>
-                  Rarely reached for: --width-page caps at{" "}
-                  <TokenValue token="--width-page" />, so most layouts have
-                  stopped growing well before here.
-                </>
-              ),
-            },
+            { k: "1200px and wider", v: "Views, the reading column and on this page, side by side." },
+            { k: "Under 1200px", v: "On this page goes. A component page shows its sections as a row of pills instead." },
+            { k: "Under 900px", v: "The views close into a drawer, opened from the top bar." },
+            { k: "Under 640px", v: "Two-up grids stack and the pager takes one column." },
           ]}
         />
-        <Note className="mt-4" title="Why the scale was not overridden">
-          The obvious fix for a 1200px intent is a <Code>--breakpoint-xl</Code>{" "}
-          override. It was rejected: every one of the sixty-eight base
-          components is written against the stock scale, so moving a boundary
-          re-flows all of them silently and nothing in the build reports it. The
-          prose was wrong, not the scale. Use <Code>xl:</Code> for the desktop
-          switch and <Code>md:</Code> for the mobile boundary.
-        </Note>
       </DsSection>
 
-      <DsSection
-        id="target"
-        title="The hit-target floor"
-        description="The smallest an interactive target may effectively be. It is a token now rather than a number remembered from the accessibility contract, so a control declaring its own minimum has something to read."
-      >
-        <Panel
-          label="--size-target-min"
-          note="Drawn from the token, valued by the browser"
-        >
-          <div className="flex flex-wrap items-end gap-8">
-            <div>
-              <div
-                className="grid place-items-center rounded-lg border border-input bg-muted"
-                style={{
-                  width: "var(--size-target-min)",
-                  height: "var(--size-target-min)",
-                }}
-              />
-              <TokenValue token="--size-target-min" className="mt-3 block" />
-              <p className="type-small mt-1 text-muted-foreground">
-                The floor. Anything a finger can hit answers over at least this
-                square.
-              </p>
-            </div>
-          </div>
-          <div className="mt-6 border-t border-border pt-5">
-            <p className="type-small text-muted-foreground">
-              Spell it{" "}
-              <Code>min-h-(--size-target-min)</Code> rather than the equivalent
-              step on the spacing scale. Both resolve to the same measurement;
-              only one of them says why, and only one of them moves if the floor
-              is ever raised.
-            </p>
-          </div>
-        </Panel>
-        <Note tone="value" title="A floor on the target, not on the drawing" className="mt-4">
-          A control may <em>look</em> smaller and give the area back — a 20px
-          checkbox, a dismiss ✕ inside an alert — using negative margin, and
-          then it has to be measured rather than assumed. The default{" "}
-          <Code>Button</Code> is the system&rsquo;s one stated exception at 40px,
-          because it has to sit level with a 40px <Code>Input</Code> and that
-          pair is the most common row here; where a control is the primary
-          target on a touch surface, reach for <Code>size=&quot;lg&quot;</Code>{" "}
-          instead of shrinking the field to match.
-        </Note>
-      </DsSection>
-
-      <DsSection id="rules" title="Rules">
+      <DsSection id="rules" toc="Do and don't" title="Space and fill, never lines">
         <DoDont
           dos={[
-            "Pick gaps from the scale — 4, 8, 12, 16, 24, 32, 40, 48, 64, 80.",
-            "Let radius follow the ladder: controls are pills, and containers climb lg → xl → 2xl → 3xl as the surface grows.",
-            "Use the surface ladder for depth first, and add a shadow only to confirm it.",
-            "Ask for a measure by token — --width-page, --width-content, --width-prose — never by number.",
+            "Pick every gap from the 4px scale.",
+            "Separate sections with 96, paragraphs with 20, rows with 8.",
+            "Make a group with a filled surface: bg-muted, a bg-background tile on it.",
+            "Ask for a measure by token, never by number.",
           ]}
           donts={[
-            "Don't invent in-between spacing values to make something 'fit'.",
-            "Don't put a glow on a resting surface — glow means selected, rare or premium.",
-            "Don't let a card and the controls inside it read as one shape; a pill in a 12px card is the ladder doing its job.",
-            "Don't write a measure as an arbitrary value; if the token is missing, add it to globals.css rather than working around it.",
+            "Use a separator, an hr or a row border.",
+            "Put a border around a card, a callout or a code block.",
+            "Widen the reading column for prose.",
+            "Invent an in-between radius.",
           ]}
         />
       </DsSection>

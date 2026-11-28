@@ -65,11 +65,11 @@ function NavTree({ onNavigate }: { onNavigate?: () => void }) {
             {groupByFamily(group.categories).map(({ family, entries }) => (
               <div key={family ?? "_"} className={family ? "mb-5" : undefined}>
                 {family && (
-                  <p className="type-label mb-2 pl-4 text-muted-foreground/70">
+                  <p className="type-xsmall px-3 pb-2 text-muted-foreground">
                     {FAMILY_LABEL[family]}
                   </p>
                 )}
-                <ul className="space-y-px border-l border-border">
+                <ul className="flex flex-col gap-0.5">
                   {entries.map((category) => {
                     const href = categoryHref(group, category);
                 const active = pathname === href;
@@ -80,10 +80,10 @@ function NavTree({ onNavigate }: { onNavigate?: () => void }) {
                       onClick={onNavigate}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "type-nav -ml-px block border-l py-2 pl-4 transition-colors duration-fast",
+                        "block rounded-md px-3 py-1.75 transition-colors duration-fast ease-enter",
                         active
-                          ? "border-action bg-action/12 text-foreground"
-                          : "border-transparent text-muted-foreground hover:border-input hover:text-foreground",
+                          ? "type-nav bg-accent text-foreground"
+                          : "type-small text-muted-foreground hover:bg-accent hover:text-foreground",
                       )}
                     >
                       {category.title}
@@ -103,7 +103,7 @@ function NavTree({ onNavigate }: { onNavigate?: () => void }) {
 
 export function DsSidebar() {
   return (
-    <aside className="sticky top-(--height-site-header) hidden h-[calc(100dvh-var(--height-site-header))] w-60 shrink-0 overflow-y-auto border-r border-border px-6 pt-10 scrollbar-thin lg:block">
+    <aside className="sticky top-(--height-site-header) hidden h-[calc(100dvh-var(--height-site-header))] w-60 shrink-0 overflow-y-auto px-4 pt-6 scrollbar-thin lg:block">
       <NavTree />
     </aside>
   );

@@ -74,6 +74,8 @@ describe("the guard itself", () => {
     "arbitrary-spacing": '<div className="p-[17px]" />',
     "sub-pixel-spacing": '<div className="translate-y-[--spacing(0.45)]" />',
     "arbitrary-shadow": '<div className="shadow-[0_1px_2px_rgba(0,0,0,.2)]" />',
+    // The reading system's removals: a retired name that would render unstyled.
+    "retired-look": '<span className="rounded-pill shadow-e2 type-badge bg-value text-info-ink" />',
     // `animate-in` / `animate-out` are tw-animate-css and deliberately allowed;
     // a stock Tailwind animation is not.
     "foreign-animation": '<div className="animate-bounce" />',
@@ -104,7 +106,13 @@ describe("the sanctioned spelling is not a violation", () => {
     ["an easing token", '<div className="ease-enter" />'],
     ["a radius token", '<div className="rounded-full" />'],
     ["a spacing step", '<div className="p-4" />'],
-    ["a shadow token", '<div className="" />'],
+    ["a shadow token", '<div className="shadow-sm" />'],
+    ["the large shadow", '<div className="shadow-lg" />'],
+    ["the label role", '<span className="type-label" />'],
+    ["the accent", '<span className="bg-action text-action-foreground" />'],
+    ["a chart grey and the track", '<div className="bg-chart-3 fill-chart-1 bg-chart-track" />'],
+    ["the selection ring", '<div className="ring-[1.5px] ring-action-ink" />'],
+    ["the ink surface", '<div className="bg-ink text-ink-foreground" />'],
     ["a system animation utility", '<div className="anim-enter" />'],
     ["animation switched off", '<div className="animate-none" />'],
     ["a derived spacing helper", '<div className="p-[--spacing(4)]" />'],

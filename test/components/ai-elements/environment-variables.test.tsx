@@ -55,10 +55,10 @@ describe("EnvironmentVariables", () => {
   it("renders the card surface, the title role and identifier-styled names", () => {
     const { container } = render(card());
     expect((container.firstElementChild as HTMLElement).className).toMatch(
-      /\bbg-card\b/
+      /\bbg-muted\b/
     );
     expect(screen.getByText("Environment Variables").className).toMatch(
-      /\btype-h4\b/
+      /\btype-h5\b/
     );
     expect(screen.getByText("DATABASE_URL").className).toMatch(
       /\btype-identifier\b/

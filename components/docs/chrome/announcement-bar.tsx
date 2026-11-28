@@ -71,7 +71,7 @@ function AnnouncementBar({
   return (
     <div
       data-slot="announcement-bar"
-      className={cn("border-b border-border bg-muted", className)}
+      className={cn("bg-muted", className)}
       {...props}
     >
       <PageContainer

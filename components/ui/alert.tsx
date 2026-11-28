@@ -3,20 +3,19 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
+// `.callout`: a filled muted surface, never bordered. The tone shows on the
+// glyph (the -ink end of its hue) and, for the state tones, as a faint tint.
 const alertVariants = cva(
-  "group/alert relative grid w-full gap-1 overflow-hidden rounded-lg border border-border bg-card px-4 py-3.5 text-left type-small text-card-foreground bloom-cosmic has-data-[slot=alert-action]:pr-20 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-3 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4",
+  "group/alert relative grid w-full gap-1 overflow-hidden rounded-xl bg-muted px-4.5 py-4 text-left type-small text-foreground has-data-[slot=alert-action]:pr-20 has-[>svg]:grid-cols-[1.25rem_1fr] has-[>svg]:gap-x-3 *:[svg]:row-span-2 *:[svg]:mt-0.75 *:[svg:not([class*='size-'])]:size-4.5",
   {
     variants: {
       variant: {
-        default:
-          "*:[svg]:text-muted-foreground [--bloom-1:var(--color-action)] [--bloom-2:var(--color-action)]",
-        destructive:
-          "*:[svg]:text-destructive-ink [--bloom-1:var(--destructive)] [--bloom-2:var(--color-destructive-lifted)]",
-        success:
-          "*:[svg]:text-success-ink [--bloom-1:var(--color-success)] [--bloom-2:var(--color-action)]",
-        warning:
-          "*:[svg]:text-warning-ink [--bloom-1:var(--color-warning)] [--bloom-2:var(--color-warning-deep)]",
-        info: "*:[svg]:text-info-ink [--bloom-1:var(--color-info)] [--bloom-2:var(--color-info-deep)]",
+        default: "*:[svg]:text-muted-foreground",
+        destructive: "bg-destructive/8 *:[svg]:text-destructive-ink",
+        success: "bg-success/8 *:[svg]:text-success-ink",
+        warning: "bg-warning/8 *:[svg]:text-warning-ink",
+        // There is no info hue: an info alert is the plain callout.
+        info: "*:[svg]:text-muted-foreground",
       },
     },
     defaultVariants: {
@@ -40,7 +39,6 @@ function Alert({
       className={cn(alertVariants({ variant }), className)}
       {...props}
     >
-      <span data-slot="alert-stars" className="starfield" aria-hidden />
       {children}
     </div>
   )
@@ -51,7 +49,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="alert-title"
       className={cn(
-        "type-nav group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground",
+        "type-nav text-foreground group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-[0.2em] [&_a]:hover:text-foreground",
         className
       )}
       {...props}
@@ -67,7 +65,7 @@ function AlertDescription({
     <div
       data-slot="alert-description"
       className={cn(
-        "text-balance text-muted-foreground md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+        "text-balance text-muted-foreground md:text-pretty group-has-[>svg]/alert:col-start-2 [&_b]:text-foreground [&_strong]:text-foreground [&_a]:underline [&_a]:underline-offset-[0.2em] [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-2",
         className
       )}
       {...props}
@@ -79,7 +77,7 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-action"
-      className={cn("absolute top-2 right-2", className)}
+      className={cn("absolute top-3 right-3", className)}
       {...props}
     />
   )

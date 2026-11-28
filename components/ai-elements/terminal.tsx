@@ -39,7 +39,7 @@ export const TerminalHeader = ({
   ...props
 }: TerminalHeaderProps) => (
   <div
-    className={cn("flex items-center justify-between border-b px-4 py-2", className)}
+    className={cn("flex items-center justify-between gap-3 px-5 pt-3", className)}
     {...props}
   >
     {children}
@@ -54,7 +54,7 @@ export const TerminalTitle = ({
   ...props
 }: TerminalTitleProps) => (
   <div
-    className={cn("type-small flex items-center gap-2 text-muted-foreground", className)}
+    className={cn("type-xsmall flex items-center gap-2 text-ink-muted", className)}
     {...props}
   >
     <Icon icon={TerminalIcon} size="sm" tone="inherit" />
@@ -77,7 +77,7 @@ export const TerminalStatus = ({
 
   return (
     <div
-      className={cn("type-small flex items-center gap-2 text-muted-foreground", className)}
+      className={cn("type-xsmall flex items-center gap-2 text-ink-muted", className)}
       {...props}
     >
       {children}
@@ -142,7 +142,7 @@ export const TerminalCopyButton = ({
   return (
     <Button
       aria-label={ariaLabel ?? (isCopied ? "Copied" : "Copy output")}
-      className={cn("shrink-0", className)}
+      className={cn("shrink-0 text-ink-muted hover:bg-ink-raised hover:text-ink-foreground", className)}
       onClick={copyToClipboard}
       size="icon-sm"
       variant="ghost"
@@ -153,7 +153,7 @@ export const TerminalCopyButton = ({
           active={isCopied ? "check" : "copy"}
           icons={{
             copy: <Icon icon={CopyIcon} size="sm" tone="inherit" />,
-            check: <Icon icon={CheckIcon} size="sm" tone="success" />,
+            check: <Icon className="text-ink-success" icon={CheckIcon} size="sm" tone="inherit" />,
           }}
         />
       )}
@@ -185,7 +185,7 @@ export const TerminalClearButton = ({
     >
       <Button
         aria-label={ariaLabel ?? "Clear terminal"}
-        className={cn("shrink-0", className)}
+        className={cn("shrink-0 text-ink-muted hover:bg-ink-raised hover:text-ink-foreground", className)}
         size="icon-sm"
         variant="ghost"
         {...props}
@@ -214,7 +214,7 @@ export const TerminalContent = ({
 
   return (
     <div
-      className={cn("terminal-colors max-h-96 overflow-auto p-4", className)}
+      className={cn("terminal-colors max-h-96 overflow-auto p-5", className)}
       ref={containerRef}
       {...props}
     >
@@ -223,7 +223,7 @@ export const TerminalContent = ({
           {/* Vendored change: output renders through our own TerminalText (lib/terminal-text.tsx) as term-* classes, not an ANSI package with inline colours. */}
           <TerminalText>{output}</TerminalText>
           {isStreaming && (
-            <span className="anim-caret ml-0.5 inline-block h-4 w-2 bg-foreground" />
+            <span className="anim-caret ml-0.5 inline-block h-4 w-2 bg-ink-foreground" />
           )}
         </pre>
       )}
@@ -256,7 +256,8 @@ export const Terminal = ({
     <TerminalContext.Provider value={contextValue}>
       <div
         className={cn(
-          "flex flex-col overflow-hidden rounded-lg border bg-background text-foreground",
+          // Vendored change: a terminal is an ink surface in both themes.
+          "flex flex-col overflow-hidden rounded-xl bg-ink text-ink-foreground",
           className
         )}
         {...props}

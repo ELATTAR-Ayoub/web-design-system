@@ -41,7 +41,7 @@ function KeyframeTile({
     <div className="flex flex-col items-center gap-2">
       <div
         key={run}
-        className={`${className} flex h-16 w-full items-center justify-center rounded-lg border border-border bg-card`}
+        className={`${className} flex h-16 w-full items-center justify-center rounded-lg bg-muted`}
       >
         <span className="type-label text-muted-foreground">{label}</span>
       </div>
@@ -93,7 +93,7 @@ function TransitionTile({
       <div
         data-pressed={className === "press" && active ? true : undefined}
         style={style}
-        className={`${className} flex h-16 w-full items-center justify-center rounded-lg border border-border bg-card`}
+        className={`${className} flex h-16 w-full items-center justify-center rounded-lg bg-muted`}
       >
         <span className="type-label text-muted-foreground">{label}</span>
       </div>

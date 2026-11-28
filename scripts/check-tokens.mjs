@@ -54,24 +54,11 @@ const VENDORED_EXEMPT = new Set();
  * systems. Literals in those four are the DEFINITION rather than a violation
  * of it.
  *
- * `app/globals.css` is on the list too. It holds no literals, but two of the
- * class-shaped rules cannot tell an import specifier or a piece of
- * documentation from a use:
- *
- *   line 26  [foreign-animation]  the `tw-animate-css` import specifier, whose
- *            tail reads as an animation utility
- *   line 47  [stock-palette], [stock-duration], [foreign-animation]  three
- *            hits on ONE line — the continuation of the comment explaining why
- *            the markdown `@source not` exists, which has to name the three
- *            forbidden classes it stops documentation from emitting
- *
- * (Those three are deliberately not spelled out here. `scripts/` is scanned by
- * Tailwind like any other tracked directory, so a comment that names a class
- * EMITS it — which is the same failure the markdown exclusion exists to stop.
- * Read them in `app/globals.css` instead.)
- *
- * Four findings, none of them a value written by hand. The entry is imports and
- * `@source` exclusions; the test that actually keeps it that way is
+ * `app/globals.css` is on the list too. It holds no literals — it is the
+ * Tailwind and shadcn imports, the four `styles/` imports and two `@source not`
+ * exclusions — but it is the entry a consumer edits first, and its comments
+ * explain the exclusions by naming what they keep out, which the class-shaped
+ * rules cannot tell from a use. The test that actually keeps it that way is
  * `test/foundation/token-source.test.ts`, which asserts it holds no `@theme`,
  * `@utility`, `@keyframes` or `.type-*` rule at all — a stronger guarantee than
  * this guard could give it.
@@ -147,13 +134,13 @@ const RULES = [
   {
     id: "arbitrary-duration",
     re: /\bduration-\[[^\]]*\]/g,
-    msg: "arbitrary duration — use duration-fast|normal|slow|overlay-enter|reward",
+    msg: "arbitrary duration — use duration-fast|normal|slow|display",
   },
   {
     id: "arbitrary-radius",
     // `rounded-[inherit]` is a CSS keyword, not an invented value.
     re: /\brounded-\[(?!inherit\])[^\]]*\]/g,
-    msg: "arbitrary radius — use rounded-sm|md|lg|xl|2xl|3xl|pill",
+    msg: "arbitrary radius — use rounded-sm|md|lg|xl|2xl|full",
   },
   {
     // Tailwind ships a full palette. Using any of it silently introduces a
@@ -179,21 +166,16 @@ const RULES = [
      * nothing saw it for so long: `destructive` is a real token,
      * `text-destructive` compiles, and `check:refs` resolves it happily.
      *
-     * RULES §1 rule 3: only `-ink` may carry text, because `-ink` is the end of
-     * the ramp that is legible in the theme you are actually in. `--destructive`
-     * is one mid red in both themes and measures below AA as copy on dark;
-     * `--color-warning` and `--color-info` are chosen against zinc 950 and
-     * measure 1.67:1 and 1.81:1 on white (trap 12).
+     * RULES §1 rule 3: only `-ink` may carry text. Each state hue is chosen as
+     * a fill; its `-ink` is the same hue mixed 72% (amber 62%) toward the
+     * foreground, which is what makes it legible as copy in whichever theme
+     * you are in. Raw `--warning` measures well under AA as text on white.
      *
-     * The swap is free in both directions, which is why no legitimate exception
-     * to this rule is known: `--destructive-ink` IS `--destructive` on light and
-     * lifts it on dark, and `--success|warning|info-ink` ARE their raw tokens on
-     * dark and deepen on light. `text-*-ink` therefore equals `text-*` in the
-     * theme the raw token was chosen for, and improves the other.
+     * The swap is free, which is why no legitimate exception to this rule is
+     * known: `text-*-ink` keeps the hue and gains the contrast.
      *
-     * Fills, borders, rings and blooms are untouched and correct:
-     * `bg-destructive/12`, `ring-destructive/20` and
-     * `[--bloom-1:var(--color-success)]` all stay. Only `text-`.
+     * Fills, borders and rings are untouched and correct: `bg-destructive/14`
+     * and `ring-destructive` stay. Only `text-`.
      *
      * THIS HALF IS THE CLASS SPELLING ONLY, and it is skipped in the files that
      * may hold literals, along with every other literal rule. The declaration
@@ -205,8 +187,8 @@ const RULES = [
     // hyphen, so a bare `\b` fires on `text-destructive-ink` (the fix itself)
     // and on `text-destructive-foreground` (a real, different token).
     id: "state-colour-as-text",
-    re: /\btext-(?:destructive|success|warning|info)(?![\w-])/g,
-    msg: "a raw state colour on text — use text-destructive-ink | text-success-ink | text-warning-ink | text-info-ink (RULES §1 rule 3)",
+    re: /\btext-(?:destructive|success|warning)(?![\w-])/g,
+    msg: "a raw state colour on text — use text-destructive-ink | text-success-ink | text-warning-ink (RULES §1 rule 3)",
   },
   {
     // Tailwind's numeric duration scale is not our motion scale.
@@ -215,22 +197,25 @@ const RULES = [
     // rule matches the shape rather than a list of Tailwind's steps.
     id: "stock-duration",
     re: /\bduration-\d+\b/g,
-    msg: "a numeric duration — use duration-tick|fast|normal|slow|overlay-enter|open|reward|bloom",
+    msg: "a numeric duration — use duration-fast|normal|slow|display",
   },
   {
     // Easing is the other half of motion. A raw curve is a token duplicated as
     // a literal, which is precisely the drift this file exists to catch.
     id: "arbitrary-easing",
     re: /\bease-\[[^\]]*\]/g,
-    msg: "arbitrary easing — use ease-emphasized|out|in|in-out|out-flex|settle|standard, or add a key to --ease-*",
+    msg: "arbitrary easing — use ease-enter (everything that arrives or changes) or ease-move (travel)",
   },
   {
-    // The focus ring is 3px everywhere in this system and is written `ring-3`.
-    // `ring-[3px]` is the same measurement: one value, two spellings, and only
-    // one of them follows if it ever moves.
+    // Ring widths are Tailwind's steps, plus ONE named exception: the reading
+    // system's 1.5px selection ring (`ring-[1.5px]`) — the invalid field, the
+    // changed node, the drag-over drop zone. It is the only line the system
+    // keeps besides the focus ring and the dashed inferred mark, and it is
+    // allowed by its exact spelling only. `ring-[3px]` is `ring-3` written by
+    // hand, and `ring-[2px]` a second scale.
     id: "arbitrary-ring",
-    re: /\bring-\[[^\]]*\]/g,
-    msg: "arbitrary ring width — use ring-0|1|2|3",
+    re: /\bring-\[(?!1\.5px\])[^\]]*\]/g,
+    msg: "arbitrary ring width — use ring-0|1|2|3, or ring-[1.5px] for the selection ring",
   },
   {
     // Arbitrary spacing, sizing and position.
@@ -267,7 +252,25 @@ const RULES = [
     // Elevation is a named ladder. An inline box-shadow is a second one.
     id: "arbitrary-shadow",
     re: /\bshadow-\[[^\]]*\]/g,
-    msg: "arbitrary shadow — use shadow-e1..e4|key|pressed|btn|chip|glow-action|glow-value",
+    msg: "arbitrary shadow — use shadow-sm (a thumb, a node off its fill) or shadow-lg (popover, tooltip, dialog, ink figure); groups are made with space and fill",
+  },
+  {
+    // The vocabulary the reading system removed. Each of these resolves to
+    // nothing now — Tailwind emits no rule for an unknown class — so a call
+    // site still naming one renders silently unstyled. The message names the
+    // replacement, which is the only thing a reader of the failure needs:
+    //
+    //   rounded-pill            → rounded-full
+    //   shadow-e1/e2            → shadow-sm;   shadow-e3/e4 → shadow-lg
+    //   shadow-key|pressed|btn|chip|rim|wall|glow-* → no shadow (space and fill)
+    //   type-badge              → type-label (which carries its own uppercase)
+    //   *-value*, *-info*       → action, or grey; info has no hue any more
+    //   chart-4 / chart-5       → chart-1..3 and chart-track
+    //   glass-*, bloom-*, foil-*, sheen-*, glow-*, aurora-*, ramp-chip,
+    //   starfield               → a filled surface (bg-muted, bg-background)
+    id: "retired-look",
+    re: /(?<![\w-])(?:rounded-pill|type-badge|shadow-(?:e[1-4]|key|pressed|btn|chip|rim|wall)(?![\w-])|(?:bg|text|border|ring|fill|stroke|from|via|to|outline|decoration|shadow)-(?:value|info)(?:-[a-z0-9]+)?(?![\w-])|(?:bg|text|border|ring|fill|stroke|from|via|to)-chart-[45](?![\w-])|(?:glass|bloom|foil|sheen|glow|aurora)-[a-z0-9-]+|ramp-chip|starfield)(?![\w-])/g,
+    msg: "removed from the reading system — rounded-pill→rounded-full, shadow-e1/e2→shadow-sm, shadow-e3/e4→shadow-lg, type-badge→type-label, value→action, info/chart-4/chart-5 and glass/bloom/foil/sheen/glow/starfield are gone (RULES §1–§3)",
   },
   {
     // Every animation is a styles/motion.css utility, exposed as `anim-*`. The
@@ -447,12 +450,9 @@ function checkAnimation(rel, lines, findings, { durationsAreDefinitions = false 
     }
 
     // In the canonical stylesheets a duration literal IS the definition —
-    // `anim-pop-in`'s
-    // 0.55s defines what pop-in is, the same way --shadow-e1's offsets define
-    // e1. Two of the animations there are also genuinely off the control scale
-    // and should be: the cosmic bloom drifts for 18 seconds and the foil for
-    // 11, and a scale whose slowest step is 1000ms has nothing to say about
-    // ambient texture. Outside that file, a literal duration is drift.
+    // `--duration-fast: 240ms` defines fast, the same way --elevation-sm's
+    // offsets define shadow-sm, and the voice orb's slow turn is its own
+    // local variable. Outside those files, a literal duration is drift.
     if (!durationsAreDefinitions && !/var\(--duration-/.test(t)) {
       const bad = t.match(RAW_DURATION);
       if (bad) {
@@ -484,15 +484,17 @@ function checkAnimation(rel, lines, findings, { durationsAreDefinitions = false 
  *     `caret-color`, `outline-color` and `text-decoration-color` are fills and
  *     hairlines, where the raw hue is correct — hence the `(?<![\w-])`.
  *   - A custom-property declaration is never a hit. `--destructive-ink:
- *     var(--destructive)` IS the definition, and `--bloom-1: var(--destructive)`
- *     is a light source, not text.
+ *     var(--destructive)` IS the definition, and `--breathe-color:
+ *     var(--destructive)` is a ring, not text.
  *   - `fill:` and `stroke:` are deliberately NOT covered. A chart bar filled
  *     `var(--color-success)` is correct and a glyph filled the same is not, and
  *     nothing in the declaration distinguishes them. That gap is real; see the
  *     traps doc.
  */
+// The accent's fill end, `--action`, is caught too: a glyph or a link in the
+// accent is `--action-ink`, the end chosen to read on this theme's surface.
 const INK_ON_TEXT =
-  /(?<![\w-])color:\s*["']?var\(--(?:color-)?(?:destructive|success|warning|info)\)|(?<![\w-])color:\s*["']?var\(--color-(?:action|value)-(?:bright|dark)\)/g;
+  /(?<![\w-])color:\s*["']?var\(--(?:color-)?(?:destructive|success|warning|action)\)/g;
 
 function checkInkOnText(rel, lines, findings) {
   lines.forEach((line, i) => {
@@ -507,7 +509,7 @@ function checkInkOnText(rel, lines, findings) {
       file: rel,
       line: i + 1,
       rule: "state-colour-as-text",
-      msg: "a raw state or brand-end colour on `color:` — use var(--destructive-ink) | --success-ink | --warning-ink | --info-ink | --action-ink | --value-ink (RULES §1 rule 3)",
+      msg: "a raw state or accent fill on `color:` — use var(--destructive-ink) | --success-ink | --warning-ink | --action-ink (RULES §1 rule 3)",
       snippet: t.length > 110 ? `${t.slice(0, 110)}…` : t,
       hits: [...new Set(hits)].join(", "),
     });

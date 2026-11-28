@@ -2,7 +2,6 @@
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Separator } from "@/components/ui/separator";
 import {
   Tooltip,
   TooltipContent,
@@ -21,13 +20,13 @@ export const Checkpoint = ({
 }: CheckpointProps) => (
   <div
     className={cn(
-      "flex items-center gap-0.5 overflow-hidden text-muted-foreground",
+      // Vendored change: the trailing Separator rule is gone — space and fill, never lines; the checkpoint is a filled row.
+      "flex items-center gap-1 overflow-hidden rounded-lg bg-muted px-2 py-1 text-muted-foreground",
       className
     )}
     {...props}
   >
     {children}
-    <Separator />
   </div>
 );
 

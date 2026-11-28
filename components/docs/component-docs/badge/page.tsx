@@ -19,7 +19,7 @@ export const spec: ComponentDocSpec = {
       description:
         "Three emphasis levels together: a filled chip, a tinted semantic colour, and an unfilled outline. Every variant is flat, with no gradient or shadow. The full eleven-variant set is in Variants below.",
       render: (
-        <div className="w-full max-w-md divide-y divide-border rounded-lg border border-border bg-card">
+        <div className="flex w-full max-w-md flex-col gap-1 rounded-xl bg-muted p-2">
           {[
             ["Eclipse Vault", "Series I · 250 cards", <Badge key="a" variant="success">Available</Badge>],
             ["Origin Pulse", "Series II · 180 cards", <Badge key="b" variant="premium">Featured</Badge>],
@@ -62,7 +62,7 @@ export function StatusChip() {
       id: "variants",
       title: "Variants",
       description:
-        "Eleven variants, all flat. Filled variants (default, secondary, destructive, action, premium, success, warning, info) carry a solid or tinted fill and nothing else — the gradient and shadow they used to wear were removed, because a label with a machined surface reads as a control that does not press. Unfilled variants (outline, ghost, link) carry no fill at all.",
+        "Twelve variants, all small uppercase pills with no border and no shadow. Grey is the default: default, secondary and info are muted fills, and outline is the background fill for a badge that sits on a muted surface. Only a state takes a hue: success is green, warning amber, destructive red, each as a faint tint. The accent is reserved for the solid badge (action, with premium as its alias). Inferred is the only dashed one. Ghost and link carry no fill.",
       label: "Variants",
       render: (
         <StateGrid cols={4}>
@@ -87,7 +87,7 @@ export function StatusChip() {
           <StateCell label="action" note="Interactive / selected">
             <Badge variant="action">Selected</Badge>
           </StateCell>
-          <StateCell label="premium" note="Reward, worth. Lime.">
+          <StateCell label="premium" note="Alias of action">
             <Badge variant="premium">Featured</Badge>
           </StateCell>
           <StateCell label="success">
@@ -98,6 +98,9 @@ export function StatusChip() {
           </StateCell>
           <StateCell label="info">
             <Badge variant="info">New set</Badge>
+          </StateCell>
+          <StateCell label="inferred" note="Dashed means inferred">
+            <Badge variant="inferred">Inferred</Badge>
           </StateCell>
         </StateGrid>
       ),
@@ -110,7 +113,8 @@ export function StatusChip() {
 <Badge variant="premium">Featured</Badge>
 <Badge variant="success">Available</Badge>
 <Badge variant="warning">Low supply</Badge>
-<Badge variant="info">New set</Badge>`,
+<Badge variant="info">New set</Badge>
+<Badge variant="inferred">Inferred</Badge>`,
     },
     {
       kind: "showcase",
@@ -161,7 +165,7 @@ export function StatusChip() {
               items={[
                 {
                   k: "variant",
-                  v: "\"default\" · \"secondary\" · \"destructive\" · \"outline\" · \"ghost\" · \"link\" · \"action\" · \"premium\" · \"success\" · \"warning\" · \"info\". Default: \"default\".",
+                  v: "\"default\" · \"secondary\" · \"destructive\" · \"outline\" · \"ghost\" · \"link\" · \"action\" · \"premium\" · \"success\" · \"warning\" · \"info\" · \"inferred\". Default: \"default\".",
                 },
                 {
                   k: "asChild",

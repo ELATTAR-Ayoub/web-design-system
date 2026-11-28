@@ -238,7 +238,7 @@ export const MicSelectorTrigger = ({
 
   return (
     <PopoverTrigger asChild>
-      <Button variant="outline" {...props} ref={ref}>
+      <Button variant="secondary" {...props} ref={ref}>
         {children}
         <Icon
           className="shrink-0"

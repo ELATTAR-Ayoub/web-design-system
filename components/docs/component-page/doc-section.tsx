@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -62,7 +62,7 @@ export function CollapsibleDocSection({
   const open = override && override.external === external ? override.open : external;
 
   return (
-    <section id={id} className={cn("mb-10", className)}>
+    <section id={id} data-toc={title} className={cn("min-w-0 pt-12", className)}>
       <details
         open={open}
         onToggle={(event) =>
@@ -71,27 +71,27 @@ export function CollapsibleDocSection({
         className="group/section"
         data-slot="doc-section"
       >
+        {/* A filled bar, not a rule: the reading system's `details.more`. */}
         <summary
           className={cn(
-            "flex cursor-pointer list-none items-start gap-3 rounded-lg py-2 outline-none select-none",
+            "flex cursor-pointer list-none items-start justify-between gap-4 rounded-xl bg-muted px-4.5 py-3.5 outline-none select-none",
+            "transition-colors duration-fast ease-enter hover:bg-accent",
             "[&::-webkit-details-marker]:hidden",
-            "focus-visible:ring-3 focus-visible:ring-ring/50",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           )}
         >
-          <Icon
-            icon={ChevronRight}
-            size="sm"
-            tone="muted"
-            className="mt-1.5 shrink-0 transition-transform duration-fast ease-enter group-open/section:rotate-90"
-          />
-          <span className="min-w-0">
-            <h2 className="type-h3 text-foreground">{title}</h2>
-            {description && (
-              <p className="type-small mt-2 max-w-2xl text-muted-foreground">{description}</p>
-            )}
+          <span className="flex min-w-0 flex-col gap-1">
+            <h2 className="type-h4 text-foreground">{title}</h2>
+            {description && <p className="type-small text-muted-foreground">{description}</p>}
           </span>
+          <Icon
+            icon={ChevronDown}
+            size="md"
+            tone="muted"
+            className="mt-1.5 shrink-0 transition-transform duration-normal ease-enter group-open/section:rotate-180"
+          />
         </summary>
-        <div className="mt-4 pl-7">{children}</div>
+        <div className="min-w-0 pt-6">{children}</div>
       </details>
     </section>
   );
@@ -110,11 +110,10 @@ export function ExpandAllToggle() {
   return (
     <Button
       type="button"
-      variant="ghost"
+      variant="secondary"
       size="sm"
       onClick={() => writeSectionsPreference(next)}
       aria-pressed={value === "open"}
-      className="border-border hover:border-input"
     >
       {value === "open" ? "Collapse all" : "Expand all"}
     </Button>

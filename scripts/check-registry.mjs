@@ -119,11 +119,14 @@ const tokensCss = read("styles/tokens.css");
 for (const role of contractRoles) {
   for (const prop of [`--text-${role}`, `--leading-${role}`]) {
     const declared = (tokensCss.match(new RegExp(`${prop}\\s*:`, "g")) ?? []).length;
-    if (declared < 3) fail("typography", `${prop} is declared ${declared} time(s) in styles/tokens.css — every role needs a phone, tablet and desktop step`);
+    // The reading system's scale does not change with the viewport: one value
+    // per role, at every width, so a role reads the same on a phone and a
+    // desktop and 12px stays the floor everywhere.
+    if (declared !== 1) fail("typography", `${prop} is declared ${declared} time(s) in styles/tokens.css — every role has exactly one step, at every width`);
   }
 }
 if (typesetCss.includes("@media")) {
-  fail("typography", "styles/typeset.css declares a media query — the responsive steps belong to the tokens");
+  fail("typography", "styles/typeset.css declares a media query — the type scale is one step per role, at every width");
 }
 
 /* ── The agent barrel ── */

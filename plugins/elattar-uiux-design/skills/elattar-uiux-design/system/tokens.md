@@ -9,34 +9,52 @@
 | Nothing is hardcoded | No hex, no `rgba()`, no `text-[13px]`, `tracking-[0.1em]`, `rounded-[14px]`, `duration-[220ms]`. Colour, type, radius, spacing and motion come from tokens. The only exception is the token files themselves. Enforced by `tokens`. |
 | One vocabulary, and it is shadcn's | Page `--background`, container `--card`, fill `--muted`, hover surface `--accent`, text `--foreground` / `--muted-foreground`, hairlines `--border` / `--input`. Never invent a parallel name for a value that has one. |
 
+## The look: the reading system
+
+Geist, the shadcn neutral scale, one accent, three signal hues and an ink instrument surface. Per-component class recipes: the project's `docs/reading-system.md`. Eight principles shape every part:
+
+1. **Space and fill, never lines.** No separator, `hr`, row rule or bordered card, callout, code block or table. Groups are gaps plus filled surfaces (`bg-muted`, `bg-background` on `bg-muted`). A line survives only as the focus ring, the dashed inferred mark and the 1.5px selection ring (`ring-[1.5px]`).
+2. **Grey first, colour for signal.** Green = done or better, amber = alert, red = harm. No other hue: no info hue, no value hue, no brand gradient.
+3. **The accent is `action`.** Every accent mark goes through it; never `bg-foreground` or `bg-primary` for an accent mark.
+4. **Dashed means inferred.** `mark-inferred` is the only dashed mark.
+5. **12px is the floor.**
+6. **No mono.** Geist for every label, number and caption, tabular figures; `type-code` only for code samples.
+7. **Slow, smooth motion.** No overshoot, squash, press-shrink, glow or shimmer on surfaces.
+8. **Every grey is readable.** Text is `text-foreground` or `text-muted-foreground`; `subtle-foreground` is graphics only.
+
 ## Colour roles
 
 | Group | Tokens | Use |
 |---|---|---|
-| Neutral | `--background` `--card` `--muted` `--accent` `--foreground` `--muted-foreground` | surfaces and text |
-| Action ×3 + ink | `--color-action-bright` `-action` (fill) `-action-dark` `-action-ink` | interaction: buttons, selection, active nav, focus |
-| Value ×3 + ink | `--color-value-bright` `-value` `-value-dark` `-value-ink` | worth: balances, rewards, rankings, premium |
-| State ×4 + ink | `--color-success` `--color-warning` `--color-info` `--destructive`, each with `-ink` | status |
+| Surfaces | `--background` `--card` `--popover` `--muted` `--accent` (hover fill) `--secondary` (= muted) | the page, panels, fills |
+| Text | `--foreground` `--muted-foreground` | every word |
+| Graphics only | `--subtle-foreground` | markers, bullets, dashed marks; never text |
+| The accent | `--action` `--action-foreground` `--action-ink`; `primary` and `agent` alias it | the primary button, selection, active marks, meters, checked controls |
+| Lines (rare) | `--border` `--input` `--ring` | the focus ring, a checkbox's off hairline |
+| States ×3 + ink | `--destructive` `--success` `--warning`, each with `-ink` | status |
+| Charts | `--chart-1` `--chart-2` `--chart-3` (three greys by weight) `--chart-track` | series and the empty part |
+| Ink (always dark) | `--ink-bg` `--ink-surface` `--ink-raised` `--ink-fg` `--ink-muted` `--ink-faint` `--ink-signal` `--ink-success` `--ink-warning` | tooltips, code, instrument figures |
 
-- **Ramps are named for their role, never their hue.** Write `bg-action`, never `bg-blue-*`; a rebrand then changes no component. Stock `blue-*`, `lime-*`, `purple-*` and every Tailwind hue scale are rejected.
-- **Action acts, value pays.** Never swap them.
-- **Only `-ink` carries text, and it differs per theme.** `text-action-ink`, `text-value-ink`, `text-success-ink`, `text-warning-ink`, `text-info-ink`, `text-destructive-ink`. Never `text-action-bright`, `text-destructive` or any raw ramp end as text: legible on one theme, invisible on the other. The mid shade fills a button and takes `text-primary-foreground`.
-- **A mark with no foreground of its own** (progress fill, slider range, tab rule, chart line) is on the same contract as text: use the `-ink` end, judged against its surface (3:1 minimum).
-- **Money out is never red.** Red means error. A purchase or withdrawal is plain text with a sign and an outgoing arrow; money in takes the value ramp. A metric moving the wrong way is plain text too; red is only for a reading outside its band.
-- **Glow is rationed.** `glow-action` for selected and primary CTA, `glow-value` for celebrated tiers and reward moments. Navigation never glows.
-- **Light and dark are both complete**: every token, shadow and textured effect. Test both; dark is the default theme.
+- **One accent, named for its role.** `bg-action text-action-foreground` for a fill with its own label; `bg-action-ink` / `text-action-ink` for a bare mark or glyph. Re-accenting is three lines per theme block (`--action`, `--action-foreground`, `--action-ink`). Every Tailwind hue scale is rejected.
+- **Only `-ink` carries text.** `text-success-ink`, `text-warning-ink`, `text-destructive-ink`, `text-action-ink`. Each `-ink` is the hue mixed 72% (amber 62%) toward the foreground. Never `text-destructive` or `color: var(--warning)`. Fills and tints keep the raw hue: `bg-success/14`, `bg-destructive/8`.
+- **A mark with no foreground of its own** (progress fill, slider range, tab rule) is judged against its track like text (3:1 minimum).
+- **Charts are three greys and a track.** Signal hues only for harm and better. A fourth series is a different chart, never a fourth hue.
+- **Money out is never red.** Red means harm. A purchase or withdrawal is plain text with a sign and an outgoing arrow; money in may take `text-success-ink`. A metric moving the wrong way is plain text too; red is only for a reading outside its band.
+- **Light and dark are both complete** and follow the system setting (`.dark` on `<html>`). Test both. No component carries a `dark:` variant.
 - **Never convey state by colour alone**: pair with a shape, icon or text.
+- **Removed, never to return:** the value ramp, `info`, `chart-4/5`, `action-bright/dark`, `glass-*`, `bloom-*`, `foil-*`, `sheen-*`, `glow-*`, `ramp-chip`, `aurora-*`, starfield, page glow. The `tokens` check's `retired-look` rule fails on any of them.
 
-## Type: 19 roles, two faces, two breakpoints
+## Type: 21 roles, two faces, one size each
 
-Inter sets every word; Geist Mono sets code, identifiers and figures. No third face. Every role is responsive: phone below 768, tablet 768 to 1023, desktop 1024 and up. A role owns shape only (family, size, line height, weight, tracking); colour, case and opacity belong to the component. Never hand-roll a size.
+Geist sets every word and number; Geist Serif sets the page title only; monospace is for code samples only. The scale does not change with the viewport. A role owns shape (family, size, line height, weight, tracking, and for `type-label` its uppercase); colour and opacity belong to the component. Never hand-roll a size, and never write `uppercase`: use `type-label`.
 
 | Group | Roles (`.type-*`) | Face |
 |---|---|---|
-| Headings | `display` `h1` `h2` `h3` `h4` `h5` | Inter |
-| Text | `lead` `body` `small` `nav` `badge` `cta` | Inter |
-| Code | `code` `identifier` | Geist Mono |
-| Figures | `number-sm` `number-base` `number-md` `number-lg` `number-xl` | Geist Mono |
+| Page title | `title` (48/52, 400, once per page) | Geist Serif |
+| Headings | `display` `h1` `h2` `h3` (the takeaway) `h4` `h5` (Large 18) | Geist |
+| Text | `lead` `body` (16/28) `small` (14/400) `nav` (14/500) `cta` (14/600) `xsmall` (12, the floor) `label` (12/500 uppercase 0.05em) | Geist |
+| Ids and code | `identifier` (Geist, tracked, tabular) · `code` (monospace) | |
+| Figures | `number-sm` `number-base` `number-md` `number-lg` `number-xl` | Geist, tabular |
 
 Each role is also a `--text-*` / `--leading-*` token pair (`text-body`, `leading-body`) for a class string.
 
@@ -44,26 +62,24 @@ Each role is also a `--text-*` / `--leading-*` token pair (`text-body`, `leading
 
 | Scale | Ladder | Rule |
 |---|---|---|
-| Spacing | 8-point: 4, 8, 12, 16, 24, 32, 40, 48, 64, 80 | Layout gaps must be on it. Half-steps (2, 6, 10, 14) are legal inside one component only. Anything under 2px is a mistake. Stacked type declares its own `gap-*`; never rely on line height. |
-| Radius | controls `rounded-pill`; containers `lg` 12 cards, `xl` 16 dialogs, `2xl` 20, `3xl` 24; `4xl` 32 only for a full-width slab on a narrow column | Textarea takes `lg`. A pill needs 16px horizontal clearance. Two container radii side by side is drift. |
-| Ambient shadow | `shadow-e1` to `shadow-e4` | how far a surface floats |
-| Machine shadow | `shadow-btn` `-btn-primary` `-btn-value` `-btn-down`, `-key`, `-pressed`, `-chip` | whether it can be pressed. Operated controls stand proud; fields you type in are recessed. |
+| Spacing | 4px base: 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96 | Space grows with the level of the group: 96 between sections, 20 between paragraphs, 8 inside a group. Half-steps (2, 3, 6, 7, 10, 14, 18) are legal inside one component only. Anything under 2px is a mistake. Stacked type declares its own `gap-*`. |
+| Layout | rail 240 · reading column 44rem · rail 240 · header 56 | one reading column, about 70 characters a line |
+| Radius | `sm` 6 · `md` 8 · `lg` 10 · `xl` 14 · `2xl` 18 · `full` | small parts sm; icon buttons, menu items md; inputs, rows, tiles lg; cards, callouts, popovers, code xl; figures, dialogs, nodes 2xl; buttons, badges, segmented controls, avatars full. `rounded-pill` is gone. |
+| Shadow | `shadow-sm` · `shadow-lg` — the only two | sm: a thumb or a node off its fill. lg: popover, tooltip, menu, dialog, toast, ink figure. Most surfaces have none; buttons, badges and inputs are flat. |
 | Safe area | `pt-safe` … `p-safe` | only on something touching the display edge; never stacked with a `p-*` on one element |
 
 ## Motion scale
 
-Names and roles only; values live in the token CSS. Content bounces; controls click: springy motion for things that appear or reward, machine motion for things you operate, never mixed. Continuity rules, `motionPhases` and the stay-mounted recipe: [motion.md](motion.md).
+Names and roles only; values live in the token CSS. Continuity rules, `motionPhases` and the stay-mounted recipe: [motion.md](motion.md).
 
 | Duration | Role | Easing | Role |
 |---|---|---|---|
-| `tick` | press feedback | `--ease-emphasized` | THE curve: overshoot then settle |
-| `fast` | small state change | `--ease-enter` | things that arrive |
-| `normal` | default transition | `--ease-move` | things that loop |
-| `slow` | larger moves | `--ease-out-flex` | long travel that must not overshoot |
-| `overlay-enter`, `open` | overlays and disclosure | | |
-| `bloom` | atmospheric light, never controls | | |
+| `fast` | hover colour | `ease-enter` | everything that arrives or changes: the one ease-out |
+| `normal` | state change: open, select, toggle | `ease-move` | travel and loops |
+| `slow` | data change, a travelling thumb | | |
+| `display` | an entrance, the first paint of a figure | | |
 
-Only the live indicator and the cosmic bloom animate forever. Honour `prefers-reduced-motion`; no information may exist only in an animation; never flash.
+`--duration-tick` staggers list rows. No overshoot anywhere: every spring has bounce 0, and `press` is a transition that never shrinks. Only signals loop (live dot, spinner, caret, skeleton, a changed node's ring, flow along a wire). Honour `prefers-reduced-motion`; no information may exist only in an animation; never flash.
 
 ## Product meaning lives outside `ui/`
 

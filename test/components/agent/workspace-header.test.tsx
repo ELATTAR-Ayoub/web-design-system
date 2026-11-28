@@ -26,6 +26,8 @@ const settings: WorkspaceSettingsProps = {
 
 beforeEach(() => {
   document.documentElement.style.setProperty("--duration-fast", "150ms");
+  // The orb's exit waits on anim-exit's own step.
+  document.documentElement.style.setProperty("--duration-normal", "300ms");
 });
 afterEach(() => vi.restoreAllMocks());
 
@@ -108,7 +110,7 @@ describe("WorkspaceHeader", () => {
       await new Promise((r) => setTimeout(r, 400));
     });
     expect(document.querySelector('[data-slot="workspace-header-voice"]')).toBeNull();
-    expect(durationMs("fast")).toBeGreaterThanOrEqual(0);
+    expect(durationMs("normal")).toBeGreaterThan(0);
   });
 
   it("the gear opens the settings sheet", async () => {

@@ -237,15 +237,16 @@ describe("SparkField loop", () => {
     act(() => cb(t));
   };
 
-  it("makes the glow larger on the next frame after bump()", () => {
+  it("never draws a glow, before or after bump()", () => {
     const ref = React.createRef<SparkFieldHandle>();
     render(<SparkField active ref={ref} />);
     const t0 = performance.now();
     runFrame(t0 + 16);
-    const before = ctx.shadowBlur;
+    expect(ctx.shadowBlur).toBe(0);
     act(() => ref.current?.bump());
     runFrame(t0 + 32);
-    expect(ctx.shadowBlur).toBeGreaterThan(before);
+    expect(ctx.shadowBlur).toBe(0);
+    expect(ctx.arcsPerFrame.at(-1)).toBeGreaterThan(0);
   });
 
   it("cancels the frame and disconnects the observer when it deactivates", () => {

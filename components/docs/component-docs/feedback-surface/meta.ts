@@ -3,7 +3,7 @@ import type { ComponentDocMeta } from "@/lib/ds/docs/types";
 export const meta: ComponentDocMeta = {
   name: "feedback-surface",
   description:
-    "The two-layer iridescent bloom class applied to a toast or alert host — screened as light on dark surfaces, painted straight and masked to the corner on light ones — with a drifting sparkle overlay layered on top.",
+    "The filled callout every alert, notice and toast is built on: `rounded-xl bg-muted`, an icon column and a body, never a border. Tone shows on the icon, with an optional faint tint for harm.",
   dependencies: [],
   exports: [],
   sourcePath: null,

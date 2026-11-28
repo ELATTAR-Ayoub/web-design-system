@@ -36,7 +36,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       )}
       toastOptions={{
         // pointer-events-auto: an open modal sets pointer-events:none on body; keep toast actions pressable.
-        classNames: { toast: "cn-toast bloom-cosmic pointer-events-auto" },
+        classNames: { toast: "cn-toast pointer-events-auto" },
       }}
       {...props}
     />

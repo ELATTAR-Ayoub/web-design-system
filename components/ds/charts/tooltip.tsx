@@ -14,9 +14,10 @@ import {
 import { Icon } from "@/components/ui/icon";
 
 import { PLOT, SPORT_CONFIG, SPORT_DAYS } from "./data";
+import { ChartFigure } from "./source";
 
-const TOOLTIP_BAR_RADIUS_TOKEN = "--radius-sm";
-const SSR_TOOLTIP_BAR_RADIUS = 6;
+const TOOLTIP_BAR_RADIUS_TOKEN = "--radius-md";
+const SSR_TOOLTIP_BAR_RADIUS = 8;
 
 function readTooltipRadiusPx(token: string, fallback: number): number {
   const raw = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
@@ -54,14 +55,16 @@ export function TooltipDefault() {
   const motion = useChartMotion();
   const radius = useStackRadii();
   return (
-    <ChartContainer config={SPORT_CONFIG} className={PLOT}>
-      <BarChart accessibilityLayer data={SPORT_DAYS}>
-        <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
-        <ChartTooltip content={<ChartTooltipContent />} cursor={false} defaultIndex={1} {...motion} />
-        <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
-        <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
-      </BarChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={SPORT_CONFIG} className={PLOT}>
+        <BarChart accessibilityLayer data={SPORT_DAYS}>
+          <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
+          <ChartTooltip content={<ChartTooltipContent />} cursor={false} defaultIndex={1} {...motion} />
+          <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
+          <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
+        </BarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -69,19 +72,21 @@ export function TooltipIndicatorLine() {
   const motion = useChartMotion();
   const radius = useStackRadii();
   return (
-    <ChartContainer config={SPORT_CONFIG} className={PLOT}>
-      <BarChart accessibilityLayer data={SPORT_DAYS}>
-        <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
-        <ChartTooltip
-          content={<ChartTooltipContent indicator="line" />}
-          cursor={false}
-          defaultIndex={1}
-          {...motion}
-        />
-        <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
-        <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
-      </BarChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={SPORT_CONFIG} className={PLOT}>
+        <BarChart accessibilityLayer data={SPORT_DAYS}>
+          <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
+          <ChartTooltip
+            content={<ChartTooltipContent indicator="line" />}
+            cursor={false}
+            defaultIndex={1}
+            {...motion}
+          />
+          <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
+          <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
+        </BarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -89,19 +94,21 @@ export function TooltipIndicatorNone() {
   const motion = useChartMotion();
   const radius = useStackRadii();
   return (
-    <ChartContainer config={SPORT_CONFIG} className={PLOT}>
-      <BarChart accessibilityLayer data={SPORT_DAYS}>
-        <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
-        <ChartTooltip
-          content={<ChartTooltipContent hideIndicator />}
-          cursor={false}
-          defaultIndex={1}
-          {...motion}
-        />
-        <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
-        <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
-      </BarChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={SPORT_CONFIG} className={PLOT}>
+        <BarChart accessibilityLayer data={SPORT_DAYS}>
+          <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
+          <ChartTooltip
+            content={<ChartTooltipContent hideIndicator />}
+            cursor={false}
+            defaultIndex={1}
+            {...motion}
+          />
+          <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
+          <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
+        </BarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -114,19 +121,21 @@ export function TooltipLabelCustom() {
   const motion = useChartMotion();
   const radius = useStackRadii();
   return (
-    <ChartContainer config={SPORT_ACTIVITIES_CONFIG} className={PLOT}>
-      <BarChart accessibilityLayer data={SPORT_DAYS}>
-        <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
-        <ChartTooltip
-          content={<ChartTooltipContent labelKey="activities" indicator="line" />}
-          cursor={false}
-          defaultIndex={1}
-          {...motion}
-        />
-        <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
-        <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
-      </BarChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={SPORT_ACTIVITIES_CONFIG} className={PLOT}>
+        <BarChart accessibilityLayer data={SPORT_DAYS}>
+          <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
+          <ChartTooltip
+            content={<ChartTooltipContent labelKey="activities" indicator="line" />}
+            cursor={false}
+            defaultIndex={1}
+            {...motion}
+          />
+          <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
+          <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
+        </BarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -134,29 +143,31 @@ export function TooltipLabelFormatter() {
   const motion = useChartMotion();
   const radius = useStackRadii();
   return (
-    <ChartContainer config={SPORT_CONFIG} className={PLOT}>
-      <BarChart accessibilityLayer data={SPORT_DAYS}>
-        <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
-        <ChartTooltip
-          content={
-            <ChartTooltipContent
-              labelFormatter={(value) =>
-                new Date(value as string).toLocaleDateString("en-US", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })
-              }
-            />
-          }
-          cursor={false}
-          defaultIndex={1}
-          {...motion}
-        />
-        <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
-        <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
-      </BarChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={SPORT_CONFIG} className={PLOT}>
+        <BarChart accessibilityLayer data={SPORT_DAYS}>
+          <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
+          <ChartTooltip
+            content={
+              <ChartTooltipContent
+                labelFormatter={(value) =>
+                  new Date(value as string).toLocaleDateString("en-US", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })
+                }
+              />
+            }
+            cursor={false}
+            defaultIndex={1}
+            {...motion}
+          />
+          <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
+          <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
+        </BarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -164,19 +175,21 @@ export function TooltipLabelNone() {
   const motion = useChartMotion();
   const radius = useStackRadii();
   return (
-    <ChartContainer config={SPORT_CONFIG} className={PLOT}>
-      <BarChart accessibilityLayer data={SPORT_DAYS}>
-        <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
-        <ChartTooltip
-          content={<ChartTooltipContent hideIndicator hideLabel />}
-          cursor={false}
-          defaultIndex={1}
-          {...motion}
-        />
-        <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
-        <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
-      </BarChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={SPORT_CONFIG} className={PLOT}>
+        <BarChart accessibilityLayer data={SPORT_DAYS}>
+          <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
+          <ChartTooltip
+            content={<ChartTooltipContent hideIndicator hideLabel />}
+            cursor={false}
+            defaultIndex={1}
+            {...motion}
+          />
+          <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
+          <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
+        </BarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -184,32 +197,34 @@ export function TooltipFormatter() {
   const motion = useChartMotion();
   const radius = useStackRadii();
   return (
-    <ChartContainer config={SPORT_CONFIG} className={PLOT}>
-      <BarChart accessibilityLayer data={SPORT_DAYS}>
-        <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
-        <ChartTooltip
-          content={
-            <ChartTooltipContent
-              hideLabel
-              formatter={(value, name) => (
-                <div className="flex min-w-32 items-center type-small text-muted-foreground">
-                  {SPORT_CONFIG[name as keyof typeof SPORT_CONFIG]?.label ?? name}
-                  <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-foreground">
-                    {value}
-                    <span className="type-small text-muted-foreground">kcal</span>
+    <ChartFigure>
+      <ChartContainer config={SPORT_CONFIG} className={PLOT}>
+        <BarChart accessibilityLayer data={SPORT_DAYS}>
+          <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
+          <ChartTooltip
+            content={
+              <ChartTooltipContent
+                hideLabel
+                formatter={(value, name) => (
+                  <div className="flex min-w-32 items-center type-small text-ink-muted">
+                    {SPORT_CONFIG[name as keyof typeof SPORT_CONFIG]?.label ?? name}
+                    <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-ink-foreground">
+                      {value}
+                      <span className="type-small text-ink-muted">kcal</span>
+                    </div>
                   </div>
-                </div>
-              )}
-            />
-          }
-          cursor={false}
-          defaultIndex={1}
-          {...motion}
-        />
-        <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
-        <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
-      </BarChart>
-    </ChartContainer>
+                )}
+              />
+            }
+            cursor={false}
+            defaultIndex={1}
+            {...motion}
+          />
+          <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
+          <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
+        </BarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -222,14 +237,16 @@ export function TooltipIcons() {
   const motion = useChartMotion();
   const radius = useStackRadii();
   return (
-    <ChartContainer config={SPORT_ICONS_CONFIG} className={PLOT}>
-      <BarChart accessibilityLayer data={SPORT_DAYS}>
-        <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
-        <ChartTooltip content={<ChartTooltipContent hideLabel />} cursor={false} defaultIndex={1} {...motion} />
-        <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
-        <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
-      </BarChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={SPORT_ICONS_CONFIG} className={PLOT}>
+        <BarChart accessibilityLayer data={SPORT_DAYS}>
+          <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
+          <ChartTooltip content={<ChartTooltipContent hideLabel />} cursor={false} defaultIndex={1} {...motion} />
+          <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
+          <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
+        </BarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -244,45 +261,47 @@ export function TooltipAdvanced() {
   const motion = useChartMotion();
   const radius = useStackRadii();
   return (
-    <ChartContainer config={SPORT_CONFIG} className={PLOT}>
-      <BarChart accessibilityLayer data={SPORT_DAYS}>
-        <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
-        <ChartTooltip
-          content={
-            <ChartTooltipContent
-              hideLabel
-              className="w-44"
-              formatter={(value, name, item, index) => (
-                <>
-                  <div
-                    className="h-2.5 w-2.5 shrink-0 rounded-sm"
-                    style={{ backgroundColor: SPORT_ADVANCED_FILL[name as SportSeries] }}
-                  />
-                  {SPORT_CONFIG[name as keyof typeof SPORT_CONFIG]?.label ?? name}
-                  <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-foreground">
-                    {value}
-                    <span className="type-small text-muted-foreground">kcal</span>
-                  </div>
-                  {index === 1 && (
-                    <div className="mt-1.5 flex basis-full items-center border-t pt-1.5 type-nav text-foreground">
-                      Total
-                      <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-foreground">
-                        {item.payload.running + item.payload.swimming}
-                        <span className="type-small text-muted-foreground">kcal</span>
-                      </div>
+    <ChartFigure>
+      <ChartContainer config={SPORT_CONFIG} className={PLOT}>
+        <BarChart accessibilityLayer data={SPORT_DAYS}>
+          <XAxis dataKey="date" tickLine={false} tickMargin={10} axisLine={false} tickFormatter={tooltipDateTick} />
+          <ChartTooltip
+            content={
+              <ChartTooltipContent
+                hideLabel
+                className="w-44"
+                formatter={(value, name, item, index) => (
+                  <>
+                    <div
+                      className="h-2.5 w-2.5 shrink-0 rounded-sm"
+                      style={{ backgroundColor: SPORT_ADVANCED_FILL[name as SportSeries] }}
+                    />
+                    {SPORT_CONFIG[name as keyof typeof SPORT_CONFIG]?.label ?? name}
+                    <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-ink-foreground">
+                      {value}
+                      <span className="type-small text-ink-muted">kcal</span>
                     </div>
-                  )}
-                </>
-              )}
-            />
-          }
-          cursor={false}
-          defaultIndex={1}
-          {...motion}
-        />
-        <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
-        <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
-      </BarChart>
-    </ChartContainer>
+                    {index === 1 && (
+                      <div className="mt-2 flex basis-full items-center type-nav text-ink-foreground">
+                        Total
+                        <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-ink-foreground">
+                          {item.payload.running + item.payload.swimming}
+                          <span className="type-small text-ink-muted">kcal</span>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+              />
+            }
+            cursor={false}
+            defaultIndex={1}
+            {...motion}
+          />
+          <Bar dataKey="running" stackId="a" fill="var(--color-chart-1)" radius={radius.bottom} {...motion} />
+          <Bar dataKey="swimming" stackId="a" fill="var(--color-chart-2)" radius={radius.top} {...motion} />
+        </BarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }

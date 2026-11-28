@@ -110,10 +110,10 @@ function CopyButton({ code, copy = defaultCopy }: { code: string; copy?: CopyFn 
     <Button
       type="button"
       variant="ghost"
-      size="icon-xs"
+      size="xs"
       onClick={onCopy}
       aria-label={copied ? "Copied" : "Copy code"}
-      className="shrink-0"
+      className="type-xsmall h-7 min-h-7 shrink-0 gap-1.5 bg-ink-raised px-3 text-ink-foreground hover:bg-ink-raised hover:text-ink-foreground hover:brightness-125"
     >
       <IconSwap
         active={copied ? "copied" : "idle"}
@@ -122,10 +122,13 @@ function CopyButton({ code, copy = defaultCopy }: { code: string; copy?: CopyFn 
           copied: <Icon icon={CheckIcon} size="xs" tone="inherit" />,
         }}
       />
+      {copied ? "Copied" : "Copy"}
     </Button>
   );
 }
 
+/** A code sample: an ink instrument in both themes, greys only, the copy
+ *  button floating at its top right. No border, no header rule. */
 export function CodeBlock({
   code,
   language,
@@ -139,44 +142,31 @@ export function CodeBlock({
 }) {
   const normalized = language ? LANGUAGE_ALIASES[language.toLowerCase()] : undefined;
 
-  if (!normalized) {
-    return (
-      <div className={cn("group relative bg-muted", className)}>
-        <pre className="scrollbar-thin overflow-x-auto p-3 pr-10">
-          <code className="type-code text-foreground">{code}</code>
-        </pre>
-        <div className="absolute top-2 right-2">
-          <CopyButton code={code} copy={copy} />
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className={cn("overflow-hidden bg-muted", className)}>
-      <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
-        <span className="type-small text-muted-foreground">{normalized}</span>
+    <div
+      data-language={normalized}
+      className={cn("group relative min-w-0 rounded-xl bg-ink text-ink-foreground", className)}
+    >
+      {normalized ? (
+        /* `useInlineStyles={false}`: a token carries only its Prism class, so
+           its colour comes from `.code-highlight` in `styles/utilities.css`,
+           the greys on ink, in both themes. */
+        <SyntaxHighlighter
+          language={normalized}
+          useInlineStyles={false}
+          className="code-highlight scrollbar-thin type-code m-0 overflow-x-auto p-5 pr-24"
+          codeTagProps={{ className: "type-code" }}
+        >
+          {code}
+        </SyntaxHighlighter>
+      ) : (
+        <pre className="scrollbar-thin m-0 overflow-x-auto p-5 pr-24">
+          <code className="type-code text-ink-foreground">{code}</code>
+        </pre>
+      )}
+      <div className="absolute top-3 right-3">
         <CopyButton code={code} copy={copy} />
       </div>
-      {/*
-        `useInlineStyles={false}` is the whole fix: Prism (via
-        react-syntax-highlighter) normally paints each token with an inline
-        `style` attribute drawn from the theme object passed as `style` — which
-        is how `vscDarkPlus` got in here and why it stayed dark-only regardless
-        of `.dark` on the page. With inline styles off, a token instead carries
-        its Prism class (`.token.keyword`, `.token.string`, …) and nothing
-        else, so the colour comes from `.code-highlight` in
-        `styles/utilities.css` — one CSS rule, both themes, instead of a JS
-        object holding a single palette. No `style` prop is passed: the
-        default is `{}`, and with inline styles off it is never read. */}
-      <SyntaxHighlighter
-        language={normalized}
-        useInlineStyles={false}
-        className="code-highlight scrollbar-thin type-code overflow-x-auto"
-        codeTagProps={{ className: "type-code" }}
-      >
-        {code}
-      </SyntaxHighlighter>
     </div>
   );
 }

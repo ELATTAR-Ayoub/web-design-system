@@ -42,7 +42,7 @@ export function PaymentMethodSpecimen() {
           <Label
             key={m.value}
             htmlFor={\`pm-\${m.value}\`}
-            className="has-[[data-state=checked]]:border-action/50 has-[[data-state=checked]]:bg-action/12"
+            className="has-[[data-state=checked]]:ring-[1.5px] has-[[data-state=checked]]:ring-action-ink"
           >
             <RadioGroupItem value={m.value} id={\`pm-\${m.value}\`} />
             <span>{m.title}</span>
@@ -102,7 +102,7 @@ export function PlanChoice() {
               <Label
                 key={value}
                 htmlFor={`w-${value}`}
-                className="flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-card p-4 transition-colors duration-fast has-[[data-state=checked]]:border-action/50 has-[[data-state=checked]]:bg-action/12 hover:border-input"
+                className="flex cursor-pointer items-start gap-3 rounded-lg bg-muted p-4 transition-colors duration-fast has-[[data-state=checked]]:ring-[1.5px] has-[[data-state=checked]]:ring-action-ink hover:bg-accent"
               >
                 <RadioGroupItem value={value} id={`w-${value}`} className="mt-0.5" />
                 <span className="min-w-0 flex-1">
@@ -114,17 +114,17 @@ export function PlanChoice() {
             ))}
           </RadioGroup>
           <p className="type-small mt-5 text-muted-foreground">
-            The whole card is the target, not just the 20px circle. Selected takes a blue
-            border plus the blue tint — the same has-[[data-state=checked]]: pattern
-            Checkbox&rsquo;s bulk header uses, applied to the wrapper rather than the
-            control.
+            The whole card is the target, not just the 20px circle. Selected takes a 1.5px
+            ring in the accent, the one line a selection may own, through the same
+            has-[[data-state=checked]]: pattern, applied to the wrapper rather than
+            the control.
           </p>
         </Panel>
       ),
       source: `<RadioGroup defaultValue="usdc">
   <Label
     htmlFor="usdc"
-    className="has-[[data-state=checked]]:border-action/50 has-[[data-state=checked]]:bg-action/12"
+    className="has-[[data-state=checked]]:ring-[1.5px] has-[[data-state=checked]]:ring-action-ink"
   >
     <RadioGroupItem value="usdc" id="usdc" />
     <span>USDC</span>

@@ -45,7 +45,7 @@ function Command({
       ref={ref}
       data-slot="command"
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-2 text-popover-foreground",
+        "flex size-full flex-col overflow-hidden rounded-xl bg-popover p-2 text-popover-foreground",
         className
       )}
       {...props}
@@ -74,7 +74,7 @@ function CommandDialog({
       </DialogHeader>
       <DialogContent
         className={cn(
-          "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
+          "top-1/3 translate-y-0 overflow-hidden rounded-2xl p-0",
           className
         )}
         showCloseButton={showCloseButton}
@@ -92,17 +92,17 @@ function CommandInput({
   return (
     <div data-slot="command-input-wrapper" className="p-2 pb-0">
       {/* The input owns data-slot, so the group's own focus selector never matches. */}
-      <InputGroup className="h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2! has-[[data-slot=command-input]:focus-visible]:border-ring has-[[data-slot=command-input]:focus-visible]:ring-3 has-[[data-slot=command-input]:focus-visible]:ring-ring/50">
+      <InputGroup className="min-h-10 rounded-lg *:data-[slot=input-group-addon]:pl-3">
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
-            "w-full type-body outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+            "w-full type-small disabled:cursor-not-allowed disabled:opacity-40",
             className
           )}
           {...props}
         />
         <InputGroupAddon>
-          <Icon icon={SearchIcon} className="size-4 shrink-0 opacity-50" />
+          <Icon icon={SearchIcon} className="size-4 shrink-0 text-muted-foreground" />
         </InputGroupAddon>
       </InputGroup>
     </div>
@@ -132,7 +132,7 @@ function CommandEmpty({
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn("py-6 text-center type-small", className)}
+      className={cn("py-6 text-center type-small text-muted-foreground", className)}
       {...props}
     />
   )
@@ -146,7 +146,7 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "overflow-hidden p-2 text-foreground **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-2 **:[[cmdk-group-heading]]:type-nav **:[[cmdk-group-heading]]:text-muted-foreground",
+        "overflow-hidden p-2 text-foreground **:[[cmdk-group-heading]]:px-2.5 **:[[cmdk-group-heading]]:pt-1 **:[[cmdk-group-heading]]:pb-2 **:[[cmdk-group-heading]]:type-xsmall **:[[cmdk-group-heading]]:text-muted-foreground",
         className
       )}
       {...props}
@@ -161,7 +161,7 @@ function CommandSeparator({
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
-      className={cn("-mx-2 h-px bg-border", className)}
+      className={cn("pt-2", className)}
       {...props}
     />
   )
@@ -181,13 +181,13 @@ function CommandItem({
       data-slot="command-item"
       disabled={disabled}
       className={cn(
-        "group/command-item relative flex min-h-(--size-target-min) cursor-default items-center gap-2 rounded-md px-3 py-2 type-nav outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-muted data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
+        "group/command-item relative flex min-h-(--size-target-min) cursor-default items-center gap-2 rounded-md px-2.5 py-1.75 type-small text-muted-foreground outline-hidden select-none transition-colors duration-fast ease-enter data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-40 data-selected:bg-accent data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
         className
       )}
       {...props}
     >
       {children}
-      <Icon icon={CheckIcon} className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <Icon icon={CheckIcon} className="ml-auto text-action-ink opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
     </CommandPrimitive.Item>
   )
 
@@ -213,7 +213,7 @@ function CommandShortcut({
     <span
       data-slot="command-shortcut"
       className={cn(
-        "ml-auto type-small text-muted-foreground group-data-selected/command-item:text-foreground",
+        "ml-auto type-xsmall text-muted-foreground",
         className
       )}
       {...props}

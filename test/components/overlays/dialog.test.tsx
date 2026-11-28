@@ -436,8 +436,9 @@ describe("AlertDialog", () => {
     const header = dialog.querySelector('[data-slot="alert-dialog-header"]')!;
     const footer = dialog.querySelector('[data-slot="alert-dialog-footer"]')!;
     expect(header.getAttribute("class")).not.toMatch(/bg-muted|border-b/);
+    // The band is a fill, never a rule: space and fill, not lines.
     expect(footer.getAttribute("class")).toMatch(/bg-muted/);
-    expect(footer.getAttribute("class")).toMatch(/border-t/);
+    expect(footer.getAttribute("class")).not.toMatch(/border-t/);
   });
 
   it("the confirming action is destructive by default and blocks a second press while loading", async () => {

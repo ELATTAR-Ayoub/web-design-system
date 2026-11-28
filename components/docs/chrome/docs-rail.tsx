@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { docRoute, railEntriesIn } from "@/lib/ds/docs/catalog";
 import { FAMILY_LABEL, FAMILY_LANDING, FAMILY_ORDER } from "@/lib/ds/families";
 import { DOC_SECTIONS, DS_ROOT } from "@/lib/ds/nav";
+import { foundationCopy } from "@/components/ds/foundation-copy";
 import { cn } from "@/lib/utils";
 
 type RailEntry = { title: string; href: string };
@@ -15,7 +16,10 @@ type RailGroup = { label: string; entries: RailEntry[] };
 const RAIL_GROUPS: RailGroup[] = (() => {
   const groups: RailGroup[] = [{
     label: "Sections",
-    entries: DOC_SECTIONS.map(({ title, href }) => ({ title, href })),
+    entries: DOC_SECTIONS.map(({ title, href }) => ({
+      title: foundationCopy(href)?.title ?? title,
+      href,
+    })),
   }];
 
   for (const family of FAMILY_ORDER) {
@@ -55,42 +59,48 @@ export function DocsRailTree({ onNavigate }: { onNavigate?: () => void }) {
   }, [pathname]);
 
   return (
-    <nav ref={railRef} aria-label="Documentation" className="pb-16">
+    <nav ref={railRef} aria-label="Documentation" className="flex flex-col gap-7 pb-16">
       {RAIL_GROUPS.map((group) => (
-        <div key={group.label} className="mb-8">
-          <p className="type-label mb-3 text-muted-foreground">{group.label}</p>
-          <ul className="space-y-px border-l border-border">
-            {group.entries.map((entry) => {
-              const active = pathname === entry.href;
-              return (
-                <li key={entry.href}>
-                  <Link
-                    href={entry.href}
-                    onClick={onNavigate}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "type-nav -ml-px block border-l py-2 pl-4 transition-colors duration-fast",
-                      active
-                        ? "border-action bg-action/12 text-foreground"
-                        : "border-transparent text-muted-foreground hover:border-input hover:text-foreground",
-                    )}
-                  >
-                    {entry.title}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+        <div key={group.label} className="flex flex-col gap-0.5">
+          <p className="type-xsmall px-3 pb-2 text-muted-foreground">{group.label}</p>
+          {group.entries.map((entry) => {
+            const active = pathname === entry.href;
+            return (
+              <Link
+                key={entry.href}
+                href={entry.href}
+                onClick={onNavigate}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex items-center justify-between rounded-md px-3 py-1.75 transition-colors duration-fast ease-enter",
+                  active
+                    ? "type-nav bg-accent text-foreground"
+                    : "type-small text-muted-foreground hover:bg-accent hover:text-foreground",
+                )}
+              >
+                {entry.title}
+              </Link>
+            );
+          })}
         </div>
       ))}
     </nav>
   );
 }
 
-export function DocsRail() {
+/** The views column: sticky under the top bar, scrolling on its own, with no
+ *  rule beside it. Space separates it from the reading column. */
+export function DocsRail({ hidden = false }: { hidden?: boolean }) {
   return (
     <aside
-      className="sticky top-(--height-site-header) hidden h-(--height-doc-rail) w-(--width-rail) shrink-0 self-start overflow-y-auto border-r border-border px-6 pt-10 scrollbar-thin lg:block"
+      aria-label="Views"
+      inert={hidden}
+      style={{ height: "calc(100dvh - var(--height-site-header))" }}
+      className={cn(
+        "sticky top-(--height-site-header) hidden overflow-y-auto overscroll-contain py-6 ps-4 pe-3 scrollbar-thin min-[900px]:block",
+        "transition-[opacity,translate] duration-slow ease-enter",
+        hidden && "pointer-events-none -translate-x-4 opacity-0",
+      )}
     >
       <DocsRailTree />
     </aside>

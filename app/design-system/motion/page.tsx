@@ -9,60 +9,133 @@ import {
   DsPageHeader,
   DsSection,
   Meta,
-  Note,
   PageFootNav,
-  Panel,
 } from "@/components/ds/kit";
 import { TokenValue, useTokenValue } from "@/components/ds/token-swatch";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { FourteenMotions } from "@/components/docs/page/fourteen-motions";
-import { findCategory } from "@/lib/ds/nav";
-import {
-  DURATION_TOKENS,
-  EASE_TOKENS,
-  type MotionNameEntry,
-} from "@/lib/motion-names";
+import { cn } from "@/lib/utils";
 
-const { category } = findCategory("foundations", "motion");
+const DURATIONS = [
+  { name: "--duration-fast", cls: "duration-fast", ms: "240", use: "Hover colour: a fill or a text grey changing under the pointer." },
+  { name: "--duration-normal", cls: "duration-normal", ms: "420", use: "State: open, select, toggle, a chevron turning." },
+  { name: "--duration-slow", cls: "duration-slow", ms: "700", use: "Data: a bar, a count, a panel, a travelling thumb." },
+  { name: "--duration-display", cls: "duration-display", ms: "1100", use: "Entrance: the first paint of a figure, a meter filling." },
+];
 
-function entry(list: ReadonlyArray<MotionNameEntry>, name: string): MotionNameEntry {
-  const found = list.find((e) => e.name === name);
-  if (!found) throw new Error(`${name} is not in lib/motion-names.ts`);
-  return found;
-}
+const EASINGS = [
+  { name: "--ease-enter", cls: "ease-enter", label: "The one ease-out", use: "Everything that arrives or changes. Fast start, long settle, no overshoot." },
+  { name: "--ease-move", cls: "ease-move", label: "Ease-in-out, for travel", use: "Things that travel or loop: a wire's energy, a live dot, a skeleton." },
+];
 
-const DURATION_USE: Record<string, string> = {
-  "--duration-tick": "The machine beat. Arriving rows stagger by half a tick each (--enter-stage); the landing intro counts its stages in ticks.",
-  "--duration-fast": "anim-exit, the toggle pill's fade, and every small hover and focus transition — checkbox, radio, slider, icon swap.",
-  "--duration-normal":
-    "The default. press springing back, anim-close, anim-collapse, the sheet sliding out, toggle-slide travelling. Also what Tailwind's own transition default is repointed at.",
-  "--duration-slow": "anim-enter — content arriving — and the IconSwap wheel rolling.",
-  "--duration-normal": "The sheet sliding in from its edge. Popups no longer use it — they open on --duration-normal.",
-  "--duration-normal":
-    "The overlay entrance — dialog, popover, menu, tooltip — and disclosure expanding. Longer than overlay-enter on purpose: ease-enter spends its last stretch settling an overshoot, and a shorter step clips the bounce rather than resolving it.",
-  "--duration-display":
-    "Atmosphere, not feedback. The cosmic bloom's hover swell — an order of magnitude slower than the control scale, because light spreading is not a state change.",
-};
+type Named = { name: string; use: string; stage: (run: number) => React.ReactNode };
 
-const durations = Object.keys(DURATION_USE).map((name) => ({
-  ...entry(DURATION_TOKENS, name),
-  use: DURATION_USE[name],
-}));
+const Bar = ({ className, style }: { className?: string; style?: React.CSSProperties }) => (
+  <span className={cn("block h-2.5 rounded-full bg-action-ink", className)} style={style} />
+);
 
-
-const EASE_USE: Record<string, string> = {
-  "--ease-enter": "THE curve. Overshoots then settles. press springing back, anim-open, anim-expand, anim-change, toggle-slide, swap-roll.",
-  "--ease-enter": "Anything that arrives. anim-enter, the sheet sliding in. Fast start, long settle.",
-  "--ease-enter":
-    "Anything leaving under its own weight. anim-exit, the sheet sliding out. Declared rather than left to the framework, whose own ease-in is a gentler curve.",
-  "--ease-move": "Anything that loops, and anything closing. anim-close, anim-collapse, pulse, shimmer, the glint, the cosmic drift, the stars.",
-  "--ease-enter": "Long travel that must not overshoot — the sidebar's resize rail.",
-  "--ease-enter": "Long travel that lands soft. Long moves that settle softly, such as a row travelling to its new place in a list.",
-  "--ease-enter": "The neutral curve, for a change with no character of its own — hover tints and colour changes in the docs chrome.",
-};
-
-const easings = EASE_TOKENS.map((t) => ({ ...t, use: EASE_USE[t.name] }));
+const NAMED: Named[] = [
+  {
+    name: "anim-enter",
+    use: "A row or a part rises 14px and fades in, staggered by --enter-stage.",
+    stage: (run) => (
+      <div key={run} className="flex w-full flex-col gap-1.5">
+        {[0, 1, 2].map((i) => (
+          <span
+            key={i}
+            className="anim-enter block h-5 rounded-md bg-background"
+            style={{ "--enter-stage": i * 2 } as React.CSSProperties}
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    name: "anim-change",
+    use: "A node or a chip arriving into a figure: a small scale and a fade.",
+    stage: (run) => <span key={run} className="anim-change type-label rounded-full bg-action px-2.5 py-1 text-action-foreground">Rank 1</span>,
+  },
+  {
+    name: "anim-grow-x",
+    use: "A bar or a meter fills from the left on first paint.",
+    stage: (run) => (
+      <span key={run} className="block h-2.5 w-full overflow-hidden rounded-full bg-background">
+        <Bar className="anim-grow-x w-3/4" />
+      </span>
+    ),
+  },
+  {
+    name: "anim-open · anim-close",
+    use: "Overlays rise 8px into place and fade out. No overshoot.",
+    stage: (run) => (
+      <span key={run} className="anim-open flex flex-col gap-1 rounded-xl bg-popover p-2 shadow-lg">
+        <span className="type-small rounded-md bg-accent px-2.5 py-1 text-foreground">Open the run</span>
+        <span className="type-small px-2.5 py-1 text-muted-foreground">Copy the link</span>
+      </span>
+    ),
+  },
+  {
+    name: "anim-expand · anim-collapse",
+    use: "A disclosure animates its height from the measured content.",
+    stage: () => <span className="type-small text-muted-foreground">On every accordion and details panel</span>,
+  },
+  {
+    name: "toggle-slide",
+    use: "The travelling thumb: a segmented control, a tab, the on-this-page indicator.",
+    stage: (run) => (
+      <span className="relative inline-flex gap-0.5 rounded-full bg-background p-0.75">
+        <span
+          aria-hidden
+          className="toggle-slide absolute top-0.75 bottom-0.75 left-0.75 w-16 rounded-full bg-muted shadow-sm"
+          style={{ transform: `translateX(${run % 2 ? 4.125 : 0}rem)` }}
+        />
+        {["All", "Ranked"].map((label) => (
+          <span key={label} className="type-nav relative z-10 grid h-7 w-16 place-items-center rounded-full text-foreground">
+            {label}
+          </span>
+        ))}
+      </span>
+    ),
+  },
+  {
+    name: "anim-pulse",
+    use: "A live or checking dot. Opacity only, so it keeps its owner's hue.",
+    stage: () => <span className="anim-pulse block size-2 rounded-full bg-success" />,
+  },
+  {
+    name: "anim-breathe",
+    use: "The ring around a changed node grows a soft halo and settles.",
+    stage: () => <span className="anim-breathe type-nav rounded-2xl bg-background px-4 py-3 text-foreground">Ranking</span>,
+  },
+  {
+    name: "anim-flow",
+    use: "Energy travelling down a wire. Gone under reduced motion.",
+    stage: () => (
+      <span className="relative block h-16 w-0.5 overflow-hidden rounded-full bg-chart-track">
+        <span className="anim-flow absolute inset-x-0 top-0 block h-6 rounded-full bg-action-ink" />
+      </span>
+    ),
+  },
+  {
+    name: "anim-spin",
+    use: "A spinner. Linear, because an eased spin reads as a stutter.",
+    stage: () => <span className="anim-spin block size-5 rounded-full border-2 border-chart-track border-t-action-ink" />,
+  },
+  {
+    name: "anim-caret",
+    use: "A typing caret. A mark, not a movement: it stays on under reduced motion.",
+    stage: () => (
+      <span className="type-body text-foreground">
+        Rated by the LLM<span className="anim-caret ms-0.5 inline-block h-5 w-0.5 translate-y-1 bg-foreground" />
+      </span>
+    ),
+  },
+  {
+    name: "anim-shimmer",
+    use: "A skeleton's sweep, on a muted fill only. Never on a surface that carries content.",
+    stage: () => <span className="anim-shimmer block h-5 w-full rounded-md" />,
+  },
+];
 
 function points(curve: string | null): number[] | null {
   if (!curve) return null;
@@ -76,32 +149,21 @@ function CurveGraph({ token }: { token: string }) {
   const pts = points(useTokenValue(token));
   const d = pts
     ? `M 0 100 C ${pts[0] * 100} ${100 - pts[1] * 100} ${pts[2] * 100} ${100 - pts[3] * 100} 100 0`
-    : null;
+    : undefined;
   return (
-    <svg
-      viewBox="-8 -58 116 172"
-      className="h-28 w-full"
-      role="img"
-      aria-label={pts ? `Easing curve ${pts.join(", ")}` : `Easing curve ${token}`}
-    >
-      <rect
-        x="0"
-        y="0"
-        width="100"
-        height="100"
-        fill="none"
-        stroke="var(--border)"
-      />
-      <line
-        x1="0"
-        y1="0"
-        x2="100"
-        y2="0"
-        stroke="var(--border)"
-        strokeDasharray="3 3"
-      />
-      <path d={d ?? undefined} fill="none" stroke="var(--color-action)" strokeWidth="2.5" />
+    <svg viewBox="-6 -6 112 112" className="h-32 w-full" role="img" aria-label={`Curve ${token}`}>
+      <rect x="0" y="0" width="100" height="100" rx="6" fill="var(--background)" />
+      <path d={d} fill="none" stroke="var(--color-action-ink)" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
+  );
+}
+
+function Replay({ onClick }: { onClick: () => void }) {
+  return (
+    <Button variant="secondary" size="sm" onClick={onClick} className="self-start">
+      <Icon icon={RotateCcw} size="sm" tone="inherit" />
+      Replay
+    </Button>
   );
 }
 
@@ -112,173 +174,151 @@ export default function MotionPage() {
   return (
     <>
       <DsPageHeader
-        eyebrow="Sections"
-        title={category.title}
-        blurb={category.blurb}
-        contents={category.contents}
+        eyebrow="Foundations"
+        title="Motion"
+        blurb="Slow, smooth motion. 240 for a hover colour, 420 for state, 700 for data, 1100 for an entrance, on one ease-out curve. Off when the reader asks for reduced motion."
+        meta={[
+          { k: "Durations", v: "240 · 420 · 700 · 1100" },
+          { k: "Curves", v: "ease-enter · ease-move" },
+          { k: "Overshoot", v: "None" },
+        ]}
       />
-
-      <Note tone="action" title="Everything on this page is live" className="mb-12">
-        Timings are judged, not read. Use the
-        replay buttons to re-run the entrances. If your system is set to reduce
-        motion, every animation here collapses to near-zero — which is the
-        correct behaviour, not a bug.
-      </Note>
 
       <DsSection
         id="durations"
-        title="Durations"
-        description="The control scale, plus one atmospheric step. Every row prints the value the browser resolved and sweeps on that same token, so the page cannot disagree with styles/motion.css."
+        toc="Durations"
+        title="Four durations, each with one job"
+        description="Every bar sweeps the same distance on its own token, so the difference is the speed alone."
       >
-        <Panel
-          label="Same distance, every speed"
-          note={`run ${run}`}
-        >
-          <div className="mb-5 flex justify-end">
-            <Button variant="outline" size="sm" onClick={replay}>
-              <Icon icon={RotateCcw} size="sm" tone="inherit" />
-              Replay
-            </Button>
-          </div>
-          <div className="space-y-4">
-            {durations.map((d) => (
-              <div
-                key={d.name}
-                className="grid items-center gap-4 sm:grid-cols-[13rem_4rem_1fr]"
-              >
-                <span className="type-number-sm text-action-ink">
-                  {d.name}
+        <div className="flex flex-col gap-2">
+          {DURATIONS.map((d) => (
+            <div key={d.name} className="flex flex-col gap-3 rounded-xl bg-muted px-4.5 py-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <span className="type-nav text-foreground">
+                  {d.cls} <span className="text-muted-foreground">· {d.ms}ms</span>
                 </span>
                 <TokenValue token={d.name} />
-                <div className="h-8 overflow-hidden rounded-sm bg-muted">
-                  <div
-                    key={`${d.name}-${run}`}
-                    className="h-full rounded-sm bg-action"
-                    style={{
-                      // allow-dynamic-motion: the token name is interpolated; the browser resolves the value.
-                      animation: `ds-sweep var(${d.name}) var(--ease-enter) both`,
-                    }}
-                  />
-                </div>
               </div>
-            ))}
-          </div>
-          <div className="mt-6 space-y-2 border-t border-border pt-5">
-            {durations.map((d) => (
-              <p key={d.name} className="type-small text-muted-foreground">
-                <span className="type-number-sm text-muted-foreground">
-                  {d.name}
-                </span>{" "}
-                — {d.use}
-              </p>
-            ))}
-          </div>
-        </Panel>
+              <span className="block h-2.5 overflow-hidden rounded-full bg-background">
+                <span
+                  key={`${d.name}-${run}`}
+                  className="block h-full rounded-full bg-action-ink"
+                  style={{
+                    // allow-dynamic-motion: the token name is interpolated; the browser resolves the value.
+                    animation: `ds-sweep var(${d.name}) var(--ease-enter) both`,
+                  }}
+                />
+              </span>
+              <p className="type-small text-muted-foreground">{d.use}</p>
+            </div>
+          ))}
+          <Replay onClick={replay} />
+        </div>
       </DsSection>
 
       <DsSection
         id="easing"
-        title="Easing"
-        description="Seven curves, each with a job. Things that arrive use ease-enter, things that leave use ease-enter, things that loop use ease-move, and only press and the overlays may overshoot. Each graph is drawn from the curve the browser resolved, not from a copy of it."
+        toc="Easing"
+        title="One curve for arriving, one for travelling"
+        description="Each graph is drawn from the curve the browser resolved. Nothing overshoots, squashes or bounces."
       >
-        <div className="grid gap-4 sm:grid-cols-2">
-          {easings.map((e) => (
-            <Panel key={e.name} label={e.name}>
-              <CurveGraph token={e.name} />
-              <div className="mt-4 h-6 rounded-sm bg-muted">
-                <div
-                  key={`${e.name}-${run}`}
-                  className="size-6 rounded-sm bg-action"
-                  style={{
-                    // allow-dynamic-motion: the token name is interpolated; the browser resolves the value.
-                    animation: `ds-travel var(--duration-display) var(${e.name}) both`,
-                  }}
-                />
+        <div className="flex flex-col gap-3">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {EASINGS.map((e) => (
+              <div key={e.name} className="flex flex-col gap-3 rounded-xl bg-muted p-5">
+                <span className="type-nav text-foreground">
+                  {e.cls} <span className="text-muted-foreground">· {e.label}</span>
+                </span>
+                <CurveGraph token={e.name} />
+                <span className="block h-6 rounded-full bg-background">
+                  <span
+                    key={`${e.name}-${run}`}
+                    className="block size-6 rounded-full bg-action-ink"
+                    style={{
+                      // allow-dynamic-motion: the token name is interpolated; the browser resolves the value.
+                      animation: `ds-travel var(--duration-display) var(${e.name}) both`,
+                    }}
+                  />
+                </span>
+                <TokenValue token={e.name} />
+                <p className="type-small text-muted-foreground">{e.use}</p>
               </div>
-              <TokenValue token={e.name} className="mt-4 block" />
-              <p className="type-small mt-2 text-muted-foreground">{e.use}</p>
-            </Panel>
-          ))}
-        </div>
-        <div className="mt-4 flex justify-end">
-          <Button variant="outline" size="sm" onClick={replay}>
-            <Icon icon={RotateCcw} size="sm" tone="inherit" />
-            Replay curves
-          </Button>
+            ))}
+          </div>
+          <Replay onClick={replay} />
         </div>
       </DsSection>
 
       <DsSection
         id="named"
-        title="The fourteen"
-        description="Every animation in the system, on the thing it animates. Use one of these; don't write a new keyframe. They all live in styles/motion.css — change that file and every component follows."
+        toc="Named animations"
+        title="Every animation is one of these"
+        description={
+          <>
+            They live in <Code>styles/motion.css</Code>. Use one; do not write a new keyframe.
+          </>
+        }
       >
-        <FourteenMotions />
+        <div className="flex flex-col gap-3">
+          <div className="grid gap-2 sm:grid-cols-2">
+            {NAMED.map((item) => (
+              <div key={item.name} className="flex flex-col gap-3 rounded-xl bg-muted p-1.5 pb-4">
+                <div className="flex min-h-24 items-center justify-center overflow-hidden rounded-lg bg-background/60 p-4">
+                  {item.stage(run)}
+                </div>
+                <div className="flex flex-col gap-1 px-3">
+                  <span className="type-nav text-foreground">{item.name}</span>
+                  <span className="type-small text-muted-foreground">{item.use}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <Replay onClick={replay} />
+        </div>
       </DsSection>
 
       <DsSection
-        id="choreography"
-        title="Reveal choreography"
-        description="A multi-step reveal is just the fourteen, one after another. Example:"
+        id="click"
+        toc="The click feel"
+        title="A control rises 1px on hover and never shrinks on press"
+        description="press carries one transition for everything clickable: colour at the hover step, movement at the state step."
       >
         <Meta
           items={[
-            { k: "1 · Dim", v: "The backdrop fades in (anim-enter)." },
-            { k: "2 · Panel", v: "The panel opens (anim-open)." },
-            { k: "3 · Rows", v: "Rows come in one after another (anim-enter, staggered with --enter-stage)." },
-            { k: "4 · The number", v: "The important value wobbles once everything has landed (anim-change)." },
-            { k: "5 · Leave", v: "Panel closes (anim-close), backdrop fades (anim-exit)." },
-            { k: "Skip", v: "Any step can be skipped — nothing is ever left half-way." },
+            { k: "press", v: "Transform, filter and shadow at 420; background, border and colour at 240. The primary button darkens and rises 1px on hover." },
+            { k: "press-grow", v: "press, plus padding and gap, for a control that changes shape with its state." },
+            { k: "swap-roll", v: "Two-state icon swap: the outgoing glyph rolls out as the incoming rolls in." },
           ]}
         />
       </DsSection>
 
       <DsSection
         id="reduced"
-        title="Reduced motion"
-        description="If the user's OS says reduce motion, everything still works — it just doesn't move."
+        toc="Reduced motion"
+        title="Reduced motion turns movement off and keeps the marks"
+        description="Under prefers-reduced-motion every animation and transition collapses to an instant."
       >
-        <Panel label="What prefers-reduced-motion: reduce does">
-          <ul className="space-y-3">
-            {[
-              "Every animation jumps straight to its end.",
-              "Loops stop.",
-              "Things that would fade in are simply there.",
-              "Nothing disappears — no information lives only inside an animation.",
-            ].map((t) => (
-              <li key={t} className="type-small flex gap-2.5 text-muted-foreground">
-                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-action" />
-                {t}
-              </li>
-            ))}
-          </ul>
-          <p className="type-small mt-5 border-t border-border pt-5 text-muted-foreground">
-            Handled once in <Code>styles/motion.css</Code>. You don&rsquo;t
-            have to do anything in a component.
-          </p>
-        </Panel>
-
-        <Note className="mt-4" title="Animating from JavaScript? Use the hook">
-          CSS animations are covered automatically. If you drive motion from
-          JS — a canvas, a value written to <Code>style</Code> on every
-          frame — read <Code>hooks/use-reduced-motion.ts</Code> and skip the
-          motion when it returns <Code>true</Code>.
-        </Note>
+        <Meta
+          items={[
+            { k: "Entrances", v: "anim-enter, anim-change and anim-grow-x show their end state at once." },
+            { k: "The caret", v: "Stays on, without blinking. It is a mark, not a movement." },
+            { k: "A changed node", v: "Keeps its accent ring, without the halo." },
+            { k: "Energy on a wire", v: "Removed. It is decoration." },
+          ]}
+        />
       </DsSection>
 
-      <DsSection id="rules" title="Rules">
+      <DsSection id="rules" toc="Do and don't" title="Slow and smooth">
         <DoDont
           dos={[
-            "Use a duration token — tick, fast, normal, slow, overlay-enter, open or bloom. Nothing in between.",
-            "Reserve ease-enter for press and the overlays; anywhere else the overshoot reads as celebration.",
-            "Keep skeletons shaped like the content they stand in for.",
-            "Reach for one of the fourteen before writing a keyframe; a fifteenth is a design decision recorded in RULES.md.",
+            "Use a named animation and a duration token.",
+            "Use ease-enter for anything that arrives or changes.",
+            "Use ease-move for anything that travels or loops.",
           ]}
           donts={[
-            "Don't animate anything for longer than open (420ms) unless it is atmosphere on the bloom step.",
-            "Don't loop an animation except spin, shimmer, pulse and caret — constant movement is fatiguing.",
-            "Don't flash, strobe or rapidly alternate brightness; it is an accessibility hazard.",
-            "Don't let text move while it is being read — animate the container, not the copy.",
+            "Overshoot, squash or bounce.",
+            "Shrink a control on press.",
+            "Put a glow or a shimmer on a surface that carries content.",
           ]}
         />
       </DsSection>

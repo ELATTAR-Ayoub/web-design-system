@@ -249,7 +249,7 @@ import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel"
     { label: "Signed up", value: 9_420, tone: "chart-1" },
     { label: "Created a project", value: 6_180, tone: "chart-2" },
     { label: "Invited a teammate", value: 3_940, tone: "chart-3" },
-    { label: "Activated", value: 3_190, tone: "chart-4" },
+    { label: "Activated", value: 3_190, tone: "chart-3" },
   ]}
 />`,
     },

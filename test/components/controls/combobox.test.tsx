@@ -12,7 +12,6 @@ import {
   ComboboxList,
 } from "@/components/ui/combobox";
 import { Calendar } from "@/components/ui/calendar";
-import { expectFocusRing } from "../helpers";
 
 const SETS = ["Eclipse Vault", "Golden Rift", "Neon Drift"];
 
@@ -46,7 +45,10 @@ describe("Combobox", () => {
 
     await user.tab();
     expect(input).toHaveFocus();
-    expectFocusRing(input);
+    // The filled field owns the outline; the bare input inside it opts out.
+    expect(input.closest('[data-slot="input-group"]')!.className).toContain(
+      "has-[[data-slot=input-group-control]:focus-visible]:outline-2",
+    );
   });
 
   it("filters as you type and reaches its empty state", async () => {

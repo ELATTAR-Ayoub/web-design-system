@@ -154,3 +154,33 @@ If a recipe needs a value the guards reject (an arbitrary shadow such as an
 inset ring), use a ring utility (`ring-1 ring-inset ring-border`,
 `ring-[1.5px] ring-action-ink`) or add a named `@utility` in
 `styles/utilities.css` — never an inline literal.
+
+## Optical spacing — every icon-and-label shape
+
+Source: `DS Information/` (reels 08, 02, 05; `formulas.md`, `component-specs.md`).
+Implemented once in `styles/utilities.css` + `styles/tokens.css`; components
+apply classes, they never re-type the math.
+
+| Class | What it does |
+|---|---|
+| `optical` | The box. Block padding `--py`; inline padding and gap `--pad` = `py + (1lh − 1cap)/2` (+ curve compensation on a pill); `min-block-size: 2py + 1lh`. Direct `svg` / `[data-optical-icon]` children are sized from `--icon-size` and pulled in so the icon sits `py + (lh − size)/2` from the top, the side AND the text. Icon-only = square. Order-free, RTL-safe. |
+| `optical-xs` `-sm` `-md` `-lg` `-xl` | The ONE input: `--py` = 0.25 / 0.2857 / 0.4286 / 0.7143 / 0.8571 em. At 14/20 text: 28 / 32 / 40 / 44 tall (xs at 12/16 text = 22, a badge). |
+| `optical-pill` | Radius = real half-height (`py + lh/2`, never 999px) and the text end gets back what the round cap takes: `pill × (1 − π/4)`. Use instead of `rounded-full` on any padded pill. |
+| `optical-bordered` | Subtracts a 1px border from the padding so a bordered control is as tall as a filled one. |
+| `optical-row` | Icon/avatar/dot beside text that may WRAP (alert, toast, list row, dialog header with icon, menu item with description). `align-items: start`; the marker is centred on the FIRST line: `margin-block: (1lh − size)/2`, `margin-inline: (1cap − size)/2`. Default size lg; combine with `optical-*` sizes. |
+| `glyph-xs` … `glyph-xl` | The size a container gives its raw svg children (12/14/16/20/24). |
+| `optical-inline` | Inline padding only, `px` derived from the size: a header/footer band whose block padding is set elsewhere. |
+
+Rules:
+1. Never add `px-*`, `py-*`, `p-*`, `gap-*`, `h-*`, `min-h-*`, `size-*` to an
+   `optical` element or a margin to its icon. The size class is the only knob.
+   If something looks wrong, the fix is a different size class, not an override.
+2. A glyph is sized through `--icon-size`. `<Icon>` sets it on itself; a raw
+   svg child takes the container's `--icon-size` (default 16px). To change it put
+   `glyph-xs|sm|md|lg|xl` (12/14/16/20/24) on the container, or pass `size`
+   to `<Icon>`.
+3. Text that sits directly in the box (no wrapper) is fine; an icon must be a
+   DIRECT child (`svg`) or carry `data-optical-icon` (an avatar, a dot, a
+   spinner wrapper).
+4. Rectangles: `optical` + `rounded-*`. Pills: `optical optical-pill`.
+5. Wrapping text with a leading marker: `optical-row`, never `items-center`.

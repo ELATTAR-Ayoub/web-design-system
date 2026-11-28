@@ -38,12 +38,12 @@ export const RADAR_MONTHS_FILL = [
   { month: "June", desktop: 264 },
 ];
 
+// Three greys in order of weight, so the tail is merged: "Other" is Firefox
+// (187), Edge (173) and the rest (90). A chart never carries a fourth grey.
 export const BROWSERS = [
   { browser: "chrome", visitors: 275, fill: "var(--color-chart-1)" },
   { browser: "safari", visitors: 200, fill: "var(--color-chart-2)" },
-  { browser: "firefox", visitors: 187, fill: "var(--color-chart-3)" },
-  { browser: "edge", visitors: 173, fill: "var(--color-chart-4)" },
-  { browser: "other", visitors: 90, fill: "var(--color-chart-5)" },
+  { browser: "other", visitors: 450, fill: "var(--color-chart-3)" },
 ];
 
 export const SPORT_DAYS = [
@@ -55,20 +55,17 @@ export const SPORT_DAYS = [
   { date: "2024-07-20", running: 480, swimming: 400 },
 ];
 
+// One quarter: three months, three greys.
 export const PIE_MONTHS_DESKTOP = [
   { month: "january", desktop: 186, fill: "var(--color-chart-1)" },
   { month: "february", desktop: 305, fill: "var(--color-chart-2)" },
   { month: "march", desktop: 237, fill: "var(--color-chart-3)" },
-  { month: "april", desktop: 173, fill: "var(--color-chart-4)" },
-  { month: "may", desktop: 209, fill: "var(--color-chart-5)" },
 ];
 
 export const PIE_MONTHS_MOBILE = [
   { month: "january", mobile: 80, fill: "var(--color-chart-1)" },
   { month: "february", mobile: 200, fill: "var(--color-chart-2)" },
   { month: "march", mobile: 120, fill: "var(--color-chart-3)" },
-  { month: "april", mobile: 190, fill: "var(--color-chart-4)" },
-  { month: "may", mobile: 130, fill: "var(--color-chart-5)" },
 ];
 
 export const DAILY_VISITS = [
@@ -178,9 +175,11 @@ export const BROWSER_CONFIG = {
   visitors: { label: "Visitors" },
   chrome: { label: "Chrome", color: "var(--color-chart-1)" },
   safari: { label: "Safari", color: "var(--color-chart-2)" },
+  // Firefox and Edge are part of "Other" in the data; their labels stay for
+  // any chart that highlights one browser against the rest.
   firefox: { label: "Firefox", color: "var(--color-chart-3)" },
-  edge: { label: "Edge", color: "var(--color-chart-4)" },
-  other: { label: "Other", color: "var(--color-chart-5)" },
+  edge: { label: "Edge", color: "var(--color-chart-3)" },
+  other: { label: "Other", color: "var(--color-chart-3)" },
 } satisfies ChartConfig;
 
 export const SPORT_CONFIG = {
@@ -195,6 +194,6 @@ export const PIE_MONTHS_CONFIG = {
   january: { label: "January", color: "var(--color-chart-1)" },
   february: { label: "February", color: "var(--color-chart-2)" },
   march: { label: "March", color: "var(--color-chart-3)" },
-  april: { label: "April", color: "var(--color-chart-4)" },
-  may: { label: "May", color: "var(--color-chart-5)" },
+  april: { label: "April", color: "var(--color-chart-3)" },
+  may: { label: "May", color: "var(--color-chart-3)" },
 } satisfies ChartConfig;

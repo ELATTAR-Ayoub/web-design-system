@@ -48,16 +48,14 @@ it("declares no retired motion name", () => {
 });
 
 it("declares exactly the mapped tokens, utilities and keyframes", () => {
-  const found = (re: RegExp, text: string) => [...text.matchAll(re)].map((m) => m[1]).sort();
-  expect(found(/^\s+(--duration-[a-z0-9-]+):/gm, MOTION_THEME)).toEqual(DURATION_TOKENS.map((t) => t.name).sort());
-  // The three Tailwind vocabulary repoints (`--ease-in`, `--ease-out`,
-  // `--ease-in-out`) are declared in the same `@theme` block, right beside
-  // the renamed role tokens they alias onto — they are not in EASE_TOKENS
-  // (see that array's own comment) because they are aliases, not roles, so
-  // they are added back in by hand here, exactly as that comment says.
-  expect(found(/^\s+(--ease-[a-z0-9-]+):/gm, MOTION_THEME)).toEqual(
-    [...EASE_TOKENS.map((t) => t.name), "--ease-in", "--ease-out", "--ease-in-out"].sort(),
-  );
+  // Unique names on both sides: the map lists a current name once per retired
+  // name it absorbed, so `--ease-enter` appears several times there.
+  const found = (re: RegExp, text: string) => [...new Set([...text.matchAll(re)].map((m) => m[1]))].sort();
+  const names = (list: ReadonlyArray<{ name: string }>) => [...new Set(list.map((t) => t.name))].sort();
+  expect(found(/^\s+(--duration-[a-z0-9-]+):/gm, MOTION_THEME)).toEqual(names(DURATION_TOKENS));
+  // The reading system declares only its two curves, `--ease-enter` and
+  // `--ease-move`; Tailwind's `--ease-in`/`-out`/`-in-out` are not repointed.
+  expect(found(/^\s+(--ease-[a-z0-9-]+):/gm, MOTION_THEME)).toEqual(names(EASE_TOKENS));
   expect(found(/@keyframes ([a-z0-9-]+)/g, body)).toEqual(MOTION_KEYFRAMES.map((k) => k.name).sort());
   for (const u of MOTION_UTILITIES) expect(body).toMatch(new RegExp(`@utility ${u.name} `));
 });

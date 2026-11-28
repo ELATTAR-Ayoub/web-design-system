@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { PLOT } from "./data";
+import { ChartSource } from "./source";
 
 export type UnitActivityPoint = { label: string; current: number; previous?: number };
 export type UnitActivityDay = { label: string; points: UnitActivityPoint[] };
@@ -19,7 +20,8 @@ const LEVELS = Array.from({ length: 12 }, (_, index) => 12 - index);
 
 export function UnitActivityChart({ title = "Active users", value = 24_815, comparison = "5.6k fewer in the last 7 days", data = SAMPLE }: { title?: string; value?: number; comparison?: string; data?: UnitActivityDay[] }) {
   return <figure data-slot="unit-activity-chart" className={cn(PLOT, "flex flex-col")} aria-label={`${title}: ${value.toLocaleString()}. ${comparison}`}>
-    <figcaption className="flex items-start justify-between gap-4"><div><p className="type-label text-muted-foreground">{title}</p><p className="type-number-lg mt-1 text-foreground">{value.toLocaleString()}</p><p className="type-small mt-1 text-muted-foreground">{comparison}</p></div><div className="type-small flex flex-wrap justify-end gap-3 text-muted-foreground" aria-hidden="true"><span className="flex items-center gap-1.5"><span className="size-2 rounded-sm bg-muted" />Previous</span><span className="flex items-center gap-1.5"><span className="size-2 rounded-sm bg-chart-4" />Current</span></div></figcaption>
-    <div className="mt-4 min-h-0 flex-1 overflow-hidden" aria-hidden="true"><div className="flex h-full min-w-xl gap-2">{data.map((day) => <div key={day.label} className="flex min-w-0 flex-1 flex-col"><div className="flex min-h-0 flex-1 items-end justify-center gap-0.5">{day.points.map((point) => <div key={point.label} className="grid h-full flex-1 grid-rows-12 gap-0.5" title={`${day.label} ${point.label}: ${point.current}`}>{LEVELS.map((level) => { const current = level <= point.current; const previous = level <= (point.previous ?? point.current); return <span key={level} className={cn("min-h-0 rounded-sm", current ? "bg-chart-4" : previous ? "bg-muted" : "bg-muted/40")} /> })}</div>)}</div><p className="type-number-sm mt-2 text-center text-muted-foreground">{day.label}</p></div>)}</div></div>
+    <figcaption className="flex items-start justify-between gap-4"><div><p className="type-label text-muted-foreground">{title}</p><p className="type-number-lg mt-1 text-foreground">{value.toLocaleString()}</p><p className="type-small mt-1 text-muted-foreground">{comparison}</p></div><div className="type-small flex flex-wrap justify-end gap-3 text-muted-foreground" aria-hidden="true"><span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-chart-3" />Previous</span><span className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-chart-1" />Current</span></div></figcaption>
+    <div className="mt-4 min-h-0 flex-1 overflow-hidden" aria-hidden="true"><div className="flex h-full min-w-xl gap-2">{data.map((day) => <div key={day.label} className="flex min-w-0 flex-1 flex-col"><div className="flex min-h-0 flex-1 items-end justify-center gap-0.5">{day.points.map((point) => <div key={point.label} className="grid h-full flex-1 grid-rows-12 gap-0.5" title={`${day.label} ${point.label}: ${point.current}`}>{LEVELS.map((level) => { const current = level <= point.current; const previous = level <= (point.previous ?? point.current); return <span key={level} className={cn("min-h-0 rounded-sm", current ? "bg-chart-1" : previous ? "bg-chart-3" : "bg-chart-track")} /> })}</div>)}</div><p className="type-number-sm mt-2 text-center text-muted-foreground">{day.label}</p></div>)}</div></div>
+    <ChartSource className="mt-3" />
   </figure>;
 }

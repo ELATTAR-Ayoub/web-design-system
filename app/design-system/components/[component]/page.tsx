@@ -23,7 +23,7 @@ export async function generateMetadata({
   const meta = docMeta(component);
   if (!contract || !meta) return {};
   return {
-    title: `${contract.title} — Elattar's Design System`,
+    title: `${contract.title} · Elattar's Design System`,
     description: meta.description ? plainDescription(meta.description) : undefined,
   };
 }

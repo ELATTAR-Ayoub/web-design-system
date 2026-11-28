@@ -4,6 +4,11 @@ Audited against `origin/main` on 2026-08-08. This is the reproducible evidence
 behind the certification; it is not a claim that visual systems can be proven by
 a single build command.
 
+> **Values changed since.** This certification predates the reading-system
+> re-theme (see `CHANGELOG.md`). The counts and procedures below still describe
+> how to certify; the colour, font, shadow and motion values it observed are the
+> old theme's and must be re-measured before they are cited.
+
 ## Scope and result
 
 - **166** source files scanned by both design-system guards.
@@ -56,9 +61,11 @@ or agent specimens because that is their real integration boundary.
   as the base controls while retaining native-input semantics.
 - Lucide glyphs route through `Icon`. The documented Recharts custom SVG dot is
   the sole coordinate-space exception and still uses `ICON_SIZES`.
-- Space Grotesk owns word styles; Geist Mono owns numerical, serial and code foundations.
-- Geist Mono is loaded from Vercel's official self-hosted `geist/font/mono`
-  package rather than the Google Fonts build.
+- Geist owns every word, label and number (tabular figures); Geist Serif sets
+  the page title only; code samples use the platform monospace stack. Both
+  faces are self-hosted by `@font-face` in `styles/tokens.css`. (This line
+  previously recorded Space Grotesk and Geist Mono; the reading-system re-theme
+  replaced both.)
 - The Typography page renders the foundation classes directly and no longer
   duplicates their metrics as hand-written specimen metadata.
 - Unit activity and conversion funnel charts are shared, data-driven chart

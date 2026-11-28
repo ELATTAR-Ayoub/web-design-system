@@ -25,7 +25,7 @@ export function SparkFieldSpecimen({
   return (
     <div className="flex w-full max-w-xl flex-col gap-4">
       {/* The box must be `relative isolate`: the field fills it behind the content. */}
-      <div className="border-border bg-card relative isolate overflow-hidden rounded-xl border">
+      <div className="bg-muted relative isolate overflow-hidden rounded-xl">
         <SparkField active={armed} ref={sparks} />
         <Textarea
           aria-label="Message"
@@ -37,7 +37,7 @@ export function SparkFieldSpecimen({
         />
       </div>
       {withSlider ? (
-        <div className="border-border w-64 rounded-lg border p-3.5">
+        <div className="w-64 rounded-lg p-3.5 bg-muted">
           <EffortSlider efforts={EFFORTS} onValueChange={setEffort} value={effort} />
         </div>
       ) : null}

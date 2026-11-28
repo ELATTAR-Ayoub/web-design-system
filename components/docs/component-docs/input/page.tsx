@@ -202,7 +202,7 @@ export function PasswordField() {
               </InputGroupAddon>
             </InputGroup>
             <FieldDescription>
-              Numerical values use the shared mono foundation, even inside inputs.
+              Numerical values use tabular figures, even inside inputs.
             </FieldDescription>
           </Field>
           <Field>

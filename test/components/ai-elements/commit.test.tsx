@@ -84,19 +84,19 @@ const commitCard = (onCopy?: () => void, open = true) => (
 );
 
 describe("Commit", () => {
-  it("speaks the card, identifier and body type roles", () => {
+  it("speaks the card, identifier and nav type roles", () => {
     render(commitCard());
     const hashEl = screen.getByText(hash.slice(0, 7)).closest("span");
     expect(hashEl?.className).toMatch(/\btype-identifier\b/);
     expect(screen.getByText("feat: Add user authentication flow").className).toMatch(
-      /\btype-body\b/
+      /\btype-nav\b/
     );
     expect(screen.getByText("src/new-file.ts").className).toMatch(
       /\btype-identifier\b/
     );
   });
 
-  it("collapses file content by default and expands the header wears press", async () => {
+  it("collapses file content by default and expands; the header fills on hover, no press-shrink", async () => {
     const user = setup();
     render(commitCard(undefined, false));
     expect(screen.queryByText("src/new-file.ts")).not.toBeInTheDocument();
@@ -104,7 +104,8 @@ describe("Commit", () => {
     const header = screen
       .getByText("feat: Add user authentication flow")
       .closest('[data-slot="collapsible-trigger"]') as HTMLElement;
-    expect(header.className).toMatch(/\bpress\b/);
+    expect(header.className).not.toMatch(/\bpress\b/);
+    expect(header.className).toMatch(/\bhover:bg-accent\b/);
 
     await user.click(header);
     expect(screen.getByText("src/new-file.ts")).toBeInTheDocument();
@@ -127,7 +128,8 @@ describe("Commit", () => {
     expect(screen.getByText("A").className).toMatch(/\btext-success-ink\b/);
     expect(screen.getByText("M").className).toMatch(/\btext-warning-ink\b/);
     expect(screen.getByText("D").className).toMatch(/\btext-destructive-ink\b/);
-    expect(screen.getByText("R").className).toMatch(/\btext-info-ink\b/);
+    // There is no info hue: a rename is grey.
+    expect(screen.getByText("R").className).toMatch(/\btext-muted-foreground\b/);
   });
 
   it("renders additions in success-ink and deletions in destructive-ink, hiding zero counts", () => {

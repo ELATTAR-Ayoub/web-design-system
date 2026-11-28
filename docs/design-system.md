@@ -15,7 +15,7 @@ things are and which three ideas explain the rest.
 
 | Path | What |
 |---|---|
-| `styles/tokens.css`, `styles/typeset.css`, `styles/motion.css`, `styles/utilities.css` | **The system.** Colour, radius, shadow and spacing tokens; the 19 type roles; durations, easing and named animations; the sanctioned effects. The only files allowed literals. |
+| `styles/tokens.css`, `styles/typeset.css`, `styles/motion.css`, `styles/utilities.css` | **The system.** The two Geist faces, colour, radius, the two shadows and layout tokens; the 21 type roles; durations, easing and named animations; the few functional utilities. The only files allowed literals. |
 | `app/globals.css` | The entry `components.json` names. Imports the four files above, in that order, and holds nothing else. |
 | `app/design-system/docs/*` | The rendered guides — introduction, installation, CLI, registry, skills, changelog. Theming and Typeset now use the full foundation pages at `/design-system/colors` and `/design-system/typography`; the former primer URLs redirect there. |
 | `components/ui/*` | shadcn primitives on Radix, restyled through tokens only, plus `icon.tsx` and `icon-swap.tsx` |
@@ -28,55 +28,55 @@ things are and which three ideas explain the rest.
 
 ## The three ideas
 
-### 1. Roles, not hues
+The look is **the reading system** (`reading-b.html`, translated into class
+recipes in [`reading-system.md`](reading-system.md)): Geist, the shadcn neutral
+scale, one accent, three signal hues and an ink instrument surface.
 
-The two brand ramps are `--color-action-*` and `--color-value-*`. Action is the
-thing that acts; value is the thing that is worth something. They are blue and
-lime today and have been purple-and-gold and wine-and-amethyst, and no component
-knew, because no component names a hue.
+### 1. Grey first, one accent, named for its role
 
-This is the difference between a rebrand costing five lines and costing seven
+Every surface and every word is a grey from the shadcn neutral scale, with zero
+chroma. Green means done or better, amber means alert, red means harm; nothing
+else gets a hue. Anything that *accents* — the primary button, the selected
+item, the filled meter — reads `--action`, and `primary` and `agent` are aliases
+of it. Re-accenting the whole system is three lines per theme block
+(`--action`, `--action-foreground`, `--action-ink`), because no component names
+a hue and none uses `--foreground` for an accent mark.
+
+This is the difference between a rebrand costing six lines and costing seven
 hundred. If you take one idea from this system, take this one.
 
-### 2. Ink, not ends
+### 2. Ink, not raw hues
 
-A ramp's text-safe shade is **not the same shade in both themes** — the lifted
-end clears AA on near-black and fails on white; the deep end is the reverse.
-
-A component cannot know which surface it is on, so it never chooses. It writes
-`text-action-ink`, and the theme block answers. This one indirection is why
-light mode landed without adding a `dark:` variant to a single component.
+A state hue is chosen as a fill, and the fill is not legible as copy. Its text
+form `-ink` is the hue mixed toward the foreground (72%, amber 62%), so it reads
+in whichever theme it is in. A component never chooses: it writes
+`text-success-ink`, and the theme block answers. This one indirection is why
+both themes work without a `dark:` variant in a single component.
 
 ### 3. Measured, not asserted
 
 `/design-system/colors` reads every value out of the live stylesheet and
 computes every contrast ratio at runtime, in whichever theme you are looking at.
 Nothing on it is typed by hand, so it cannot disagree with the stylesheet — and
-when you flip the theme it re-measures, so you can watch the two ends of a ramp
-trade places and see one of them fail.
+when you flip the theme it re-measures.
 
 Documentation that restates a value drifts. Documentation that reads the value
 cannot.
 
 ## Two themes
 
-`next-themes` sets `.dark` on `<html>`; `:root` is light; dark is the default.
-Light is not dark inverted — four things genuinely change, all handled in the
-`styles/*.css` split so no component carries a variant:
+Both are complete, and the theme follows the reader's system setting:
+`next-themes` sets `.dark` on `<html>`; `:root` is light. Dark is the greys
+walked to the other end of the scale, plus three things that genuinely change,
+all handled in `styles/tokens.css` so no component carries a variant:
 
-- **Shadow ink** routes through `--ink-1..4`, `--rim`, `--wall`. Black at 60% is
-  depth on a zinc-950 page and grime on paper, so light uses a slate-tinted ink
-  at roughly a fifth of the opacity.
-- **The rim inverts its job** — on dark it is the highlight that makes a button
-  look lit; on light the bottom inner shade does the shaping instead.
-- **`mix-blend-mode: screen` becomes `multiply`**, at roughly a fifth of the
-  alpha. Screen adds light: correct on near-black, invisible on white, and
-  multiply at dark mode's opacity is strong enough to eat body copy.
-- **`--muted-foreground` is not a mirror.** Chosen by measurement in each theme
-  rather than by flipping the other: 13.46:1 / 10.08:1 on dark against
-  `--background` / `--muted`, and 6.04:1 / 5.50:1 on light. Zinc 500 missed AA
-  on `--muted` by 0.10 for most of this system's life; light sits one step
-  deeper than that now.
+- **The accent inverts** — near-black on light, near-white on dark.
+- **Lines become light** — `--border` is a grey on light and white at 10% on
+  dark.
+- **Shadows get heavier** — the two elevations are a few percent of black on
+  light and 40–50% on dark.
+
+The ink surface (tooltips, code, instrument figures) is dark in both.
 
 ## Before you claim it works
 

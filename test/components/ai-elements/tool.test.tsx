@@ -6,19 +6,20 @@ vi.mock("@/components/ai-elements/code-block", () => ({
   CodeBlock: ({ code }: { code: string }) => <pre data-testid="code">{code}</pre>,
 }));
 
+// The state is a status pill with a dot; grey first, a hue only for a signal.
 const cases = [
-  ["input-streaming", "Pending", null],
-  ["input-available", "Running", null],
-  ["approval-requested", "Awaiting Approval", "text-warning-ink"],
-  ["approval-responded", "Responded", "text-info-ink"],
-  ["output-available", "Completed", "text-success-ink"],
-  ["output-denied", "Denied", "text-warning-ink"],
-  ["output-error", "Error", "text-destructive-ink"],
+  ["input-streaming", "Pending", "secondary"],
+  ["input-available", "Running", "secondary"],
+  ["approval-requested", "Awaiting Approval", "warning"],
+  ["approval-responded", "Responded", "secondary"],
+  ["output-available", "Completed", "success"],
+  ["output-denied", "Denied", "warning"],
+  ["output-error", "Error", "destructive"],
 ] as const;
 
 describe("Tool", () => {
-  it.each(cases)("%s renders label %s with its icon tone", (state, label, cls) => {
-    const { container } = render(
+  it.each(cases)("%s renders label %s as a %s status pill with a dot", (state, label, variant) => {
+    render(
       <Tool>
         <ToolHeader type="tool-search" state={state} />
         <ToolContent />
@@ -26,10 +27,9 @@ describe("Tool", () => {
     );
     expect(screen.getByText(label)).toBeInTheDocument();
     expect(screen.getByText("search")).toHaveClass("type-identifier");
-    if (cls) {
-      const icons = [...container.querySelectorAll("svg")];
-      expect(icons.some((i) => i.classList.contains(cls))).toBe(true);
-    }
+    const pill = screen.getByText(label).closest('[data-slot="badge"]') as HTMLElement;
+    expect(pill.getAttribute("data-variant")).toBe(variant);
+    expect(pill.querySelector("span.rounded-full.bg-current")).toBeInTheDocument();
   });
   it("an explicit title takes the type-nav emphasis role", () => {
     render(

@@ -76,7 +76,7 @@ export const MessageContent = ({
   <div
     className={cn(
       "flex w-fit min-w-0 max-w-full flex-col gap-2 overflow-hidden type-body",
-      "group-[.is-user]:ml-auto group-[.is-user]:rounded-lg group-[.is-user]:bg-secondary group-[.is-user]:px-4 group-[.is-user]:py-3 group-[.is-user]:text-foreground",
+      "group-[.is-user]:ml-auto group-[.is-user]:rounded-2xl group-[.is-user]:bg-muted group-[.is-user]:px-4.5 group-[.is-user]:py-3 group-[.is-user]:text-foreground",
       "group-[.is-assistant]:text-foreground",
       className
     )}
@@ -330,7 +330,7 @@ export const MessageBranchPage = ({
   return (
     <ButtonGroupText
       className={cn(
-        "border-none bg-transparent text-muted-foreground shadow-none",
+        "border-none bg-transparent type-number-sm text-muted-foreground shadow-none",
         className
       )}
       {...props}
@@ -409,7 +409,7 @@ const DiagramError = ({ error, retry }: MermaidErrorComponentProps) => (
     <AlertTitle>This diagram could not be drawn</AlertTitle>
     <AlertDescription>
       <p className="type-code break-all">{error}</p>
-      <Button className="mt-2 w-fit" onClick={retry} size="sm" type="button" variant="outline">
+      <Button className="mt-2 w-fit" onClick={retry} size="sm" type="button" variant="secondary">
         Try again
       </Button>
     </AlertDescription>

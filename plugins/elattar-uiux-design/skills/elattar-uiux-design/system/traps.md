@@ -3,7 +3,7 @@
 ## Contents
 
 1. [Dead references — the guard's blind spot](#1-dead-references--the-guards-blind-spot)
-2. [`text-action-bright` — legible in one theme, invisible in the other](#2-text-action-bright--legible-in-one-theme-invisible-in-the-other)
+2. [`text-warning` — a fill hue is not a text colour](#2-text-warning--a-fill-hue-is-not-a-text-colour)
 3. [Foregrounds that must NOT flip](#3-foregrounds-that-must-not-flip)
 4. [tailwind-merge does not know your scales](#4-tailwind-merge-does-not-know-your-scales)
 5. [Unlayered CSS beats layered CSS, whatever the specificity](#5-unlayered-css-beats-layered-css-whatever-the-specificity)
@@ -110,26 +110,32 @@ looks alive". Trap 13 is the same question from the other side — "the class lo
 dead and is alive" — and it is the more expensive of the two to get wrong,
 because the output is a confident sweep through working code.
 
-## 2. `text-action-bright` — legible in one theme, invisible in the other
+## 2. `text-warning` — a fill hue is not a text colour
 
-The text-safe end of a brand ramp is a **different shade in each theme**. On
-dark it is `--color-action-bright`; on light it is `--color-action-dark`. They
-are opposites.
+Each state hue is chosen as a **fill**: a badge tint, a progress bar, a dot. As
+copy it is too light — amber on white is the worst case. The text form is a
+separate token, `-ink`: the same hue mixed toward the foreground (72%, amber
+62%), so it reads in whichever theme it is in.
 
 A component cannot know which surface it is on, so it must not choose. Write
-**`text-action-ink`** and let the theme block answer.
+**`text-warning-ink`** (and `text-success-ink`, `text-destructive-ink`,
+`text-action-ink` for an accent glyph) and let the theme block answer.
 
-Measured on the colours page, live: on light, `action-ink` is 10.6:1 AAA and
-`action-bright` **fails at 1.9:1**. On dark it is exactly reversed.
+(History: the theme before the reading system had two-ended brand ramps, and
+`text-action-bright` measured 10.6:1 on dark and **1.9:1** on light. The ramps
+are gone; the lesson is the same.)
 
 ## 3. Foregrounds that must NOT flip
 
-The mirror-image mistake. `--color-value-foreground` is the label on the value
-foil, and it deliberately does not change between themes — because the foil is
-an **opaque** metal ramp and is the same lime on white as on black.
+The mirror-image mistake. The ink instrument surface (`bg-ink`,
+`bg-ink-surface`) is **dark in both themes**: tooltips, code blocks and
+instrument figures sit on it. So the text on it is `text-ink-foreground` /
+`text-ink-muted` / `text-ink-faint`, which never flip — never
+`text-foreground` or `text-background`, which do, and which put near-black copy
+on a near-black tooltip the moment the page is light.
 
-It previously used `text-background`, which is correct in a dark-only system and
-became white-on-lime the moment light mode existed.
+(The same bug shipped earlier with the old value foil, an opaque metal ramp
+whose label used `text-background` and went white-on-lime in light mode.)
 
 **The test:** does the *surface* flip? If yes, the foreground flips with it. If
 the surface is opaque and constant, the foreground must be constant too.
@@ -147,6 +153,9 @@ floating in a field, with the addon icons stranded outside it.
 
 The same bug had already shipped once for `text-*` before that.
 
+The reading system has two shadows, `shadow-sm` and `shadow-lg`, and both are
+taught to tailwind-merge; the trap returns with the next one.
+
 **If you add a `--shadow-*` or `--text-*` token to the CSS entry file, add it to the
 matching list in the tailwind-merge config (usually `lib/utils.ts`).** Otherwise it silently stops being overridable.
 
@@ -156,7 +165,8 @@ Tailwind puts `@utility` output in a layer. A third-party stylesheet injected at
 runtime — sonner does this — is unlayered. **Unlayered always wins**, so no
 selector written inside `@utility` can beat it, however many classes you stack.
 
-**What shipped:** the live toast's bloom broke on hover while its preview beside
+**What shipped** (on the theme before the reading system, which had a light
+"bloom" layer on every toast): the live toast's bloom broke on hover while its preview beside
 it was fine. Hovering sets `data-expanded="true"`, and sonner's unlayered rule
 takes `::after` — `bottom: 100%`, `height: ~15px` — lifting the layer carrying
 the hot core clean off the toast.
@@ -191,10 +201,13 @@ producing contrast ratios in the millions, which is how the mistake announces
 itself.
 
 **To measure a mixed or blended colour honestly, rasterise it:** paint the
-computed value into a 1×1 canvas and read the pixel back. That is how the
-premium button's worst-case 7.8:1 was established across the foil's gradient.
+computed value into a 1×1 canvas and read the pixel back. The reading system's
+`-ink` tokens are `color-mix(in oklch, …)`, so every one of them needs this.
 
 ## 8. Blend modes are arithmetic, not styling
+
+The reading system uses no blend modes. This stays because the next effect
+someone adds will.
 
 `mix-blend-mode: screen` **adds** light. It is correct on near-black and
 literally invisible on white. `multiply` is the inverse.
@@ -283,30 +296,26 @@ red/green figure with no sign or arrow.
 
 ## 12. State hues were dark-only until they were not
 
-`--color-success`, `--color-warning` and `--color-info` were chosen against
-zinc 950 and are correct there. On white they are decorative: measured, amber
-was **1.67:1** and cyan **1.81:1** — `text-warning` on a light surface was
-simply unreadable, and nothing said so.
+(History first, measured on the theme before the reading system.) The state
+hues were chosen against a near-black page and were correct there. On white
+they were decorative: amber measured **1.67:1** and cyan **1.81:1** —
+`text-warning` on a light surface was simply unreadable, and nothing said so.
 
-All four now follow the same `-ink` contract as the brand ramps:
-`text-success-ink`, `text-warning-ink`, `text-info-ink` resolve to a deep shade
-on light (5.0–5.5:1) and the lifted one on dark (7.8–11.9:1).
-`--destructive` was the last to get one — it is a single red in both themes and
-measured ~4.1:1 as a glyph on dark, so `text-destructive-ink` lifts it to 7.2:1
-there and leaves it unchanged on light, where it already cleared AA.
+The reading system keeps three state hues — `destructive`, `success`,
+`warning`; `info` is gone and reads grey — and each has an `-ink` text form,
+the hue mixed 72% (amber 62%) toward the foreground. Because the mix target is
+the theme's own foreground, the ink deepens on light and lifts on dark by
+construction.
 
 **Name the ink, never the raw hue, wherever a glyph or a label is involved.**
 The raw tokens remain correct for fills, dots and chips, where the shape carries
 the meaning and the colour is reinforcement — see trap 11.
 
-The swap cannot regress either theme, which is why it is always the right move on
-text: `--destructive-ink` **is** `--destructive` on light and lifts it on dark;
-`--success|warning|info-ink` **are** their raw tokens on dark and deepen on
-light. So `text-*-ink` equals `text-*` in the theme the raw token was chosen for,
-and improves the other.
+The swap keeps the hue and moves it toward the text colour, which is why it is
+always the right move on text.
 
 the `tokens` check's `state-colour-as-text` rule now fails the build on
-`text-destructive|success|warning|info` outside a comment. It was added because
+`text-destructive|success|warning` outside a comment. It was added because
 no guard could see this class of bug at all — `destructive` is a real token, so
 nothing was wrong with the *value*, only with which end of the pair was named,
 and the `refs` check resolves it happily. Run over the tree it was written against it
@@ -336,7 +345,7 @@ hides:
 | Spelling | Caught | Runs in the CSS entry file? |
 |---|---|---|
 | `text-destructive`, `text-warning`, … | yes | no — skipped with every literal rule |
-| `color: var(--color-warning)`, and the brand `-bright` / `-dark` ends | yes | **yes, deliberately** — it is the only file that spells it this way, and it was breaking the rule five times |
+| `color: var(--warning)`, and the accent fill `color: var(--action)` | yes | **yes, deliberately** — it is the only file that spells it this way, and it was breaking the rule five times |
 | `fill:` / `stroke:` naming a raw state hue | **no** | — |
 | a raw hue reaching text through a `--custom-property` indirection | **no** | — |
 
@@ -393,7 +402,7 @@ which answers it outright:
 ```css
 .data-open\:anim-open:where([data-state=open]),
 .data-open\:anim-open:where([data-open]:not([data-open=false]))
-  { animation: ds-open var(--duration-open) var(--ease-emphasized) both }
+  { animation: ds-open var(--duration-normal) var(--ease-enter) both }
 ```
 
 Emitted means alive. Absent means dead **or never referenced**, and those are not

@@ -112,7 +112,7 @@ const nodeTypes = {
         },
         {
           label: "NodeHeader",
-          body: <Meta items={[{ k: "className?", v: "string — merged after gap-0.5 rounded-t-md border-b bg-secondary p-3!" }, { k: "…rest", v: "The props of CardHeader." }]} />,
+          body: <Meta items={[{ k: "className?", v: "string — merged after gap-0.5 rounded-t-2xl px-4! pt-3.5! pb-2!" }, { k: "…rest", v: "The props of CardHeader." }]} />,
         },
         {
           label: "NodeTitle",
@@ -132,7 +132,7 @@ const nodeTypes = {
         },
         {
           label: "NodeFooter",
-          body: <Meta items={[{ k: "className?", v: "string — merged after rounded-b-md border-t bg-secondary p-3!" }, { k: "…rest", v: "The props of CardFooter." }]} />,
+          body: <Meta items={[{ k: "className?", v: "string — merged after rounded-b-2xl px-4! pt-2! pb-3.5! type-xsmall text-muted-foreground" }, { k: "…rest", v: "The props of CardFooter." }]} />,
         },
         {
           label: "Exported types",

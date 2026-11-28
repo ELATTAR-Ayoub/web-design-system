@@ -182,7 +182,7 @@ export const spec: ComponentDocSpec = {
                 { k: "InlineCitationSource.url?", v: "string. type-identifier, muted, truncated." },
                 { k: "InlineCitationSource.description?", v: "string. type-small, muted, clamped to three lines." },
                 { k: "InlineCitationSource.children?", v: "ReactNode, shown after the description." },
-                { k: "InlineCitationQuote", v: 'blockquote props. type-small, italic, muted, with a border-l-2 rule.' },
+                { k: "InlineCitationQuote", v: 'blockquote props. A filled rounded-lg bg-muted quote, px-3.5 py-2.5, type-small, italic, muted. No rule.' },
               ]}
             />
           ),

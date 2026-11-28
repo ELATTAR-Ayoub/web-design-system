@@ -123,10 +123,12 @@ describe("Button", () => {
   );
 
   it("never transforms case, caps included; caps takes the CTA role instead of the size role", () => {
+    // The filled primary pill is itself the CTA role (`.btn-primary`, 14/600),
+    // so the size-role half of this contract is asserted on a quiet variant.
     const { container } = render(
       <>
-        <Button variant="premium">Claim Reward</Button>
-        <Button variant="premium" emphasis="caps">Claim Reward</Button>
+        <Button variant="secondary">Claim Reward</Button>
+        <Button variant="secondary" emphasis="caps">Claim Reward</Button>
       </>
     );
     const [plain, caps] = [...container.querySelectorAll("button")];

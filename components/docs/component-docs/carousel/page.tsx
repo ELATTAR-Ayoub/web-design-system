@@ -38,15 +38,15 @@ export const spec: ComponentDocSpec = {
             <CarouselContent>
               {PACKS.map(([name, price]) => (
                 <CarouselItem key={name} className="basis-1/2 lg:basis-1/3">
-                  <div className="press rounded-lg border border-border bg-card p-4">
+                  <div className="press rounded-lg bg-muted p-4">
                     <AspectRatio
                       ratio={3 / 4}
-                      className="mb-4 rounded-md border border-border bg-action/12"
+                      className="mb-4 rounded-lg bg-background"
                     />
                     <p className="type-small text-muted-foreground">Eclipse series</p>
                     <p className="type-h4 mt-1.5 text-foreground">{name}</p>
                     <div className="mt-3 flex items-center justify-between">
-                      <span className="type-number-md text-action-ink">{price}</span>
+                      <span className="type-number-md text-foreground">{price}</span>
                       <Badge variant="secondary">6 Cards</Badge>
                     </div>
                   </div>
@@ -118,9 +118,9 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
             <CarouselContent className="h-64">
               {PACKS.slice(0, 4).map(([name, price]) => (
                 <CarouselItem key={name} className="basis-1/2">
-                  <div className="flex h-full items-center justify-between rounded-lg border border-border bg-card px-4">
+                  <div className="flex h-full items-center justify-between rounded-lg bg-muted px-4">
                     <span className="type-small text-foreground">{name}</span>
-                    <span className="type-number-sm text-action-ink">{price}</span>
+                    <span className="type-number-sm text-foreground">{price}</span>
                   </div>
                 </CarouselItem>
               ))}

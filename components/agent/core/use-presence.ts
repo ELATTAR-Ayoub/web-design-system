@@ -6,7 +6,10 @@ import { durationMs, type DurationToken } from "@/lib/motion/spring";
 
 export type PresencePhase = "enter" | "idle" | "exit";
 
-export function usePresence(open: boolean, exit: DurationToken = "fast") {
+// Unmounts when the exit has finished, not before: anim-exit runs on
+// --duration-normal, so that is the default wait. Nothing in the agent family
+// leaves on the frame it was told to.
+export function usePresence(open: boolean, exit: DurationToken = "normal") {
   const [mounted, setMounted] = useState(open);
   const [phase, setPhase] = useState<PresencePhase>("enter");
   const [prevOpen, setPrevOpen] = useState(open);

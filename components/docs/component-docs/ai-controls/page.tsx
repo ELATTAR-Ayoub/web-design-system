@@ -95,7 +95,7 @@ import { Controls } from "@/components/ai-elements/controls";
           body: (
             <Meta
               items={[
-                { k: "className?", v: "string — merged after gap-px overflow-hidden rounded-md border bg-card p-1 shadow-none! and a rule that sets each child button to --size-target-min (44px), rounded-md, no border, transparent, with a secondary hover fill." },
+                { k: "className?", v: "string — merged after gap-0.5 overflow-hidden rounded-xl border-0 bg-background p-1 shadow-sm! and a rule that sets each child button to --size-target-min (44px), rounded-md, no border, transparent, muted text, with an accent hover fill." },
                 { k: "showZoom?", v: "boolean, default true — the zoom in and zoom out buttons." },
                 { k: "showFitView?", v: "boolean, default true — the fit view button." },
                 { k: "showInteractive?", v: "boolean, default true — the lock button that toggles dragging, connecting and selecting." },

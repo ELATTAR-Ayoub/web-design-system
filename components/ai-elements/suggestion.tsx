@@ -33,7 +33,8 @@ export const Suggestion = ({
   suggestion,
   onClick,
   className,
-  variant = "outline",
+  // Vendored change: a suggestion is a filled pill, not an outline — space and fill, never lines.
+  variant = "secondary",
   size = "sm",
   children,
   ...props

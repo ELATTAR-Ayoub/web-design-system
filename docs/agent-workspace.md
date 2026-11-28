@@ -216,9 +216,9 @@ this system's roles:
 - **`terminal-colors`.** ANSI colours in a terminal result resolve to `-ink` roles,
   readable in both themes. 256-colour and truecolor output falls back to the
   terminal's foreground.
-- **The avatar.** `--agent` is the action ramp (the agent acts): action-dark in light mode
-  (`styles/tokens.css`), action-bright in dark; the
-  twelve `--agent-cube-*` values draw the faces, and
+- **The avatar.** `--agent` is an alias of `--action` (`styles/tokens.css`), so the
+  agent accents with the system and follows a re-accent; the
+  twelve `--agent-cube-*` values draw the faces in greys, and
   **`--agent-cube-accent` is the single knob** that recolours all twenty-six
   scenes. `agent-cube-*` keyframes live with the avatar.
 

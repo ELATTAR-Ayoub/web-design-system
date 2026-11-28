@@ -63,10 +63,10 @@ describe("Agent", () => {
     expect(document.querySelector('[data-slot="badge"]')).toBeNull();
   });
 
-  it("section labels use type-nav; instructions body uses type-body", () => {
+  it("section labels use type-label; instructions body uses type-body", () => {
     render(<Example />);
     for (const label of ["Instructions", "Tools", "Output Schema"]) {
-      expect(screen.getByText(label).className).toContain("type-nav");
+      expect(screen.getByText(label).className).toContain("type-label");
     }
     expect(screen.getByText("Answer with sources.").closest("div")?.className).toContain(
       "type-body",

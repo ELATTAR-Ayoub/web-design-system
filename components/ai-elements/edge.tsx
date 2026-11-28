@@ -28,12 +28,13 @@ const Temporary = ({
 
   return (
     <BaseEdge
-      className="stroke-1 stroke-ring"
+      className="stroke-2 stroke-subtle-foreground"
       id={id}
       path={edgePath}
-      // Vendored change: the stroke colour is set inline so it beats xyflow's unlayered edge-path rule.
+      // Vendored change: the stroke colour is set inline so it beats xyflow's unlayered edge-path rule. A temporary edge is inferred, so it is the one dashed wire.
       style={{
-        stroke: "var(--color-ring)",
+        stroke: "var(--color-subtle-foreground)",
+        strokeWidth: 2,
         strokeDasharray: "5, 5",
         ...style,
       }}

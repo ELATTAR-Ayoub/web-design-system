@@ -63,7 +63,6 @@ function Cartesian({
   return (
     <div className="flex h-full w-full flex-col gap-2 py-2">
       <div className="relative min-h-0 flex-1">{children}</div>
-      <div className="h-px w-full bg-border" />
       <div className="flex justify-between gap-4">
         {Array.from({ length: ticks }, (_, i) => (
           <Skeleton key={i} className="h-2 w-full max-w-8" />
@@ -106,7 +105,7 @@ function BarShape() {
         {bars.map((y, i) => (
           <Skeleton
             key={i}
-            className="w-full rounded-sm"
+            className="w-full rounded-md"
             style={{ height: pct(100 - y) }}
           />
         ))}
@@ -162,7 +161,7 @@ function TooltipShape() {
     <div className="relative h-full w-full">
       <BarShape />
       <div
-        className="absolute w-32 -translate-x-1/2 rounded-lg border border-border/50 bg-background p-2.5 shadow-sm"
+        className="absolute w-32 -translate-x-1/2 rounded-lg bg-background p-2.5 shadow-lg"
         style={{ left: pct(50), top: pct(14) }}
       >
         <Skeleton className="h-2 w-3/5" />

@@ -175,7 +175,7 @@ export const ReasoningTrigger = memo(
       <CollapsibleTrigger
         className={cn(
           // Vendored change: a line of small text is a ~20px target; `after:` restores 44px without moving the layout.
-          "relative after:absolute after:inset-x-0 after:-inset-y-3 flex w-full items-center gap-2 type-small text-muted-foreground transition-colors hover:text-foreground",
+          "relative after:absolute after:inset-x-0 after:-inset-y-3 flex w-full items-center gap-2 type-small text-muted-foreground transition-colors duration-fast ease-enter hover:text-foreground",
           className
         )}
         {...props}
@@ -186,7 +186,7 @@ export const ReasoningTrigger = memo(
             {getThinkingMessage(isStreaming, duration)}
             <Icon
               className={cn(
-                "transition-transform",
+                "transition-transform duration-normal ease-enter",
                 isOpen ? "rotate-180" : "rotate-0"
               )}
               icon={ChevronDownIcon}

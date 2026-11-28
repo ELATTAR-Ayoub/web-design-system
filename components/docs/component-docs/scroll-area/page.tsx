@@ -27,13 +27,13 @@ export const spec: ComponentDocSpec = {
       render: (
         <Panel label="Possible hits" className="max-w-sm">
           <ScrollArea className="h-64" aria-label="Possible hits">
-            <div className="divide-y divide-border">
+            <div className="flex flex-col gap-1 p-2">
               {Array.from({ length: 14 }).map((_, i) => (
                 <div key={i} className="flex items-center justify-between px-4 py-3">
                   <span className="type-small text-foreground">
                     Card #{String(i + 1).padStart(3, "0")}
                   </span>
-                  <span className="type-number-sm text-action-ink">
+                  <span className="type-number-sm text-foreground">
                     ${(1200 - i * 73).toFixed(2)}
                   </span>
                 </div>
@@ -42,7 +42,7 @@ export const spec: ComponentDocSpec = {
           </ScrollArea>
         </Panel>
       ),
-      source: `<ScrollArea className="h-64 rounded-lg border border-border" aria-label="Possible hits">
+      source: `<ScrollArea className="h-64 rounded-lg bg-muted" aria-label="Possible hits">
   {/* tall content */}
 </ScrollArea>`,
     },
@@ -61,7 +61,7 @@ export const spec: ComponentDocSpec = {
 
 export function PossibleHits() {
   return (
-    <ScrollArea className="h-64 rounded-lg border border-border" aria-label="Possible hits">
+    <ScrollArea className="h-64 rounded-lg bg-muted" aria-label="Possible hits">
       {/* tall content */}
     </ScrollArea>
   );
@@ -77,13 +77,13 @@ export function PossibleHits() {
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel label="Vertical — possible hits">
             <ScrollArea className="h-64" aria-label="Possible hits">
-              <div className="divide-y divide-border">
+              <div className="flex flex-col gap-1 p-2">
                 {Array.from({ length: 14 }).map((_, i) => (
                   <div key={i} className="flex items-center justify-between px-4 py-3">
                     <span className="type-small text-foreground">
                       Card #{String(i + 1).padStart(3, "0")}
                     </span>
-                    <span className="type-number-sm text-action-ink">
+                    <span className="type-number-sm text-foreground">
                       ${(1200 - i * 73).toFixed(2)}
                     </span>
                   </div>
@@ -98,7 +98,7 @@ export function PossibleHits() {
                 {PACKS.map((name) => (
                   <div
                     key={name}
-                    className="grid h-28 w-28 shrink-0 place-items-center rounded-md border border-border bg-muted"
+                    className="grid h-28 w-28 shrink-0 place-items-center rounded-md bg-muted"
                   >
                     <span className="type-small text-center text-muted-foreground">{name}</span>
                   </div>
@@ -108,11 +108,11 @@ export function PossibleHits() {
           </Panel>
         </div>
       ),
-      source: `<ScrollArea className="h-64 rounded-lg border border-border" aria-label="Possible hits">
-  <div className="divide-y divide-border">{/* rows */}</div>
+      source: `<ScrollArea className="h-64 rounded-lg bg-muted" aria-label="Possible hits">
+  <div className="flex flex-col gap-1 p-2">{/* rows */}</div>
 </ScrollArea>
 
-<ScrollArea className="w-full rounded-lg border border-border" aria-label="Card set rail">
+<ScrollArea className="w-full rounded-lg bg-muted" aria-label="Card set rail">
   <div className="flex gap-3 p-4">{/* cards */}</div>
 </ScrollArea>`,
     },
@@ -127,11 +127,11 @@ export function PossibleHits() {
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel label="Native — scrollbar-thin">
             <div
-              className="scrollbar-thin scrollbar-gutter-stable h-52 overflow-y-scroll rounded-lg border border-border bg-background"
+              className="scrollbar-thin scrollbar-gutter-stable h-52 overflow-y-scroll rounded-lg bg-muted"
               tabIndex={0}
               aria-label="Vertical browser scrollbar example"
             >
-              <div className="divide-y divide-border">
+              <div className="flex flex-col gap-1 p-2">
                 {Array.from({ length: 12 }).map((_, i) => (
                   <div key={i} className="flex items-center justify-between px-4 py-3">
                     <span className="type-small text-foreground">
@@ -146,7 +146,7 @@ export function PossibleHits() {
 
           <Panel label="Composed — ScrollArea">
             <ScrollArea className="h-52" aria-label="Vertical ScrollArea example">
-              <div className="divide-y divide-border">
+              <div className="flex flex-col gap-1 p-2">
                 {Array.from({ length: 12 }).map((_, i) => (
                   <div key={i} className="flex items-center justify-between px-4 py-3">
                     <span className="type-small text-foreground">
@@ -166,7 +166,7 @@ export function PossibleHits() {
 </div>
 
 {/* Composed — a contained application panel that wants a drawn rail */}
-<ScrollArea className="h-52 rounded-lg border border-border" aria-label="…">
+<ScrollArea className="h-52 rounded-lg bg-muted" aria-label="…">
   {/* tall content */}
 </ScrollArea>`,
     },

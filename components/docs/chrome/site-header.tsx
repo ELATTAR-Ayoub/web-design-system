@@ -40,7 +40,7 @@ function SiteHeader({
     <header
       data-slot="site-header"
       className={cn(
-        "sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md",
+        "sticky top-0 z-40 bg-background/82 backdrop-blur-md",
         className,
       )}
       {...props}
@@ -58,10 +58,10 @@ function SiteHeader({
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               className={cn(
-                "type-nav rounded-md px-2 py-1.5 transition-colors duration-fast",
+                "rounded-md px-2.5 py-1.5 transition-colors duration-fast ease-enter",
                 isActive(item.href)
-                  ? "text-foreground"
-                  : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                  ? "type-nav text-foreground"
+                  : "type-small text-muted-foreground hover:bg-accent hover:text-foreground",
               )}
             >
               {item.title}
@@ -80,7 +80,7 @@ function SiteHeader({
                   width between 768 and 1023 had no way to reach navigation at
                   all — no row, no trigger. One breakpoint, read from the same
                   place the row reads it, closes the gap. */}
-              <Button variant="outline" size="icon" className="lg:hidden">
+              <Button variant="ghost" size="icon-sm" className="rounded-md text-muted-foreground hover:text-foreground lg:hidden">
                 <Icon icon={Menu} size="md" tone="inherit" />
                 <span className="sr-only">{menuLabel}</span>
               </Button>
@@ -101,10 +101,10 @@ function SiteHeader({
                       href={item.href}
                       aria-current={isActive(item.href) ? "page" : undefined}
                       className={cn(
-                        "type-nav rounded-md px-3 py-3 transition-colors duration-fast",
+                        "rounded-md px-3 py-1.75 transition-colors duration-fast ease-enter",
                         isActive(item.href)
-                          ? "bg-accent text-foreground"
-                          : "text-muted-foreground hover:text-foreground",
+                          ? "type-nav bg-accent text-foreground"
+                          : "type-small text-muted-foreground hover:bg-accent hover:text-foreground",
                       )}
                     >
                       {item.title}

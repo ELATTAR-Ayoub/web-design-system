@@ -37,7 +37,7 @@ export type QueueItemProps = ComponentProps<"li">;
 export const QueueItem = ({ className, ...props }: QueueItemProps) => (
   <li
     className={cn(
-      "group flex flex-col gap-1 rounded-md px-3 py-1 type-small transition-colors hover:bg-muted",
+      "group flex flex-col gap-1 rounded-lg px-3 py-1.75 type-small transition-colors duration-fast ease-enter hover:bg-accent",
       className
     )}
     {...props}
@@ -55,10 +55,10 @@ export const QueueItemIndicator = ({
 }: QueueItemIndicatorProps) => (
   <span
     className={cn(
-      "mt-0.5 inline-block size-2.5 rounded-full border",
+      "mt-1 inline-block size-2.5 shrink-0 rounded-full",
       completed
-        ? "border-muted-foreground/20 bg-muted-foreground/10"
-        : "border-muted-foreground/50",
+        ? "bg-success"
+        : "ring-[1.5px] ring-subtle-foreground ring-inset",
       className
     )}
     {...props}
@@ -78,8 +78,8 @@ export const QueueItemContent = ({
     className={cn(
       "line-clamp-1 grow break-words",
       completed
-        ? "text-muted-foreground/50 line-through"
-        : "text-muted-foreground",
+        ? "text-muted-foreground line-through"
+        : "text-foreground",
       className
     )}
     {...props}
@@ -99,7 +99,7 @@ export const QueueItemDescription = ({
     className={cn(
       "ml-6 type-small",
       completed
-        ? "text-muted-foreground/40 line-through"
+        ? "text-muted-foreground line-through"
         : "text-muted-foreground",
       className
     )}
@@ -129,7 +129,7 @@ export const QueueItemAction = ({
 }: QueueItemActionProps) => (
   <Button
     className={cn(
-      "-m-2 opacity-0 transition-opacity hover:bg-transparent group-hover:opacity-100",
+      "-m-2 opacity-0 transition-opacity duration-fast ease-enter hover:bg-transparent group-hover:opacity-100 focus-visible:opacity-100",
       className
     )}
     size="icon"
@@ -137,7 +137,7 @@ export const QueueItemAction = ({
     variant="ghost"
     {...props}
   >
-    <span className="grid size-6 place-items-center rounded-full group-hover/button:bg-secondary">
+    <span className="grid size-6 place-items-center rounded-full group-hover/button:bg-background">
       {children}
     </span>
   </Button>
@@ -161,7 +161,7 @@ export const QueueItemImage = ({
   // eslint-disable-next-line @next/next/no-img-element
   <img
     alt=""
-    className={cn("h-8 w-8 rounded border object-cover", className)}
+    className={cn("size-8 rounded-md object-cover", className)}
     height={32}
     width={32}
     {...props}
@@ -178,7 +178,7 @@ export const QueueItemFile = ({
 }: QueueItemFileProps) => (
   <span
     className={cn(
-      "flex items-center gap-1 rounded border bg-muted px-2 py-1 type-identifier",
+      "flex items-center gap-1 rounded-sm bg-background px-2 py-1 type-identifier text-muted-foreground",
       className
     )}
     {...props}
@@ -222,7 +222,7 @@ export const QueueSectionTrigger = ({
   <CollapsibleTrigger asChild>
     <button
       className={cn(
-        "group flex w-full items-center justify-between rounded-md bg-muted/40 px-3 py-2 text-left type-nav text-muted-foreground transition-colors hover:bg-muted",
+        "group flex w-full items-center justify-between rounded-lg px-3 py-2 text-left type-nav text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground",
         className
       )}
       type="button"
@@ -248,7 +248,7 @@ export const QueueSectionLabel = ({
 }: QueueSectionLabelProps) => (
   <span className={cn("flex items-center gap-2", className)} {...props}>
     <Icon
-      className="transition-transform group-data-[state=closed]:-rotate-90"
+      className="transition-transform duration-normal ease-enter group-data-[state=closed]:-rotate-90"
       icon={ChevronDownIcon}
       tone="inherit"
     />
@@ -276,7 +276,7 @@ export type QueueProps = ComponentProps<"div">;
 export const Queue = ({ className, ...props }: QueueProps) => (
   <div
     className={cn(
-      "flex flex-col gap-2 rounded-xl border border-border bg-background px-3 pt-2 pb-2 shadow-sm",
+      "flex flex-col gap-2 rounded-2xl bg-muted p-2",
       className
     )}
     {...props}

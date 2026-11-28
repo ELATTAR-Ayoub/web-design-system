@@ -205,7 +205,7 @@ export function AgentWorkspace({
   const hasHistory = Boolean(conversations);
 
   const frame = cn(
-    "relative h-full min-h-0 overflow-hidden rounded-lg border border-border bg-background",
+    "relative h-full min-h-0 overflow-hidden rounded-2xl bg-background",
     className,
   );
 

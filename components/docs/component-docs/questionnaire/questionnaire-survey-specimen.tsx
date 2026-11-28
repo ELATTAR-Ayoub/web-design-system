@@ -49,7 +49,7 @@ export function BuyerSurveySpecimen() {
   if (result) {
     const recommendation = RECOMMENDATION[result.buys]?.[result.budget] ?? "Take a look around the Marketplace.";
     return (
-      <div className="max-w-lg space-y-4 rounded-lg border border-border bg-card p-6 text-center">
+      <div className="max-w-lg space-y-4 rounded-lg bg-muted p-6 text-center">
         <Icon icon={CheckCircle2} size="lg" tone="success" className="mx-auto" />
         <p className="type-h4 text-foreground">Recommended for you</p>
         <p className="type-small text-muted-foreground">{recommendation}</p>

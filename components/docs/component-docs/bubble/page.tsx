@@ -207,7 +207,6 @@ export function Reply() {
           >
             <CodeBlock
               language="tsx"
-              className="rounded-lg border border-border"
               code={`<Bubble variant="muted">
   <BubbleContent>Nice pull</BubbleContent>
   <BubbleReactions

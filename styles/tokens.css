@@ -335,6 +335,50 @@
   --shiki-ansi-bright-white: var(--ink-fg);
 }
 
+/* ── Optical spacing inputs ──────────────────────────────────────────────────
+   The one decision per control size (`--py`, in em so it scales with the
+   text) and the constants the `optical*` utilities derive everything else
+   from. See styles/utilities.css. */
+:root {
+  --cap: 1cap;
+  --lh: 1lh;
+  --py-xs: 0.25em; /* 12px text → 22 tall: badge, pill, count */
+  --py-sm: 0.2857em; /* 14px text → 28 tall: segment, chip, compact row */
+  --py-md: 0.4286em; /* 14px text → 32 tall: outline button, menu row, nav row */
+  --py-lg: 0.7143em; /* 14px text → 40 tall: primary button, input */
+  --py-xl: 0.8571em; /* 14px text → 44 tall: the touch floor */
+  --icon-size: 1rem;
+  /* What a quarter-circle corner removes from its square: 1 − π/4. A number,
+     not `pi`, so it needs no calc() constant support. `--curve-compensation`
+     tunes how much of it is given back (1 = all of it). */
+  --curve-loss: 0.2146;
+  --curve-compensation: 1;
+}
+
+/* Per-control inputs that must not leak into a nested control: a badge inside
+   a pill button keeps its own size, takes no curve compensation and has no
+   border to subtract. */
+@property --py-size {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --curve-pad {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --optical-border {
+  syntax: "*";
+  inherits: false;
+}
+
+@supports not (height: 1cap) {
+  :root {
+    --cap: 0.7em; /* Geist's cap height */
+  }
+}
+
 /* ── LIGHT ──────────────────────────────────────────────────────────────── */
 
 :root,

@@ -9,7 +9,7 @@ const props = (p: { fromX: number; fromY: number; toX: number; toY: number }) =>
   p as unknown as React.ComponentProps<typeof Connection>;
 
 describe("Connection", () => {
-  it("draws a bezier path from the drag origin to the pointer on the ring token", () => {
+  it("draws a bezier path from the drag origin to the pointer on the action-ink token", () => {
     const { container } = render(
       <svg>
         <Connection {...props({ fromX: 10, fromY: 20, toX: 110, toY: 220 })} />
@@ -18,7 +18,7 @@ describe("Connection", () => {
 
     const path = container.querySelector("path");
     expect(path).toBeInTheDocument();
-    expect(path?.getAttribute("stroke")).toBe("var(--color-ring)");
+    expect(path?.getAttribute("stroke")).toBe("var(--color-action-ink)");
     expect(path?.getAttribute("d")).toContain("M10,20");
     expect(path?.getAttribute("d")).toContain("110,220");
   });
@@ -36,6 +36,6 @@ describe("Connection", () => {
     // token (`var(--color-action-ink)`) rather than any literal hex value.
     expect(dot?.getAttribute("fill")).toBe("var(--color-action-ink)");
     expect(dot?.getAttribute("fill")).not.toMatch(/^#/);
-    expect(dot?.getAttribute("stroke")).toBe("var(--color-ring)");
+    expect(dot?.getAttribute("stroke")).toBe("var(--color-background)");
   });
 });

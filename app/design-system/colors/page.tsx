@@ -1,307 +1,363 @@
 import {
   Code,
+  DoDont,
   DsPageHeader,
   DsSection,
+  Meta,
   Note,
   PageFootNav,
-  Panel,
 } from "@/components/ds/kit";
-import { TokenSwatchList } from "@/components/ds/token-swatch";
-import { findCategory } from "@/lib/ds/nav";
+import { CodeBlock } from "@/components/ds/code-block";
+import { ContrastBadge, NeutralRamp, ThemeSwatch } from "@/components/ds/token-swatch";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
-const { category } = findCategory("foundations", "colors");
+type TokenRow = { token: string; light: string; dark: string; use: string };
 
-const monochrome = [
-  {
-    token: "--background",
-    name: "Background",
-    use: "The page. White on light, zinc 950 on dark. Utility: bg-background.",
-    measure: false,
-  },
-  {
-    token: "--card",
-    name: "Card",
-    use: "Containers. Aliased by --popover and --sidebar. Utilities: bg-card, bg-popover.",
-    measure: false,
-  },
-  {
-    token: "--muted",
-    name: "Muted",
-    use: "Fills and hairlines. Aliased by --secondary and --border. Utilities: bg-muted, border-border.",
-    measure: false,
-  },
-  {
-    token: "--accent",
-    name: "Accent",
-    use: "Hover surfaces and stronger borders. Aliased by --input. Utilities: bg-accent, border-input.",
-    measure: false,
-  },
-  {
-    token: "--foreground",
-    name: "Foreground",
-    use: "All primary text. Utility: text-foreground.",
-  },
-  {
-    token: "--muted-foreground",
-    name: "Muted foreground",
-    use: "Secondary text, metadata, helper copy. The one step that is not a mirror between themes — see the note below. Utility: text-muted-foreground.",
-  },
+/* Every semantic token in styles/tokens.css, with the step it points at in
+   each theme block. The swatches are painted by the browser inside a `.light`
+   and a `.dark` scope, so they cannot disagree with the stylesheet. */
+const SURFACES: TokenRow[] = [
+  { token: "--background", light: "0 (white)", dark: "950", use: "The page" },
+  { token: "--foreground", light: "950", dark: "50", use: "Text" },
+  { token: "--card", light: "0 (white)", dark: "900", use: "A card that sits on the page" },
+  { token: "--popover", light: "0 (white)", dark: "900", use: "Popover, menu, dialog, toast" },
+  { token: "--muted", light: "100", dark: "900", use: "Filled groups, specimens, rows, inline code" },
+  { token: "--muted-foreground", light: "600", dark: "400", use: "Secondary text, 7:1 or more" },
+  { token: "--subtle-foreground", light: "500", dark: "500", use: "Markers, bullets and dashed marks only, never text" },
+  { token: "--accent", light: "100", dark: "800", use: "Hover fill, current nav item, the on-this-page indicator" },
+  { token: "--secondary", light: "= muted", dark: "= muted", use: "shadcn alias of muted" },
+  { token: "--border", light: "200", dark: "white 10%", use: "A control's own edge. Never between areas" },
+  { token: "--input", light: "= border", dark: "= border", use: "A field's edge, where a field has one" },
+  { token: "--ring", light: "400", dark: "500", use: "The focus ring" },
+  { token: "--scrim", light: "ink 60%", dark: "ink 60%", use: "The dim behind a dialog or a drawer" },
 ];
 
-const action = [
-  {
-    token: "--color-action-ink",
-    name: "Action ink",
-    use: "The text-safe end, resolved for whichever theme you are in. The ONLY action colour allowed on text, icons and links. Utility: text-action-ink.",
-  },
-  {
-    token: "--color-action",
-    name: "Action bright",
-    use: "The lifted end. Ink on dark, and the focus ring there. Illegible as text on light — never name it directly.",
-  },
-  {
-    token: "--color-action",
-    name: "Action",
-    use: "The fill. Drives --primary: buttons, selection, active nav. Never carries a glyph — put text-primary-foreground on top.",
-  },
-  {
-    token: "--color-action",
-    name: "Action dark",
-    use: "The deep end. Ink on light, plus gradient floors and the foil ramp's base.",
-  },
+const ACCENT: TokenRow[] = [
+  { token: "--action", light: "900", dark: "200", use: "The accent fill: primary button, checked control, filled meter" },
+  { token: "--action-foreground", light: "50", dark: "900", use: "A label on the accent fill" },
+  { token: "--action-ink", light: "900", dark: "200", use: "A bare accent mark or glyph: a meter fill, an active square" },
+  { token: "--primary", light: "= action", dark: "= action", use: "shadcn alias, kept where its vocabulary needs it" },
+  { token: "--agent", light: "= action", dark: "= action", use: "The agent's mark, so it re-accents with the theme" },
 ];
 
-const value = [
-  {
-    token: "--color-action-ink",
-    name: "Value ink",
-    use: "The text-safe end, resolved per theme. Every figure, label and glyph that means worth.",
-  },
-  {
-    token: "--color-action",
-    name: "Value",
-    use: "Balances, rankings, premium actions, reward surfaces.",
-  },
-  {
-    token: "--color-action",
-    name: "Value bright",
-    use: "Reward moments and the foil gradient's top stop.",
-  },
-  {
-    token: "--color-action",
-    name: "Value dark",
-    use: "Foil gradient floor, and ink on light.",
-  },
+const STATES: TokenRow[] = [
+  { token: "--success", light: "green 700", dark: "green 400", use: "Done, published, better" },
+  { token: "--warning", light: "amber 600", dark: "amber 400", use: "Alert: held, needs a look" },
+  { token: "--destructive", light: "red 600", dark: "red 400", use: "Harm, danger, a failed state" },
+  { token: "--success-ink", light: "mix 72%", dark: "mix 72%", use: "Success text and glyphs" },
+  { token: "--warning-ink", light: "mix 62%", dark: "mix 62%", use: "Warning text and glyphs" },
+  { token: "--destructive-ink", light: "mix 72%", dark: "mix 72%", use: "Error text and glyphs" },
 ];
 
-const state = [
-  {
-    token: "--color-success",
-    name: "Success",
-    use: "Completed, cleared, live, gained. Emerald rather than a plain green, to open a gap against lime. A fill, a border or a bloom — never a glyph.",
-    measure: false,
-  },
-  {
-    token: "--color-warning",
-    name: "Warning",
-    use: "Pending, needs attention, purchase limit approaching. Amber, forty degrees off lime.",
-    measure: false,
-  },
-  {
-    token: "--color-info",
-    name: "Information",
-    use: "Neutral notices and explainers. Cyan rather than blue, so a notice cannot be mistaken for the brand.",
-    measure: false,
-  },
-  {
-    token: "--destructive",
-    name: "Destructive",
-    use: "shadcn's own. Deletes, failed payments, validation errors. Spent as a tint rather than a solid fill — not because the pairing fails, but because a solid red card recolours its own body copy and reads as a traffic light beside the other four Alert variants.",
-    measure: false,
-  },
+const CHARTS: TokenRow[] = [
+  { token: "--chart-1", light: "900", dark: "50", use: "The series that matters most" },
+  { token: "--chart-2", light: "500", dark: "400", use: "The second series" },
+  { token: "--chart-3", light: "300", dark: "600", use: "The third series" },
+  { token: "--chart-track", light: "200", dark: "800", use: "The empty part of a bar, a meter or a ring" },
 ];
 
-const code = [
-  { token: "--code-keyword", name: "Keyword", use: "Control flow and declarations: if, return, const, @media, decorators. Action ink." },
-  { token: "--code-string", name: "String", use: "Quoted literals and URLs. Success ink." },
-  { token: "--code-number", name: "Number", use: "Numeric, boolean and constant literals; regular expressions. Value ink." },
-  { token: "--code-function", name: "Function", use: "Calls and declarations. Info ink." },
-  { token: "--code-type", name: "Type", use: "A KIND of thing: class names, built-ins, tags, CSS selectors. Warning ink." },
-  { token: "--code-variable", name: "Variable", use: "A SPECIFIC thing: properties, parameters, variables, attribute names. Destructive ink." },
-  { token: "--code-punctuation", name: "Punctuation", use: "Structural marks and operators. Foreground." },
-  { token: "--code-comment", name: "Comment", use: "Comments. Muted foreground — already tuned as body text." },
+const SIDEBAR: TokenRow[] = [
+  { token: "--sidebar", light: "= background", dark: "= background", use: "The app sidebar's ground. Its -foreground, -accent, -border and -ring follow the page tokens" },
 ];
 
-const stateInk = [
-  {
-    token: "--color-success-ink",
-    name: "Success ink",
-    use: "Every success glyph, label and figure, and the Stat delta's favourable direction. Utility: text-success-ink.",
-  },
-  {
-    token: "--color-warning-ink",
-    name: "Warning ink",
-    use: "Every warning glyph and label. Utility: text-warning-ink.",
-  },
-  {
-    token: "--color-info-ink",
-    name: "Information ink",
-    use: "Every informational glyph and label. Utility: text-info-ink.",
-  },
-  {
-    token: "--color-destructive-ink",
-    name: "Destructive ink",
-    use: "Field errors, failed states, destructive glyphs. Utility: text-destructive-ink.",
-  },
+function TokenTable({ rows }: { rows: TokenRow[] }) {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Token</TableHead>
+          <TableHead>Light</TableHead>
+          <TableHead>Dark</TableHead>
+          <TableHead>Use</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((row) => (
+          <TableRow key={row.token}>
+            <TableCell>
+              <Code>{row.token}</Code>
+            </TableCell>
+            <TableCell>
+              <ThemeSwatch token={row.token} theme="light" label={row.light} />
+            </TableCell>
+            <TableCell>
+              <ThemeSwatch token={row.token} theme="dark" label={row.dark} />
+            </TableCell>
+            <TableCell className="type-small min-w-48 whitespace-normal text-muted-foreground">
+              {row.use}
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
+const INK = [
+  { token: "--color-ink", name: "ink", use: "The instrument ground" },
+  { token: "--color-ink-surface", name: "ink-surface", use: "A panel or a tooltip on it" },
+  { token: "--color-ink-raised", name: "ink-raised", use: "A node, a copy button" },
+  { token: "--color-ink-foreground", name: "ink-foreground", use: "Text and the first series" },
+  { token: "--color-ink-muted", name: "ink-muted", use: "Labels and secondary text" },
+  { token: "--color-ink-faint", name: "ink-faint", use: "Kickers and axis ticks, 5.4:1" },
+  { token: "--color-ink-signal", name: "ink-signal", use: "Harm, on ink" },
+  { token: "--color-ink-success", name: "ink-success", use: "Better, on ink" },
+  { token: "--color-ink-warning", name: "ink-warning", use: "Alert, on ink" },
+];
+
+const REACCENT = `/* styles/tokens.css: the accent, three lines per theme block */
+:root,
+.light {
+  --action: oklch(0.546 0.245 262.881);
+  --action-foreground: var(--neutral-50);
+  --action-ink: oklch(0.488 0.243 264.376);
+}
+
+.dark {
+  --action: oklch(0.623 0.214 259.815);
+  --action-foreground: var(--neutral-50);
+  --action-ink: oklch(0.707 0.165 254.624);
+}`;
+
+const CONTRAST = [
+  { k: "foreground on background", token: "--foreground", against: "--background" },
+  { k: "foreground on muted", token: "--foreground", against: "--muted" },
+  { k: "muted-foreground on background", token: "--muted-foreground", against: "--background" },
+  { k: "muted-foreground on muted", token: "--muted-foreground", against: "--muted" },
+  { k: "action-foreground on action", token: "--action-foreground", against: "--action" },
+  { k: "action-ink on background", token: "--action-ink", against: "--background" },
+  { k: "success-ink on background", token: "--success-ink", against: "--background" },
+  { k: "warning-ink on background", token: "--warning-ink", against: "--background" },
+  { k: "destructive-ink on background", token: "--destructive-ink", against: "--background" },
+  { k: "ink-muted on ink-surface", token: "--ink-muted", against: "--ink-surface" },
+  { k: "ink-faint on ink-surface", token: "--ink-faint", against: "--ink-surface" },
 ];
 
 export default function ColorsPage() {
   return (
     <>
       <DsPageHeader
-        eyebrow="Sections"
-        title={category.title}
-        blurb={category.blurb}
-        contents={category.contents}
+        eyebrow="Foundations"
+        title="Color"
+        blurb="Pure greys with zero chroma, one accent role and three hues that carry a signal. Semantic tokens point into the neutral scale and swap for dark."
+        meta={[
+          { k: "Scale", v: "shadcn neutral" },
+          { k: "Accent", v: "action" },
+          { k: "Signals", v: "Green · amber · red" },
+          { k: "Figures", v: "Ink, in both themes" },
+        ]}
       />
 
-      <Note tone="action" title="Measured, not asserted" className="mb-12">
-        Every value below is read from the live stylesheet and every contrast
-        ratio is computed from it at runtime. Nothing on this page is typed by
-        hand, so it cannot disagree with <Code>app/globals.css</Code> — and it
-        re-measures when you flip the theme, so the ratios you are reading are
-        the ratios for the mode you are actually in. The rules that govern all of
-        it live in <Code>RULES.md</Code>.
-      </Note>
-
       <DsSection
-        id="monochrome"
-        title="Monochrome — zinc"
-        description="Six steps on shadcn's own token names, read downward on light and upward on dark. There is no second naming system."
+        id="neutral"
+        toc="Neutral scale"
+        title="Eleven greys, 50 to 950, carry the whole interface"
+        description="The shadcn neutral scale with zero chroma. Every surface, text and chart grey is one of these steps; nothing on screen is tinted."
       >
-        <TokenSwatchList tokens={monochrome} />
-        <Note tone="value" title="The one step that is not a mirror" className="mt-4">
-          Every other neutral inverts cleanly between the two themes. Muted
-          foreground does not. On dark it is zinc 300, which measures about 13:1;
-          the mirror image would be zinc 400 on white, which measures 3.1:1 and
-          fails AA outright. Nor is it zinc 500, which this system shipped for a
-          long time: that clears AA on <Code>--background</Code> and misses it on{" "}
-          <Code>--muted</Code> by a tenth of a point — and muted text on a muted
-          fill is the most repeated pair in the whole system. Light sits one step
-          deeper than zinc 500 so both pairs clear. Flip the theme and watch the
-          ratio above: it stays legal in both, and it gets there by different
-          means.
-        </Note>
+        <NeutralRamp />
       </DsSection>
 
       <DsSection
-        id="action"
-        title="Action — the thing that acts"
-        description="Buttons, links, focus, selection, the agent. It answers one question: can I act on this, or is this the thing I picked? It is a blue today; it has been purple and wine before, and no component knew."
+        id="tokens"
+        toc="Tokens"
+        title="Semantic tokens point into the scale and swap for dark"
+        description="A component names the role, never the step. The theme block answers with a step from the scale."
       >
-        <TokenSwatchList tokens={action} />
-        <Note tone="action" title="One text-safe shade per theme — and it is not the same shade" className="mt-4">
-          The ratios above are measured live, so flip the theme and watch them
-          trade places. On dark, <Code>--color-action</Code> clears AA and
-          the deep end fails. On light it is exactly reversed. A component cannot
-          know which surface it is sitting on, so it never names either end — it
-          writes <Code>text-action-ink</Code>, and the theme block answers.
-          The mid shade is a fill in both themes and can never carry a glyph;
-          put <Code>text-primary-foreground</Code> on top of it.
-        </Note>
-      </DsSection>
-
-      <DsSection
-        id="value"
-        title="Value — the thing that is worth something"
-        description="Balances, rankings, rewards, premium actions. Nothing else. It is lime today, and it follows the same ink rule the action ramp does."
-      >
-        <TokenSwatchList tokens={value} />
-      </DsSection>
-
-      <DsSection
-        id="state"
-        title="State"
-        description="Four meanings, fixed. Two of them moved when the brand did, and both moves were forced rather than aesthetic."
-      >
-        <TokenSwatchList tokens={state} />
-
-        <h3 className="type-h4 mt-8 mb-4 text-foreground">
-          The text-safe end of each
-        </h3>
-        <TokenSwatchList tokens={stateInk} />
-
-        <Note tone="error" title="A mark with no foreground of its own is on this contract too" className="mt-4">
-          Only <Code>-ink</Code> may carry a glyph, a label or a figure — and
-          the rule reaches further than text. A button may be as dark as it
-          likes because it brings its own label; a progress fill, a slider range
-          and a 2px tab rule bring nothing, so the only thing making them
-          visible is their contrast with the surface under them. Those name{" "}
-          <Code>bg-action-ink</Code> and the state inks for the same reason.
-          Fills, borders, rings and blooms keep the raw token above.
-        </Note>
-
-        <Note tone="value" title="Why info is cyan and success is emerald" className="mt-4">
-          A state colour has one job: to be unmistakable for anything else on the
-          screen. Information used to be blue 400, which stopped working the
-          moment action became blue — a neutral notice read as a promotion.
-          Success used to be green 400, a few degrees from lime, which is too
-          close when a completed sale and a valuable one appear in the same
-          same row. Warning did not move and gained separation for free: it is
-          amber, and lime sits forty degrees away from it, where the old value
-          hue sat almost on top of it. That collision is the one this rebrand
-          fixed by accident.
-        </Note>
-      </DsSection>
-
-      <DsSection
-        id="code"
-        title="Code"
-        description="Eight roles for highlighted code, each pointing at a colour already on this page, so a code block follows the theme and never brings a palette of its own."
-      >
-        <TokenSwatchList tokens={code} />
-
-        <Note tone="action" title="Two highlighters, one set of roles" className="mt-4">
-          The agent family&apos;s Prism code block colours each <Code>.token.*</Code>{" "}
-          class from these roles (<Code>styles/utilities.css</Code>). The AI
-          Elements code blocks — <Code>CodeBlock</Code> and the code inside an
-          agent&apos;s answer — highlight with Shiki&apos;s CSS-variables theme{" "}
-          (<Code>lib/code-theme.ts</Code>), which writes{" "}
-          <Code>var(--shiki-token-keyword)</Code> and so on instead of a colour;{" "}
-          <Code>styles/tokens.css</Code> aliases every <Code>--shiki-*</Code> name to
-          the role it means. Neither ships GitHub&apos;s or any other vendor
-          palette.
-        </Note>
-      </DsSection>
-
-      <DsSection
-        id="beyond"
-        title="What is deliberately not a colour token"
-        description="Two things this system refuses to express as a colour, because a colour is the wrong tool for both."
-      >
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Panel label="Texture">
-            <p className="type-small text-muted-foreground">
-              A surface that has to feel rare, precious or alive is a{" "}
-              <em>texture</em>, not a hue — a moving gradient, a foil ramp, an
-              iridescent bloom. Those live in <Code>globals.css</Code> as
-              utilities (<Code>foil-value</Code>, <Code>bloom-cosmic</Code>,{" "}
-              <Code>sheen-action</Code>) and are built from the two ramps above,
-              so they follow a rebrand without carrying colour tokens of their
-              own.
-            </p>
-          </Panel>
-          <Panel label="Meaning">
-            <p className="type-small text-muted-foreground">
-              Nothing may be communicated by colour alone. A state ships its
-              glyph and its label as well as its hue; a status ships its
-              sentence. The four state colours above are a second signal on top
-              of a first one, never the only one — which is also what keeps this
-              system legible when both themes and every form of colour-blindness
-              are accounted for.
-            </p>
-          </Panel>
+        <div className="flex flex-col gap-10">
+          <TokenTable rows={SURFACES} />
+          <TokenTable rows={SIDEBAR} />
         </div>
+      </DsSection>
+
+      <DsSection
+        id="accent"
+        toc="Accent"
+        title="One role accents, so a theme re-accents in three lines"
+        description="Anything that accents goes through action: the primary button, the selected item's mark, a filled meter, the active on-this-page square, a checked box. In this theme it is the darkest grey on light and the lightest on dark."
+      >
+        <div className="flex flex-col gap-5">
+          <TokenTable rows={ACCENT} />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex flex-col gap-3 rounded-xl bg-muted p-5">
+              <p className="type-label text-muted-foreground">A fill with its own label</p>
+              <span className="type-cta inline-flex h-10 w-fit items-center rounded-full bg-action px-4.5 text-action-foreground">
+                Publish the run
+              </span>
+              <p className="type-small text-muted-foreground">
+                <Code>bg-action</Code> with <Code>text-action-foreground</Code>.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 rounded-xl bg-muted p-5">
+              <p className="type-label text-muted-foreground">A bare mark</p>
+              <span className="block h-2.5 w-full overflow-hidden rounded-full bg-background">
+                <span className="anim-grow-x block h-full w-3/5 rounded-full bg-action-ink" />
+              </span>
+              <p className="type-small text-muted-foreground">
+                <Code>bg-action-ink</Code>: a meter fill, a dot, a rule. It brings no label, so it must read on the surface.
+              </p>
+            </div>
+          </div>
+          <Note title="Never the foreground for an accent">
+            A mark that names <Code>bg-foreground</Code> or <Code>bg-primary</Code> stays grey when the theme re-accents. Name <Code>action</Code> and the theme decides.
+          </Note>
+          <CodeBlock code={REACCENT} language="css" />
+          <p className="type-small text-muted-foreground">
+            The sample above re-accents in blue. Nothing else changes: no component names a hue.
+          </p>
+        </div>
+      </DsSection>
+
+      <DsSection
+        id="states"
+        toc="State hues"
+        title="Green, amber and red mean something, and nothing else gets a hue"
+        description="Green means done or better, amber means alert, red means harm or danger. There is no info hue, no brand gradient, no hue for decoration."
+      >
+        <div className="flex flex-col gap-5">
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              { name: "Success", fill: "bg-success", tint: "bg-success/14 text-success-ink", badge: "Published", ink: "--success-ink · 72%" },
+              { name: "Warning", fill: "bg-warning", tint: "bg-warning/16 text-warning-ink", badge: "Held", ink: "--warning-ink · 62%" },
+              { name: "Destructive", fill: "bg-destructive", tint: "bg-destructive/14 text-destructive-ink", badge: "Stopped at budget", ink: "--destructive-ink · 72%" },
+            ].map((state) => (
+              <div key={state.name} className="flex flex-col gap-3 rounded-xl bg-muted p-5">
+                <span className={`block h-10 rounded-lg ${state.fill}`} />
+                <p className="type-nav text-foreground">{state.name}</p>
+                <span className={`type-label inline-flex h-5.5 w-fit items-center rounded-full px-2 ${state.tint}`}>
+                  {state.badge}
+                </span>
+                <p className="type-xsmall text-muted-foreground">{state.ink}</p>
+              </div>
+            ))}
+          </div>
+          <TokenTable rows={STATES} />
+          <Meta
+            items={[
+              {
+                k: "The -ink recipe",
+                v: (
+                  <>
+                    Text in a state hue is the hue mixed toward the foreground:{" "}
+                    <Code>color-mix(in oklch, var(--success) 72%, var(--foreground))</Code>. Amber takes 62% because it is the lightest hue. The mix follows the theme, so the text stays readable in both.
+                  </>
+                ),
+              },
+              {
+                k: "Fills and tints",
+                v: (
+                  <>
+                    A solid fill is <Code>bg-success</Code>; a badge or a row tint is <Code>bg-success/14</Code> with <Code>text-success-ink</Code> on it.
+                  </>
+                ),
+              },
+              {
+                k: "Never by hue alone",
+                v: "A state carries its word or its glyph as well as its hue, so it survives greyscale and every kind of colour blindness.",
+              },
+            ]}
+          />
+        </div>
+      </DsSection>
+
+      <DsSection
+        id="charts"
+        toc="Chart greys"
+        title="Charts use three greys in order of weight, and a track"
+        description="The series that matters is the darkest on light and the lightest on dark. A hue enters a chart only to mark harm or something better."
+      >
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-3 rounded-xl bg-muted p-5">
+            <div className="flex h-8 gap-0.75 overflow-hidden rounded-md bg-chart-track">
+              <span className="anim-grow-x block bg-chart-1" style={{ width: "35%" }} />
+              <span className="anim-grow-x block bg-chart-2 [--enter-stage:2]" style={{ width: "35%" }} />
+              <span className="anim-grow-x block bg-chart-3 [--enter-stage:4]" style={{ width: "10%" }} />
+            </div>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              {[
+                { name: "chart-1", fill: "bg-chart-1" },
+                { name: "chart-2", fill: "bg-chart-2" },
+                { name: "chart-3", fill: "bg-chart-3" },
+                { name: "chart-track", fill: "bg-chart-track" },
+              ].map(({ name, fill }) => (
+                <span key={name} className="type-xsmall inline-flex items-center gap-2 text-foreground">
+                  <i className={`block size-2.5 rounded-sm ${fill}`} />
+                  {name}
+                </span>
+              ))}
+            </div>
+          </div>
+          <TokenTable rows={CHARTS} />
+        </div>
+      </DsSection>
+
+      <DsSection
+        id="ink"
+        toc="Ink"
+        title="Ink is the instrument surface, dark in both themes"
+        description="Tooltips, code and instrument figures sit on ink, like a dashboard card set into the page. Its greys and signals are fixed, so a figure reads the same in light and dark."
+      >
+        <div className="flex flex-col gap-6 rounded-2xl bg-ink p-6 text-ink-foreground shadow-lg">
+          <p className="type-label text-ink-muted">The ink set</p>
+          <div className="grid gap-2 sm:grid-cols-3">
+            {INK.map((swatch) => (
+              <div key={swatch.name} className="flex items-center gap-3 rounded-xl bg-ink-surface p-3">
+                <i
+                  className="block size-8 shrink-0 rounded-md ring-1 ring-ink-foreground/15 ring-inset"
+                  style={{ background: `var(${swatch.token})` }}
+                />
+                <span className="flex min-w-0 flex-col">
+                  <span className="type-nav text-ink-foreground">{swatch.name}</span>
+                  <span className="type-xsmall text-ink-muted">{swatch.use}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="type-xsmall text-ink-muted">
+            <span className="type-label me-2 text-ink-faint">Source</span>
+            styles/tokens.css, the ink block in :root
+          </p>
+        </div>
+        <p className="type-small mt-5 text-muted-foreground">
+          Code samples use the same surface, in greys only: keywords and calls brightest, strings and values one step down, comments faintest.
+        </p>
+      </DsSection>
+
+      <DsSection
+        id="contrast"
+        toc="Contrast"
+        title="Every text grey is readable, measured in the theme you are in"
+        description="Text greys pass 4.5:1 on the surface they sit on, usually 7:1. Each ratio below is computed from the live stylesheet, and changes when the theme does."
+      >
+        <Meta
+          items={CONTRAST.map((pair) => ({
+            k: pair.k,
+            v: <ContrastBadge token={pair.token} against={pair.against} />,
+          }))}
+        />
+      </DsSection>
+
+      <DsSection id="rules" toc="Do and don't" title="Grey first, colour for signal">
+        <DoDont
+          dos={[
+            "Name the role: text-muted-foreground, bg-muted, bg-action.",
+            "Use the three chart greys in order of importance.",
+            "Put state text in its -ink token, on a /14 tint at most.",
+            "Re-accent by changing the three action lines in each theme block.",
+          ]}
+          donts={[
+            "Use a hue that means nothing.",
+            "Set text in subtle-foreground. It is for markers only.",
+            "Use bg-foreground or bg-primary for an accent mark.",
+            "Separate two areas with a border. Use space or a fill.",
+          ]}
+        />
       </DsSection>
 
       <PageFootNav groupId="foundations" slug="colors" />

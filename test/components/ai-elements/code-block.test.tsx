@@ -64,9 +64,10 @@ describe("CodeBlock", () => {
     expect(onCopy).toHaveBeenCalled();
   });
 
-  it("keeps the container on the token scale — border and radius, not an invented value", () => {
+  it("is an ink surface on the token scale — no border, the xl radius", () => {
     const { container } = render(<CodeBlock code={sample} language="tsx" />);
     const root = container.firstElementChild as HTMLElement;
-    expect(root).toHaveClass("rounded-lg", "border", "bg-background");
+    expect(root).toHaveClass("rounded-xl", "bg-ink", "text-ink-foreground");
+    expect(root).not.toHaveClass("border");
   });
 });

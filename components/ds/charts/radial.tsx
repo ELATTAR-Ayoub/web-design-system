@@ -15,6 +15,7 @@ import { useChartMotion } from "@/components/ds/chart-motion";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 
 import { BROWSER_CONFIG, BROWSERS, DESKTOP_MOBILE_CONFIG, PLOT } from "./data";
+import { ChartFigure } from "./source";
 
 const RING_RADIUS_TOKEN = "--radius-md";
 const STACK_RADIUS_TOKEN = "--radius-sm";
@@ -47,33 +48,37 @@ function useStackCornerRadius(): number {
 export function RadialSimple() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
-      <RadialBarChart data={BROWSERS} innerRadius={30} outerRadius={110}>
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent hideLabel nameKey="browser" />}
-          {...motion}
-        />
-        <RadialBar dataKey="visitors" background {...motion} />
-      </RadialBarChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
+        <RadialBarChart data={BROWSERS} innerRadius={30} outerRadius={110}>
+          <ChartTooltip
+            cursor={false}
+            content={<ChartTooltipContent hideLabel nameKey="browser" />}
+            {...motion}
+          />
+          <RadialBar dataKey="visitors" background {...motion} />
+        </RadialBarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function RadialGrid() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
-      <RadialBarChart data={BROWSERS} innerRadius={30} outerRadius={100}>
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent hideLabel nameKey="browser" />}
-          {...motion}
-        />
-        <PolarGrid gridType="circle" />
-        <RadialBar dataKey="visitors" {...motion} />
-      </RadialBarChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
+        <RadialBarChart data={BROWSERS} innerRadius={30} outerRadius={100}>
+          <ChartTooltip
+            cursor={false}
+            content={<ChartTooltipContent hideLabel nameKey="browser" />}
+            {...motion}
+          />
+          <PolarGrid gridType="circle" />
+          <RadialBar dataKey="visitors" {...motion} />
+        </RadialBarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -116,18 +121,20 @@ function RadialArcLabel({ viewBox, value }: { viewBox?: unknown; value?: unknown
 export function RadialLabel() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
-      <RadialBarChart data={BROWSERS} startAngle={-90} endAngle={380} innerRadius={30} outerRadius={110}>
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent hideLabel nameKey="browser" />}
-          {...motion}
-        />
-        <RadialBar dataKey="visitors" background {...motion}>
-          <LabelList dataKey="browser" content={RadialArcLabel} />
-        </RadialBar>
-      </RadialBarChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
+        <RadialBarChart data={BROWSERS} startAngle={-90} endAngle={380} innerRadius={30} outerRadius={110}>
+          <ChartTooltip
+            cursor={false}
+            content={<ChartTooltipContent hideLabel nameKey="browser" />}
+            {...motion}
+          />
+          <RadialBar dataKey="visitors" background {...motion}>
+            <LabelList dataKey="browser" content={RadialArcLabel} />
+          </RadialBar>
+        </RadialBarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -142,42 +149,44 @@ export function RadialText() {
   const motion = useChartMotion();
   const cornerRadius = useRingCornerRadius();
   return (
-    <ChartContainer config={RADIAL_TEXT_CONFIG} className={PLOT}>
-      <RadialBarChart
-        data={RADIAL_TEXT_DATA}
-        startAngle={0}
-        endAngle={250}
-        innerRadius={80}
-        outerRadius={110}
-      >
-        <PolarGrid
-          gridType="circle"
-          radialLines={false}
-          stroke="none"
-          className="first:fill-muted last:fill-background"
-          polarRadius={[86, 74]}
-        />
-        <RadialBar dataKey="visitors" background cornerRadius={cornerRadius} {...motion} />
-        <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
-          <Label
-            content={({ viewBox }) => {
-              if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                return (
-                  <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
-                    <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground type-number-xl">
-                      {RADIAL_TEXT_DATA[0].visitors.toLocaleString()}
-                    </tspan>
-                    <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} className="fill-muted-foreground">
-                      Visitors
-                    </tspan>
-                  </text>
-                );
-              }
-            }}
+    <ChartFigure>
+      <ChartContainer config={RADIAL_TEXT_CONFIG} className={PLOT}>
+        <RadialBarChart
+          data={RADIAL_TEXT_DATA}
+          startAngle={0}
+          endAngle={250}
+          innerRadius={80}
+          outerRadius={110}
+        >
+          <PolarGrid
+            gridType="circle"
+            radialLines={false}
+            stroke="none"
+            className="first:fill-muted last:fill-background"
+            polarRadius={[86, 74]}
           />
-        </PolarRadiusAxis>
-      </RadialBarChart>
-    </ChartContainer>
+          <RadialBar dataKey="visitors" background cornerRadius={cornerRadius} {...motion} />
+          <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
+            <Label
+              content={({ viewBox }) => {
+                if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                  return (
+                    <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+                      <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground type-number-xl">
+                        {RADIAL_TEXT_DATA[0].visitors.toLocaleString()}
+                      </tspan>
+                      <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} className="fill-muted-foreground">
+                        Visitors
+                      </tspan>
+                    </text>
+                  );
+                }
+              }}
+            />
+          </PolarRadiusAxis>
+        </RadialBarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -191,36 +200,38 @@ const RADIAL_SHAPE_CONFIG = {
 export function RadialShape() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={RADIAL_SHAPE_CONFIG} className={PLOT}>
-      <RadialBarChart data={RADIAL_SHAPE_DATA} endAngle={100} innerRadius={80} outerRadius={140}>
-        <PolarGrid
-          gridType="circle"
-          radialLines={false}
-          stroke="none"
-          className="first:fill-muted last:fill-background"
-          polarRadius={[86, 74]}
-        />
-        <RadialBar dataKey="visitors" background {...motion} />
-        <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
-          <Label
-            content={({ viewBox }) => {
-              if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                return (
-                  <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
-                    <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground type-number-xl">
-                      {RADIAL_SHAPE_DATA[0].visitors.toLocaleString()}
-                    </tspan>
-                    <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} className="fill-muted-foreground">
-                      Visitors
-                    </tspan>
-                  </text>
-                );
-              }
-            }}
+    <ChartFigure>
+      <ChartContainer config={RADIAL_SHAPE_CONFIG} className={PLOT}>
+        <RadialBarChart data={RADIAL_SHAPE_DATA} endAngle={100} innerRadius={80} outerRadius={140}>
+          <PolarGrid
+            gridType="circle"
+            radialLines={false}
+            stroke="none"
+            className="first:fill-muted last:fill-background"
+            polarRadius={[86, 74]}
           />
-        </PolarRadiusAxis>
-      </RadialBarChart>
-    </ChartContainer>
+          <RadialBar dataKey="visitors" background {...motion} />
+          <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
+            <Label
+              content={({ viewBox }) => {
+                if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                  return (
+                    <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+                      <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground type-number-xl">
+                        {RADIAL_SHAPE_DATA[0].visitors.toLocaleString()}
+                      </tspan>
+                      <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} className="fill-muted-foreground">
+                        Visitors
+                      </tspan>
+                    </text>
+                  );
+                }
+              }}
+            />
+          </PolarRadiusAxis>
+        </RadialBarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -232,49 +243,51 @@ export function RadialStacked() {
   const totalVisitors = RADIAL_STACKED_DATA[0].desktop + RADIAL_STACKED_DATA[0].mobile;
 
   return (
-    <ChartContainer config={DESKTOP_MOBILE_CONFIG} className={PLOT}>
-      <RadialBarChart data={RADIAL_STACKED_DATA} endAngle={180} innerRadius={80} outerRadius={130}>
-        <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
-        <PolarAngleAxis type="number" domain={[0, totalVisitors]} tick={false} axisLine={false} />
-        <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
-          <Label
-            content={({ viewBox }) => {
-              if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                return (
-                  <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle">
-                    <tspan
-                      x={viewBox.cx}
-                      y={(viewBox.cy ?? 0) - 16}
-                      className="fill-foreground type-number-lg"
-                    >
-                      {totalVisitors.toLocaleString()}
-                    </tspan>
-                    <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 4} className="fill-muted-foreground">
-                      Visitors
-                    </tspan>
-                  </text>
-                );
-              }
-            }}
+    <ChartFigure>
+      <ChartContainer config={DESKTOP_MOBILE_CONFIG} className={PLOT}>
+        <RadialBarChart data={RADIAL_STACKED_DATA} endAngle={180} innerRadius={80} outerRadius={130}>
+          <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
+          <PolarAngleAxis type="number" domain={[0, totalVisitors]} tick={false} axisLine={false} />
+          <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
+            <Label
+              content={({ viewBox }) => {
+                if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                  return (
+                    <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle">
+                      <tspan
+                        x={viewBox.cx}
+                        y={(viewBox.cy ?? 0) - 16}
+                        className="fill-foreground type-number-lg"
+                      >
+                        {totalVisitors.toLocaleString()}
+                      </tspan>
+                      <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 4} className="fill-muted-foreground">
+                        Visitors
+                      </tspan>
+                    </text>
+                  );
+                }
+              }}
+            />
+          </PolarRadiusAxis>
+          <RadialBar
+            dataKey="desktop"
+            stackId="a"
+            cornerRadius={cornerRadius}
+            fill="var(--color-chart-1)"
+            className="stroke-transparent stroke-2"
+            {...motion}
           />
-        </PolarRadiusAxis>
-        <RadialBar
-          dataKey="desktop"
-          stackId="a"
-          cornerRadius={cornerRadius}
-          fill="var(--color-chart-1)"
-          className="stroke-transparent stroke-2"
-          {...motion}
-        />
-        <RadialBar
-          dataKey="mobile"
-          stackId="a"
-          cornerRadius={cornerRadius}
-          fill="var(--color-chart-2)"
-          className="stroke-transparent stroke-2"
-          {...motion}
-        />
-      </RadialBarChart>
-    </ChartContainer>
+          <RadialBar
+            dataKey="mobile"
+            stackId="a"
+            cornerRadius={cornerRadius}
+            fill="var(--color-chart-2)"
+            className="stroke-transparent stroke-2"
+            {...motion}
+          />
+        </RadialBarChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }

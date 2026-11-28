@@ -395,7 +395,7 @@ function RunTask({ transport, run, className }: RunInlineProps) {
           >
             <Icon icon={ListChecksIcon} size="sm" tone="inherit" />
             <span className="min-w-0 truncate">{`${run.goal} · ${done} of ${run.plan.length}`}</span>
-            <Icon className="transition-transform group-data-[state=open]:rotate-180" icon={ChevronDownIcon} size="sm" tone="inherit" />
+            <Icon className="transition-transform duration-normal ease-enter group-data-[state=open]:rotate-180" icon={ChevronDownIcon} size="sm" tone="inherit" />
           </Button>
         </TaskTrigger>
         <div className="flex items-center gap-2">
@@ -534,7 +534,7 @@ function HandoffSummary({ handoff }: { handoff: NonNullable<Run["handoff"]> }) {
     ["Unknown", handoff.unknown],
   ];
   return (
-    <section aria-label="Handoff summary" className="flex flex-col gap-2 rounded-lg border p-4">
+    <section aria-label="Handoff summary" className="flex flex-col gap-2 rounded-xl bg-muted p-4">
       <p className="type-small text-foreground">{handoff.goal}</p>
       {lists
         .filter(([, items]) => items.length > 0)
@@ -616,7 +616,7 @@ export function RunQueue({ transport, run, className }: RunInlineProps) {
   const revealOnTouch = "focus-visible:opacity-100 pointer-coarse:opacity-100";
 
   return (
-    <Queue className={cn("max-h-40 w-full overflow-y-auto border-input", className)}>
+    <Queue className={cn("max-h-40 w-full overflow-y-auto border-0", className)}>
       {queued.length > 0 && (
         <QueueSection>
           <QueueSectionTrigger>

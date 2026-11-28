@@ -866,7 +866,7 @@ export const PromptInput = ({
         ref={formRef}
         {...props}
       >
-        <InputGroup className="overflow-hidden">{children}</InputGroup>
+        <InputGroup className="overflow-hidden rounded-2xl">{children}</InputGroup>
       </form>
     </>
   );
@@ -1099,7 +1099,7 @@ export const PromptInputButton = ({
       <TooltipContent side={side}>
         {tooltipContent}
         {shortcut && (
-          <span className="ml-2 text-muted-foreground">{shortcut}</span>
+          <span className="ml-2 text-ink-muted">{shortcut}</span>
         )}
       </TooltipContent>
     </Tooltip>
@@ -1187,7 +1187,7 @@ export const PromptInputSubmit = ({
   return (
     <InputGroupButton
       aria-label={isGenerating ? "Stop" : "Submit"}
-      className={cn(className)}
+      className={cn("rounded-full", className)}
       onClick={handleClick}
       size={size}
       type={isGenerating && onStop ? "button" : "submit"}
@@ -1215,7 +1215,7 @@ export const PromptInputSelectTrigger = ({
 }: PromptInputSelectTriggerProps) => (
   <SelectTrigger
     className={cn(
-      "type-nav border-none bg-transparent text-muted-foreground shadow-none transition-colors",
+      "type-nav border-none bg-transparent text-muted-foreground shadow-none transition-colors duration-fast ease-enter",
       "hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground",
       className
     )}
@@ -1303,7 +1303,7 @@ export const PromptInputTabLabel = ({
 }: PromptInputTabLabelProps) => (
   // oxlint-disable-next-line eslint-plugin-jsx-a11y(heading-has-content)
   <h3
-    className={cn("type-nav mb-2 px-3 text-muted-foreground", className)}
+    className={cn("type-label mb-2 px-3 text-muted-foreground", className)}
     {...props}
   />
 );
@@ -1325,7 +1325,7 @@ export const PromptInputTabItem = ({
 }: PromptInputTabItemProps) => (
   <div
     className={cn(
-      "type-small flex items-center gap-2 px-3 py-2 hover:bg-accent",
+      "type-small flex items-center gap-2 rounded-md px-2.5 py-1.75 text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground",
       className
     )}
     {...props}

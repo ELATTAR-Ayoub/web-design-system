@@ -5,18 +5,18 @@ export function LogoMark({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "relative grid size-7 shrink-0 place-items-center rounded-md bg-action",
+        "relative grid size-6 shrink-0 place-items-center rounded-sm bg-action",
         className,
       )}
     >
-      <svg viewBox="0 0 24 24" className="size-4" fill="none">
+      <svg viewBox="0 0 24 24" className="size-3.5" fill="none">
         <path
           d="M6 15.5 12 6l6 9.5"
-          stroke="var(--primary-foreground)"
+          stroke="var(--action-foreground)"
           strokeWidth="2.4"
           strokeLinecap="square"
         />
-        <path d="M6 19h12" stroke="var(--color-action)" strokeWidth="2.4" />
+        <path d="M6 19h12" stroke="var(--action-foreground)" strokeWidth="2.4" />
       </svg>
     </span>
   );
@@ -32,9 +32,7 @@ export function Logo({
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
       {showMark && <LogoMark />}
-      <span className="type-nav text-foreground">
-        ELATTAR<span className="text-action-ink">.DS</span>
-      </span>
+      <span className="type-cta whitespace-nowrap text-foreground">Elattar Design System</span>
     </span>
   );
 }

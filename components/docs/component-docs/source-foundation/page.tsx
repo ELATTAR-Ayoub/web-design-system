@@ -34,7 +34,7 @@ export const spec: ComponentDocSpec = {
                 { k: "tokens.css", v: "Faces, the dark variant, the brand and semantic colour scales, the light and dark theme blocks, and @layer base." },
                 { k: "typeset.css", v: "Every .type-* role and the .prose long-form flow." },
                 { k: "motion.css", v: "The duration and easing scale, every @keyframes block, the motion utilities, and both reduced-motion overrides." },
-                { k: "utilities.css", v: "The sanctioned effect utilities and surfaces (glass, press, premium-surface, media-scrim, ...)." },
+                { k: "utilities.css", v: "The few functional utilities left: dot-grid, mark-inferred, the toast, safe-area padding, media-scrim, code and terminal colours." },
               ]}
             />
           ),

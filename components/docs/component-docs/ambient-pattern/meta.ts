@@ -3,7 +3,7 @@ import type { ComponentDocMeta } from "@/lib/ds/docs/types";
 export const meta: ComponentDocMeta = {
   name: "ambient-pattern",
   description:
-    "Ambient pattern — the `.starfield` class: two anchored clusters of sparkles that hang off a surface's right-hand corners and rock a few degrees on periods long enough that the movement is never a movement, only the fact that the arrangement is different every time you look.",
+    "Ambient pattern is the `dot-grid` class: an 18px grid of 1px dots in the foreground, held back to 16%, that marks a working ground such as a node graph or a drop zone. It is still, and it is the only ground pattern in the system.",
   dependencies: [],
   exports: [],
   sourcePath: null,

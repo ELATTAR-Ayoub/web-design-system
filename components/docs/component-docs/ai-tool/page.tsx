@@ -56,7 +56,7 @@ export const spec: ComponentDocSpec = {
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "The seven AI SDK tool states each have their own label and glyph in the header badge.",
+      description: "The seven AI SDK tool states each have their own label and a toned dot in the header pill.",
       blocks: [
         { body: <ToolStateGrid /> },
         {
@@ -141,7 +141,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: 'getStatusBadge(status: ToolPart["state"])', v: "Returns the secondary Badge with the state glyph and label that ToolHeader uses; usable on its own." },
+                { k: 'getStatusBadge(status: ToolPart["state"])', v: "Returns the toned status pill ToolHeader uses: a 7px dot before the label, grey for pending and responded, warning for running with a pulsing dot, success for done and destructive for an error. Usable on its own." },
                 { k: "ToolPart", v: "The exported union of ToolUIPart and DynamicToolUIPart. ToolProps, ToolHeaderProps, ToolContentProps, ToolInputProps and ToolOutputProps are the matching prop types." },
               ]}
             />
@@ -162,7 +162,7 @@ export const spec: ComponentDocSpec = {
                 { k: "Role and name", v: "ToolHeader is a Radix CollapsibleTrigger: a button with aria-expanded and aria-controls. Its accessible name is its content — the tool name followed by the status label, so the state is announced as text, not only as a glyph." },
                 { k: "Keyboard", v: "Tab to the header, Enter or Space toggles. Content stays in the tab order only while open." },
                 { k: "Target size", v: "The whole header row is the hit area (p-3 around the content, full width), well over the 40px floor; it is one large control, not an icon-only button." },
-                { k: "Colour", v: "State glyphs use the -ink tones through Icon, never a raw hue; the label beside each glyph carries the meaning." },
+                { k: "Colour", v: "The dot uses the -ink tone of its state, never a raw hue, and only for a signal; the label beside it carries the meaning." },
                 { k: "Motion", v: "The chevron rotates 180 degrees with a transition and the body uses the shared expand/collapse height animation; the blanket prefers-reduced-motion rule collapses both to a single frame." },
               ]}
             />

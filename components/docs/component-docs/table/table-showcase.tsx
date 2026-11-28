@@ -77,7 +77,7 @@ export function TransactionTableShowcase() {
   return (
     <div className="w-full space-y-3">
       {selected.size > 0 && (
-        <div className="anim-enter flex items-center justify-between gap-4 rounded-lg border border-action/30 bg-action/8 px-4 py-2.5">
+        <div className="anim-enter flex items-center justify-between gap-4 rounded-lg bg-muted px-4 py-2.5">
           <span className="type-small text-foreground">
             {selected.size} selected
           </span>
@@ -150,9 +150,7 @@ export function TransactionTableShowcase() {
               </TableCell>
               <TableCell className="text-muted-foreground">{r.detail}</TableCell>
               <TableCell
-                className={`type-number-base text-right ${
-                  r.direction === "in" ? "text-action-ink" : "text-foreground"
-                }`}
+                className="type-number-base text-right text-foreground"
               >
                 {money.format(r.amount)}
               </TableCell>

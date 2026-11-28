@@ -1,11 +1,15 @@
 "use client";
 
-import { ExpandAllToggle } from "./doc-section";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { anchorsFor, tocFor, type ComponentDocSpec, type TocEntry } from "./types";
+import { ExpandAllToggle } from "./doc-section";
+import { anchorsFor, tocFor, type ComponentDocSpec } from "./types";
+
+/* The wide-screen "On this page" list is the shell's (`chrome/on-this-page`),
+   read from the sections' `data-toc`. Under 1200px that column goes, and this
+   strip of filled pills takes its place at the top of the page. */
 
 function useActiveAnchor(ids: string[]): string | null {
   const [active, setActive] = useState<string | null>(ids[0] ?? null);
@@ -33,70 +37,10 @@ function useActiveAnchor(ids: string[]): string | null {
   return active;
 }
 
-function AnchorLink({
-  entry,
-  active,
-  nested = false,
-}: {
-  entry: TocEntry;
-  active: boolean;
-  nested?: boolean;
-}) {
-  return (
-    <a
-      href={`#${entry.id}`}
-      aria-current={active ? "location" : undefined}
-      className={cn(
-        "type-nav -ml-px block border-l py-1 transition-colors duration-fast ease-enter",
-        nested ? "pl-8" : "pl-4",
-        active
-          ? "border-action text-action-ink"
-          : "border-transparent text-muted-foreground hover:text-foreground",
-      )}
-    >
-      {entry.title}
-    </a>
-  );
-}
-
-export function TableOfContents({ spec }: { spec: ComponentDocSpec }) {
-  const entries = tocFor(spec);
-  const active = useActiveAnchor(anchorsFor(spec));
-
-  if (entries.length === 0) return null;
-
-  return (
-    <nav
-      aria-label="On this page"
-      className="sticky top-(--height-site-header) hidden h-(--height-doc-rail) overflow-y-auto pt-10 scrollbar-thin xl:block"
-    >
-      <p className="type-label mb-3 text-muted-foreground">On this page</p>
-      <ul className="space-y-1 border-l border-border">
-        {entries.map((entry) => (
-          <li key={entry.id}>
-            <AnchorLink entry={entry} active={entry.id === active} />
-            {entry.children && (
-              <ul className="space-y-1">
-                {entry.children.map((child) => (
-                  <li key={child.id}>
-                    <AnchorLink entry={child} active={child.id === active} nested />
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
 export function AnchorStrip({
   spec,
-  persistent = false,
 }: {
   spec: ComponentDocSpec;
-  persistent?: boolean;
 }) {
   const entries = tocFor(spec);
   const active = useActiveAnchor(anchorsFor(spec));
@@ -105,13 +49,10 @@ export function AnchorStrip({
 
   return (
     <nav
-      aria-label="On this page"
-      className={cn(
-        "-mx-4 mb-10 overflow-x-auto border-b border-border px-4 pb-3 scrollbar-thin sm:-mx-6 sm:px-6",
-        !persistent && "xl:hidden",
-      )}
+      aria-label="Sections"
+      className="-mx-4 overflow-x-auto px-4 pt-8 scrollbar-thin sm:-mx-6 sm:px-6 min-[1200px]:hidden"
     >
-      <ul className="flex w-max items-center gap-2">
+      <ul className="flex w-max items-center gap-1.5">
         <li>
           <ExpandAllToggle />
         </li>
@@ -123,10 +64,10 @@ export function AnchorStrip({
                 href={`#${entry.id}`}
                 aria-current={current ? "location" : undefined}
                 className={cn(
-                  "type-nav block rounded-full border px-3 py-1.5 whitespace-nowrap transition-colors duration-fast ease-enter",
+                  "block rounded-full px-3 py-1.5 whitespace-nowrap transition-colors duration-fast ease-enter",
                   current
-                    ? "border-action bg-action/12 text-foreground"
-                    : "border-border text-muted-foreground hover:border-input hover:text-foreground",
+                    ? "type-nav bg-accent text-foreground"
+                    : "type-small bg-muted text-muted-foreground hover:bg-accent hover:text-foreground",
                 )}
               >
                 {entry.title}

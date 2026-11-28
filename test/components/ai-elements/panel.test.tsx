@@ -13,7 +13,7 @@ if (typeof globalThis.DOMMatrixReadOnly === "undefined") {
 }
 
 describe("Panel", () => {
-  it("floats arbitrary children over the canvas on the card token", () => {
+  it("floats arbitrary children over the canvas on a filled background panel", () => {
     render(
       <div style={{ height: 300, width: 300 }}>
         <ReactFlowProvider>
@@ -29,8 +29,8 @@ describe("Panel", () => {
     const button = screen.getByRole("button", { name: "Run plan" });
     expect(button).toBeInTheDocument();
     const panelRoot = button.closest(".react-flow__panel");
-    expect(panelRoot?.className).toContain("bg-card");
-    expect(panelRoot?.className).toContain("rounded-md");
+    expect(panelRoot?.className).toContain("bg-background");
+    expect(panelRoot?.className).toContain("rounded-xl");
   });
 
   it("respects the position prop React Flow uses for placement", () => {

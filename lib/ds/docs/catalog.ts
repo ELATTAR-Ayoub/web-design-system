@@ -65,7 +65,6 @@ import { meta as ambientPatternDoc } from "@/components/docs/component-docs/ambi
 import { meta as aspectRatioDoc } from "@/components/docs/component-docs/aspect-ratio/meta";
 import { meta as attachmentDoc } from "@/components/docs/component-docs/attachment/meta";
 import { meta as avatarDoc } from "@/components/docs/component-docs/avatar/meta";
-import { meta as backgroundEffectDoc } from "@/components/docs/component-docs/background-effect/meta";
 import { meta as badgeDoc } from "@/components/docs/component-docs/badge/meta";
 import { meta as breadcrumbDoc } from "@/components/docs/component-docs/breadcrumb/meta";
 import { meta as bubbleDoc } from "@/components/docs/component-docs/bubble/meta";
@@ -93,7 +92,6 @@ import { meta as emptyDoc } from "@/components/docs/component-docs/empty/meta";
 import { meta as feedbackSurfaceDoc } from "@/components/docs/component-docs/feedback-surface/meta";
 import { meta as fieldDoc } from "@/components/docs/component-docs/field/meta";
 import { meta as formDoc } from "@/components/docs/component-docs/form/meta";
-import { meta as glassDoc } from "@/components/docs/component-docs/glass/meta";
 import { meta as hoverBuilderDoc } from "@/components/docs/component-docs/hover-builder/meta";
 import { meta as hoverCardDoc } from "@/components/docs/component-docs/hover-card/meta";
 import { meta as iconDoc } from "@/components/docs/component-docs/icon/meta";
@@ -115,14 +113,12 @@ import { meta as nativeSelectDoc } from "@/components/docs/component-docs/native
 import { meta as navigationMenuDoc } from "@/components/docs/component-docs/navigation-menu/meta";
 import { meta as paginationDoc } from "@/components/docs/component-docs/pagination/meta";
 import { meta as popoverDoc } from "@/components/docs/component-docs/popover/meta";
-import { meta as premiumSurfaceDoc } from "@/components/docs/component-docs/premium-surface/meta";
 import { meta as pressDoc } from "@/components/docs/component-docs/press/meta";
 import { meta as progressDoc } from "@/components/docs/component-docs/progress/meta";
 import { meta as proseDoc } from "@/components/docs/component-docs/prose/meta";
 import { meta as questionnaireDoc } from "@/components/docs/component-docs/questionnaire/meta";
 import { meta as radioDoc } from "@/components/docs/component-docs/radio/meta";
 import { meta as resizableDoc } from "@/components/docs/component-docs/resizable/meta";
-import { meta as revealBloomDoc } from "@/components/docs/component-docs/reveal-bloom/meta";
 import { meta as safeAreaDoc } from "@/components/docs/component-docs/safe-area/meta";
 import { meta as scrollAreaDoc } from "@/components/docs/component-docs/scroll-area/meta";
 import { meta as selectDoc } from "@/components/docs/component-docs/select/meta";
@@ -216,7 +212,6 @@ export const COMPONENT_DOCS: readonly ComponentDocMeta[] = [
   aspectRatioDoc,
   attachmentDoc,
   avatarDoc,
-  backgroundEffectDoc,
   badgeDoc,
   breadcrumbDoc,
   bubbleDoc,
@@ -244,7 +239,6 @@ export const COMPONENT_DOCS: readonly ComponentDocMeta[] = [
   feedbackSurfaceDoc,
   fieldDoc,
   formDoc,
-  glassDoc,
   hoverBuilderDoc,
   hoverCardDoc,
   iconDoc,
@@ -266,14 +260,12 @@ export const COMPONENT_DOCS: readonly ComponentDocMeta[] = [
   navigationMenuDoc,
   paginationDoc,
   popoverDoc,
-  premiumSurfaceDoc,
   pressDoc,
   progressDoc,
   proseDoc,
   questionnaireDoc,
   radioDoc,
   resizableDoc,
-  revealBloomDoc,
   safeAreaDoc,
   scrollAreaDoc,
   selectDoc,

@@ -192,7 +192,8 @@ export const StackTrace = memo(
       <StackTraceContext.Provider value={contextValue}>
         <div
           className={cn(
-            "type-code not-prose w-full overflow-hidden rounded-lg border bg-background",
+            // Vendored change: a stack trace is an ink surface in both themes.
+            "type-code not-prose w-full overflow-hidden rounded-xl bg-ink text-ink-foreground",
             className
           )}
           {...props}
@@ -216,7 +217,7 @@ export const StackTraceHeader = memo(
           {/* Vendored change: the header holds its own buttons (copy), so it cannot be a <button>; upstream left a bare div that the keyboard could not reach. */}
           <div
             className={cn(
-              "flex min-h-(--size-target-min) w-full cursor-pointer items-center gap-3 p-3 text-left transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+              "flex min-h-(--size-target-min) w-full cursor-pointer items-center gap-3 px-5 py-3.5 text-left transition-colors duration-fast ease-enter outline-none hover:bg-ink-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
               className
             )}
             onKeyDown={(event) => {
@@ -249,7 +250,7 @@ export const StackTraceError = memo(
       )}
       {...props}
     >
-      <Icon icon={AlertTriangleIcon} size="md" tone="error" />
+      <Icon className="text-ink-signal" icon={AlertTriangleIcon} size="md" tone="inherit" />
       {children}
     </div>
   )
@@ -264,7 +265,7 @@ export const StackTraceErrorType = memo(
     return (
       // Vendored change: dropped `font-semibold` — the root already carries `type-code`, and a role's weight is not a call site's to override.
       <span
-        className={cn("shrink-0 text-destructive-ink", className)}
+        className={cn("shrink-0 text-ink-signal", className)}
         {...props}
       >
         {children ?? trace.errorType}
@@ -280,7 +281,7 @@ export const StackTraceErrorMessage = memo(
     const { trace } = useStackTrace();
 
     return (
-      <span className={cn("min-w-24 flex-1 truncate text-foreground", className)} {...props}>
+      <span className={cn("min-w-24 flex-1 truncate text-ink-foreground", className)} {...props}>
         {children ?? trace.errorMessage}
       </span>
     );
@@ -359,7 +360,7 @@ export const StackTraceCopyButton = memo(
     return (
       <Button
         aria-label={ariaLabel ?? (isCopied ? "Copied" : "Copy stack trace")}
-        className={className}
+        className={cn("text-ink-muted hover:bg-ink-raised hover:text-ink-foreground", className)}
         onClick={copyToClipboard}
         size="icon"
         variant="ghost"
@@ -370,7 +371,7 @@ export const StackTraceCopyButton = memo(
             active={isCopied ? "check" : "copy"}
             icons={{
               copy: <Icon icon={CopyIcon} size="sm" tone="inherit" />,
-              check: <Icon icon={CheckIcon} size="sm" tone="success" />,
+              check: <Icon className="text-ink-success" icon={CheckIcon} size="sm" tone="inherit" />,
             }}
           />
         )}
@@ -391,10 +392,10 @@ export const StackTraceExpandButton = memo(
         {...props}
       >
         <Icon
-          className={cn("transition-transform", isOpen ? "rotate-180" : "rotate-0")}
+          className={cn("text-ink-muted transition-transform duration-normal ease-enter", isOpen ? "rotate-180" : "rotate-0")}
           icon={ChevronDownIcon}
           size="md"
-          tone="muted"
+          tone="inherit"
         />
       </div>
     );
@@ -420,7 +421,7 @@ export const StackTraceContent = memo(
       <Collapsible open={isOpen}>
         {/* Vendored change: dropped the vendored fade-on-open/fade-on-close utility pair from the third-party enter/exit animation library — those bypass the motion scale (the foreign-animation guard) and fade the panel in place. */}
         <CollapsibleContent
-          className={cn("overflow-auto border-t bg-muted/30", className)}
+          className={cn("mx-2 mb-2 overflow-auto rounded-lg bg-ink-surface", className)}
           style={{ maxHeight }}
           {...props}
         >
@@ -460,8 +461,8 @@ const FilePathButton = memo(
       /* Vendored change: raw <button> replaced by the system Button (ghost); `[font:inherit]` keeps the surrounding identifier role. */
       <Button
         className={cn(
-          /* Vendored change: `text-action-ink` replaces the fill shade `--color-action` as the hover text colour. */
-          "inline h-auto min-h-0 rounded-none bg-transparent p-0 text-left [font:inherit] text-inherit underline decoration-dotted whitespace-normal hover:bg-transparent hover:text-action-ink active:bg-transparent",
+          /* Vendored change: on the ink surface the hover lifts the path to the ink foreground. */
+          "inline h-auto min-h-0 rounded-none bg-transparent p-0 text-left [font:inherit] text-inherit underline decoration-dotted whitespace-normal hover:bg-transparent hover:text-ink-foreground active:bg-transparent",
           onFilePathClick && "cursor-pointer"
         )}
         disabled={!onFilePathClick}
@@ -492,31 +493,31 @@ export const StackTraceFrames = memo(
       : trace.frames.filter((f) => !f.isInternal);
 
     return (
-      <div className={cn("space-y-1 p-3", className)} {...props}>
+      <div className={cn("space-y-1 p-4", className)} {...props}>
         {framesToShow.map((frame) => (
           <div
             className={cn(
-              "type-identifier",
+              "type-code",
               frame.isInternal
-                ? "text-muted-foreground/50"
-                : "text-foreground/90"
+                ? "text-ink-faint"
+                : "text-ink-muted"
             )}
             key={frame.raw}
           >
-            <span className="text-muted-foreground">at </span>
+            <span className="text-ink-faint">at </span>
             {frame.functionName && (
-              <span className={frame.isInternal ? "" : "text-foreground"}>
+              <span className={frame.isInternal ? "" : "text-ink-foreground"}>
                 {frame.functionName}{" "}
               </span>
             )}
             {frame.filePath && (
               <>
-                <span className="text-muted-foreground">(</span>
+                <span className="text-ink-faint">(</span>
                 <FilePathButton
                   frame={frame}
                   onFilePathClick={onFilePathClick}
                 />
-                <span className="text-muted-foreground">)</span>
+                <span className="text-ink-faint">)</span>
               </>
             )}
             {!(frame.filePath || frame.functionName) && (
@@ -525,7 +526,7 @@ export const StackTraceFrames = memo(
           </div>
         ))}
         {framesToShow.length === 0 && (
-          <div className="type-small text-muted-foreground">No stack frames</div>
+          <div className="type-small text-ink-muted">No stack frames</div>
         )}
       </div>
     );

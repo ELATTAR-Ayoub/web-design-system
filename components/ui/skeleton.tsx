@@ -10,7 +10,7 @@ function Skeleton({
       data-slot="skeleton"
       aria-hidden="true"
       className={cn(
-        "anim-shimmer rounded-md",
+        "anim-pulse rounded-lg bg-muted",
         Tag === "span" && "inline-block",
         className,
       )}

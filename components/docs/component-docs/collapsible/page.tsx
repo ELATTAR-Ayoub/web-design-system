@@ -31,7 +31,7 @@ export const spec: ComponentDocSpec = {
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent className="pt-4">
-              <div className="space-y-3 rounded-lg border border-border bg-card p-4">
+              <div className="space-y-3 rounded-lg bg-muted p-4">
                 {["Volatility", "Print run size", "Pack type", "Card set"].map((f) => (
                   <p key={f} className="type-small text-muted-foreground">
                     {f}

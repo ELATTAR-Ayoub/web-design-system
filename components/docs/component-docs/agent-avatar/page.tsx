@@ -17,7 +17,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "The default face: an isometric cube scene per agent state, and the status line beside it names the state in words. Rule 2 of the seven — blue acts, lime values — is why every scene is lit from --agent-cube-accent, which points at the blue ramp by default. Press a state below the cube to see it — all twenty are wired, not a sample of them.",
+        "The default face: an isometric cube scene per agent state, and the status line beside it names the state in words. The accent is the action role, so every scene is lit from --agent-cube-accent, which points at the action token by default. All twenty states are wired below the cube, not a sample of them.",
       label: "AgentAvatar",
       render: <AvatarPlayground />,
       source: `import { useState } from "react";
@@ -29,7 +29,7 @@ function AvatarPlayground() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center gap-5 rounded-lg border border-border bg-background p-6">
+      <div className="flex items-center gap-5 rounded-lg bg-muted p-6">
         <AgentAvatar state={state} size="xl" />
         <p className="type-body text-foreground" role="status">{AGENT_STATE_LABEL[state]}</p>
       </div>
@@ -76,18 +76,15 @@ export function WorkingIndicator() {
         "The accent is a prop, so one avatar set serves several products. Any CSS colour works — a token, a hex, a color-mix. The accent's top and right faces are mixed from that one value in oklab, so re-pointing a single line recolours all twenty scenes correctly — three lit faces, not three unrelated colours.",
       label: "accent",
       render: (
-        <StateGrid cols={4}>
+        <StateGrid cols={3}>
           <StateCell label="var(--agent)" note="the default">
             <AgentAvatar state="calling_tools" size="lg" />
           </StateCell>
-          <StateCell label="var(--color-action)" note="values, not actions">
+          <StateCell label="var(--color-action)" note="the product accent">
             <AgentAvatar state="calling_tools" size="lg" accent="var(--color-action)" />
           </StateCell>
           <StateCell label="var(--color-success)" note="a different product">
             <AgentAvatar state="calling_tools" size="lg" accent="var(--color-success)" />
-          </StateCell>
-          <StateCell label="var(--color-info)" note="a different product">
-            <AgentAvatar state="calling_tools" size="lg" accent="var(--color-info)" />
           </StateCell>
         </StateGrid>
       ),
@@ -216,7 +213,7 @@ export function WorkingIndicator() {
         {
           label: "Reduced motion",
           body: (
-            <Note tone="value" title="Why the blanket rule is not enough">
+            <Note tone="action" title="Why the blanket rule is not enough">
               The global reduced-motion rule collapses every animation to
               0.01ms and one iteration, which for most things is a freeze at
               the final keyframe. But the <code className="type-code">appear</code>{" "}

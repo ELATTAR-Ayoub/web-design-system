@@ -57,14 +57,14 @@ export const spec: ComponentDocSpec = {
                     once the cards are revealed.
                   </DialogDescription>
                 </DialogHeader>
-                <dl className="my-2 divide-y divide-border rounded-lg border border-border bg-background">
+                <dl className="my-2 flex flex-col gap-1 rounded-xl bg-muted p-2">
                   <div className="flex justify-between px-4 py-3">
                     <dt className="type-small text-muted-foreground">3 × Eclipse Vault</dt>
                     <dd className="type-number-base text-foreground">$144.00</dd>
                   </div>
                   <div className="flex justify-between px-4 py-3">
                     <dt className="type-small text-muted-foreground">Total</dt>
-                    <dd className="type-number-md text-action-ink">$144.00</dd>
+                    <dd className="type-number-md text-foreground">$144.00</dd>
                   </div>
                 </dl>
                 <DialogFooter>

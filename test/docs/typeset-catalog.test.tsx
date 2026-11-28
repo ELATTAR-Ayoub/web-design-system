@@ -1,35 +1,41 @@
 /**
- * The Typeset catalog is the ONE list of the 19 public roles — both
- * `/design-system/typography` renders it; the old `/design-system/docs/typeset`
- * URL redirects there rather than maintaining a second role list.
+ * The Typeset catalog is the one list of the public type roles that
+ * `/design-system/typography` renders; `/design-system/docs/typeset`
+ * redirects there rather than keeping a second list.
  *
- * Contract asserted here: the first thing the catalog renders is a
- * CONTINUOUS preview of all 19 roles, each in its own class, in the exact
- * canonical order — and only after that do the grouped Words / Code /
- * Numerics detail sections appear. Exact membership: no role missing, none
- * extra, nothing duplicated.
+ * Contract asserted here: the catalog holds exactly the 21 roles in
+ * `lib/ds/platform-contract.ts` TYPOGRAPHY (the reading system: Page title,
+ * Display to XSmall, Label, and the interface and figure roles), each once,
+ * and renders them in two groups: the page scale in the reading system's
+ * order, then the interface roles.
  */
 
 import { describe, expect, it } from "vitest";
 import { render, within } from "@testing-library/react";
 
 import { TYPESET_ROLES, TypesetCatalog } from "@/components/ds/typeset-catalog";
+import { TYPOGRAPHY } from "@/lib/ds/platform-contract";
 
-const CANONICAL_ORDER = [
+const PAGE_ORDER = [
+  "title",
   "display",
   "h1",
   "h2",
   "h3",
   "h4",
-  "h5",
   "lead",
+  "h5",
   "body",
   "small",
+  "xsmall",
+  "label",
+];
+
+const EXTRA_ORDER = [
   "nav",
-  "badge",
   "cta",
-  "code",
   "identifier",
+  "code",
   "number-sm",
   "number-base",
   "number-md",
@@ -37,55 +43,46 @@ const CANONICAL_ORDER = [
   "number-xl",
 ];
 
+const roleOf = (cls: string) => cls.replace(/^type-/, "");
+
 describe("TYPESET_ROLES", () => {
-  it("is exactly the 18 public roles, in canonical order", () => {
-    expect(TYPESET_ROLES.map((r) => r.cls)).toEqual(CANONICAL_ORDER);
+  it("is exactly the 21 roles of the platform contract, each once", () => {
+    const roles = TYPESET_ROLES.map((r) => roleOf(r.cls));
+    expect(roles).toHaveLength(21);
+    expect(new Set(roles).size).toBe(roles.length);
+    expect([...roles].sort()).toEqual(TYPOGRAPHY.map((t) => t.role).sort());
+  });
+
+  it("has no retired role", () => {
+    expect(TYPESET_ROLES.map((r) => roleOf(r.cls))).not.toContain("badge");
+  });
+
+  it("names Geist Serif for the title and monospace only for code", () => {
+    const face = (role: string) => TYPESET_ROLES.find((r) => roleOf(r.cls) === role)?.face;
+    expect(face("title")).toBe("Geist Serif");
+    expect(face("code")).toMatch(/^Monospace/);
+    for (const r of TYPESET_ROLES) {
+      if (!["title", "code"].includes(roleOf(r.cls))) expect(r.face).toBeUndefined();
+    }
   });
 });
 
 describe("<TypesetCatalog />", () => {
-  it("renders a continuous preview of all 19 roles, in canonical order, before the detail groups", () => {
-    const { container } = render(<TypesetCatalog />);
-
-    const preview = container.querySelector('[data-testid="typeset-continuous-preview"]');
-    const groups = container.querySelector('[data-testid="typeset-detail-groups"]');
-    expect(preview, "no continuous preview rendered").toBeTruthy();
-    expect(groups, "no detail groups rendered").toBeTruthy();
-
-    // Continuous preview comes first in the DOM.
+  it("renders the page scale in the reading system's order", () => {
+    const { container } = render(<TypesetCatalog group="page" />);
+    const group = container.querySelector('[data-testid="typeset-group-page"]') as HTMLElement;
+    expect(group).toBeTruthy();
     expect(
-      !!(preview!.compareDocumentPosition(groups!) & Node.DOCUMENT_POSITION_FOLLOWING),
-    ).toBe(true);
-
-    const roleEls = within(preview as HTMLElement).getAllByTestId("typeset-role");
-    expect(roleEls.map((el) => el.getAttribute("data-role"))).toEqual(CANONICAL_ORDER);
-    expect(roleEls).toHaveLength(19);
+      within(group).getAllByTestId("typeset-role").map((el) => el.getAttribute("data-role")),
+    ).toEqual(PAGE_ORDER);
   });
 
-  it("groups the detail sections into exactly Words, Code, Numerics — after the continuous preview", () => {
-    const { container } = render(<TypesetCatalog />);
-    const groups = container.querySelector('[data-testid="typeset-detail-groups"]');
-    expect(groups).toBeTruthy();
-
-    const words = within(groups as HTMLElement).getByTestId("typeset-group-words");
-    const code = within(groups as HTMLElement).getByTestId("typeset-group-code");
-    const numerics = within(groups as HTMLElement).getByTestId("typeset-group-numerics");
-
-    // Words, then Code, then Numerics.
-    expect(!!(words.compareDocumentPosition(code) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
-    expect(!!(code.compareDocumentPosition(numerics) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(
-      true,
-    );
-
-    // Exact membership per group, nothing extra.
-    expect(within(words).getAllByTestId("typeset-role").map((el) => el.getAttribute("data-role"))).toEqual(
-      ["display", "h1", "h2", "h3", "h4", "h5", "lead", "body", "small", "nav", "badge", "cta"],
-    );
-    expect(within(code).getAllByTestId("typeset-role").map((el) => el.getAttribute("data-role"))).toEqual(
-      ["code", "identifier"],
-    );
+  it("renders the interface roles in order", () => {
+    const { container } = render(<TypesetCatalog group="extra" />);
+    const group = container.querySelector('[data-testid="typeset-group-extra"]') as HTMLElement;
+    expect(group).toBeTruthy();
     expect(
-      within(numerics).getAllByTestId("typeset-role").map((el) => el.getAttribute("data-role")),
-    ).toEqual(["number-sm", "number-base", "number-md", "number-lg", "number-xl"]);
+      within(group).getAllByTestId("typeset-role").map((el) => el.getAttribute("data-role")),
+    ).toEqual(EXTRA_ORDER);
   });
 });

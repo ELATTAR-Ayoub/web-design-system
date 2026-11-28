@@ -38,7 +38,8 @@ export const Canvas = ({ children, className, ...props }: CanvasProps) => {
       zoomOnDoubleClick={false}
       {...props}
     >
-      <Background bgColor="var(--sidebar)" />
+      {/* Vendored change: the ground is the reading system's dot grid on muted — 18px dots, nodes filled on top. */}
+      <Background bgColor="var(--color-muted)" gap={18} size={1.5} />
       {children}
     </ReactFlow>
   );

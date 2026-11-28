@@ -38,7 +38,7 @@ export const spec: ComponentDocSpec = {
               behaviour this section is for. */}
           {/* A phone-width card row with its actions trigger — the shape a
               drawer is for. The drawer itself opens from the trigger. */}
-          <div className="flex w-full max-w-xs items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3">
+          <div className="flex w-full max-w-xs items-center justify-between gap-3 rounded-lg bg-muted px-4 py-3">
             <div className="min-w-0">
               <p className="type-body truncate text-foreground">Voidwing Ascendant</p>
               <p className="type-small text-muted-foreground">#044 · Legendary</p>

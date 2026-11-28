@@ -53,42 +53,32 @@ export interface MotionNameEntry {
   before?: string;
 }
 
+// The reading system's scale. Four steps on one ease-out (240 hover colour,
+// 420 state, 700 data, 1100 entrance), one ease-in-out for travel, and the
+// functional loops. `before` records the name a token replaced.
 export const DURATION_TOKENS: ReadonlyArray<MotionNameEntry> = [
   { name: "--duration-tick" },
   { name: "--duration-fast" },
   { name: "--duration-normal", before: "--duration-base" },
   { name: "--duration-slow" },
-  { name: "--duration-normal", before: "--duration-overlay" },
-  { name: "--duration-normal", before: "--duration-jelly" },
   { name: "--duration-display" },
-  { name: "--duration-sway" },
-  { name: "--duration-sway-alt" },
-  { name: "--duration-slow" },
   { name: "--duration-spin" },
   { name: "--duration-caret" },
-  { name: "--duration-shimmer" },
-  { name: "--duration-shimmer" },
   { name: "--duration-pulse-live" },
-  { name: "--duration-fast" },
-  { name: "--duration-fast" },
-  { name: "--duration-fast" },
-  { name: "--duration-foil-drift" },
-  { name: "--duration-glint" },
-  { name: "--duration-fast" },
-  { name: "--duration-cosmic-drift-deep" },
-  { name: "--duration-cosmic-drift-near" },
+  { name: "--duration-shimmer" },
+  { name: "--duration-breathe" },
+  { name: "--duration-flow" },
 ];
 
+// Two curves. Tailwind's own `--ease-in`/`--ease-out`/`--ease-in-out` are no
+// longer repointed: nothing in the system names them.
 export const EASE_TOKENS: ReadonlyArray<MotionNameEntry> = [
   { name: "--ease-enter", before: "--ease-spring" },
-  { name: "--ease-enter", before: "--ease-out" },
-  { name: "--ease-enter", before: "--ease-in" },
   { name: "--ease-move", before: "--ease-in-out" },
-  { name: "--ease-enter" },
-  { name: "--ease-enter" },
-  { name: "--ease-enter" },
 ];
 
+// Every named animation feels like the reference's rise / pop / grow: one
+// ease-out, no overshoot, no squash.
 export const MOTION_UTILITIES: ReadonlyArray<MotionNameEntry> = [
   { name: "anim-enter" },
   { name: "anim-exit" },
@@ -102,10 +92,17 @@ export const MOTION_UTILITIES: ReadonlyArray<MotionNameEntry> = [
   { name: "anim-shimmer-text" },
   { name: "anim-progress-indeterminate" },
   { name: "anim-pulse" },
+  { name: "anim-breathe" },
+  { name: "anim-grow-x" },
   { name: "anim-caret" },
+  { name: "anim-flow" },
   { name: "press" },
+  { name: "press-grow" },
   { name: "toggle-slide" },
+  { name: "width-transition" },
+  { name: "move-transition" },
   { name: "swap-roll" },
+  { name: "effort-glide" },
 ];
 
 export const MOTION_KEYFRAMES: ReadonlyArray<MotionNameEntry> = [
@@ -119,14 +116,10 @@ export const MOTION_KEYFRAMES: ReadonlyArray<MotionNameEntry> = [
   { name: "ds-shimmer" },
   { name: "ds-progress-indeterminate" },
   { name: "ds-pulse" },
+  { name: "ds-breathe" },
+  { name: "ds-grow-x" },
   { name: "ds-caret" },
-  { name: "value-foil-drift" },
-  { name: "value-glint" },
-  { name: "action-beat" },
-  { name: "cosmic-drift-deep" },
-  { name: "cosmic-drift-near" },
-  { name: "star-sway" },
-  { name: "star-sway-alt" },
+  { name: "ds-flow" },
   { name: "orb-breathe" },
   { name: "orb-speak" },
   { name: "orb-ripple" },

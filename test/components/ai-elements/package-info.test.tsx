@@ -35,7 +35,7 @@ describe("PackageInfo", () => {
     );
 
     const root = container.firstElementChild as HTMLElement;
-    expect(root.className).toMatch(/\bbg-card\b/);
+    expect(root.className).toMatch(/\bbg-muted\b/);
     expect(screen.getByText("react").className).toMatch(/\btype-identifier\b/);
     expect(
       screen.getByText("A JavaScript library for building user interfaces.")
@@ -54,7 +54,7 @@ describe("PackageInfo", () => {
       ["major", "destructive"],
       ["minor", "warning"],
       ["patch", "success"],
-      ["added", "info"],
+      ["added", "secondary"],
       ["removed", "secondary"],
     ];
 
@@ -102,14 +102,13 @@ describe("PackageInfo", () => {
     expect(screen.queryByText("→")).not.toBeInTheDocument();
   });
 
-  it("the Dependencies label is quiet small text, not a badge", () => {
+  it("the Dependencies label is the label role in the muted grey", () => {
     render(
       <PackageInfoDependencies>
         <PackageInfoDependency name="react-dom" />
       </PackageInfoDependencies>
     );
     const label = screen.getByText("Dependencies");
-    expect(label).toHaveClass("type-small", "text-muted-foreground");
-    expect(label).not.toHaveClass("type-label");
+    expect(label).toHaveClass("type-label", "text-muted-foreground");
   });
 });

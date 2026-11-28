@@ -57,7 +57,7 @@ export function MessageScrollerAddDemo() {
           </MessageScrollerViewport>
           <MessageScrollerButton direction="end" />
         </MessageScroller>
-        <div className="flex justify-center border-t border-border p-3">
+        <div className="flex justify-center p-3">
           <Button size="sm" variant="outline" disabled={done} onClick={() => setShown((n) => n + 1)}>
             {done ? "That's the whole conversation" : "Add message"}
           </Button>

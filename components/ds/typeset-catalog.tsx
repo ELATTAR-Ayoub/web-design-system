@@ -1,224 +1,75 @@
-import { Code, Meta, Panel } from "@/components/ds/kit";
-import { TYPOGRAPHY } from "@/lib/ds/platform-contract";
+import { cn } from "@/lib/utils";
+
+/* The type list from the reading system: each role at the size it renders,
+   with its size, line height, weight and tracking. Values are the ones
+   styles/tokens.css and styles/typeset.css declare. */
 
 export type TypesetRole = {
+  name: string;
   cls: string;
-  use: string;
+  spec: string[];
+  /** The face; Geist unless stated. */
+  face?: string;
   sample: string;
-  group: "words" | "code" | "numerics";
+  tone?: "muted";
+  group: "page" | "extra";
 };
-
-function stepsFor(cls: string): string {
-  const spec = TYPOGRAPHY.find((role) => role.role === cls);
-  if (!spec) return "";
-  const step = (s: { sizePx: number; linePx: number }) => `${s.sizePx}/${s.linePx}`;
-  const face = spec.face === "mono" ? "Geist Mono" : "Inter";
-  const tracking = spec.tracking === "normal" ? "no tracking" : spec.tracking;
-  return [
-    `${step(spec.phone)} · ${step(spec.tablet)} · ${step(spec.desktop)}`,
-    String(spec.weight),
-    tracking,
-    face,
-  ].join(" · ");
-}
 
 export const TYPESET_ROLES: TypesetRole[] = [
-  {
-    cls: "display",
-    use: "A hero or a reveal moment. Once per screen, at most.",
-    sample: "Everything comes from the system",
-    group: "words",
-  },
-  {
-    cls: "h1",
-    use: "The page heading. Exactly one per screen.",
-    sample: "Typeset",
-    group: "words",
-  },
-  {
-    cls: "h2",
-    use: "A major section of a page.",
-    sample: "The nineteen roles",
-    group: "words",
-  },
-  {
-    cls: "h3",
-    use: "A subsection, a modal title, a panel heading.",
-    sample: "Two faces, and only two",
-    group: "words",
-  },
-  {
-    cls: "h4",
-    use: "A card title or a row title.",
-    sample: "Inter Local",
-    group: "words",
-  },
-  {
-    cls: "h5",
-    use: "The title of a dialog, sheet, drawer or card.",
-    sample: "Delete this file?",
-    group: "words",
-  },
-  {
-    cls: "lead",
-    use: "The sentence under a page heading. One per screen.",
-    sample: "A role owns family, size, line height, weight and tracking — and nothing else.",
-    group: "words",
-  },
-  {
-    cls: "body",
-    use: "Interface copy, descriptions, dialog content, table cells.",
-    sample:
-      "Colour, case and product meaning belong to the component that spends the role.",
-    group: "words",
-  },
-  {
-    cls: "small",
-    use: "Helper text, secondary detail, captions, field labels.",
-    sample: "Sell-back values are quoted at the time of sale.",
-    group: "words",
-  },
-  {
-    cls: "nav",
-    use: "Sidebar rows, top navigation, tab triggers, group labels.",
-    sample: "Foundations",
-    group: "words",
-  },
-  {
-    cls: "badge",
-    use: "Badges, chips, pills and tags. Case belongs to the component.",
-    sample: "Limited edition",
-    group: "words",
-  },
-  {
-    cls: "cta",
-    use: "A headline or money call to action.",
-    sample: "Claim reward",
-    group: "words",
-  },
-  {
-    cls: "code",
-    use: "A token name, an inline snippet, a fenced block.",
-    sample: "var(--color-action-ink)",
-    group: "code",
-  },
-  {
-    cls: "identifier",
-    use: "Strings people read back or type in: serials, invite codes, hashes.",
-    sample: "4KQ2-9WXP-7T1M",
-    group: "code",
-  },
-  {
-    cls: "number-sm",
-    use: "Timestamps, counters, supply figures, metadata.",
-    sample: "412 / 2,000",
-    group: "numerics",
-  },
-  {
-    cls: "number-base",
-    use: "Table figures, transaction amounts, quantities, odds.",
-    sample: "1,284",
-    group: "numerics",
-  },
-  {
-    cls: "number-md",
-    use: "A price on a tile, a leaderboard score.",
-    sample: "$48.00",
-    group: "numerics",
-  },
-  {
-    cls: "number-lg",
-    use: "A stat tile, a reward amount, a value in an inspection panel.",
-    sample: "$1,240.00",
-    group: "numerics",
-  },
-  {
-    cls: "number-xl",
-    use: "The one figure a screen is about — a balance, a total.",
-    sample: "$12,480.65",
-    group: "numerics",
-  },
+  { name: "Page title", cls: "type-title", spec: ["48/52 · 400", "-0.02em"], face: "Geist Serif", sample: "How the blockers are ranked", group: "page" },
+  { name: "Display", cls: "type-display", spec: ["48/52 · 600", "-0.035em"], sample: "80 of 100", group: "page" },
+  { name: "H1", cls: "type-h1", spec: ["36/40 · 600", "-0.03em"], sample: "Marketplace listing", group: "page" },
+  { name: "H2", cls: "type-h2", spec: ["30/36 · 600", "-0.025em"], sample: "Six stages, ten hand-overs", group: "page" },
+  { name: "H3", cls: "type-h3", spec: ["24/32 · 600", "Section heading"], sample: "The top blocker scores 80 of 100", group: "page" },
+  { name: "H4", cls: "type-h4", spec: ["20/28 · 600", "-0.015em"], sample: "Possible root causes", group: "page" },
+  { name: "Lead", cls: "type-lead", spec: ["20/28 · 400", "Muted"], sample: "Every blocker gets a score out of 100.", tone: "muted", group: "page" },
+  { name: "Large", cls: "type-h5", spec: ["18/28 · 600", "type-h5"], sample: "Business harm", group: "page" },
+  { name: "Body", cls: "type-body", spec: ["16/28 · 400"], sample: "Each line is checked again: does it state this problem, and does it happen to the person now?", group: "page" },
+  { name: "Small", cls: "type-small", spec: ["14/20 · 400"], sample: "Trouble exporting campaign data", group: "page" },
+  { name: "XSmall", cls: "type-xsmall", spec: ["12/16 · 400", "The floor"], sample: "Source: run svc-2026-11-24-V05, stage R4", tone: "muted", group: "page" },
+  { name: "Label", cls: "type-label", spec: ["12/16 · 500", "Upper · 0.05em"], sample: "Value stream · V05", tone: "muted", group: "page" },
+
+  { name: "Nav", cls: "type-nav", spec: ["14/20 · 500"], sample: "Blocker details", group: "extra" },
+  { name: "CTA", cls: "type-cta", spec: ["14/20 · 600"], sample: "Run the pipeline", group: "extra" },
+  { name: "Identifier", cls: "type-identifier", spec: ["12/16 · 500", "0.04em · tabular"], sample: "W14 · V05 · R4", group: "extra" },
+  { name: "Code", cls: "type-code", spec: ["12/20 · 400"], face: "Monospace (code samples only)", sample: "bg-action text-action-foreground", group: "extra" },
+  { name: "Number sm", cls: "type-number-sm", spec: ["14/20 · 500", "Tabular"], sample: "1,284", group: "extra" },
+  { name: "Number base", cls: "type-number-base", spec: ["16/24 · 600", "Tabular"], sample: "1,284", group: "extra" },
+  { name: "Number md", cls: "type-number-md", spec: ["24/32 · 600", "-0.02em"], sample: "35 pts", group: "extra" },
+  { name: "Number lg", cls: "type-number-lg", spec: ["36/40 · 600", "-0.03em"], sample: "100", group: "extra" },
+  { name: "Number xl", cls: "type-number-xl", spec: ["72/72 · 600", "-0.05em"], sample: "80", group: "extra" },
 ];
 
-const GROUP_TITLES: Record<TypesetRole["group"], string> = {
-  words: "Words",
-  code: "Code",
-  numerics: "Numerics",
-};
-
-function RoleRow({ role }: { role: TypesetRole }) {
+export function TypesetCatalog({ group = "page" }: { group?: TypesetRole["group"] }) {
   return (
-    <div
-      data-testid="typeset-role"
-      data-role={role.cls}
-      className="grid gap-4 border-b border-border px-6 py-7 last:border-b-0 lg:grid-cols-[17rem_1fr] lg:gap-8"
-    >
-      <div>
-        <p className="type-code text-action-ink">.type-{role.cls}</p>
-        <p className="type-small mt-2 text-muted-foreground">{role.use}</p>
-        <p className="type-number-sm mt-2 text-muted-foreground">{stepsFor(role.cls)}</p>
-      </div>
-      <div className="min-w-0 self-center">
-        <p className={`type-${role.cls} text-foreground`}>{role.sample}</p>
-      </div>
+    <div data-testid={`typeset-group-${group}`} className="flex flex-col gap-2">
+      {TYPESET_ROLES.filter((role) => role.group === group).map((role) => (
+        <div
+          key={role.cls}
+          data-testid="typeset-role"
+          data-role={role.cls.replace(/^type-/, "")}
+          className="grid items-baseline gap-2 rounded-xl bg-muted px-4.5 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-5"
+        >
+          <div className="flex flex-col gap-1">
+            <b className="type-nav text-foreground">{role.name}</b>
+            <span className="type-xsmall text-muted-foreground">{role.face ?? "Geist"}</span>
+            {role.spec.map((line) => (
+              <span key={line} className="type-xsmall text-muted-foreground">
+                {line}
+              </span>
+            ))}
+          </div>
+          <p
+            className={cn(
+              role.cls,
+              "min-w-0 wrap-anywhere",
+              role.tone === "muted" ? "text-muted-foreground" : "text-foreground",
+            )}
+          >
+            {role.sample}
+          </p>
+        </div>
+      ))}
     </div>
   );
 }
-
-function DetailGroup({ group }: { group: TypesetRole["group"] }) {
-  const roles = TYPESET_ROLES.filter((r) => r.group === group);
-  return (
-    <div data-testid={`typeset-group-${group}`} className="mt-6">
-      <Panel label={GROUP_TITLES[group]} flush bodyClassName="">
-        {roles.map((role) => (
-          <RoleRow key={role.cls} role={role} />
-        ))}
-      </Panel>
-    </div>
-  );
-}
-
-export function TypesetCatalog() {
-  return (
-    <>
-      <div
-        data-testid="typeset-continuous-preview"
-        className="overflow-hidden rounded-xl border border-border bg-card"
-      >
-        {TYPESET_ROLES.map((role) => (
-          <RoleRow key={role.cls} role={role} />
-        ))}
-      </div>
-
-      <div data-testid="typeset-detail-groups">
-        <DetailGroup group="words" />
-        <DetailGroup group="code" />
-        <DetailGroup group="numerics" />
-      </div>
-
-      <Meta
-        className="mt-6"
-        items={[
-          {
-            k: "Sizes",
-            v: "Every role is a --text-<role> and --leading-<role> token pair in styles/tokens.css, redefined at each breakpoint there. styles/typeset.css holds no sizes and no media queries, so the .type-* class and the text-* utility can never be moved apart.",
-          },
-          {
-            k: "Breakpoints",
-            v: "Two: (width >= 768px) and (width >= 1024px). No clamp() — a fluid size cannot be asserted at a value, only at a viewport.",
-          },
-          {
-            k: "Tracking",
-            v: "Ten of the nineteen are tracked and nine are normal — tracked are the top of the scale (display to h3), the identifier and the five figures. Each one names a --tracking-* token; no role writes an em value by hand.",
-          },
-          {
-            k: "The floor",
-            v: "14px. Nothing in the public scale renders smaller.",
-          },
-        ]}
-      />
-    </>
-  );
-}
-
-export { Code };

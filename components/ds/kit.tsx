@@ -1,70 +1,92 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Info, TriangleAlert, X } from "lucide-react";
 
 import { Icon } from "@/components/ui/icon";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { CodeBlock, type CopyFn } from "@/components/ds/code-block";
 
 import { cn } from "@/lib/utils";
 import { siblings, type DsGroup } from "@/lib/ds/nav";
 
+/* The documentation kit, on the reading system: space and fill, never lines.
+   Groups are gaps and filled surfaces (`bg-muted`, a `bg-background` tile on
+   it). No border separates one area from another. */
+
+export type PageFact = { k: string; v: React.ReactNode };
+
+/** The page header: an optional label, the serif page title (the only serif on
+ *  the page), a muted lead and a row of facts. `contents` is accepted for older
+ *  call sites and not drawn: the on-this-page list already names the sections. */
 export function DsPageHeader({
   eyebrow,
   title,
   blurb,
-  contents,
+  meta,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
-  blurb: string;
+  blurb: React.ReactNode;
   contents?: string[];
+  meta?: PageFact[];
 }) {
   return (
-    <header className="mb-14 border-b border-border pb-10">
-      <p className="type-label text-action-ink">{eyebrow}</p>
-      <h1 className="type-h1 mt-4 text-foreground">{title}</h1>
-      <p className="type-lead mt-4 max-w-2xl text-muted-foreground">{blurb}</p>
-      {contents && contents.length > 0 && (
-        <ul className="mt-7 flex flex-wrap gap-2">
-          {contents.map((c) => (
-            <li
-              key={c}
-              className="type-label rounded-full border border-border bg-card px-3 py-1.5 text-muted-foreground"
-            >
-              {c}
-            </li>
-          ))}
-        </ul>
-      )}
+    <header className="flex flex-col gap-5 pb-4">
+      {eyebrow && <p className="type-label text-muted-foreground">{eyebrow}</p>}
+      <h1 className="type-title text-foreground">{title}</h1>
+      <p className="type-lead text-muted-foreground">{blurb}</p>
+      {meta && meta.length > 0 && <PageMeta items={meta} />}
     </header>
   );
 }
 
+/** The `meta` row under a page title: label over value, wrapping. */
+export function PageMeta({ items, className }: { items: PageFact[]; className?: string }) {
+  return (
+    <dl className={cn("flex flex-wrap gap-x-7 gap-y-2 pt-2", className)}>
+      {items.map(({ k, v }) => (
+        <div key={k} className="flex flex-col gap-0.5">
+          <dt className="type-label text-muted-foreground">{k}</dt>
+          <dd className="type-small text-foreground">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** A section: 96px above it, a heading that states the takeaway, an optional
+ *  muted line under it. `toc` is the shorter label the on-this-page list shows. */
 export function DsSection({
   id,
   title,
   description,
+  toc,
   children,
   className,
 }: {
   id: string;
   title: string;
-  description?: string;
+  description?: React.ReactNode;
+  toc?: string;
   children: React.ReactNode;
   className?: string;
 }) {
   return (
-    <section id={id} className={cn("mb-20", className)}>
-      <div className="mb-6">
+    <section
+      id={id}
+      data-toc={toc ?? title}
+      className={cn("flex min-w-0 flex-col gap-5 pt-(--gap-section)", className)}
+    >
+      <div className="flex flex-col gap-3">
         <h2 className="type-h3 text-foreground">{title}</h2>
-        {description && (
-          <p className="type-small mt-2 max-w-2xl text-muted-foreground">{description}</p>
-        )}
+        {description && <p className="type-body text-muted-foreground">{description}</p>}
       </div>
-      {children}
+      <div className="min-w-0">{children}</div>
     </section>
   );
 }
 
+/** A specimen: a muted surface with an optional label row, holding a
+ *  background tile the specimen sits on. */
 export function Panel({
   label,
   note,
@@ -81,21 +103,20 @@ export function Panel({
   flush?: boolean;
 }) {
   return (
-    <div
-      className={cn(
-        "overflow-hidden rounded-xl border border-border bg-card",
-        className,
-      )}
-    >
+    <div className={cn("min-w-0 rounded-xl bg-muted p-1.5", className)}>
       {(label || note) && (
-        <div className="flex items-baseline justify-between gap-4 border-b border-border bg-muted px-5 py-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-3.5 pt-2.5 pb-2.5">
           {label && <span className="type-label text-muted-foreground">{label}</span>}
-          {note && (
-            <span className="type-number-sm text-muted-foreground">{note}</span>
-          )}
+          {note && <span className="type-xsmall text-muted-foreground">{note}</span>}
         </div>
       )}
-      <div className={cn("bg-background", flush ? "" : "p-4 sm:p-6", bodyClassName)}>
+      <div
+        className={cn(
+          "min-w-0 overflow-hidden rounded-lg bg-background",
+          flush ? "" : "p-4 sm:p-6",
+          bodyClassName,
+        )}
+      >
         {children}
       </div>
     </div>
@@ -138,13 +159,12 @@ export function StateGrid({
   cols?: 2 | 3 | 4 | 5 | 6;
   className?: string;
 }) {
-  // Columns follow the room the grid actually has (the docs column narrows when
-  // the rail and the contents list are both shown), so a cell never drops below ~170px.
+  // Columns follow the room the grid actually has, so a cell never drops below ~170px.
   return (
     <div className="@container">
       <div
         className={cn(
-          "grid gap-px overflow-hidden rounded-lg border border-border bg-border",
+          "grid gap-2",
           {
             2: "grid-cols-1 @sm:grid-cols-2",
             3: "grid-cols-1 @sm:grid-cols-2 @2xl:grid-cols-3",
@@ -173,41 +193,35 @@ export function StateCell({
   className?: string;
 }) {
   return (
-    <div className={cn("bg-background p-5", className)}>
-      <div className="mb-4 flex min-h-14 items-center justify-center">
+    <div className={cn("flex flex-col gap-3 rounded-xl bg-muted p-1.5 pb-4", className)}>
+      <div className="flex min-h-20 items-center justify-center rounded-lg bg-background p-4">
         {children}
       </div>
-      <p className="type-label text-center text-muted-foreground">{label}</p>
-      {note && (
-        <p className="type-small mt-1.5 text-center text-muted-foreground">
-          {note}
-        </p>
-      )}
+      <div className="flex flex-col gap-1 px-2 text-center">
+        <p className="type-label text-muted-foreground">{label}</p>
+        {note && <p className="type-small text-muted-foreground">{note}</p>}
+      </div>
     </div>
   );
 }
 
+/** A list of facts: each row a filled tile, the name over or beside its value. */
 export function Meta({
   items,
   className,
 }: {
-  items: { k: string; v: React.ReactNode }[];
+  items: PageFact[];
   className?: string;
 }) {
   return (
-    <dl
-      // Container query, not viewport: Meta can sit in a narrow column.
-      className={cn(
-        "@container/meta divide-y divide-border overflow-hidden rounded-lg border border-border bg-card",
-        className,
-      )}
-    >
+    // Container query, not viewport: Meta can sit in a narrow column.
+    <dl className={cn("@container/meta flex flex-col gap-1.5", className)}>
       {items.map(({ k, v }) => (
         <div
           key={k}
-          className="grid gap-1 px-4 py-3 @sm/meta:grid-cols-[minmax(0,13rem)_1fr] @sm/meta:gap-4"
+          className="grid gap-1 rounded-lg bg-muted px-4.5 py-3.5 @sm/meta:grid-cols-[minmax(0,13rem)_1fr] @sm/meta:gap-4"
         >
-          <dt className="type-number-sm wrap-anywhere text-action-ink">{k}</dt>
+          <dt className="type-nav wrap-anywhere text-foreground">{k}</dt>
           <dd className="type-small wrap-break-word text-muted-foreground">{v}</dd>
         </div>
       ))}
@@ -215,10 +229,29 @@ export function Meta({
   );
 }
 
+/** An abbreviation: dotted underline, the full name on hover and on focus. */
+export function Abbr({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <abbr
+          tabIndex={0}
+          aria-label={title}
+          className="cursor-help rounded-sm underline decoration-muted-foreground decoration-dotted underline-offset-4"
+        >
+          {children}
+        </abbr>
+      </TooltipTrigger>
+      <TooltipContent>{title}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+/** Inline code. A held-back fill that reads on the page and on a muted tile. */
 export function Code({ children }: { children: React.ReactNode }) {
   return (
     // wrap-anywhere keeps long file paths inside narrow screens.
-    <code className="type-code rounded-sm border border-border bg-card px-1.5 py-0.5 wrap-anywhere text-muted-foreground">
+    <code className="type-code rounded-sm bg-foreground/6 px-1.5 py-0.5 wrap-anywhere text-foreground">
       {children}
     </code>
   );
@@ -232,24 +265,24 @@ export function DoDont({
   donts: string[];
 }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      <div className="rounded-lg border border-action/25 bg-action/[0.06] p-5">
-        <p className="type-label mb-3 text-action-ink">Do</p>
-        <ul className="space-y-2.5">
+    <div className="grid gap-3 sm:grid-cols-2">
+      <div className="flex flex-col gap-2.5 rounded-xl bg-muted p-4.5">
+        <p className="type-nav text-foreground">Do</p>
+        <ul className="flex flex-col gap-1.5">
           {dos.map((d) => (
-            <li key={d} className="flex gap-2.5">
-              <Icon icon={Check} size="sm" tone="value" className="mt-0.5" />
+            <li key={d} className="grid grid-cols-[1rem_1fr] gap-2.5">
+              <Icon icon={Check} size="sm" tone="success" className="mt-0.75" />
               <span className="type-small text-muted-foreground">{d}</span>
             </li>
           ))}
         </ul>
       </div>
-      <div className="rounded-lg border border-destructive/25 bg-destructive/[0.06] p-5">
-        <p className="type-label mb-3 text-destructive-ink">Don&rsquo;t</p>
-        <ul className="space-y-2.5">
+      <div className="flex flex-col gap-2.5 rounded-xl bg-muted p-4.5">
+        <p className="type-nav text-foreground">Don&rsquo;t</p>
+        <ul className="flex flex-col gap-1.5">
           {donts.map((d) => (
-            <li key={d} className="flex gap-2.5">
-              <Icon icon={X} size="sm" tone="error" className="mt-0.5" />
+            <li key={d} className="grid grid-cols-[1rem_1fr] gap-2.5">
+              <Icon icon={X} size="sm" tone="error" className="mt-0.75" />
               <span className="type-small text-muted-foreground">{d}</span>
             </li>
           ))}
@@ -259,6 +292,8 @@ export function DoDont({
   );
 }
 
+/** A callout: a rule that stays true and changes how to read what is near it.
+ *  Filled, never bordered; the tone shows on the icon only. */
 export function Note({
   tone = "action",
   title,
@@ -270,22 +305,35 @@ export function Note({
   children: React.ReactNode;
   className?: string;
 }) {
-  const tones = {
-    action: "border-action/30 bg-action/[0.08] text-action-ink",
-    value: "border-action/30 bg-action/[0.08] text-action-ink",
-    error: "border-destructive/30 bg-destructive/[0.08] text-destructive-ink",
-  } as const;
+  const danger = tone === "error";
   return (
-    <div className={cn("rounded-lg border p-5", tones[tone], className)}>
-      {title && <p className="type-label mb-2 text-muted-foreground">{title}</p>}
-      <div className="type-small text-muted-foreground">{children}</div>
+    <div
+      role="note"
+      className={cn(
+        "grid grid-cols-[1.25rem_minmax(0,1fr)] gap-3 rounded-xl bg-muted px-4.5 py-4",
+        className,
+      )}
+    >
+      <Icon
+        icon={danger ? TriangleAlert : Info}
+        size="md"
+        tone={danger ? "error" : "muted"}
+        className="mt-1"
+      />
+      <div className="type-small text-muted-foreground">
+        {title && <p className="type-nav mb-1 text-foreground">{title}</p>}
+        {children}
+      </div>
     </div>
   );
 }
 
 export function IndexGrid({ children }: { children: React.ReactNode }) {
+  // Two up in the reading column, three up in the wider component column.
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{children}</div>
+    <div className="@container">
+      <div className="grid gap-3 @lg:grid-cols-2 @3xl:grid-cols-3">{children}</div>
+    </div>
   );
 }
 
@@ -303,34 +351,82 @@ export function IndexCard({
   return (
     <Link
       href={href}
-      className="press group flex flex-col rounded-xl border border-border bg-card p-5 hover:border-action/45"
+      className="group flex flex-col gap-2 rounded-xl bg-muted p-5 transition-colors duration-fast ease-enter hover:bg-accent"
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="type-h4 text-foreground">{title}</h3>
+        <h3 className="type-h5 text-foreground">{title}</h3>
         <Icon
           icon={ArrowRight}
           size="md"
           tone="muted"
-          className="mt-0.5 transition-[transform,color] duration-fast group-hover:translate-x-0.5 group-hover:text-action-ink"
+          className="mt-1 transition-transform duration-normal ease-enter group-hover:translate-x-0.75"
         />
       </div>
-      <p className="type-small mt-2 grow text-muted-foreground">{blurb}</p>
-      {/* Omitted entirely when there are none. An empty `<ul>` here still
-          paints its top border and its padding, so a card with no chips grew a
-          rule under its blurb with nothing beneath it. */}
+      <p className="type-small grow text-muted-foreground">{blurb}</p>
       {contents && contents.length > 0 && (
-      <ul className="mt-4 flex flex-wrap gap-1.5 border-t border-border pt-4">
-        {contents.map((c) => (
-          <li
-            key={c}
-            className="type-small rounded-sm bg-muted px-2 py-1 text-muted-foreground"
-          >
-            {c}
-          </li>
-        ))}
-      </ul>
+        <ul className="mt-2 flex flex-wrap gap-1.5">
+          {contents.map((c) => (
+            <li
+              key={c}
+              className="type-xsmall rounded-full bg-background px-2.5 py-1 text-muted-foreground"
+            >
+              {c}
+            </li>
+          ))}
+        </ul>
       )}
     </Link>
+  );
+}
+
+/** Previous and next page: two filled cards, no rule above them. */
+export function Pager({
+  prev,
+  next,
+}: {
+  prev: { title: string; href: string } | null;
+  next: { title: string; href: string } | null;
+}) {
+  if (!prev && !next) return null;
+  return (
+    <nav aria-label="Pages" className="grid gap-3 pt-(--gap-section) sm:grid-cols-2">
+      {prev ? (
+        <Link
+          href={prev.href}
+          className="group flex min-w-0 items-center gap-3.5 rounded-xl bg-muted px-4.5 py-4 transition-colors duration-fast ease-enter hover:bg-accent"
+        >
+          <Icon
+            icon={ArrowLeft}
+            size="md"
+            tone="muted"
+            className="transition-transform duration-normal ease-enter group-hover:-translate-x-0.75"
+          />
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <span className="type-label text-muted-foreground">Previous</span>
+            <span className="type-h5 truncate text-foreground">{prev.title}</span>
+          </span>
+        </Link>
+      ) : (
+        <span className="hidden sm:block" />
+      )}
+      {next ? (
+        <Link
+          href={next.href}
+          className="group flex min-w-0 items-center justify-end gap-3.5 rounded-xl bg-muted px-4.5 py-4 text-right transition-colors duration-fast ease-enter hover:bg-accent sm:col-start-2"
+        >
+          <span className="flex min-w-0 flex-col gap-0.5">
+            <span className="type-label text-muted-foreground">Next</span>
+            <span className="type-h5 truncate text-foreground">{next.title}</span>
+          </span>
+          <Icon
+            icon={ArrowRight}
+            size="md"
+            tone="muted"
+            className="transition-transform duration-normal ease-enter group-hover:translate-x-0.75"
+          />
+        </Link>
+      ) : null}
+    </nav>
   );
 }
 
@@ -342,43 +438,7 @@ export function PageFootNav({
   slug: string;
 }) {
   const { prev, next } = siblings(groupId, slug);
-  if (!prev && !next) return null;
-  return (
-    <nav className="mt-8 flex items-stretch gap-4 border-t border-border pt-8">
-      {prev ? (
-        <Link
-          href={prev.href}
-          className="press flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 hover:border-input"
-        >
-          <Icon icon={ArrowLeft} size="md" tone="muted" />
-          <span className="min-w-0">
-            <span className="type-small block text-muted-foreground">Previous</span>
-            <span className="type-small mt-1 block truncate text-foreground">
-              {prev.title}
-            </span>
-          </span>
-        </Link>
-      ) : (
-        <span className="flex-1" />
-      )}
-      {next ? (
-        <Link
-          href={next.href}
-          className="press flex min-w-0 flex-1 items-center justify-end gap-3 rounded-lg border border-border bg-card px-5 py-4 text-right hover:border-input"
-        >
-          <span className="min-w-0">
-            <span className="type-small block text-muted-foreground">Next</span>
-            <span className="type-small mt-1 block truncate text-foreground">
-              {next.title}
-            </span>
-          </span>
-          <Icon icon={ArrowRight} size="md" tone="muted" />
-        </Link>
-      ) : (
-        <span className="flex-1" />
-      )}
-    </nav>
-  );
+  return <Pager prev={prev} next={next} />;
 }
 
 export function CommandBlock({
@@ -390,12 +450,5 @@ export function CommandBlock({
   className?: string;
   copy?: CopyFn;
 }) {
-  return (
-    <CodeBlock
-      code={command}
-      language="bash"
-      copy={copy}
-      className={cn("rounded-lg border border-border", className)}
-    />
-  );
+  return <CodeBlock code={command} language="bash" copy={copy} className={className} />;
 }

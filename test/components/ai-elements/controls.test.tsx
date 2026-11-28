@@ -13,7 +13,7 @@ if (typeof globalThis.DOMMatrixReadOnly === "undefined") {
 }
 
 describe("Controls", () => {
-  it("renders React Flow's zoom/fit-view buttons restyled onto the card token", () => {
+  it("renders React Flow's zoom/fit-view buttons restyled onto a filled background panel", () => {
     const { container } = render(
       <div style={{ height: 300, width: 300 }}>
         <ReactFlowProvider>
@@ -26,8 +26,9 @@ describe("Controls", () => {
 
     const root = container.querySelector(".react-flow__controls");
     expect(root).toBeInTheDocument();
-    expect(root?.className).toContain("bg-card");
-    expect(root?.className).toContain("rounded-md");
+    expect(root?.className).toContain("bg-background");
+    expect(root?.className).toContain("rounded-xl");
+    expect(root?.className).toContain("shadow-sm!");
     // zoom-in, zoom-out, fit-view are always rendered by default.
     expect(container.querySelectorAll(".react-flow__controls-button").length).toBeGreaterThanOrEqual(3);
   });

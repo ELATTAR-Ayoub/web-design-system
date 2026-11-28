@@ -84,7 +84,7 @@ const LINE_NUMBER_CLASSES = cn(
   "before:w-8",
   "before:mr-4",
   "before:text-right",
-  "before:text-muted-foreground",
+  "before:text-ink-faint",
   "before:select-none"
 );
 
@@ -255,7 +255,7 @@ const CodeBlockBody = memo(
     return (
       <pre
         className={cn(
-          "m-0 p-4",
+          "m-0 p-5",
           className
         )}
         style={preStyle}
@@ -293,7 +293,7 @@ export const CodeBlockContainer = ({
 }: HTMLAttributes<HTMLDivElement> & { language: string }) => (
   <div
     className={cn(
-      "group relative w-full overflow-hidden rounded-lg border border-border bg-background text-foreground",
+      "group relative w-full overflow-hidden rounded-xl bg-ink text-ink-foreground",
       className
     )}
     data-language={language}
@@ -313,7 +313,7 @@ export const CodeBlockHeader = ({
 }: HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "type-small flex items-center justify-between border-b bg-muted/80 px-3 py-2 text-muted-foreground",
+      "type-xsmall flex items-center justify-between gap-3 px-5 pt-3 text-ink-muted",
       className
     )}
     {...props}
@@ -478,7 +478,7 @@ export const CodeBlockCopyButton = ({
   return (
     <Button
       aria-label={ariaLabel ?? (isCopied ? "Copied" : "Copy code")}
-      className={cn("shrink-0", className)}
+      className={cn("shrink-0 rounded-full bg-ink-raised text-ink-foreground hover:bg-ink-raised hover:text-ink-foreground", className)}
       onClick={copyToClipboard}
       size="icon"
       variant="ghost"
@@ -489,7 +489,7 @@ export const CodeBlockCopyButton = ({
           active={isCopied ? "check" : "copy"}
           icons={{
             copy: <Icon icon={CopyIcon} size="sm" tone="inherit" />,
-            check: <Icon icon={CheckIcon} size="sm" tone="success" />,
+            check: <Icon className="text-ink-success" icon={CheckIcon} size="sm" tone="inherit" />,
           }}
         />
       )}
@@ -513,7 +513,7 @@ export const CodeBlockLanguageSelectorTrigger = ({
 }: CodeBlockLanguageSelectorTriggerProps) => (
   <SelectTrigger
     className={cn(
-      "type-small border-none bg-transparent px-2 shadow-none",
+      "type-xsmall rounded-full border-none bg-ink-raised px-3 text-ink-foreground shadow-none hover:bg-ink-raised",
       className
     )}
     size="sm"

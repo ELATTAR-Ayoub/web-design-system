@@ -39,7 +39,7 @@ function LandingHero({
           "lg:flex-row lg:items-end lg:gap-0",
         )}
       >
-        <Heading className="type-display text-foreground max-w-sm text-balance md:max-w-md lg:max-w-xl">
+        <Heading className="type-title max-w-sm text-balance text-foreground md:max-w-md lg:max-w-xl">
           <span className="sr-only">{spoken}</span>
           <span aria-hidden>
             {words.map((word, i) => (
@@ -58,7 +58,7 @@ function LandingHero({
             ))}
             {accent && (
               <span
-                className="type-display anim-intro-rise inline-block whitespace-pre"
+                className="anim-intro-rise inline-block whitespace-pre"
                 style={
                   {
                     "--intro-stage":

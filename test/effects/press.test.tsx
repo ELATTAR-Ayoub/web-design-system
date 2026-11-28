@@ -1,31 +1,21 @@
 /**
- * `press` — the click-feel transform contract for anything clickable that is
- * not a Button (avatars, chips, badges, rows, nav items). One utility now:
- * the fourteen-name vocabulary cut merged five earlier per-variant utilities
- * (distinct scales and timings)
- * into this single `press`. `components/docs/component-docs/press/page.tsx` is
- * explicit that the class alone supplies only the `:active` /
- * `[data-pressed]` transform — keyboard operation, a real role, a focus ring
- * and the 44px minimum target are the host element's job, not something the
- * class gives for free.
+ * `press` — the click-feel transition contract for anything clickable that
+ * is not a Button (avatars, chips, badges, rows, nav items). In the reading
+ * system it is a transition and nothing more: colour moves at the hover step
+ * (240ms), transform, shadow and opacity at the state step (420ms), all on
+ * `ease-enter`. Rising 1px on hover is the only movement a host adds, and
+ * NOTHING SHRINKS ON PRESS — the old `:active` / `[data-pressed]` scale is
+ * gone with the overshoot springs. Keyboard operation, a real role, a focus
+ * ring and the 44px minimum target are the host element's job.
  *
  * What this test protects against: a rename or accidental deletion of the
- * `@utility press` block in `motion.css` going unnoticed (nothing else in
- * the unit layer reads that file), a regression where the `:active` /
- * `[data-pressed]` scale rule disappears from the block, and a regression
- * where a consumer starts wearing the class on a non-interactive host (a
- * bare `<div>`) instead of the real button/link the page's Accessibility
- * section requires. This test renders the same specimen the page documents
- * (mirroring its `PressSpecimen`/`source`), asserts the class lands on a
- * real `<button>` that keeps its accessible name and stays keyboard-
- * focusable, and confirms the utility — and its transition and
- * `:active`/`[data-pressed]` scale rule — are still defined in the
- * stylesheet.
+ * `@utility press` block in `motion.css` going unnoticed (nothing else in the
+ * unit layer reads that file), a press-shrink or a literal curve creeping back
+ * into the block, and a consumer wearing the class on a non-interactive host
+ * (a bare `<div>`) instead of a real button or link.
  *
- * NOT covered here: jsdom does not run `:active` or paint transforms, so the
- * actual rendered scale (0.9) and the reduced-motion collapse to 0.01ms
- * cannot be measured — that behaviour needs a real-browser
- * e2e spec.
+ * NOT covered here: jsdom does not run transitions, so the reduced-motion
+ * collapse to 0.01ms cannot be measured — that needs a real-browser e2e spec.
  *
  * @covers press
  */
@@ -44,7 +34,7 @@ function PressHost() {
     <button
       type="button"
       aria-label="press"
-      className="press flex size-11 items-center justify-center rounded-full border border-border bg-card outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="press flex size-11 items-center justify-center rounded-full bg-muted hover:-translate-y-px hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <span className="type-label text-muted-foreground">press</span>
     </button>
@@ -52,13 +42,17 @@ function PressHost() {
 }
 
 describe("press", () => {
-  it("the press utility is still defined in motion.css, with its transition and pressed-state scale", () => {
+  it("the press utility is still defined in motion.css, as a transition with no press-shrink", () => {
     const match = MOTION_CSS.match(/@utility\s+press\s*\{([\s\S]*?)\n\}/);
     expect(match, "@utility press not found in styles/motion.css").not.toBeNull();
     const body = match![1];
     expect(body).toMatch(/transition:/);
-    expect(body).toMatch(/&:active,\s*\n\s*&\[data-pressed\]\s*\{/);
-    expect(body).toMatch(/transform:\s*scale\(0\.9\)/);
+    expect(body).toMatch(/transform var\(--duration-normal\) var\(--ease-enter\)/);
+    expect(body).toMatch(/background-color var\(--duration-fast\) var\(--ease-enter\)/);
+    // Nothing shrinks on press, and every time and curve is a token.
+    expect(body).not.toMatch(/scale\(/);
+    expect(body).not.toMatch(/&:active|&\[data-pressed\]/);
+    expect(body).not.toMatch(/cubic-bezier|\d+ms\b/);
   });
 
   it("lands on a real, named, focusable button", () => {
@@ -69,14 +63,6 @@ describe("press", () => {
     expect(button).not.toHaveAttribute("tabindex", "-1");
     button.focus();
     expect(button).toHaveFocus();
-  });
-
-  it("answers [data-pressed] for the keyboard-driven case, same as :active", () => {
-    render(<PressHost />);
-    const button = screen.getByRole("button", { name: "press" });
-    expect(button).not.toHaveAttribute("data-pressed");
-    button.setAttribute("data-pressed", "");
-    expect(button).toHaveAttribute("data-pressed");
   });
 
   it("axe: no violations", async () => {

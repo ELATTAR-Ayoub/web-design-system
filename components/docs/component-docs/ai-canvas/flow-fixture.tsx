@@ -120,7 +120,7 @@ export function FlowFrame({
   return (
     <div
       aria-label={label}
-      className={cn("h-80 w-full overflow-hidden rounded-lg border border-border", className)}
+      className={cn("h-80 w-full overflow-hidden rounded-2xl bg-muted", className)}
       role={label ? "group" : undefined}
     >
       {children}

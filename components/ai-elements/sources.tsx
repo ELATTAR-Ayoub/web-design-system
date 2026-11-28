@@ -56,7 +56,7 @@ export const SourcesContent = ({
   ...props
 }: SourcesContentProps) => (
   <CollapsibleContent
-    className={cn("mt-3 flex w-fit flex-col gap-2 outline-none", className)}
+    className={cn("mt-3 flex w-fit flex-col gap-1.5 outline-none", className)}
     {...props}
   />
 );
@@ -65,7 +65,7 @@ export type SourceProps = ComponentProps<"a">;
 
 export const Source = ({ href, title, children, ...props }: SourceProps) => (
   <a
-    className="flex items-center gap-2"
+    className="flex items-center gap-2 rounded-lg bg-muted px-3.5 py-2.5 transition-colors duration-fast ease-enter hover:bg-accent"
     href={href}
     rel="noreferrer"
     target="_blank"

@@ -8,10 +8,9 @@ import { meta } from "./meta";
 function ActionFeedbackSpecimen() {
   return (
     <Row>
-      <Button variant="secondary" aria-label="Same host, without sheen-action">
-        Flat fill
-      </Button>
-      <Button className="sheen-action">Hover or press</Button>
+      <Button>Publish</Button>
+      <Button variant="secondary">Save draft</Button>
+      <Button variant="ghost">Cancel</Button>
     </Row>
   );
 }
@@ -19,9 +18,9 @@ function ActionFeedbackSpecimen() {
 export const spec: ComponentDocSpec = {
   name: "action-feedback",
   omitted: {
-    api: "A CSS class has no constructor and no props to pass — sheen-action is applied, not configured. What it does to a host is documented in Classes above, which is this capability's real API surface.",
-    keyboard: "sheen-action never intercepts focus or a key event — it paints two pseudo-elements on whatever host already has its own keyboard contract, most often Button's. There is no keyboard behaviour to add on top of the host's own.",
-    responsive: "The ramp and the two pseudo-elements are sized off the host's own box (100% width and height, position: relative/absolute), so the effect simply follows whatever size the host renders at — there is nothing here that reflows, zooms or mirrors independently of the host it is painted onto.",
+    api: "press is a CSS transition class, not a component; it takes no props. What it animates is listed under Classes.",
+    keyboard: "press never intercepts focus or a key. The host, most often Button, owns its keyboard behaviour and its focus ring.",
+    responsive: "A transition has no size. The control reflows exactly as it would without the class.",
   },
   sections: [
     {
@@ -29,11 +28,12 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Effect",
       description:
-        "The same host, side by side, with and without the class — the left is a secondary Button with a flat fill, and the right is the default Button, which wears sheen-action. The moulded ramp and the static diagonal texture are what the class contributes even at rest; hover or press the right button for the beat. The default Button variant is the real consumer of this class.",
-      appliedAs: "sheen-action",
+        "Three buttons, one feel. The primary pill darkens a little and rises 1px on hover; the filled and ghost buttons step to the accent fill. Colour moves at 240ms and the 1px rise at 420ms, both on the same ease-out curve.",
+      appliedAs: "press",
       render: <ActionFeedbackSpecimen />,
-      source: `<Button variant="secondary">Flat fill</Button>
-<Button className="sheen-action">Hover or press</Button>`,
+      source: `<Button>Publish</Button>
+<Button variant="secondary">Save draft</Button>
+<Button variant="ghost">Cancel</Button>`,
     },
     {
       kind: "install",
@@ -45,48 +45,48 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "sheen-action sets position: relative and paints its own ::before (the beat) and ::after (the static texture) — the host only needs a background colour to ramp against and overflow-hidden so neither pseudo-element bleeds past a rounded corner.",
+        "Button already wears press. Add it to any other clickable surface, such as a row, a card link or a node, so every control in the product answers the pointer at the same speed.",
       language: "tsx",
-      code: `<Button className="sheen-action">Confirm</Button>`,
+      code: `<a className="press rounded-lg bg-muted px-4.5 py-3.5 hover:bg-accent hover:-translate-y-px">
+  Open run
+</a>`,
     },
     {
       kind: "disclosure",
       id: "classes",
       title: "Classes",
       description:
-        "One class, three parts. The ramp is the element's own background-image; the beat and the texture are the two pseudo-elements sheen-action declares.",
+        "One transition class. The hover change itself is written on the host, so each control picks its own rest and hover fills.",
       blocks: [
         {
           body: (
             <Meta
               items={[
                 {
-                  k: "sheen-action",
-                  v: "A soft light–dark–light gradient in the action ramp (the element's own background-image), a static diagonal texture on ::after, and a hover/press beat on ::before — an ellipse that expands from centre on color-action-bright, blended with screen in dark mode and multiply in light mode.",
+                  k: "press",
+                  v: "Transitions background, border and text colour at --duration-fast (240ms), and transform, shadow, filter and opacity at --duration-normal (420ms), all on --ease-enter.",
                 },
                 {
-                  k: "Hover",
+                  k: "Primary hover",
                   v: (
                     <>
-                      <Code>::before</Code> runs <Code>action-beat</Code> on{" "}
-                      <Code>--duration-fast</Code> (2600ms), repeating — a
-                      double thump, then rest, then repeat.
+                      The action fill darkens to 92% brightness and lifts{" "}
+                      <Code>-translate-y-px</Code>. That 1px rise is the only
+                      movement any control makes.
                     </>
                   ),
+                },
+                {
+                  k: "Filled and ghost hover",
+                  v: "bg-muted or transparent steps to bg-accent; ghost text steps from muted to foreground.",
                 },
                 {
                   k: "Press",
-                  v: (
-                    <>
-                      <Code>:active::before</Code> runs the same keyframes once, on{" "}
-                      <Code>--duration-fast</Code> (620ms) — a single hard
-                      beat rather than the hover rhythm.
-                    </>
-                  ),
+                  v: "Nothing shrinks. The control keeps its hover look until release; there is no squash, overshoot or glow.",
                 },
                 {
-                  k: "Tokens read",
-                  v: "color-action-bright, color-action, color-action-dark for the ramp and beat; the light/dark blend-mode split lives in the unlayered block at the bottom of utilities.css, keyed off .light and .dark.",
+                  k: "press-grow",
+                  v: "The same transition plus padding and gap, for a control that changes shape when its state changes.",
                 },
               ]}
             />
@@ -102,11 +102,9 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-body text-muted-foreground">
-              Purely decorative — the beat carries no information a sighted user
-              does not already get from the label and the host&rsquo;s own
-              hover/focus/active styling. It never gates comprehension: nothing
-              about what the control does or whether it is enabled depends on
-              seeing the animation.
+              The feedback is a courtesy, not the signal. What a control does
+              is carried by its label, and keyboard users get a visible focus
+              ring from the host that press never removes or delays.
             </p>
           ),
         },
@@ -117,7 +115,7 @@ export const spec: ComponentDocSpec = {
       id: "states",
       title: "States",
       description:
-        "The effect draws two states of its own on top of whatever the host is already doing — a resting ramp and texture, and a beat that fires on hover and on press. Everything else in a full interaction matrix belongs to the host, not to the class.",
+        "The class shapes how a control moves between its states. The states themselves belong to the host.",
       blocks: [
         {
           body: (
@@ -125,19 +123,19 @@ export const spec: ComponentDocSpec = {
               items={[
                 {
                   k: "rest",
-                  v: "The ramp (the element's own background-image) and the static diagonal texture on ::after are visible even with no interaction — see the left/right comparison in the Effect specimen above.",
+                  v: "The host's own fill: bg-action for the primary pill, bg-muted for a filled button, transparent for ghost.",
                 },
                 {
                   k: "hover",
-                  v: "::before runs the action-beat keyframes on --duration-fast (2600ms), repeating — a double thump, then rest, then repeat. Hover the right button in the Effect specimen to see it.",
+                  v: "Colour eases to the hover fill over 240ms; the primary pill also rises 1px over 420ms.",
                 },
                 {
                   k: "press (:active)",
-                  v: "::before runs the same keyframes once, on the shorter --duration-fast (620ms) — a single hard beat rather than the hover rhythm. Click and hold the right button in the Effect specimen.",
+                  v: "No change beyond hover. Nothing shrinks on press.",
                 },
                 {
-                  k: "focus-visible / disabled / loading / success / error / empty",
-                  v: "N/A — sheen-action contributes no focus ring, no disabled treatment and no async states of its own; those belong entirely to the host element (most often Button, audited on its own page) and are unaffected by whether this class is present.",
+                  k: "focus-visible / disabled / loading",
+                  v: "Owned by the host. Button shows a focus ring and drops to 40% opacity when disabled; press only smooths the change.",
                 },
               ]}
             />
@@ -152,16 +150,12 @@ export const spec: ComponentDocSpec = {
       blocks: [
         {
           body: (
-            <Note tone="action" title="Documented in motion.css's vanishing-keyframe ledger">
+            <Note tone="action" title="The rise goes, the colour stays">
               <p>
-                <Code>action-beat</Code> is listed as DECORATIVE: the blanket{" "}
-                <Code>prefers-reduced-motion</Code> rule collapses it to{" "}
-                <Code>animation-duration: 0.01ms</Code> and one iteration, which
-                freezes it at its own resting state — the ellipse ends at{" "}
-                <Code>opacity: 0</Code>, the same as before any hover. Nothing
-                disappears that was carrying information; the button is simply a
-                textured surface with no beat, which is what it already looks
-                like for most of every cycle.
+                Under <Code>prefers-reduced-motion</Code> the blanket rule in
+                motion.css cuts every transition to an instant change. The
+                control still takes its hover colour, so the reader still sees
+                which control is under the pointer; only the movement is gone.
               </p>
             </Note>
           ),

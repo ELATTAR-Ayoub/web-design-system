@@ -19,7 +19,7 @@ export const spec: ComponentDocSpec = {
         <Row className="max-w-xs">
           <AspectRatio
             ratio={3 / 4}
-            className="w-full overflow-hidden rounded-lg border border-border bg-muted"
+            className="w-full overflow-hidden rounded-lg bg-muted"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -30,7 +30,7 @@ export const spec: ComponentDocSpec = {
           </AspectRatio>
         </Row>
       ),
-      source: `<AspectRatio ratio={3 / 4} className="overflow-hidden rounded-lg border border-border bg-muted">
+      source: `<AspectRatio ratio={3 / 4} className="overflow-hidden rounded-lg bg-muted">
   <img src="/imgs/sample-photo.jpg" alt="" className="size-full object-cover" />
 </AspectRatio>`,
     },
@@ -50,7 +50,7 @@ export const spec: ComponentDocSpec = {
 
 export function PackArt() {
   return (
-    <AspectRatio ratio={3 / 4} className="rounded-md border border-border bg-muted">
+    <AspectRatio ratio={3 / 4} className="rounded-md bg-muted">
       <img src="/pack.png" alt="" className="size-full object-cover" />
     </AspectRatio>
   );
@@ -68,7 +68,7 @@ export function PackArt() {
           <div>
             <AspectRatio
               ratio={5 / 7}
-              className="grid place-items-center rounded-lg border border-border bg-muted"
+              className="grid place-items-center rounded-lg bg-muted"
             >
               <span className="type-number-sm text-muted-foreground">5 : 7</span>
             </AspectRatio>
@@ -81,7 +81,7 @@ export function PackArt() {
           <div>
             <AspectRatio
               ratio={3 / 4}
-              className="grid place-items-center rounded-lg border border-border bg-muted"
+              className="grid place-items-center rounded-lg bg-muted"
             >
               <span className="type-number-sm text-muted-foreground">3 : 4</span>
             </AspectRatio>
@@ -93,7 +93,7 @@ export function PackArt() {
           <div>
             <AspectRatio
               ratio={16 / 9}
-              className="grid place-items-center rounded-lg border border-border bg-muted"
+              className="grid place-items-center rounded-lg bg-muted"
             >
               <span className="type-number-sm text-muted-foreground">16 : 9</span>
             </AspectRatio>
@@ -104,9 +104,9 @@ export function PackArt() {
           </div>
         </div>
       ),
-      source: `<AspectRatio ratio={5 / 7} className="rounded-lg border border-border bg-muted" /> {/* collectible card */}
-<AspectRatio ratio={3 / 4} className="rounded-lg border border-border bg-muted" /> {/* pack artwork */}
-<AspectRatio ratio={16 / 9} className="rounded-lg border border-border bg-muted" /> {/* featured banner */}`,
+      source: `<AspectRatio ratio={5 / 7} className="rounded-lg bg-muted" /> {/* collectible card */}
+<AspectRatio ratio={3 / 4} className="rounded-lg bg-muted" /> {/* pack artwork */}
+<AspectRatio ratio={16 / 9} className="rounded-lg bg-muted" /> {/* featured banner */}`,
     },
     {
       kind: "disclosure",

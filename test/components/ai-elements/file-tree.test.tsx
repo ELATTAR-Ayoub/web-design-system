@@ -30,8 +30,9 @@ describe("FileTree", () => {
   it("renders the root as a tree and speaks the type/colour roles", () => {
     render(tree({}));
     const root = screen.getByRole("tree");
-    expect(root.className).toMatch(/\btype-code\b/);
-    expect(root.className).toMatch(/\bbg-card\b/);
+    // File names are names, not code: sans, on a filled surface.
+    expect(root.className).toMatch(/\btype-small\b/);
+    expect(root.className).toMatch(/\bbg-muted\b/);
   });
 
   it("starts collapsed by default", () => {
@@ -57,13 +58,13 @@ describe("FileTree", () => {
     expect(screen.getByText("button.tsx")).toBeInTheDocument();
   });
 
-  it("calls onSelect when a file row is clicked, and the row wears press", async () => {
+  it("calls onSelect when a file row is clicked, and the row has no press-shrink", async () => {
     const user = setup();
     const onSelect = vi.fn();
     render(tree({ defaultExpanded: new Set(["src"]), onSelect }));
 
     const fileRow = screen.getByText("index.ts").closest('[role="treeitem"]');
-    expect(fileRow?.className).toMatch(/\bpress\b/);
+    expect(fileRow?.className).not.toMatch(/\bpress\b/);
 
     await user.click(fileRow as Element);
     expect(onSelect).toHaveBeenCalledWith("src/index.ts");
@@ -82,12 +83,12 @@ describe("FileTree", () => {
     expect(onSelect).toHaveBeenCalledWith("src/index.ts");
   });
 
-  it("highlights the selected file with the muted surface", () => {
+  it("highlights the selected file as a background tile on the muted tree", () => {
     render(
       tree({ defaultExpanded: new Set(["src"]), selectedPath: "src/index.ts" })
     );
     const fileRow = screen.getByText("index.ts").closest('[role="treeitem"]');
-    expect(fileRow?.className).toMatch(/\bbg-muted\b/);
+    expect(fileRow?.className).toMatch(/\bbg-background\b/);
   });
 
   it("sizes follow RULES: rows keep 44px, the nested chevron is small with its hit area restored", () => {

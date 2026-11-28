@@ -9,14 +9,7 @@ import {
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import type { DynamicToolUIPart, ToolUIPart } from "ai";
-import {
-  CheckCircleIcon,
-  ChevronDownIcon,
-  CircleIcon,
-  ClockIcon,
-  WrenchIcon,
-  XCircleIcon,
-} from "lucide-react";
+import { ChevronDownIcon, WrenchIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { isValidElement } from "react";
 
@@ -26,7 +19,7 @@ export type ToolProps = ComponentProps<typeof Collapsible>;
 
 export const Tool = ({ className, ...props }: ToolProps) => (
   <Collapsible
-    className={cn("group not-prose mb-4 w-full rounded-md border", className)}
+    className={cn("group not-prose mb-4 w-full rounded-2xl bg-muted", className)}
     {...props}
   />
 );
@@ -55,21 +48,24 @@ const statusLabels: Record<ToolPart["state"], string> = {
   "output-error": "Error",
 };
 
-// Vendored change: stock palette (`yellow-600`, `blue-600`, `green-600`, `orange-600`, `red-600`) replaced with the four state-colour `-ink` roles.
-const statusIcons: Record<ToolPart["state"], ReactNode> = {
-  "approval-requested": <Icon icon={ClockIcon} tone="warning" />,
-  "approval-responded": <Icon icon={CheckCircleIcon} tone="info" />,
-  "input-available": <Icon icon={ClockIcon} tone="inherit" />,
-  "input-streaming": <Icon icon={CircleIcon} tone="inherit" />,
-  "output-available": <Icon icon={CheckCircleIcon} tone="success" />,
-  "output-denied": <Icon icon={XCircleIcon} tone="warning" />,
-  "output-error": <Icon icon={XCircleIcon} tone="error" />,
+// Vendored change: the state is a status pill with a dot — grey first; green done, amber alert, red harm. There is no info hue, so "responded" is grey.
+const statusTones: Record<ToolPart["state"], NonNullable<ComponentProps<typeof Badge>["variant"]>> = {
+  "approval-requested": "warning",
+  "approval-responded": "secondary",
+  "input-available": "secondary",
+  "input-streaming": "secondary",
+  "output-available": "success",
+  "output-denied": "warning",
+  "output-error": "destructive",
 };
 
 // Vendored change: dropped `rounded-full`/`text-xs` — Badge already ships `rounded-full` and `type-label`, so both were redundant, off-scale overrides.
 export const getStatusBadge = (status: ToolPart["state"]) => (
-  <Badge className="gap-1.5" variant="secondary">
-    {statusIcons[status]}
+  <Badge className="gap-1.5" data-state={status} variant={statusTones[status]}>
+    <span
+      aria-hidden="true"
+      className={cn("size-1.75 shrink-0 rounded-full bg-current", status === "input-available" && "anim-pulse")}
+    />
     {statusLabels[status]}
   </Badge>
 );
@@ -88,7 +84,7 @@ export const ToolHeader = ({
   return (
     <CollapsibleTrigger
       className={cn(
-        "flex w-full items-center justify-between gap-4 p-3",
+        "flex w-full items-center justify-between gap-4 rounded-2xl px-4.5 py-3.5 transition-colors duration-fast ease-enter hover:bg-accent",
         className
       )}
       {...props}
@@ -99,7 +95,7 @@ export const ToolHeader = ({
         {getStatusBadge(state)}
       </div>
       <Icon
-        className="transition-transform group-data-[state=open]:rotate-180"
+        className="transition-transform duration-normal ease-enter group-data-[state=open]:rotate-180"
         icon={ChevronDownIcon}
         tone="muted"
       />
@@ -113,7 +109,7 @@ export type ToolContentProps = ComponentProps<typeof CollapsibleContent>;
 export const ToolContent = ({ className, ...props }: ToolContentProps) => (
   <CollapsibleContent
     className={cn(
-      "space-y-4 p-4 text-popover-foreground outline-none",
+      "space-y-4 px-2 pb-2 text-foreground outline-none",
       className
     )}
     {...props}
@@ -126,10 +122,8 @@ export type ToolInputProps = ComponentProps<"div"> & {
 
 export const ToolInput = ({ className, input, ...props }: ToolInputProps) => (
   <div className={cn("space-y-2 overflow-hidden", className)} {...props}>
-    <h4 className="type-small text-muted-foreground">Parameters</h4>
-    <div className="rounded-md bg-muted/50">
-      <CodeBlock code={JSON.stringify(input, null, 2)} language="json" />
-    </div>
+    <h4 className="type-label px-2.5 text-muted-foreground">Parameters</h4>
+    <CodeBlock code={JSON.stringify(input, null, 2)} language="json" />
   </div>
 );
 
@@ -160,15 +154,15 @@ export const ToolOutput = ({
 
   return (
     <div className={cn("space-y-2", className)} {...props}>
-      <h4 className="type-small text-muted-foreground">
+      <h4 className="type-label px-2.5 text-muted-foreground">
         {errorText ? "Error" : "Result"}
       </h4>
       <div
         className={cn(
-          "overflow-x-auto rounded-md type-small [&_table]:w-full",
+          "overflow-x-auto rounded-xl type-small [&_table]:w-full",
           errorText
-            ? "bg-destructive/10 text-destructive-ink"
-            : "bg-muted/50 text-foreground"
+            ? "bg-destructive/8 px-4.5 py-4 text-destructive-ink"
+            : "text-foreground"
         )}
       >
         {errorText && <div>{errorText}</div>}

@@ -185,7 +185,7 @@ function MyToggleGroup({ options }: { options: string[] }) {
                 },
                 {
                   k: "children",
-                  v: "ReactNode, optional. Painted inside the pill — needed for an effect like bloom-cosmic whose starfield must be a child of the bloom host.",
+                  v: "ReactNode, optional. Painted inside the pill, for a mark that must travel with it, such as the small action-ink square on the table of contents.",
                 },
               ]}
             />

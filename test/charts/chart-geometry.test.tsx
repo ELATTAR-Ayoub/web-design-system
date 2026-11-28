@@ -58,9 +58,10 @@ const GEOMETRY_SELECTORS = [
   "[&_.recharts-cartesian-axis-tick-value]:fill-muted-foreground",
   "[&_.recharts-polar-angle-axis-tick-value]:fill-muted-foreground",
   "[&_.recharts-polar-radius-axis-tick-value]:fill-muted-foreground",
-  "[&_.recharts-cartesian-grid_line]:stroke-border/50",
-  "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-border",
-  "[&_.recharts-polar-grid_[stroke]]:stroke-border",
+  // Light gridlines in the reading system: the track grey, never a border.
+  "[&_.recharts-cartesian-grid_line]:stroke-chart-track",
+  "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-subtle-foreground",
+  "[&_.recharts-polar-grid_[stroke]]:stroke-chart-track",
   "[&_.recharts-sector]:outline-hidden",
 ];
 

@@ -34,7 +34,7 @@ export function ActivityLogShowcase() {
   return (
     <div className="w-full max-w-md space-y-3">
       {log.map((entry) => (
-        <div key={entry.id} className="rounded-lg border border-border bg-card px-4 py-3">
+        <div key={entry.id} className="rounded-lg bg-muted px-4 py-3">
           <p className="type-body text-foreground">{entry.text}</p>
           <p className="type-small text-muted-foreground">{entry.time}</p>
         </div>

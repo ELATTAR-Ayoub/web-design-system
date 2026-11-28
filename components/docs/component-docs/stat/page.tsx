@@ -254,7 +254,7 @@ export function RevenueCard() {
           variant="ghost"
           className="group h-auto overflow-visible rounded-xl p-0 text-left hover:bg-transparent active:bg-transparent"
         >
-          <Card className="group-hover:bg-accent group-hover:ring-action/45 transition-colors duration-fast ease-enter">
+          <Card className="group-hover:bg-accent transition-colors duration-fast ease-enter">
             <CardContent>
               <Stat
                 label="Revenue"
@@ -271,7 +271,7 @@ export function RevenueCard() {
   variant="ghost"
   className="group h-auto overflow-visible rounded-xl p-0 text-left hover:bg-transparent active:bg-transparent"
 >
-  <Card className="group-hover:bg-accent group-hover:ring-action/45 transition-colors duration-fast ease-enter">
+  <Card className="group-hover:bg-accent transition-colors duration-fast ease-enter">
     <CardContent>
       <Stat label="Revenue" value="$12,480" delta={{ value: "8.2%", direction: "up" }} hint="vs last month" />
     </CardContent>

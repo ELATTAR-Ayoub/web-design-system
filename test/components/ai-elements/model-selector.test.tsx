@@ -106,10 +106,11 @@ describe("ModelSelector", () => {
     expect(document.querySelector("img")).toBeNull();
   });
 
-  it("styles the monogram from the system's tokens: badge type, foreground on secondary, a border ring", () => {
+  it("styles the monogram from the system's tokens: label type, muted grey on a muted fill, no ring", () => {
     render(<ModelSelectorLogo provider="openai" />);
     const logo = document.querySelector('[data-slot="model-selector-logo"]')!;
-    expect(logo).toHaveClass("type-label", "bg-secondary", "text-foreground", "inset-ring-border", "size-5", "rounded-full");
+    expect(logo).toHaveClass("type-label", "bg-muted", "text-muted-foreground", "size-5", "rounded-full");
+    expect(logo).not.toHaveClass("inset-ring-border");
   });
 
   it("a logo group separates each logo with a background outline, with no dark-mode fill", () => {

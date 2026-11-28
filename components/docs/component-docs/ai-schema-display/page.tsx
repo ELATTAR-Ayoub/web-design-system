@@ -80,7 +80,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "Base classes: overflow-hidden rounded-lg border bg-card." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "Base classes: overflow-hidden rounded-2xl bg-muted." },
                 { k: "method", v: "\"GET\" | \"POST\" | \"PUT\" | \"PATCH\" | \"DELETE\", required. GET success, POST info, PUT and PATCH warning, DELETE destructive." },
                 { k: "path", v: "string, required. {name} segments are tinted as parameters." },
                 { k: "description?", v: "string. Shown in a bordered row under the header." },
@@ -116,7 +116,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "children?", v: "ReactNode. Defaults to the path with parameters tinted (text-info-ink). Children are rendered as plain nodes, not as HTML." },
+                { k: "children?", v: "ReactNode. Defaults to the path with parameters set apart in text-muted-foreground. Children are rendered as plain nodes, not as HTML." },
               ]}
             />
           ),
@@ -136,7 +136,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A divide-y container for the sections." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex flex-col gap-1 px-2 pb-2 container: sections separated by a gap, not a rule." },
               ]}
             />
           ),
@@ -231,7 +231,7 @@ export const spec: ComponentDocSpec = {
           label: "Vendored changes",
           body: (
             <Note tone="action">
-              {"The per-method palette classes are mapped onto the system's semantic Badge variants; PUT and PATCH both land on warning, because the system has one amber where upstream had two. The path-parameter highlight is text-info-ink rather than an embedded blue palette class. SchemaDisplayPath renders children as nodes instead of feeding a ReactNode into dangerouslySetInnerHTML. SchemaDisplayProperty replaces a raw per-depth pixel padding with a calc() on the spacing unit, so nesting reads in steps of the token scale."}
+              {"The per-method palette classes are mapped onto the system's semantic Badge variants; PUT and PATCH both land on warning, because the system has one amber where upstream had two. The path-parameter highlight is the muted grey rather than an embedded blue palette class, because the system has no info hue. SchemaDisplayPath renders children as nodes instead of feeding a ReactNode into dangerouslySetInnerHTML. SchemaDisplayProperty replaces a raw per-depth pixel padding with a calc() on the spacing unit, so nesting reads in steps of the token scale."}
             </Note>
           ),
         },

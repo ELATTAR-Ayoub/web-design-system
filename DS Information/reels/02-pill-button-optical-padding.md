@@ -1,4 +1,4 @@
-# 01 — Pill buttons: concentric icon + optical end padding
+# 02 — Pill buttons: concentric icon + optical end padding
 
 - **Source:** https://www.instagram.com/ariakitjs/reel/DgQdaYhCFeA/ (posted 2026-11-27, 112 s)
 - **Caption:** "You (and Claude) have been styling pill buttons wrong all along … Round ends steal space from the text and push the icon off-center. Here's the CSS that fixes both, with a bit of π."

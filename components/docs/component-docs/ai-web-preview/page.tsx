@@ -80,7 +80,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<\"div\">", v: "Everything a div takes. Base classes are flex size-full flex-col rounded-lg border bg-card." },
+                { k: "...ComponentProps<\"div\">", v: "Everything a div takes. Base classes are flex size-full flex-col gap-2 rounded-2xl bg-muted p-2." },
                 { k: "defaultUrl?", v: "string, default \"\". The initial address. Uncontrolled: there is no url prop." },
                 { k: "onUrlChange?", v: "(url: string) => void. Called whenever the url is set, which happens when the user presses Enter in WebPreviewUrl." },
                 { k: "defaultConsoleOpen?", v: "boolean, default false. Starts with the console open — its open state lives in the root, so this is the way to show it open without a press." },

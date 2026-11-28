@@ -30,9 +30,10 @@ describe("GeneratedImage", () => {
     expect(onRetry).toHaveBeenCalledOnce();
   });
 
-  it("shimmers while there is no image yet", () => {
+  it("breathes on a flat grey while there is no image yet, with no shimmer", () => {
     const { container } = render(<GeneratedImage stage="queued" />);
-    expect(container.querySelector(".anim-shimmer")).not.toBeNull();
+    expect(container.querySelector(".anim-pulse.bg-muted")).not.toBeNull();
+    expect(container.querySelector(".anim-shimmer")).toBeNull();
   });
 
   it("has no axe violations", async () => {

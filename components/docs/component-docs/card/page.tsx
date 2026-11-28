@@ -47,7 +47,7 @@ function open() {
           <p className="type-small text-muted-foreground">You pulled</p>
           <p className="type-body text-foreground">{pull.name}</p>
         </div>
-        <span className="type-number-md text-action-ink">{pull.value}</span>
+        <span className="type-number-md text-foreground">{pull.value}</span>
       </div>
     ) : (
       <div className="flex items-baseline justify-between">
@@ -204,7 +204,7 @@ export function CompetitionCard() {
               items={[
                 { k: "CardHeader", v: "A @container grid that reflows to two columns automatically when a CardAction is present, and reserves a second row when a CardDescription is present." },
                 { k: "CardContent", v: "Horizontal padding only, matching --card-spacing." },
-                { k: "CardFooter", v: "A bordered, muted strip — border-t bg-muted/50 — for the card's primary action." },
+                { k: "CardFooter", v: "A row for the card's primary action, padded to --card-spacing. No rule above it: the gap separates it from the content." },
               ]}
             />
           ),

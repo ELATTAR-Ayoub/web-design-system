@@ -26,7 +26,7 @@ export const spec: ComponentDocSpec = {
       render: <SkeletonShowcase />,
       source: `const [loaded, setLoaded] = useState(false);
 
-<div aria-busy={!loaded} className="rounded-lg border border-border bg-card p-4">
+<div aria-busy={!loaded} className="rounded-lg bg-muted p-4">
   {loaded ? (
     <div className="anim-enter">{/* real card content */}</div>
   ) : (
@@ -54,7 +54,7 @@ export const spec: ComponentDocSpec = {
 
 export function PackCardSkeleton() {
   return (
-    <div aria-busy="true" className="rounded-lg border border-border bg-card p-4">
+    <div aria-busy="true" className="rounded-lg bg-muted p-4">
       <Skeleton className="mb-4 h-32 w-full rounded-md" />
       <Skeleton className="h-3 w-24" />
       <Skeleton className="mt-2.5 h-4 w-40" />
@@ -72,7 +72,7 @@ export function PackCardSkeleton() {
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel label="Pack card skeleton">
-            <div className="rounded-lg border border-border bg-card p-4">
+            <div className="rounded-lg bg-muted p-4">
               <Skeleton className="mb-4 h-32 w-full rounded-md" />
               <Skeleton className="h-3 w-24" />
               <Skeleton className="mt-2.5 h-4 w-40" />
@@ -86,9 +86,9 @@ export function PackCardSkeleton() {
           </Panel>
 
           <Panel label="Live pull row skeleton">
-            <div className="space-y-px overflow-hidden rounded-lg border border-border">
+            <div className="flex flex-col gap-1.5">
               {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="flex items-center gap-3 bg-card px-4 py-3">
+                <div key={i} className="flex items-center gap-3 rounded-lg bg-muted px-4 py-3">
                   <Skeleton className="size-8 rounded-full" />
                   <div className="min-w-0 flex-1">
                     <Skeleton className="h-3 w-20" />
@@ -101,7 +101,7 @@ export function PackCardSkeleton() {
           </Panel>
         </div>
       ),
-      source: `<div className="rounded-lg border border-border bg-card p-4">
+      source: `<div className="rounded-lg bg-muted p-4">
   <Skeleton className="mb-4 h-32 w-full rounded-md" />
   <Skeleton className="h-3 w-24" />
   <Skeleton className="mt-2.5 h-4 w-40" />

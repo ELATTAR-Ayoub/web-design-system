@@ -15,7 +15,7 @@ Load: [checks/map.md](checks/map.md) only when a check is unfamiliar.
 
 ## 2. Inventory
 
-List what already exists before choosing anything new: components, tokens, type roles, page patterns, hooks. Reuse before adding, extend with a variant before forking.
+List what already exists before choosing anything new: components, tokens, type roles, page patterns, hooks. Reuse before adding, extend with a variant before forking. The look is the reading system: grey first with one `action` accent, space and fill instead of lines, two shadows, Geist with the serif for the page title only, slow motion with no overshoot ([system/tokens.md](system/tokens.md)); a project that ships `docs/reading-system.md` has a class recipe per component there.
 
 Load: [system/components.md](system/components.md).
 

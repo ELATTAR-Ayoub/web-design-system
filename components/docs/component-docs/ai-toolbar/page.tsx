@@ -106,7 +106,7 @@ function StepNode({ data }: NodeProps<StepFlowNode>) {
                 { k: "nodeId?", v: "string or string[] — which node(s) it belongs to. Unset: the node it is rendered inside." },
                 { k: "offset?", v: "number — gap from the node, in pixels. React Flow's default." },
                 { k: "align?", v: '"start", "center" or "end" — alignment along the node\'s edge. React Flow\'s default is center.' },
-                { k: "className?", v: "string — merged after flex items-center gap-1 rounded-sm border bg-background p-1.5." },
+                { k: "className?", v: "string — merged after flex items-center gap-1 rounded-xl bg-popover p-1.5 shadow-lg." },
                 { k: "children?", v: "ReactNode — the actions." },
                 { k: "…rest", v: "Any div attribute." },
               ]}

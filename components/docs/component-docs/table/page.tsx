@@ -44,7 +44,7 @@ const columns: ColumnDef<Sale>[] = [
   {
     accessorKey: "price",
     header: "Price",
-    // Money is mono, tabular and right-aligned.
+    // Money is tabular and right-aligned.
     cell: ({ row }) => (
       <span className="type-number-sm block text-right text-foreground">
         {money.format(row.original.price)}
@@ -112,7 +112,7 @@ export const spec: ComponentDocSpec = {
 const [selected, setSelected] = useState<Set<string>>(new Set());
 
 {selected.size > 0 && (
-  <div className="flex items-center justify-between gap-4 rounded-lg border border-action/30 bg-action/8 px-4 py-2.5">
+  <div className="flex items-center justify-between gap-4 rounded-lg bg-muted px-4 py-2.5">
     <span>{selected.size} selected</span>
     <Button size="sm" onClick={flagSelected}>Flag for review</Button>
   </div>
@@ -140,7 +140,7 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
       </TableCell>
       <TableCell>Deposit</TableCell>
       <TableCell className="text-muted-foreground">Card ···· 4242</TableCell>
-      <TableCell className="type-number-base text-right text-action-ink">+$250.00</TableCell>
+      <TableCell className="type-number-base text-right text-foreground">+$250.00</TableCell>
       <TableCell className="text-right">
         <Badge variant="success">Completed</Badge>
       </TableCell>
@@ -183,7 +183,7 @@ import { Badge } from "@/components/ui/badge";
   <TableBody>
     <TableRow>
       <TableCell>Deposit</TableCell>
-      <TableCell className="type-number-base text-right text-action-ink">
+      <TableCell className="type-number-base text-right text-foreground">
         +$250.00
       </TableCell>
       <TableCell className="text-right">
@@ -198,18 +198,18 @@ import { Badge } from "@/components/ui/badge";
       id: "examples",
       title: "Examples",
       description:
-        "Direction is carried three ways at once: the sign on the number, the arrow glyph, and colour. Incoming takes the value ramp — money arriving is worth — and outgoing stays plain text. Never red for outgoing, because a purchase is not an error, and never success either, so a completed sale does not look like a valuable one in the same row.",
+        "Direction is carried by the sign on the number and the arrow glyph. Both directions stay text-foreground: money arriving is not a signal, so it takes no hue. Never red for outgoing, because a purchase is not harm, and never green for incoming, because a sale is not a state.",
       label: "Money direction",
       render: (
-        <Note tone="action" title="Money in versus money out">
-          <Code>text-action-ink</Code> for incoming, plain <Code>text-foreground</Code>{" "}
-          for outgoing — see the Preview specimen above, which is the worked
-          example.
+        <Note tone="action" title="Direction is the sign, not a colour">
+          A <Code>+</Code> or <Code>−</Code> and the arrow glyph carry the
+          direction; both amounts are plain <Code>text-foreground</Code>. The
+          Preview specimen above is the worked example.
         </Note>
       ),
-      source: `<Note tone="action" title="Money in versus money out">
-  <Code>text-action-ink</Code> for incoming, plain <Code>text-foreground</Code>{" "}
-  for outgoing — see the Preview specimen above, which is the worked example.
+      source: `<Note tone="action" title="Direction is the sign, not a colour">
+  A <Code>+</Code> or <Code>−</Code> and the arrow glyph carry the direction;
+  both amounts are plain <Code>text-foreground</Code>.
 </Note>`,
     },
     {
@@ -225,7 +225,6 @@ import { Badge } from "@/components/ui/badge";
             <CodeBlock
               code={DATA_TABLE_SOURCE}
               language="tsx"
-              className="rounded-lg border border-border"
             />
           ),
         },
@@ -316,11 +315,11 @@ import { Badge } from "@/components/ui/badge";
           body: (
             <Meta
               items={[
-                { k: "TableHeader", v: "<thead>. Its rows keep a bottom border via [&_tr]:border-b." },
-                { k: "TableBody", v: "<tbody>. Its last row drops its border via [&_tr:last-child]:border-0." },
+                { k: "TableHeader", v: "<thead>, with no rule under it. The header is set apart by type-label in the muted grey." },
+                { k: "TableBody", v: "<tbody>. No row rules: a hovered, selected or expanded row fills its cells bg-muted, rounded-l-md on the first cell and rounded-r-md on the last." },
                 {
                   k: "TableFooter",
-                  v: "<tfoot>, exported but not used by the Preview or Data Table specimens above — border-t bg-muted/50 font-medium, for a totals row.",
+                  v: "<tfoot>, exported but not used by the Preview or Data Table specimens above. Its cells fill bg-muted in type-nav, rounded at the row ends, for a totals row.",
                 },
               ]}
             />
@@ -333,7 +332,7 @@ import { Badge } from "@/components/ui/badge";
               items={[
                 {
                   k: "(styling)",
-                  v: "<tr> with a bottom border, hover:bg-muted/50, has-aria-expanded:bg-muted/50 (an expandable row), and data-[state=selected]:bg-muted for a row a caller has marked selected.",
+                  v: "<tr> with no border of its own. The hover, expanded and data-[state=selected] fills are set by TableBody on the row's cells, so the fill can round at the row ends.",
                 },
               ]}
             />
@@ -346,11 +345,11 @@ import { Badge } from "@/components/ui/badge";
               items={[
                 {
                   k: "TableHead",
-                  v: "<th>, left-aligned and font-medium by default. Pass className=\"text-right\" on numeric columns, paired with type-number-base on the cell.",
+                  v: "<th>, left-aligned in type-label (12px, uppercase) and the muted grey. Pass className=\"text-right\" on numeric columns, paired with type-number-base on the cell.",
                 },
                 {
                   k: "TableCell",
-                  v: "<td>, vertically centred with whitespace-nowrap. Both TableHead and TableCell collapse their own padding when they contain a checkbox ([&:has([role=checkbox])]:pr-0).",
+                  v: "<td>, top-aligned with whitespace-nowrap, px-3 py-2.75. Both TableHead and TableCell collapse their own padding when they contain a checkbox ([&:has([role=checkbox])]:pr-0).",
                 },
               ]}
             />

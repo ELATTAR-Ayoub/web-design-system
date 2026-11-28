@@ -18,12 +18,14 @@ const LABELS: Record<ImageStage, string> = {
   error: "Couldn't generate",
 };
 
+// The picture comes into focus in grey and takes its colour only when it is
+// done: no bloom, no tinted haze while it works.
 const CLARITY: Record<ImageStage, string> = {
-  queued: "blur-xl saturate-50",
-  generating: "blur-xl saturate-50",
-  refining: "blur-sm",
-  complete: "blur-none",
-  error: "blur-none opacity-40",
+  queued: "blur-xl grayscale",
+  generating: "blur-xl grayscale",
+  refining: "blur-sm grayscale",
+  complete: "blur-none grayscale-0",
+  error: "blur-none grayscale opacity-40",
 };
 
 export function GeneratedImage({
@@ -50,14 +52,14 @@ export function GeneratedImage({
       data-stage={stage}
       className={cn(
         "relative aspect-square w-full overflow-hidden rounded-xl",
-        hasChild || failed ? "bg-muted" : "anim-shimmer",
+        hasChild || failed ? "bg-muted" : "bg-muted anim-pulse",
         className,
       )}
     >
       {hasChild ? (
         <div
           data-part="image"
-          className={cn("size-full transition-[filter] duration-normal *:size-full *:object-cover", CLARITY[stage])}
+          className={cn("size-full transition-[filter] duration-slow ease-enter *:size-full *:object-cover", CLARITY[stage])}
         >
           {children}
         </div>
@@ -68,7 +70,7 @@ export function GeneratedImage({
           aria-hidden="true"
           data-part="pill"
           className={cn(
-            "type-label absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-background/80 px-2.5 py-1",
+            "type-label absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-background px-2.5 py-1",
             failed ? "text-destructive-ink" : "text-foreground",
             pill.className,
           )}

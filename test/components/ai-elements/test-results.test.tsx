@@ -59,17 +59,17 @@ describe("TestResults: basic (header only)", () => {
 });
 
 describe("TestResults: progress", () => {
-  it("fills the two segments with -ink tokens, never the raw state hue", () => {
+  it("fills the two segments with the state fills on the chart track", () => {
     const { container } = render(
       <TestResults summary={{ duration: 100, failed: 1, passed: 3, skipped: 0, total: 4 }}>
         <TestResultsProgress />
       </TestResults>
     );
-    const track = container.querySelector(".bg-muted") as HTMLElement;
+    const track = container.querySelector(".bg-chart-track") as HTMLElement;
     const [passedFill, failedFill] = Array.from(track.children) as HTMLElement[];
-    expect(passedFill).toHaveClass("bg-success-ink");
+    expect(passedFill).toHaveClass("bg-success");
     expect(passedFill).toHaveStyle({ width: "75%" });
-    expect(failedFill).toHaveClass("bg-destructive-ink");
+    expect(failedFill).toHaveClass("bg-destructive");
     expect(failedFill).toHaveStyle({ width: "25%" });
   });
 });
@@ -131,7 +131,8 @@ describe("TestResults: suites", () => {
     render(<TestSuiteStats failed={1} passed={2} skipped={1} />);
     expect(screen.getByText("2 passed")).toHaveClass("text-success-ink");
     expect(screen.getByText("1 failed")).toHaveClass("text-destructive-ink");
-    expect(screen.getByText("1 skipped")).toHaveClass("text-warning-ink");
+    // A skipped test is not an alert: grey.
+    expect(screen.getByText("1 skipped")).toHaveClass("text-muted-foreground");
   });
 });
 
@@ -154,8 +155,9 @@ describe("TestResults: errors", () => {
       "text-destructive-ink"
     );
     const stack = screen.getByText(/api\.ts:12:4/);
-    expect(stack).toHaveClass("type-code", "text-destructive-ink");
-    expect(stack.closest("div")).toHaveClass("bg-destructive/10");
+    // A stack trace is an ink surface, inside the destructive-tinted block.
+    expect(stack).toHaveClass("type-code", "bg-ink", "text-ink-foreground");
+    expect(stack.closest("div")).toHaveClass("bg-destructive/8");
   });
 
   it("custom TestStatus children keep the status tone on the wrapper", () => {

@@ -38,7 +38,7 @@ export const spec: ComponentDocSpec = {
       title: "Usage",
       description: "JSXPreview holds the jsx string and the streaming flag; JSXPreviewContent renders it and JSXPreviewError shows the failure. Set isStreaming while the string is still arriving: incomplete trailing tags are removed and open tags are closed, and parse errors are swallowed in favour of the last version that rendered. Pass components to make your own elements available to the markup, and bindings for values it may reference.",
       language: "tsx",
-      code: "<JSXPreview\n  className=\"rounded-lg border bg-card p-4\"\n  components={{ Badge }}\n  isStreaming={running}\n  jsx={output.jsx}\n  onError={(error) => report(error)}\n>\n  <JSXPreviewContent />\n  <JSXPreviewError className=\"mt-2\" />\n</JSXPreview>",
+      code: "<JSXPreview\n  className=\"rounded-lg bg-muted p-4\"\n  components={{ Badge }}\n  isStreaming={running}\n  jsx={output.jsx}\n  onError={(error) => report(error)}\n>\n  <JSXPreviewContent />\n  <JSXPreviewError className=\"mt-2\" />\n</JSXPreview>",
     },
     {
       kind: "disclosure",

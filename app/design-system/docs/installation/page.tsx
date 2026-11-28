@@ -8,9 +8,6 @@ import {
   PageFootNav,
 } from "@/components/ds/kit";
 import { commandFor } from "@/lib/ds/registry";
-import { findCategory } from "@/lib/ds/nav";
-
-const { group, category } = findCategory("docs", "installation");
 
 export default function InstallationPage() {
   const foundation = commandFor("source-foundation");
@@ -19,61 +16,60 @@ export default function InstallationPage() {
   return (
     <>
       <DsPageHeader
-        eyebrow={group.title}
-        title={category.title}
-        blurb={category.blurb}
-        contents={category.contents}
+        eyebrow="Documentation"
+        title="Installation"
+        blurb="The foundation and a first component, installed with the shadcn CLI."
+        meta={[
+          { k: "CLI", v: "shadcn" },
+          { k: "Namespaces", v: "@elattar · @elattar-blocks" },
+        ]}
       />
 
-      <DsSection id="requirements" title="Requirements">
+      <DsSection id="requirements" toc="Requirements" title="A Next.js app on Tailwind v4 is all it needs">
         <Meta
           items={[
             { k: "Framework", v: "Next.js (App Router) with Tailwind CSS v4." },
-            { k: "CLI", v: "The standard shadcn CLI — this repository adds no second CLI." },
-            { k: "Registry", v: "This system's items are served under the @elattar and @elattar-blocks namespaces, declared in the consumer's components.json after init." },
+            { k: "CLI", v: "The standard shadcn CLI. This repository adds no second CLI." },
+            { k: "Registry", v: "Items are served under the @elattar and @elattar-blocks namespaces, declared in the consumer's components.json after init." },
           ]}
         />
       </DsSection>
 
       <DsSection
         id="init"
-        title="Initialize"
-        description="Standard shadcn init. This step creates components.json and does not touch this system's tokens."
+        toc="Init"
+        title="Init creates components.json and leaves the tokens alone"
+        description="The standard shadcn init."
       >
         <CommandBlock command="npx shadcn@latest init" />
       </DsSection>
 
       <DsSection
         id="foundation"
-        title="Install the foundation"
-        description="Every other item declares this as a registry dependency, so installing anything else pulls it in automatically. Install it explicitly first if you want to inspect it before adding a component."
+        toc="The foundation"
+        title="The foundation arrives with anything you install"
+        description="Every other item declares it as a registry dependency. Install it first to read it before adding a component."
       >
         <CommandBlock command={foundation} />
         <p className="type-small mt-4 text-muted-foreground">
-          Installs <Code>styles/tokens.css</Code>, <Code>styles/typeset.css</Code>,{" "}
-          <Code>styles/motion.css</Code>, <Code>styles/utilities.css</Code>,{" "}
-          <Code>app/globals.css</Code>, <Code>lib/utils.ts</Code> and{" "}
-          <Code>components/ui/icon.tsx</Code> / <Code>icon-swap.tsx</Code>.
+          Installs <Code>styles/tokens.css</Code>, <Code>styles/typeset.css</Code>, <Code>styles/motion.css</Code>, <Code>styles/utilities.css</Code>, <Code>app/globals.css</Code>, <Code>lib/utils.ts</Code> and <Code>components/ui/icon.tsx</Code> with <Code>icon-swap.tsx</Code>.
         </p>
       </DsSection>
 
       <DsSection
         id="first-component"
-        title="Add a first component"
-        description="Any base item works the same way. registryDependencies resolve the foundation automatically."
+        toc="A first component"
+        title="A component pulls in what it depends on"
+        description="Any base item installs the same way; registry dependencies resolve the foundation."
       >
         <CommandBlock command={button} />
       </DsSection>
 
-      <Note tone="action" title="One manual step">
-        The variable Inter font file cannot be delivered through a registry
-        item&apos;s JSON content field (binary content cannot round-trip as a
-        JSON string). Copy <Code>public/fonts/inter-variable.woff2</Code> from
-        this repository into the consumer manually — documented on the
-        foundation item itself. Geist Mono needs no manual step; it ships as
-        the{" "}
-        <Code>geist</Code> npm package.
-      </Note>
+      <DsSection id="fonts" toc="Fonts" title="Copy the two font files once">
+        <Note title="One manual step">
+          A registry item carries text, and a font file is binary, so the two faces cannot travel through the CLI. Copy <Code>public/fonts/geist-variable.woff2</Code> and <Code>public/fonts/geist-serif-variable.woff2</Code> from this repository into the same folder in your project. The <Code>@font-face</Code> rules in <Code>styles/tokens.css</Code> already point at them.
+        </Note>
+      </DsSection>
 
       <PageFootNav groupId="docs" slug="installation" />
     </>

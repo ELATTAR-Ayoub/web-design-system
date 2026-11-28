@@ -6,13 +6,13 @@ import { meta } from "./meta";
 
 function SafeAreaSpecimen() {
   return (
-    <div className="w-full rounded-lg border border-dashed border-border p-4">
+    <div className="w-full rounded-xl bg-muted p-4">
       {/* `p-safe` sits on its OWN element, with nothing else setting padding on
           it. Both this utility and `p-4` write the `padding` longhands, so on
           one element the later rule silently wins and the specimen would
           measure 0px while claiming to show 4 — which is what the first draft
           of this panel did. Measured in the browser before it was split. */}
-      <div className="p-safe rounded-md bg-muted/50">
+      <div className="p-safe rounded-lg bg-background">
         <p className="type-small text-muted-foreground p-4">
           The box around this text carries <Code>p-safe</Code> and nothing else.
           On a display with no notch, gesture bar or rounded corner — every
@@ -43,8 +43,8 @@ export const spec: ComponentDocSpec = {
       render: <SafeAreaSpecimen />,
       source: `function SafeAreaSpecimen() {
   return (
-    <div className="w-full rounded-lg border border-dashed border-border p-4">
-      <div className="p-safe rounded-md bg-muted/50">
+    <div className="w-full rounded-xl bg-muted p-4">
+      <div className="p-safe rounded-lg bg-background">
         <p className="type-small text-muted-foreground p-4">
           The box around this text carries <Code>p-safe</Code> and nothing else.
           On a display with no notch, gesture bar or rounded corner — every

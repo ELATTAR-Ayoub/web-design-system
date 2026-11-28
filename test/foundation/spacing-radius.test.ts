@@ -64,18 +64,25 @@ describe("the spacing ladder", () => {
 });
 
 describe("the corner ladder holds its numbers", () => {
-  /** Every rung of the corner ladder. */
+  /** Every rung of the corner ladder: 6 / 8 / 10 / 14 / 18, and full. */
   const RADII: Record<string, number> = {
-    "--radius-sm": 2,
     "--radius-sm": 6,
-    "--radius-md": 10,
-    "--radius-lg": 12,
-    "--radius-xl": 16,
-    "--radius-2xl": 20,
-    "--radius-2xl": 24,
-    "--radius-2xl": 32,
-    "--radius-2xl": 999,
+    "--radius-md": 8,
+    "--radius-lg": 10,
+    "--radius-xl": 14,
+    "--radius-2xl": 18,
   };
+
+  /** A rung is `var(--radius)`, `calc(var(--radius) ± Npx)`, or a length. */
+  function rung(raw: string | null): number | null {
+    if (raw === null) return null;
+    const base = px(value("--radius"));
+    if (base === null) return null;
+    if (/^var\(--radius\)$/.test(raw.trim())) return base;
+    const m = /^calc\(var\(--radius\)\s*([+-])\s*([\d.]+)px\)$/.exec(raw.trim());
+    if (m) return m[1] === "+" ? base + Number(m[2]) : base - Number(m[2]);
+    return px(raw);
+  }
 
   it("declares every rung", () => {
     expect(Object.keys(RADII).filter((k) => value(k) === null)).toEqual([]);
@@ -83,23 +90,24 @@ describe("the corner ladder holds its numbers", () => {
 
   it("holds the expected number on every rung", () => {
     const wrong = Object.entries(RADII)
-      .filter(([k, n]) => px(value(k)) !== n)
+      .filter(([k, n]) => rung(value(k)) !== n)
       .map(([k, n]) => `${k}: ${value(k)} (expected ${n}px)`);
     expect(wrong).toEqual([]);
   });
 
   /**
-   * `--radius` is the shadcn base every vendored component computes from, and
-   * both theme blocks set it. It is numerically the `md` rung, so the two
-   * disagreeing here would break an arithmetic relationship rather than a
-   * value.
+   * `--radius` is the shadcn base every vendored component computes from. It
+   * is declared once, in the scale, and it is the `lg` rung (10px).
    */
-  it("keeps --radius numerically on the md rung in both themes", () => {
-    const both = [...TOKENS.matchAll(/(?:^|[;{])\s*--radius\s*:\s*([^;}]+)/g)].map((m) =>
+  it("declares --radius once, on the lg rung", () => {
+    const all = [...TOKENS.matchAll(/(?:^|[;{])\s*--radius\s*:\s*([^;}]+)/g)].map((m) =>
       px(m[1].trim()),
     );
-    expect(both.length, "--radius declared per theme").toBe(2);
-    expect(new Set(both)).toEqual(new Set([10]));
+    expect(all, "--radius declarations").toEqual([10]);
+  });
+
+  it("has no pill rung: full rounding is Tailwind's rounded-full", () => {
+    expect(value("--radius-pill")).toBeNull();
   });
 });
 
@@ -127,7 +135,7 @@ describe("the measures", () => {
   });
 
   it("keeps the site header a token the scroll offset can read", () => {
-    expect(px(value("--height-site-header"))).toBe(64);
+    expect(px(value("--height-site-header"))).toBe(56);
   });
 });
 

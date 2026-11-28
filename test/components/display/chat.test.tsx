@@ -430,7 +430,8 @@ describe("Avatar", () => {
     // Radix only swaps the image in once it loads; jsdom loads nothing, so the
     // fallback is what is on screen — which is the case worth asserting.
     const fallback = screen.getByText("AE");
-    expect(fallback.className).toContain("type-small");
+    // The reading system sets initials in the 12/500 label role (`.avatar`).
+    expect(fallback.className).toContain("type-label");
     expect(fallback.className).not.toMatch(/text-\[\d/);
   });
 

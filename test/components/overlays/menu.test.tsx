@@ -415,7 +415,7 @@ describe("Menubar", () => {
     // The class is only half the claim; the e2e reads the COMPUTED opacity of
     // this item in the built app, because a class that never compiled looks
     // exactly like this one in jsdom (trap 13).
-    expect(item.getAttribute("class")).toMatch(/data-disabled:opacity-50/);
+    expect(item.getAttribute("class")).toMatch(/data-disabled:opacity-40/);
   });
 
   it("a disabled item's reason is associated via aria-describedby", async () => {

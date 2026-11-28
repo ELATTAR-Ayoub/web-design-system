@@ -18,7 +18,7 @@ export function SpinnerShowcase() {
   }
 
   return (
-    <div className="w-full max-w-sm rounded-lg border border-border bg-card p-4">
+    <div className="w-full max-w-sm rounded-lg bg-muted p-4">
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="type-body text-foreground">Withdraw $480.00</p>

@@ -49,7 +49,7 @@ export async function run(config, options = {}) {
             check: CHECK, rule: f.rule, file: route, line: 0, found: f.found, why: f.found,
             fix: f.rule === "multiple-primary"
               ? "keep one default Button per region; make the others outline or secondary, and say why the one you kept is the primary action"
-              : "ration the glow: keep it on the single most important element and remove it elsewhere",
+              : "the reading system has no glow: remove it, and let the one primary Button carry the emphasis",
           });
         }
       } finally {

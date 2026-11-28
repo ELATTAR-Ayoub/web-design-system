@@ -80,8 +80,9 @@ describe("WebPreview", () => {
     fireEvent.click(trigger);
     expect(trigger).toHaveAttribute("data-state", "open");
 
-    expect(screen.getByText("failed").className).toContain("text-destructive-ink");
-    expect(screen.getByText("deprecated api").className).toContain("text-warning-ink");
-    expect(screen.getByText("loaded").className).toContain("text-foreground");
+    // The console is an ink surface, so its levels speak the ink hues.
+    expect(screen.getByText("failed").className).toContain("text-ink-signal");
+    expect(screen.getByText("deprecated api").className).toContain("text-ink-warning");
+    expect(screen.getByText("loaded").className).toContain("text-ink-foreground");
   });
 });

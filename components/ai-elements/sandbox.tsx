@@ -24,7 +24,7 @@ export type SandboxRootProps = ComponentProps<typeof Collapsible>;
 export const Sandbox = ({ className, ...props }: SandboxRootProps) => (
   <Collapsible
     className={cn(
-      "not-prose group mb-4 w-full overflow-hidden rounded-md border",
+      "not-prose group mb-4 w-full overflow-hidden rounded-xl bg-ink text-ink-foreground",
       className
     )}
     defaultOpen
@@ -46,22 +46,23 @@ export const SandboxHeader = ({
 }: SandboxHeaderProps) => (
   <CollapsibleTrigger
     className={cn(
-      "flex min-h-(--size-target-min) w-full items-center justify-between gap-4 p-3",
+      // Vendored change: a sandbox is an ink surface in both themes, so its status pill sits on the ink surface like a badge on a figure.
+      "flex min-h-(--size-target-min) w-full items-center justify-between gap-4 px-5 py-3.5 [&_[data-slot=badge]]:bg-ink-surface [&_[data-slot=badge]]:text-ink-muted",
       className
     )}
     {...props}
   >
     <div className="flex items-center gap-2">
-      <Icon icon={Code} size="md" tone="muted" />
-      <span className="type-nav text-foreground">{title}</span>
+      <Icon className="text-ink-muted" icon={Code} size="md" tone="inherit" />
+      <span className="type-nav text-ink-foreground">{title}</span>
       {getStatusBadge(state)}
     </div>
     {/* Vendored change: raw lucide chevron replaced with `<Icon>`, and the bare `transition-transform` (no duration/easing) was silently instant. */}
     <Icon
       icon={ChevronDownIcon}
       size="md"
-      tone="muted"
-      className="transition-transform duration-normal ease-enter group-data-[state=open]:rotate-180"
+      tone="inherit"
+      className="text-ink-muted transition-transform duration-normal ease-enter group-data-[state=open]:rotate-180"
     />
   </CollapsibleTrigger>
 );
@@ -90,7 +91,7 @@ export const SandboxTabsBar = ({
 }: SandboxTabsBarProps) => (
   <div
     className={cn(
-      "flex w-full items-center border-border border-t border-b",
+      "flex w-full items-center px-3",
       className
     )}
     {...props}
@@ -119,7 +120,7 @@ export const SandboxTabsTrigger = ({
 }: SandboxTabsTriggerProps) => (
   <TabsTrigger
     className={cn(
-      "h-auto min-h-(--size-target-min) flex-none rounded-none px-4 py-2",
+      "h-auto min-h-(--size-target-min) flex-none rounded-none px-2 py-2 text-ink-muted hover:text-ink-foreground data-active:text-ink-foreground",
       className
     )}
     {...props}

@@ -44,7 +44,8 @@ function renderStackTrace(props: Partial<React.ComponentProps<typeof StackTrace>
 describe("StackTrace", () => {
   it("parses the error type and message from the raw trace", () => {
     renderStackTrace();
-    expect(screen.getByText("TypeError")).toHaveClass("text-destructive-ink");
+    // On the ink surface the harm hue is the ink signal.
+    expect(screen.getByText("TypeError")).toHaveClass("text-ink-signal");
     expect(
       screen.getByText("Cannot read properties of undefined (reading 'map')")
     ).toBeInTheDocument();

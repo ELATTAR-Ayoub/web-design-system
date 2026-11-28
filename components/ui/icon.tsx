@@ -22,7 +22,8 @@ export const ICON_TONES = {
   value: "text-action-ink",
   success: "text-success-ink",
   warning: "text-warning-ink",
-  info: "text-info-ink",
+  // No info hue: info reads in the quiet grey.
+  info: "text-muted-foreground",
   error: "text-destructive-ink",
   inherit: "text-current",
 } as const;
@@ -46,9 +47,13 @@ export function Icon({
   tone = "inherit",
   label,
   className,
+  style,
   ...rest
 }: IconProps) {
   const px = ICON_SIZES[size];
+  // The optical utilities size and inset a child glyph from `--icon-size`, so
+  // the glyph states its own: the margin math then always matches the box.
+  const sized = { "--icon-size": `${px}px`, ...style } as React.CSSProperties;
   return (
     <Glyph
       width={px}
@@ -62,6 +67,7 @@ export function Icon({
       focusable="false"
       // Last, so caller props override the defaults.
       {...rest}
+      style={sized}
     />
   );
 }

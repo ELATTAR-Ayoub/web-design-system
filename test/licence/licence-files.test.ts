@@ -17,14 +17,19 @@ describe("licence files", () => {
 
   it("THIRD_PARTY_NOTICES credits every vendored source", () => {
     const text = read("THIRD_PARTY_NOTICES.md");
-    for (const credit of ["Copyright (c) 2023 shadcn", "Copyright 2023 Vercel, Inc.", "The Inter Project Authors", "basement.studio"]) {
+    for (const credit of ["Copyright (c) 2023 shadcn", "Copyright 2023 Vercel, Inc.", "basement.studio"]) {
       expect(text).toContain(credit);
     }
   });
 
-  it("the self-hosted Inter ships with its OFL", () => {
+  it("the self-hosted Geist and Geist Serif ship with their OFL", () => {
+    for (const face of ["geist-variable.woff2", "geist-serif-variable.woff2"]) {
+      expect(existsSync(join(process.cwd(), "public/fonts", face)), face).toBe(true);
+    }
     expect(existsSync(join(process.cwd(), "public/fonts/OFL.txt"))).toBe(true);
-    expect(read("public/fonts/OFL.txt")).toContain("SIL OPEN FONT LICENSE Version 1.1");
+    const ofl = read("public/fonts/OFL.txt");
+    expect(ofl).toContain("SIL OPEN FONT LICENSE Version 1.1");
+    expect(ofl).toContain("basement.studio");
   });
 
   it("AI Elements ships the full Apache-2.0 text beside its NOTICE", () => {

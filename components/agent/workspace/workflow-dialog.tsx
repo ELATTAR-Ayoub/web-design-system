@@ -184,7 +184,7 @@ export function WorkflowDialog({ run, open, onOpenChange, onEditStep }: Workflow
             {`${run.plan.length} ${run.plan.length === 1 ? "step" : "steps"}, in the order they run.`}
           </DialogDescription>
         </DialogHeader>
-        <div className="min-h-0 flex-1 overflow-hidden rounded-md border">
+        <div className="min-h-0 flex-1 overflow-hidden rounded-xl bg-muted">
           <WorkflowGraph onEditStep={onEditStep} run={run} />
         </div>
       </DialogContent>

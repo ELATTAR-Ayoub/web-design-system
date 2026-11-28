@@ -935,7 +935,7 @@ export function WorkspaceReply({
           ) : null}
 
           {player.mounted && readAloud?.url ? (
-            <div className={cn("rounded-lg border bg-card p-2", player.className)}>
+            <div className={cn("rounded-xl bg-muted p-2", player.className)}>
               <AudioPlayer>
                 <AudioPlayerElement autoPlay src={readAloud.url} />
                 <AudioPlayerControlBar>

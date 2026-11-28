@@ -125,13 +125,13 @@ export function Collector() {
           <Panel label="Leaderboard leader" className="mt-4">
             <Row>
               <Avatar size="lg" className="ring-2 ring-action">
-                <AvatarFallback className="bg-action/12 text-action-ink">#1</AvatarFallback>
+                <AvatarFallback>#1</AvatarFallback>
               </Avatar>
             </Row>
             <p className="type-small mt-5 text-muted-foreground">
-              The lime ring marks the leaderboard leader — one of lime&rsquo;s
-              permitted jobs. This is a call-site className extension, not a
-              variant on the component.
+              The accent ring marks the leaderboard leader: a highlighted item is
+              one of the accent&rsquo;s jobs. This is a call-site className
+              extension, not a variant on the component.
             </p>
           </Panel>
 

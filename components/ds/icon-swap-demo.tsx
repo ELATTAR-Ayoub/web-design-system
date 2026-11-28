@@ -69,8 +69,8 @@ export function FavouriteDemo() {
         <IconSwap
           active={on ? "on" : "off"}
           icons={{
-            off: <Icon icon={Heart} size="md" tone="subtle" />,
-            on: <Icon icon={Heart} size="md" tone="value" className="fill-action-ink" />,
+            off: <Icon icon={Heart} size="md" tone="muted" />,
+            on: <Icon icon={Heart} size="md" tone="action" className="fill-action-ink" />,
           }}
           className="size-5"
         />

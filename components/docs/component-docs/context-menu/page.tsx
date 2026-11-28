@@ -109,7 +109,7 @@ export function CardContextMenu({ children }: { children: React.ReactNode }) {
         <Panel label="Right-click the Stash background">
           <ContextMenu>
             <ContextMenuTrigger asChild>
-              <div className="grid h-40 max-w-xs cursor-context-menu place-items-center rounded-lg border border-border bg-card">
+              <div className="grid h-40 max-w-xs cursor-context-menu place-items-center rounded-lg bg-muted">
                 <p className="type-small text-muted-foreground">Right-click the background</p>
               </div>
             </ContextMenuTrigger>

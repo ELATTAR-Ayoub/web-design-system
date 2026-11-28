@@ -7,7 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const progressIndicatorVariants = cva(
-  "h-full w-full flex-1 transition-transform duration-normal ease-enter",
+  "h-full w-full flex-1 rounded-full transition-transform duration-slow ease-enter",
   {
     variants: {
       tone: {
@@ -39,7 +39,7 @@ function Progress({
       data-tone={tone}
       value={value}
       className={cn(
-        "relative flex h-2.5 w-full items-center overflow-hidden rounded-full border border-input bg-muted",
+        "relative flex h-2.5 w-full items-center overflow-hidden rounded-full bg-muted",
         className
       )}
       {...props}
@@ -48,8 +48,9 @@ function Progress({
         data-slot="progress-indicator"
         className={cn(
           progressIndicatorVariants({ tone }),
-          indeterminate &&
-            "anim-progress-indeterminate w-1/3 flex-none transition-none",
+          indeterminate
+            ? "anim-progress-indeterminate w-1/3 flex-none transition-none"
+            : "anim-grow-x",
         )}
         style={
           indeterminate

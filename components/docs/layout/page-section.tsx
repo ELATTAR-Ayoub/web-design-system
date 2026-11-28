@@ -51,7 +51,8 @@ function PageSection({
       data-align={align}
       className={cn(
         SECTION_SURFACE[surface],
-        divider && "border-t border-border",
+        // Space, never a line: a "divider" is extra room above the band.
+        divider && "mt-12",
         className,
       )}
       {...props}

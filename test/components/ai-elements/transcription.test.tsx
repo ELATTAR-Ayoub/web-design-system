@@ -38,12 +38,14 @@ describe("Transcription", () => {
     const hello = screen.getByRole("button", { name: "Hello" });
     const brave = screen.getByRole("button", { name: "brave" });
     const world = screen.getByRole("button", { name: "world" });
-    expect(hello.className).toContain("text-muted-foreground");
+    expect(hello.className).toContain("text-foreground");
     expect(hello).toHaveAttribute("data-active", "false");
     expect(brave).toHaveAttribute("data-active", "true");
     expect(brave.className).toContain("text-action-ink");
     expect(brave.className).not.toMatch(/\btext-primary\b/);
-    expect(world.className).toContain("text-muted-foreground/60");
+    // Every grey is readable: upcoming words are the muted grey, not a faded one.
+    expect(world.className).toContain("text-muted-foreground");
+    expect(world.className).not.toContain("text-muted-foreground/60");
   });
 
   it("clicking a segment seeks to its start", async () => {

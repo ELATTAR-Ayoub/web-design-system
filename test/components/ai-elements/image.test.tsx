@@ -7,6 +7,6 @@ describe("Image", () => {
     render(<Image base64="AAAA" mediaType="image/png" alt="gen" uint8Array={new Uint8Array()} />);
     const img = screen.getByAltText("gen");
     expect(img).toHaveAttribute("src", "data:image/png;base64,AAAA");
-    expect(img).toHaveClass("rounded-md", "max-w-full");
+    expect(img).toHaveClass("rounded-xl", "max-w-full");
   });
 });

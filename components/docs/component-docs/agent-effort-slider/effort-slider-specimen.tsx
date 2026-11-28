@@ -17,7 +17,7 @@ export function EffortSliderSpecimen({
 
   return (
     <div className="flex w-64 flex-col gap-3">
-      <div className="border-border bg-popover rounded-lg border p-3.5">
+      <div className="bg-popover rounded-lg p-3.5">
         <EffortSlider efforts={efforts} onValueChange={setLevel} value={level} />
       </div>
       <p className="type-small text-muted-foreground" aria-live="polite">

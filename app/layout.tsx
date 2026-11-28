@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { GeistMono } from "geist/font/mono";
 
 import { ThemeProvider } from "@/components/ds/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
@@ -11,7 +10,7 @@ import "../components/docs/docs-motion.css";
 export const metadata: Metadata = {
   title: "Elattar's Design System",
   description:
-    "Foundations, base components and a complete agent workspace — every token, in light and dark.",
+    "The reading system: Geist, the shadcn neutral scale and three signal hues. Foundations, base components and an agent workspace, in light and dark.",
 };
 
 export default function RootLayout({
@@ -20,12 +19,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // next-themes writes the theme onto <html> before hydration.
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${GeistMono.variable} h-full antialiased`}
-    >
+    // next-themes writes the theme onto <html> before hydration. Geist and
+    // Geist Serif are self-hosted by the @font-face rules in styles/tokens.css.
+    <html lang="en" suppressHydrationWarning className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <ThemeProvider>
           <TooltipProvider delayDuration={200}>{children}</TooltipProvider>

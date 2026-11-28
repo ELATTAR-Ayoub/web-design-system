@@ -45,17 +45,17 @@ export const AudioPlayer = ({
         "--media-font": "var(--font-sans)",
         "--media-font-size": "var(--text-small)",
         "--media-icon-color": "currentColor",
-        "--media-preview-time-background": "var(--color-background)",
-        "--media-preview-time-border-radius": "var(--radius-md)",
+        "--media-preview-time-background": "var(--color-popover)",
+        "--media-preview-time-border-radius": "var(--radius-lg)",
         "--media-preview-time-text-shadow": "none",
-        "--media-primary-color": "var(--color-primary)",
-        "--media-range-bar-color": "var(--color-primary)",
-        "--media-range-track-background": "var(--color-secondary)",
-        "--media-secondary-color": "var(--color-secondary)",
+        "--media-primary-color": "var(--color-action-ink)",
+        "--media-range-bar-color": "var(--color-action-ink)",
+        "--media-range-track-background": "var(--color-muted)",
+        "--media-secondary-color": "var(--color-muted)",
         "--media-text-color": "var(--color-foreground)",
         "--media-tooltip-arrow-display": "none",
-        "--media-tooltip-background": "var(--color-background)",
-        "--media-tooltip-border-radius": "var(--radius-md)",
+        "--media-tooltip-background": "var(--color-popover)",
+        "--media-tooltip-border-radius": "var(--radius-lg)",
         ...style,
       } as CSSProperties
     }
@@ -106,7 +106,7 @@ export const AudioPlayerPlayButton = ({
   className,
   ...props
 }: AudioPlayerPlayButtonProps) => (
-  <Button asChild size="icon-sm" variant="outline">
+  <Button asChild size="icon-sm" variant="ghost">
     <MediaPlayButton
       className={cn("bg-transparent", className)}
       data-slot="audio-player-play-button"
@@ -123,7 +123,7 @@ export const AudioPlayerSeekBackwardButton = ({
   seekOffset = 10,
   ...props
 }: AudioPlayerSeekBackwardButtonProps) => (
-  <Button asChild size="icon-sm" variant="outline">
+  <Button asChild size="icon-sm" variant="ghost">
     <MediaSeekBackwardButton
       data-slot="audio-player-seek-backward-button"
       seekOffset={seekOffset}
@@ -140,7 +140,7 @@ export const AudioPlayerSeekForwardButton = ({
   seekOffset = 10,
   ...props
 }: AudioPlayerSeekForwardButtonProps) => (
-  <Button asChild size="icon-sm" variant="outline">
+  <Button asChild size="icon-sm" variant="ghost">
     <MediaSeekForwardButton
       data-slot="audio-player-seek-forward-button"
       seekOffset={seekOffset}
@@ -157,7 +157,7 @@ export const AudioPlayerTimeDisplay = ({
   className,
   ...props
 }: AudioPlayerTimeDisplayProps) => (
-  <ButtonGroupText asChild className="bg-transparent">
+  <ButtonGroupText asChild className="border-0 bg-transparent shadow-none">
     <MediaTimeDisplay
       className={cn("tabular-nums", className)}
       data-slot="audio-player-time-display"
@@ -172,7 +172,7 @@ export const AudioPlayerTimeRange = ({
   className,
   ...props
 }: AudioPlayerTimeRangeProps) => (
-  <ButtonGroupText asChild className="bg-transparent">
+  <ButtonGroupText asChild className="border-0 bg-transparent shadow-none">
     <MediaTimeRange
       className={cn("min-h-(--size-target-min)", className)}
       data-slot="audio-player-time-range"
@@ -189,7 +189,7 @@ export const AudioPlayerDurationDisplay = ({
   className,
   ...props
 }: AudioPlayerDurationDisplayProps) => (
-  <ButtonGroupText asChild className="bg-transparent">
+  <ButtonGroupText asChild className="border-0 bg-transparent shadow-none">
     <MediaDurationDisplay
       className={cn("tabular-nums", className)}
       data-slot="audio-player-duration-display"
@@ -204,7 +204,7 @@ export const AudioPlayerMuteButton = ({
   className,
   ...props
 }: AudioPlayerMuteButtonProps) => (
-  <ButtonGroupText asChild className="bg-transparent">
+  <ButtonGroupText asChild className="border-0 bg-transparent shadow-none">
     <MediaMuteButton
       className={className}
       data-slot="audio-player-mute-button"
@@ -221,7 +221,7 @@ export const AudioPlayerVolumeRange = ({
   className,
   ...props
 }: AudioPlayerVolumeRangeProps) => (
-  <ButtonGroupText asChild className="bg-transparent">
+  <ButtonGroupText asChild className="border-0 bg-transparent shadow-none">
     <MediaVolumeRange
       className={cn("min-h-(--size-target-min)", className)}
       data-slot="audio-player-volume-range"

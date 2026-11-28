@@ -56,13 +56,13 @@ Concentric radius: a rounded surface inside another has radius = outer radius - 
 
 ## Emphasis
 
-**Rule.** One emphasised thing per view, through one channel: size or weight or colour, not all three. At most one primary `Button` per region and one glow per view.
+**Rule.** One emphasised thing per view, through one channel: size or weight or colour, not all three. At most one primary `Button` per region. There is no glow.
 
-**Why.** Emphasis only works by contrast with what is not emphasised; two shouting things cancel out ([NN/g: Visual Hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/)); the system rations glow.
+**Why.** Emphasis only works by contrast with what is not emphasised; two shouting things cancel out ([NN/g: Visual Hierarchy](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/)); the system has no glow at all, so the one primary Button carries it.
 
-**System tool.** Button `default` for the single primary action, `outline` or `secondary` for the rest; glow utilities on one element only.
+**System tool.** Button `default` for the single primary action, `outline` or `secondary` for the rest; never a glow, a shadow or a border to make something louder.
 
-**Judge it.** `node <skill>/checks/run.mjs emphasis` (default Buttons per main, dialog or card; glows per view; routes in `emphasisExclude` of `elattar-ui.config.json` are skipped, for pages that show every variant side by side on purpose). Screenshot: "Squint: is exactly one thing shouting? Is it shouting through one channel?"
+**Judge it.** `node <skill>/checks/run.mjs emphasis` (default Buttons per main, dialog or card; any leftover glow; routes in `emphasisExclude` of `elattar-ui.config.json` are skipped, for pages that show every variant side by side on purpose). Screenshot: "Squint: is exactly one thing shouting? Is it shouting through one channel?"
 
 ## Unity
 

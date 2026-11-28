@@ -65,7 +65,7 @@ export const EnvironmentVariables = ({
   return (
     <EnvironmentVariablesContext.Provider value={contextValue}>
       <div
-        className={cn("rounded-lg border bg-card", className)}
+        className={cn("rounded-2xl bg-muted", className)}
         {...props}
       >
         {children}
@@ -83,7 +83,7 @@ export const EnvironmentVariablesHeader = ({
 }: EnvironmentVariablesHeaderProps) => (
   <div
     className={cn(
-      "flex items-center justify-between border-b px-4 py-3",
+      "flex items-center justify-between gap-3 px-4.5 py-3.5",
       className
     )}
     {...props}
@@ -99,7 +99,7 @@ export const EnvironmentVariablesTitle = ({
   children,
   ...props
 }: EnvironmentVariablesTitleProps) => (
-  <h3 className={cn("type-h4", className)} {...props}>
+  <h3 className={cn("type-h5", className)} {...props}>
     {children ?? "Environment Variables"}
   </h3>
 );
@@ -138,7 +138,7 @@ export const EnvironmentVariablesContent = ({
   children,
   ...props
 }: EnvironmentVariablesContentProps) => (
-  <div className={cn("divide-y", className)} {...props}>
+  <div className={cn("flex flex-col gap-1 px-2 pb-2", className)} {...props}>
     {children}
   </div>
 );
@@ -228,7 +228,7 @@ export const EnvironmentVariable = ({
     <EnvironmentVariableContext.Provider value={envVarContextValue}>
       <div
         className={cn(
-          "flex items-center justify-between gap-4 px-4 py-3",
+          "flex items-center justify-between gap-4 rounded-lg bg-background px-4 py-3",
           className
         )}
         {...props}

@@ -62,7 +62,7 @@ function Identity({
     <>
       <Avatar className="size-8 shrink-0">
         {user.avatar && <AvatarImage src={user.avatar} alt="" />}
-        <AvatarFallback className="type-number-sm">
+        <AvatarFallback>
           {initials(user.name)}
         </AvatarFallback>
       </Avatar>

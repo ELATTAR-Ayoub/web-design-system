@@ -72,6 +72,14 @@ describe("parseColour syntaxes", () => {
     same("oklch(from #fff l c h)", "#fff");
     same("oklch(from #888 0.5 calc(c * 0.4) h)", "oklch(0.5 0 0)", 2);
   });
+  test("color-mix in oklch: endpoints, a grey takes the hue, the reading system's -ink", () => {
+    same("color-mix(in oklch, #f00 100%, #000)", "#f00", 2);
+    same("color-mix(in oklch, #f00 0%, #fff)", "#fff", 2);
+    // Grey on both sides stays grey.
+    same("color-mix(in oklch, oklch(0.2 0 0) 50%, oklch(0.8 0 0))", "oklch(0.5 0 0)", 2);
+    // A hue mixed toward a grey keeps its hue: lightness and chroma interpolate, the hue does not drift.
+    same("color-mix(in oklch, oklch(0.6 0.1 150) 72%, oklch(0.145 0 0))", "oklch(0.4726 0.072 150)", 2);
+  });
   test("unparseable throws", () => {
     assert.throws(() => parseColour("lch(50% 10 10)"), /unparseable colour/);
     assert.throws(() => parseColour("var(--nope)"), /unparseable colour/);

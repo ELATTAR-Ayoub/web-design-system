@@ -3,8 +3,8 @@ import type { ComponentDocMeta } from "@/lib/ds/docs/types";
 export const meta: ComponentDocMeta = {
   name: "action-feedback",
   description:
-    "Action sheen effect for primary interactive surfaces.",
+    "How a control answers the pointer: the `press` transition. Colour shifts at the hover step, the primary fill darkens slightly and rises 1px, and nothing shrinks, glows or shimmers.",
   dependencies: [],
   exports: [],
-  sourcePath: null,
+  sourcePath: "styles/motion.css",
 };

@@ -27,7 +27,7 @@ export const spec: ComponentDocSpec = {
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div key={run} className={\`\${className} rounded-lg border border-border bg-card\`}>
+      <div key={run} className={\`\${className} rounded-lg bg-muted\`}>
         {label}
       </div>
       <Button variant="outline" size="sm" onClick={() => setRun((current) => current + 1)}>
@@ -100,7 +100,7 @@ export const spec: ComponentDocSpec = {
                 { k: "ds-spin → anim-spin", v: "A plain 360° rotation, linear — the loading spinner. Unchanged." },
                 { k: "ds-shimmer → anim-shimmer, anim-shimmer-text", v: "The loading sweep. Renamed on 2026-09-22." },
                 { k: "ds-progress-indeterminate → anim-progress-indeterminate", v: "A translateX sliver sweeping the channel, linear, infinite — HANDLED in the ledger (pinned visible, not frozen mid-channel). Unchanged." },
-                { k: "ds-pulse → anim-pulse", v: "The live indicator's breathing glow. Renamed on 2026-09-22." },
+                { k: "ds-pulse → anim-pulse", v: "The live indicator's slow opacity breathe. Renamed on 2026-09-22." },
                 { k: "ds-caret → anim-caret", v: "A hard on/off blink, steps(1, end) — the OTP caret. Unchanged. HANDLED: pinned visible under reduced motion, since it is the only mark distinguishing the active slot." },
               ]}
             />
@@ -139,9 +139,6 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "ds-sweep, ds-travel", v: "Used only by the Motion page's own duration/easing demos, not by a shipped component." },
-                { k: "cosmic-drift-deep / cosmic-drift-near", v: "The two-layer bloom drift — see the feedback-surface effect page." },
-                { k: "value-glint, value-foil-drift, action-beat", v: "The premium foil and action sheen timelines — see premium-surface and action-feedback." },
-                { k: "star-sway / star-sway-alt", v: "The starfield's two sparkle-cluster sways — see feedback-surface." },
               ]}
             />
           ),

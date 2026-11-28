@@ -1,5 +1,13 @@
 # Web component audit ledger
 
+> **Values changed after this audit (re-theme to the reading system).** The
+> rows below were measured against the theme before it: the blue/lime action
+> and value ramps, Inter and Geist Mono, the rim/key/chip shadows, glass, glow,
+> bloom and foil, overshoot springs and a dark default. Those are gone (see
+> `CHANGELOG.md`, "the reading system"). The ledger is kept as history; any
+> contrast ratio, shadow, font or motion figure recorded here describes the old
+> values and must be re-measured before it is cited for the current system.
+
 ## Release status (Task 10, 2026-09-05)
 
 **137 rows total. 122 release-ready (all nine axes `complete` or a written

@@ -52,8 +52,9 @@ describe("Toolbar", () => {
     const button = screen.getByRole("button", { name: "Delete step" });
     expect(button).toBeInTheDocument();
     const root = button.closest(".react-flow__node-toolbar");
-    expect(root?.className).toContain("bg-background");
-    expect(root?.className).toContain("rounded-sm");
+    expect(root?.className).toContain("bg-popover");
+    expect(root?.className).toContain("rounded-xl");
+    expect(root?.className).toContain("shadow-lg");
   });
 
   it("an explicit position prop overrides the Bottom default", () => {

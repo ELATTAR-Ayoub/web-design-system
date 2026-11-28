@@ -51,7 +51,7 @@ export function AcquiredDateFilterSpecimen() {
 
   return (
     <div>
-      <Calendar mode="single" selected={date} onSelect={setDate} className="rounded-lg border border-border bg-card p-3" />
+      <Calendar mode="single" selected={date} onSelect={setDate} className="rounded-lg bg-muted p-3" />
       <p>{date ? \`Acquired \${format(date, "d MMM yyyy")}\` : "All acquisitions"}</p>
       <ul>
         {filtered.map((c) => (
@@ -87,7 +87,7 @@ export function AcquiredDateFilter() {
       mode="single"
       selected={date}
       onSelect={setDate}
-      className="rounded-lg border border-border bg-card p-3"
+      className="rounded-lg bg-muted p-3"
     />
   );
 }`,
@@ -130,7 +130,7 @@ export function AcquiredDateFilter() {
               selected={RANGE}
               defaultMonth={RANGE.from}
               numberOfMonths={1}
-              className="rounded-lg border border-border bg-card p-3"
+              className="rounded-lg bg-muted p-3"
             />
           </Panel>
           <Note tone="action" title="This section used to be a promise, not a render">
@@ -151,7 +151,7 @@ export function AcquiredDateFilter() {
   selected={range}
   onSelect={setRange}
   numberOfMonths={1}
-  className="rounded-lg border border-border bg-card p-3"
+  className="rounded-lg bg-muted p-3"
 />`,
     },
     {
@@ -181,7 +181,7 @@ export function AcquiredDateFilter() {
                   </PopoverContent>
                 </Popover>
                 <FieldDescription>
-                  Selected. Dates use the shared numerical mono foundation.
+                  Selected. Dates use Geist with tabular figures.
                 </FieldDescription>
               </Field>
 

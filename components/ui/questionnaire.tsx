@@ -48,7 +48,7 @@ function QuestionnaireItem({
     <QuestionnairePrimitive.Item
       data-slot="questionnaire-item"
       className={cn(
-        "flex min-w-0 flex-col gap-4 border-0 p-0 outline-none",
+        "flex min-w-0 flex-col gap-4 border-0 p-0",
         className
       )}
       {...props}
@@ -118,8 +118,8 @@ function QuestionnaireChoice({
       data-slot="questionnaire-choice"
       disabled={disabled}
       className={cn(
-        "group/questionnaire-choice relative flex min-h-(--size-target-min) cursor-pointer items-start gap-2.5 rounded-lg border border-input bg-transparent px-3 py-2.5 text-start type-small transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring/50 data-invalid:border-destructive dark:bg-input/20 data-checked:border-primary/40 data-checked:bg-muted dark:data-checked:bg-muted",
-        "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "group/questionnaire-choice relative flex min-h-(--size-target-min) cursor-pointer items-start gap-3 rounded-lg bg-muted px-4.5 py-3.5 text-start type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter select-none hover:bg-accent has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-ring data-invalid:ring-[1.5px] data-invalid:ring-destructive data-checked:ring-[1.5px] data-checked:ring-action-ink",
+        "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-40",
         className
       )}
       render={(renderProps, state) => (
@@ -139,9 +139,9 @@ function QuestionnaireChoice({
             className={cn(
               "pointer-events-none translate-y-0.5",
               state.type === "radio" ? radioControlClassName : checkboxControlClassName,
-              state.checked &&
-                "border-primary bg-primary text-primary-foreground",
-              state.invalid && "border-destructive"
+              "bg-background",
+              state.checked && "bg-action text-action-foreground ring-0",
+              state.invalid && "ring-[1.5px] ring-destructive"
             )}
           >
             {state.checked ? (
@@ -240,8 +240,8 @@ function QuestionnaireInput({
       <QuestionnairePrimitive.Input
         data-slot="questionnaire-input"
         className={cn(
-          "h-8 min-h-(--size-target-min) w-full min-w-0 rounded-full border border-input bg-transparent px-2.5 py-1 type-body transition-[color,box-shadow,background-color] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 sm:min-h-0 dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
-          "selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground",
+          "min-h-10 w-full min-w-0 rounded-lg border-0 bg-muted px-3 py-1 type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive sm:min-h-0",
+          "placeholder:text-muted-foreground",
           className
         )}
         {...props}
@@ -283,7 +283,7 @@ function QuestionnairePrevious({
   children,
   className,
   size = "default",
-  variant = "outline",
+  variant = "secondary",
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Previous> &
   Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
@@ -308,7 +308,7 @@ function QuestionnaireSkip({
   children,
   className,
   size = "default",
-  variant = "outline",
+  variant = "secondary",
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Skip> &
   Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {

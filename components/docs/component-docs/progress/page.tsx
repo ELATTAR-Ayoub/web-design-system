@@ -73,7 +73,7 @@ export function PackSupply() {
       id: "variants",
       title: "Variants",
       description:
-        "tone is the shape of the reading, not the direction it moved — RULES §1.4: a figure that fell is never destructive. destructive is reserved for a reading outside its safe band, never for a number that merely went down. Every fill names the -ink end of its ramp rather than the raw token, because a filled channel carries no foreground — the only thing that makes it visible is its contrast with the track.",
+        "tone is the shape of the reading, not the direction it moved — RULES §1.4: a figure that fell is never destructive. destructive is reserved for a reading outside its safe band, never for a number that merely went down. The default fill is the accent, bg-action-ink; only a state changes the hue. Every fill names the -ink end of its token rather than the raw fill, because a filled channel carries no foreground: the only thing that makes it visible is its contrast with the track.",
       label: "Tone",
       render: (
         <div className="max-w-md space-y-8">
@@ -86,20 +86,12 @@ export function PackSupply() {
               <Progress value={t.value} tone={t.tone} aria-label={t.label} />
             </div>
           ))}
-          <div>
-            <div className="mb-2.5 flex items-baseline justify-between">
-              <span className="type-small text-muted-foreground">XP to Rank 25</span>
-              <span className="type-number-sm text-action-ink">3,480 / 5,000</span>
-            </div>
-            <Progress value={69.6} tone="value" aria-label="XP to Rank 25" />
-          </div>
         </div>
       ),
       source: `<Progress value={72} tone="default" aria-label="Steps today" />
 <Progress value={100} tone="success" aria-label="Hydration goal met" />
 <Progress value={86} tone="warning" aria-label="Storage used" />
-<Progress value={67} tone="destructive" aria-label="Sleep against an 8h need" />
-<Progress value={69.6} tone="value" aria-label="XP to Rank 25" />`,
+<Progress value={67} tone="destructive" aria-label="Sleep against an 8h need" />`,
     },
     {
       kind: "showcase",
@@ -136,7 +128,7 @@ export function PackSupply() {
                 },
                 {
                   k: "tone",
-                  v: '"default" · "value" · "success" · "warning" · "destructive". Default: "default". The shape of the reading (progressing, toward a reward, complete, approaching a limit, outside its safe band) — never the direction a number moved.',
+                  v: '"default" · "value" · "success" · "warning" · "destructive". Default: "default". value is kept as an alias of default. The shape of the reading (progressing, complete, approaching a limit, outside its safe band) — never the direction a number moved.',
                 },
                 {
                   k: "...props",

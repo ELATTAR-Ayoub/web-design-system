@@ -265,7 +265,7 @@ function Sidebar({
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
             ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
-            : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l",
+            : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)",
           className
         )}
         {...props}
@@ -273,7 +273,7 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border"
+          className="flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-2xl"
         >
           {children}
         </div>
@@ -347,7 +347,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        "relative flex w-full min-w-0 flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+        "relative flex w-full min-w-0 flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-2xl md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className
       )}
       {...props}
@@ -363,7 +363,7 @@ function SidebarInput({
     <Input
       data-slot="sidebar-input"
       data-sidebar="input"
-      className={cn("h-8 w-full bg-background shadow-none", className)}
+      className={cn("h-8 w-full rounded-md", className)}
       {...props}
     />
   )
@@ -406,7 +406,7 @@ function SidebarSeparator({
       data-slot="sidebar-separator"
       data-sidebar="separator"
       className={cn(
-        "mx-3 w-auto bg-sidebar-border group-data-[collapsible=icon]:mx-2 group-data-[collapsible=icon]:w-auto!",
+        "mx-3 w-auto bg-transparent group-data-[collapsible=icon]:mx-2 group-data-[collapsible=icon]:w-auto!",
         className
       )}
       {...props}
@@ -454,7 +454,7 @@ function SidebarGroupLabel({
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        "type-nav flex h-8 shrink-0 items-center px-3 pr-10 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-normal ease-move group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+        "type-xsmall flex h-8 shrink-0 items-center rounded-md px-3 pr-10 text-sidebar-foreground transition-[margin,opacity] duration-normal ease-move group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-4 [&>svg]:shrink-0",
         className
       )}
       {...props}
@@ -568,7 +568,7 @@ function SidebarMenu({
       <ActiveIndicator
         indicatorRef={indicatorRef}
         arrivalRef={arrivalRef}
-        className="sidebar-pill block size-full rounded-lg bg-secondary"
+        className="block size-full rounded-md bg-sidebar-accent"
       />
       {children}
     </ul>
@@ -626,17 +626,21 @@ function SidebarMenuButton({
       }
       className={cn(
         "peer/menu-button group/menu-button w-full justify-start text-left group-has-data-[sidebar=menu-action]/menu-item:pr-10 group-has-data-[sidebar=menu-badge]/menu-item:pr-16 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:[&>svg~span]:hidden [&>span:last-child]:truncate",
-        "rounded-lg",
+        "rounded-md",
         {
-          sm: "h-auto px-2 py-2",
-          default: "h-auto px-2 py-2",
-          lg: "h-auto px-2 py-2",
+          sm: "h-auto px-3 py-1",
+          default: "h-auto px-3 py-1.75",
+          lg: "h-auto px-3 py-2.5",
         }[size],
+        // The `.nav-item` ladder: a quiet row in the small role, the current
+        // page in the nav role. Picked here, not through a data variant (§5.7).
+        variant === "ghost" && (isActive ? "type-nav" : "type-small"),
         variant === "ghost" &&
           "group-data-[collapsible=icon]:hover:bg-transparent group-data-[collapsible=icon]:active:bg-transparent",
         isActive && variant === "ghost" &&
           // Reaches Button after its variant classes; tailwind-merge keeps the last in a group.
-          "text-sidebar-accent-foreground hover:bg-transparent hover:text-sidebar-accent-foreground active:bg-transparent",
+          // The travelling indicator under the menu is the fill.
+          "text-foreground hover:bg-transparent hover:text-foreground active:bg-transparent",
         className
       )}
       {...props}
@@ -751,7 +755,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
       data-slot="sidebar-menu-sub"
       data-sidebar="menu-sub"
       className={cn(
-        "mx-4 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-3 py-1 group-data-[collapsible=icon]:hidden",
+        "ml-4 flex min-w-0 flex-col gap-0.5 py-1 pl-2 group-data-[collapsible=icon]:hidden",
         className
       )}
       {...props}
@@ -798,10 +802,11 @@ function SidebarMenuSubButton({
       variant={variant}
       size={size === "md" ? "sm" : "xs"}
       className={cn(
-        "w-full justify-start rounded-lg px-3 group-data-[collapsible=icon]:hidden [&>span:last-child]:truncate [&>svg]:text-sidebar-accent-foreground",
+        "w-full justify-start rounded-md px-3 group-data-[collapsible=icon]:hidden [&>span:last-child]:truncate",
+        variant === "ghost" && (isActive ? "type-nav" : "type-small"),
         isActive && variant === "ghost" &&
           // Reaches Button after its variant classes; tailwind-merge keeps the last in a group.
-          "text-sidebar-accent-foreground hover:bg-transparent hover:text-sidebar-accent-foreground",
+          "bg-sidebar-accent text-foreground hover:bg-sidebar-accent hover:text-foreground",
         className
       )}
       {...(asChild ? (props as React.ComponentProps<"button">) : {})}

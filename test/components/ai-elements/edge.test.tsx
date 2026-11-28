@@ -66,7 +66,7 @@ const nodes = [
 ];
 
 describe("Edge", () => {
-  it("Temporary renders a dashed BaseEdge on the ring token, not a raw colour", () => {
+  it("Temporary renders a dashed BaseEdge on the subtle-foreground token, not a raw colour", () => {
     const edges = [{ id: "e1", source: "a", target: "b", type: "temporary" }];
     const { container } = render(
       <div style={{ height: 300, width: 300 }}>
@@ -82,10 +82,10 @@ describe("Edge", () => {
 
     const path = container.querySelector(".react-flow__edge-path");
     expect(path).toBeInTheDocument();
-    expect(path?.getAttribute("class")).toContain("stroke-ring");
+    expect(path?.getAttribute("class")).toContain("stroke-subtle-foreground");
     // Set inline: the class loses to xyflow's unlayered edge-path rule.
     const style = path?.getAttribute("style") ?? "";
-    expect(style).toContain("stroke: var(--color-ring)");
+    expect(style).toContain("stroke: var(--color-subtle-foreground)");
     expect(style).toContain("5, 5");
   });
 

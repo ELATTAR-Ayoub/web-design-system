@@ -34,6 +34,6 @@ export const FAMILY_LANDING: Partial<
     slug: "charts",
     title: "Charts overview",
     blurb:
-      "Every chart family on recharts, drawn with the five chart tokens, and the one place in this system where motion is resolved from tokens at runtime rather than applied as a class.",
+      "Every chart family on recharts, drawn in three greys and a track with a hue only for a signal, and the one place in this system where motion is resolved from tokens at runtime rather than applied as a class.",
   },
 };

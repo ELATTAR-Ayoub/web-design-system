@@ -51,7 +51,7 @@ function BreadcrumbLink({
   return (
     <Comp
       data-slot="breadcrumb-link"
-      className={cn("transition-colors hover:text-foreground", className)}
+      className={cn("rounded-sm transition-colors duration-fast ease-enter hover:text-foreground", className)}
       {...props}
     />
   )
@@ -80,7 +80,7 @@ function BreadcrumbSeparator({
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn("[&>svg]:size-3.5", className)}
+      className={cn("text-subtle-foreground [&>svg]:size-3.5", className)}
       {...props}
     >
       {children ?? (

@@ -14,7 +14,7 @@ export function AdminSplitShowcase() {
 
   return (
     <ResizablePanelGroup
-      className="min-h-56 rounded-lg border border-border"
+      className="min-h-56 rounded-lg bg-muted"
       onLayoutChanged={(next) => setLayout(next)}
     >
       <ResizablePanel id="list" defaultSize={40} minSize={25}>
@@ -33,7 +33,7 @@ export function AdminSplitShowcase() {
       </ResizablePanel>
       <ResizableHandle withHandle aria-label="Resize the card list" />
       <ResizablePanel id="detail" defaultSize={60}>
-        <div className="h-full bg-card p-5">
+        <div className="h-full bg-muted p-5">
           <div className="mb-3 flex items-baseline justify-between">
             <p className="type-small text-muted-foreground">Card detail</p>
             <p className="type-number-sm text-muted-foreground">

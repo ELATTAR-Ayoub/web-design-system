@@ -38,7 +38,7 @@ export const spec: ComponentDocSpec = {
       title: "Usage",
       description: "AudioPlayer is the media-chrome controller. Put one AudioPlayerElement inside it (it renders the audio element in the media slot) and an AudioPlayerControlBar with the controls you want, in the order you want them. Autoplay and preload are plain audio attributes on AudioPlayerElement.",
       language: "tsx",
-      code: "<div className=\"rounded-lg border bg-card p-2\">\n  <AudioPlayer>\n    <AudioPlayerElement autoPlay src={readAloud.url} />\n    <AudioPlayerControlBar>\n      <AudioPlayerPlayButton />\n      <AudioPlayerTimeDisplay />\n      <AudioPlayerTimeRange />\n      <AudioPlayerDurationDisplay />\n      <AudioPlayerMuteButton />\n    </AudioPlayerControlBar>\n  </AudioPlayer>\n</div>",
+      code: "<div className=\"rounded-lg bg-muted p-2\">\n  <AudioPlayer>\n    <AudioPlayerElement autoPlay src={readAloud.url} />\n    <AudioPlayerControlBar>\n      <AudioPlayerPlayButton />\n      <AudioPlayerTimeDisplay />\n      <AudioPlayerTimeRange />\n      <AudioPlayerDurationDisplay />\n      <AudioPlayerMuteButton />\n    </AudioPlayerControlBar>\n  </AudioPlayer>\n</div>",
     },
     {
       kind: "disclosure",

@@ -55,9 +55,10 @@ export const PackageInfoName = ({
 // Vendored change: replaced the vendor's hardcoded palette classes with the system's semantic Badge variants, keeping the same severity mapping.
 const changeTypeVariants: Record<
   ChangeType,
-  "destructive" | "warning" | "success" | "info" | "secondary"
+  "destructive" | "warning" | "success" | "secondary"
 > = {
-  added: "info",
+  // There is no info hue: an added package is the grey badge.
+  added: "secondary",
   major: "destructive",
   minor: "warning",
   patch: "success",
@@ -157,7 +158,7 @@ export const PackageInfo = ({
   return (
     <PackageInfoContext.Provider value={contextValue}>
       <div
-        className={cn("rounded-lg border bg-card p-4", className)}
+        className={cn("rounded-2xl bg-muted px-4.5 py-4", className)}
         {...props}
       >
         {children ?? (
@@ -193,7 +194,7 @@ export const PackageInfoContent = ({
   children,
   ...props
 }: PackageInfoContentProps) => (
-  <div className={cn("mt-3 border-t pt-3", className)} {...props}>
+  <div className={cn("mt-3 rounded-xl bg-background p-4", className)} {...props}>
     {children}
   </div>
 );
@@ -206,8 +207,8 @@ export const PackageInfoDependencies = ({
   ...props
 }: PackageInfoDependenciesProps) => (
   <div className={cn("space-y-2", className)} {...props}>
-    {/* Vendored change: dropped `font-medium`/`tracking-wide`/uppercase. */}
-    <span className="type-small text-muted-foreground">Dependencies</span>
+    {/* Vendored change: upstream's hand-rolled `font-medium`/`tracking-wide`/uppercase is the system's label role. */}
+    <span className="type-label text-muted-foreground">Dependencies</span>
     <div className="space-y-1">{children}</div>
   </div>
 );

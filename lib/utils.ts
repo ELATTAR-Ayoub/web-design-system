@@ -3,6 +3,7 @@ import { extendTailwindMerge } from "tailwind-merge"
 
 // Teaches tailwind-merge our text-* scale so sizes are not mistaken for colours.
 const FONT_SIZES = [
+  "title",
   "display",
   "h1",
   "h2",
@@ -13,8 +14,9 @@ const FONT_SIZES = [
   "body",
   "small",
   "nav",
-  "badge",
   "cta",
+  "xsmall",
+  "label",
   "code",
   "identifier",
   "number-sm",
@@ -24,33 +26,30 @@ const FONT_SIZES = [
   "number-xl",
 ] as const
 
-// Same for shadow-*: custom elevation names must not be read as colours.
-const SHADOWS = [
-  "e1",
-  "e2",
-  "e3",
-  "e4",
-  "key",
-  "key-down",
-  "pressed",
-  "btn",
-  "btn-primary",
-  "btn-value",
-  "btn-down",
-  "chip",
-  "glow-action",
-  "glow-value",
-] as const
+// The `.type-*` roles (styles/typeset.css) each set family, size, leading,
+// weight and tracking, so two of them on one element is always a conflict:
+// the later one wins, as a caller's className should.
+const TYPE_ROLES = FONT_SIZES.map((role) => `type-${role}`)
 
-// Custom radius names get their own group so they merge with rounded-*.
-const RADII = ["pill"] as const
-
-export const twMerge = extendTailwindMerge({
+export const twMerge = extendTailwindMerge<"typeset" | "ground" | "mark" | "optical-size" | "optical-shape" | "glyph-size">({
   extend: {
     classGroups: {
       "font-size": [{ text: [...FONT_SIZES] }],
-      shadow: [{ shadow: [...SHADOWS] }],
-      rounded: [{ rounded: [...RADII] }],
+      typeset: TYPE_ROLES,
+      // Grounds and marks from styles/utilities.css. `shadow-sm` / `shadow-lg`
+      // and `rounded-*` are stock Tailwind names, so the default groups
+      // already merge them.
+      ground: ["dot-grid"],
+      mark: ["mark-inferred"],
+      // Optical spacing: one size per element, the later one wins. A pill is
+      // its own group because it sets the radius, so a caller's `rounded-*`
+      // replaces it and the rectangle loses the curve compensation with it.
+      "optical-size": ["optical-xs", "optical-sm", "optical-md", "optical-lg", "optical-xl"],
+      "optical-shape": ["optical-pill"],
+      "glyph-size": ["glyph-xs", "glyph-sm", "glyph-md", "glyph-lg", "glyph-xl"],
+    },
+    conflictingClassGroups: {
+      rounded: ["optical-shape"],
     },
   },
 })

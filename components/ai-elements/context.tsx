@@ -80,18 +80,16 @@ const ContextIcon = () => {
         cx={ICON_CENTER}
         cy={ICON_CENTER}
         fill="none"
-        opacity="0.25"
         r={ICON_RADIUS}
-        stroke="currentColor"
+        stroke="var(--color-chart-track)"
         strokeWidth={ICON_STROKE_WIDTH}
       />
       <circle
         cx={ICON_CENTER}
         cy={ICON_CENTER}
         fill="none"
-        opacity="0.7"
         r={ICON_RADIUS}
-        stroke="currentColor"
+        stroke="var(--color-action-ink)"
         strokeDasharray={`${circumference} ${circumference}`}
         strokeDashoffset={dashOffset}
         strokeLinecap="round"
@@ -133,7 +131,7 @@ export const ContextContent = ({
   ...props
 }: ContextContentProps) => (
   <HoverCardContent
-    className={cn("min-w-60 divide-y overflow-hidden p-0", className)}
+    className={cn("flex min-w-60 flex-col gap-1 overflow-hidden p-2", className)}
     {...props}
   />
 );
@@ -159,18 +157,18 @@ export const ContextContentHeader = ({
   }).format(maxTokens);
 
   return (
-    <div className={cn("w-full space-y-2 p-3", className)} {...props}>
+    <div className={cn("w-full space-y-2 px-2.5 py-2", className)} {...props}>
       {children ?? (
         <>
           <div className="type-small flex items-center justify-between gap-3">
-            <p>{displayPct}</p>
+            <p className="type-number-sm">{displayPct}</p>
             <p className="type-number-sm text-muted-foreground">
               {used} / {total}
             </p>
           </div>
           <div className="space-y-2">
             {/* Vendored change: a thin meter — the card already says the figure in words. */}
-            <Progress className="h-1.5 bg-muted" value={usedPercent * PERCENT_MAX} />
+            <Progress className="h-2 bg-muted" value={usedPercent * PERCENT_MAX} />
           </div>
         </>
       )}
@@ -185,7 +183,7 @@ export const ContextContentBody = ({
   className,
   ...props
 }: ContextContentBodyProps) => (
-  <div className={cn("w-full p-3", className)} {...props}>
+  <div className={cn("flex w-full flex-col gap-1.5 px-2.5 py-2", className)} {...props}>
     {children}
   </div>
 );
@@ -215,7 +213,7 @@ export const ContextContentFooter = ({
   return (
     <div
       className={cn(
-        "type-small flex w-full items-center justify-between gap-3 bg-secondary p-3",
+        "type-small flex w-full items-center justify-between gap-3 rounded-lg bg-muted px-2.5 py-2",
         className
       )}
       {...props}
@@ -223,7 +221,7 @@ export const ContextContentFooter = ({
       {children ?? (
         <>
           <span className="text-muted-foreground">Total cost</span>
-          <span>{totalCost}</span>
+          <span className="type-number-sm">{totalCost}</span>
         </>
       )}
     </div>

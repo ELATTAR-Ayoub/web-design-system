@@ -16,7 +16,7 @@ export function ToastPreview({
   const glyph = type === "default" ? null : TOAST_ICONS[type]
 
   return (
-    <li className="cn-toast bloom-cosmic" data-type={type}>
+    <li className="cn-toast" data-type={type}>
       {glyph && (
         <div data-icon="">
           <Icon icon={glyph} size="md" tone="inherit" className={type === "loading" ? "anim-spin" : undefined} />

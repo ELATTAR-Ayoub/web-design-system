@@ -30,7 +30,7 @@ export function DropdownMenuShowcase() {
   const [appearance, setAppearance] = useState("system");
 
   return (
-    <div className="flex w-full max-w-md items-center justify-between gap-4 rounded-lg border border-border bg-card px-3 py-2">
+    <div className="flex w-full max-w-md items-center justify-between gap-4 rounded-lg bg-muted px-3 py-2">
       <p className="type-small text-muted-foreground">Signed in</p>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

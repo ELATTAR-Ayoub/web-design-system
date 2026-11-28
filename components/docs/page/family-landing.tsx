@@ -40,12 +40,16 @@ export function FamilyLanding({
       {children}
 
       {groups?.map((group) => (
-        <DsSection key={group.id} id={group.id} title={group.title} description={group.description}>
+        <DsSection key={group.id} id={group.id} toc={group.title} title={group.title} description={group.description}>
           <IndexGrid>{entries.filter(({ meta }) => meta.name.startsWith(group.prefix)).map(card)}</IndexGrid>
         </DsSection>
       ))}
 
-      {rest.length ? <IndexGrid>{rest.map(card)}</IndexGrid> : null}
+      {rest.length ? (
+        <div className="pt-(--gap-section)">
+          <IndexGrid>{rest.map(card)}</IndexGrid>
+        </div>
+      ) : null}
     </>
   );
 }

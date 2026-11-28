@@ -17,7 +17,7 @@
  *
  * THE OWNERSHIP RULE FOR CUSTOM PROPERTIES, stated precisely because the loose
  * version ("--* only in tokens.css") is wrong: a `@utility` or a component rule
- * may declare a local scoped variable — `--bloom-1`, `--star-glow-size` — and
+ * may declare a local scoped variable — `--orb-turn`, `--swap-offset` — and
  * that is not a token. What tokens.css owns is the DECLARING CONTEXT: there is
  * no `@theme` block and no `:root` / `.light` / `.dark` selector block anywhere
  * but tokens.css. The two exceptions the motion split needs are named
@@ -152,11 +152,10 @@ describe("styles/tokens.css owns every declaring context", () => {
         `@custom-variant in ${rel}`,
       ).toHaveLength(0);
     }
-    // One face is loaded here: Inter, the words face. Geist Mono arrives from
-    // the `geist` package at runtime, and the second `@font-face` this used to
-    // expect was Redaction — the display serif the retired `accent` role
-    // needed, removed with that role by the seventeen-role contract.
-    expect((source.get(TOKENS)!.match(/@font-face\b/g) ?? []).length).toBe(1);
+    // Two faces are loaded here: Geist, which sets every word, label and
+    // number, and Geist Serif, which sets the page title and nothing else.
+    // Code samples use the platform monospace stack, so no third face ships.
+    expect((source.get(TOKENS)!.match(/@font-face\b/g) ?? []).length).toBe(2);
   });
 });
 
@@ -165,7 +164,7 @@ describe("styles/typeset.css owns the type scale", () => {
    * A role is DEFINED by a rule whose selector begins with `.type-`. A rule
    * that only scopes one under something else is not a definition and is
    * allowed to live with the block it belongs to. Same distinction the theme
-   * blocks get above: `:root {` declares, `:root .bloom-cosmic` overrides.
+   * blocks get above: `:root {` declares, `:root .voice-orb` overrides.
    */
   const DEFINES_TYPE = /(?:^|[{}]|,)\s*\.type-[a-z0-9-]+/g;
 

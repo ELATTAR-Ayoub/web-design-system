@@ -38,6 +38,7 @@ describe("tokens: every rule fires", () => {
     "sub-pixel-spacing": '<div className="translate-y-[--spacing(0.45)]" />',
     "arbitrary-shadow": '<div className="shadow-[0_1px_2px_rgba(0,0,0,.2)]" />',
     "foreign-animation": '<div className="animate-bounce" />',
+    "retired-look": '<span className="rounded-pill shadow-e2 type-badge bg-value text-info-ink" />',
   };
   test("a sample exists for every declared rule, and vice versa", () => {
     assert.deepEqual([...RULE_IDS].sort(), Object.keys(SAMPLES).sort());
@@ -75,17 +76,21 @@ describe("tokens: the sanctioned spelling is silent", () => {
     '<span className="type-number-base" />',
     '<h1 className="tracking-tight" />',
     '<div className="duration-fast" />',
-    '<div className="ease-standard" />',
-    '<div className="rounded-pill" />',
+    '<div className="ease-enter" />',
+    '<div className="rounded-full" />',
     '<div className="p-4" />',
-    '<div className="shadow-pressed" />',
+    '<div className="shadow-sm" />',
+    '<div className="shadow-lg" />',
+    '<span className="type-label" />',
+    '<div className="ring-[1.5px] ring-action-ink" />',
+    '<div className="bg-chart-3 bg-chart-track" />',
     '<div className="anim-enter" />',
     '<div className="animate-none" />',
     '<div className="p-[--spacing(4)]" />',
     "color: var(--color-destructive-ink)",
     "border-radius: var(--radius-lg);",
     '<div className="rounded-[calc(var(--radius)-3px)]" />',
-    "animation: fade var(--duration-fast) var(--ease-out);",
+    "animation: fade var(--duration-fast) var(--ease-enter);",
     'import { Plus } from "lucide-react";\nexport const A = () => <Icon icon={Plus} />;',
     "// never write text-[13px] or #ffffff by hand",
   ];

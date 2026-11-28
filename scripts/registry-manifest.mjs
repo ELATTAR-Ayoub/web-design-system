@@ -165,10 +165,12 @@ const foundationItem = {
   ],
   // Binary assets cannot be inlined as JSON string `content` without corrupting
   // them (base64 would be written byte-for-byte by the CLI, not decoded). The
-  // Inter font is documented as a manual step instead of a registry:file.
+  // two Geist faces are documented as a manual step instead of a registry:file.
+  // No font package is a dependency: tokens.css self-hosts both faces with
+  // @font-face, and code samples use the platform monospace stack.
   docs:
-    "This item does not ship public/fonts/inter-variable.woff2 (binary — the shadcn registry-item file schema inlines `content` as UTF-8 text, which would corrupt a woff2). After installing, copy that file from the design-system repo's public/fonts/ into your project's public/fonts/ manually; styles/tokens.css already declares the @font-face pointing at it. Geist Mono ships as the `geist` npm dependency and needs no manual step.",
-  dependencies: ["tailwind-merge", "clsx", "class-variance-authority", "lucide-react", "geist", "tw-animate-css"],
+    "This item does not ship the two font files public/fonts/geist-variable.woff2 (Geist, every word, label and number) and public/fonts/geist-serif-variable.woff2 (Geist Serif, the page title only) — they are binary, and the shadcn registry-item file schema inlines `content` as UTF-8 text, which would corrupt a woff2. After installing, copy both files and public/fonts/OFL.txt (their SIL Open Font License) from the design-system repo's public/fonts/ into your project's public/fonts/ manually; styles/tokens.css already declares the @font-face rules pointing at them. No font package is needed: code samples use the platform monospace stack.",
+  dependencies: ["tailwind-merge", "clsx", "class-variance-authority", "lucide-react"],
 };
 
 /**

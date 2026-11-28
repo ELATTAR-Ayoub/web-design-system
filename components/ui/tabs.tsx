@@ -34,8 +34,8 @@ const tabsListVariants = cva(
     variants: {
       variant: {
         default:
-          "gap-1 rounded-full bg-muted p-1 group-data-horizontal/tabs:h-10 group-data-vertical/tabs:w-full",
-        line: "gap-2 rounded-none bg-transparent group-data-horizontal/tabs:h-10",
+          "isolate gap-0.5 rounded-full bg-muted p-0.75 group-data-vertical/tabs:w-full group-data-vertical/tabs:rounded-xl",
+        line: "gap-4 rounded-none bg-transparent group-data-horizontal/tabs:h-10",
       },
     },
     defaultVariants: {
@@ -69,7 +69,7 @@ function TabsList({
         className={
           variant === "line"
             ? "absolute rounded-full bg-action-ink group-data-horizontal/tabs:inset-x-0 group-data-horizontal/tabs:bottom-0 group-data-horizontal/tabs:h-0.5 group-data-vertical/tabs:inset-y-0 group-data-vertical/tabs:right-0 group-data-vertical/tabs:w-0.5"
-            : undefined
+            : "block size-full rounded-full bg-background shadow-sm group-data-vertical/tabs:rounded-lg"
         }
       />
       {children}
@@ -85,9 +85,9 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "relative z-10 inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-transparent px-4 type-nav whitespace-nowrap text-muted-foreground outline-none group-data-horizontal/tabs:h-8 group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start group-data-vertical/tabs:py-2 hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative z-10 inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 type-nav whitespace-nowrap text-muted-foreground group-data-horizontal/tabs:h-7 group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start group-data-vertical/tabs:rounded-lg group-data-vertical/tabs:py-1.75 group-data-[variant=line]/tabs-list:h-full group-data-[variant=line]/tabs-list:rounded-md group-data-[variant=line]/tabs-list:px-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "transition-colors duration-normal ease-enter",
-        "data-active:bg-transparent group-data-[variant=default]/tabs-list:data-active:text-primary-foreground group-data-[variant=line]/tabs-list:data-active:text-foreground",
+        "data-active:bg-transparent data-active:text-foreground",
         className
       )}
       {...props}
@@ -102,7 +102,7 @@ function TabsContent({
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn("flex-1 type-small outline-none", className)}
+      className={cn("flex-1 type-small", className)}
       {...props}
     />
   )

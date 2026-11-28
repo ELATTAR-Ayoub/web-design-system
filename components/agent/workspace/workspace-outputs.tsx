@@ -482,7 +482,7 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
     case "jsx-preview":
       return (
         <JSXPreview
-          className={className ?? "rounded-lg border bg-card p-4"}
+          className={className ?? "rounded-xl bg-muted p-4"}
           isStreaming={running}
           jsx={output.jsx}
         >
@@ -509,7 +509,7 @@ function FileTreeNode({ node }: { node: FileNode }) {
   }
   const change = {
     added: { glyph: PlusIcon, tone: "success", label: "Added" },
-    modified: { glyph: PencilIcon, tone: "info", label: "Modified" },
+    modified: { glyph: PencilIcon, tone: "action", label: "Modified" },
     deleted: { glyph: MinusIcon, tone: "error", label: "Deleted" },
   } as const;
   const { glyph, tone, label } = change[node.change];

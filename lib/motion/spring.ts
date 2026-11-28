@@ -2,28 +2,22 @@
 
 export type SpringRole = "control" | "travel" | "content" | "settle";
 
+// The reading system's scale (styles/motion.css): four steps and the loops.
 export type DurationToken =
   | "tick"
   | "fast"
   | "normal"
   | "slow"
-  | "overlay-enter"
-  | "open"
-  | "state-change"
+  | "display"
   | "spin"
   | "caret"
+  | "pulse-live"
   | "shimmer"
-  | "shimmer-text"
-  | "pulse-live";
+  | "breathe"
+  | "flow";
 
-export type EaseToken =
-  | "emphasized"
-  | "enter"
-  | "exit"
-  | "move"
-  | "out-flex"
-  | "settle"
-  | "standard";
+// One ease-out for everything that arrives or changes, one ease-in-out for travel.
+export type EaseToken = "enter" | "move";
 
 export type Spring = {
   type: "spring";
@@ -64,6 +58,7 @@ export function spring(role: SpringRole, extra?: { velocity?: number; delay?: nu
   return {
     type: "spring",
     duration: seconds(read(`--spring-${role}-duration`)),
+    // Every --spring-*-bounce is 0 in the reading system: nothing overshoots.
     bounce: Number.isNaN(bounce) ? 0 : bounce,
     ...extra,
   };

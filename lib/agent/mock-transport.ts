@@ -290,19 +290,20 @@ export const CONVERSATIONS: ConversationDef[] = [
   },
 ];
 
+// The sample hero is drawn in greys, like everything else in the reading system.
 export function heroImageUrl(): string {
   const svg = [
     `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">`,
     `<defs>`,
-    `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="midnightblue"/><stop offset="0.55" stop-color="mediumslateblue"/><stop offset="1" stop-color="lightsalmon"/></linearGradient>`,
-    `<radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="lightyellow"/><stop offset="0.6" stop-color="gold"/><stop offset="1" stop-color="coral" stop-opacity="0"/></radialGradient>`,
+    `<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="dimgray"/><stop offset="0.55" stop-color="darkgray"/><stop offset="1" stop-color="gainsboro"/></linearGradient>`,
+    `<radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="white"/><stop offset="0.6" stop-color="whitesmoke"/><stop offset="1" stop-color="whitesmoke" stop-opacity="0"/></radialGradient>`,
     `</defs>`,
     `<rect width="640" height="480" fill="url(#sky)"/>`,
     `<circle cx="430" cy="250" r="120" fill="url(#sun)"/>`,
-    `<circle cx="430" cy="250" r="52" fill="lightyellow"/>`,
-    `<path d="M0 300 L90 230 L170 280 L260 200 L360 290 L450 230 L540 280 L640 220 L640 480 L0 480 Z" fill="slateblue" opacity="0.85"/>`,
-    `<path d="M0 350 L110 290 L210 340 L320 280 L420 350 L520 300 L640 340 L640 480 L0 480 Z" fill="darkslateblue"/>`,
-    `<path d="M0 410 L130 360 L250 400 L380 350 L500 410 L640 370 L640 480 L0 480 Z" fill="midnightblue"/>`,
+    `<circle cx="430" cy="250" r="52" fill="white"/>`,
+    `<path d="M0 300 L90 230 L170 280 L260 200 L360 290 L450 230 L540 280 L640 220 L640 480 L0 480 Z" fill="gray" opacity="0.85"/>`,
+    `<path d="M0 350 L110 290 L210 340 L320 280 L420 350 L520 300 L640 340 L640 480 L0 480 Z" fill="dimgray"/>`,
+    `<path d="M0 410 L130 360 L250 400 L380 350 L500 410 L640 370 L640 480 L0 480 Z" fill="black" opacity="0.8"/>`,
     `</svg>`,
   ].join("");
   const base64 = typeof btoa === "function" ? btoa(svg) : Buffer.from(svg, "utf-8").toString("base64");

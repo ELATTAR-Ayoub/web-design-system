@@ -20,7 +20,7 @@ export const TaskItemFile = ({
 }: TaskItemFileProps) => (
   <div
     className={cn(
-      "inline-flex items-center gap-1 rounded-md border bg-secondary px-1.5 py-0.5 type-identifier text-foreground",
+      "inline-flex items-center gap-1 rounded-sm bg-background px-1.5 py-0.5 type-identifier text-foreground",
       className
     )}
     {...props}
@@ -61,14 +61,14 @@ export const TaskTrigger = ({
     {children ?? (
       // Vendored change: the trigger is a button, not a div, so the keyboard can reach it; `after:` restores a 44px target. The button is the system `Button` (ghost), not a raw element.
       <Button
-        className="relative h-auto min-h-0 w-full justify-start gap-2 overflow-visible rounded-none bg-transparent px-0 text-left after:absolute after:inset-x-0 after:-inset-y-3 hover:bg-transparent active:bg-transparent"
+        className="relative h-auto min-h-0 w-full justify-start gap-2 overflow-visible rounded-none bg-transparent px-0 text-left after:absolute after:inset-x-0 after:-inset-y-3 text-muted-foreground hover:bg-transparent hover:text-foreground active:bg-transparent"
         type="button"
         variant="ghost"
       >
         <Icon icon={SearchIcon} size="sm" tone="inherit" />
         <span className="type-small">{title}</span>
         <Icon
-          className="transition-transform group-data-[state=open]:rotate-180"
+          className="transition-transform duration-normal ease-enter group-data-[state=open]:rotate-180"
           icon={ChevronDownIcon}
           size="sm"
           tone="inherit"
@@ -87,10 +87,10 @@ export const TaskContent = ({
   ...props
 }: TaskContentProps) => (
   <CollapsibleContent
-    className={cn("text-popover-foreground outline-none", className)}
+    className={cn("text-foreground outline-none", className)}
     {...props}
   >
-    <div className="mt-4 space-y-2 border-muted border-l-2 pl-4">
+    <div className="mt-3 space-y-2 rounded-xl bg-muted px-4.5 py-3.5">
       {children}
     </div>
   </CollapsibleContent>

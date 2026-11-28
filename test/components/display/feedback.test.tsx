@@ -99,7 +99,8 @@ describe("Alert", () => {
   // Trap 12: a state hue on text or on a glyph is the `-ink` end of the ramp,
   // never the raw fill.
   it("inks its state glyphs with -ink, never the raw hue", () => {
-    for (const variant of ["destructive", "success", "warning", "info"] as const) {
+    // There is no info hue in the reading system: info is the grey callout.
+    for (const variant of ["destructive", "success", "warning"] as const) {
       const { container, unmount } = render(alertOf(variant));
       const cls = container.querySelector('[data-slot="alert"]')!.className;
       expect(cls).toContain(`text-${variant === "destructive" ? "destructive" : variant}-ink`);
@@ -178,7 +179,8 @@ describe("Badge", () => {
   });
 
   it("every filled state variant carries its own hue, on the -ink end", () => {
-    for (const variant of ["success", "warning", "info", "destructive"] as const) {
+    // No info hue in the reading system: an info badge is the grey default.
+    for (const variant of ["success", "warning", "destructive"] as const) {
       const { unmount } = render(<Badge variant={variant}>Chip</Badge>);
       expect(screen.getByText("Chip").className).toContain(`text-${variant}-ink`);
       unmount();
@@ -408,9 +410,14 @@ describe("Spinner", () => {
 /* ── Skeleton ──────────────────────────────────────────────────────────────── */
 
 describe("Skeleton", () => {
-  it("shimmers from the named utility", () => {
+  // Reading system: no shimmer gradient on surfaces — a muted fill that
+  // breathes in opacity from the named utility.
+  it("breathes from the named utility on the muted fill", () => {
     const { container } = render(<Skeleton className="h-4 w-40" />);
-    expect(container.firstElementChild!.className).toContain("anim-shimmer");
+    const cls = container.firstElementChild!.className;
+    expect(cls).toContain("anim-pulse");
+    expect(cls).toContain("bg-muted");
+    expect(cls).not.toContain("anim-shimmer");
   });
 
   // RULES §5 "Skeletons match the footprint": a <div> inside a <p> is invalid
@@ -474,18 +481,17 @@ describe("Empty", () => {
     expect(screen.getByText("No packs yet")).toBeInTheDocument();
   });
 
-  // RED before the fix: the base carried `border-dashed` and no `border`, so
-  // the dashed edge the description promises had zero width and never drew.
-  // Every token is valid and both guards stay green — trap 15 exactly.
-  it("draws the dashed edge it says it draws", () => {
+  // Reading system: space and fill, never lines — and dashed means inferred,
+  // which an empty state is not. The empty surface is a muted fill.
+  it("is a filled muted surface, not an outlined one", () => {
     const { container } = render(
       <Empty>
         <EmptyTitle>Nothing here</EmptyTitle>
       </Empty>,
     );
     const cls = container.querySelector('[data-slot="empty"]')!.className;
-    expect(cls).toContain("border-dashed");
-    expect(cls).toMatch(/(?:^|\s)border(?![\w-])/);
+    expect(cls).toContain("bg-muted");
+    expect(cls).not.toMatch(/(?:^|\s)border(?:-dashed)?(?![\w-])/);
   });
 
   it("its description is a <p>, as its own type says", () => {

@@ -111,7 +111,7 @@ const sparking = isMaxEffort(efforts, effort) && focused && !reduce;
                 { k: "ref?", v: "Ref<SparkFieldHandle> — gives the host the imperative handle (React 19 ref prop)." },
                 { k: "className?", v: "string — on the tint layer (data-slot=\"spark-tint\"), not on the canvas." },
                 { k: "Elements", v: "Two aria-hidden layers, both absolutely placed at the back (-z-10) and rounded to inherit the box's corners: a tint (bg-agent/15, fades with the slow duration token) and a canvas (data-slot=\"spark-field\", text-agent, data-active when armed)." },
-                { k: "Loop", v: "While active: 26 sparks are seeded, then one more every 0.14 s up to 30 live, rising and swaying with a twinkle. Typing adds energy that decays over about 0.8 s, which speeds the sparks, enlarges them and widens their glow. The canvas is sized to its box and follows resizes, at a pixel ratio capped at 2." },
+                { k: "Loop", v: "While active: 26 sparks are seeded, then one more every 0.14 s up to 30 live, rising and swaying with a twinkle. Typing adds energy that decays over about 0.8 s, which speeds the sparks, enlarges them and widens their blur. The canvas is sized to its box and follows resizes, at a pixel ratio capped at 2." },
               ]}
             />
           ),
@@ -142,7 +142,7 @@ const sparking = isMaxEffort(efforts, effort) && focused && !reduce;
                 { k: "Keyboard", v: "Not focusable and takes no pointer events; typing in the prompt behind it is unaffected." },
                 { k: "Reduced motion", v: "A canvas loop is JavaScript motion, so the system's CSS rule cannot stop it: the host must not arm it. The rule is that active needs no reduced-motion preference (usePrefersReducedMotion), and the specimen follows it. The tint's fade is a CSS transition and is collapsed by the system rule." },
                 { k: "Contrast", v: "Sparks and the tint are drawn behind the text at low opacity (the tint is 15%) and never carry text. Keep the prompt's own text on a token colour." },
-                { k: "Glow", v: "The sparks carry a soft shadow blur that widens as the user types. It is on a decoration only, and it is rationed: it runs only at max effort while the box is focused." },
+                { k: "Blur", v: "The sparks carry a soft blur that widens as the user types. It belongs to the particles on the canvas, never to a surface or a control, and it runs only at max effort while the box is focused." },
               ]}
             />
           ),

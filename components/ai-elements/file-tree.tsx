@@ -104,7 +104,8 @@ export const FileTree = ({
     <FileTreeContext.Provider value={contextValue}>
       <div
         className={cn(
-          "type-code rounded-lg border bg-card",
+          // Vendored change: file names are names, not code — sans, on a filled surface.
+          "type-small rounded-2xl bg-muted",
           className
         )}
         onKeyDown={moveInTree}
@@ -219,8 +220,8 @@ export const FileTreeFolder = ({
         >
           <div
             className={cn(
-              "flex w-full items-center gap-1 rounded px-2 py-1 text-left transition-colors hover:bg-muted/50",
-              isSelected && "bg-muted"
+              "flex w-full items-center gap-1 rounded-md px-2.5 py-1 text-left text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground",
+              isSelected && "bg-background text-foreground type-nav shadow-sm hover:bg-background"
             )}
           >
             <CollapsibleTrigger asChild>
@@ -234,7 +235,7 @@ export const FileTreeFolder = ({
               >
                 <Icon
                   className={cn(
-                    "transition-transform",
+                    "transition-transform duration-normal ease-enter",
                     isExpanded && "rotate-90"
                   )}
                   icon={ChevronRightIcon}
@@ -262,7 +263,7 @@ export const FileTreeFolder = ({
             </Button>
           </div>
           <CollapsibleContent>
-            <div className="ml-4 border-l pl-2" role="group">
+            <div className="ml-3 pl-3" role="group">
               {children}
             </div>
           </CollapsibleContent>
@@ -323,8 +324,8 @@ export const FileTreeFile = ({
     <FileTreeFileContext.Provider value={fileContextValue}>
       <div
         className={cn(
-          "press flex min-h-(--size-target-min) cursor-pointer items-center gap-1 rounded px-2 py-1 transition-colors hover:bg-muted/50",
-          isSelected && "bg-muted",
+          "flex min-h-(--size-target-min) cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground",
+          isSelected && "bg-background text-foreground type-nav shadow-sm hover:bg-background",
           className
         )}
         onClick={handleClick}

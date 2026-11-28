@@ -20,7 +20,7 @@ import { SITE_FOOTER, SITE_LEGAL } from "@/lib/docs/nav";
 export const metadata: Metadata = {
   title: "Elattar's Design System",
   description:
-    "A token-driven design system for the web — React, Next.js, Tailwind v4 and Radix, shipped as a shadcn-compatible registry.",
+    "A token-driven design system on the reading system: Geist, the shadcn neutral scale and three signal hues. React, Next.js, Tailwind v4 and Radix, shipped as a shadcn registry.",
 };
 
 const NAV = [
@@ -37,7 +37,7 @@ export default function Home() {
       <SkipLink />
 
       <AnnouncementBar>
-        Design System v0.1 — the registry is live at{" "}
+        The reading system is live. Every install command is on{" "}
         <Link
           href="/design-system/docs/registry"
           className="type-small text-action-ink underline underline-offset-2 hover:no-underline"
@@ -61,8 +61,8 @@ export default function Home() {
         <PageSection spacing="loose">
           <PageContainer width="page">
             <LandingHero
-              headline="A design system you can defend."
-              description="Every colour, size, radius and curve comes from a token. Nothing can drift without failing a build — and it ships as a shadcn-compatible registry, so you install exactly the files you need with the CLI you already use."
+              headline="A design system for pages people read."
+              description="Geist, the shadcn neutral scale and three hues that carry a signal. Every value comes from a token, and it ships as a shadcn registry, so you install the files you need with the CLI you already use."
               actions={
                 <>
                   <Button size="xl" asChild>
@@ -84,11 +84,11 @@ export default function Home() {
           <PageContainer width="page">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-start">
               <div>
-                <h2 className="type-h2 text-foreground">What it is</h2>
+                <h2 className="type-h2 text-foreground">Three families on one token layer</h2>
                 <p className="type-body mt-4 max-w-prose text-muted-foreground">
-                  Three product-agnostic families — base components on Radix,
+                  Three product-agnostic families, base components on Radix,
                   a complete AI console, and the page furniture a real site
-                  needs — built on one token layer, in light and dark, with
+                  needs, built on one token layer, in light and dark, with
                   every state drawn and every action giving feedback. Read the{" "}
                   <Link
                     href="/design-system/docs/introduction"
@@ -103,14 +103,14 @@ export default function Home() {
                 <p className="type-label mb-3 text-muted-foreground">Install</p>
                 <CommandBlock command={foundation} />
                 <p className="type-small mt-3 text-muted-foreground">
-                  Read from the built registry —{" "}
+                  Read from the built registry. The{" "}
                   <Link
                     href="/design-system/docs/installation"
                     className="text-action-ink underline underline-offset-2"
                   >
-                    full installation guide
-                  </Link>
-                  .
+                    installation guide
+                  </Link>{" "}
+                  covers the two font files.
                 </p>
               </div>
             </div>
@@ -143,7 +143,7 @@ export default function Home() {
         }
         groups={SITE_FOOTER}
         legal={SITE_LEGAL}
-        legalNote="Elattar's Design System — a reference implementation."
+        legalNote="Elattar's Design System, a reference implementation."
       />
     </div>
   );

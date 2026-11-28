@@ -31,7 +31,7 @@ export function AutoSellSpecimen() {
     <div className="w-full max-w-md space-y-4">
       <div className="flex items-baseline justify-between gap-4">
         <span className="type-small text-muted-foreground">Auto-sell below</span>
-        <span className="type-number-lg text-action-ink">
+        <span className="type-number-lg text-foreground">
           ${money(pct).toFixed(0)}
         </span>
       </div>

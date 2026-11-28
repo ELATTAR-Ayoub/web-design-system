@@ -121,7 +121,7 @@ function mix(inner, whole) {
   const sp = parts[0]?.match(/^in\s+([\w-]+)/i);
   if (!sp || parts.length !== 3) throw bad(whole);
   const space = sp[1].toLowerCase();
-  if (space !== "srgb" && space !== "oklab") throw bad(whole);
+  if (space !== "srgb" && space !== "oklab" && space !== "oklch") throw bad(whole);
   const item = (s) => {
     const lead = s.match(/^([\d.]+)%\s+(.*)$/s);
     if (lead) return { col: parseColour(lead[2]), p: parseFloat(lead[1]) };
@@ -148,6 +148,21 @@ function mix(inner, whole) {
     };
   }
   const [ox, oy] = [rgbToOklab(x.col), rgbToOklab(y.col)];
+  if (space === "oklch") {
+    // Polar interpolation, shorter hue arc. An achromatic side (a grey, C≈0)
+    // has no hue of its own and takes the other side's, as CSS Color 4 says.
+    const polar = (o) => ({ L: o.L, C: Math.hypot(o.a, o.b), h: ((Math.atan2(o.b, o.a) * 180) / Math.PI + 360) % 360 });
+    const [px, py] = [polar(ox), polar(oy)];
+    const EPS = 1e-4;
+    let hx = px.C < EPS ? py.h : px.h;
+    let hy = py.C < EPS ? px.h : py.h;
+    if (hy - hx > 180) hx += 360;
+    else if (hx - hy > 180) hy += 360;
+    const L = (px.L * ax + py.L * ay) / total;
+    const C = (px.C * ax + py.C * ay) / total;
+    const h = (((hx * ax + hy * ay) / total) * Math.PI) / 180;
+    return { ...oklabToRgb(L, C * Math.cos(h), C * Math.sin(h)), a: alpha };
+  }
   const rgb = oklabToRgb(
     (ox.L * ax + oy.L * ay) / total,
     (ox.a * ax + oy.a * ay) / total,
@@ -405,7 +420,7 @@ export const PAIRS = [
   ...["background", "card", "popover", "muted"].flatMap((bg) => [
     { fg: "--foreground", bg: `--${bg}`, kind: "text" },
     { fg: "--muted-foreground", bg: `--${bg}`, kind: "text" },
-    ...["action", "value", "success", "warning", "info", "destructive"].map((r) => ({ fg: `--${r}-ink`, bg: `--${bg}`, kind: "text" })),
+    ...["action", "success", "warning", "destructive"].map((r) => ({ fg: `--${r}-ink`, bg: `--${bg}`, kind: "text" })),
   ]),
   { fg: "--card-foreground", bg: "--card", kind: "text" },
   { fg: "--popover-foreground", bg: "--popover", kind: "text" },
@@ -550,7 +565,7 @@ export async function run(config, options = {}) {
           ? `${r.theme}: ${r.why}; the pair cannot be measured`
           : `${r.theme} ${r.fg} on ${r.bg} is ${fmt(r.ratio)}:1, below the ${r.need}:1 that ${r.kind} needs`,
       fix: unparseable
-        ? `declare it as hex, rgb(), hsl(), oklch() or color-mix(in srgb|oklab, …) so it can be measured (${r.value})`
+        ? `declare it as hex, rgb(), hsl(), oklch() or color-mix(in srgb|oklab|oklch, …) so it can be measured (${r.value})`
         : r.why
           ? `declare ${r.fg} and ${r.bg} in config.styles, or drop the pair from contrastPairs`
           : alts.length

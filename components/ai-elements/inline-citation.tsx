@@ -44,7 +44,7 @@ export const InlineCitationText = ({
   ...props
 }: InlineCitationTextProps) => (
   <span
-    className={cn("transition-colors group-hover:bg-accent", className)}
+    className={cn("rounded-sm transition-colors duration-fast ease-enter group-hover:bg-accent", className)}
     {...props}
   />
 );
@@ -149,7 +149,7 @@ export const InlineCitationCarouselHeader = ({
 }: InlineCitationCarouselHeaderProps) => (
   <div
     className={cn(
-      "flex items-center justify-between gap-2 rounded-t-md bg-secondary p-2",
+      "flex items-center justify-between gap-2 rounded-lg bg-muted p-1.5",
       className
     )}
     {...props}
@@ -193,7 +193,7 @@ export const InlineCitationCarouselIndex = ({
   return (
     <div
       className={cn(
-        "flex flex-1 items-center justify-end px-3 py-1 type-small text-muted-foreground",
+        "flex flex-1 items-center justify-end px-3 py-1 type-number-sm text-muted-foreground",
         className
       )}
       {...props}
@@ -300,7 +300,7 @@ export const InlineCitationQuote = ({
 }: InlineCitationQuoteProps) => (
   <blockquote
     className={cn(
-      "border-muted border-l-2 pl-3 type-small text-muted-foreground italic",
+      "rounded-lg bg-muted px-3.5 py-2.5 type-small text-muted-foreground italic",
       className
     )}
     {...props}

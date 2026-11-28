@@ -79,7 +79,7 @@ export function ChartStates({
           </Alert>
         </div>
       ) : state === "empty" ? (
-        <Empty className={cn(PLOT, "border border-dashed")}>
+        <Empty className={cn(PLOT, "rounded-xl bg-muted")}>
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <Icon icon={ChartLineIcon} size="md" tone="inherit" />

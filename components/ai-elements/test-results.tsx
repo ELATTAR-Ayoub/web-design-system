@@ -51,7 +51,7 @@ export const TestResultsHeader = ({
 }: TestResultsHeaderProps) => (
   <div
     className={cn(
-      "flex items-center justify-between border-b px-4 py-3",
+      "flex items-center justify-between gap-3 px-2.5 py-2",
       className
     )}
     {...props}
@@ -134,7 +134,7 @@ export const TestResults = ({
   return (
     <TestResultsContext.Provider value={contextValue}>
       <div
-        className={cn("rounded-lg border bg-background", className)}
+        className={cn("flex flex-col gap-1.5 rounded-2xl bg-muted p-2", className)}
         {...props}
       >
         {children ??
@@ -169,13 +169,13 @@ export const TestResultsProgress = ({
     <div className={cn("space-y-2", className)} {...props}>
       {children ?? (
         <>
-          <div className="flex h-2 overflow-hidden rounded-full bg-muted">
+          <div className="flex h-2.5 overflow-hidden rounded-full bg-chart-track">
             <div
-              className="bg-success-ink transition-[width]"
+              className="anim-grow-x bg-success transition-[width] duration-slow ease-enter"
               style={{ width: `${passedPercent}%` }}
             />
             <div
-              className="bg-destructive-ink transition-[width]"
+              className="anim-grow-x bg-destructive transition-[width] duration-slow ease-enter"
               style={{ width: `${failedPercent}%` }}
             />
           </div>
@@ -183,7 +183,7 @@ export const TestResultsProgress = ({
             <span>
               {summary.passed}/{summary.total} tests passed
             </span>
-            <span>{passedPercent.toFixed(0)}%</span>
+            <span className="type-number-sm">{passedPercent.toFixed(0)}%</span>
           </div>
         </>
       )}
@@ -232,7 +232,8 @@ const STATUS_TEXT_CLASS: Record<TestStatus, string> = {
   failed: "text-destructive-ink",
   passed: "text-success-ink",
   running: "text-action-ink",
-  skipped: "text-warning-ink",
+  // Vendored change: a skipped test is not an alert — grey.
+  skipped: "text-muted-foreground",
 };
 
 const StatusIcon = ({
@@ -266,7 +267,7 @@ export const TestSuite = ({
 
   return (
     <TestSuiteContext.Provider value={contextValue}>
-      <Collapsible className={cn("rounded-lg border", className)} {...props}>
+      <Collapsible className={cn("rounded-xl bg-background", className)} {...props}>
         {children}
       </Collapsible>
     </TestSuiteContext.Provider>
@@ -285,13 +286,13 @@ export const TestSuiteName = ({
   return (
     <CollapsibleTrigger
       className={cn(
-        "group flex min-h-(--size-target-min) w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-muted/50",
+        "group flex min-h-(--size-target-min) w-full items-center gap-2 rounded-xl px-4 py-3 text-left transition-colors duration-fast ease-enter hover:bg-accent",
         className
       )}
       {...props}
     >
       <Icon
-        className="shrink-0 transition-transform group-data-[state=open]:rotate-90"
+        className="shrink-0 transition-transform duration-normal ease-enter group-data-[state=open]:rotate-90"
         icon={ChevronRightIcon}
         size="md"
         tone="muted"
@@ -343,8 +344,8 @@ export const TestSuiteContent = ({
   children,
   ...props
 }: TestSuiteContentProps) => (
-  <CollapsibleContent className={cn("border-t", className)} {...props}>
-    <div className="divide-y">{children}</div>
+  <CollapsibleContent className={cn("px-2 pb-2", className)} {...props}>
+    <div className="flex flex-col gap-0.5">{children}</div>
   </CollapsibleContent>
 );
 
@@ -434,7 +435,7 @@ export const Test = ({
 
   return (
     <TestContext.Provider value={contextValue}>
-      <div className={cn("type-small flex items-center gap-2 px-4 py-2", className)} {...props}>
+      <div className={cn("type-small flex items-center gap-2 rounded-md px-2.5 py-1.75", className)} {...props}>
         {children ?? (
           <>
             <TestStatus />
@@ -454,7 +455,7 @@ export const TestError = ({
   children,
   ...props
 }: TestErrorProps) => (
-  <div className={cn("mt-2 rounded-md bg-destructive/10 p-3", className)} {...props}>
+  <div className={cn("mt-2 rounded-lg bg-destructive/8 px-3.5 py-3", className)} {...props}>
     {children}
   </div>
 );
@@ -478,7 +479,7 @@ export const TestErrorStack = ({
   children,
   ...props
 }: TestErrorStackProps) => (
-  <pre className={cn("mt-2 overflow-auto type-code text-destructive-ink", className)} {...props}>
+  <pre className={cn("mt-2 overflow-auto rounded-lg bg-ink p-4 type-code text-ink-foreground", className)} {...props}>
     {children}
   </pre>
 );

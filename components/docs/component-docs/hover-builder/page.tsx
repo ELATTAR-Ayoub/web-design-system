@@ -6,7 +6,7 @@ import { meta } from "./meta";
 
 function HoverBuilderSpecimen() {
   return (
-    <div className="group flex w-full max-w-sm items-center justify-between rounded-xl border border-border bg-card p-5 transition-colors duration-fast hover:border-action/45">
+    <div className="group flex w-full max-w-sm items-center justify-between rounded-xl bg-muted p-5 transition-colors duration-fast ease-enter hover:bg-accent">
       <div>
         <p className="type-small text-foreground">Hover this row</p>
         <p className="type-small text-muted-foreground">The arrow reacts to the row, not to itself</p>
@@ -37,7 +37,7 @@ export const spec: ComponentDocSpec = {
         "hover: for a state on the element itself; group + group-hover: when a child has to react to a hover happening on an ancestor — the arrow above moves because the row is hovered, not because the arrow itself is.",
       appliedAs: "hover:* · group-hover:*",
       render: <HoverBuilderSpecimen />,
-      source: `<div className="group hover:border-action/45">
+      source: `<div className="group rounded-xl bg-muted hover:bg-accent">
   <p>Hover this row</p>
   <span className="transition-transform group-hover:translate-x-0.5">→</span>
 </div>`,
@@ -55,13 +55,13 @@ export const spec: ComponentDocSpec = {
         "Real call sites already in this codebase — no invented example.",
       language: "tsx",
       code: `// components/ds/kit.tsx — IndexCard
-<Link className="press group ..." href={href}>
+<Link className="group rounded-xl bg-muted p-5 hover:bg-accent ..." href={href}>
   <h3>{title}</h3>
-  <Icon className="group-hover:translate-x-0.5 group-hover:text-action-ink" ... />
+  <Icon className="group-hover:translate-x-0.75 ..." ... />
 </Link>
 
 // components/ui/button.tsx — outline variant
-"border-input bg-card text-foreground hover:bg-muted"`,
+"rounded-md border border-border bg-transparent text-foreground hover:bg-accent"`,
     },
     {
       kind: "disclosure",
@@ -76,7 +76,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 {
                   k: "hover:*",
-                  v: "Any utility, conditioned on :hover — hover:bg-muted, hover:border-action/45, hover:text-foreground. No JavaScript, no state.",
+                  v: "Any utility, conditioned on :hover — hover:bg-accent, hover:text-foreground, hover:-translate-y-px. No JavaScript, no state.",
                 },
                 {
                   k: "group / group-hover:*",

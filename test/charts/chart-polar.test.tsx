@@ -150,7 +150,7 @@ describe("ChartTooltipContent and ChartLegendContent, driven from real polar dat
   it("legend renders every real browser's label", async () => {
     stubMeasuredHost();
     // No `nameKey`: each row's `dataKey` is already the browser slug
-    // (`"chrome"`, `"safari"`, …), which is exactly how `BROWSER_CONFIG` keys
+    // (`"chrome"`, `"safari"`, `"other"`), which is exactly how `BROWSER_CONFIG` keys
     // its entries — the same resolution `PieSimple`'s and `RadialSimple`'s own
     // `ChartLegend` would hit for this dataset.
     const payload = BROWSERS.map((row) => ({
@@ -168,7 +168,8 @@ describe("ChartTooltipContent and ChartLegendContent, driven from real polar dat
       </ChartContainer>,
     );
 
-    for (const label of ["Chrome", "Safari", "Firefox", "Edge", "Other"]) {
+    // Three greys: the tail (Firefox, Edge and the rest) is merged into "Other".
+    for (const label of ["Chrome", "Safari", "Other"]) {
       expect(screen.getByText(label)).toBeInTheDocument();
     }
     expect(await axe(container)).toHaveNoViolations();

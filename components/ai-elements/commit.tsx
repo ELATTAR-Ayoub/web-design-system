@@ -24,7 +24,7 @@ export type CommitProps = ComponentProps<typeof Collapsible>;
 
 export const Commit = ({ className, children, ...props }: CommitProps) => (
   <Collapsible
-    className={cn("rounded-lg border bg-card", className)}
+    className={cn("rounded-2xl bg-muted", className)}
     {...props}
   >
     {children}
@@ -42,7 +42,7 @@ export const CommitHeader = ({
         {/* Vendored change: the header holds its own buttons (copy), so it cannot be a <button>; upstream left a bare div that the keyboard could not reach. */}
     <div
       className={cn(
-        "press group flex min-h-(--size-target-min) cursor-pointer items-center justify-between gap-4 p-3 text-left outline-none hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50",
+        "group flex min-h-(--size-target-min) cursor-pointer items-center justify-between gap-4 rounded-2xl px-4.5 py-3.5 text-left outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
       onKeyDown={(event) => {
@@ -85,7 +85,7 @@ export const CommitMessage = ({
   children,
   ...props
 }: CommitMessageProps) => (
-  <span className={cn("type-body", className)} {...props}>
+  <span className={cn("type-nav", className)} {...props}>
     {children}
   </span>
 );
@@ -291,7 +291,7 @@ export const CommitContent = ({
   children,
   ...props
 }: CommitContentProps) => (
-  <CollapsibleContent className={cn("border-t p-3", className)} {...props}>
+  <CollapsibleContent className={cn("px-2 pb-2", className)} {...props}>
     {children}
   </CollapsibleContent>
 );
@@ -303,7 +303,7 @@ export const CommitFiles = ({
   children,
   ...props
 }: CommitFilesProps) => (
-  <div className={cn("space-y-1", className)} {...props}>
+  <div className={cn("flex flex-col gap-0.5 rounded-xl bg-background p-2", className)} {...props}>
     {children}
   </div>
 );
@@ -317,7 +317,7 @@ export const CommitFile = ({
 }: CommitFileProps) => (
   <div
     className={cn(
-      "type-small flex items-center justify-between gap-2 rounded px-2 py-1 hover:bg-muted/50",
+      "type-small flex items-center justify-between gap-2 rounded-md px-2.5 py-1.75 transition-colors duration-fast ease-enter hover:bg-accent",
       className
     )}
     {...props}
@@ -342,7 +342,7 @@ const fileStatusStyles = {
   added: "text-success-ink",
   deleted: "text-destructive-ink",
   modified: "text-warning-ink",
-  renamed: "text-info-ink",
+  renamed: "text-muted-foreground",
 };
 
 const fileStatusLabels = {

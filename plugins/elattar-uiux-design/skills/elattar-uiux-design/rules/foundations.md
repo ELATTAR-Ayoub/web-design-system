@@ -44,11 +44,11 @@ Read at the Design pass (step 5) and the Review (step 8). Every screen and compo
 
 ## Colour
 
-**Rule.** Role tokens only. Colour is never the only signal. Glow is rationed. Money out is never red.
+**Rule.** Role tokens only. Grey first, colour for signal: green done or better, amber alert, red harm, nothing else gets a hue. One accent, `action`. Colour is never the only signal. Money out is never red.
 
 **Why.** [WCAG 2.2 SC 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html); the system's colour roles carry meaning, a hue does not.
 
-**System tool.** The semantic role tokens (action, value, success, warning, info, destructive) and their `-ink` text partners; icon plus label beside any colour-coded state.
+**System tool.** The semantic role tokens (the `action` accent; `success`, `warning`, `destructive`) and their `-ink` text partners; three chart greys and a track; icon plus label beside any colour-coded state.
 
 **Judge it.** `node <skill>/checks/run.mjs tokens` and `rules` (`colour`). Screenshot: "Is colour ever the only signal? Cover the colour: does the state still read?"
 

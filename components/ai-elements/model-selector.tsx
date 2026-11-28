@@ -46,7 +46,7 @@ export const ModelSelectorContent = ({
     aria-describedby={undefined}
     showCloseButton={showCloseButton}
     className={cn(
-      "outline! border-none! p-0 outline-border! outline-solid!",
+      "border-none! p-0 outline-none!",
       className
     )}
     {...props}
@@ -200,7 +200,7 @@ export const ModelSelectorLogo = ({
       {...props}
       aria-hidden="true"
       className={cn(
-        "type-label inline-grid size-5 shrink-0 place-items-center rounded-full bg-secondary text-foreground inset-ring inset-ring-border",
+        "type-label inline-grid size-5 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground",
         className
       )}
       data-provider={provider}

@@ -82,7 +82,7 @@ export function FileTreeExamples() {
           <FileTreeFile name="notes.md" path="docs/notes.md">
             <span className="size-4 shrink-0" />
             <FileTreeIcon>
-              <Icon icon={FileIcon} size="sm" tone="info" />
+              <Icon icon={FileIcon} size="sm" tone="muted" />
             </FileTreeIcon>
             <FileTreeName>notes.md</FileTreeName>
             <FileTreeActions>

@@ -1,26 +1,18 @@
 /**
- * `surface` — the MACHINE elevation ladder: a family of `--shadow-*` tokens
- * in `styles/tokens.css` (pressed / btn / btn-primary / btn-value / btn-down
- * / chip / key / key-down), each generating a `shadow-*` Tailwind utility.
- * `components/docs/component-docs/surface/page.tsx` is explicit that this is
- * not a component but a token ladder every base control (Input, Select,
- * Slider, Switch, Checkbox, Radio, Button) is built from, and that depth
- * alone must never be the only signal a control is interactive or changed
- * state.
+ * `surface` — the reading system's depth: two shadows and only two.
  *
- * What this test protects against: a rename or removal of any `--shadow-*`
- * token in `tokens.css` silently breaking every control built on it, with
- * nothing in the unit layer to notice — these tokens have no importer to
- * type-check against, only a Tailwind class name that either resolves or
- * silently does nothing. This test renders the same four-panel specimen the
- * page documents (pressed / btn / btn-primary / a chip pairing
- * ``), asserts each `shadow-*` class lands on its host, and
- * confirms the token each utility reads still exists in `tokens.css`.
+ * `shadow-sm` lifts a thumb or a node off its fill; `shadow-lg` floats a
+ * popover, a tooltip, a menu, a dialog or an ink figure. Groups are made with
+ * space and fill — `bg-muted`, and `bg-background` on `bg-muted` — so most
+ * surfaces carry no shadow and no border at all. The old machine ladder
+ * (e1–e4, key, pressed, btn, chip, rim, wall, glow) is removed.
  *
- * NOT covered here: jsdom has no layout or paint, so the actual offsets, blur
- * radii, and per-theme ink swap (the whole point of the page's Effect
- * section — "only the ink changes per theme") cannot be measured — that
- * visual evidence needs a real-browser e2e spec.
+ * What this test protects against: a third shadow creeping back into
+ * `tokens.css`, the two utilities losing the per-theme `--elevation-*` values
+ * they read, and a documented specimen drifting off the two names.
+ *
+ * NOT covered here: jsdom has no paint, so the actual offsets and the dark
+ * theme's heavier alpha cannot be measured — that needs a real-browser spec.
  *
  * @covers surface
  */
@@ -32,60 +24,50 @@ import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import { axe } from "vitest-axe";
 
-const TOKENS_CSS = readFileSync(join(process.cwd(), "styles/tokens.css"), "utf8");
-
-const SHADOW_TOKENS = [
-  "--",
-  "--",
-  "--",
-  "--",
-  "--",
-  "--",
-  "--",
-  "--",
-] as const;
+const TOKENS_CSS = readFileSync(join(process.cwd(), "styles/tokens.css"), "utf8").replace(
+  /\/\*[\s\S]*?\*\//g,
+  "",
+);
 
 function SurfaceHost() {
   return (
-    <>
-      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-input bg-card">
-        <span className="type-label text-muted-foreground">pressed</span>
+    <div className="flex flex-col gap-4 rounded-xl bg-muted p-5">
+      <div className="inline-flex gap-0.5 rounded-full bg-muted p-0.75">
+        <span className="h-7 rounded-full bg-background px-3 type-nav shadow-sm">thumb</span>
       </div>
-      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-input bg-card">
-        <span className="type-label text-muted-foreground">btn</span>
+      <div className="rounded-xl bg-popover p-2 shadow-lg">
+        <span className="type-small text-muted-foreground">popover</span>
       </div>
-      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-transparent bg-primary">
-        <span className="type-label text-primary-foreground">btn-primary</span>
+      <div className="rounded-lg bg-background p-4">
+        <span className="type-small">tile on fill</span>
       </div>
-      <div className="ramp-chip flex h-16 w-28 items-center justify-center rounded-full bg-action/12">
-        <span className="type-label text-action-ink">chip</span>
-      </div>
-    </>
+    </div>
   );
 }
 
 describe("surface", () => {
-  it.each(SHADOW_TOKENS)("the %s token is still defined in tokens.css", (token) => {
-    expect(TOKENS_CSS).toMatch(new RegExp(`${token.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&")}:`));
+  it("declares exactly two shadow utilities, each reading an elevation token", () => {
+    const keys = [...TOKENS_CSS.matchAll(/(?:^|[;{\s])(--shadow-[a-z0-9-]+)\s*:/g)].map((m) => m[1]);
+    expect(keys.sort()).toEqual(["--shadow-lg", "--shadow-sm"]);
+    expect(TOKENS_CSS).toMatch(/--shadow-sm:\s*var\(--elevation-sm\)/);
+    expect(TOKENS_CSS).toMatch(/--shadow-lg:\s*var\(--elevation-lg\)/);
   });
 
-  it("each documented shadow class lands on its host", () => {
-    const { container } = render(<SurfaceHost />);
-    expect(container.querySelector(".")).toBeInTheDocument();
-    expect(container.querySelector(".")).toBeInTheDocument();
-    expect(container.querySelector(".")).toBeInTheDocument();
-    expect(container.querySelector(".")).toBeInTheDocument();
+  it("gives both elevations a value in the light and the dark theme", () => {
+    for (const token of ["--elevation-sm", "--elevation-lg"]) {
+      const count = (TOKENS_CSS.match(new RegExp(`${token}\\s*:`, "g")) ?? []).length;
+      expect(count, `${token} declarations`).toBe(2);
+    }
   });
 
-  it("labels the physical read of each panel, so depth is never the only signal", () => {
-    const { getByText } = render(<SurfaceHost />);
-    expect(getByText("pressed")).toBeInTheDocument();
-    expect(getByText("btn")).toBeInTheDocument();
-    expect(getByText("btn-primary")).toBeInTheDocument();
-    expect(getByText("chip")).toBeInTheDocument();
+  it("each documented shadow class lands on its host, and the tile carries none", () => {
+    const { container, getByText } = render(<SurfaceHost />);
+    expect(container.querySelector(".shadow-sm")).toBeInTheDocument();
+    expect(container.querySelector(".shadow-lg")).toBeInTheDocument();
+    expect(getByText("tile on fill").parentElement?.className).not.toMatch(/shadow|border/);
   });
 
-  it("axe: no violations across all four panels", async () => {
+  it("axe: no violations", async () => {
     const { container } = render(<SurfaceHost />);
     expect(await axe(container)).toHaveNoViolations();
   });

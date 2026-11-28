@@ -54,7 +54,12 @@ export const TYPING = {
   SWAY_GAIN: 0.8,
 } as const;
 
-export const GLOW = { BASE_PX: 6, PER_ENERGY_PX: 10, PER_FLARE_PX: 6 } as const;
+// A keystroke flares the field for a moment: the sparks brighten and grow a
+// little. There is no glow — a spark is a flat grey dot.
+export const FLARE = { ENERGY: 0.5 } as const;
+
+// Sparks are graphics, not text: muted grey at low opacity.
+const SPARK_OPACITY = 0.6;
 
 const MAX_FRAME_S = 0.05;
 const MAX_DPR = 2;
@@ -113,7 +118,7 @@ export function drawSpark(
     Math.max(0, spark.y / SPARK.EDGE_FADE_PX),
     Math.max(0, (height - spark.y) / SPARK.EDGE_FADE_PX),
   );
-  const fade = Math.sin(age * Math.PI) * (0.9 + energy * TYPING.ALPHA_GAIN) * twinkle;
+  const fade = Math.sin(age * Math.PI) * (0.9 + energy * TYPING.ALPHA_GAIN) * twinkle * SPARK_OPACITY;
   const drift =
     Math.sin((nowMs / SPARK.SWAY_MS) * (1 + energy * TYPING.SWAY_GAIN) + spark.phase) * spark.sway;
   ctx.globalAlpha = Math.min(1, fade) * edge;
@@ -193,10 +198,10 @@ export function SparkField({
 
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = color;
-      ctx.shadowColor = color;
-      ctx.shadowBlur = GLOW.BASE_PX + energy * GLOW.PER_ENERGY_PX + flare * GLOW.PER_FLARE_PX;
+      ctx.shadowBlur = 0;
+      const lit = energy + flare * FLARE.ENERGY;
       for (let i = sparks.length - 1; i >= 0; i -= 1) {
-        if (stepSpark(sparks[i], dt, speed, width, height)) drawSpark(ctx, sparks[i], now, energy, height);
+        if (stepSpark(sparks[i], dt, speed, width, height)) drawSpark(ctx, sparks[i], now, lit, height);
         else sparks.splice(i, 1);
       }
       frame = requestAnimationFrame(loop);
@@ -221,7 +226,7 @@ export function SparkField({
         aria-hidden
         data-slot="spark-tint"
         className={cn(
-          "bg-agent/15 pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0 transition-opacity duration-slow",
+          "bg-muted pointer-events-none absolute inset-0 -z-10 rounded-[inherit] opacity-0 transition-opacity duration-slow",
           active && "opacity-100",
           className,
         )}
@@ -231,7 +236,7 @@ export function SparkField({
         aria-hidden
         data-slot="spark-field"
         data-active={active ? "" : undefined}
-        className="text-agent pointer-events-none absolute inset-0 -z-10 size-full rounded-[inherit]"
+        className="text-muted-foreground pointer-events-none absolute inset-0 -z-10 size-full rounded-[inherit]"
       />
     </>
   );

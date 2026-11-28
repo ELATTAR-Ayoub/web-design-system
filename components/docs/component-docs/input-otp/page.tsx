@@ -20,7 +20,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Six digits, grouped three and three, using the shared numerical mono foundation for the printed characters. Type the code below and it actually verifies on the sixth digit.",
+        "Six digits, grouped three and three, printed in Geist with tabular figures. Type the code below and it actually verifies on the sixth digit.",
       label: "Verify email",
       render: <VerifyCodeSpecimen />,
       source: `"use client";

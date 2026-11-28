@@ -90,10 +90,9 @@ const COMPONENT_CSS_FILES = [join(ROOT, "components", "docs", "docs-motion.css")
  * forgive the two real bugs above.
  */
 const RUNTIME_DECLARED = new Set([
-  // The `geist` package writes this onto <html> as the font loads. Inter is
-  // NOT here: it is an `@font-face` in styles/tokens.css, so the stylesheet a
-  // consumer installs carries its own sans face.
-  "--font-geist-mono",
+  // No font variable is here: Geist and Geist Serif are `@font-face` rules in
+  // styles/tokens.css, so the stylesheet a consumer installs carries its own
+  // faces, and no font loader writes a variable onto <html> at runtime.
   // Tailwind's own internals and theme helpers.
   "--spacing",
   "--radius",
@@ -252,10 +251,10 @@ const NON_COLOUR_KEYWORDS = new Set([
   // from-/via-/to- gradient positions
   "0%", "50%", "100%",
   // our own type scale — text-<size> is a font size, not a colour. One key per
-  // role in the nineteen-role contract, plus Tailwind's own steps.
-  "display", "h1", "h2", "h3", "h4", "h5", "lead", "body", "small", "nav", "badge", "cta",
-  "code", "identifier", "number-sm", "number-base", "number-md", "number-lg",
-  "number-xl",
+  // role in the reading system's type contract, plus Tailwind's own steps.
+  "title", "display", "h1", "h2", "h3", "h4", "h5", "lead", "body", "small", "nav", "cta",
+  "xsmall", "label", "code", "identifier", "number-sm", "number-base", "number-md",
+  "number-lg", "number-xl",
   "xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl",
   // CSS values that appear as bare strings in style objects, e.g.
   // `{ boxSizing: "border-box" }` — a value, not a class.
@@ -482,6 +481,11 @@ for (const { rel, text } of sources) {
         if (colourNames.has(name) || NON_COLOUR_KEYWORDS.has(name)) continue;
         // Width and size utilities share these prefixes: border-2, ring-3.
         if (/^\d/.test(name) || /^[trblxyse]$/.test(name)) continue;
+        // `outline-offset-2`, `ring-offset-2`, `border-spacing-0` and
+        // `ring-inset` are geometry, not colour: the reading system keeps the
+        // focus ring as an offset outline and draws its one hairline as an
+        // inset ring, so these are on every control.
+        if (/^(?:offset|spacing)-/.test(name) || name === "inset") continue;
         if (/^\[|^\(/.test(name)) continue;
         findings.push({
           file: rel,

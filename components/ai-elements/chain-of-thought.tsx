@@ -82,7 +82,7 @@ export const ChainOfThoughtHeader = memo(
         <CollapsibleTrigger
           className={cn(
             // Vendored change: a line of small text is a ~20px target; `after:` restores 44px without moving the layout.
-            "relative after:absolute after:inset-x-0 after:-inset-y-3 flex w-full items-center gap-2 type-small text-muted-foreground transition-colors hover:text-foreground",
+            "relative after:absolute after:inset-x-0 after:-inset-y-3 flex w-full items-center gap-2 type-small text-muted-foreground transition-colors duration-fast ease-enter hover:text-foreground",
             className
           )}
           {...props}
@@ -93,7 +93,7 @@ export const ChainOfThoughtHeader = memo(
           </span>
           <SystemIcon
             className={cn(
-              "transition-transform",
+              "transition-transform duration-normal ease-enter",
               isOpen ? "rotate-180" : "rotate-0"
             )}
             icon={ChevronDownIcon}
@@ -115,7 +115,7 @@ export type ChainOfThoughtStepProps = ComponentProps<"div"> & {
 const stepStatusStyles = {
   active: "text-foreground",
   complete: "text-muted-foreground",
-  pending: "text-muted-foreground/50",
+  pending: "text-muted-foreground",
 };
 
 // Vendored change: the tw-animate fade/slide-in entrance classes are replaced with the system's shared arrival animation, anim-enter.
@@ -139,7 +139,7 @@ export const ChainOfThoughtStep = memo(
     >
       <div className="relative mt-0.5">
         <SystemIcon icon={StepIcon} tone="inherit" />
-        <div className="absolute top-7 bottom-0 left-1/2 -mx-px w-px bg-border" />
+        <div className="absolute top-7 bottom-0 left-1/2 -ml-px w-0.5 rounded-full bg-subtle-foreground/40" />
       </div>
       <div className="flex-1 space-y-2 overflow-hidden">
         <div>{label}</div>
@@ -186,7 +186,7 @@ export const ChainOfThoughtContent = memo(
       <Collapsible open={isOpen}>
         {/* Vendored change: dropped the hand-rolled tw-animate enter/exit classes — CollapsibleContent already plays anim-expand/anim-collapse off the measured Radix height. */}
         <CollapsibleContent
-          className={cn("mt-2 space-y-3 text-popover-foreground outline-none", className)}
+          className={cn("mt-2 space-y-3 text-foreground outline-none", className)}
           {...props}
         >
           {children}
@@ -204,7 +204,7 @@ export const ChainOfThoughtImage = memo(
   ({ className, children, caption, ...props }: ChainOfThoughtImageProps) => (
     <div className={cn("mt-2 space-y-2", className)} {...props}>
       {/* Vendored change: the original 22rem cap was an arbitrary bracket value; max-h-88 is the same 22rem expressed on the spacing scale. */}
-      <div className="relative flex max-h-88 items-center justify-center overflow-hidden rounded-lg bg-muted p-3">
+      <div className="relative flex max-h-88 items-center justify-center overflow-hidden rounded-xl bg-muted p-3">
         {children}
       </div>
       {caption && <p className="type-small text-muted-foreground">{caption}</p>}

@@ -24,7 +24,7 @@ export function PartStage({
       <Sidebar
         collapsible="none"
         className={cn(
-          "rounded-lg border border-sidebar-border",
+          "overflow-hidden rounded-xl",
           className,
         )}
       >
@@ -60,7 +60,7 @@ export function ShellStage({
   return (
     <div
       className={cn(
-        "relative isolate h-96 transform-gpu overflow-hidden rounded-lg border border-border",
+        "relative isolate h-96 transform-gpu overflow-hidden rounded-xl bg-muted",
         "[&_[data-slot=sidebar-container]]:h-full",
         className,
       )}

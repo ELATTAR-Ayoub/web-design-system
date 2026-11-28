@@ -53,7 +53,7 @@ const CLASS_RULES = {
     [/(?<![\w-])font-\[[^\]]*\]/g, "arbitrary font — use a .type-* role"],
     [/(?<![\w-])tracking-[\w[\]().-]+/g, "letter-spacing — the .type-* role carries the tracking"],
     [/(?<![\w-])leading-[\w[\]().-]+/g, "line-height — the .type-* role carries the leading"],
-    [/(?<![\w-:])(?:uppercase|lowercase|capitalize)(?![\w-])/g, "text-transform — not part of any .type-* role"],
+    [/(?<![\w-:])(?:uppercase|lowercase|capitalize)(?![\w-])/g, "text-transform — case belongs to the role: .type-label is the one uppercase role; use it instead of the class"],
   ],
   colour: [
     [/(?<![\w-])(?:bg|text|border|ring|from|via|to|fill|stroke|shadow|outline|decoration|divide|accent|caret|placeholder|inset-ring)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}(?:\/\d+)?(?![\w-])/g, "Tailwind stock palette — use a semantic colour token"],
@@ -61,9 +61,9 @@ const CLASS_RULES = {
     [/(?<![\w-])(?:bg|text|border|ring|from|via|to|fill|stroke|shadow|outline|decoration|divide|accent|caret|placeholder)-\[(?![^\]]*var\(--)[^\]]*(?:#|rgba?\(|hsla?\(|oklch\(|oklab\(|color-mix\()[^\]]*\]/g, "arbitrary colour — use a semantic colour token"],
   ],
   motion: [
-    [/(?<![\w-])duration-(?:\d+|\[[^\]]*\])(?![\w-])/g, "stock/arbitrary duration — use duration-fast|normal|slow|… from motion.css"],
+    [/(?<![\w-])duration-(?:\d+|\[[^\]]*\])(?![\w-])/g, "stock/arbitrary duration — use duration-fast|normal|slow|display from motion.css"],
     [/(?<![\w-])delay-(?:\d+|\[[^\]]*\])(?![\w-])/g, "stock/arbitrary delay — use a motion token"],
-    [/(?<![\w-])ease-(?:linear|in|out|in-out|\[[^\]]*\])(?![\w-])/g, "stock/arbitrary easing — use ease-enter|exit|move|standard|… from motion.css"],
+    [/(?<![\w-])ease-(?:linear|in|out|in-out|\[[^\]]*\])(?![\w-])/g, "stock/arbitrary easing — use ease-enter (arrive, change) or ease-move (travel) from motion.css"],
     [/(?<![\w-])animate-(?:spin|ping|pulse|bounce|\[[^\]]*\])(?![\w-])/g, "stock animation — use an anim-* utility from motion.css"],
   ],
 };

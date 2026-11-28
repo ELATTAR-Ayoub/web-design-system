@@ -440,7 +440,7 @@ function LineDefault() {
                 },
                 {
                   k: "fillOpacity",
-                  v: "Opacity is not one of the five token families, so a fade is written plainly. The colour underneath it is still the token.",
+                  v: "Opacity is not one of the token families, so a fade is written plainly. The colour underneath it is still the token.",
                 },
                 {
                   k: "Gradient",

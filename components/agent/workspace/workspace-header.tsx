@@ -54,7 +54,7 @@ export function WorkspaceHeader({
   return (
     <header
       data-slot="workspace-header"
-      className={cn("flex items-center gap-3 border-b border-border px-4 py-3", className)}
+      className={cn("flex items-center gap-3 px-4 py-3", className)}
     >
       {leading}
 

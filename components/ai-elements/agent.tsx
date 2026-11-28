@@ -20,7 +20,7 @@ export type AgentProps = ComponentProps<"div">;
 
 export const Agent = memo(({ className, ...props }: AgentProps) => (
   <div
-    className={cn("not-prose w-full rounded-md border", className)}
+    className={cn("not-prose w-full rounded-2xl bg-muted", className)}
     {...props}
   />
 ));
@@ -34,7 +34,7 @@ export const AgentHeader = memo(
   ({ className, name, model, ...props }: AgentHeaderProps) => (
     <div
       className={cn(
-        "flex w-full items-center justify-between gap-4 p-3",
+        "flex w-full items-center justify-between gap-4 px-4.5 py-3.5",
         className
       )}
       {...props}
@@ -56,7 +56,7 @@ export type AgentContentProps = ComponentProps<"div">;
 
 export const AgentContent = memo(
   ({ className, ...props }: AgentContentProps) => (
-    <div className={cn("space-y-4 p-4 pt-0", className)} {...props} />
+    <div className={cn("flex flex-col gap-5 px-4.5 pb-4.5", className)} {...props} />
   )
 );
 
@@ -66,9 +66,9 @@ export type AgentInstructionsProps = ComponentProps<"div"> & {
 
 export const AgentInstructions = memo(
   ({ className, children, ...props }: AgentInstructionsProps) => (
-    <div className={cn("space-y-2", className)} {...props}>
-      <span className="type-nav text-muted-foreground">Instructions</span>
-      <div className="type-body rounded-md bg-muted/50 p-3 text-muted-foreground">
+    <div className={cn("flex flex-col gap-2", className)} {...props}>
+      <span className="type-label text-muted-foreground">Instructions</span>
+      <div className="type-body rounded-lg bg-background px-4 py-3.5 text-muted-foreground">
         <p>{children}</p>
       </div>
     </div>
@@ -78,9 +78,9 @@ export const AgentInstructions = memo(
 export type AgentToolsProps = ComponentProps<typeof Accordion>;
 
 export const AgentTools = memo(({ className, ...props }: AgentToolsProps) => (
-  <div className={cn("space-y-2", className)}>
-    <span className="type-nav text-muted-foreground">Tools</span>
-    <Accordion className="rounded-md border" {...props} />
+  <div className={cn("flex flex-col gap-2", className)}>
+    <span className="type-label text-muted-foreground">Tools</span>
+    <Accordion className="gap-1.5" {...props} />
   </div>
 ));
 
@@ -97,17 +97,15 @@ export const AgentTool = memo(
 
     return (
       <AccordionItem
-        className={cn("border-b last:border-b-0", className)}
+        className={cn("rounded-lg border-0 bg-background", className)}
         value={value}
         {...props}
       >
-        <AccordionTrigger className="type-body min-h-(--size-target-min) px-3 py-2 hover:no-underline">
+        <AccordionTrigger className="type-nav min-h-(--size-target-min) px-4 py-3 hover:no-underline">
           {tool.description ?? "No description"}
         </AccordionTrigger>
-        <AccordionContent className="px-3 pb-3">
-          <div className="rounded-md bg-muted/50">
-            <CodeBlock code={JSON.stringify(schema, null, 2)} language="json" />
-          </div>
+        <AccordionContent className="px-2 pb-2">
+          <CodeBlock code={JSON.stringify(schema, null, 2)} language="json" />
         </AccordionContent>
       </AccordionItem>
     );
@@ -120,11 +118,9 @@ export type AgentOutputProps = ComponentProps<"div"> & {
 
 export const AgentOutput = memo(
   ({ className, schema, ...props }: AgentOutputProps) => (
-    <div className={cn("space-y-2", className)} {...props}>
-      <span className="type-nav text-muted-foreground">Output Schema</span>
-      <div className="rounded-md bg-muted/50">
-        <CodeBlock code={schema} language="typescript" />
-      </div>
+    <div className={cn("flex flex-col gap-2", className)} {...props}>
+      <span className="type-label text-muted-foreground">Output Schema</span>
+      <CodeBlock code={schema} language="typescript" />
     </div>
   )
 );

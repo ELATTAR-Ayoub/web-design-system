@@ -29,77 +29,86 @@ import {
   PIE_MONTHS_MOBILE,
   PLOT,
 } from "./data";
+import { ChartFigure } from "./source";
 
 export function PieSimple() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
-      <PieChart accessibilityLayer>
-        <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
-        <Pie data={BROWSERS} dataKey="visitors" nameKey="browser" {...motion} />
-      </PieChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
+        <PieChart accessibilityLayer>
+          <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
+          <Pie data={BROWSERS} dataKey="visitors" nameKey="browser" {...motion} />
+        </PieChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function PieSeparatorNone() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
-      <PieChart accessibilityLayer>
-        <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
-        {/* `stroke="0"` is the registry's own value, kept verbatim — it is not a
-            colour (the wedge separator is a stroke WIDTH here, not a hue) and
-            there is nothing in it for a token to own. */}
-        <Pie data={BROWSERS} dataKey="visitors" nameKey="browser" stroke="0" {...motion} />
-      </PieChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
+        <PieChart accessibilityLayer>
+          <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
+          {/* `stroke="0"` is the registry's own value, kept verbatim — it is not a
+              colour (the wedge separator is a stroke WIDTH here, not a hue) and
+              there is nothing in it for a token to own. */}
+          <Pie data={BROWSERS} dataKey="visitors" nameKey="browser" stroke="0" {...motion} />
+        </PieChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function PieLabel() {
   const motion = useChartMotion();
   return (
-    <ChartContainer
-      config={BROWSER_CONFIG}
-      className={cn(PLOT, "[&_.recharts-pie-label-text]:fill-foreground")}
-    >
-      <PieChart accessibilityLayer>
-        <ChartTooltip content={<ChartTooltipContent hideLabel />} {...motion} />
-        <Pie data={BROWSERS} dataKey="visitors" label nameKey="browser" {...motion} />
-      </PieChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer
+        config={BROWSER_CONFIG}
+        className={cn(PLOT, "[&_.recharts-pie-label-text]:fill-foreground")}
+      >
+        <PieChart accessibilityLayer>
+          <ChartTooltip content={<ChartTooltipContent hideLabel />} {...motion} />
+          <Pie data={BROWSERS} dataKey="visitors" label nameKey="browser" {...motion} />
+        </PieChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function PieLabelCustom() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
-      <PieChart accessibilityLayer>
-        <ChartTooltip content={<ChartTooltipContent nameKey="visitors" hideLabel />} {...motion} />
-        <Pie
-          data={BROWSERS}
-          dataKey="visitors"
-          labelLine={false}
-          label={({ payload, ...props }) => (
-            <text
-              cx={props.cx}
-              cy={props.cy}
-              x={props.x}
-              y={props.y}
-              textAnchor={props.textAnchor}
-              dominantBaseline={props.dominantBaseline}
-              fill="var(--color-foreground)"
-            >
-              {payload.visitors}
-            </text>
-          )}
-          nameKey="browser"
-          {...motion}
-        />
-      </PieChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
+        <PieChart accessibilityLayer>
+          <ChartTooltip content={<ChartTooltipContent nameKey="visitors" hideLabel />} {...motion} />
+          <Pie
+            data={BROWSERS}
+            dataKey="visitors"
+            labelLine={false}
+            label={({ payload, ...props }) => (
+              <text
+                cx={props.cx}
+                cy={props.cy}
+                x={props.x}
+                y={props.y}
+                textAnchor={props.textAnchor}
+                dominantBaseline={props.dominantBaseline}
+                fill="var(--color-foreground)"
+              >
+                {payload.visitors}
+              </text>
+            )}
+            nameKey="browser"
+            {...motion}
+          />
+        </PieChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
@@ -144,77 +153,84 @@ function PieLabelListArcLabel({ viewBox, value }: { viewBox?: unknown; value?: u
 export function PieLabelList() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
-      <PieChart accessibilityLayer>
-        <ChartTooltip content={<ChartTooltipContent nameKey="visitors" hideLabel />} {...motion} />
-        <Pie data={BROWSERS} dataKey="visitors" {...motion}>
-          <LabelList dataKey="browser" content={PieLabelListArcLabel} />
-        </Pie>
-      </PieChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
+        <PieChart accessibilityLayer>
+          <ChartTooltip content={<ChartTooltipContent nameKey="visitors" hideLabel />} {...motion} />
+          <Pie data={BROWSERS} dataKey="visitors" {...motion}>
+            <LabelList dataKey="browser" content={PieLabelListArcLabel} />
+          </Pie>
+        </PieChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function PieLegend() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
-      <PieChart accessibilityLayer>
-        <Pie data={BROWSERS} dataKey="visitors" {...motion} />
-        <ChartLegend
-          content={<ChartLegendContent nameKey="browser" />}
-          className="-translate-y-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
-        />
-      </PieChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
+        <PieChart accessibilityLayer>
+          <Pie data={BROWSERS} dataKey="visitors" {...motion} />
+          <ChartLegend
+            content={<ChartLegendContent nameKey="browser" />}
+            className="-translate-y-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
+          />
+        </PieChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function PieDonut() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
-      <PieChart accessibilityLayer>
-        <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
-        <Pie data={BROWSERS} dataKey="visitors" nameKey="browser" innerRadius={60} {...motion} />
-      </PieChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
+        <PieChart accessibilityLayer>
+          <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
+          <Pie data={BROWSERS} dataKey="visitors" nameKey="browser" innerRadius={60} {...motion} />
+        </PieChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function PieDonutActive() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
-      <PieChart accessibilityLayer>
-        <ChartTooltip
-          cursor={false}
-          defaultIndex={0}
-          content={<ChartTooltipContent hideLabel />}
-          {...motion}
-        />
-        <Pie
-          data={BROWSERS}
-          dataKey="visitors"
-          nameKey="browser"
-          innerRadius={60}
-          strokeWidth={5}
-          activeShape={({ outerRadius = 0, ...props }: PieSectorDataItem) => (
-            <Sector {...props} outerRadius={outerRadius + 10} />
-          )}
-          {...motion}
-        />
-      </PieChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
+        <PieChart accessibilityLayer>
+          <ChartTooltip
+            cursor={false}
+            defaultIndex={0}
+            content={<ChartTooltipContent hideLabel />}
+            {...motion}
+          />
+          <Pie
+            data={BROWSERS}
+            dataKey="visitors"
+            nameKey="browser"
+            innerRadius={60}
+            strokeWidth={5}
+            activeShape={({ outerRadius = 0, ...props }: PieSectorDataItem) => (
+              <Sector {...props} outerRadius={outerRadius + 10} />
+            )}
+            {...motion}
+          />
+        </PieChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
+// Three greys: Firefox (287), Edge (173) and the rest (190) merge into "Other".
 const PIE_DONUT_TEXT_DATA = [
   { browser: "chrome", visitors: 275, fill: "var(--color-chart-1)" },
   { browser: "safari", visitors: 200, fill: "var(--color-chart-2)" },
-  { browser: "firefox", visitors: 287, fill: "var(--color-chart-3)" },
-  { browser: "edge", visitors: 173, fill: "var(--color-chart-4)" },
-  { browser: "other", visitors: 190, fill: "var(--color-chart-5)" },
+  { browser: "other", visitors: 650, fill: "var(--color-chart-3)" },
 ];
 
 export function PieDonutText() {
@@ -225,94 +241,89 @@ export function PieDonutText() {
   );
 
   return (
-    <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
-      <PieChart accessibilityLayer>
-        <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
-        <Pie
-          data={PIE_DONUT_TEXT_DATA}
-          dataKey="visitors"
-          nameKey="browser"
-          innerRadius={60}
-          strokeWidth={5}
-          {...motion}
-        >
-          {/* Centred donut text, on the panel background rather than on any
-              wedge fill — the same slot `radial.tsx`'s `RadialText` already
-              proved clears AA in both themes, `type-number-xl` replacing the
-              registry's `text-3xl font-bold` (the weight already lives in
-              the class, per `check:tokens`'s `composed-typography` rule). */}
-          <Label
-            content={({ viewBox }) => {
-              if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                return (
-                  <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
-                    <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground type-number-xl">
-                      {totalVisitors.toLocaleString()}
-                    </tspan>
-                    <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} className="fill-muted-foreground">
-                      Visitors
-                    </tspan>
-                  </text>
-                );
-              }
-            }}
-          />
-        </Pie>
-      </PieChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={BROWSER_CONFIG} className={PLOT}>
+        <PieChart accessibilityLayer>
+          <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} {...motion} />
+          <Pie
+            data={PIE_DONUT_TEXT_DATA}
+            dataKey="visitors"
+            nameKey="browser"
+            innerRadius={60}
+            strokeWidth={5}
+            {...motion}
+          >
+            {/* Centred donut text, on the panel background rather than on any
+                wedge fill — the same slot `radial.tsx`'s `RadialText` already
+                proved clears AA in both themes, `type-number-xl` replacing the
+                registry's `text-3xl font-bold` (the weight already lives in
+                the class, per `check:tokens`'s `composed-typography` rule). */}
+            <Label
+              content={({ viewBox }) => {
+                if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                  return (
+                    <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+                      <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground type-number-xl">
+                        {totalVisitors.toLocaleString()}
+                      </tspan>
+                      <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} className="fill-muted-foreground">
+                        Visitors
+                      </tspan>
+                    </text>
+                  );
+                }
+              }}
+            />
+          </Pie>
+        </PieChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
 export function PieStacked() {
   const motion = useChartMotion();
   return (
-    <ChartContainer config={PIE_MONTHS_CONFIG} className={PLOT}>
-      <PieChart accessibilityLayer>
-        <ChartTooltip
-          content={
-            <ChartTooltipContent
-              labelKey="visitors"
-              nameKey="month"
-              indicator="line"
-              labelFormatter={(_, payload) =>
-                PIE_MONTHS_CONFIG[
-                  payload?.[0].dataKey as keyof typeof PIE_MONTHS_CONFIG
-                ].label
-              }
-            />
-          }
-          {...motion}
-        />
-        <Pie data={PIE_MONTHS_DESKTOP} dataKey="desktop" outerRadius={60} {...motion} />
-        <Pie
-          data={PIE_MONTHS_MOBILE}
-          dataKey="mobile"
-          innerRadius={70}
-          outerRadius={90}
-          {...motion}
-        />
-      </PieChart>
-    </ChartContainer>
+    <ChartFigure>
+      <ChartContainer config={PIE_MONTHS_CONFIG} className={PLOT}>
+        <PieChart accessibilityLayer>
+          <ChartTooltip
+            content={
+              <ChartTooltipContent
+                labelKey="visitors"
+                nameKey="month"
+                indicator="line"
+                labelFormatter={(_, payload) =>
+                  PIE_MONTHS_CONFIG[
+                    payload?.[0].dataKey as keyof typeof PIE_MONTHS_CONFIG
+                  ].label
+                }
+              />
+            }
+            {...motion}
+          />
+          <Pie data={PIE_MONTHS_DESKTOP} dataKey="desktop" outerRadius={60} {...motion} />
+          <Pie
+            data={PIE_MONTHS_MOBILE}
+            dataKey="mobile"
+            innerRadius={70}
+            outerRadius={90}
+            {...motion}
+          />
+        </PieChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }
 
-type PieInteractiveMonth = "january" | "february" | "march" | "april" | "may";
+type PieInteractiveMonth = "january" | "february" | "march";
 
-const PIE_INTERACTIVE_MONTHS: PieInteractiveMonth[] = [
-  "january",
-  "february",
-  "march",
-  "april",
-  "may",
-];
+const PIE_INTERACTIVE_MONTHS: PieInteractiveMonth[] = ["january", "february", "march"];
 
-const PIE_INTERACTIVE_SWATCH: Record<PieInteractiveMonth, string> = {
-  january: "var(--color-chart-1)",
-  february: "var(--color-chart-2)",
-  march: "var(--color-chart-3)",
-  april: "var(--color-chart-4)",
-  may: "var(--color-chart-5)",
-};
+// One highlighted series against the rest: the chosen month in chart-1, the
+// others in chart-3.
+const pieInteractiveFill = (month: string, active: PieInteractiveMonth) =>
+  month === active ? "var(--color-chart-1)" : "var(--color-chart-3)";
 
 const PieInteractiveContext = createContext<PieInteractiveMonth>("january");
 
@@ -332,11 +343,6 @@ export function PieInteractiveControls({ children }: { children: React.ReactNode
           <SelectContent align="end">
             {PIE_INTERACTIVE_MONTHS.map((key) => (
               <SelectItem key={key} value={key}>
-                <span
-                  aria-hidden
-                  className="mr-2 inline-block size-3 rounded-sm"
-                  style={{ backgroundColor: PIE_INTERACTIVE_SWATCH[key] }}
-                />
                 {PIE_MONTHS_CONFIG[key].label}
               </SelectItem>
             ))}
@@ -357,49 +363,54 @@ export function PieInteractive() {
   );
 
   return (
-    <ChartContainer config={PIE_MONTHS_CONFIG} className={PLOT}>
-      <PieChart accessibilityLayer>
-        {/* `activeIndex` moved off `Pie` in recharts v3 — see `PieDonutActive`'s
-            comment. `defaultIndex` is what makes the Select's choice reactive:
-            `Tooltip.js` re-dispatches whenever this prop's value changes. */}
-        <ChartTooltip
-          cursor={false}
-          defaultIndex={activeIndex}
-          content={<ChartTooltipContent hideLabel />}
-          {...motion}
-        />
-        <Pie
-          data={PIE_MONTHS_DESKTOP}
-          dataKey="desktop"
-          nameKey="month"
-          innerRadius={60}
-          strokeWidth={5}
-          activeShape={({ outerRadius = 0, ...props }: PieSectorDataItem) => (
-            <g>
-              <Sector {...props} outerRadius={outerRadius + 10} />
-              <Sector {...props} outerRadius={outerRadius + 25} innerRadius={outerRadius + 12} />
-            </g>
-          )}
-          {...motion}
-        >
-          <Label
-            content={({ viewBox }) => {
-              if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                return (
-                  <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
-                    <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground type-number-xl">
-                      {PIE_MONTHS_DESKTOP[activeIndex].desktop.toLocaleString()}
-                    </tspan>
-                    <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} className="fill-muted-foreground">
-                      Visitors
-                    </tspan>
-                  </text>
-                );
-              }
-            }}
+    <ChartFigure>
+      <ChartContainer config={PIE_MONTHS_CONFIG} className={PLOT}>
+        <PieChart accessibilityLayer>
+          {/* `activeIndex` moved off `Pie` in recharts v3 — see `PieDonutActive`'s
+              comment. `defaultIndex` is what makes the Select's choice reactive:
+              `Tooltip.js` re-dispatches whenever this prop's value changes. */}
+          <ChartTooltip
+            cursor={false}
+            defaultIndex={activeIndex}
+            content={<ChartTooltipContent hideLabel />}
+            {...motion}
           />
-        </Pie>
-      </PieChart>
-    </ChartContainer>
+          <Pie
+            data={PIE_MONTHS_DESKTOP.map((item) => ({
+              ...item,
+              fill: pieInteractiveFill(item.month, activeMonth),
+            }))}
+            dataKey="desktop"
+            nameKey="month"
+            innerRadius={60}
+            strokeWidth={5}
+            activeShape={({ outerRadius = 0, ...props }: PieSectorDataItem) => (
+              <g>
+                <Sector {...props} outerRadius={outerRadius + 10} />
+                <Sector {...props} outerRadius={outerRadius + 25} innerRadius={outerRadius + 12} />
+              </g>
+            )}
+            {...motion}
+          >
+            <Label
+              content={({ viewBox }) => {
+                if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                  return (
+                    <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+                      <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground type-number-xl">
+                        {PIE_MONTHS_DESKTOP[activeIndex].desktop.toLocaleString()}
+                      </tspan>
+                      <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} className="fill-muted-foreground">
+                        Visitors
+                      </tspan>
+                    </text>
+                  );
+                }
+              }}
+            />
+          </Pie>
+        </PieChart>
+      </ChartContainer>
+    </ChartFigure>
   );
 }

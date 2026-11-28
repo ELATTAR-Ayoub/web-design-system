@@ -44,7 +44,7 @@ function DemoNav() {
 
 function InsetHeader({ label }: { label: string }) {
   return (
-    <header className="flex h-16 shrink-0 items-center gap-3 border-b border-border px-6">
+    <header className="flex h-14 shrink-0 items-center gap-3 px-6">
       <SidebarTrigger />
       <span className="type-label text-muted-foreground">{label}</span>
     </header>
@@ -82,7 +82,7 @@ function Readout() {
       <p className="type-small mt-4 max-w-md text-muted-foreground">
         The trigger, the rail and <Kbd>⌘B</Kbd> all move
         these same four fields, and the result is written to a{" "}
-        <code className="type-code">sidebar_state</code> cookie for seven days —
+        <code className="type-code">sidebar_state</code> cookie for seven days,
         so the panel comes back the way you left it.
       </p>
     </div>
@@ -116,7 +116,7 @@ export function RailInsetDemo() {
         <div className="p-6">
           <p className="type-small max-w-md text-muted-foreground">
             The strip down the panel&rsquo;s edge is{" "}
-            <code className="type-code">SidebarRail</code> — 16px wide, drawing
+            <code className="type-code">SidebarRail</code>: 16px wide, drawing
             a 2px hairline on hover. Click anywhere on it.
           </p>
           <p className="type-small mt-3 max-w-md text-muted-foreground">

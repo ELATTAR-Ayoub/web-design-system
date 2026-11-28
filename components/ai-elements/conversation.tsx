@@ -58,7 +58,7 @@ export const ConversationEmptyState = ({
   >
     {children ?? (
       <>
-        {icon && <div className="text-muted-foreground">{icon}</div>}
+        {icon && <div className="grid size-13 place-items-center rounded-full bg-muted text-muted-foreground">{icon}</div>}
         <div className="space-y-1">
           <h3 className="type-nav">{title}</h3>
           {description && (
@@ -88,11 +88,11 @@ export const ConversationScrollButton = ({
       <Button
         // Vendored change: an icon-only button needs a name; a caller's own aria-label (spread after) still wins.
         aria-label="Scroll to the latest message"
-        className={cn("absolute bottom-4 left-1/2 -translate-x-1/2", className)}
+        className={cn("absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-popover shadow-lg hover:bg-accent", className)}
         onClick={handleScrollToBottom}
         size="icon"
         type="button"
-        variant="outline"
+        variant="secondary"
         {...props}
       >
         <Icon icon={ArrowDownIcon} tone="inherit" />
@@ -160,7 +160,7 @@ export const ConversationDownload = ({
       onClick={handleDownload}
       size="icon"
       type="button"
-      variant="outline"
+      variant="ghost"
       {...props}
     >
       {children ?? <Icon icon={DownloadIcon} tone="inherit" />}

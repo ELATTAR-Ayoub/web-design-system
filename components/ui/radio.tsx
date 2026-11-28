@@ -8,7 +8,7 @@ import { useReplayOnStateChange } from "@/components/ui/content-change"
 import { Disabled } from "@/components/ui/disabled"
 
 const radioControlClassName =
-  "relative flex aspect-square size-5 shrink-0 items-center justify-center rounded-full border border-input bg-card outline-none transition-[background-color,border-color,box-shadow] duration-fast ease-out"
+  "relative flex aspect-square size-5 shrink-0 items-center justify-center rounded-full bg-muted ring-1 ring-inset ring-border transition-[background-color,box-shadow] duration-fast ease-enter"
 
 function RadioIndicator({ className }: { className?: string }) {
   return (
@@ -16,7 +16,7 @@ function RadioIndicator({ className }: { className?: string }) {
       data-slot="radio-group-indicator"
       className={cn("flex items-center justify-center", className)}
     >
-      <span className="anim-change block size-2 rounded-full bg-primary-foreground shadow-sm" />
+      <span className="anim-change block size-2 rounded-full bg-action-foreground" />
     </span>
   )
 }
@@ -53,10 +53,10 @@ function RadioGroupItem({
         "group/radio-group-item peer",
         radioControlClassName,
         "after:absolute after:-inset-x-3 after:-inset-y-2",
-        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-        "disabled:cursor-not-allowed disabled:opacity-50",
-        "aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20",
-        "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "disabled:cursor-not-allowed disabled:opacity-40",
+        "aria-invalid:ring-[1.5px] aria-invalid:ring-destructive",
+        "data-[state=checked]:bg-action data-[state=checked]:ring-0",
         className
       )}
       {...props}

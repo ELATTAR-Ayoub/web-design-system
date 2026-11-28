@@ -61,7 +61,7 @@ function PopoverTrigger({
 function PopoverContent({
   className,
   align = "center",
-  sideOffset = 4,
+  sideOffset = 6,
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
   const naming = React.useContext(PopoverNamingContext)
@@ -78,7 +78,7 @@ function PopoverContent({
           naming?.hasDescription ? naming.descriptionId : undefined
         }
         className={cn(
-          "z-50 flex w-72 origin-(--radix-popover-content-transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 type-small text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden data-open:anim-open data-closed:anim-close",
+          "z-50 flex w-72 origin-(--radix-popover-content-transform-origin) flex-col gap-3 rounded-xl bg-popover p-4 type-small text-popover-foreground shadow-lg outline-hidden data-open:anim-open data-closed:anim-close",
           className
         )}
         {...props}
@@ -109,7 +109,7 @@ function PopoverTitle({ className, id, ...props }: React.ComponentProps<"h2">) {
     <div
       data-slot="popover-title"
       id={id ?? titleId}
-      className={cn("type-nav", className)}
+      className={cn("type-nav text-foreground", className)}
       {...props}
     />
   )

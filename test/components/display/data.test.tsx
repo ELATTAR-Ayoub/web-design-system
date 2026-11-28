@@ -331,8 +331,9 @@ describe("Item", () => {
     expect(link).toHaveAttribute("data-slot", "item");
     // The hover surface is keyed to what the row IS — [a] and [button] — so a
     // call site never has to paste `hover:bg-muted` back in.
-    expect(link.className).toContain("[a]:hover:bg-muted");
-    expect(link.className).toContain("[button]:hover:bg-muted");
+    // Reading system: a hoverable row fills with the accent (hover) surface.
+    expect(link.className).toContain("[a]:hover:bg-accent");
+    expect(link.className).toContain("[button]:hover:bg-accent");
   });
 
   it("carries a focus-visible ring on the row itself", () => {

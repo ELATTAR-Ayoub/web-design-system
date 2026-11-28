@@ -158,7 +158,7 @@ export function TopNav() {
       id: "variants",
       title: "Variants",
       description:
-        "Without a viewport, each item owns its own panel instead of sharing one resizing surface — right when the panels are very different sizes. The indicator is the caret naming the open trigger, and it is not an active-page marker; that stays aria-current plus a blue rule per RULES §3.",
+        "Without a viewport, each item owns its own panel instead of sharing one resizing surface — right when the panels are very different sizes. The indicator is the caret naming the open trigger, and it is not an active-page marker; that stays aria-current plus the accent fill on the current item.",
       label: "viewport={false}, and the indicator",
       render: (
         <div className="space-y-6">
@@ -274,7 +274,7 @@ export function TopNav() {
             <p className="type-small text-muted-foreground">
               The caret pointing at the open trigger. Optional, and it is{" "}
               <strong>not</strong> an active-page marker — RULES §3 reserves that role for{" "}
-              <Code>aria-current</Code> plus a blue rule, since navigation items never glow.
+              <Code>aria-current</Code> plus the accent fill on the current item.
             </p>
           ),
         },
@@ -292,7 +292,7 @@ export function TopNav() {
               items={[
                 { k: "Trigger", v: "aria-expanded reflects the panel's open state." },
                 { k: "Active destination", v: 'NavigationMenuLink active sets data-active="" — read with the data-active: variant, not data-[active=true].' },
-                { k: "aria-current on the actual current page", v: 'The trigger/link pattern here marks a destination as active within the panel; the top-nav pattern this composes into still needs aria-current="page" set by hand on whichever item is the current page — the blue underline alone is not announced.' },
+                { k: "aria-current on the actual current page", v: 'The trigger/link pattern here marks a destination as active within the panel; the top-nav pattern this composes into still needs aria-current="page" set by hand on whichever item is the current page — the accent fill alone is not announced.' },
               ]}
             />
           ),

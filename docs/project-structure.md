@@ -56,7 +56,7 @@ The base components every screen is built from: buttons, inputs, dialogs, menus,
 | `aspect-ratio.tsx` | Keeps its content at a fixed width-to-height ratio, for example a 16:9 image frame. |
 | `attachment.tsx` | A file or media chip (icon or thumbnail, name, status, actions) for uploads and message attachments. It has idle, uploading, processing, error and done states, an optional full-size preview in a dialog, and a download button that confirms with a toast. |
 | `avatar.tsx` | A round user picture with an initials fallback, a small status badge, and a group that overlaps several avatars with a "+N" count. |
-| `badge.tsx` | A small pill label for status or category, in neutral, action, premium, success, warning, info and error styles. |
+| `badge.tsx` | A small pill label for status or category, in the reading system's `type-label` pill: neutral, action, success, warning and error tones, and a dashed `inferred` style (`info` and `premium` are kept as aliases of neutral and action). |
 | `breadcrumb.tsx` | The trail of links showing where the user is in a hierarchy, with separators and a "more" ellipsis. |
 | `bubble.tsx` | A chat bubble in several colour variants, aligned to either side, plus a reactions strip (emoji toggles with counts). |
 | `button-group.tsx` | Joins several buttons into one connected bar, with optional text segments and dividers. |
@@ -113,7 +113,7 @@ The base components every screen is built from: buttons, inputs, dialogs, menus,
 | `stat.tsx` | A key figure with a label, a value, a change indicator (up, down, flat) and a hint. Handles ready, loading, error and empty states; `Stat`, `StatDeltaMark`. |
 | `switch.tsx` | An on/off toggle switch. |
 | `table.tsx` | Styled table parts: header, body, footer, rows, heads, cells and caption. |
-| `tabs.tsx` | Tabbed navigation with a sliding selection pill, in a filled style or an underlined style. |
+| `tabs.tsx` | Tabbed navigation as a segmented control with a travelling thumb, or an underlined style with a sliding accent rule. |
 | `textarea.tsx` | The standard multi-line text input. |
 | `toaster.tsx` | The container that shows pop-up notifications (Sonner), following the current light or dark theme and using the system's toast look and icons. |
 | `toggle-group.tsx` | A row of buttons where one or several can be on, sharing a sliding highlight. |
@@ -137,10 +137,10 @@ The design-system foundation. `app/globals.css` imports these four files in orde
 
 | File | What it does |
 | --- | --- |
-| `tokens.css` | The single place values are chosen. Owns the Inter and Geist Mono font setup; the dark-mode variant; the brand colour ramps (action and value roles); the neutral grey scale; the light and dark colour themes mapped to shadcn's semantic names (background, foreground, card, primary, border, ring, destructive and so on) plus success, warning and info; chart, sidebar, agent, code-syntax and media-overlay colours; radius, shadow and glow-depth tokens; font families and weights; type sizes, line heights and letter spacing, which step up at the 768px and 1024px breakpoints; layout widths, heights and minimum touch-target size; and the base document styles (focus ring, tabular numbers). |
-| `typeset.css` | The type roles and long-form text styles. Owns the nineteen `.type-*` classes (display, headings h1-h5, lead, body, small, nav, cta, badge, code, identifier, and the five numeric sizes), which set family, size, line height, weight and tracking only, and the `.prose` flow for articles that reuses the same heading styles. |
-| `motion.css` | Everything that involves time. Owns the duration and easing scales; all keyframes (enter, exit, change, shimmer, pulse, spin, caret, expand, collapse, progress, cosmic drift, foil, glint, orb and star effects); the animation utilities (`anim-*`, `press`, `toggle-slide`, `swap-roll`, `width-transition`, `move-transition`, `effort-glide`); and the reduced-motion override that switches animation off for users who ask for it. |
-| `utilities.css` | The sanctioned visual effects and special surfaces. Owns glow (action and value), the ramp chip, glass panel and control surfaces, colour blooms and the cosmic bloom, the value foil, the action sheen, the aurora, the starfield, thin scrollbar rails, toast styling, device safe-area padding, media scrims, code-highlight and terminal colours, theming for xyflow node-and-edge diagrams (`xy-tokens`), Streamdown markdown chrome, and the voice-orb look. |
+| `tokens.css` | The single place values are chosen. Owns the Geist and Geist Serif `@font-face` rules; the dark-mode variant; the scales (`@theme static`: font families, tracking, one type size and line height per role, the radius steps 6/8/10/14/18, the two shadows, layout widths and heights, the minimum touch target); the shadcn semantic mapping (`@theme inline`); the shadcn neutral scale and the ink instrument surface; the light and dark themes (background, foreground, card, popover, muted, accent, border, ring, the `action` accent that `primary` and `agent` alias, destructive, success and warning with their `-ink` text forms, three chart greys and a track, sidebar, agent cube, elevation); code-syntax greys; and the base document styles (focus ring, tabular numbers, scrollbars). |
+| `typeset.css` | The type roles and long-form text styles. Owns the twenty-one `.type-*` classes (title, display, headings h1-h5, lead, body, small, nav, cta, xsmall, label, identifier, code, and the five numeric sizes), which set family, size, line height, weight and tracking (and, for `type-label`, uppercase), and the `.prose` flow for articles that reuses the same declarations, with no separators or row rules. |
+| `motion.css` | Everything that involves time. Owns the duration scale (240/420/700/1100ms plus the loop tokens), the two curves (`ease-enter`, `ease-move`) and the bounce-free springs; all seventeen keyframes (enter, exit, change, shimmer, pulse, breathe, grow, open, close, expand, spin, progress, caret, flow, and three for the voice orb); the animation utilities (`anim-*`, `press`, `press-grow`, `toggle-slide`, `swap-roll`, `width-transition`, `move-transition`, `effort-glide`); and the reduced-motion override. |
+| `utilities.css` | The few functional utilities the reading system keeps: the dot grid and the dashed inferred mark, toast styling, thin scrollbar rails, device safe-area padding, the media scrim, code-highlight and terminal colours, theming for xyflow node-and-edge diagrams (`xy-tokens`), Streamdown markdown chrome, and the voice-orb look. There is no glass, glow, bloom, foil, sheen or texture. |
 
 ## components/agent/
 
@@ -194,7 +194,7 @@ Self-contained widgets used by the workspace that do not depend on chat data.
 | --- | --- |
 | `effort-slider.tsx` | A notched slider for choosing how hard the agent thinks (Low to Max), usable by pointer or arrow keys (`EffortSlider`). |
 | `spark-field.tsx` | A canvas of small rising sparks behind the composer that speed up as the user types and calm down when they stop (`SparkField`). |
-| `voice-orb.tsx` | A round glass-style indicator with five states (idle, listening, thinking, speaking, asleep), shown in the header during voice input (`VoiceOrb`). |
+| `voice-orb.tsx` | A round ink sphere indicator with five states (idle, listening, thinking, speaking, asleep), shown in the header during voice input (`VoiceOrb`). |
 | `generated-image.tsx` | Frame for an AI-generated image that shows blur and a status pill while it is queued, generating or refining, and a retry button if it fails (`GeneratedImage`). |
 
 ## components/agent/voice/
@@ -296,7 +296,7 @@ The building blocks of this documentation site itself: page headers, navigation,
 | `theme-toggle.tsx` | `ThemeToggle` is the three-way Light / System / Dark switch shown in the site header. |
 | `toast-preview.tsx` | `ToastPreview` draws a static copy of a toast notification so docs can show each toast type without firing a real one. |
 | `token-swatch.tsx` | Swatches and readouts that show a design token's live value and measured contrast ratio in the current theme (`TokenSwatch`, `ContrastBadge`, `SpacingStep`). |
-| `typeset-catalog.tsx` | `TypesetCatalog` lists all nineteen text roles with a live sample, what each is for, and its sizes, weight and font. |
+| `typeset-catalog.tsx` | `TypesetCatalog` lists all twenty-one text roles with a live sample, what each is for, and its sizes, weight and font. |
 
 ## components/ds/charts
 
@@ -408,7 +408,7 @@ The website routes, built with the Next.js App Router: a folder with a `page.tsx
 
 | File | What it does |
 | --- | --- |
-| `page.tsx` | Serves `/design-system/typography` (titled Typeset): the two typefaces, the nineteen text roles at real size, prose styling and the rules. |
+| `page.tsx` | Serves `/design-system/typography` (titled Typeset): Geist and Geist Serif, the twenty-one text roles at real size, prose styling and the rules. |
 
 ## app/design-system/spacing
 
@@ -420,7 +420,7 @@ The website routes, built with the Next.js App Router: a folder with a `page.tsx
 
 | File | What it does |
 | --- | --- |
-| `page.tsx` | Serves `/design-system/shadows`: ambient shadows, raised and recessed "machine" surfaces, the limited use of glow, and glass. |
+| `page.tsx` | Serves `/design-system/shadows`: the two shadows (`shadow-sm`, `shadow-lg`) and why most surfaces are a fill with none. |
 
 ## app/design-system/motion
 
@@ -553,7 +553,7 @@ Unit and component tests (Vitest + Testing Library, run with `npm run test:unit`
 | `charts/` | Chart components and their geometry. |
 | `compositions/` | Multi-component patterns (forms, validation). |
 | `docs/` | That every docs page renders and lists what it claims. |
-| `effects/` | Effect utilities (glass, press, scrim, hover). |
+| `effects/` | Effect utilities (press, surface depth, media scrim, safe area, hover, keyframes). |
 | `foundation/` | The design-system contract: token sources, motion names, keyframe registry, telemetry off. |
 | `hooks/` | The shared hooks. |
 | `licence/` | The licence files and the guard that fails the build if third-party material comes back. |
@@ -581,8 +581,9 @@ Browser tests (Playwright, `npm run test:e2e`), run in dark, light and reduced-m
 
 | File | What it does |
 | --- | --- |
-| `fonts/inter-variable.woff2` | The Inter typeface, self-hosted (no font CDN). |
-| `fonts/OFL.txt` | Inter's licence (SIL Open Font License), shipped with the font. |
+| `fonts/geist-variable.woff2` | Geist, self-hosted (no font CDN): every word, label and number. |
+| `fonts/geist-serif-variable.woff2` | Geist Serif, self-hosted: the page title only. |
+| `fonts/OFL.txt` | The Geist licence (SIL Open Font License), shipped with the fonts. |
 | `imgs/sample-photo.jpg`, `imgs/sample-image.png` | Original abstract sample images used in demos. |
 | `samples/release-preview.html` | A small page the agent demo's web preview loads from this site. |
 | `llms.txt` | A plain-text map of the site for AI tools. |

@@ -52,7 +52,7 @@ function ContextMenuSpecimen() {
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>
-        <div className="grid h-24 w-full cursor-context-menu place-items-center rounded-lg border border-dashed border-border text-center">
+        <div className="grid h-24 w-full cursor-context-menu place-items-center rounded-xl bg-muted text-center">
           <span className="type-small text-muted-foreground">Right-click this card</span>
         </div>
       </ContextMenuTrigger>

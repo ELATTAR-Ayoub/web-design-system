@@ -18,7 +18,8 @@ const SIZE: Record<AvatarSize, { box: string; scale: number }> = {
   xl: { box: "size-32", scale: 0.78 },
 };
 
-const CROSSFADE_MS = 150;
+// --duration-fast: a scene change is a colour-speed crossfade.
+const CROSSFADE_MS = 240;
 
 /* allow-dynamic-motion: CROSSFADE_MS is also read in JavaScript, so it cannot live only as a class. */
 const SCENE_IN = { animation: `agent-cube-scene-in ${CROSSFADE_MS}ms var(--ease-enter) both` };

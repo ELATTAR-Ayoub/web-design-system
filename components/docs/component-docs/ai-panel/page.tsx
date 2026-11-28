@@ -97,7 +97,7 @@ import { Panel } from "@/components/ai-elements/panel";
             <Meta
               items={[
                 { k: "position?", v: 'PanelPosition — "top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right", "center-left" or "center-right". Default "top-left".' },
-                { k: "className?", v: "string — merged after m-4 overflow-hidden rounded-md border bg-card p-1." },
+                { k: "className?", v: "string — merged after m-4 overflow-hidden rounded-xl bg-background p-1 shadow-sm." },
                 { k: "children?", v: "ReactNode." },
                 { k: "…rest", v: "Any div attribute (HTMLAttributes of HTMLDivElement), passed to React Flow's Panel." },
               ]}

@@ -23,7 +23,7 @@ export const spec: ComponentDocSpec = {
       description:
         "A keyboard key or shortcut, rendered as a small pill. The product is fully keyboard navigable, so shortcuts are surfaced rather than hidden.",
       render: (
-        <div className="w-full max-w-sm divide-y divide-border rounded-lg border border-border bg-card">
+        <div className="flex w-full max-w-sm flex-col gap-1 rounded-xl bg-muted p-2">
           {[
             ["Search the catalogue", ["Ctrl", "K"]],
             ["Send the message", ["⌘", "Enter"]],

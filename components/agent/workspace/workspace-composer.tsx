@@ -171,7 +171,7 @@ function ComposerAttachment({
       <AttachmentHoverCardContent>
         <div className="space-y-3">
           {category === "image" && attachment.type === "file" && attachment.url ? (
-            <div className="flex max-h-96 w-80 items-center justify-center overflow-hidden rounded-md border">
+            <div className="flex max-h-96 w-80 items-center justify-center overflow-hidden rounded-lg bg-muted">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 alt={label}

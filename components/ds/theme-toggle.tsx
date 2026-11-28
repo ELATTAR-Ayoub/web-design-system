@@ -33,14 +33,14 @@ export function ThemeToggle({ className }: { className?: string }) {
       role="radiogroup"
       aria-label="Colour theme"
       className={cn(
-        "relative inline-flex items-center gap-px rounded-full border border-border bg-muted p-0.5",
+        "relative inline-flex items-center gap-0.5 rounded-full bg-muted p-0.75",
         className,
       )}
     >
       <ActiveIndicator
         indicatorRef={indicatorRef}
         arrivalRef={arrivalRef}
-        className="block size-full rounded-full bg-card shadow-sm"
+        className="block size-full rounded-full bg-background shadow-sm"
       />
       {OPTIONS.map(({ value, label, glyph }) => {
         const active = mounted && theme === value;

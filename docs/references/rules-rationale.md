@@ -55,6 +55,12 @@ enough, and two real incidents that got past it.
 
 ### Known outstanding work
 
+> **History.** Items 1–3 below were recorded against the theme before the
+> reading system (blue action and lime value ramps, Geist Mono figures). The
+> foil, the value ramp and Geist Mono are gone, so 1 and 3 no longer apply, and
+> the action fill in 2 is now a neutral grey. They are kept as the record of
+> why measured numbers must be re-derived on every re-accent.
+
 1. **The foil band is a measured number, not a constant.** `foil-value`'s
    darker middle band is 42% of `--color-value-dark` because that is what clears
    AA against the foil's ink *on lime*. It had to drop to 30% on a

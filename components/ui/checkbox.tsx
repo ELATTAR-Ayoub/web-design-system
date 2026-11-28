@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 import { useReplayOnStateChange } from "@/components/ui/content-change"
 
 const checkboxControlClassName =
-  "relative flex size-5 shrink-0 items-center justify-center rounded-sm border border-input bg-card outline-none transition-[background-color,border-color,box-shadow] duration-fast ease-out"
+  "relative flex size-5 shrink-0 items-center justify-center rounded-sm bg-muted ring-1 ring-inset ring-border transition-[background-color,box-shadow,color] duration-fast ease-enter"
 
 function CheckboxMark({ indeterminate = false }: { indeterminate?: boolean }) {
   return (
@@ -38,11 +38,11 @@ function Checkbox({
         "group/checkbox peer",
         checkboxControlClassName,
         "after:absolute after:-inset-x-3 after:-inset-y-2",
-        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-        "disabled:cursor-not-allowed disabled:opacity-50 group-has-disabled/field:opacity-50",
-        "aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20",
-        "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=",
-        "data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground data-[state=",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "disabled:cursor-not-allowed disabled:opacity-40 group-has-disabled/field:opacity-40",
+        "aria-invalid:ring-[1.5px] aria-invalid:ring-destructive",
+        "data-[state=checked]:bg-action data-[state=checked]:text-action-foreground data-[state=checked]:ring-0",
+        "data-[state=indeterminate]:bg-action data-[state=indeterminate]:text-action-foreground data-[state=indeterminate]:ring-0",
         className
       )}
       {...props}

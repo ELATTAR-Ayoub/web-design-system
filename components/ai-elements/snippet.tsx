@@ -44,7 +44,7 @@ export const Snippet = ({
 
   return (
     <SnippetContext.Provider value={contextValue}>
-      <InputGroup className={cn("type-code", className)} {...props}>
+      <InputGroup className={cn("type-code rounded-xl", className)} {...props}>
         {children}
       </InputGroup>
     </SnippetContext.Provider>

@@ -159,7 +159,7 @@ export function DataTableDemo({ loading = false }: { loading?: boolean }) {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-border">
+      <div className="overflow-hidden rounded-lg">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((hg) => (

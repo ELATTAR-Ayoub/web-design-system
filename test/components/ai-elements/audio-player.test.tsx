@@ -121,7 +121,7 @@ describe("AudioPlayer", () => {
     render(<Example />);
     const style = (document.querySelector('[data-slot="audio-player"]') as HTMLElement).getAttribute("style") ?? "";
     expect(style).toContain("--media-primary-color");
-    expect(style).toContain("var(--color-primary)");
+    expect(style).toContain("var(--color-action-ink)");
     expect(style).toContain("var(--text-small)");
     expect(style).not.toMatch(/\d+px/);
   });

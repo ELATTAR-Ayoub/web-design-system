@@ -5,41 +5,58 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 import { Spinner } from "@/components/ui/spinner"
 
+// Pills, no border, no shadow. The primary pill rises 1px and dims slightly on
+// hover; nothing shrinks on press. Focus is a ring offset from the pill.
+//
+// Spacing is optical (styles/utilities.css): each size sets one `--py` and the
+// side padding, gap, icon inset and pill radius are derived from it, so a
+// label, a label with an icon on either side, and an icon alone all have equal
+// visible space on every side. An icon-only size is the same class as its
+// text size: with nothing but a glyph inside, the box comes out square.
 const buttonStyles = cva(
-  "group/button relative isolate inline-flex min-w-0 max-w-full shrink-0 items-center justify-center overflow-hidden rounded-full border border-transparent bg-clip-padding whitespace-nowrap outline-none select-none press focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button relative isolate inline-flex min-w-0 max-w-full shrink-0 items-center justify-center overflow-hidden border-0 whitespace-nowrap outline-none select-none press focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive [&_svg]:pointer-events-none",
   {
     variants: {
       variant: {
         default:
-          "sheen-action bg-primary text-primary-foreground",
+          "optical optical-pill bg-action text-action-foreground hover:-translate-y-px hover:brightness-[.92] aria-expanded:brightness-[.92]",
+        // No look of its own any more: `premium` is the primary pill.
         premium:
-          "foil-value text-action-foreground",
+          "optical optical-pill bg-action text-action-foreground hover:-translate-y-px hover:brightness-[.92] aria-expanded:brightness-[.92]",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-accent aria-expanded:bg-accent",
+          "optical optical-pill bg-muted text-foreground hover:bg-accent aria-expanded:bg-accent",
+        // The quiet `.btn`: 8px corners and the one hairline a control may own.
         outline:
-          "border-input bg-card text-foreground hover:bg-muted aria-expanded:bg-muted",
+          "optical optical-bordered rounded-md border border-border bg-transparent text-foreground hover:bg-accent aria-expanded:bg-accent",
+        // `.icon-btn` and its text sibling: 8px corners, no fill at rest.
         ghost:
-          "text-muted-foreground hover:bg-secondary hover:text-foreground active:bg-muted aria-expanded:bg-secondary aria-expanded:text-foreground",
+          "optical rounded-md bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground",
         destructive:
-          "border-destructive/25 bg-destructive/10 text-destructive-ink hover:border-destructive/40 hover:bg-destructive/20 focus-visible:border-destructive/50 focus-visible:ring-destructive/25",
-        link: "text-action-ink underline-offset-4 hover:underline",
+          "optical optical-pill bg-destructive text-destructive-foreground hover:-translate-y-px hover:brightness-[.92]",
+        link: "bg-transparent text-action-ink underline underline-offset-[0.2em] hover:text-foreground",
       },
+      // One `--py` per size. Heights at 14/20 text: xs 28 · sm 32 · default
+      // 40 · icon-lg 44; lg and xl set 18/28 text and land at 43 and 54.
       size: {
-        xs: "min-h-6 gap-1 px-2.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "min-h-8 gap-1.5 px-3.5 [&_svg:not([class*='size-'])]:size-3.5",
-        default: "min-h-10 gap-2 px-4",
-        lg: "min-h-12 gap-2.5 px-6",
-        xl: "min-h-14 gap-2.5 px-8 [&_svg:not([class*='size-'])]:size-5",
-        "icon-xs": "size-6 [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm": "size-8 [&_svg:not([class*='size-'])]:size-3.5",
-        icon: "size-10",
-        "icon-lg": "size-12 [&_svg:not([class*='size-'])]:size-5",
+        xs: "optical-sm",
+        sm: "optical-md",
+        default: "optical-lg",
+        lg: "optical-md",
+        xl: "optical-lg",
+        "icon-xs": "optical-sm",
+        "icon-sm": "optical-md",
+        icon: "optical-lg",
+        "icon-lg": "optical-xl",
       },
       emphasis: {
         none: "",
         caps: "",
       },
     },
+    compoundVariants: [
+      // `.btn` is 32px tall at the default size.
+      { variant: "outline", size: "default", className: "optical-md" },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",
@@ -50,10 +67,19 @@ const buttonStyles = cva(
 
 type ButtonStyleProps = VariantProps<typeof buttonStyles>
 
-// One role per button: caps takes the CTA role, otherwise the size picks it.
-function buttonRole({ size, emphasis }: ButtonStyleProps) {
+// One role per button: caps takes the CTA role, the large sizes take Large, a
+// filled pill takes the CTA role (14/600, `.btn-primary`), everything else
+// the 14/500 nav role.
+function buttonRole({ variant, size, emphasis }: ButtonStyleProps) {
   if (emphasis === "caps") return "type-cta"
   if (size === "lg" || size === "xl") return "type-h5"
+  if (
+    variant == null ||
+    variant === "default" ||
+    variant === "premium" ||
+    variant === "destructive"
+  )
+    return "type-cta"
   return "type-nav"
 }
 

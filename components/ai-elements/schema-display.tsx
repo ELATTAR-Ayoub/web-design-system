@@ -48,13 +48,14 @@ const SchemaDisplayContext = createContext<SchemaDisplayContextType>({
 // Vendored change: mapped the vendor's per-method palette classes onto the system's semantic Badge variants.
 const methodVariants: Record<
   HttpMethod,
-  "destructive" | "success" | "warning" | "info"
+  "destructive" | "secondary"
 > = {
+  // Vendored change: grey first — a method is not a state. Only DELETE, which harms, carries a hue.
   DELETE: "destructive",
-  GET: "success",
-  PATCH: "warning",
-  POST: "info",
-  PUT: "warning",
+  GET: "secondary",
+  PATCH: "secondary",
+  POST: "secondary",
+  PUT: "secondary",
 };
 
 export type SchemaDisplayHeaderProps = HTMLAttributes<HTMLDivElement>;
@@ -65,7 +66,7 @@ export const SchemaDisplayHeader = ({
   ...props
 }: SchemaDisplayHeaderProps) => (
   <div
-    className={cn("flex items-center gap-3 border-b px-4 py-3", className)}
+    className={cn("flex items-center gap-3 px-4.5 py-3.5", className)}
     {...props}
   >
     {children}
@@ -101,10 +102,10 @@ export const SchemaDisplayPath = ({
 }: SchemaDisplayPathProps) => {
   const { path } = useContext(SchemaDisplayContext);
 
-  // Vendored change: mapped the embedded `text-blue-*` palette class in this HTML string onto `text-info-ink` — a path parameter is a neutral callout, not an interactive/brand element.
+  // Vendored change: the embedded `text-blue-*` palette class in this HTML string is grey — there is no info hue; a path parameter is set apart in the muted grey, not a colour.
   const highlightedPath = path.replaceAll(
     /\{([^}]+)\}/g,
-    '<span class="text-info-ink">{$1}</span>'
+    '<span class="text-muted-foreground">{$1}</span>'
   );
 
   // Vendored change: upstream fed `children` (a ReactNode) into `__html`, which our React types reject — children now render as nodes.
@@ -139,7 +140,7 @@ export const SchemaDisplayDescription = ({
   return (
     <p
       className={cn(
-        "type-body border-b px-4 py-3 text-muted-foreground",
+        "type-body px-4.5 pb-3.5 text-muted-foreground",
         className
       )}
       {...props}
@@ -156,7 +157,7 @@ export const SchemaDisplayContent = ({
   children,
   ...props
 }: SchemaDisplayContentProps) => (
-  <div className={cn("divide-y", className)} {...props}>
+  <div className={cn("flex flex-col gap-1 px-2 pb-2", className)} {...props}>
     {children}
   </div>
 );
@@ -176,7 +177,7 @@ export const SchemaDisplayParameter = ({
   <div className={cn("px-4 py-3 pl-10", className)} {...props}>
     <div className="flex items-center gap-2">
       <span className="type-identifier">{name}</span>
-      <Badge variant="outline">{type}</Badge>
+      <Badge variant="secondary">{type}</Badge>
       {location && <Badge variant="secondary">{location}</Badge>}
       {required && <Badge variant="destructive">required</Badge>}
     </div>
@@ -197,20 +198,20 @@ export const SchemaDisplayParameters = ({
 
   return (
     <Collapsible className={cn(className)} defaultOpen {...props}>
-      <CollapsibleTrigger className="press group flex min-h-(--size-target-min) w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-muted/50">
+      <CollapsibleTrigger className="group flex min-h-(--size-target-min) w-full items-center gap-2 rounded-lg px-2.5 py-2.5 text-left transition-colors duration-fast ease-enter hover:bg-accent">
         <Icon
-          className="shrink-0 transition-transform group-data-[state=open]:rotate-90"
+          className="shrink-0 transition-transform duration-normal ease-enter group-data-[state=open]:rotate-90"
           icon={ChevronRightIcon}
           size="sm"
           tone="muted"
         />
-        <span className="type-body">Parameters</span>
-        <Badge className="ml-auto" variant="secondary">
+        <span className="type-nav">Parameters</span>
+        <Badge className="ml-auto" variant="outline">
           {parameters?.length}
         </Badge>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <div className="divide-y border-t">
+        <div className="flex flex-col gap-0.5 rounded-xl bg-background py-1">
           {children ??
             parameters?.map((param) => (
               <SchemaDisplayParameter key={param.name} {...param} />
@@ -246,19 +247,19 @@ export const SchemaDisplayProperty = ({
       <Collapsible defaultOpen={depth < 2}>
         <CollapsibleTrigger
           className={cn(
-            "press group flex min-h-(--size-target-min) w-full items-center gap-2 py-3 text-left transition-colors hover:bg-muted/50",
+            "group flex min-h-(--size-target-min) w-full items-center gap-2 rounded-lg py-3 text-left transition-colors duration-fast ease-enter hover:bg-accent",
             className
           )}
           style={{ paddingLeft }}
         >
           <Icon
-            className="shrink-0 transition-transform group-data-[state=open]:rotate-90"
+            className="shrink-0 transition-transform duration-normal ease-enter group-data-[state=open]:rotate-90"
             icon={ChevronRightIcon}
             size="sm"
             tone="muted"
           />
           <span className="type-identifier">{name}</span>
-          <Badge variant="outline">{type}</Badge>
+          <Badge variant="secondary">{type}</Badge>
           {required && <Badge variant="destructive">required</Badge>}
         </CollapsibleTrigger>
         {description && (
@@ -270,7 +271,7 @@ export const SchemaDisplayProperty = ({
           </p>
         )}
         <CollapsibleContent>
-          <div className="divide-y border-t">
+          <div className="flex flex-col">
             {properties?.map((prop) => (
               <SchemaDisplayProperty
                 key={prop.name}
@@ -300,7 +301,7 @@ export const SchemaDisplayProperty = ({
       <div className="flex items-center gap-2">
         <span className="size-4" />
         <span className="type-identifier">{name}</span>
-        <Badge variant="outline">{type}</Badge>
+        <Badge variant="secondary">{type}</Badge>
         {required && <Badge variant="destructive">required</Badge>}
       </div>
       {description && (
@@ -321,17 +322,17 @@ export const SchemaDisplayRequest = ({
 
   return (
     <Collapsible className={cn(className)} defaultOpen {...props}>
-      <CollapsibleTrigger className="press group flex min-h-(--size-target-min) w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-muted/50">
+      <CollapsibleTrigger className="group flex min-h-(--size-target-min) w-full items-center gap-2 rounded-lg px-2.5 py-2.5 text-left transition-colors duration-fast ease-enter hover:bg-accent">
         <Icon
-          className="shrink-0 transition-transform group-data-[state=open]:rotate-90"
+          className="shrink-0 transition-transform duration-normal ease-enter group-data-[state=open]:rotate-90"
           icon={ChevronRightIcon}
           size="sm"
           tone="muted"
         />
-        <span className="type-body">Request Body</span>
+        <span className="type-nav">Request Body</span>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <div className="border-t">
+        <div className="flex flex-col rounded-xl bg-background py-1">
           {children ??
             requestBody?.map((prop) => (
               <SchemaDisplayProperty key={prop.name} {...prop} depth={0} />
@@ -353,17 +354,17 @@ export const SchemaDisplayResponse = ({
 
   return (
     <Collapsible className={cn(className)} defaultOpen {...props}>
-      <CollapsibleTrigger className="press group flex min-h-(--size-target-min) w-full items-center gap-2 px-4 py-3 text-left transition-colors hover:bg-muted/50">
+      <CollapsibleTrigger className="group flex min-h-(--size-target-min) w-full items-center gap-2 rounded-lg px-2.5 py-2.5 text-left transition-colors duration-fast ease-enter hover:bg-accent">
         <Icon
-          className="shrink-0 transition-transform group-data-[state=open]:rotate-90"
+          className="shrink-0 transition-transform duration-normal ease-enter group-data-[state=open]:rotate-90"
           icon={ChevronRightIcon}
           size="sm"
           tone="muted"
         />
-        <span className="type-body">Response</span>
+        <span className="type-nav">Response</span>
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <div className="border-t">
+        <div className="flex flex-col rounded-xl bg-background py-1">
           {children ??
             responseBody?.map((prop) => (
               <SchemaDisplayProperty key={prop.name} {...prop} depth={0} />
@@ -410,7 +411,7 @@ export const SchemaDisplay = ({
     <SchemaDisplayContext.Provider value={contextValue}>
       <div
         className={cn(
-          "overflow-hidden rounded-lg border bg-card",
+          "overflow-hidden rounded-2xl bg-muted",
           className
         )}
         {...props}
@@ -449,7 +450,7 @@ export const SchemaDisplayBody = ({
   children,
   ...props
 }: SchemaDisplayBodyProps) => (
-  <div className={cn("divide-y", className)} {...props}>
+  <div className={cn("flex flex-col gap-1", className)} {...props}>
     {children}
   </div>
 );
@@ -463,7 +464,7 @@ export const SchemaDisplayExample = ({
 }: SchemaDisplayExampleProps) => (
   <pre
     className={cn(
-      "type-code mx-4 mb-4 overflow-auto rounded-md bg-muted p-4",
+      "type-code mx-2 mb-2 overflow-auto rounded-xl bg-ink p-5 text-ink-foreground",
       className
     )}
     {...props}

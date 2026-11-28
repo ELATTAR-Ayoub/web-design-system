@@ -43,14 +43,14 @@ export function ToggleGroupSortSpecimen() {
         <ToggleGroupItem value="name">Name</ToggleGroupItem>
       </ToggleGroup>
 
-      <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+      <ul className="flex flex-col gap-1 overflow-hidden rounded-xl bg-muted p-2">
         {sorted.map((card) => (
           <li key={card.name} className="flex items-center justify-between gap-3 px-4 py-3">
             <span className="min-w-0">
               <span className="type-small block truncate text-foreground">{card.name}</span>
               <span className="type-small text-muted-foreground">{card.pulledAgo}</span>
             </span>
-            <span className="type-number-sm shrink-0 text-action-ink">
+            <span className="type-number-sm shrink-0 text-foreground">
               ${card.price.toFixed(2)}
             </span>
           </li>

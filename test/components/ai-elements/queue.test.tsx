@@ -49,9 +49,11 @@ describe("Queue", () => {
         </QueueSection>
       </Queue>,
     );
-    expect(container.firstChild).toHaveClass("shadow-sm");
+    // Space and fill: the queue is a muted surface, no border and no shadow.
+    expect(container.firstChild).toHaveClass("bg-muted", "rounded-2xl");
+    expect(container.firstChild).not.toHaveClass("shadow-sm");
     expect(screen.getByText("2 Todos")).toBeInTheDocument();
-    expect(screen.getByText("Open item")).toHaveClass("text-muted-foreground");
+    expect(screen.getByText("Open item")).toHaveClass("text-foreground");
     expect(screen.getByText("Done item")).toHaveClass("line-through");
     expect(screen.getByText("desc")).toHaveClass("type-small");
     expect(screen.getByText("file.txt")).toHaveClass("max-w-20");

@@ -13,7 +13,7 @@ import { catalogEntriesIn, docRoute } from "@/lib/ds/docs/catalog";
 import { plainDescription } from "@/lib/ds/docs/description";
 
 export const metadata: Metadata = {
-  title: "Charts — Elattar's Design System",
+  title: "Charts · Elattar's Design System",
   description:
     "Seventy live charts across seven families, each with real data states and source.",
 };
@@ -51,18 +51,19 @@ export default async function ChartsLanding({
       <DsPageHeader
         eyebrow="Components"
         title="Charts"
-        blurb="Seventy charts across seven families, each drawn by the real component. Explore a live state, inspect its source, or open the component reference to understand the chart engine."
+        blurb="Seventy charts across seven families, each drawn by the real component in three greys and a track. Every specimen carries its ready, empty, loading and error states and its source."
       />
 
-      <div className="-mt-8 mb-16 flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 pt-6">
         <Button asChild><a href="#browse-charts">Browse Charts</a></Button>
         <Button asChild variant="secondary"><Link href={docRoute("chart")}>Documentation</Link></Button>
       </div>
 
       <DsSection
         id="browse-charts"
-        title="Browse charts"
-        description="Choose a family, then switch any specimen between its actual ready, empty, loading, and error states. The code view comes from the same authored reference as the component pages."
+        toc="Browse charts"
+        title="Every family, in every state it can be in"
+        description="The code view comes from the same authored reference as the component pages."
       >
         <ChartFamilyTabs
           selected={selected.id}
@@ -74,7 +75,7 @@ export default async function ChartsLanding({
           </PreviewCode>
         </div>
         <p className="type-small mt-4 text-muted-foreground">
-          Need API details? Read the {selected.title.toLowerCase()} section in{" "}
+          The API for these lives in the {selected.title.toLowerCase()} section of{" "}
           <Link className="text-action-ink underline underline-offset-4" href={`${docRoute(selected.doc)}#${selected.id}`}>
             the component reference
           </Link>.
@@ -83,8 +84,9 @@ export default async function ChartsLanding({
 
       <DsSection
         id="component-reference"
-        title="Component reference"
-        description="The gallery answers which chart to use. These pages explain the primitives, geometry, interactions, and API underneath."
+        toc="Component reference"
+        title="The reference explains the engine under the gallery"
+        description="The gallery answers which chart to use. These pages cover the primitives, geometry, interactions and API underneath."
       >
         <IndexGrid>
           {entries.map(({ meta, contract }) => (

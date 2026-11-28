@@ -61,7 +61,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger press inline-flex h-10 w-max items-center justify-center gap-1.5 rounded-full border border-transparent px-4 type-nav whitespace-nowrap text-muted-foreground outline-none select-none hover:bg-secondary hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-secondary data-[state=open]:text-foreground"
+  "group/navigation-menu-trigger press inline-flex h-8 w-max items-center justify-center gap-1.5 rounded-md px-2.5 type-small whitespace-nowrap text-muted-foreground select-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 data-[state=open]:bg-accent data-[state=open]:text-foreground"
 )
 
 function NavigationMenuTrigger({
@@ -79,7 +79,7 @@ function NavigationMenuTrigger({
       <Icon
         icon={ChevronDown}
         size="sm"
-        className="transition-transform duration-normal ease-enter group-data-[state=open]/navigation-menu-trigger:rotate-180"
+        className="text-muted-foreground transition-transform duration-normal ease-enter group-data-[state=open]/navigation-menu-trigger:rotate-180"
       />
     </NavigationMenuPrimitive.Trigger>
   )
@@ -95,9 +95,9 @@ function NavigationMenuContent({
       className={cn(
         "top-0 left-0 w-full p-2",
         "data-[motion^=from-]:anim-enter data-[motion^=to-]:anim-exit [--enter-y:0px] [--enter-scale:1]",
-        "group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-2 group-data-[viewport=false]/navigation-menu:overflow-hidden group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-md group-data-[viewport=false]/navigation-menu:ring-1 group-data-[viewport=false]/navigation-menu:ring-foreground/10",
+        "group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-2 group-data-[viewport=false]/navigation-menu:overflow-hidden group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-lg",
         "group-data-[viewport=false]/navigation-menu:data-[state=open]:anim-open group-data-[viewport=false]/navigation-menu:data-[state=closed]:anim-close",
-        "**:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none md:absolute md:w-auto",
+        "md:absolute md:w-auto",
         "group-data-[viewport=false]/navigation-menu:max-w-[calc(100vw-2rem)]",
         className
       )}
@@ -116,7 +116,7 @@ function NavigationMenuViewport({
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
         className={cn(
-          "origin-top-center relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 md:w-(--radix-navigation-menu-viewport-width) data-[state=open]:anim-open data-[state=closed]:anim-close",
+          "origin-top-center relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-lg md:w-(--radix-navigation-menu-viewport-width) data-[state=open]:anim-open data-[state=closed]:anim-close",
           className
         )}
         {...props}
@@ -133,7 +133,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "press flex items-center gap-2 rounded-md px-3 py-2 type-small text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-active:bg-accent data-active:text-accent-foreground [&_svg:not([class*='size-'])]:size-4",
+        "press flex items-center gap-2 rounded-md px-2.5 py-1.75 type-small text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-active:bg-accent data-active:text-foreground [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -155,7 +155,7 @@ function NavigationMenuIndicator({
       )}
       {...props}
     >
-      <div className="size-2 translate-y-1/2 rotate-45 rounded-tl-sm bg-popover ring-1 ring-foreground/10" />
+      <div className="size-2 translate-y-1/2 rotate-45 rounded-tl-sm bg-popover" />
     </NavigationMenuPrimitive.Indicator>
   )
 }

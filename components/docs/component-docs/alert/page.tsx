@@ -29,7 +29,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "All five tones together — default, success, info, destructive, warning. Only the icon and the bloom behind it change between them; full copy and the action slot are shown in Variants below.",
+        "All five tones on one filled callout: default, success, info, destructive and warning. The fill stays muted and the hue lands on the icon, with a faint tint for the three state tones. Info has no hue of its own and stays grey.",
       render: (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Alert className="text-left">
@@ -108,7 +108,7 @@ export function DepositCleared() {
       id: "variants",
       title: "Variants",
       description:
-        "Five variants. Stock shadcn only ships default and destructive, so success, warning and info were added to cover the states the brief requires. Every variant shares the same background, border and text colour — only the icon and the bloom behind it change, three declarations. Stock shadcn tints the whole card and recolours the copy; five tinted cards on one page read as a traffic light rather than as one component, and body text is the least legible place to spend a hue.",
+        "Five variants. Stock shadcn only ships default and destructive, so success, warning and info were added to cover the states the brief requires. Every variant is the same rounded-xl muted callout with no border. Success, warning and destructive take their hue on the icon and an 8% tint on the fill; default and info stay grey, because the system has no info hue. The copy never changes colour: body text is the least legible place to spend a hue.",
       label: "All five variants",
       render: (
         <div className="space-y-4">
@@ -332,7 +332,7 @@ export function DepositCleared() {
                 },
                 {
                   k: "Colour is not the only signal",
-                  v: "Every variant shares one background, border and text colour; only the icon and the bloom behind it change. That keeps the words at full contrast and puts the tone in a channel a screen reader and a colour-blind reader both get — the glyph — rather than in the least legible place to spend a hue.",
+                  v: "Every variant shares one text colour; only the icon and a faint fill tint change. That keeps the words at full contrast and puts the tone in the glyph, a channel a screen reader and a colour-blind reader both get, rather than in the least legible place to spend a hue.",
                 },
               ]}
             />

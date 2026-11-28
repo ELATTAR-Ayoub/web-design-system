@@ -82,7 +82,7 @@ export const WebPreview = ({
     <WebPreviewContext.Provider value={contextValue}>
       <div
         className={cn(
-          "flex size-full flex-col rounded-lg border bg-card",
+          "flex size-full flex-col gap-2 rounded-2xl bg-muted p-2",
           className
         )}
         {...props}
@@ -101,7 +101,7 @@ export const WebPreviewNavigation = ({
   ...props
 }: WebPreviewNavigationProps) => (
   <div
-    className={cn("flex items-center gap-1 border-b p-2", className)}
+    className={cn("flex items-center gap-1", className)}
     {...props}
   >
     {children}
@@ -176,7 +176,7 @@ export const WebPreviewUrl = ({
 
   return (
     <Input
-      className="flex-1"
+      className="flex-1 bg-background"
       onChange={onChange ?? handleChange}
       onKeyDown={handleKeyDown}
       placeholder="Enter URL..."
@@ -200,7 +200,7 @@ export const WebPreviewBody = ({
   const { url } = useWebPreview();
 
   return (
-    <div className="flex-1">
+    <div className="flex-1 overflow-hidden rounded-xl bg-background">
       <iframe
         className={cn("size-full", className)}
         // oxlint-disable-next-line eslint-plugin-react(iframe-missing-sandbox)
@@ -232,14 +232,15 @@ export const WebPreviewConsole = ({
 
   return (
     <Collapsible
-      className={cn("border-t bg-muted/50 type-code", className)}
+      className={cn(// Vendored change: the console is an ink surface in both themes.
+        "overflow-hidden rounded-xl bg-ink text-ink-foreground type-code", className)}
       onOpenChange={setConsoleOpen}
       open={consoleOpen}
       {...props}
     >
       <CollapsibleTrigger asChild>
         <Button
-          className="flex min-h-(--size-target-min) w-full items-center justify-between p-4 text-left hover:bg-muted/50"
+          className="flex min-h-(--size-target-min) w-full items-center justify-between rounded-none px-5 py-3.5 text-left text-ink-foreground hover:bg-ink-surface hover:text-ink-foreground"
           variant="ghost"
         >
           {/* Vendored change: the role sits on a span, because Button's own `text-sm` (utilities layer) beats `type-nav` (components layer) when both are on the button itself. */}
@@ -248,29 +249,30 @@ export const WebPreviewConsole = ({
           <Icon
             icon={ChevronDownIcon}
             size="md"
+            tone="inherit"
             className={cn(
-              "transition-transform duration-normal ease-enter",
+              "text-ink-muted transition-transform duration-normal ease-enter",
               consoleOpen && "rotate-180"
             )}
           />
         </Button>
       </CollapsibleTrigger>
-      <CollapsibleContent className="px-4 pb-4 outline-none">
+      <CollapsibleContent className="px-5 pb-5 outline-none">
         <div className="max-h-48 space-y-1 overflow-y-auto">
           {logs.length === 0 ? (
-            <p className="text-muted-foreground">No console output</p>
+            <p className="text-ink-muted">No console output</p>
           ) : (
             logs.map((log) => (
               <div
                 className={cn(
                   "type-code",
-                  log.level === "error" && "text-destructive-ink",
-                  log.level === "warn" && "text-warning-ink",
-                  log.level === "log" && "text-foreground"
+                  log.level === "error" && "text-ink-signal",
+                  log.level === "warn" && "text-ink-warning",
+                  log.level === "log" && "text-ink-foreground"
                 )}
                 key={`${log.timestamp.getTime()}-${log.level}-${log.message}`}
               >
-                <span className="text-muted-foreground">
+                <span className="text-ink-faint">
                   {log.timestamp.toLocaleTimeString()}
                 </span>{" "}
                 {log.message}

@@ -103,18 +103,22 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, classNam
         aria-valuemax={last}
         aria-valuenow={index}
         aria-valuetext={value}
-        className="bg-foreground/8 relative mt-2.5 h-5.5 cursor-pointer touch-none rounded-full outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="relative mt-2.5 h-5.5 cursor-pointer touch-none rounded-full select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         onPointerDown={handlePointerDown}
         onPointerMove={(event) => {
           if (event.buttons & 1) followPointer(event);
         }}
         onKeyDown={handleKeyDown}
       >
+        {/* The reading system's meter: a muted track, the filled part and the
+            thumb in the accent, the thumb lifted off the fill by a ring of
+            the page. */}
+        <span aria-hidden className="absolute inset-x-0 top-1/2 -mt-1.25 h-2.5 rounded-full bg-muted" />
         <span
           data-slot="effort-fill"
           className={cn(
-            "effort-glide absolute inset-y-0 left-0 rounded-full",
-            maxed ? "bg-agent/35" : "bg-foreground/18",
+            "effort-glide absolute top-1/2 left-0 -mt-1.25 h-2.5 rounded-full",
+            maxed ? "bg-agent" : "bg-action-ink",
           )}
           style={{ width: fillWidth(index, efforts.length) }}
         />
@@ -122,15 +126,15 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, classNam
           <i
             key={label}
             data-slot="effort-notch"
-            className="bg-foreground/30 absolute top-1/2 -mt-0.5 -ml-0.5 size-1 rounded-full"
+            className="bg-subtle-foreground absolute top-1/2 -mt-0.5 -ml-0.5 size-1 rounded-full"
             style={{ left: notchLeft(i, efforts.length) }}
           />
         ))}
         <span
           data-slot="effort-thumb"
           className={cn(
-            "effort-glide absolute -top-0.75 -ml-1.75 h-7 w-3.5 rounded-full",
-            maxed ? "bg-agent" : "bg-foreground",
+            "effort-glide absolute top-1/2 -mt-2.25 -ml-2.25 size-4.5 rounded-full ring-4 ring-background",
+            maxed ? "bg-agent" : "bg-action-ink",
           )}
           style={{ left: notchLeft(index, efforts.length) }}
         />

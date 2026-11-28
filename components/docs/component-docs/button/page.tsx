@@ -62,10 +62,10 @@ export function OpenPackSpecimen() {
         )}
       </Button>
       {pull && status === "done" && (
-        <div className="rounded-xl border border-border bg-card p-5 text-left">
+        <div className="rounded-xl bg-muted p-5 text-left">
           <p className="type-h4 text-foreground">{pull.name}</p>
           <Badge variant="premium">{pull.rarity}</Badge>
-          <p className="type-number-lg text-action-ink">{pull.value}</p>
+          <p className="type-number-lg text-foreground">{pull.value}</p>
         </div>
       )}
     </div>
@@ -98,14 +98,14 @@ export function DepositAction() {
       id: "variants",
       title: "Variants",
       description:
-        "Seven variants, ordered by emphasis. Only one primary or premium button should be visible in any single decision area — if two compete, the user cannot tell what the screen wants.",
+        "Seven variants, ordered by emphasis. Only one primary button should be visible in any single decision area; if two compete, the user cannot tell what the screen wants. The primary pill is the action accent; everything else is grey.",
       label: "Variants",
       render: (
         <StateGrid cols={4}>
-          <StateCell label="default" note="Primary action. Blue.">
+          <StateCell label="default" note="Primary action. The accent.">
             <Button>Open Pack</Button>
           </StateCell>
-          <StateCell label="premium" note="Money & reward. Lime.">
+          <StateCell label="premium" note="Alias of default.">
             <Button variant="premium">Deposit Funds</Button>
           </StateCell>
           <StateCell label="secondary" note="Neutral, beside a primary.">
@@ -170,7 +170,7 @@ export function DepositAction() {
               <p className="type-small mt-3 text-muted-foreground">xl · 56px</p>
             </div>
           </Row>
-          <Row align="end" className="border-t border-border pt-6">
+          <Row align="end" className="pt-6">
             <div className="text-center">
               <Button size="icon-xs" variant="ghost" aria-label="Search, extra small">
                 <Icon icon={Search} size="xs" tone="inherit" />
@@ -242,13 +242,13 @@ export function DepositAction() {
               <Icon icon={Share2} size="md" tone="inherit" />
             </Button>
             <Button size="icon" variant="ghost" aria-label="Favourite this card">
-              <Icon icon={Heart} size="md" tone="value" />
+              <Icon icon={Heart} size="md" tone="action" />
             </Button>
           </Row>
           <p className="type-small text-muted-foreground">
-            The last icon-only button above uses the lime <Code>value</Code> tone
-            deliberately — a favourited card is a value signal, and that is one of
-            lime&rsquo;s permitted jobs outside the <Code>premium</Code> variant itself.
+            The last icon-only button above marks its glyph with the{" "}
+            <Code>action</Code> tone: a favourited card is a selected item, and
+            a selected mark is the one job the accent has outside the primary pill.
           </p>
           <div className="max-w-40">
             <Button className="w-full" variant="outline">
@@ -262,7 +262,7 @@ export function DepositAction() {
 </Button>
 
 <Button size="icon" variant="ghost" aria-label="Favourite this card">
-  <Icon icon={Heart} size="md" tone="value" />
+  <Icon icon={Heart} size="md" tone="action" />
 </Button>
 
 <Button variant="outline" className="w-40">

@@ -110,7 +110,7 @@ export function ReducerWalkthrough() {
         </p>
       </div>
 
-      <div className="rounded-lg border border-border bg-background p-4">
+      <div className="rounded-lg bg-muted p-4">
         <p className="type-label text-muted-foreground">
           {stepIndex === 0 ? "Not started" : "Last applied"}
         </p>

@@ -30,7 +30,7 @@ export const spec: ComponentDocSpec = {
       description:
         "A searchable, keyboard-driven list of actions, usable inline on a page as shown here, or opened as a modal palette through CommandDialog (see Examples).",
       render: (
-        <Command className="max-w-sm rounded-lg border border-border bg-card">
+        <Command className="max-w-sm rounded-lg bg-muted">
           <CommandInput placeholder="Search packs, cards and actions…" />
           <CommandList>
             <CommandEmpty>Nothing matches that.</CommandEmpty>
@@ -49,7 +49,7 @@ export const spec: ComponentDocSpec = {
           </CommandList>
         </Command>
       ),
-      source: `<Command className="rounded-lg border border-border bg-card">
+      source: `<Command className="rounded-lg bg-muted">
   <CommandInput placeholder="Search packs, cards and actions…" />
   <CommandList>
     <CommandEmpty>Nothing matches that.</CommandEmpty>
@@ -123,7 +123,7 @@ export function GlobalPalette() {
       render: (
         <div className="space-y-6">
           <Panel label="Command" note="Ctrl + K, in real use">
-            <Command className="rounded-lg border border-border bg-card">
+            <Command className="rounded-lg bg-muted">
               <CommandInput placeholder="Search packs, cards and actions…" />
               <CommandList>
                 <CommandEmpty>Nothing matches that.</CommandEmpty>
@@ -229,7 +229,7 @@ export function GlobalPalette() {
           body: (
             <StateGrid cols={3}>
               <StateCell label="rest">
-                <Command className="w-56 rounded-lg border border-border bg-card">
+                <Command className="w-56 rounded-lg bg-muted">
                   <CommandInput placeholder="Search…" aria-label="Rest" />
                   <CommandList>
                     <CommandGroup heading="Packs">
@@ -239,7 +239,7 @@ export function GlobalPalette() {
                 </Command>
               </StateCell>
               <StateCell label="disabled item">
-                <Command className="w-56 rounded-lg border border-border bg-card">
+                <Command className="w-56 rounded-lg bg-muted">
                   <CommandInput placeholder="Search…" aria-label="Disabled item" />
                   <CommandList>
                     <CommandGroup heading="Packs">
@@ -249,7 +249,7 @@ export function GlobalPalette() {
                 </Command>
               </StateCell>
               <StateCell label="disabled reason" note="Row explains itself">
-                <Command className="w-56 rounded-lg border border-border bg-card">
+                <Command className="w-56 rounded-lg bg-muted">
                   <CommandInput placeholder="Search…" aria-label="Disabled reason" />
                   <CommandList>
                     <CommandGroup heading="Packs">
@@ -264,7 +264,7 @@ export function GlobalPalette() {
                 </Command>
               </StateCell>
               <StateCell label="empty" note="No results in the list">
-                <Command className="w-56 rounded-lg border border-border bg-card">
+                <Command className="w-56 rounded-lg bg-muted">
                   <CommandInput placeholder="Search…" aria-label="Empty" />
                   <CommandList>
                     <CommandEmpty>Nothing matches that.</CommandEmpty>

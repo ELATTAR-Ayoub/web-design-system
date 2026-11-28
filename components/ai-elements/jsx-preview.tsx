@@ -285,7 +285,7 @@ export const JSXPreviewError = memo(
     return (
       <div
         className={cn(
-          "flex items-center gap-2 rounded-md border border-destructive/50 bg-destructive/10 p-3 type-small text-destructive-ink",
+          "grid grid-cols-[1.25rem_1fr] items-start gap-3 rounded-xl bg-destructive/8 px-4.5 py-4 type-small text-foreground [&>svg]:mt-0.5 [&>svg]:text-destructive-ink",
           className
         )}
         {...props}

@@ -52,7 +52,7 @@ export const Plan = ({
   return (
     <PlanContext.Provider value={contextValue}>
       <Collapsible asChild data-slot="plan" {...props}>
-        <Card className={cn("shadow-none", className)}>{children}</Card>
+        <Card className={cn("rounded-2xl", className)}>{children}</Card>
       </Collapsible>
     </PlanContext.Provider>
   );

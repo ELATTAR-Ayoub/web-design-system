@@ -55,7 +55,7 @@ export function PaginationShowcase() {
         {rows.map((name) => (
           <li
             key={name}
-            className="type-small truncate rounded-md border border-border bg-card px-3 py-2 text-foreground"
+            className="type-small truncate rounded-md bg-muted px-3 py-2 text-foreground"
           >
             {name}
           </li>

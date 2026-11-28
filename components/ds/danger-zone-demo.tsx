@@ -61,9 +61,9 @@ export function DangerZone({
   return (
     <section
       aria-labelledby={headingId}
-      className="overflow-hidden rounded-lg border border-destructive/30 bg-card"
+      className="overflow-hidden rounded-xl bg-muted"
     >
-      <div className="flex items-center gap-2 border-b border-destructive/30 bg-destructive/8 px-5 py-3">
+      <div className="flex items-center gap-2 bg-destructive/8 px-5 py-3">
         <Icon icon={ShieldAlert} size="sm" tone="error" />
         <h3 id={headingId} className="type-label text-destructive-ink">
           Danger zone

@@ -32,8 +32,8 @@ export function PaymentMethodSpecimen() {
             key={m.value}
             htmlFor={`pm-${m.value}`}
             className={cn(
-              "flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-card p-4 transition-colors duration-fast hover:border-input",
-              "has-[[data-state=checked]]:border-action/50 has-[[data-state=checked]]:bg-action/12",
+              "flex cursor-pointer items-start gap-3 rounded-lg bg-muted p-4 transition-colors duration-fast ease-enter hover:bg-accent",
+              "has-[[data-state=checked]]:ring-[1.5px] has-[[data-state=checked]]:ring-action-ink",
             )}
           >
             <RadioGroupItem value={m.value} id={`pm-${m.value}`} className="mt-0.5" />
@@ -45,7 +45,7 @@ export function PaymentMethodSpecimen() {
         ))}
       </RadioGroup>
 
-      <div className="rounded-lg border border-border bg-muted p-4">
+      <div className="rounded-lg bg-muted p-4">
         <p className="type-small text-muted-foreground">
           Fee <span className="type-number-sm text-foreground">{chosen.fee}</span> · Arrives{" "}
           <span className="text-foreground">{chosen.arrival}</span>

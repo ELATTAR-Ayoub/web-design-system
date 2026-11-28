@@ -80,16 +80,17 @@ export function DocsSearch({ className }: { className?: string }) {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
+        size="sm"
         onClick={() => setOpen(true)}
-        className={cn("gap-2 px-2.5 sm:px-3", className)}
+        className={cn("gap-2 px-2.5 text-muted-foreground hover:text-foreground sm:px-3", className)}
       >
         <Icon icon={SearchIcon} size="sm" tone="inherit" />
-        <span className="type-nav hidden sm:inline">Search</span>
+        <span className="type-small hidden sm:inline">Search</span>
         {/* Decorative: the button is already named "Search", and a screen
             reader reading "Search Control K" as one name is worse than not
             knowing the shortcut. */}
-        <Kbd className="ms-2 hidden md:inline-flex" aria-hidden>
+        <Kbd className="ms-1 hidden bg-background md:inline-flex" aria-hidden>
           ⌘K
         </Kbd>
         {/* Carries the name at every width, because the visible word is gone

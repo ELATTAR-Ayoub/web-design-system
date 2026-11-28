@@ -80,7 +80,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "Base classes: rounded-lg border bg-card." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "Base classes: rounded-2xl bg-muted. No border." },
                 { k: "showValues?", v: "boolean. Controlled visibility. When set, it wins over the internal state." },
                 { k: "defaultShowValues?", v: "boolean, default false. Initial visibility when uncontrolled." },
                 { k: "onShowValuesChange?", v: "(show: boolean) => void. Called when the switch is toggled, in both modes." },
@@ -123,7 +123,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "The row container, divide-y." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "The row container: flex flex-col gap-1 px-2 pb-2, rows separated by a gap rather than a rule." },
               ]}
             />
           ),

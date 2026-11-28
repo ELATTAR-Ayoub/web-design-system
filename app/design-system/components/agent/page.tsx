@@ -8,21 +8,21 @@ import { Code, DoDont, DsSection, Note, Panel } from "@/components/ds/kit";
 import { docRoute } from "@/lib/ds/docs/catalog";
 
 export const metadata: Metadata = {
-  title: "Agent — Elattar's Design System",
+  title: "Agent · Elattar's Design System",
   description:
-    "A complete AI workspace — history, thread, composer, avatar and voice — pointed at whatever is actually answering.",
+    "A complete AI workspace: history, thread, composer, avatar and voice, pointed at whatever is actually answering.",
 };
 
 const SEAMS = [
   {
     seam: "transport",
     type: "AgentTransport",
-    what: "What it talks to. The whole reason this is reusable — implement one interface and the workspace points at your agent.",
+    what: "What it talks to. The reason this is reusable: implement one interface and the workspace points at your agent.",
   },
   {
     seam: "avatar",
     type: "AvatarRenderer",
-    what: "What it looks like. A mascot, a video, a photograph — one module satisfying one type. The state machine does not move.",
+    what: "What it looks like. A mascot, a video, a photograph: one module satisfying one type. The state machine does not move.",
   },
   {
     seam: "speech",
@@ -32,7 +32,7 @@ const SEAMS = [
   {
     seam: "toolStates",
     type: "ToolStateMap",
-    what: "What its tools mean, so the face can describe them honestly. Supplied rather than guessed — a status line that guesses is a status line that lies.",
+    what: "What its tools mean, so the face can describe them honestly. Supplied rather than guessed, because a status line that guesses is a status line that lies.",
   },
 ] as const;
 
@@ -46,18 +46,18 @@ export default function AgentLanding() {
           {
             id: "agent-parts",
             title: "Agent family",
-            description: "The workspace itself, the transport contract, and the parts built for it here — the avatar, the effort slider and the spark field.",
+            description: "The workspace itself, the transport contract, and the parts built for it here: the avatar, the effort slider and the spark field.",
             prefix: "agent-",
           },
           {
             id: "ai-elements",
             title: "AI Elements",
-            description: "Vercel AI Elements (Apache-2.0), vendored and restyled to the system's tokens — every part the AgentWorkspace is composed from, each documented on its own page.",
+            description: "Vercel AI Elements (Apache-2.0), vendored and restyled to the system's tokens: every part the AgentWorkspace is composed from, each documented on its own page.",
             prefix: "ai-",
           },
         ]}
       >
-        <div className="mb-16 flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 pt-6">
           <Button asChild size="lg">
             <Link href={docRoute("agent-workspace")}>Try the Workspace</Link>
           </Button>
@@ -68,7 +68,8 @@ export default function AgentLanding() {
 
         <DsSection
           id="live-agent"
-          title="Live agent"
+          toc="Live agent"
+          title="The live agent runs the real workspace on a scripted transport"
           description="Ask what is in stock, export your activity, or ask to buy a pack. Open the history drawer to switch conversations. Replies, tool calls and approval gates use the real workspace on an offline scripted transport."
         >
           <Panel label="AgentWorkspace" flush>
@@ -79,10 +80,10 @@ export default function AgentLanding() {
         </DsSection>
       </FamilyLanding>
 
-      <Note tone="action" title="Why this is its own family" className="mb-12">
+      <Note title="Why this is its own family" className="mt-(--gap-section)">
         Base components are shadcn restyled onto our tokens: vendored, generic,
         and regenerable. The agent workspace is neither vendored nor generic in
-        that sense — it is written from scratch, it is large, and it owns a
+        that sense: it is written from scratch, it is large, and it owns a
         state machine. But it knows nothing about any particular product, so it
         is not the thing you delete when you carry this system somewhere new.
         Putting it in <Code>ui/</Code> would have broken the rule that nothing
@@ -93,17 +94,18 @@ export default function AgentLanding() {
 
       <DsSection
         id="seams"
+        toc="Four seams"
         title="Four seams, and nothing else"
-        description="The workspace owns the composer, the thread, the face and the voice. It owns no protocol, no persona and no product knowledge. Everything specific arrives as a prop, and the seams do not know about each other — which is what stops this becoming a component that only works in the app it was written for."
+        description="The workspace owns the composer, the thread, the face and the voice. It owns no protocol, no persona and no product knowledge. Everything specific arrives as a prop, and the seams do not know about each other. That is what stops it becoming a component that only works in the app it was written for."
       >
-        <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+        <div className="flex flex-col gap-1.5">
           {SEAMS.map((seam) => (
-            <div key={seam.seam} className="px-6 py-5">
+            <div key={seam.seam} className="flex flex-col gap-1 rounded-lg bg-muted px-4.5 py-4">
               <div className="flex items-baseline gap-3">
-                <span className="type-code text-action-ink">{seam.seam}</span>
-                <span className="type-small text-muted-foreground">{seam.type}</span>
+                <span className="type-nav text-foreground">{seam.seam}</span>
+                <span className="type-xsmall text-muted-foreground">{seam.type}</span>
               </div>
-              <p className="type-small mt-2 text-muted-foreground">{seam.what}</p>
+              <p className="type-small text-muted-foreground">{seam.what}</p>
             </div>
           ))}
         </div>
@@ -111,7 +113,8 @@ export default function AgentLanding() {
 
       <DsSection
         id="rules"
-        title="Rules"
+        toc="Do and don't"
+        title="Honesty is the governing constraint"
         description="The workspace is the one place in this system where the component is answering to something outside the product. That makes honesty the governing constraint."
       >
         <DoDont
@@ -119,7 +122,7 @@ export default function AgentLanding() {
             "State what the agent actually did. A paperclip that means we sent the filename must not look like one that means we sent the file.",
             "Hold anything irreversible at an approval card, and describe it in a sentence a human can decide on.",
             "Map every tool onto a state, so the face and the status line say what is happening.",
-            "Ship the unhappy path — the failed tool, the declined approval, the empty transcript.",
+            "Ship the unhappy path: the failed tool, the declined approval, the empty transcript.",
           ]}
           donts={[
             "Advertise a capability the transport does not have. `capabilities` exists so the workspace renders only what this agent can really do.",

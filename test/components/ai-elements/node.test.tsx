@@ -62,7 +62,7 @@ describe("Node", () => {
     expect(container.querySelectorAll(".react-flow__handle")).toHaveLength(2);
   });
 
-  it("carries the token-driven band classes (border-b/border-t, bg-secondary) rather than an arbitrary value", () => {
+  it("header and footer are spacing on the filled node, not ruled bands", () => {
     const { container } = renderNode(
       <Node handles={{ source: false, target: false }}>
         <NodeHeader>
@@ -76,9 +76,9 @@ describe("Node", () => {
 
     const header = container.querySelector('[data-slot="card-header"]');
     const footer = container.querySelector('[data-slot="card-footer"]');
-    expect(header?.className).toContain("bg-secondary");
-    expect(header?.className).toContain("border-b");
-    expect(footer?.className).toContain("bg-secondary");
-    expect(footer?.className).toContain("border-t");
+    expect(header?.className).not.toContain("border-b");
+    expect(header?.className).toContain("rounded-t-2xl");
+    expect(footer?.className).not.toContain("border-t");
+    expect(footer?.className).toContain("rounded-b-2xl");
   });
 });

@@ -107,7 +107,7 @@ export function FilterButton() {
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <span className="type-number-sm cursor-help border-b border-dashed border-input text-muted-foreground">
+              <span className="type-number-sm cursor-help text-muted-foreground underline decoration-dotted underline-offset-[0.2em]">
                 412 / 2,000
               </span>
             </TooltipTrigger>
@@ -117,7 +117,7 @@ export function FilterButton() {
       ),
       source: `<Tooltip>
   <TooltipTrigger asChild>
-    <span className="cursor-help border-b border-dashed border-input text-muted-foreground">
+    <span className="cursor-help text-muted-foreground underline decoration-dotted underline-offset-[0.2em]">
       412 / 2,000
     </span>
   </TooltipTrigger>

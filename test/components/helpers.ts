@@ -14,7 +14,8 @@
 
 export function expectFocusRing(el: Element) {
   const cls = el.getAttribute("class") ?? "";
-  if (!/focus-visible:ring/.test(cls)) {
+  // A ring or, in the reading system, an outline offset from the control.
+  if (!/focus-visible:(?:ring|outline-(?!0(?:\s|$)|none|hidden))/.test(cls)) {
     throw new Error(
       `expected a focus-visible ring declaration on <${el.tagName.toLowerCase()}>, got: ${cls}`,
     );

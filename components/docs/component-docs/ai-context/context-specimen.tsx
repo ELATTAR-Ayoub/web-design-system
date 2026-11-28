@@ -28,7 +28,7 @@ const USAGE = {
 
 function PopupBody() {
   return (
-    <div className="w-60 divide-y overflow-hidden rounded-md border bg-popover">
+    <div className="flex w-60 flex-col gap-1 overflow-hidden rounded-xl bg-popover p-2 shadow-lg">
       <ContextContentHeader />
       <ContextContentBody className="space-y-1.5">
         <ContextInputUsage />
@@ -103,7 +103,7 @@ export function ContextExamples() {
     <Panel label="Custom rows">
       <div className="flex justify-center">
         <Context maxTokens={200_000} modelId="gpt-4o" usage={USAGE} usedTokens={54_300}>
-          <div className="w-60 divide-y overflow-hidden rounded-md border bg-popover">
+          <div className="flex w-60 flex-col gap-1 overflow-hidden rounded-xl bg-popover p-2 shadow-lg">
             <ContextContentHeader />
             <ContextContentBody>
               <ContextInputUsage>

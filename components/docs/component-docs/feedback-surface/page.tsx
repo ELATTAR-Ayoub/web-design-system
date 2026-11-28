@@ -1,42 +1,77 @@
-import { Meta, Note, Row } from "@/components/ds/kit";
+import { CircleAlert, CircleCheck, Info, TriangleAlert, type LucideIcon } from "lucide-react";
+
+import { Meta, Note } from "@/components/ds/kit";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
+import { Icon } from "@/components/ui/icon";
 
 import { meta } from "./meta";
 
+function Callout({
+  icon,
+  tone,
+  lead,
+  body,
+  tint,
+}: {
+  icon: LucideIcon;
+  tone: "muted" | "success" | "warning" | "error";
+  lead: string;
+  body: string;
+  tint?: string;
+}) {
+  return (
+    <div
+      role="note"
+      className={`grid grid-cols-[1.25rem_1fr] gap-3 rounded-xl px-4.5 py-4 type-body ${tint ?? "bg-muted"}`}
+    >
+      <Icon icon={icon} size="lg" tone={tone} className="mt-1" />
+      <p className="text-muted-foreground">
+        <strong className="text-foreground">{lead}</strong> {body}
+      </p>
+    </div>
+  );
+}
+
 function FeedbackSurfaceSpecimen() {
   return (
-    <Row className="w-full">
-      <div className="bloom-cosmic relative w-full max-w-sm rounded-xl border border-border bg-popover p-5 shadow-lg">
-        <span className="starfield" aria-hidden />
-        <p className="type-small relative text-foreground">
-          Pack opened — 3 rare cards inside.
-        </p>
-      </div>
-    </Row>
+    <div className="flex w-full max-w-lg flex-col gap-3">
+      <Callout icon={Info} tone="muted" lead="Scores move together." body="Adding or removing a theme changes the other scores." />
+      <Callout icon={CircleCheck} tone="success" lead="Published." body="The report is live for everyone on the team." />
+      <Callout icon={TriangleAlert} tone="warning" lead="Held for review." body="Two figures have no source line yet." />
+      <Callout
+        icon={CircleAlert}
+        tone="error"
+        lead="Stopped at budget."
+        body="The run ended before the last stage."
+        tint="bg-destructive/8"
+      />
+    </div>
   );
 }
 
 export const spec: ComponentDocSpec = {
   name: "feedback-surface",
   omitted: {
-    states: "bloom-cosmic and .starfield are decorative CSS applied to a host that already carries its own interaction and async states (a toast's entrance/exit, an Alert's type) — the bloom has nothing of its own to be at rest, hovered, focused, pressed, loading or empty about; it only swells slightly on the host's :hover.",
-    keyboard: "Two pseudo-element layers and a sibling span with no interactive role — nothing here is focusable, so there is no key it responds to. Keyboard behaviour on a toast or Alert belongs entirely to their own dismiss controls, documented on those pages.",
-    responsive: "The bloom is sized off its host, not off the viewport: overflow: hidden, isolation: isolate and the radial gradients all read the host's own box, so the effect simply fills whatever width and height the toast or Alert resolves to at any breakpoint. There is no breakpoint-specific rule in utilities.css to document separately from the host's own responsive behaviour.",
-      api: "There is no API: this is two CSS pseudo-elements on a host that already exists, reached by a class name. The props a reader wants belong to whatever is wearing it.",
-},
+    states: "The callout has no interaction of its own. A toast's entrance and exit, or an alert's dismiss control, belong to those components and are documented on their pages.",
+    keyboard: "The surface is a filled box with no focusable part. Any dismiss or action button inside it carries its own keyboard behaviour.",
+    responsive: "The grid is an icon column and a fluid body, so the text simply wraps at any width. There is no breakpoint rule of its own.",
+    api: "There is no component here: it is the class recipe Alert, Toaster and Note compose. The props a reader wants belong to those components.",
+  },
   sections: [
     {
       kind: "effect",
       id: "preview",
       title: "Effect",
       description:
-        "A near-black-to-glass surface reads this as screened light; a paper surface gets the same ramp painted straight, at 0.9, masked to the corner — light no longer multiplies, because a multiplied ramp over white reads as a grey-brown wash. Both fall out of the same declarations, keyed off .light / .dark. Hover swells the bloom; the host supplies overflow-hidden, isolation and a containing block, all of which bloom-cosmic sets for itself.",
-      appliedAs: "bloom-cosmic",
+        "One recipe in four tones. The fill stays grey for a neutral, good or alert notice; only the icon takes the hue. Harm may add a faint destructive tint. No coloured border, no glow.",
+      appliedAs: "rounded-xl bg-muted · grid-cols-[1.25rem_1fr]",
       render: <FeedbackSurfaceSpecimen />,
-      source: `<div className="bloom-cosmic relative rounded-xl bg-popover p-5 shadow-lg">
-  <span className="starfield" aria-hidden />
-  <p>Pack opened — 3 rare cards inside.</p>
+      source: `<div role="note" className="grid grid-cols-[1.25rem_1fr] gap-3 rounded-xl bg-muted px-4.5 py-4 type-body">
+  <Icon icon={Info} size="lg" tone="muted" />
+  <p className="text-muted-foreground">
+    <strong className="text-foreground">Scores move together.</strong> Adding or removing a theme changes the other scores.
+  </p>
 </div>`,
     },
     {
@@ -49,14 +84,13 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Set --bloom-1 / --bloom-2 to pick the pair of hues per surface type — sonner's toast does this per data-type in utilities.css; anything else composing bloom-cosmic sets the same two variables on the host.",
+        "Use a callout for a rule that stays true and changes how to read what follows. Lead with the takeaway in bold. Placed on a muted surface, the callout takes bg-background instead.",
       language: "tsx",
-      code: `<div
-  className="bloom-cosmic relative rounded-xl bg-popover p-5"
-  style={{ "--bloom-1": "var(--color-success)", "--bloom-2": "var(--color-action)" } as React.CSSProperties}
->
-  <span className="starfield" aria-hidden />
-  {/* content */}
+      code: `<div role="note" className="grid grid-cols-[1.25rem_1fr] gap-3 rounded-xl bg-muted px-4.5 py-4">
+  <Icon icon={TriangleAlert} size="lg" tone="warning" />
+  <p className="text-muted-foreground">
+    <strong className="text-foreground">Held for review.</strong> Two figures have no source line yet.
+  </p>
 </div>`,
     },
     {
@@ -69,20 +103,20 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 {
-                  k: "bloom-cosmic",
-                  v: "Two radial-gradient pseudo-elements (::before deep, ::after near) drifting on cosmic-drift-deep / cosmic-drift-near, blended screen at 0.75 in dark mode and painted normal at 0.9 in light mode. Sets overflow: hidden, isolation: isolate and z-index: 1 on direct children by itself.",
+                  k: "Surface",
+                  v: "rounded-xl bg-muted px-4.5 py-4, or bg-background when the callout sits on a muted group. Never a border.",
                 },
                 {
-                  k: ".starfield",
-                  v: "A sibling span carrying two SVG sparkle clusters (::before bottom-right, ::after top-right), each swaying on star-sway / star-sway-alt and nudging on hover.",
+                  k: "Layout",
+                  v: "grid grid-cols-[1.25rem_1fr] gap-3: an 18px icon in its own column, the body beside it.",
                 },
                 {
-                  k: "--bloom-1 / --bloom-2",
-                  v: "The only two variables a consumer sets. Defaults to the action ramp; sonner's five data-type rules in utilities.css are the reference for how a new surface type should set its own pair.",
+                  k: "Text",
+                  v: "type-body in text-muted-foreground, with a bold lead in text-foreground.",
                 },
                 {
-                  k: "Tokens read",
-                  v: "--color-action, --color-action, --color-action, --color-success, --color-info, --destructive and their -bright/-dark steps, depending on which pair --bloom-1/--bloom-2 point at.",
+                  k: "Tone",
+                  v: "On the icon only: text-success-ink, text-warning-ink or text-destructive-ink. Harm may add bg-destructive/8 to the fill. There is no info hue; a neutral notice stays grey.",
                 },
               ]}
             />
@@ -98,10 +132,12 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-body text-muted-foreground">
-              Decorative light and sparkle only — the toast or alert&rsquo;s type
-              (success, error, …) is still carried by its icon and copy, per
-              RULES §7&rsquo;s two-signal rule; the bloom is atmosphere on top of
-              that, never the only signal.
+              Colour is never the only signal. The tone is carried by the icon
+              shape and the bold lead as well as the hue, so a reader who
+              cannot see the colour still gets the meaning. A static callout is
+              role=&quot;note&quot;; one that appears in response to an action
+              is announced by its host, role=&quot;status&quot; or
+              role=&quot;alert&quot;.
             </p>
           ),
         },
@@ -115,13 +151,9 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <Note tone="action">
-              Not in motion.css&rsquo;s vanishing-keyframe ledger because none of
-              these keyframes end at zero opacity — cosmic-drift-deep,
-              cosmic-drift-near, star-sway and star-sway-alt only ever animate
-              transform and rotate. The blanket prefers-reduced-motion rule
-              collapses them to a single frame and nothing painted disappears;
-              the surface is left showing one static arrangement of the bloom
-              and the sparkles instead of a drifting one.
+              The surface does not animate. A toast built on it enters with
+              anim-enter, which the reduced-motion rule in motion.css shortens
+              to an instant change.
             </Note>
           ),
         },

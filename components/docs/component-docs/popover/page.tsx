@@ -28,7 +28,7 @@ export const spec: ComponentDocSpec = {
         "Non-modal, anchored to a control. Used for the odds explainer, quick filters and the notification panel. The page underneath stays usable.",
       render: (
         <Row className="justify-center">
-          <div className="flex w-full max-w-md items-center justify-between gap-4 rounded-lg border border-border bg-card px-4 py-3">
+          <div className="flex w-full max-w-md items-center justify-between gap-4 rounded-lg bg-muted px-4 py-3">
             <div>
               <p className="type-body text-foreground">Eclipse Vault</p>
               <p className="type-small text-muted-foreground">Legendary odds 0.42% per card</p>

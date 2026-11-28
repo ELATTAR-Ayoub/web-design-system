@@ -470,7 +470,7 @@ export const VoiceSelectorBullet = ({
 }: VoiceSelectorBulletProps) => (
   <span
     aria-hidden="true"
-    className={cn("select-none text-border", className)}
+    className={cn("select-none text-subtle-foreground", className)}
     {...props}
   >
     &bull;
@@ -522,7 +522,7 @@ export const VoiceSelectorPreview = ({
       onClick={handleClick}
       size="icon-sm"
       type="button"
-      variant="outline"
+      variant="secondary"
       {...props}
     >
       {icon}

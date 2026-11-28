@@ -14,11 +14,11 @@ export function SkeletonShowcase() {
     <div className="w-full max-w-72 space-y-4">
       <div
         aria-busy={!loaded}
-        className="rounded-lg border border-border bg-card p-4"
+        className="rounded-lg bg-muted p-4"
       >
         {loaded ? (
           <div className="anim-enter">
-            <div className="mb-4 h-32 w-full rounded-md border border-action/30 bg-action/12" />
+            <div className="mb-4 h-32 w-full rounded-lg bg-background" />
             <p className="type-small text-muted-foreground">Eclipse Vault · #044</p>
             <p className="type-h4 mt-1 text-foreground">Voidwing Ascendant</p>
             <Badge variant="premium" className="mt-4">

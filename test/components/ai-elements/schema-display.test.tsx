@@ -7,25 +7,25 @@ import { SchemaDisplay } from "@/components/ai-elements/schema-display";
 const setup = () => userEvent.setup({ pointerEventsCheck: 0 });
 
 describe("SchemaDisplay", () => {
-  it("renders the basic composition (method + path only) on the card surface", () => {
+  it("renders the basic composition (method + path only) on the muted surface", () => {
     const { container } = render(<SchemaDisplay method="GET" path="/api/users" />);
     const root = container.firstElementChild as HTMLElement;
-    expect(root.className).toMatch(/\bbg-card\b/);
-    expect(screen.getByText("GET").getAttribute("data-variant")).toBe("success");
+    expect(root.className).toMatch(/\bbg-muted\b/);
+    expect(screen.getByText("GET").getAttribute("data-variant")).toBe("secondary");
     expect(screen.getByText("/api/users").className).toMatch(
       /\btype-identifier\b/
     );
   });
 
-  it("maps each HTTP method to its semantic Badge variant", () => {
+  it("maps each HTTP method to a grey Badge, DELETE alone to the harm hue", () => {
     const cases: Array<[
       "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
       string,
     ]> = [
-      ["GET", "success"],
-      ["POST", "info"],
-      ["PUT", "warning"],
-      ["PATCH", "warning"],
+      ["GET", "secondary"],
+      ["POST", "secondary"],
+      ["PUT", "secondary"],
+      ["PATCH", "secondary"],
       ["DELETE", "destructive"],
     ];
     for (const [method, variant] of cases) {
@@ -35,10 +35,10 @@ describe("SchemaDisplay", () => {
     }
   });
 
-  it("highlights {param} path segments with the info-ink token", () => {
+  it("sets {param} path segments apart in the muted grey (there is no info hue)", () => {
     render(<SchemaDisplay method="GET" path="/api/users/{userId}" />);
     const highlighted = screen.getByText("{userId}");
-    expect(highlighted.className).toMatch(/\btext-info-ink\b/);
+    expect(highlighted.className).toMatch(/\btext-muted-foreground\b/);
   });
 
   it("renders parameters (path/query, required) from the ae 'params' example", () => {
@@ -93,7 +93,7 @@ describe("SchemaDisplay", () => {
     expect(screen.getByText("sku")).toBeInTheDocument();
   });
 
-  it("each collapsible section header wears press and toggles independently", async () => {
+  it("each collapsible section header fills on hover (no press-shrink) and toggles independently", async () => {
     const user = setup();
     render(
       <SchemaDisplay
@@ -106,7 +106,8 @@ describe("SchemaDisplay", () => {
     const trigger = screen
       .getByText("Parameters")
       .closest('[data-slot="collapsible-trigger"]') as HTMLElement;
-    expect(trigger.className).toMatch(/\bpress\b/);
+    expect(trigger.className).not.toMatch(/\bpress\b/);
+    expect(trigger.className).toMatch(/\bhover:bg-accent\b/);
     expect(trigger.getAttribute("data-state")).toBe("open");
     expect(screen.getByText("q")).toBeInTheDocument();
 

@@ -52,7 +52,7 @@ describe("Agent", () => {
     expect(name.className).not.toMatch(/\btext-sm\b|\bfont-medium\b/);
     const badge = screen.getByText("claude-sonnet");
     expect(badge).toHaveAttribute("data-slot", "badge");
-    // A model id is a code people read back; type-identifier follows type-badge
+    // A model id is a code people read back; type-identifier follows type-label
     // in typeset.css, so it wins on the shared properties.
     expect(badge.className).toContain("type-identifier");
     expect(badge.className).not.toMatch(/(?<![\w-])font-mono\b|\btext-xs\b/);

@@ -6,18 +6,18 @@ import { cn } from "@/lib/utils"
 import { Spinner } from "@/components/ui/spinner"
 
 const buttonStyles = cva(
-  "group/button relative isolate inline-flex min-w-0 max-w-full shrink-0 items-center justify-center overflow-hidden rounded-pill border border-transparent bg-clip-padding whitespace-nowrap outline-none select-none press focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button relative isolate inline-flex min-w-0 max-w-full shrink-0 items-center justify-center overflow-hidden rounded-full border border-transparent bg-clip-padding whitespace-nowrap outline-none select-none press focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "sheen-action bg-primary text-primary-foreground shadow-btn-primary active:shadow-btn-down",
+          "sheen-action bg-primary text-primary-foreground",
         premium:
-          "foil-value text-value-foreground shadow-btn-value hover:shadow-glow-value active:shadow-btn-down",
+          "foil-value text-action-foreground",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-accent aria-expanded:bg-accent",
         outline:
-          "border-input bg-card text-foreground shadow-btn hover:bg-muted active:shadow-btn-down aria-expanded:bg-muted",
+          "border-input bg-card text-foreground hover:bg-muted aria-expanded:bg-muted",
         ghost:
           "text-muted-foreground hover:bg-secondary hover:text-foreground active:bg-muted aria-expanded:bg-secondary aria-expanded:text-foreground",
         destructive:

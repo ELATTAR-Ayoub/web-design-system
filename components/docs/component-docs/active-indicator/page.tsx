@@ -87,7 +87,7 @@ function MyToggleGroup({ options }: { options: string[] }) {
       <ActiveIndicator
         indicatorRef={indicatorRef}
         arrivalRef={arrivalRef}
-        className="block size-full rounded-lg bg-secondary shadow-chip"
+        className="block size-full rounded-lg bg-secondary"
       />
       {options.map((label) => (
         <button key={label} data-state={label === "collection" ? "active" : undefined}>
@@ -181,7 +181,7 @@ function MyToggleGroup({ options }: { options: string[] }) {
                 { k: "arrivalRef", v: "RefObject<HTMLSpanElement | null> — required, from the hook." },
                 {
                   k: "className",
-                  v: 'string, optional. Defaults to "block size-full rounded-pill bg-primary shadow-chip" when omitted.',
+                  v: 'string, optional. Defaults to "block size-full rounded-full bg-primary" when omitted.',
                 },
                 {
                   k: "children",

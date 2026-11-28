@@ -362,7 +362,7 @@ const iconConfig = {
         formatter={(value, name, item, index) => (
           <>
             <div
-              className="h-2.5 w-2.5 shrink-0 rounded-xs"
+              className="h-2.5 w-2.5 shrink-0 rounded-sm"
               style={{ backgroundColor: name === "running" ? "var(--color-chart-1)" : "var(--color-chart-2)" }}
             />
             {config[name as keyof typeof config]?.label ?? name}
@@ -480,7 +480,7 @@ const iconConfig = {
               items={[
                 {
                   k: "animationDuration",
-                  v: "Read live from --duration-slow via getComputedStyle, through useSyncExternalStore — not --duration-normal (a control length that reads as a flicker across a 400px plot), not --duration-open (an overlay entrance, not data) and not --duration-bloom (light).",
+                  v: "Read live from --duration-slow via getComputedStyle, through useSyncExternalStore — not --duration-normal (a control length that reads as a flicker across a 400px plot), not --duration-normal (an overlay entrance, not data) and not --duration-display (light).",
                 },
                 {
                   k: "animationEasing",

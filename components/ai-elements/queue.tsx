@@ -137,7 +137,7 @@ export const QueueItemAction = ({
     variant="ghost"
     {...props}
   >
-    <span className="grid size-6 place-items-center rounded-pill group-hover/button:bg-secondary">
+    <span className="grid size-6 place-items-center rounded-full group-hover/button:bg-secondary">
       {children}
     </span>
   </Button>
@@ -276,7 +276,7 @@ export type QueueProps = ComponentProps<"div">;
 export const Queue = ({ className, ...props }: QueueProps) => (
   <div
     className={cn(
-      "flex flex-col gap-2 rounded-xl border border-border bg-background px-3 pt-2 pb-2 shadow-e1",
+      "flex flex-col gap-2 rounded-xl border border-border bg-background px-3 pt-2 pb-2 shadow-sm",
       className
     )}
     {...props}

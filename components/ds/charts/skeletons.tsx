@@ -122,7 +122,7 @@ function LineShape() {
       {SERIES.map((y, i) => (
         <Skeleton
           key={i}
-          className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-pill"
+          className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{ left: pct(atX(i, SERIES.length)), top: pct(y) }}
         />
       ))}
@@ -162,13 +162,13 @@ function TooltipShape() {
     <div className="relative h-full w-full">
       <BarShape />
       <div
-        className="absolute w-32 -translate-x-1/2 rounded-lg border border-border/50 bg-background p-2.5 shadow-e2"
+        className="absolute w-32 -translate-x-1/2 rounded-lg border border-border/50 bg-background p-2.5 shadow-sm"
         style={{ left: pct(50), top: pct(14) }}
       >
         <Skeleton className="h-2 w-3/5" />
         {[0, 1].map((i) => (
           <div key={i} className="mt-2 flex items-center gap-1.5">
-            <Skeleton className="size-2 shrink-0 rounded-xs" />
+            <Skeleton className="size-2 shrink-0 rounded-sm" />
             <Skeleton className="h-2 flex-1" />
             <Skeleton className="h-2 w-4" />
           </div>

@@ -28,9 +28,9 @@ export function ReducedMotionSpecimen() {
       note={String(reduced)}
     >
       <div className="flex flex-col gap-4">
-        <div className="relative h-2 w-full rounded-pill bg-muted">
+        <div className="relative h-2 w-full rounded-full bg-muted">
           <span
-            className="absolute top-0 h-2 rounded-pill bg-action"
+            className="absolute top-0 h-2 rounded-full bg-action"
             // Inline because the value changes every frame and is a percentage of the track.
             style={reduced ? { left: 0, width: "100%" } : { left: `${percent}%`, width: "8%" }}
           />

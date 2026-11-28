@@ -33,7 +33,7 @@ export function ComponentDocPage({ spec }: { spec: ComponentDocSpec }) {
             breadcrumb, eyebrow, title, description — still holds, because the
             layout's sits directly above this header. */}
         <header className="mb-10 border-b border-border pb-10">
-          <p className="type-badge text-action-ink">{FAMILY_EYEBROW[contract.family]}</p>
+          <p className="type-label text-action-ink">{FAMILY_EYEBROW[contract.family]}</p>
           <h1 className="type-h1 mt-4 text-foreground">{contract.title}</h1>
           {meta.description && (
             <p className="type-lead mt-4 max-w-2xl text-muted-foreground">

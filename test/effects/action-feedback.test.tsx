@@ -48,14 +48,14 @@ function ActionFeedbackSpecimen() {
       <button
         type="button"
         data-testid="flat"
-        className="bg-primary text-primary-foreground shadow-btn-primary active:shadow-btn-down"
+        className="bg-primary text-primary-foreground"
       >
         Flat fill
       </button>
       <button
         type="button"
         data-testid="sheen"
-        className="sheen-action bg-primary text-primary-foreground shadow-btn-primary active:shadow-btn-down"
+        className="sheen-action bg-primary text-primary-foreground"
       >
         Hover or press
       </button>

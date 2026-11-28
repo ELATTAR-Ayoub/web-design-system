@@ -151,7 +151,7 @@ export function TransactionTableShowcase() {
               <TableCell className="text-muted-foreground">{r.detail}</TableCell>
               <TableCell
                 className={`type-number-base text-right ${
-                  r.direction === "in" ? "text-value-ink" : "text-foreground"
+                  r.direction === "in" ? "text-action-ink" : "text-foreground"
                 }`}
               >
                 {money.format(r.amount)}

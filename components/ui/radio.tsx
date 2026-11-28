@@ -8,7 +8,7 @@ import { useReplayOnStateChange } from "@/components/ui/content-change"
 import { Disabled } from "@/components/ui/disabled"
 
 const radioControlClassName =
-  "relative flex aspect-square size-5 shrink-0 items-center justify-center rounded-full border border-input bg-card shadow-pressed outline-none transition-[background-color,border-color,box-shadow] duration-fast ease-out"
+  "relative flex aspect-square size-5 shrink-0 items-center justify-center rounded-full border border-input bg-card outline-none transition-[background-color,border-color,box-shadow] duration-fast ease-out"
 
 function RadioIndicator({ className }: { className?: string }) {
   return (
@@ -16,7 +16,7 @@ function RadioIndicator({ className }: { className?: string }) {
       data-slot="radio-group-indicator"
       className={cn("flex items-center justify-center", className)}
     >
-      <span className="anim-change block size-2 rounded-full bg-primary-foreground shadow-e1" />
+      <span className="anim-change block size-2 rounded-full bg-primary-foreground shadow-sm" />
     </span>
   )
 }
@@ -56,7 +56,7 @@ function RadioGroupItem({
         "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20",
-        "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:shadow-btn-primary",
+        "data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=",
         className
       )}
       {...props}

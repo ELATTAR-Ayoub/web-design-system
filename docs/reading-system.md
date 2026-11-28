@@ -1,0 +1,156 @@
+# The reading system — the look, as class recipes
+
+The source of truth is `reading-b.html` (its "Reading system" page and its CSS).
+This file translates that page into this repo's tokens so every component lands
+on the same look. When this file and the HTML disagree, the HTML wins.
+
+## The eight principles that shape every component
+
+1. **Space and fill, never lines.** No separator, no `hr`, no row rule, no
+   border around a card, a code block, a callout or a table. Groups are made by
+   gaps and filled surfaces (`bg-muted`, `bg-background` on `bg-muted`).
+   A border survives only where it is the control itself (focus ring, the
+   dashed "inferred" mark, a 1.5px selection ring).
+2. **Grey first, colour for signal.** Green = done or better, amber = alert,
+   red = harm or danger. Nothing else gets a hue. There is no info hue, no
+   value hue, no brand gradient.
+3. **The accent is `action`.** Anything that *accents* — the primary button,
+   the selected/active item's mark, the filled part of a meter, slider or
+   progress bar, the active table-of-contents mark, a changed node's ring, a
+   checked checkbox — uses `bg-action` / `text-action-foreground` (a fill with
+   its own label) or `bg-action-ink` / `text-action-ink` (a bare mark or a
+   glyph). Never `bg-foreground` or `bg-primary` for an accent mark, so a theme
+   that accents in blue changes three tokens and nothing else. `primary` is an
+   alias of `action` and stays only where shadcn vocabulary needs it.
+4. **Dashed means inferred.** `mark-inferred` (dashed outline) is the only
+   dashed mark: inferred badge, inferred wire, indirect evidence.
+5. **12px is the floor.** Nothing a reader needs is under `type-xsmall` /
+   `type-label`.
+6. **No mono.** Geist for every label, number and caption; numbers are tabular.
+   `type-code` (monospace) is for code samples only. An id like `W14` is
+   `type-identifier` (sans).
+7. **Slow, smooth motion.** `duration-fast` 240 hover colour, `duration-normal`
+   420 state, `duration-slow` 700 data, `duration-display` 1100 entrance.
+   `ease-enter` for everything, `ease-move` for travel. No overshoot, no
+   squash, no press-shrink, no glow, no shimmer on surfaces.
+8. **Every grey is readable.** Text uses `text-foreground` or
+   `text-muted-foreground`. `subtle-foreground` is for markers and graphics
+   only, never text.
+
+## Tokens available (nothing else exists)
+
+| Group | Utilities |
+|---|---|
+| Surfaces | `bg-background` `bg-card` `bg-popover` `bg-muted` `bg-accent` (hover fill) `bg-secondary` (= muted) |
+| Text | `text-foreground` `text-muted-foreground` (`text-*-foreground` aliases) |
+| Graphics only | `bg-subtle-foreground` / `text-subtle-foreground` (markers, bullets, dashed marks) |
+| Accent | `bg-action` `text-action-foreground` `bg-action-ink` `text-action-ink` `bg-agent` `text-agent` |
+| Lines (rare) | `border-border` `border-input` `ring-ring` |
+| States | `bg-destructive` `bg-success` `bg-warning` (fills, tints via `/14`), text: `text-destructive-ink` `text-success-ink` `text-warning-ink` |
+| Charts | `chart-1` `chart-2` `chart-3` (three greys, in order of weight), `chart-track` |
+| Ink (always dark) | `bg-ink` `bg-ink-surface` `bg-ink-raised` `text-ink-foreground` `text-ink-muted` `text-ink-faint` `ink-signal` `ink-success` `ink-warning` |
+| Radius | `rounded-sm` 6 · `rounded-md` 8 · `rounded-lg` 10 · `rounded-xl` 14 · `rounded-2xl` 18 · `rounded-full` |
+| Shadow | `shadow-sm` (a thumb, a node off its fill) · `shadow-lg` (popover, tooltip, menu, dialog, ink figure) |
+| Type | `type-title` (serif, once per page) `type-display` `type-h1`…`type-h4` `type-h5` (Large 18) `type-lead` `type-body` `type-small` (14/400) `type-nav` (14/500) `type-cta` (14/600) `type-xsmall` (12) `type-label` (12/500 uppercase 0.05em) `type-identifier` `type-code` `type-number-sm|base|md|lg|xl` |
+| Motion | `duration-fast|normal|slow|display` `ease-enter|move` · `press` `toggle-slide` `anim-enter` `anim-change` `anim-open` `anim-close` `anim-expand` `anim-collapse` `anim-pulse` `anim-breathe` `anim-grow-x` `anim-flow` `anim-spin` `anim-caret` `anim-shimmer` |
+| Grounds | `dot-grid` (18px dots; set `[--dot-ink:var(--ink-fg)]` on ink) · `mark-inferred` |
+
+Removed and never to be reintroduced: the value ramp, `info`, `chart-4/5`,
+`glass-*`, `bloom-*`, `foil-*`, `sheen-*`, `glow-*`, `ramp-chip`, `aurora-*`,
+starfield, page glow, rim/wall/key/btn/chip/pressed shadows, `rounded-pill`
+(use `rounded-full`), Inter, Geist Mono.
+
+## Component recipes (from the HTML)
+
+**Buttons** — pills, no border, no shadow. `h-10 px-4.5 rounded-full type-cta`.
+- default/primary: `bg-action text-action-foreground hover:brightness-[.92] hover:-translate-y-px`
+  (the HTML's `.btn-primary`); disabled `opacity-40`.
+- secondary / ghost-filled: `bg-muted text-foreground hover:bg-accent` (`.btn-ghost`).
+- outline (`.btn`): `h-8 px-3 rounded-md type-nav border border-border bg-transparent hover:bg-accent`.
+- ghost: `bg-transparent text-muted-foreground hover:text-foreground hover:bg-accent`.
+- icon button (`.icon-btn`): `size-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent`, icon 16px.
+- destructive: `bg-destructive text-destructive-foreground`.
+- link: `text-action-ink underline underline-offset-[0.2em]`.
+
+**Segmented control / tabs** (`.seg`) — `inline-flex p-[3px] gap-0.5 rounded-full bg-muted`;
+items `h-7 px-3 rounded-full type-nav`,
+`text-muted-foreground hover:text-foreground`, selected `text-foreground`; the
+selected item sits on a travelling thumb `bg-background shadow-sm rounded-full toggle-slide`.
+A count sits in `rounded-full bg-accent px-1.5 type-xsmall text-muted-foreground`.
+
+**Badges** (`.badge`) — `inline-flex h-5.5 items-center gap-1.5 px-2 rounded-full type-label` + tone:
+- default: `bg-muted text-muted-foreground`
+- inferred: `mark-inferred text-muted-foreground` (the only dashed one)
+- solid: `bg-action text-action-foreground`
+- good: `bg-success/14 text-success-ink` · warn: `bg-warning/16 text-warning-ink` · signal: `bg-destructive/14 text-destructive-ink`
+- status pill with dot (`.pill`/`.st`): add a 7px `rounded-full bg-current` dot before the label.
+
+**Surfaces / cards** (`.part`, `.cause`, `.principles li`, `.preview`) — `rounded-xl bg-muted p-5` (or `p-4.5`), no border, no shadow.
+A tile inside a muted surface is `bg-background rounded-lg`. A hoverable row: `rounded-lg bg-muted hover:bg-accent transition-colors duration-fast`.
+
+**Callout** (`.callout`) — `grid grid-cols-[1.25rem_1fr] gap-3 px-4.5 py-4 rounded-xl bg-muted type-body`
+(15/24), icon 18px `text-muted-foreground`, body `text-muted-foreground`, bold lead `text-foreground`. Filled, never bordered. Alerts follow this: tone shows on the icon (`text-destructive-ink` etc.) and an optional tint `bg-destructive/8`, never a coloured border.
+
+**Figure** (`.fig`, version B: ink instrument) — `rounded-2xl p-6 flex flex-col gap-6 bg-ink text-ink-foreground shadow-lg`;
+label `type-label text-ink-muted`; big number `type-number-lg` with a `small` unit in `type-body text-ink-muted`;
+inner panels `bg-ink-surface rounded-xl p-5`; source line `type-xsmall text-ink-muted` with a `type-label text-ink-faint` "Source" kicker.
+Charts inside use the three greys + track; signal hues only for harm/better.
+
+**Tooltip** (`.tip`) — always ink: `bg-ink-surface text-ink-foreground rounded-lg px-3.5 py-3 shadow-lg type-xsmall min-w-48 max-w-72`.
+Header row: `type-label text-ink-muted` left, value `type-nav` right; rows `text-ink-muted` with value `text-ink-foreground`. Simple text tooltips: `type-small`.
+
+**Popover / menu / select content / hover card** (`.rail-panel`) — `rounded-xl bg-popover p-2 shadow-lg`, no border.
+Items `rounded-md px-2.5 py-1.75 type-small text-muted-foreground hover:bg-accent hover:text-foreground`; active `text-foreground type-nav`.
+Separators inside menus become a `h-2` gap (no line) or are removed.
+
+**Dialog / sheet / drawer** — `rounded-2xl bg-popover shadow-lg` no border; overlay `bg-scrim`; title `type-h4`, description `type-small text-muted-foreground`.
+
+**Inputs** (not in the HTML; derived) — filled, not outlined: `h-10 rounded-lg bg-muted px-3 type-small text-foreground placeholder:text-muted-foreground border-0`,
+hover `bg-accent`, focus `outline-2 outline-ring outline-offset-2` (keep the focus ring visible), invalid: `ring-1.5 ring-destructive` + message `text-destructive-ink`. Textarea same. Inputs placed on a muted surface take `bg-background`.
+
+**Checkbox / radio / switch** — off: `bg-muted` with `shadow-[inset_0_0_0_1.5px_var(--border)]`→ use `ring-1 ring-inset ring-border`; on: `bg-action text-action-foreground`. Switch track `bg-chart-track` off, `bg-action` on, thumb `bg-background shadow-sm rounded-full`.
+
+**Slider / progress / meter** (`.meter`, range input) — track `h-2.5 rounded-full bg-muted` (or `bg-chart-track` on a figure); fill `bg-action-ink rounded-full` (it is a mark with no foreground); thumb `size-4.5 rounded-full bg-action-ink shadow-[0_0_0_4px_var(--background)]`. Progress state tones: `bg-success`, `bg-warning`, `bg-destructive`. Entrance `anim-grow-x`.
+
+**Data table** (`.dt`) — no row lines: `border-separate border-spacing-0`; `th` `type-label text-muted-foreground px-3 py-2.5 text-left whitespace-nowrap`; `td` `px-3 py-2.75 type-small align-top`; row hover fills the cells `bg-muted` (`bg-background` when the table sits on muted) with `rounded-l-md` first cell / `rounded-r-md` last; numbers `text-right tabular`; lead cell `type-nav`. Wide tables scroll in `overflow-x-auto rounded-lg`. Harvey balls: 14px circle `shadow-[inset_0_0_0_1.5px_currentColor]` with a conic fill at 0/25/50/100%.
+
+**Navigation** (`.nav-item`, `.topnav a`, sidebar) — `flex items-center justify-between rounded-md px-3 py-1.75 type-small text-muted-foreground hover:bg-accent hover:text-foreground`; current page `bg-accent text-foreground type-nav`. Group label `type-xsmall text-muted-foreground px-3 pb-2`. Top bar `h-14` with `bg-background/82 backdrop-blur-md`, no bottom border.
+
+**On-this-page** (`.toc-list`) — title `type-nav` (600), links `type-xsmall`→13px: use `type-small`, `text-muted-foreground hover:text-foreground`; active `text-foreground font 500` on a travelling `bg-accent rounded-md` indicator with a small 6px `bg-action-ink` square at its right.
+
+**Accordion / details** (`details.more`) — `rounded-xl bg-muted`; summary `flex justify-between px-4.5 py-3.5 type-nav`, chevron 16px `text-muted-foreground` rotates 180° at `duration-normal`; body `px-2 pb-2`.
+
+**Pager** (`.pager a`) — `flex items-center gap-3.5 rounded-xl bg-muted px-4.5 py-4 hover:bg-accent`, label `type-label text-muted-foreground`, title `type-body` 600.
+
+**Lists** (`.questions`, `.quiet-list`, `.runs`) — `flex flex-col gap-1.5`; each row `rounded-lg bg-muted px-4.5 py-3.5`; a number chip `size-7 rounded-full bg-background type-label text-muted-foreground grid place-items-center`. Limits list: 6px `bg-subtle-foreground` dot bullets.
+
+**Node / file row** (`.node`, `.file`) — `rounded-2xl` (16px → use `rounded-2xl`) `bg-background shadow-sm` on a muted/dot-grid ground, `px-4 py-3.5 grid grid-cols-[2.5rem_1fr_auto] gap-3`; icon `size-10 rounded-full bg-action text-action-foreground`; title `type-nav` 600; sub `type-xsmall text-muted-foreground`; changed node adds `anim-breathe` (ring in the accent). Hover `-translate-y-0.5`.
+
+**Drop zone** (`.drop`) — `rounded-2xl bg-muted dot-grid px-6 py-10 text-center`, hover `bg-accent`, drag-over `scale-[1.01]` + 1.5px accent ring; icon `size-13 rounded-full bg-action text-action-foreground`.
+
+**Code** (`.code`) — `rounded-xl bg-ink text-ink-foreground p-5 type-code overflow-x-auto`; copy button `absolute top-3 right-3 h-7 px-3 rounded-full bg-ink-raised text-ink-foreground type-xsmall`. Inline code `bg-muted rounded-sm px-1.5 type-code`.
+
+**Kbd** — `rounded-sm bg-muted px-1.5 type-xsmall text-muted-foreground`, no border, no key shadow.
+
+**Avatar** — `rounded-full bg-muted text-muted-foreground type-label`.
+
+**Skeleton** — `rounded-lg bg-muted` (an `anim-pulse` opacity breathe is allowed; no shimmer gradient on surfaces).
+
+**Toast** — `.cn-toast` already restyled in `styles/utilities.css`.
+
+## What "done" looks like for a component
+
+- Reads only the tokens above; `npm run check:tokens`, `check:rules`, `check:refs` stay green.
+- No border used for grouping; no shadow except `shadow-sm` / `shadow-lg` as above.
+- Every accent mark goes through `action`; no `bg-foreground` for an accent.
+- Works in light and dark with no `dark:` variant.
+- Keyboard focus stays visible; reduced motion respected (motion.css handles the utilities).
+
+## Guard notes
+
+The guards reject arbitrary type sizes, colours, durations, tracking and
+radii. Spacing steps like `h-5.5`, `px-4.5`, `py-1.75` are fine (4px base).
+If a recipe needs a value the guards reject (an arbitrary shadow such as an
+inset ring), use a ring utility (`ring-1 ring-inset ring-border`,
+`ring-[1.5px] ring-action-ink`) or add a named `@utility` in
+`styles/utilities.css` — never an inline literal.

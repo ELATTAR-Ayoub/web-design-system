@@ -82,7 +82,7 @@ export function CollapsibleDocSection({
             icon={ChevronRight}
             size="sm"
             tone="muted"
-            className="mt-1.5 shrink-0 transition-transform duration-fast ease-standard group-open/section:rotate-90"
+            className="mt-1.5 shrink-0 transition-transform duration-fast ease-enter group-open/section:rotate-90"
           />
           <span className="min-w-0">
             <h2 className="type-h3 text-foreground">{title}</h2>

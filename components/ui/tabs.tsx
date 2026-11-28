@@ -34,7 +34,7 @@ const tabsListVariants = cva(
     variants: {
       variant: {
         default:
-          "gap-1 rounded-pill bg-muted p-1 group-data-horizontal/tabs:h-10 group-data-vertical/tabs:w-full",
+          "gap-1 rounded-full bg-muted p-1 group-data-horizontal/tabs:h-10 group-data-vertical/tabs:w-full",
         line: "gap-2 rounded-none bg-transparent group-data-horizontal/tabs:h-10",
       },
     },
@@ -68,7 +68,7 @@ function TabsList({
         arrivalRef={arrivalRef}
         className={
           variant === "line"
-            ? "absolute rounded-pill bg-action-ink group-data-horizontal/tabs:inset-x-0 group-data-horizontal/tabs:bottom-0 group-data-horizontal/tabs:h-0.5 group-data-vertical/tabs:inset-y-0 group-data-vertical/tabs:right-0 group-data-vertical/tabs:w-0.5"
+            ? "absolute rounded-full bg-action-ink group-data-horizontal/tabs:inset-x-0 group-data-horizontal/tabs:bottom-0 group-data-horizontal/tabs:h-0.5 group-data-vertical/tabs:inset-y-0 group-data-vertical/tabs:right-0 group-data-vertical/tabs:w-0.5"
             : undefined
         }
       />
@@ -85,7 +85,7 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "relative z-10 inline-flex flex-1 items-center justify-center gap-2 rounded-pill border border-transparent px-4 type-nav whitespace-nowrap text-muted-foreground outline-none group-data-horizontal/tabs:h-8 group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start group-data-vertical/tabs:py-2 hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative z-10 inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-transparent px-4 type-nav whitespace-nowrap text-muted-foreground outline-none group-data-horizontal/tabs:h-8 group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start group-data-vertical/tabs:py-2 hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "transition-colors duration-normal ease-enter",
         "data-active:bg-transparent group-data-[variant=default]/tabs-list:data-active:text-primary-foreground group-data-[variant=line]/tabs-list:data-active:text-foreground",
         className

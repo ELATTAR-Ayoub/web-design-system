@@ -14,9 +14,9 @@
 [data-sheet][data-side="bottom"] { --sheet-from: 0 100%; }
 
 [data-sheet][data-state="open"] {
-  animation: sheet-slide-in var(--duration-overlay-enter) var(--ease-enter) both;
+  animation: sheet-slide-in var(--duration-normal) var(--ease-enter) both;
 }
 
 [data-sheet][data-state="closed"] {
-  animation: sheet-slide-out var(--duration-normal) var(--ease-exit) both;
+  animation: sheet-slide-out var(--duration-normal) var(--ease-enter) both;
 }

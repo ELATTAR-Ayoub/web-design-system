@@ -129,7 +129,7 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, classNam
         <span
           data-slot="effort-thumb"
           className={cn(
-            "effort-glide shadow-btn absolute -top-0.75 -ml-1.75 h-7 w-3.5 rounded-full",
+            "effort-glide absolute -top-0.75 -ml-1.75 h-7 w-3.5 rounded-full",
             maxed ? "bg-agent" : "bg-foreground",
           )}
           style={{ left: notchLeft(index, efforts.length) }}

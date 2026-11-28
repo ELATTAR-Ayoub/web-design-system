@@ -20,7 +20,7 @@ export function DsPageHeader({
 }) {
   return (
     <header className="mb-14 border-b border-border pb-10">
-      <p className="type-badge text-action-ink">{eyebrow}</p>
+      <p className="type-label text-action-ink">{eyebrow}</p>
       <h1 className="type-h1 mt-4 text-foreground">{title}</h1>
       <p className="type-lead mt-4 max-w-2xl text-muted-foreground">{blurb}</p>
       {contents && contents.length > 0 && (
@@ -28,7 +28,7 @@ export function DsPageHeader({
           {contents.map((c) => (
             <li
               key={c}
-              className="type-badge rounded-pill border border-border bg-card px-3 py-1.5 text-muted-foreground"
+              className="type-label rounded-full border border-border bg-card px-3 py-1.5 text-muted-foreground"
             >
               {c}
             </li>
@@ -89,7 +89,7 @@ export function Panel({
     >
       {(label || note) && (
         <div className="flex items-baseline justify-between gap-4 border-b border-border bg-muted px-5 py-3">
-          {label && <span className="type-badge text-muted-foreground">{label}</span>}
+          {label && <span className="type-label text-muted-foreground">{label}</span>}
           {note && (
             <span className="type-number-sm text-muted-foreground">{note}</span>
           )}
@@ -177,7 +177,7 @@ export function StateCell({
       <div className="mb-4 flex min-h-14 items-center justify-center">
         {children}
       </div>
-      <p className="type-badge text-center text-muted-foreground">{label}</p>
+      <p className="type-label text-center text-muted-foreground">{label}</p>
       {note && (
         <p className="type-small mt-1.5 text-center text-muted-foreground">
           {note}
@@ -233,8 +233,8 @@ export function DoDont({
 }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <div className="rounded-lg border border-value/25 bg-value/[0.06] p-5">
-        <p className="type-badge mb-3 text-value-ink">Do</p>
+      <div className="rounded-lg border border-action/25 bg-action/[0.06] p-5">
+        <p className="type-label mb-3 text-action-ink">Do</p>
         <ul className="space-y-2.5">
           {dos.map((d) => (
             <li key={d} className="flex gap-2.5">
@@ -245,7 +245,7 @@ export function DoDont({
         </ul>
       </div>
       <div className="rounded-lg border border-destructive/25 bg-destructive/[0.06] p-5">
-        <p className="type-badge mb-3 text-destructive-ink">Don&rsquo;t</p>
+        <p className="type-label mb-3 text-destructive-ink">Don&rsquo;t</p>
         <ul className="space-y-2.5">
           {donts.map((d) => (
             <li key={d} className="flex gap-2.5">
@@ -272,12 +272,12 @@ export function Note({
 }) {
   const tones = {
     action: "border-action/30 bg-action/[0.08] text-action-ink",
-    value: "border-value/30 bg-value/[0.08] text-value-ink",
+    value: "border-action/30 bg-action/[0.08] text-action-ink",
     error: "border-destructive/30 bg-destructive/[0.08] text-destructive-ink",
   } as const;
   return (
     <div className={cn("rounded-lg border p-5", tones[tone], className)}>
-      {title && <p className="type-badge mb-2 text-muted-foreground">{title}</p>}
+      {title && <p className="type-label mb-2 text-muted-foreground">{title}</p>}
       <div className="type-small text-muted-foreground">{children}</div>
     </div>
   );

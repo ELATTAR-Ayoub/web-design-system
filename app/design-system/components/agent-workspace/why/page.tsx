@@ -57,19 +57,19 @@ function WhyCard({ title, catalogName, whatItIs, whereUsed, whyChosen, whatChang
 
       <dl className="flex flex-col gap-4">
         <div>
-          <dt className="type-badge text-muted-foreground">What it is</dt>
+          <dt className="type-label text-muted-foreground">What it is</dt>
           <dd className="type-small mt-1.5 text-foreground">{whatItIs}</dd>
         </div>
         <div>
-          <dt className="type-badge text-muted-foreground">Where it&rsquo;s used</dt>
+          <dt className="type-label text-muted-foreground">Where it&rsquo;s used</dt>
           <dd className="type-small mt-1.5 text-foreground">{whereUsed}</dd>
         </div>
         <div>
-          <dt className="type-badge text-muted-foreground">Why this one</dt>
+          <dt className="type-label text-muted-foreground">Why this one</dt>
           <dd className="type-small mt-1.5 text-muted-foreground">{whyChosen}</dd>
         </div>
         <div>
-          <dt className="type-badge text-muted-foreground">What we changed</dt>
+          <dt className="type-label text-muted-foreground">What we changed</dt>
           <dd className="type-small mt-1.5 text-muted-foreground">{whatChanged}</dd>
         </div>
       </dl>

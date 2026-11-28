@@ -38,10 +38,10 @@ const DURATION_USE: Record<string, string> = {
   "--duration-normal":
     "The default. press springing back, anim-close, anim-collapse, the sheet sliding out, toggle-slide travelling. Also what Tailwind's own transition default is repointed at.",
   "--duration-slow": "anim-enter — content arriving — and the IconSwap wheel rolling.",
-  "--duration-overlay-enter": "The sheet sliding in from its edge. Popups no longer use it — they open on --duration-open.",
-  "--duration-open":
-    "The overlay entrance — dialog, popover, menu, tooltip — and disclosure expanding. Longer than overlay-enter on purpose: ease-emphasized spends its last stretch settling an overshoot, and a shorter step clips the bounce rather than resolving it.",
-  "--duration-bloom":
+  "--duration-normal": "The sheet sliding in from its edge. Popups no longer use it — they open on --duration-normal.",
+  "--duration-normal":
+    "The overlay entrance — dialog, popover, menu, tooltip — and disclosure expanding. Longer than overlay-enter on purpose: ease-enter spends its last stretch settling an overshoot, and a shorter step clips the bounce rather than resolving it.",
+  "--duration-display":
     "Atmosphere, not feedback. The cosmic bloom's hover swell — an order of magnitude slower than the control scale, because light spreading is not a state change.",
 };
 
@@ -52,14 +52,14 @@ const durations = Object.keys(DURATION_USE).map((name) => ({
 
 
 const EASE_USE: Record<string, string> = {
-  "--ease-emphasized": "THE curve. Overshoots then settles. press springing back, anim-open, anim-expand, anim-change, toggle-slide, swap-roll.",
+  "--ease-enter": "THE curve. Overshoots then settles. press springing back, anim-open, anim-expand, anim-change, toggle-slide, swap-roll.",
   "--ease-enter": "Anything that arrives. anim-enter, the sheet sliding in. Fast start, long settle.",
-  "--ease-exit":
+  "--ease-enter":
     "Anything leaving under its own weight. anim-exit, the sheet sliding out. Declared rather than left to the framework, whose own ease-in is a gentler curve.",
   "--ease-move": "Anything that loops, and anything closing. anim-close, anim-collapse, pulse, shimmer, the glint, the cosmic drift, the stars.",
-  "--ease-out-flex": "Long travel that must not overshoot — the sidebar's resize rail.",
-  "--ease-settle": "Long travel that lands soft. Long moves that settle softly, such as a row travelling to its new place in a list.",
-  "--ease-standard": "The neutral curve, for a change with no character of its own — hover tints and colour changes in the docs chrome.",
+  "--ease-enter": "Long travel that must not overshoot — the sidebar's resize rail.",
+  "--ease-enter": "Long travel that lands soft. Long moves that settle softly, such as a row travelling to its new place in a list.",
+  "--ease-enter": "The neutral curve, for a change with no character of its own — hover tints and colour changes in the docs chrome.",
 };
 
 const easings = EASE_TOKENS.map((t) => ({ ...t, use: EASE_USE[t.name] }));
@@ -179,7 +179,7 @@ export default function MotionPage() {
       <DsSection
         id="easing"
         title="Easing"
-        description="Seven curves, each with a job. Things that arrive use ease-enter, things that leave use ease-exit, things that loop use ease-move, and only press and the overlays may overshoot. Each graph is drawn from the curve the browser resolved, not from a copy of it."
+        description="Seven curves, each with a job. Things that arrive use ease-enter, things that leave use ease-enter, things that loop use ease-move, and only press and the overlays may overshoot. Each graph is drawn from the curve the browser resolved, not from a copy of it."
       >
         <div className="grid gap-4 sm:grid-cols-2">
           {easings.map((e) => (
@@ -188,10 +188,10 @@ export default function MotionPage() {
               <div className="mt-4 h-6 rounded-sm bg-muted">
                 <div
                   key={`${e.name}-${run}`}
-                  className="size-6 rounded-sm bg-value"
+                  className="size-6 rounded-sm bg-action"
                   style={{
                     // allow-dynamic-motion: the token name is interpolated; the browser resolves the value.
-                    animation: `ds-travel var(--duration-bloom) var(${e.name}) both`,
+                    animation: `ds-travel var(--duration-display) var(${e.name}) both`,
                   }}
                 />
               </div>
@@ -270,7 +270,7 @@ export default function MotionPage() {
         <DoDont
           dos={[
             "Use a duration token — tick, fast, normal, slow, overlay-enter, open or bloom. Nothing in between.",
-            "Reserve ease-emphasized for press and the overlays; anywhere else the overshoot reads as celebration.",
+            "Reserve ease-enter for press and the overlays; anywhere else the overshoot reads as celebration.",
             "Keep skeletons shaped like the content they stand in for.",
             "Reach for one of the fourteen before writing a keyframe; a fifteenth is a design decision recorded in RULES.md.",
           ]}

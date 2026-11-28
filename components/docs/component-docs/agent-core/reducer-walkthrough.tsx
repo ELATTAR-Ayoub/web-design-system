@@ -111,7 +111,7 @@ export function ReducerWalkthrough() {
       </div>
 
       <div className="rounded-lg border border-border bg-background p-4">
-        <p className="type-badge text-muted-foreground">
+        <p className="type-label text-muted-foreground">
           {stepIndex === 0 ? "Not started" : "Last applied"}
         </p>
         <p className="type-small mt-1 text-foreground">
@@ -119,7 +119,7 @@ export function ReducerWalkthrough() {
         </p>
         {!finished && upcoming && (
           <>
-            <p className="type-badge mt-4 text-muted-foreground">Next</p>
+            <p className="type-label mt-4 text-muted-foreground">Next</p>
             <p className="type-small mt-1 text-muted-foreground">{upcoming.note}</p>
           </>
         )}

@@ -172,7 +172,7 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
             />
           ),
         },
-        { label: "Queue", body: <Meta items={[{ k: "...props", v: "div props. Frame: rounded-xl, border, background, shadow-e1 (upstream used Tailwind's stock elevation)." }]} /> },
+        { label: "Queue", body: <Meta items={[{ k: "...props", v: "div props. Frame: rounded-xl, border, background, shadow-sm (upstream used Tailwind's stock elevation)." }]} /> },
         {
           label: "QueueSection",
           body: (
@@ -273,7 +273,7 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
               <code className="type-code">components/agent/workspace/run-inline.tsx</code> (RunQueue), holding only queued messages: the
               plan is not repeated there because it already lives in the reply that owns the run. The rows get Move up, Move down, Send
               now and Remove actions when the transport supports them, and the whole Queue renders nothing when empty. Vendored changes:
-              the stock Tailwind shadow became the ladder&apos;s shadow-e1; the invented 100px file-name cap became max-w-20 (80px); and QueueItemAction dropped its raw size
+              the stock Tailwind shadow became the ladder&apos;s shadow-sm; the invented 100px file-name cap became max-w-20 (80px); and QueueItemAction dropped its raw size
               override for the 40px icon target pulled back with -m-2 (RULES section 7).
             </Note>
           ),

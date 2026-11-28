@@ -95,7 +95,7 @@ export function ActiveIndicator({
       <span
         ref={arrivalRef}
         className={
-          className ?? "block size-full rounded-pill bg-primary shadow-chip"
+          className ?? "block size-full rounded-full bg-primary"
         }
       >
         {children}

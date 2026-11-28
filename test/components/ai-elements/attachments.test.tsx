@@ -67,7 +67,7 @@ describe("Attachments", () => {
       if (variant === "list") {
         expect(sizes[variant].className).not.toContain("-m-");
       } else {
-        expect(sizes[variant].querySelector("span.rounded-pill")).toHaveClass(variant === "grid" ? "size-6" : "size-5");
+        expect(sizes[variant].querySelector("span.rounded-full")).toHaveClass(variant === "grid" ? "size-6" : "size-5");
       }
       if (variant === "inline") expect(sizes[variant]).toHaveClass("-m-2.5");
       if (variant === "grid") expect(sizes[variant]).toHaveClass("top-0", "right-0");

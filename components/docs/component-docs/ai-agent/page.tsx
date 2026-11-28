@@ -179,7 +179,7 @@ import { Agent, AgentContent, AgentHeader, AgentInstructions, AgentOutput, Agent
               The AgentWorkspace shows the connected agent in its settings panel in{" "}
               <code className="type-code">components/agent/workspace/workspace-settings.tsx</code>: the header with name and model, then
               instructions, an AgentTools accordion built from the transport&apos;s tool list, and the output schema, each only when the
-              agent has one. Vendored changes: the model id Badge uses type-identifier (declared after type-badge in typeset.css, so it
+              agent has one. Vendored changes: the model id Badge uses type-identifier (declared after type-label in typeset.css, so it
               wins on the shared properties) because a model id is code people read back; and the tool trigger carries the 44px target
               minimum.
             </Note>

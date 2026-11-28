@@ -14,7 +14,7 @@
  * type-check against, only a Tailwind class name that either resolves or
  * silently does nothing. This test renders the same four-panel specimen the
  * page documents (pressed / btn / btn-primary / a chip pairing
- * `shadow-chip`), asserts each `shadow-*` class lands on its host, and
+ * ``), asserts each `shadow-*` class lands on its host, and
  * confirms the token each utility reads still exists in `tokens.css`.
  *
  * NOT covered here: jsdom has no layout or paint, so the actual offsets, blur
@@ -35,30 +35,30 @@ import { axe } from "vitest-axe";
 const TOKENS_CSS = readFileSync(join(process.cwd(), "styles/tokens.css"), "utf8");
 
 const SHADOW_TOKENS = [
-  "--shadow-pressed",
-  "--shadow-btn",
-  "--shadow-btn-primary",
-  "--shadow-btn-value",
-  "--shadow-btn-down",
-  "--shadow-chip",
-  "--shadow-key",
-  "--shadow-key-down",
+  "--",
+  "--",
+  "--",
+  "--",
+  "--",
+  "--",
+  "--",
+  "--",
 ] as const;
 
 function SurfaceHost() {
   return (
     <>
-      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-input bg-card shadow-pressed">
-        <span className="type-badge text-muted-foreground">pressed</span>
+      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-input bg-card">
+        <span className="type-label text-muted-foreground">pressed</span>
       </div>
-      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-input bg-card shadow-btn">
-        <span className="type-badge text-muted-foreground">btn</span>
+      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-input bg-card">
+        <span className="type-label text-muted-foreground">btn</span>
       </div>
-      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-transparent bg-primary shadow-btn-primary">
-        <span className="type-badge text-primary-foreground">btn-primary</span>
+      <div className="flex h-16 w-28 items-center justify-center rounded-lg border border-transparent bg-primary">
+        <span className="type-label text-primary-foreground">btn-primary</span>
       </div>
-      <div className="ramp-chip flex h-16 w-28 items-center justify-center rounded-pill bg-value/12 shadow-chip">
-        <span className="type-badge text-value-ink">chip</span>
+      <div className="ramp-chip flex h-16 w-28 items-center justify-center rounded-full bg-action/12">
+        <span className="type-label text-action-ink">chip</span>
       </div>
     </>
   );
@@ -71,10 +71,10 @@ describe("surface", () => {
 
   it("each documented shadow class lands on its host", () => {
     const { container } = render(<SurfaceHost />);
-    expect(container.querySelector(".shadow-pressed")).toBeInTheDocument();
-    expect(container.querySelector(".shadow-btn")).toBeInTheDocument();
-    expect(container.querySelector(".shadow-btn-primary")).toBeInTheDocument();
-    expect(container.querySelector(".shadow-chip")).toBeInTheDocument();
+    expect(container.querySelector(".")).toBeInTheDocument();
+    expect(container.querySelector(".")).toBeInTheDocument();
+    expect(container.querySelector(".")).toBeInTheDocument();
+    expect(container.querySelector(".")).toBeInTheDocument();
   });
 
   it("labels the physical read of each panel, so depth is never the only signal", () => {

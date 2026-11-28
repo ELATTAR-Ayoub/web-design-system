@@ -677,7 +677,7 @@ export function WorkspaceComposer({
           <PopoverAnchor asChild>
             <div>
         <PromptInput
-          className="[&_[data-slot=input-group]]:isolate [&_[data-slot=input-group]]:rounded-3xl"
+          className="[&_[data-slot=input-group]]:isolate [&_[data-slot=input-group]]:rounded-2xl"
           globalDrop
           multiple
           maxFileSize={MAX_FILE_BYTES}

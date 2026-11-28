@@ -392,7 +392,7 @@ export function LineInteractiveControls({ children }: { children: React.ReactNod
                 trap 11 ask for. */}
             <span
               aria-hidden
-              className="absolute top-3 right-4 size-3 rounded-xs"
+              className="absolute top-3 right-4 size-3 rounded-sm"
               style={{ backgroundColor: LINE_INTERACTIVE_STROKE[key] }}
             />
             <Stat

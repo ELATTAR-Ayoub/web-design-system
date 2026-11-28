@@ -110,6 +110,6 @@ describe("PackageInfo", () => {
     );
     const label = screen.getByText("Dependencies");
     expect(label).toHaveClass("type-small", "text-muted-foreground");
-    expect(label).not.toHaveClass("type-badge");
+    expect(label).not.toHaveClass("type-label");
   });
 });

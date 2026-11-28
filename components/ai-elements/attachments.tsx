@@ -300,7 +300,7 @@ export const AttachmentRemove = ({
     return null;
   }
 
-  // Vendored change: dropped `rounded-full`/`rounded` — Button already ships `rounded-pill`.
+  // Vendored change: dropped `rounded-full`/`rounded` — Button already ships `rounded-full`.
   const isList = variant === "list";
   const iconSize: IconSize = isList ? "md" : "xs";
 
@@ -338,7 +338,7 @@ export const AttachmentRemove = ({
           ) : (
             <span
               className={cn(
-                "grid place-items-center rounded-pill group-hover/button:bg-secondary",
+                "grid place-items-center rounded-full group-hover/button:bg-secondary",
                 variant === "grid"
                   ? "size-6 bg-background/80 backdrop-blur-sm group-hover/button:bg-background"
                   : "size-5"

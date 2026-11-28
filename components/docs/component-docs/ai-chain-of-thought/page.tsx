@@ -234,7 +234,7 @@ export const spec: ComponentDocSpec = {
                 The vendored changes: the header gets a 44px hit area through an <code className="type-code">after:</code> pseudo-element; the
                 hand-rolled enter and exit classes on the content and the step&apos;s fade and slide are replaced by the system&apos;s own
                 animation (the Collapsible&apos;s, and anim-enter); the search result Badge drops its duplicated padding and the font-normal and
-                text-xs that fought type-badge; and the image cap becomes the spacing-scale max-h-88 instead of an arbitrary 22rem.
+                text-xs that fought type-label; and the image cap becomes the spacing-scale max-h-88 instead of an arbitrary 22rem.
               </p>
             </Note>
           ),

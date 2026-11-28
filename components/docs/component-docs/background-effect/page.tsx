@@ -8,7 +8,7 @@ function AtmosphereSpecimen() {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <div className="relative h-48 overflow-hidden rounded-xl border border-border bg-background">
-        <p className="type-badge absolute top-4 left-4 text-muted-foreground">flat fill</p>
+        <p className="type-label absolute top-4 left-4 text-muted-foreground">flat fill</p>
       </div>
       <div
         className="relative h-48 overflow-hidden rounded-xl border border-border bg-background"
@@ -17,7 +17,7 @@ function AtmosphereSpecimen() {
             "radial-gradient(120% 90% at 62% 34%, var(--page-glow) 0%, transparent 64%)",
         }}
       >
-        <p className="type-badge absolute top-4 left-4 text-muted-foreground">
+        <p className="type-label absolute top-4 left-4 text-muted-foreground">
           with the atmosphere
         </p>
       </div>

@@ -68,7 +68,7 @@ export function GeneratedImage({
           aria-hidden="true"
           data-part="pill"
           className={cn(
-            "type-badge absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-pill bg-background/80 px-2.5 py-1",
+            "type-label absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-background/80 px-2.5 py-1",
             failed ? "text-destructive-ink" : "text-foreground",
             pill.className,
           )}

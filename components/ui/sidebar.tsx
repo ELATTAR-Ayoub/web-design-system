@@ -529,7 +529,7 @@ function SidebarCollapsibleGroup({
               )}
             >
               <span
-                className="h-px w-full rounded-pill bg-sidebar-border transition-[height] duration-normal ease-enter group-data-[state=closed]/disclosure:h-1"
+                className="h-px w-full rounded-full bg-sidebar-border transition-[height] duration-normal ease-enter group-data-[state=closed]/disclosure:h-1"
                 aria-hidden
               />
               <span className="sr-only">{toggleLabel}</span>
@@ -568,7 +568,7 @@ function SidebarMenu({
       <ActiveIndicator
         indicatorRef={indicatorRef}
         arrivalRef={arrivalRef}
-        className="sidebar-pill block size-full rounded-lg bg-secondary shadow-chip"
+        className="sidebar-pill block size-full rounded-lg bg-secondary"
       />
       {children}
     </ul>

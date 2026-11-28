@@ -17,7 +17,7 @@ function SkipLink({
       className={cn(
         "sr-only",
         "focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50",
-        "focus:rounded-pill focus:bg-card focus:px-4 focus:py-2 focus:shadow-e3",
+        "focus:rounded-full focus:bg-card focus:px-4 focus:py-2 focus:shadow-lg",
         "type-nav text-foreground",
         className,
       )}

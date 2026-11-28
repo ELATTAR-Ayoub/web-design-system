@@ -50,7 +50,7 @@ export function ToggleGroupSortSpecimen() {
               <span className="type-small block truncate text-foreground">{card.name}</span>
               <span className="type-small text-muted-foreground">{card.pulledAgo}</span>
             </span>
-            <span className="type-number-sm shrink-0 text-value-ink">
+            <span className="type-number-sm shrink-0 text-action-ink">
               ${card.price.toFixed(2)}
             </span>
           </li>

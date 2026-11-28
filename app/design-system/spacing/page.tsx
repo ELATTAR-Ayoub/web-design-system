@@ -27,36 +27,36 @@ const spacing = [
 ];
 
 const radii = [
-  { name: "xs", token: "--radius-xs", use: "Tips and swatches only — a tooltip arrow, a chart legend key. Nothing with content in it should be this sharp." },
+  { name: "xs", token: "--radius-sm", use: "Tips and swatches only — a tooltip arrow, a chart legend key. Nothing with content in it should be this sharp." },
   { name: "sm", token: "--radius-sm", use: "Badges, pips, small chips, inline code." },
   { name: "md", token: "--radius-md", use: "Buttons, inputs, rows, dropdown items. The default, and what --radius resolves to." },
   { name: "lg", token: "--radius-lg", use: "Cards, pack cards, collectible tiles, panels." },
   { name: "xl", token: "--radius-xl", use: "Large cards, dialogs, feature panels." },
   { name: "2xl", token: "--radius-2xl", use: "Promotional panels, pack stage." },
-  { name: "3xl", token: "--radius-3xl", use: "The landing hero panel. The container ladder's last normal step." },
-  { name: "4xl", token: "--radius-4xl", use: "The soft slab. One shape only: a full-width panel on a narrow column, where the card IS the content. Never beside lg cards in a grid." },
-  { name: "pill", token: "--radius-pill", use: "Controls — buttons, inputs, badges, chips, avatars, the live indicator." },
+  { name: "3xl", token: "--radius-2xl", use: "The landing hero panel. The container ladder's last normal step." },
+  { name: "4xl", token: "--radius-2xl", use: "The soft slab. One shape only: a full-width panel on a narrow column, where the card IS the content. Never beside lg cards in a grid." },
+  { name: "pill", token: "--radius-2xl", use: "Controls — buttons, inputs, badges, chips, avatars, the live indicator." },
 ];
 
 const elevation = [
   {
-    token: "--shadow-e1",
-    cls: "shadow-e1",
+    token: "--shadow-sm",
+    cls: "shadow-sm",
     use: "Resting rows, chips, table headers. Barely there.",
   },
   {
-    token: "--shadow-e2",
-    cls: "shadow-e2",
+    token: "--shadow-sm",
+    cls: "shadow-sm",
     use: "Cards and pack cards at rest.",
   },
   {
-    token: "--shadow-e3",
-    cls: "shadow-e3",
+    token: "--shadow-lg",
+    cls: "shadow-lg",
     use: "Hovered cards, popovers, dropdowns, sticky bars.",
   },
   {
-    token: "--shadow-e4",
-    cls: "shadow-e4",
+    token: "--shadow-lg",
+    cls: "shadow-lg",
     use: "Dialogs, drawers, the pack-opening stage.",
   },
 ];
@@ -162,8 +162,8 @@ export default function SpacingPage() {
               </p>
             </div>
             <div>
-              <div className="glow-value grid h-24 place-items-center rounded-lg border border-value/40 bg-card">
-                <span className="type-number-sm text-value-ink">glow-value</span>
+              <div className="glow-value grid h-24 place-items-center rounded-lg border border-action/40 bg-card">
+                <span className="type-number-sm text-action-ink">glow-value</span>
               </div>
               <p className="type-small mt-3 text-muted-foreground">
                 Legendary or mythic reveal, reward unlock, premium action.

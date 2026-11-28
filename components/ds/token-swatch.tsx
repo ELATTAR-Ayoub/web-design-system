@@ -158,11 +158,11 @@ export function ContrastBadge({
 
   const verdict =
     ratio >= 7
-      ? { label: "AAA", tone: "text-value-ink" }
+      ? { label: "AAA", tone: "text-action-ink" }
       : ratio >= 4.5
-        ? { label: "AA", tone: "text-value-ink" }
+        ? { label: "AA", tone: "text-action-ink" }
         : ratio >= 3
-          ? { label: "AA large / UI only", tone: "text-value-ink" }
+          ? { label: "AA large / UI only", tone: "text-action-ink" }
           : { label: "Fails", tone: "text-destructive-ink" };
 
   return (

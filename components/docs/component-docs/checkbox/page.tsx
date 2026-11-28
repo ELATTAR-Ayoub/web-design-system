@@ -120,7 +120,7 @@ export function TermsField() {
               <div className="flex items-center gap-3 bg-muted px-4 py-3">
                 <Checkbox checked="indeterminate" aria-label="Select all cards" />
                 <span className="type-small text-foreground">3 of 12 cards selected</span>
-                <span className="type-number-sm ml-auto text-value-ink">$2,481.00</span>
+                <span className="type-number-sm ml-auto text-action-ink">$2,481.00</span>
               </div>
               {["Voidwing Ascendant", "Emberlash Prime", "Tidecaller"].map((n) => (
                 <div key={n} className="flex items-center gap-3 bg-action/12 px-4 py-3">

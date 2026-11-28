@@ -30,7 +30,7 @@ describe("InlineCitation", () => {
     );
     const trig = screen.getByText(/a\.test/);
     expect(trig).toHaveTextContent("a.test +1");
-    expect(trig).toHaveClass("rounded-pill");
+    expect(trig).toHaveClass("rounded-full");
     expect(trig).not.toHaveClass("rounded-full");
   });
   it("trigger falls back to unknown", () => {

@@ -33,7 +33,7 @@ export const spec: ComponentDocSpec = {
                   <span className="type-small text-foreground">
                     Card #{String(i + 1).padStart(3, "0")}
                   </span>
-                  <span className="type-number-sm text-value-ink">
+                  <span className="type-number-sm text-action-ink">
                     ${(1200 - i * 73).toFixed(2)}
                   </span>
                 </div>
@@ -83,7 +83,7 @@ export function PossibleHits() {
                     <span className="type-small text-foreground">
                       Card #{String(i + 1).padStart(3, "0")}
                     </span>
-                    <span className="type-number-sm text-value-ink">
+                    <span className="type-number-sm text-action-ink">
                       ${(1200 - i * 73).toFixed(2)}
                     </span>
                   </div>

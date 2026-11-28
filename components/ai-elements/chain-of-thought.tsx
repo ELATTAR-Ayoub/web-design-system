@@ -165,7 +165,7 @@ export const ChainOfThoughtSearchResults = memo(
 
 export type ChainOfThoughtSearchResultProps = ComponentProps<typeof Badge>;
 
-// Vendored change: dropped `gap-1 px-2 py-0.5 font-normal text-xs` — every value duplicated Badge's own defaults, and `font-normal`/`text-xs` fought `type-badge`'s own weight.
+// Vendored change: dropped `gap-1 px-2 py-0.5 font-normal text-xs` — every value duplicated Badge's own defaults, and `font-normal`/`text-xs` fought `type-label`'s own weight.
 export const ChainOfThoughtSearchResult = memo(
   ({ className, children, ...props }: ChainOfThoughtSearchResultProps) => (
     <Badge className={cn(className)} variant="secondary" {...props}>

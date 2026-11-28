@@ -9,11 +9,11 @@ const alertVariants = cva(
     variants: {
       variant: {
         default:
-          "*:[svg]:text-muted-foreground [--bloom-1:var(--color-action-bright)] [--bloom-2:var(--color-action)]",
+          "*:[svg]:text-muted-foreground [--bloom-1:var(--color-action)] [--bloom-2:var(--color-action)]",
         destructive:
           "*:[svg]:text-destructive-ink [--bloom-1:var(--destructive)] [--bloom-2:var(--color-destructive-lifted)]",
         success:
-          "*:[svg]:text-success-ink [--bloom-1:var(--color-success)] [--bloom-2:var(--color-value)]",
+          "*:[svg]:text-success-ink [--bloom-1:var(--color-success)] [--bloom-2:var(--color-action)]",
         warning:
           "*:[svg]:text-warning-ink [--bloom-1:var(--color-warning)] [--bloom-2:var(--color-warning-deep)]",
         info: "*:[svg]:text-info-ink [--bloom-1:var(--color-info)] [--bloom-2:var(--color-info-deep)]",

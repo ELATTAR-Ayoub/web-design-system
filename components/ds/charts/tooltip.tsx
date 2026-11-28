@@ -255,7 +255,7 @@ export function TooltipAdvanced() {
               formatter={(value, name, item, index) => (
                 <>
                   <div
-                    className="h-2.5 w-2.5 shrink-0 rounded-xs"
+                    className="h-2.5 w-2.5 shrink-0 rounded-sm"
                     style={{ backgroundColor: SPORT_ADVANCED_FILL[name as SportSeries] }}
                   />
                   {SPORT_CONFIG[name as keyof typeof SPORT_CONFIG]?.label ?? name}

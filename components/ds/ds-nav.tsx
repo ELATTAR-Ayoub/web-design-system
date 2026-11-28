@@ -55,7 +55,7 @@ function NavTree({ onNavigate }: { onNavigate?: () => void }) {
               href={group.href}
               onClick={onNavigate}
               className={cn(
-                "type-badge mb-3 block transition-colors duration-fast hover:text-muted-foreground",
+                "type-label mb-3 block transition-colors duration-fast hover:text-muted-foreground",
                 isIndexActive ? "text-action-ink" : "text-muted-foreground",
               )}
             >
@@ -65,7 +65,7 @@ function NavTree({ onNavigate }: { onNavigate?: () => void }) {
             {groupByFamily(group.categories).map(({ family, entries }) => (
               <div key={family ?? "_"} className={family ? "mb-5" : undefined}>
                 {family && (
-                  <p className="type-badge mb-2 pl-4 text-muted-foreground/70">
+                  <p className="type-label mb-2 pl-4 text-muted-foreground/70">
                     {FAMILY_LABEL[family]}
                   </p>
                 )}

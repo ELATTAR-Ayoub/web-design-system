@@ -100,7 +100,7 @@ export default function Home() {
                 </p>
               </div>
               <div>
-                <p className="type-badge mb-3 text-muted-foreground">Install</p>
+                <p className="type-label mb-3 text-muted-foreground">Install</p>
                 <CommandBlock command={foundation} />
                 <p className="type-small mt-3 text-muted-foreground">
                   Read from the built registry —{" "}

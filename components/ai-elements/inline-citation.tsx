@@ -59,7 +59,7 @@ export type InlineCitationCardTriggerProps = ComponentProps<typeof Badge> & {
   sources: string[];
 };
 
-// Vendored change: dropped `rounded-full` — Badge already ships `rounded-pill`.
+// Vendored change: dropped `rounded-full` — Badge already ships `rounded-full`.
 /** Vendored change: upstream called `new URL()` bare, so one malformed source threw and took the whole reply down; a URL that does not parse shows as itself. */
 const hostOf = (url: string) => {
   try {

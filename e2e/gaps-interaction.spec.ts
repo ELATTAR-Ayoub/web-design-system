@@ -246,7 +246,7 @@ test.describe("press — keyboard activation", () => {
 
     await page.keyboard.down("Space");
     await expect(demo).toHaveAttribute("data-pressed", "true");
-    // The squish is a transition over `--duration-press-in`, so a read taken
+    // The squish is a transition over `--duration-fast`, so a read taken
     // the instant the attribute lands sees an in-between matrix (0.9373…).
     // Poll until the scale has arrived at 0.9 rather than asserting on one
     // early frame.

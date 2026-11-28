@@ -23,13 +23,13 @@ function Dialog({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "absolute top-1/2 left-1/2 w-3/5 -translate-x-1/2 -translate-y-1/2 rounded-lg bg-popover p-3 shadow-e3",
+        "absolute top-1/2 left-1/2 w-3/5 -translate-x-1/2 -translate-y-1/2 rounded-lg bg-popover p-3 shadow-lg",
         className,
       )}
     >
-      <div className="mb-2 h-2 w-1/2 rounded-pill bg-action/25" />
-      <div className="mb-3 h-2 rounded-pill bg-muted" />
-      <div className="h-5 w-2/5 rounded-pill bg-primary" />
+      <div className="mb-2 h-2 w-1/2 rounded-full bg-action/25" />
+      <div className="mb-3 h-2 rounded-full bg-muted" />
+      <div className="h-5 w-2/5 rounded-full bg-primary" />
     </div>
   );
 }
@@ -46,7 +46,7 @@ function Rows({ leaving, still }: { leaving?: number; still?: boolean }) {
           )}
           style={{ "--enter-stage": i } as React.CSSProperties}
         >
-          <div className="h-1.5 flex-1 rounded-pill bg-muted" />
+          <div className="h-1.5 flex-1 rounded-full bg-muted" />
         </div>
       ))}
     </div>
@@ -110,8 +110,8 @@ const CARDS: Card[] = [
       <div key={run} className="w-4/5">
         <div className="rounded-md border border-border bg-card px-3 py-1.5 type-small">Section ▾</div>
         <div className="anim-expand mx-1.5 overflow-hidden rounded-b-md border border-t-0 border-border bg-card px-3 [--unfold-h:3.5rem]">
-          <div className="my-2.5 h-1.5 rounded-pill bg-muted" />
-          <div className="my-2.5 h-1.5 w-3/5 rounded-pill bg-muted" />
+          <div className="my-2.5 h-1.5 rounded-full bg-muted" />
+          <div className="my-2.5 h-1.5 w-3/5 rounded-full bg-muted" />
         </div>
       </div>
     ),
@@ -122,7 +122,7 @@ const CARDS: Card[] = [
     stage: (run) => (
       <div
         key={run}
-        className="anim-change rounded-lg border border-value/40 bg-value/12 px-6 py-3 type-number-md text-value-ink"
+        className="anim-change rounded-lg border border-action/40 bg-action/12 px-6 py-3 type-number-md text-action-ink"
       >
         {run % 2 === 0 ? "$1,240" : "$2,480"}
       </div>
@@ -157,7 +157,7 @@ const CARDS: Card[] = [
     name: "anim-pulse",
     what: "The live dot.",
     stage: () => (
-      <span className="flex items-center gap-2.5 rounded-pill border border-success/30 bg-success/10 px-3 py-1.5">
+      <span className="flex items-center gap-2.5 rounded-full border border-success/30 bg-success/10 px-3 py-1.5">
         <span className="anim-pulse size-2 rounded-full bg-success" />
         <span className="type-small text-success-ink">Live</span>
       </span>
@@ -194,9 +194,9 @@ const CARDS: Card[] = [
     what: "The selected-item pill moving to the new item.",
     transition: true,
     stage: (_run, on) => (
-      <div className="relative flex gap-1 rounded-pill border border-border bg-card p-1">
+      <div className="relative flex gap-1 rounded-full border border-border bg-card p-1">
         <span
-          className="toggle-slide absolute top-1 left-1 h-7 w-16 rounded-pill bg-accent"
+          className="toggle-slide absolute top-1 left-1 h-7 w-16 rounded-full bg-accent"
           style={{ transform: on ? "translateX(4.25rem)" : "none" }}
         />
         <span className="relative z-10 px-4 py-1 type-small">Inbox</span>

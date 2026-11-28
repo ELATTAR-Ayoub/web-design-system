@@ -45,7 +45,7 @@ export function AcquiredDateFilterSpecimen() {
             {filtered.map((c) => (
               <li key={c.name} className="flex items-center justify-between gap-3 px-3 py-2.5">
                 <span className="type-small truncate text-foreground">{c.name}</span>
-                <span className="type-number-sm shrink-0 text-value-ink">
+                <span className="type-number-sm shrink-0 text-action-ink">
                   ${c.price.toFixed(2)}
                 </span>
               </li>

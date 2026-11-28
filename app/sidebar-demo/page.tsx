@@ -108,7 +108,7 @@ export default function SidebarDemoPage() {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" tooltip="Lumen workspace">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground shadow-chip">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground">
                   <Icon icon={Sparkles} size="sm" tone="inherit" />
                 </span>
                 <span className="grid min-w-0 flex-1 text-left group-data-[collapsible=icon]:hidden">

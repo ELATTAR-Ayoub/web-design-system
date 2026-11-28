@@ -89,7 +89,7 @@ export function PackSupply() {
           <div>
             <div className="mb-2.5 flex items-baseline justify-between">
               <span className="type-small text-muted-foreground">XP to Rank 25</span>
-              <span className="type-number-sm text-value-ink">3,480 / 5,000</span>
+              <span className="type-number-sm text-action-ink">3,480 / 5,000</span>
             </div>
             <Progress value={69.6} tone="value" aria-label="XP to Rank 25" />
           </div>

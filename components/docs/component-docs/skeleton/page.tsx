@@ -77,8 +77,8 @@ export function PackCardSkeleton() {
               <Skeleton className="h-3 w-24" />
               <Skeleton className="mt-2.5 h-4 w-40" />
               <div className="mt-4 flex gap-2">
-                <Skeleton className="h-5 w-20 rounded-pill" />
-                <Skeleton className="h-5 w-16 rounded-pill" />
+                <Skeleton className="h-5 w-20 rounded-full" />
+                <Skeleton className="h-5 w-16 rounded-full" />
               </div>
               <Skeleton className="mt-4 h-6 w-20" />
               <Skeleton className="mt-4 h-10 w-full rounded-md" />
@@ -89,7 +89,7 @@ export function PackCardSkeleton() {
             <div className="space-y-px overflow-hidden rounded-lg border border-border">
               {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="flex items-center gap-3 bg-card px-4 py-3">
-                  <Skeleton className="size-8 rounded-pill" />
+                  <Skeleton className="size-8 rounded-full" />
                   <div className="min-w-0 flex-1">
                     <Skeleton className="h-3 w-20" />
                     <Skeleton className="mt-2 h-3.5 w-36" />
@@ -106,8 +106,8 @@ export function PackCardSkeleton() {
   <Skeleton className="h-3 w-24" />
   <Skeleton className="mt-2.5 h-4 w-40" />
   <div className="mt-4 flex gap-2">
-    <Skeleton className="h-5 w-20 rounded-pill" />
-    <Skeleton className="h-5 w-16 rounded-pill" />
+    <Skeleton className="h-5 w-20 rounded-full" />
+    <Skeleton className="h-5 w-16 rounded-full" />
   </div>
   <Skeleton className="mt-4 h-6 w-20" />
   <Skeleton className="mt-4 h-10 w-full rounded-md" />

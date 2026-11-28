@@ -174,7 +174,7 @@ export const spec: ComponentDocSpec = {
                 { k: "Tabs", v: "SandboxTabsList is role=tablist, each trigger role=tab with aria-selected, each content role=tabpanel. Left and Right arrows move between tabs; Home and End jump to the ends." },
                 { k: "Keyboard", v: "Tab reaches the header, then the active tab; Enter or Space toggles the card." },
                 { k: "Target size", v: "The header and the tab triggers keep min-h-(--size-target-min), the full 44px." },
-                { k: "Motion", v: "The card opens and closes by animating its height (anim-expand and anim-collapse on CollapsibleContent); the header chevron turns 180 degrees on duration-normal with ease-emphasized. The blanket prefers-reduced-motion rule collapses both." },
+                { k: "Motion", v: "The card opens and closes by animating its height (anim-expand and anim-collapse on CollapsibleContent); the header chevron turns 180 degrees on duration-normal with ease-enter. The blanket prefers-reduced-motion rule collapses both." },
               ]}
             />
           ),
@@ -197,7 +197,7 @@ export const spec: ComponentDocSpec = {
           label: "Vendored changes",
           body: (
             <Note tone="action">
-              {"The chevron is the system's Icon and its bare transition-transform, which was silently instant, now runs on duration-normal and ease-emphasized, the same pair the navigation-menu chevron uses. The upstream tw-animate fade and slide classes on the content are dropped, because CollapsibleContent already animates its measured height and layering both would play two unrelated animations. SandboxTabsList passes variant=\"line\" to the real TabsList instead of hand-rolling a border, which also gives it the travelling underline."}
+              {"The chevron is the system's Icon and its bare transition-transform, which was silently instant, now runs on duration-normal and ease-enter, the same pair the navigation-menu chevron uses. The upstream tw-animate fade and slide classes on the content are dropped, because CollapsibleContent already animates its measured height and layering both would play two unrelated animations. SandboxTabsList passes variant=\"line\" to the real TabsList instead of hand-rolling a border, which also gives it the travelling underline."}
             </Note>
           ),
         },

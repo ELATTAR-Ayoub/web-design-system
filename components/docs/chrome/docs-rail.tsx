@@ -58,7 +58,7 @@ export function DocsRailTree({ onNavigate }: { onNavigate?: () => void }) {
     <nav ref={railRef} aria-label="Documentation" className="pb-16">
       {RAIL_GROUPS.map((group) => (
         <div key={group.label} className="mb-8">
-          <p className="type-badge mb-3 text-muted-foreground">{group.label}</p>
+          <p className="type-label mb-3 text-muted-foreground">{group.label}</p>
           <ul className="space-y-px border-l border-border">
             {group.entries.map((entry) => {
               const active = pathname === entry.href;

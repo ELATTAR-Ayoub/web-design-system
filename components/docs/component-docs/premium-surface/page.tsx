@@ -71,14 +71,14 @@ export const spec: ComponentDocSpec = {
                   v: (
                     <>
                       <Code>::before</Code>&rsquo;s glint speeds up to{" "}
-                      <Code>--duration-glint-hover</Code> (2400ms, from 5500ms at
+                      <Code>--duration-fast</Code> (2400ms, from 5500ms at
                       rest); <Code>::after</Code>&rsquo;s opacity rises to 1.
                     </>
                   ),
                 },
                 {
                   k: "Tokens read",
-                  v: "--color-value, --color-value-bright, --color-value-dark. The 42% mix depth at the ramp's edge band is re-measured against AA on any change to the value ramp — a darker hue needs a deeper mix to clear contrast at that band.",
+                  v: "--color-action, --color-action, --color-action. The 42% mix depth at the ramp's edge band is re-measured against AA on any change to the value ramp — a darker hue needs a deeper mix to clear contrast at that band.",
                 },
               ]}
             />
@@ -96,7 +96,7 @@ export const spec: ComponentDocSpec = {
             <p className="type-body text-muted-foreground">
               The label text sits on the ramp&rsquo;s darkest band roughly a third
               of the way down; that band is deliberately mixed deep enough to
-              clear AA against text-value-foreground, and needs re-measuring on
+              clear AA against text-action-foreground, and needs re-measuring on
               any value-ramp change (see foil-value&rsquo;s own comment in
               utilities.css for the method — the stops are color-mix() and
               cannot be parsed as plain RGB).

@@ -47,13 +47,13 @@ function GlassSpecimen() {
   return (
     <div className="aurora-brand relative flex w-full flex-wrap items-center justify-center gap-6 overflow-hidden rounded-2xl p-10">
       <div className="glass-panel-deep flex h-28 w-40 items-center justify-center rounded-xl">
-        <span className="type-badge text-foreground">glass-panel-deep</span>
+        <span className="type-label text-foreground">glass-panel-deep</span>
       </div>
       <div className="glass-panel flex h-28 w-40 items-center justify-center overflow-hidden rounded-xl">
-        <span className="type-badge text-foreground">glass-panel</span>
+        <span className="type-label text-foreground">glass-panel</span>
       </div>
-      <div className="glass-control flex h-12 w-40 items-center justify-center rounded-pill">
-        <span className="type-badge text-foreground">glass-control</span>
+      <div className="glass-control flex h-12 w-40 items-center justify-center rounded-full">
+        <span className="type-label text-foreground">glass-control</span>
       </div>
     </div>
   );

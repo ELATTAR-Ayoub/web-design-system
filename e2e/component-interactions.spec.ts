@@ -2112,7 +2112,7 @@ test.describe("display", () => {
       // number the type scale has since moved past (it was 14; the
       // `badge` role is now 10 / 11 / 12).
       const probe = document.createElement("span");
-      probe.className = "type-badge";
+      probe.className = "type-label";
       document.body.appendChild(probe);
       const roleSize = getComputedStyle(probe).fontSize;
       probe.remove();

@@ -45,7 +45,7 @@ export function StaleClosureSpecimen() {
           </p>
         </Panel>
         <Panel label="Read through useLatest" note="current">
-          <p className="type-identifier min-h-6 text-value-ink">{fresh || "—"}</p>
+          <p className="type-identifier min-h-6 text-action-ink">{fresh || "—"}</p>
           <p className="type-small mt-2 text-muted-foreground">
             The same loop, never rebuilt, seeing the committed value.
           </p>

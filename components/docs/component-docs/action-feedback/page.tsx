@@ -69,7 +69,7 @@ export const spec: ComponentDocSpec = {
                   v: (
                     <>
                       <Code>::before</Code> runs <Code>action-beat</Code> on{" "}
-                      <Code>--duration-beat-hover</Code> (2600ms), repeating — a
+                      <Code>--duration-fast</Code> (2600ms), repeating — a
                       double thump, then rest, then repeat.
                     </>
                   ),
@@ -79,7 +79,7 @@ export const spec: ComponentDocSpec = {
                   v: (
                     <>
                       <Code>:active::before</Code> runs the same keyframes once, on{" "}
-                      <Code>--duration-beat-press</Code> (620ms) — a single hard
+                      <Code>--duration-fast</Code> (620ms) — a single hard
                       beat rather than the hover rhythm.
                     </>
                   ),
@@ -129,11 +129,11 @@ export const spec: ComponentDocSpec = {
                 },
                 {
                   k: "hover",
-                  v: "::before runs the action-beat keyframes on --duration-beat-hover (2600ms), repeating — a double thump, then rest, then repeat. Hover the right button in the Effect specimen to see it.",
+                  v: "::before runs the action-beat keyframes on --duration-fast (2600ms), repeating — a double thump, then rest, then repeat. Hover the right button in the Effect specimen to see it.",
                 },
                 {
                   k: "press (:active)",
-                  v: "::before runs the same keyframes once, on the shorter --duration-beat-press (620ms) — a single hard beat rather than the hover rhythm. Click and hold the right button in the Effect specimen.",
+                  v: "::before runs the same keyframes once, on the shorter --duration-fast (620ms) — a single hard beat rather than the hover rhythm. Click and hold the right button in the Effect specimen.",
                 },
                 {
                   k: "focus-visible / disabled / loading / success / error / empty",

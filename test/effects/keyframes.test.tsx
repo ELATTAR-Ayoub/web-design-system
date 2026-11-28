@@ -54,7 +54,7 @@ function KeyframesGrid() {
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
       <div className="anim-enter flex h-16 items-center justify-center rounded-lg border border-border bg-card">
-        <span className="type-badge text-muted-foreground">enter</span>
+        <span className="type-label text-muted-foreground">enter</span>
       </div>
     </div>
   );

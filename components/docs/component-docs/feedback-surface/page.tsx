@@ -7,7 +7,7 @@ import { meta } from "./meta";
 function FeedbackSurfaceSpecimen() {
   return (
     <Row className="w-full">
-      <div className="bloom-cosmic relative w-full max-w-sm rounded-xl border border-border bg-popover p-5 shadow-e3">
+      <div className="bloom-cosmic relative w-full max-w-sm rounded-xl border border-border bg-popover p-5 shadow-lg">
         <span className="starfield" aria-hidden />
         <p className="type-small relative text-foreground">
           Pack opened — 3 rare cards inside.
@@ -34,7 +34,7 @@ export const spec: ComponentDocSpec = {
         "A near-black-to-glass surface reads this as screened light; a paper surface gets the same ramp painted straight, at 0.9, masked to the corner — light no longer multiplies, because a multiplied ramp over white reads as a grey-brown wash. Both fall out of the same declarations, keyed off .light / .dark. Hover swells the bloom; the host supplies overflow-hidden, isolation and a containing block, all of which bloom-cosmic sets for itself.",
       appliedAs: "bloom-cosmic",
       render: <FeedbackSurfaceSpecimen />,
-      source: `<div className="bloom-cosmic relative rounded-xl bg-popover p-5 shadow-e3">
+      source: `<div className="bloom-cosmic relative rounded-xl bg-popover p-5 shadow-lg">
   <span className="starfield" aria-hidden />
   <p>Pack opened — 3 rare cards inside.</p>
 </div>`,
@@ -53,7 +53,7 @@ export const spec: ComponentDocSpec = {
       language: "tsx",
       code: `<div
   className="bloom-cosmic relative rounded-xl bg-popover p-5"
-  style={{ "--bloom-1": "var(--color-success)", "--bloom-2": "var(--color-value)" } as React.CSSProperties}
+  style={{ "--bloom-1": "var(--color-success)", "--bloom-2": "var(--color-action)" } as React.CSSProperties}
 >
   <span className="starfield" aria-hidden />
   {/* content */}
@@ -82,7 +82,7 @@ export const spec: ComponentDocSpec = {
                 },
                 {
                   k: "Tokens read",
-                  v: "--color-action, --color-action-bright, --color-value, --color-success, --color-info, --destructive and their -bright/-dark steps, depending on which pair --bloom-1/--bloom-2 point at.",
+                  v: "--color-action, --color-action, --color-action, --color-success, --color-info, --destructive and their -bright/-dark steps, depending on which pair --bloom-1/--bloom-2 point at.",
                 },
               ]}
             />

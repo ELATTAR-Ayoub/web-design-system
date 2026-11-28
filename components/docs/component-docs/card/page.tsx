@@ -47,7 +47,7 @@ function open() {
           <p className="type-small text-muted-foreground">You pulled</p>
           <p className="type-body text-foreground">{pull.name}</p>
         </div>
-        <span className="type-number-md text-value-ink">{pull.value}</span>
+        <span className="type-number-md text-action-ink">{pull.value}</span>
       </div>
     ) : (
       <div className="flex items-baseline justify-between">

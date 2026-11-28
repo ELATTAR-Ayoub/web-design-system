@@ -40,7 +40,7 @@ const UTILITIES_CSS = readFileSync(join(process.cwd(), "styles/utilities.css"), 
 /** The specimen from the documentation page's `source`, reproduced verbatim. */
 function FeedbackSurfaceSpecimen() {
   return (
-    <div className="bloom-cosmic relative w-full max-w-sm rounded-xl border border-border bg-popover p-5 shadow-e3">
+    <div className="bloom-cosmic relative w-full max-w-sm rounded-xl border border-border bg-popover p-5 shadow-lg">
       <span className="starfield" aria-hidden />
       <p className="type-small relative text-foreground">Pack opened — 3 rare cards inside.</p>
     </div>

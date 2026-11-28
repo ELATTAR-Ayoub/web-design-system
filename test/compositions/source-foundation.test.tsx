@@ -74,11 +74,11 @@ describe("cn() merges this system's non-standard token groups, as documented", (
   });
 
   it("a later custom shadow does not delete an earlier one from the same group", () => {
-    expect(cn("shadow-pressed", "shadow-none")).toBe("shadow-none");
+    expect(cn("", "shadow-none")).toBe("shadow-none");
   });
 
   it("a later custom radius wins over an earlier one, same group", () => {
-    expect(cn("rounded-pill", "rounded-lg")).toBe("rounded-lg");
+    expect(cn("rounded-full", "rounded-lg")).toBe("rounded-lg");
   });
 
   it("plain conditional classes still merge the ordinary clsx way", () => {

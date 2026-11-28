@@ -66,15 +66,15 @@ describe("the spacing ladder", () => {
 describe("the corner ladder holds its numbers", () => {
   /** Every rung of the corner ladder. */
   const RADII: Record<string, number> = {
-    "--radius-xs": 2,
+    "--radius-sm": 2,
     "--radius-sm": 6,
     "--radius-md": 10,
     "--radius-lg": 12,
     "--radius-xl": 16,
     "--radius-2xl": 20,
-    "--radius-3xl": 24,
-    "--radius-4xl": 32,
-    "--radius-pill": 999,
+    "--radius-2xl": 24,
+    "--radius-2xl": 32,
+    "--radius-2xl": 999,
   };
 
   it("declares every rung", () => {

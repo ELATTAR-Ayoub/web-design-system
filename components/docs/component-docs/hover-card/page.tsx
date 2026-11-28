@@ -25,20 +25,20 @@ export const spec: ComponentDocSpec = {
           {/* The feed row the hover card previews from: the card name is the
               trigger, the rest is the context a reader would actually see. */}
           <p className="type-body text-muted-foreground">
-            <span className="text-value-ink">Legendary pull</span> ·{" "}
+            <span className="text-action-ink">Legendary pull</span> ·{" "}
           <HoverCard defaultOpen>
             <HoverCardTrigger asChild>
               <Button variant="link" className="px-0">Voidwing Ascendant</Button>
             </HoverCardTrigger>
             <HoverCardContent className="w-72">
-              <div className="mb-3 h-32 rounded-md border border-value/30 bg-value/12" />
+              <div className="mb-3 h-32 rounded-md border border-action/30 bg-action/12" />
               <p className="type-h4 text-foreground">Voidwing Ascendant</p>
               <p className="type-small mt-1 text-muted-foreground">
                 Eclipse Vault · #044 of 250
               </p>
               <div className="mt-3 flex items-baseline justify-between border-t border-border pt-3">
-                <span className="type-small text-value-ink">Legendary</span>
-                <span className="type-number-md text-value-ink">$1,240.00</span>
+                <span className="type-small text-action-ink">Legendary</span>
+                <span className="type-number-md text-action-ink">$1,240.00</span>
               </div>
             </HoverCardContent>
           </HoverCard>
@@ -51,14 +51,14 @@ export const spec: ComponentDocSpec = {
     <Button variant="link">Voidwing Ascendant</Button>
   </HoverCardTrigger>
   <HoverCardContent className="w-72">
-    <div className="mb-3 h-32 rounded-md border border-value/30 bg-value/12" />
+    <div className="mb-3 h-32 rounded-md border border-action/30 bg-action/12" />
     <p className="type-h4 text-foreground">Voidwing Ascendant</p>
     <p className="type-small mt-1 text-muted-foreground">
       Eclipse Vault · #044 of 250
     </p>
     <div className="mt-3 flex items-baseline justify-between border-t border-border pt-3">
-      <span className="type-small text-value-ink">Legendary</span>
-      <span className="type-number-md text-value-ink">$1,240.00</span>
+      <span className="type-small text-action-ink">Legendary</span>
+      <span className="type-number-md text-action-ink">$1,240.00</span>
     </div>
   </HoverCardContent>
 </HoverCard>`,

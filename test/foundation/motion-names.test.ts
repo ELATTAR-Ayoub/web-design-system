@@ -105,7 +105,7 @@ it("no source file uses a retired name", () => {
         !f.includes(join("components", "agent", "avatar") + sep),
     );
   // Anchored, not a plain `.includes()` — a bare substring check reports
-  // `--duration-overlay-enter` as a hit for retired `--duration-overlay` and
+  // `--duration-normal` as a hit for retired `--duration-overlay` and
   // `anim-shimmer-text` as a hit for retired `anim-shimmer`, which is trap 1
   // from the other side (trap 13): the identifier LOOKS retired and is not,
   // because it is really the tail of a longer, current one. Retired names get

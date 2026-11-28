@@ -61,7 +61,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger press inline-flex h-10 w-max items-center justify-center gap-1.5 rounded-pill border border-transparent px-4 type-nav whitespace-nowrap text-muted-foreground outline-none select-none hover:bg-secondary hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-secondary data-[state=open]:text-foreground"
+  "group/navigation-menu-trigger press inline-flex h-10 w-max items-center justify-center gap-1.5 rounded-full border border-transparent px-4 type-nav whitespace-nowrap text-muted-foreground outline-none select-none hover:bg-secondary hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=open]:bg-secondary data-[state=open]:text-foreground"
 )
 
 function NavigationMenuTrigger({
@@ -79,7 +79,7 @@ function NavigationMenuTrigger({
       <Icon
         icon={ChevronDown}
         size="sm"
-        className="transition-transform duration-normal ease-emphasized group-data-[state=open]/navigation-menu-trigger:rotate-180"
+        className="transition-transform duration-normal ease-enter group-data-[state=open]/navigation-menu-trigger:rotate-180"
       />
     </NavigationMenuPrimitive.Trigger>
   )

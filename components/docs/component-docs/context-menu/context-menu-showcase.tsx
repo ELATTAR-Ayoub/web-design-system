@@ -32,7 +32,7 @@ export function ContextMenuShowcase() {
         <div className="grid h-40 max-w-xs cursor-context-menu place-items-center rounded-lg border border-border bg-card">
           <div className="text-center">
             <p className="type-h4 text-foreground">Voidwing Ascendant</p>
-            <p className="type-small mt-2 text-value-ink">Legendary</p>
+            <p className="type-small mt-2 text-action-ink">Legendary</p>
             <p className="type-small mt-3 text-muted-foreground">Right-click me</p>
           </div>
         </div>

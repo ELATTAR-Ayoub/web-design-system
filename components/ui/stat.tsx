@@ -85,7 +85,7 @@ export function Stat({
       aria-disabled={disabled || undefined}
       className={cn("min-w-0", disabled && "opacity-45", className)}
     >
-      <p className="type-badge text-muted-foreground">{label}</p>
+      <p className="type-label text-muted-foreground">{label}</p>
 
       <p className="type-number-lg mt-2 text-foreground">
         {loading ? (

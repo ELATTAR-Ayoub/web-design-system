@@ -54,7 +54,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "A rounded-lg bordered card with a muted header band and a content area; the shadow-e1 elevation sits on the root." },
+                { k: "rest", v: "A rounded-lg bordered card with a muted header band and a content area; the shadow-sm elevation sits on the root." },
                 { k: "hover", v: "Only ArtifactAction and ArtifactClose react: they are ghost icon-sm Buttons and take Button's hover fill. The frame itself does not change." },
                 { k: "focus-visible", v: "Inherited from Button on ArtifactAction and ArtifactClose. The frame is not focusable." },
                 { k: "pressed", v: "Inherited from Button on the two button parts. N/A on the frame." },

@@ -51,7 +51,7 @@ export function PackCardShowcase() {
               <p className="type-body text-foreground">{pull.name}</p>
               <p className="type-small text-muted-foreground">{pull.rarity}</p>
             </div>
-            <span className="type-number-md text-value-ink">{pull.value}</span>
+            <span className="type-number-md text-action-ink">{pull.value}</span>
           </div>
         ) : (
           <div className="flex items-baseline justify-between">

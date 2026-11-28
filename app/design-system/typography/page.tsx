@@ -50,7 +50,7 @@ export default function TypographyPage() {
             <p className="type-code mt-4 text-muted-foreground">--font-sans</p>
           </Panel>
           <Panel label="Geist Mono — code and figures">
-            <p className="type-number-xl text-value-ink">0123</p>
+            <p className="type-number-xl text-action-ink">0123</p>
             <p className="type-small mt-5 text-muted-foreground">
               Prices, balances, counters, serials and code. The five numeric
               roles are tabular, so a column of figures aligns and a live value

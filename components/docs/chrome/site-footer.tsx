@@ -53,7 +53,7 @@ function SiteFooter({
                     aria-labelledby={headingId}
                     className="min-w-0"
                   >
-                    <h2 id={headingId} className="type-badge text-muted-foreground">
+                    <h2 id={headingId} className="type-label text-muted-foreground">
                       {group.title}
                     </h2>
                     <ul className="mt-3 space-y-1">

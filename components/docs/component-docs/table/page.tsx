@@ -140,7 +140,7 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
       </TableCell>
       <TableCell>Deposit</TableCell>
       <TableCell className="text-muted-foreground">Card ···· 4242</TableCell>
-      <TableCell className="type-number-base text-right text-value-ink">+$250.00</TableCell>
+      <TableCell className="type-number-base text-right text-action-ink">+$250.00</TableCell>
       <TableCell className="text-right">
         <Badge variant="success">Completed</Badge>
       </TableCell>
@@ -183,7 +183,7 @@ import { Badge } from "@/components/ui/badge";
   <TableBody>
     <TableRow>
       <TableCell>Deposit</TableCell>
-      <TableCell className="type-number-base text-right text-value-ink">
+      <TableCell className="type-number-base text-right text-action-ink">
         +$250.00
       </TableCell>
       <TableCell className="text-right">
@@ -202,13 +202,13 @@ import { Badge } from "@/components/ui/badge";
       label: "Money direction",
       render: (
         <Note tone="action" title="Money in versus money out">
-          <Code>text-value-ink</Code> for incoming, plain <Code>text-foreground</Code>{" "}
+          <Code>text-action-ink</Code> for incoming, plain <Code>text-foreground</Code>{" "}
           for outgoing — see the Preview specimen above, which is the worked
           example.
         </Note>
       ),
       source: `<Note tone="action" title="Money in versus money out">
-  <Code>text-value-ink</Code> for incoming, plain <Code>text-foreground</Code>{" "}
+  <Code>text-action-ink</Code> for incoming, plain <Code>text-foreground</Code>{" "}
   for outgoing — see the Preview specimen above, which is the worked example.
 </Note>`,
     },

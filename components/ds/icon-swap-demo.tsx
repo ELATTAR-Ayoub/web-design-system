@@ -70,7 +70,7 @@ export function FavouriteDemo() {
           active={on ? "on" : "off"}
           icons={{
             off: <Icon icon={Heart} size="md" tone="subtle" />,
-            on: <Icon icon={Heart} size="md" tone="value" className="fill-value-ink" />,
+            on: <Icon icon={Heart} size="md" tone="value" className="fill-action-ink" />,
           }}
           className="size-5"
         />

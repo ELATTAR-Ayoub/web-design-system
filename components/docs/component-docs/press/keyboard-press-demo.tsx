@@ -25,7 +25,7 @@ export function PressKeyboardDemo() {
       onBlur={() => setPressed(false)}
       className="size-11"
     >
-      <span className="type-badge text-muted-foreground">key</span>
+      <span className="type-label text-muted-foreground">key</span>
     </Button>
   )
 }

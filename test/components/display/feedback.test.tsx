@@ -157,12 +157,12 @@ const BADGE_VARIANTS = [
 ] as const;
 
 describe("Badge", () => {
-  it("wears the type-badge role — 14/18, the contract's label size", () => {
+  it("wears the type-label role — 14/18, the contract's label size", () => {
     render(<Badge>Featured</Badge>);
-    expect(screen.getByText("Featured").className).toContain("type-badge");
+    expect(screen.getByText("Featured").className).toContain("type-label");
   });
 
-  // RED before the fix: `h-5` is a ceiling as well as a floor. `type-badge` is
+  // RED before the fix: `h-5` is a ceiling as well as a floor. `type-label` is
   // 14/18, so a badge whose content wraps or whose caller bumps the type had
   // its own text clipped by its own class. The same correction batch 1 made
   // across six control files.

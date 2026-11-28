@@ -8,7 +8,7 @@ function PullRow({ name, rarity }: { name: string; rarity: string }) {
   return (
     <div className="flex items-center justify-between rounded-lg bg-background/40 px-4 py-3">
       <span className="type-small text-foreground">{name}</span>
-      <span className="type-badge text-muted-foreground">{rarity}</span>
+      <span className="type-label text-muted-foreground">{rarity}</span>
     </div>
   );
 }
@@ -21,8 +21,8 @@ function GlassSpecimen() {
           move. Scroll the list to see it stay sharp over changing content. */}
       <div className="glass-panel-deep sticky inset-x-4 top-4 z-10 mx-4 mt-4 flex h-14 items-center justify-between rounded-xl px-5">
         <span className="type-small text-foreground">Eclipse Vault — pulls</span>
-        <span className="glass-control flex h-8 items-center rounded-pill px-3">
-          <span className="type-badge text-foreground">9 total</span>
+        <span className="glass-control flex h-8 items-center rounded-full px-3">
+          <span className="type-label text-foreground">9 total</span>
         </span>
       </div>
       <div className="flex flex-col gap-2 p-4 pt-4">
@@ -40,7 +40,7 @@ function GlassSpecimen() {
           floats at the bottom of the same scroll — scroll to the end to see
           both panels holding their blur over different parts of the list. */}
       <div className="glass-panel sticky inset-x-4 bottom-4 z-10 mx-4 mb-4 flex h-12 items-center justify-center overflow-hidden rounded-xl">
-        <span className="type-badge text-foreground">glass-panel</span>
+        <span className="type-label text-foreground">glass-panel</span>
       </div>
     </div>
   );
@@ -70,7 +70,7 @@ export const spec: ComponentDocSpec = {
 <div className="aurora-brand relative h-72 overflow-y-auto rounded-2xl">
   <div className="glass-panel-deep sticky top-4 z-10 mx-4 mt-4 rounded-xl px-5">
     Eclipse Vault — pulls
-    <span className="glass-control rounded-pill px-3">9 total</span>
+    <span className="glass-control rounded-full px-3">9 total</span>
   </div>
   <div className="flex flex-col gap-2 p-4">{/* the pull rows */}</div>
   <div className="glass-panel sticky bottom-4 z-10 mx-4 mb-4 overflow-hidden rounded-xl">
@@ -94,7 +94,7 @@ export const spec: ComponentDocSpec = {
   {/* page-scale surface: a command palette, a hero card */}
 </div>
 
-<div className="glass-control rounded-pill px-4 py-2">
+<div className="glass-control rounded-full px-4 py-2">
   {/* control-scale tint: a pill over media, a floating toolbar button */}
 </div>`,
     },
@@ -109,11 +109,11 @@ export const spec: ComponentDocSpec = {
               items={[
                 {
                   k: "glass-panel",
-                  v: "backdrop-blur-xl backdrop-saturate-150, a card-coloured fill held back with color-mix(in oklab, var(--card) 74%, transparent), a --rim-strong top highlight and a foreground-tinted hairline rim, at --shadow-e2.",
+                  v: "backdrop-blur-xl backdrop-saturate-150, a card-coloured fill held back with color-mix(in oklab, var(--card) 74%, transparent), a --rim-strong top highlight and a foreground-tinted hairline rim, at --shadow-sm.",
                 },
                 {
                   k: "glass-panel-deep",
-                  v: "Identical fill and rim to glass-panel, at --shadow-e4 instead of e2 — for a surface the size of the page, where e2's ambient depth would look welded down. Stacking a shadow-* utility on either glass class does not work; the elevation is fixed inside the utility for exactly this reason.",
+                  v: "Identical fill and rim to glass-panel, at --shadow-lg instead of e2 — for a surface the size of the page, where e2's ambient depth would look welded down. Stacking a shadow-* utility on either glass class does not work; the elevation is fixed inside the utility for exactly this reason.",
                 },
                 {
                   k: "glass-control",
@@ -121,7 +121,7 @@ export const spec: ComponentDocSpec = {
                 },
                 {
                   k: "Tokens read",
-                  v: "--card, --foreground, --rim-strong, plus --shadow-e2 / --shadow-e4 for the two panel variants.",
+                  v: "--card, --foreground, --rim-strong, plus --shadow-sm / --shadow-lg for the two panel variants.",
                 },
               ]}
             />

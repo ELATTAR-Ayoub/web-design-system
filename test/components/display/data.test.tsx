@@ -159,7 +159,7 @@ describe("Stat", () => {
     const { container } = render(<Stat label="Revenue" value="$12,480" />);
     const figure = container.querySelector(".type-number-lg")!;
     expect(figure).toHaveTextContent("$12,480");
-    expect(container.querySelector(".type-badge")).toHaveTextContent("Revenue");
+    expect(container.querySelector(".type-label")).toHaveTextContent("Revenue");
   });
 
   // RULES §5 "A delta is a shape before it is a hue" — three signals before

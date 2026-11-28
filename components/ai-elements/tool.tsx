@@ -66,7 +66,7 @@ const statusIcons: Record<ToolPart["state"], ReactNode> = {
   "output-error": <Icon icon={XCircleIcon} tone="error" />,
 };
 
-// Vendored change: dropped `rounded-full`/`text-xs` — Badge already ships `rounded-pill` and `type-badge`, so both were redundant, off-scale overrides.
+// Vendored change: dropped `rounded-full`/`text-xs` — Badge already ships `rounded-full` and `type-label`, so both were redundant, off-scale overrides.
 export const getStatusBadge = (status: ToolPart["state"]) => (
   <Badge className="gap-1.5" variant="secondary">
     {statusIcons[status]}

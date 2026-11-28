@@ -55,7 +55,7 @@ const action = [
     use: "The text-safe end, resolved for whichever theme you are in. The ONLY action colour allowed on text, icons and links. Utility: text-action-ink.",
   },
   {
-    token: "--color-action-bright",
+    token: "--color-action",
     name: "Action bright",
     use: "The lifted end. Ink on dark, and the focus ring there. Illegible as text on light — never name it directly.",
   },
@@ -65,7 +65,7 @@ const action = [
     use: "The fill. Drives --primary: buttons, selection, active nav. Never carries a glyph — put text-primary-foreground on top.",
   },
   {
-    token: "--color-action-dark",
+    token: "--color-action",
     name: "Action dark",
     use: "The deep end. Ink on light, plus gradient floors and the foil ramp's base.",
   },
@@ -73,22 +73,22 @@ const action = [
 
 const value = [
   {
-    token: "--color-value-ink",
+    token: "--color-action-ink",
     name: "Value ink",
     use: "The text-safe end, resolved per theme. Every figure, label and glyph that means worth.",
   },
   {
-    token: "--color-value",
+    token: "--color-action",
     name: "Value",
     use: "Balances, rankings, premium actions, reward surfaces.",
   },
   {
-    token: "--color-value-bright",
+    token: "--color-action",
     name: "Value bright",
     use: "Reward moments and the foil gradient's top stop.",
   },
   {
-    token: "--color-value-dark",
+    token: "--color-action",
     name: "Value dark",
     use: "Foil gradient floor, and ink on light.",
   },
@@ -202,7 +202,7 @@ export default function ColorsPage() {
         <TokenSwatchList tokens={action} />
         <Note tone="action" title="One text-safe shade per theme — and it is not the same shade" className="mt-4">
           The ratios above are measured live, so flip the theme and watch them
-          trade places. On dark, <Code>--color-action-bright</Code> clears AA and
+          trade places. On dark, <Code>--color-action</Code> clears AA and
           the deep end fails. On light it is exactly reversed. A component cannot
           know which surface it is sitting on, so it never names either end — it
           writes <Code>text-action-ink</Code>, and the theme block answers.

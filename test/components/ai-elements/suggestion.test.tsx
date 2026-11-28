@@ -19,7 +19,7 @@ describe("Suggestion", () => {
   it("relies on the Button pill, not a stock radius", () => {
     render(<Suggestion suggestion="a" />);
     const b = screen.getByRole("button");
-    expect(b).toHaveClass("rounded-pill");
+    expect(b).toHaveClass("rounded-full");
     expect(b).not.toHaveClass("rounded-full");
     // compact pill: Button `sm` (32px), no hit-area override
     expect(b).toHaveClass("min-h-8");

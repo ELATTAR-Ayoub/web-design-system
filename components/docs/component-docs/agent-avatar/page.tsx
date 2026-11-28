@@ -80,8 +80,8 @@ export function WorkingIndicator() {
           <StateCell label="var(--agent)" note="the default">
             <AgentAvatar state="calling_tools" size="lg" />
           </StateCell>
-          <StateCell label="var(--color-value)" note="values, not actions">
-            <AgentAvatar state="calling_tools" size="lg" accent="var(--color-value)" />
+          <StateCell label="var(--color-action)" note="values, not actions">
+            <AgentAvatar state="calling_tools" size="lg" accent="var(--color-action)" />
           </StateCell>
           <StateCell label="var(--color-success)" note="a different product">
             <AgentAvatar state="calling_tools" size="lg" accent="var(--color-success)" />

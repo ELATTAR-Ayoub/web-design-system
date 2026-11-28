@@ -72,7 +72,7 @@ export function SortBar() {
       render: (
         <div className="space-y-6">
           <div>
-            <p className="type-badge mb-3 text-muted-foreground">horizontal (default)</p>
+            <p className="type-label mb-3 text-muted-foreground">horizontal (default)</p>
             <ButtonGroup>
               <Button variant="outline">Newest</Button>
               <Button variant="outline">Price</Button>
@@ -80,7 +80,7 @@ export function SortBar() {
             </ButtonGroup>
           </div>
           <div>
-            <p className="type-badge mb-3 text-muted-foreground">vertical</p>
+            <p className="type-label mb-3 text-muted-foreground">vertical</p>
             <ButtonGroup orientation="vertical">
               <Button variant="outline">Newest</Button>
               <Button variant="outline">Price</Button>

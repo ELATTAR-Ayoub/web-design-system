@@ -244,12 +244,12 @@ export const WebPreviewConsole = ({
         >
           {/* Vendored change: the role sits on a span, because Button's own `text-sm` (utilities layer) beats `type-nav` (components layer) when both are on the button itself. */}
           <span className="type-nav">Console</span>
-          {/* Vendored change: raw chevron + a numeric duration (untokenised literal) replaced with `<Icon>` on `duration-normal`/ `ease-emphasized`, matching every other disclosure chevron in the system. */}
+          {/* Vendored change: raw chevron + a numeric duration (untokenised literal) replaced with `<Icon>` on `duration-normal`/ `ease-enter`, matching every other disclosure chevron in the system. */}
           <Icon
             icon={ChevronDownIcon}
             size="md"
             className={cn(
-              "transition-transform duration-normal ease-emphasized",
+              "transition-transform duration-normal ease-enter",
               consoleOpen && "rotate-180"
             )}
           />

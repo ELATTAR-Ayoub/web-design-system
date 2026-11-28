@@ -94,7 +94,7 @@ export function SortGroup() {
       render: (
         <div className="space-y-6">
           <div>
-            <p className="type-badge mb-3 text-muted-foreground">variant=&quot;outline&quot;</p>
+            <p className="type-label mb-3 text-muted-foreground">variant=&quot;outline&quot;</p>
             <ToggleGroup type="single" variant="outline" defaultValue="newest">
               <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
               <ToggleGroupItem value="price">Price</ToggleGroupItem>
@@ -102,7 +102,7 @@ export function SortGroup() {
             </ToggleGroup>
           </div>
           <div>
-            <p className="type-badge mb-3 text-muted-foreground">orientation=&quot;vertical&quot;</p>
+            <p className="type-label mb-3 text-muted-foreground">orientation=&quot;vertical&quot;</p>
             <ToggleGroup type="single" orientation="vertical" defaultValue="newest">
               <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
               <ToggleGroupItem value="price">Price</ToggleGroupItem>

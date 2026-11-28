@@ -91,11 +91,11 @@ export const spec: ComponentDocSpec = {
               items={[
                 {
                   k: "press",
-                  v: "transition: transform var(--duration-normal) var(--ease-emphasized); :active (or [data-pressed]) scales to 0.9 over --duration-press-in (40ms). The one click feel — button, badge, row and card above all wear the same class.",
+                  v: "transition: transform var(--duration-normal) var(--ease-enter); :active (or [data-pressed]) scales to 0.9 over --duration-fast (40ms). The one click feel — button, badge, row and card above all wear the same class.",
                 },
                 {
                   k: "Tokens read",
-                  v: "--duration-normal, --duration-press-in, --ease-emphasized.",
+                  v: "--duration-normal, --duration-fast, --ease-enter.",
                 },
               ]}
             />

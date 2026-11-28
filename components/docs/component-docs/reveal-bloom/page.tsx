@@ -9,11 +9,11 @@ function RevealBloomSpecimen() {
     <Row className="w-full">
       <div className="relative h-40 w-full max-w-xs overflow-hidden rounded-xl border border-border bg-background">
         <div className="bloom-action absolute inset-0" />
-        <p className="type-badge relative text-muted-foreground">bloom-action</p>
+        <p className="type-label relative text-muted-foreground">bloom-action</p>
       </div>
       <div className="relative h-40 w-full max-w-xs overflow-hidden rounded-xl border border-border bg-background">
         <div className="bloom-value absolute inset-0" />
-        <p className="type-badge relative text-muted-foreground">bloom-value</p>
+        <p className="type-label relative text-muted-foreground">bloom-value</p>
       </div>
     </Row>
   );
@@ -78,11 +78,11 @@ export const spec: ComponentDocSpec = {
                 },
                 {
                   k: "bloom-value",
-                  v: "Same geometry, mixed from var(--color-value) at 22%. For reward / premium reveals.",
+                  v: "Same geometry, mixed from var(--color-action) at 22%. For reward / premium reveals.",
                 },
                 {
                   k: "Tokens read",
-                  v: "--color-action or --color-value — the two utilities exist so a rebrand only ever has to move those tokens, not a gradient written by hand at each call site.",
+                  v: "--color-action or --color-action — the two utilities exist so a rebrand only ever has to move those tokens, not a gradient written by hand at each call site.",
                 },
               ]}
             />

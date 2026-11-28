@@ -46,7 +46,7 @@ function PressHost() {
       aria-label="press"
       className="press flex size-11 items-center justify-center rounded-full border border-border bg-card outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
     >
-      <span className="type-badge text-muted-foreground">press</span>
+      <span className="type-label text-muted-foreground">press</span>
     </button>
   );
 }

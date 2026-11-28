@@ -133,7 +133,7 @@ function PieLabelListArcLabel({ viewBox, value }: { viewBox?: unknown; value?: u
       height={PIE_LABEL_BOX.height}
     >
       <div className="flex size-full items-center justify-center">
-        <span className="rounded-pill bg-card px-2 type-small text-card-foreground">
+        <span className="rounded-full bg-card px-2 type-small text-card-foreground">
           {label}
         </span>
       </div>
@@ -334,7 +334,7 @@ export function PieInteractiveControls({ children }: { children: React.ReactNode
               <SelectItem key={key} value={key}>
                 <span
                   aria-hidden
-                  className="mr-2 inline-block size-3 rounded-xs"
+                  className="mr-2 inline-block size-3 rounded-sm"
                   style={{ backgroundColor: PIE_INTERACTIVE_SWATCH[key] }}
                 />
                 {PIE_MONTHS_CONFIG[key].label}

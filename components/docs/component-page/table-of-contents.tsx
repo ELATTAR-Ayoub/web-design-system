@@ -47,7 +47,7 @@ function AnchorLink({
       href={`#${entry.id}`}
       aria-current={active ? "location" : undefined}
       className={cn(
-        "type-nav -ml-px block border-l py-1 transition-colors duration-fast ease-standard",
+        "type-nav -ml-px block border-l py-1 transition-colors duration-fast ease-enter",
         nested ? "pl-8" : "pl-4",
         active
           ? "border-action text-action-ink"
@@ -70,7 +70,7 @@ export function TableOfContents({ spec }: { spec: ComponentDocSpec }) {
       aria-label="On this page"
       className="sticky top-(--height-site-header) hidden h-(--height-doc-rail) overflow-y-auto pt-10 scrollbar-thin xl:block"
     >
-      <p className="type-badge mb-3 text-muted-foreground">On this page</p>
+      <p className="type-label mb-3 text-muted-foreground">On this page</p>
       <ul className="space-y-1 border-l border-border">
         {entries.map((entry) => (
           <li key={entry.id}>
@@ -123,7 +123,7 @@ export function AnchorStrip({
                 href={`#${entry.id}`}
                 aria-current={current ? "location" : undefined}
                 className={cn(
-                  "type-nav block rounded-pill border px-3 py-1.5 whitespace-nowrap transition-colors duration-fast ease-standard",
+                  "type-nav block rounded-full border px-3 py-1.5 whitespace-nowrap transition-colors duration-fast ease-enter",
                   current
                     ? "border-action bg-action/12 text-foreground"
                     : "border-border text-muted-foreground hover:border-input hover:text-foreground",

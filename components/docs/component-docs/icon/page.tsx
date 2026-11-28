@@ -29,7 +29,7 @@ export const spec: ComponentDocSpec = {
           {SIZE_NAMES.map((size) => (
             <div key={size} className="flex flex-col items-center gap-2">
               <Icon icon={Package} size={size} />
-              <span className="type-badge text-muted-foreground">{size}</span>
+              <span className="type-label text-muted-foreground">{size}</span>
             </div>
           ))}
         </Row>

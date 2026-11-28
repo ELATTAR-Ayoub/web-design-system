@@ -61,7 +61,7 @@ export const SandboxHeader = ({
       icon={ChevronDownIcon}
       size="md"
       tone="muted"
-      className="transition-transform duration-normal ease-emphasized group-data-[state=open]:rotate-180"
+      className="transition-transform duration-normal ease-enter group-data-[state=open]:rotate-180"
     />
   </CollapsibleTrigger>
 );

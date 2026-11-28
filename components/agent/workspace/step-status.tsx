@@ -26,9 +26,9 @@ export function StepStatusMark({ status, decorative = false }: { status: StepSta
       return <Icon icon={MinusIcon} label={label} size="sm" tone="muted" />;
     case "running":
       return decorative ? (
-        <span aria-hidden className="size-2 rounded-pill bg-action-ink anim-pulse" />
+        <span aria-hidden className="size-2 rounded-full bg-action-ink anim-pulse" />
       ) : (
-        <span aria-label={label} className="size-2 rounded-pill bg-action-ink anim-pulse" role="img" />
+        <span aria-label={label} className="size-2 rounded-full bg-action-ink anim-pulse" role="img" />
       );
     default:
       return <Icon icon={CircleIcon} label={label} size="xs" tone="muted" />;

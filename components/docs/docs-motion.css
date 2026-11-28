@@ -18,7 +18,7 @@
   animation-delay: calc(var(--intro-stage, 0) * var(--duration-tick));
 }
 .anim-intro-glow {
-  animation: ds-intro-focus var(--duration-bloom) var(--ease-enter) both;
+  animation: ds-intro-focus var(--duration-display) var(--ease-enter) both;
   animation-delay: calc(var(--duration-tick) * 2.5);
 }
 

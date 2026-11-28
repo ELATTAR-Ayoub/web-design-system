@@ -46,7 +46,7 @@ export const spec: ComponentDocSpec = {
                     <p className="type-small text-muted-foreground">Eclipse series</p>
                     <p className="type-h4 mt-1.5 text-foreground">{name}</p>
                     <div className="mt-3 flex items-center justify-between">
-                      <span className="type-number-md text-value-ink">{price}</span>
+                      <span className="type-number-md text-action-ink">{price}</span>
                       <Badge variant="secondary">6 Cards</Badge>
                     </div>
                   </div>
@@ -120,7 +120,7 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
                 <CarouselItem key={name} className="basis-1/2">
                   <div className="flex h-full items-center justify-between rounded-lg border border-border bg-card px-4">
                     <span className="type-small text-foreground">{name}</span>
-                    <span className="type-number-sm text-value-ink">{price}</span>
+                    <span className="type-number-sm text-action-ink">{price}</span>
                   </div>
                 </CarouselItem>
               ))}

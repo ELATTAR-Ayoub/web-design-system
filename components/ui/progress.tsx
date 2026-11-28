@@ -11,11 +11,11 @@ const progressIndicatorVariants = cva(
   {
     variants: {
       tone: {
-        default: "bg-action-ink shadow-btn-primary",
-        value: "bg-value-ink shadow-btn-value",
-        success: "bg-success-ink shadow-btn",
-        warning: "bg-warning-ink shadow-btn",
-        destructive: "bg-destructive-ink shadow-btn",
+        default: "bg-action-ink",
+        value: "bg-action-ink",
+        success: "bg-success-ink",
+        warning: "bg-warning-ink",
+        destructive: "bg-destructive-ink",
       },
     },
     defaultVariants: {
@@ -39,7 +39,7 @@ function Progress({
       data-tone={tone}
       value={value}
       className={cn(
-        "relative flex h-2.5 w-full items-center overflow-hidden rounded-pill border border-input bg-muted shadow-pressed",
+        "relative flex h-2.5 w-full items-center overflow-hidden rounded-full border border-input bg-muted",
         className
       )}
       {...props}

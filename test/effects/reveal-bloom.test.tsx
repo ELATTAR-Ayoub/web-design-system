@@ -40,11 +40,11 @@ function RevealBloomHost() {
     <>
       <div className="relative h-40 w-full max-w-xs overflow-hidden rounded-xl border border-border bg-background">
         <div className="bloom-action absolute inset-0" />
-        <p className="type-badge relative text-muted-foreground">bloom-action</p>
+        <p className="type-label relative text-muted-foreground">bloom-action</p>
       </div>
       <div className="relative h-40 w-full max-w-xs overflow-hidden rounded-xl border border-border bg-background">
         <div className="bloom-value absolute inset-0" />
-        <p className="type-badge relative text-muted-foreground">bloom-value</p>
+        <p className="type-label relative text-muted-foreground">bloom-value</p>
       </div>
     </>
   );

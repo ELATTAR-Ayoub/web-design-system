@@ -162,7 +162,7 @@ export const spec: ComponentDocSpec = {
                 { k: "Icon-only buttons", v: "WebPreviewNavigationButton wraps its child in a Button and a Tooltip, but the tooltip is not the button's accessible name. Put sr-only text inside the button, as the specimen does with \"Reload\"." },
                 { k: "Console", v: "The Console trigger is a Button with the visible text \"Console\", and Radix wires aria-expanded and aria-controls to the panel. Log lines are plain text; their level is shown by colour and is not announced, so the message text should say what it is." },
                 { k: "Target size", v: "The toolbar buttons are icon-sm (32px), allowed because they sit in a toolbar beside the address field. The Console trigger keeps min-h-(--size-target-min), the full 44px." },
-                { k: "Motion", v: "The Console chevron rotates on duration-normal with ease-emphasized, and the panel animates its height; the blanket prefers-reduced-motion rule collapses both." },
+                { k: "Motion", v: "The Console chevron rotates on duration-normal with ease-enter, and the panel animates its height; the blanket prefers-reduced-motion rule collapses both." },
               ]}
             />
           ),
@@ -185,7 +185,7 @@ export const spec: ComponentDocSpec = {
           label: "Vendored changes",
           body: (
             <Note tone="action">
-              {"WebPreviewNavigationButton routes the upstream h-8 w-8 p-0 override onto the real icon-sm size (32px), because these buttons sit in a toolbar beside other small controls where RULES section 7 allows 32px. The Console trigger moves its type role onto an inner span, because Button's own text-sm in the utilities layer beats type-nav in the components layer when both are on the button. Its chevron is now the system's Icon on duration-normal and ease-emphasized instead of a raw glyph with an untokenised numeric duration."}
+              {"WebPreviewNavigationButton routes the upstream h-8 w-8 p-0 override onto the real icon-sm size (32px), because these buttons sit in a toolbar beside other small controls where RULES section 7 allows 32px. The Console trigger moves its type role onto an inner span, because Button's own text-sm in the utilities layer beats type-nav in the components layer when both are on the button. Its chevron is now the system's Icon on duration-normal and ease-enter instead of a raw glyph with an untokenised numeric duration."}
             </Note>
           ),
         },

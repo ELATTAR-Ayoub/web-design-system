@@ -169,7 +169,7 @@ export const TestResultsProgress = ({
     <div className={cn("space-y-2", className)} {...props}>
       {children ?? (
         <>
-          <div className="flex h-2 overflow-hidden rounded-pill bg-muted">
+          <div className="flex h-2 overflow-hidden rounded-full bg-muted">
             <div
               className="bg-success-ink transition-[width]"
               style={{ width: `${passedPercent}%` }}

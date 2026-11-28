@@ -35,7 +35,7 @@ export default function IntroductionPage() {
           items={[
             {
               k: "Roles, not hues",
-              v: "The two brand ramps are --color-action-* and --color-value-*, named for what they do rather than what colour they are. Rebranding is an edit to a handful of lines, not a sweep through every component.",
+              v: "The two brand ramps are --color-action-* and --color-action-*, named for what they do rather than what colour they are. Rebranding is an edit to a handful of lines, not a sweep through every component.",
             },
             {
               k: "Ink, not ends",

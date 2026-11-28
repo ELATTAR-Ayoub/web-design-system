@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
     states: "A stylesheet and a merge function have no interaction states — nothing here is rendered, focused or clicked. States belongs to the components built from this foundation, each documented on its own page.",
     accessibility: "This foundation has no role, name or announcement of its own to get right or wrong — accessibility is a property of the components and pages built from these tokens, not of the tokens' delivery mechanism. Colour contrast, motion and focus-ring accessibility are covered on the Colors and Motion foundation pages, where the actual values live.",
     keyboard: "Nothing here is focusable — there is no keyboard behaviour to document for a stylesheet import and a class-merge function.",
-    responsive: "The four stylesheets define values, not layout — a token like --shadow-btn or a .type-h1 rule has no viewport of its own. Responsive behaviour belongs to the component consuming a token (see Table or Sidebar, which genuinely reflow), not to the token's definition.",
+    responsive: "The four stylesheets define values, not layout — a token like -- or a .type-h1 rule has no viewport of its own. Responsive behaviour belongs to the component consuming a token (see Table or Sidebar, which genuinely reflow), not to the token's definition.",
   },
   sections: [
     {

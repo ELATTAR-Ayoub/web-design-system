@@ -144,7 +144,7 @@ function BubbleReactions({
               aria-pressed={r.mine ?? false}
               onClick={() => onReact?.(r.label)}
               className={cn(
-                "group/reaction press inline-flex h-7 items-center gap-1 rounded-pill border px-2 type-small",
+                "group/reaction press inline-flex h-7 items-center gap-1 rounded-full border px-2 type-small",
                 "outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
                 r.mine
                   ? "border-action/40 bg-action/10 text-action-ink"

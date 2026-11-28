@@ -64,7 +64,7 @@ export const spec: ComponentDocSpec = {
                   </div>
                   <div className="flex justify-between px-4 py-3">
                     <dt className="type-small text-muted-foreground">Total</dt>
-                    <dd className="type-number-md text-value-ink">$144.00</dd>
+                    <dd className="type-number-md text-action-ink">$144.00</dd>
                   </div>
                 </dl>
                 <DialogFooter>

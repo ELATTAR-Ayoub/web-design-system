@@ -64,7 +64,7 @@ export function OpenPackSpecimen() {
               {pull.rarity}
             </Badge>
           </div>
-          <p className="type-number-lg mt-4 text-value-ink">{pull.value}</p>
+          <p className="type-number-lg mt-4 text-action-ink">{pull.value}</p>
         </div>
       )}
 

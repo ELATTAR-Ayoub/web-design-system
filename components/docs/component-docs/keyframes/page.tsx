@@ -54,11 +54,11 @@ export const spec: ComponentDocSpec = {
       description:
         "Never reference a @keyframes name directly in a component — reach it through the anim-* (or named effect) utility that already spends it, so duration and easing stay on the shared scale.",
       language: "tsx",
-      code: `// Right — through the utility, which already carries --duration-open and --ease-emphasized
+      code: `// Right — through the utility, which already carries --duration-normal and --ease-enter
 <div className="anim-open">…</div>
 
 // Wrong — a hand-written animation shorthand bypasses the duration and easing scale entirely
-<div style={{ animation: "ds-open var(--duration-open) var(--ease-enter)" }}>…</div>`,
+<div style={{ animation: "ds-open var(--duration-normal) var(--ease-enter)" }}>…</div>`,
     },
     {
       kind: "disclosure",
@@ -126,9 +126,9 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "press-grow", v: "press, plus padding and gap on the same --ease-emphasized spring — for a control that changes SHAPE with its state (the Voice Pill growing from a 44px circle into a labelled pill while it listens). One utility, because two transition-owning utilities on one element fight (RULES §4)." },
-                { k: "width-transition", v: "A machine-operated width change on --ease-out-flex, which does not overshoot — panels collapsing, a progress line filling in." },
-                { k: "move-transition", v: "width-transition's sibling for something that travels: transform, left/right and background-colour on --ease-out-flex — the sidebar's resize rail following its panel." },
+                { k: "press-grow", v: "press, plus padding and gap on the same --ease-enter spring — for a control that changes SHAPE with its state (the Voice Pill growing from a 44px circle into a labelled pill while it listens). One utility, because two transition-owning utilities on one element fight (RULES §4)." },
+                { k: "width-transition", v: "A machine-operated width change on --ease-enter, which does not overshoot — panels collapsing, a progress line filling in." },
+                { k: "move-transition", v: "width-transition's sibling for something that travels: transform, left/right and background-colour on --ease-enter — the sidebar's resize rail following its panel." },
               ]}
             />
           ),

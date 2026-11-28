@@ -6,106 +6,86 @@
    `:where(.prose)` selector so a heading in prose and a `.type-h2` cannot
    drift apart.
 
-   Roles own SHAPE ONLY — family, size, line height, weight, tracking. Colour,
-   case and product meaning belong to the component that uses the role.
-
+   Roles own SHAPE — family, size, line height, weight, tracking, and for the
+   two label roles, case. Colour and product meaning belong to the component.
    Both blocks sit inside `@layer components`.
    ========================================================================= */
 
 /* ============================================================================
-   THE NINETEEN ROLES
+   THE ROLES — Page title, Display to XSmall, and the figures
 
-   Public typography is exactly nineteen names, and this file is where all
-   nineteen are written. Two faces: Inter (`--font-sans`) sets words, Geist
-   Mono (`--font-mono`) sets code, identifiers and figures.
+   Geist sets every role but two: `.type-title` is Geist Serif and appears once,
+   at the top of a page; `.type-code` is monospace and appears only in code
+   samples. Every number is Geist with tabular figures.
 
-   A ROLE OWNS SHAPE ONLY — family, size, line height, weight, tracking. It
-   never sets colour, case, opacity or a product meaning. `scripts/check-rules.mjs`
-   (`test/rules/*.test.ts`) fails the build if one does. That is why
-   `.type-small` carries no `--muted-foreground`: an element that wants the
-   smaller step should not get a colour it never asked for.
-
-   THERE ARE NO LITERAL SIZES IN THIS FILE. Each role reads
-   `var(--text-<role>)` and `var(--leading-<role>)`, and `styles/tokens.css`
-   redefines those two properties at 768px and 1024px. That is the entire
-   responsive mechanism, and it gives two things:
-
-     1. ALL NINETEEN ROLES SCALE, each across the three steps.
-     2. `text-<role>` SCALES WITH `.type-<role>`. Tailwind compiles both to the
-        same `var(--text-<role>)`, so a `cva()` string that needs a size
-        without a whole role, and the vendored shadcn components written in
-        `text-sm`, walk the same three steps the class does. Literals written
-        here would move the class and leave the utility behind.
-
-   BREAKPOINTS. Two, and only two: `(width >= 768px)` and `(width >= 1024px)`,
-   both declared in `tokens.css` beside the values they move. No `clamp()`.
-   Fluid type cannot be asserted at a value, only at a viewport.
-
-   TRACKING. Ten roles are tracked (display, h1, h2, h3, identifier and the
-   five numerics) and nine are `normal`. The tokens are in `tokens.css`. No
-   role writes an `em` value by hand.
+   Each role reads `var(--text-<role>)` and `var(--leading-<role>)` from
+   `tokens.css`, so `text-sm` in a vendored component and `.type-small` land on
+   the same step.
    ========================================================================= */
+
 @layer components {
-  /* Once per screen. A second display headline is a heading that has not
-     decided what it is. */
+  /* Page title. Serif 48/52 · 400. Once per page, at the top. */
+  .type-title {
+    font-family: var(--font-serif);
+    font-size: var(--text-title);
+    line-height: var(--leading-title);
+    font-weight: 400;
+    letter-spacing: var(--tracking-title);
+    text-wrap: balance;
+  }
+
+  /* Display. 48/52 · 600. A headline figure, not a heading. */
   .type-display {
     font-family: var(--font-sans);
     font-size: var(--text-display);
     line-height: var(--leading-display);
     font-weight: 600;
     letter-spacing: var(--tracking-display);
+    text-wrap: balance;
   }
 
-  /* Each heading role carries a second selector for `.prose`, so authored
-     long-form content — MDX, a CMS body, a markdown renderer — lands on the
-     type scale without a class on every element, and WITHOUT a second set of
-     sizes that can drift from these.
-
-     One declaration block, two selectors, is the whole mechanism. It is not a
-     preference: `@apply type-h2` inside `.prose h2` FAILS THE BUILD —
-     "Cannot apply unknown utility class `type-h2`" — because `@apply` reaches
-     Tailwind utilities and `@utility` registrations, and these live in
-     `@layer components`. `[&_h2]:type-h2` at the call
-     site is the same wall from the other side and fails silently instead, which
-     is §2.1's rule and the worse of the two failures.
-
-     `:where()` zeroes the class's specificity, so `:where(.prose) h2` weighs
-     exactly one element selector (0,0,1). Any explicit `.type-*` class on a
-     heading inside prose therefore still wins, which is what keeps `.prose` a
-     default rather than a cage. */
   .type-h1,
   :where(.prose) h1 {
     font-family: var(--font-sans);
     font-size: var(--text-h1);
     line-height: var(--leading-h1);
-    font-weight: 700;
-    letter-spacing: var(--tracking-tight);
+    font-weight: 600;
+    letter-spacing: var(--tracking-h1);
+    text-wrap: balance;
   }
+
   .type-h2,
   :where(.prose) h2 {
     font-family: var(--font-sans);
     font-size: var(--text-h2);
     line-height: var(--leading-h2);
-    font-weight: 650;
-    letter-spacing: var(--tracking-snug);
+    font-weight: 600;
+    letter-spacing: var(--tracking-h2);
+    text-wrap: balance;
   }
+
+  /* H3 is the section heading: it states the takeaway in one line. */
   .type-h3,
   :where(.prose) h3 {
     font-family: var(--font-sans);
     font-size: var(--text-h3);
     line-height: var(--leading-h3);
     font-weight: 600;
-    letter-spacing: var(--tracking-num);
+    letter-spacing: var(--tracking-h3);
+    text-wrap: balance;
   }
+
   .type-h4,
   :where(.prose) h4 {
     font-family: var(--font-sans);
     font-size: var(--text-h4);
     line-height: var(--leading-h4);
     font-weight: 600;
-    letter-spacing: normal;
+    letter-spacing: var(--tracking-h4);
+    text-wrap: balance;
   }
-  /* The title of a dialog, sheet, drawer or card: body size, heading weight. */
+
+  /* Large. 18/28 · 600. A card or part title. */
   .type-h5,
   :where(.prose) h5,
   :where(.prose) h6 {
@@ -116,16 +96,17 @@
     letter-spacing: normal;
   }
 
-  /* The standfirst under a heading. Colour is the component's: a lead that is
-     always muted cannot be used for a lead that is not. */
+  /* Lead. 20/28 · 400. The component mutes it. */
   .type-lead {
     font-family: var(--font-sans);
     font-size: var(--text-lead);
     line-height: var(--leading-lead);
     font-weight: 400;
     letter-spacing: normal;
+    text-wrap: pretty;
   }
 
+  /* Body. 16/28 · 400, in one column. */
   .type-body,
   :where(.prose) p,
   :where(.prose) li,
@@ -136,12 +117,10 @@
     line-height: var(--leading-body);
     font-weight: 400;
     letter-spacing: normal;
+    text-wrap: pretty;
   }
 
-  /* The secondary step: 12 on a phone, 14 on a desktop. `figcaption` and `th`
-     join it for size; their muting lives in the prose flow below. A phone is
-     read at a shorter distance than a laptop, so the role grows with the
-     viewport. */
+  /* Small. 14/20 · 400. Interface text: descriptions, rows, cells. */
   .type-small,
   :where(.prose) figcaption,
   :where(.prose) th {
@@ -152,9 +131,7 @@
     letter-spacing: normal;
   }
 
-  /* Navigation items — sidebar rows, top nav, tab triggers, group labels. One
-     role, because a dense nav row and a wide one are the same thing at
-     different paddings, and size is not what tells them apart. */
+  /* Small strong. 14/20 · 500. Navigation, field labels, row titles. */
   .type-nav {
     font-family: var(--font-sans);
     font-size: var(--text-nav);
@@ -163,7 +140,7 @@
     letter-spacing: normal;
   }
 
-  /* A headline or money call to action: small and semibold. Case is the text's own. */
+  /* The primary call to action. 14/20 · 600. */
   .type-cta {
     font-family: var(--font-sans);
     font-size: var(--text-cta);
@@ -172,24 +149,37 @@
     letter-spacing: normal;
   }
 
-  /* Badges, chips, pills and tags. The CASE IS NOT HERE: an uppercase badge is
-     a decision Badge makes, not the type scale.
-
-     The smallest role in the system, and the only one that starts below 12.
-     It is also the one role whose accessible target never depends on its type
-     size: a badge is a label on something, not a control. */
-  .type-badge {
+  /* XSmall. 12/16 · 400. Source lines, axis ticks, meta. The floor. */
+  .type-xsmall {
     font-family: var(--font-sans);
-    font-size: var(--text-badge);
-    line-height: var(--leading-badge);
-    font-weight: 600;
+    font-size: var(--text-xsmall);
+    line-height: var(--leading-xsmall);
+    font-weight: 400;
     letter-spacing: normal;
   }
 
-  /* Literal code — a token name, a snippet, a fenced block. */
-  .type-code,
-  :where(.prose) code,
-  :where(.prose) pre {
+  /* Label. 12/16 · 500 · uppercase · 0.05em. Badges, table headers, kickers. */
+  .type-label {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  /* A short code or identifier set in the sans: W14, V05, run ids. */
+  .type-identifier {
+    font-family: var(--font-sans);
+    font-size: var(--text-identifier);
+    line-height: var(--leading-identifier);
+    font-weight: 500;
+    letter-spacing: var(--tracking-identifier);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Code samples only. */
+  .type-code {
     font-family: var(--font-mono);
     font-size: var(--text-code);
     line-height: var(--leading-code);
@@ -197,38 +187,23 @@
     letter-spacing: normal;
   }
 
-  /* Strings people read back or type in: invite codes, serials, order numbers,
-     hashes. Mono so the characters cannot be confused. Case belongs to the
-     component — a serial that is printed uppercase is uppercase in the data or
-     in the component that renders it, not in the type scale. */
-  .type-identifier {
-    font-family: var(--font-mono);
-    font-size: var(--text-identifier);
-    line-height: var(--leading-identifier);
-    font-weight: 400;
-    letter-spacing: var(--tracking-num);
-  }
-
-  /* Numerics — prices, balances, XP, odds, ranks, timestamps, counters.
-     Tabular so a column of them aligns and a live figure does not jitter.
-
-     All five are tracked: the four smaller steps -0.01em and `number-xl`
-     -0.02em, on the same reasoning as the headings — the tighter fit is an
-     optical correction that only shows up at size, and mono figures are wide
-     to begin with. */
+  /* ── Figures ──────────────────────────────────────────────────────────────
+     Geist, tabular. sm sits in a table cell, base in a fact tile, md in a
+     legend, lg is the big number on a figure, xl is a score on its own. */
   .type-number-sm,
   .type-number-base,
   .type-number-md,
   .type-number-lg,
   .type-number-xl {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
     font-weight: 600;
-    letter-spacing: var(--tracking-num);
+    letter-spacing: normal;
   }
   .type-number-sm {
     font-size: var(--text-number-sm);
     line-height: var(--leading-number-sm);
+    font-weight: 500;
   }
   .type-number-base {
     font-size: var(--text-number-base);
@@ -237,56 +212,33 @@
   .type-number-md {
     font-size: var(--text-number-md);
     line-height: var(--leading-number-md);
+    letter-spacing: var(--tracking-number-md);
   }
   .type-number-lg {
     font-size: var(--text-number-lg);
     line-height: var(--leading-number-lg);
+    letter-spacing: var(--tracking-number-lg);
   }
   .type-number-xl {
     font-size: var(--text-number-xl);
     line-height: var(--leading-number-xl);
-    letter-spacing: var(--tracking-tight);
+    letter-spacing: var(--tracking-number-xl);
   }
 }
 
-
 /* ============================================================================
-   LONG-FORM PROSE
+   PROSE — long-form content on the same roles
 
-   One class for authored body content — a policy, a help article, an MDX page,
-   the output of a markdown renderer — where putting a `.type-*` class on every
-   element is not possible because nobody is writing the elements by hand.
-
-   THE SIZES ARE NOT HERE. Every role above carries a second `:where(.prose)`
-   selector in its own declaration block, so a heading in prose and a
-   `.type-h2` are literally the same rule and cannot drift. This file owns the
-   rhythm, the marks and the chrome — the things a type role has no opinion
-   about. `@apply type-h2` fails the build outright; `[&_h2]:type-h2` at the
-   call site fails silently, which is worse. See the comment on `.type-h1`.
-
-   TWO THINGS `.prose` DELIBERATELY DOES NOT DO:
-
-   1. It sets no `max-width`. The measure belongs to the page container, which
-      is the one place a width is chosen, and two owners for one number is how
-      drift starts.
-   2. It does not restore the browser's own margins wholesale. Tailwind's
-      preflight strips list markers and heading margins, and every rule below
-      puts back exactly one thing on the 8-point scale rather than reaching for
-      a plugin that ships its own type scale beside this one.
-
-   Spacing reads `calc(var(--spacing) * n)` rather than a rem, so every gap here
-   is visibly a step on the scale in §3: 8, 12, 16, 24, 32, 40.
+   Space and fill, never lines: no rule between table rows, no hr, no border
+   on a code block. Space grows with the level of the group — 20 between
+   paragraphs, more above a heading.
    ========================================================================= */
+
 @layer components {
   .prose {
     color: var(--foreground);
   }
 
-  /* ── Rhythm ─────────────────────────────────────────────────────────────
-     Blocks declare their own spacing (§3): a type class creates none, and
-     line-height is not separation. Headings take more air above than below so
-     a section reads as belonging to the heading that opens it, not to the
-     paragraph that closed the last one. */
   :where(.prose) p,
   :where(.prose) ul,
   :where(.prose) ol,
@@ -294,28 +246,25 @@
   :where(.prose) figure,
   :where(.prose) pre,
   :where(.prose) table {
-    margin-block: calc(var(--spacing) * 4); /* 16 */
+    margin-block: 0 calc(var(--spacing) * 5);
   }
   :where(.prose) h1,
   :where(.prose) h2 {
-    margin-block: calc(var(--spacing) * 10) calc(var(--spacing) * 4); /* 40 / 16 */
+    margin-block: calc(var(--spacing) * 16) calc(var(--spacing) * 4);
   }
   :where(.prose) h3 {
-    margin-block: calc(var(--spacing) * 8) calc(var(--spacing) * 3); /* 32 / 12 */
+    margin-block: calc(var(--spacing) * 12) calc(var(--spacing) * 3);
   }
   :where(.prose) h4,
   :where(.prose) h5,
   :where(.prose) h6 {
-    margin-block: calc(var(--spacing) * 6) calc(var(--spacing) * 2); /* 24 / 8 */
+    margin-block: calc(var(--spacing) * 8) calc(var(--spacing) * 2);
   }
+  /* No separators. An authored hr becomes space. */
   :where(.prose) hr {
-    margin-block: calc(var(--spacing) * 10); /* 40 */
     border: 0;
-    border-block-start: 1px solid var(--border);
+    margin-block: calc(var(--spacing) * 12);
   }
-  /* The block owns its outer edges, so a caller can put `.prose` inside a
-     padded container without a leading 40px of nothing above the first
-     heading. */
   .prose > :first-child {
     margin-block-start: 0;
   }
@@ -323,13 +272,6 @@
     margin-block-end: 0;
   }
 
-  /* ── Headings ───────────────────────────────────────────────────────────
-     Colour only. There is deliberately NO `scroll-margin-block-start` here:
-     `html` already carries `scroll-padding-block-start: var(--scroll-offset)`,
-     and the two ADD. Measured with both in place, a linked heading came to rest
-     192px down a 64px header — the offset applied twice, which looks like a
-     generous design choice rather than a bug and is why it is written down.
-     One owner, and it is the scroller. */
   :where(.prose) h1,
   :where(.prose) h2,
   :where(.prose) h3,
@@ -337,44 +279,35 @@
     color: var(--foreground);
   }
 
-  /* ── Lists ──────────────────────────────────────────────────────────────
-     Preflight removes the marker and the indent; both come back here rather
-     than at the call site, because authored content has no call site. */
   :where(.prose) ul {
     list-style-type: disc;
-    padding-inline-start: calc(var(--spacing) * 6); /* 24 */
+    padding-inline-start: calc(var(--spacing) * 5);
   }
   :where(.prose) ol {
     list-style-type: decimal;
-    padding-inline-start: calc(var(--spacing) * 6); /* 24 */
+    padding-inline-start: calc(var(--spacing) * 5);
   }
   :where(.prose) li::marker {
-    color: var(--muted-foreground);
+    color: var(--subtle-foreground);
   }
   :where(.prose) li + li {
-    margin-block-start: calc(var(--spacing) * 2); /* 8 */
+    margin-block-start: calc(var(--spacing) * 2);
   }
-  /* A nested list is part of its parent item, not a new block, so it takes the
-     interior step rather than the 16 every top-level block gets. */
   :where(.prose) li > ul,
   :where(.prose) li > ol {
-    margin-block: calc(var(--spacing) * 2); /* 8 */
+    margin-block: calc(var(--spacing) * 2) 0;
   }
 
-  /* ── Inline ─────────────────────────────────────────────────────────────
-     `--color-action-ink` and never a ramp end: a link is text, it does not know
-     which theme it is on, and `-ink` is the only shade that reads in both
-     (§1.3). The underline is the second signal and is present at rest — a link
-     identified by hue alone is one signal, which §7 does not accept. */
   :where(.prose) a {
     color: var(--color-action-ink);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--subtle-foreground);
     transition: text-decoration-color var(--duration-fast) var(--ease-enter);
   }
   :where(.prose) a:hover {
-    text-decoration-color: transparent;
+    text-decoration-color: currentColor;
   }
   :where(.prose) strong {
     font-weight: var(--font-weight-semibold);
@@ -383,94 +316,92 @@
   :where(.prose) em {
     font-style: italic;
   }
-  /* Matches `Code` in `components/ds/kit.tsx` — 6px / 2px — so an inline token
-     name reads identically whether it was authored in prose or placed by hand.
-     `:not(pre) >` keeps it off fenced code, which brings its own surface. */
-  :where(.prose) :not(pre) > code {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5); /* 2 / 6 */
-    color: var(--muted-foreground);
+  :where(.prose) abbr[title] {
+    text-decoration: underline dotted;
+    text-decoration-color: var(--muted-foreground);
+    text-underline-offset: 0.2em;
+    cursor: help;
   }
+
+  /* Inline code: a muted fill, never a border. */
+  :where(.prose) :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    background: var(--muted);
+    border-radius: var(--radius-sm);
+    padding: 0.1em 0.35em;
+  }
+  /* A code block is an ink instrument in both themes. */
   :where(.prose) pre {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: calc(var(--spacing) * 4); /* 16 */
+    font-family: var(--font-mono);
+    font-size: var(--text-code);
+    line-height: var(--leading-code);
+    background: var(--ink-bg);
+    color: var(--ink-fg);
+    border-radius: var(--radius-xl);
+    padding: calc(var(--spacing) * 5);
     overflow-x: auto;
   }
   :where(.prose) pre code {
     background: none;
-    border: 0;
     padding: 0;
-    color: var(--foreground);
+    color: inherit;
   }
 
-  /* ── Blocks ─────────────────────────────────────────────────────────────
-     `--input` rather than `--border` on the quote rule: §1.1 gives this system
-     two hairlines and the quieter one disappears at 2px against `--card`. */
+  /* A filled block, not a rule down the side. */
   :where(.prose) blockquote {
-    border-inline-start: 2px solid var(--input);
-    padding-inline-start: calc(var(--spacing) * 4); /* 16 */
+    background: var(--muted);
+    border-radius: var(--radius-xl);
+    padding: calc(var(--spacing) * 4) calc(var(--spacing) * 4.5);
     color: var(--muted-foreground);
-    font-style: italic;
   }
-  /* A table scrolls inside itself rather than widening the page or being
-     clipped by whatever contains it.
 
-     `display: block` is what makes the `<table>` element its own scroll port;
-     its rows and cells still generate an anonymous table box inside, so the
-     layout is unchanged. `width: max-content` capped at `100%` is the pair that
-     makes it work in both directions — it takes only the width it needs, and
-     when that exceeds the column it scrolls instead of overflowing.
-
-     Measured at 375px before this rule: a 294px table inside a 277px prose
-     column, clipped by the panel's `overflow-hidden` with the last column
-     unreachable and no cue that it existed. §3 is explicit that the scrollbar
-     must not be hidden when it is the only sign more content is there. */
+  /* No row lines: small uppercase headers, a hover fill, numbers right. */
   :where(.prose) table {
     display: block;
     width: max-content;
     max-width: 100%;
     overflow-x: auto;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
   }
   :where(.prose) th,
   :where(.prose) td {
-    border-block-end: 1px solid var(--border);
-    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4); /* 12 / 16 */
+    padding: calc(var(--spacing) * 2.75) calc(var(--spacing) * 3);
     text-align: start;
     vertical-align: top;
   }
-  /* The header row takes its SIZE from `.type-small` above and everything else
-     from here. Weight and colour are deliberately not in that role: a role that
-     carried them would impose them on every 14px label in the system, which is
-     the exact failure the ownership test now guards. */
   :where(.prose) th {
-    background: var(--muted);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
     color: var(--muted-foreground);
-    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
   }
-  /* A caption sits back from the copy it describes. `.type-small` gives it the
-     size; the muting is the prose flow's, not the role's. */
+  :where(.prose) tbody tr:hover td {
+    background: var(--muted);
+  }
+  :where(.prose) td:first-child {
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+  }
+  :where(.prose) td:last-child {
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+
   :where(.prose) figcaption {
     color: var(--muted-foreground);
+    margin-block-start: calc(var(--spacing) * 2);
   }
-  /* Nothing authored may widen the page. A wide table still needs a scrolling
-     wrapper, which is the `Prose` component's job rather than this file's —
-     these three only stop an image or a fenced block doing it. */
   :where(.prose) img,
   :where(.prose) video,
   :where(.prose) iframe {
     max-width: 100%;
     height: auto;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
   }
   :where(.prose) figure {
     margin-inline: 0;
-  }
-  :where(.prose) figcaption {
-    margin-block-start: calc(var(--spacing) * 2); /* 8 */
   }
 }

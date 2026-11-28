@@ -16,7 +16,7 @@ export function LogoMark({ className }: { className?: string }) {
           strokeWidth="2.4"
           strokeLinecap="square"
         />
-        <path d="M6 19h12" stroke="var(--color-value-bright)" strokeWidth="2.4" />
+        <path d="M6 19h12" stroke="var(--color-action)" strokeWidth="2.4" />
       </svg>
     </span>
   );
@@ -33,7 +33,7 @@ export function Logo({
     <span className={cn("flex items-center gap-2.5", className)}>
       {showMark && <LogoMark />}
       <span className="type-nav text-foreground">
-        ELATTAR<span className="text-value-ink">.DS</span>
+        ELATTAR<span className="text-action-ink">.DS</span>
       </span>
     </span>
   );

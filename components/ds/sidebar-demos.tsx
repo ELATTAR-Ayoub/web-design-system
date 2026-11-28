@@ -46,7 +46,7 @@ function InsetHeader({ label }: { label: string }) {
   return (
     <header className="flex h-16 shrink-0 items-center gap-3 border-b border-border px-6">
       <SidebarTrigger />
-      <span className="type-badge text-muted-foreground">{label}</span>
+      <span className="type-label text-muted-foreground">{label}</span>
     </header>
   );
 }
@@ -149,7 +149,7 @@ function Knob<T extends string>({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="type-badge text-muted-foreground">{label}</span>
+      <span className="type-label text-muted-foreground">{label}</span>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
           <Button

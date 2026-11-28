@@ -32,7 +32,7 @@ function invite() {
 
 <Avatar size="lg">
   <AvatarFallback>VW</AvatarFallback>
-  <AvatarBadge className="bg-value" />
+  <AvatarBadge className="bg-action" />
 </Avatar>
 
 <AvatarGroup>
@@ -112,7 +112,7 @@ export function Collector() {
             <Row>
               <Avatar size="lg">
                 <AvatarFallback>VW</AvatarFallback>
-                <AvatarBadge className="bg-value" />
+                <AvatarBadge className="bg-action" />
               </Avatar>
             </Row>
             <p className="type-small mt-5 text-muted-foreground">
@@ -124,8 +124,8 @@ export function Collector() {
 
           <Panel label="Leaderboard leader" className="mt-4">
             <Row>
-              <Avatar size="lg" className="ring-2 ring-value">
-                <AvatarFallback className="bg-value/12 text-value-ink">#1</AvatarFallback>
+              <Avatar size="lg" className="ring-2 ring-action">
+                <AvatarFallback className="bg-action/12 text-action-ink">#1</AvatarFallback>
               </Avatar>
             </Row>
             <p className="type-small mt-5 text-muted-foreground">
@@ -149,7 +149,7 @@ export function Collector() {
       ),
       source: `<Avatar size="lg">
   <AvatarFallback>VW</AvatarFallback>
-  <AvatarBadge className="bg-value" />
+  <AvatarBadge className="bg-action" />
 </Avatar>
 
 <AvatarGroup>
@@ -204,7 +204,7 @@ export function Collector() {
             <p className="type-small text-muted-foreground">
               A plain <Code>{"<span>"}</Code>, absolutely positioned at the
               avatar&rsquo;s bottom-right corner. Carries no colour of its own
-              — pass a background utility (<Code>bg-value</Code>,{" "}
+              — pass a background utility (<Code>bg-action</Code>,{" "}
               <Code>bg-success</Code>) at the call site for what it means.
             </p>
           ),

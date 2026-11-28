@@ -421,14 +421,14 @@ export function BarInteractiveControls({ children }: { children: React.ReactNode
             {/* Every tile says what colour it is, selected or not — otherwise
                 the strip cannot be read until you have clicked both. Exactly
                 `pie.tsx`'s `PieInteractiveControls` swatch (`size-3
-                rounded-xs`, colour off the same lookup the plot paints with),
+                rounded-sm`, colour off the same lookup the plot paints with),
                 so the two interactive pickers share one idiom rather than
                 inventing a second. `aria-hidden`: it is a restatement of the
                 label beside it, and §7 / trap 11 are satisfied by the label
                 and `aria-pressed`, never by the hue. */}
             <span
               aria-hidden
-              className="absolute top-3 right-4 size-3 rounded-xs"
+              className="absolute top-3 right-4 size-3 rounded-sm"
               style={{ backgroundColor: BAR_INTERACTIVE_FILL[key] }}
             />
             <Stat

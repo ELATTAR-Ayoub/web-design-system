@@ -14,51 +14,51 @@ import { findCategory } from "@/lib/ds/nav";
 const { category } = findCategory("foundations", "shadows");
 
 const ambient = [
-  { token: "--shadow-e1", cls: "shadow-e1", use: "Resting rows, chips, table headers. Barely there." },
-  { token: "--shadow-e2", cls: "shadow-e2", use: "Cards and pack cards at rest." },
-  { token: "--shadow-e3", cls: "shadow-e3", use: "Hovered cards, popovers, dropdowns, sticky bars." },
-  { token: "--shadow-e4", cls: "shadow-e4", use: "Dialogs, drawers, the pack-opening stage." },
+  { token: "--shadow-sm", cls: "shadow-sm", use: "Resting rows, chips, table headers. Barely there." },
+  { token: "--shadow-sm", cls: "shadow-sm", use: "Cards and pack cards at rest." },
+  { token: "--shadow-lg", cls: "shadow-lg", use: "Hovered cards, popovers, dropdowns, sticky bars." },
+  { token: "--shadow-lg", cls: "shadow-lg", use: "Dialogs, drawers, the pack-opening stage." },
 ];
 
 const machine = [
   {
-    token: "--shadow-btn",
-    cls: "shadow-btn",
+    token: "--",
+    cls: "",
     use: "Secondary, outline and destructive buttons. An inner top highlight and inner bottom shade make the surface read as a physical key.",
   },
   {
-    token: "--shadow-btn-primary",
-    cls: "shadow-btn-primary",
+    token: "--",
+    cls: "",
     use: "The primary button. Same depth plus a blue cast beneath it.",
   },
   {
-    token: "--shadow-btn-value",
-    cls: "shadow-btn-value",
+    token: "--",
+    cls: "",
     use: "The premium button. Lime cast, for money and reward actions.",
   },
   {
-    token: "--shadow-btn-down",
-    cls: "shadow-btn-down",
+    token: "--",
+    cls: "",
     use: "Any button while pressed. The surface sinks into its socket instead of merely dimming.",
   },
   {
-    token: "--shadow-key",
-    cls: "shadow-key",
+    token: "--",
+    cls: "",
     use: "A raised key with a visible side wall. Used by the press utility.",
   },
   {
-    token: "--shadow-key-down",
-    cls: "shadow-key-down",
+    token: "--",
+    cls: "",
     use: "The same key, travelled 3px down into its socket.",
   },
   {
-    token: "--shadow-pressed",
-    cls: "shadow-pressed",
+    token: "--",
+    cls: "",
     use: "A sunken socket. Every input, textarea and input group sits in one.",
   },
   {
-    token: "--shadow-chip",
-    cls: "shadow-chip",
+    token: "--",
+    cls: "",
     use: "Badge and chip depth. Lighter than a button, but not flat.",
   },
 ];
@@ -115,7 +115,7 @@ export default function ShadowsPage() {
             {machine.map((s) => (
               <div key={s.token}>
                 <div
-                  className={`grid h-24 place-items-center rounded-pill bg-card ${s.cls}`}
+                  className={`grid h-24 place-items-center rounded-full bg-card ${s.cls}`}
                 >
                   <span className="type-number-sm text-muted-foreground">
                     {s.cls}
@@ -146,10 +146,10 @@ export default function ShadowsPage() {
             <Input placeholder="Search packs, cards and sets" />
           </div>
           <p className="type-small mt-6 text-muted-foreground">
-            Buttons carry <Code>shadow-btn</Code> or{" "}
-            <Code>shadow-btn-primary</Code> and drop to{" "}
-            <Code>shadow-btn-down</Code> on <Code>:active</Code>. The input
-            carries <Code>shadow-pressed</Code> permanently — it is a socket, and
+            Buttons carry <Code></Code> or{" "}
+            <Code></Code> and drop to{" "}
+            <Code></Code> on <Code>:active</Code>. The input
+            carries <Code></Code> permanently — it is a socket, and
             it never rises.
           </p>
         </Panel>
@@ -174,8 +174,8 @@ export default function ShadowsPage() {
               </p>
             </div>
             <div>
-              <div className="glow-value grid h-24 place-items-center rounded-lg border border-value/40 bg-card">
-                <span className="type-number-sm text-value-ink">glow-value</span>
+              <div className="glow-value grid h-24 place-items-center rounded-lg border border-action/40 bg-card">
+                <span className="type-number-sm text-action-ink">glow-value</span>
               </div>
               <p className="type-small mt-3 text-muted-foreground">
                 Celebrated tiers, reward unlocks, premium actions. Says{" "}
@@ -194,19 +194,19 @@ export default function ShadowsPage() {
         <Panel label="glass-panel and glass-control">
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <div className="glass-panel grid h-24 place-items-center rounded-4xl">
+              <div className="glass-panel grid h-24 place-items-center rounded-2xl">
                 <span className="type-number-sm text-foreground">glass-panel</span>
               </div>
               <p className="type-small mt-3 text-muted-foreground">
                 Card scale. Translucent <Code>--card</Code>, a backdrop blur, a
-                hairline rim of the ink colour and <Code>--shadow-e2</Code>{" "}
+                hairline rim of the ink colour and <Code>--shadow-sm</Code>{" "}
                 beneath. The page&rsquo;s own light shows through it, which is
                 the whole reason to reach for this over <Code>bg-card</Code>.
               </p>
             </div>
             <div>
-              <div className="grid h-24 place-items-center rounded-4xl bg-card">
-                <span className="glass-control inline-flex h-12 items-center rounded-pill px-4">
+              <div className="grid h-24 place-items-center rounded-2xl bg-card">
+                <span className="glass-control inline-flex h-12 items-center rounded-full px-4">
                   <span className="type-number-sm text-foreground">
                     glass-control
                   </span>
@@ -233,8 +233,8 @@ export default function ShadowsPage() {
         <DoDont
           dos={[
             "Use the surface ladder plus a hairline for depth first; add a shadow only to confirm it.",
-            "Give anything pressable a machine shadow, and sink it to shadow-btn-down on active.",
-            "Keep every field in a sunken shadow-pressed socket.",
+            "Give anything pressable a machine shadow, and sink it to on active.",
+            "Keep every field in a sunken socket.",
             "Reserve the two glows for selection and reward.",
           ]}
           donts={[

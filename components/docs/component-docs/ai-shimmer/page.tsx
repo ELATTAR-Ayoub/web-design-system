@@ -99,7 +99,7 @@ export const spec: ComponentDocSpec = {
                 { k: "children", v: "string, required. Not a ReactNode: the text is the only thing painted." },
                 { k: "as?", v: 'ElementType, default "p". The element to render.' },
                 { k: "className?", v: 'string. Merged after "anim-shimmer-text inline-block".' },
-                { k: "duration?", v: "number. Deprecated and unused: timing comes from the --duration-shimmer-text token." },
+                { k: "duration?", v: "number. Deprecated and unused: timing comes from the --duration-shimmer token." },
                 { k: "spread?", v: "number. Deprecated and unused." },
               ]}
             />
@@ -120,7 +120,7 @@ export const spec: ComponentDocSpec = {
                 { k: "Semantics", v: "A p, span or whatever as names. It has no role, no aria-live and no aria-busy, so a screen reader does not announce that work started or stopped. Put the status text in a real live region if it must be announced; the workspace shows it inside its own status rows." },
                 { k: "Contrast", v: "The sweep runs from --muted-foreground through --agent and back, in the system's own tokens (the gradient is defined in styles/motion.css). The agent colour is the fill shade rather than an -ink shade, so check the pair you place it on if it carries small text." },
                 { k: "Keyboard", v: "Not interactive, no tab stop." },
-                { k: "Motion", v: "It is a CSS animation (anim-shimmer-text, timed by --duration-shimmer-text on --ease-move), so the blanket prefers-reduced-motion rule in styles/motion.css stops it. The vendored version it replaces was driven by JavaScript and ignored that preference." },
+                { k: "Motion", v: "It is a CSS animation (anim-shimmer-text, timed by --duration-shimmer on --ease-move), so the blanket prefers-reduced-motion rule in styles/motion.css stops it. The vendored version it replaces was driven by JavaScript and ignored that preference." },
               ]}
             />
           ),

@@ -19,7 +19,7 @@ export const ICON_TONES = {
   muted: "text-muted-foreground",
   subtle: "text-muted-foreground",
   action: "text-action-ink",
-  value: "text-value-ink",
+  value: "text-action-ink",
   success: "text-success-ink",
   warning: "text-warning-ink",
   info: "text-info-ink",

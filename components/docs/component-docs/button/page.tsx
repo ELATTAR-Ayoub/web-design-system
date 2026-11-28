@@ -65,7 +65,7 @@ export function OpenPackSpecimen() {
         <div className="rounded-xl border border-border bg-card p-5 text-left">
           <p className="type-h4 text-foreground">{pull.name}</p>
           <Badge variant="premium">{pull.rarity}</Badge>
-          <p className="type-number-lg text-value-ink">{pull.value}</p>
+          <p className="type-number-lg text-action-ink">{pull.value}</p>
         </div>
       )}
     </div>

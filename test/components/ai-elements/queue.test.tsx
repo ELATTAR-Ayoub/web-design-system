@@ -49,7 +49,7 @@ describe("Queue", () => {
         </QueueSection>
       </Queue>,
     );
-    expect(container.firstChild).toHaveClass("shadow-e1");
+    expect(container.firstChild).toHaveClass("shadow-sm");
     expect(screen.getByText("2 Todos")).toBeInTheDocument();
     expect(screen.getByText("Open item")).toHaveClass("text-muted-foreground");
     expect(screen.getByText("Done item")).toHaveClass("line-through");

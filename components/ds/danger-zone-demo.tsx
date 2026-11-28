@@ -65,7 +65,7 @@ export function DangerZone({
     >
       <div className="flex items-center gap-2 border-b border-destructive/30 bg-destructive/8 px-5 py-3">
         <Icon icon={ShieldAlert} size="sm" tone="error" />
-        <h3 id={headingId} className="type-badge text-destructive-ink">
+        <h3 id={headingId} className="type-label text-destructive-ink">
           Danger zone
         </h3>
       </div>
@@ -164,7 +164,7 @@ function DangerZoneRowSkeleton() {
           <Skeleton as="span" className="h-3.5 w-72 align-middle" />
         </p>
       </div>
-      <Skeleton className="h-10 w-36 rounded-pill" />
+      <Skeleton className="h-10 w-36 rounded-full" />
     </>
   );
 }

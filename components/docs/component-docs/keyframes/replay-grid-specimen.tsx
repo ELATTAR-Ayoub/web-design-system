@@ -43,7 +43,7 @@ function KeyframeTile({
         key={run}
         className={`${className} flex h-16 w-full items-center justify-center rounded-lg border border-border bg-card`}
       >
-        <span className="type-badge text-muted-foreground">{label}</span>
+        <span className="type-label text-muted-foreground">{label}</span>
       </div>
       <Button
         type="button"
@@ -95,7 +95,7 @@ function TransitionTile({
         style={style}
         className={`${className} flex h-16 w-full items-center justify-center rounded-lg border border-border bg-card`}
       >
-        <span className="type-badge text-muted-foreground">{label}</span>
+        <span className="type-label text-muted-foreground">{label}</span>
       </div>
       <Button
         type="button"

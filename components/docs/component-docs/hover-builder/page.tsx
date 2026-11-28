@@ -61,7 +61,7 @@ export const spec: ComponentDocSpec = {
 </Link>
 
 // components/ui/button.tsx — outline variant
-"border-input bg-card text-foreground shadow-btn hover:bg-muted active:shadow-btn-down"`,
+"border-input bg-card text-foreground hover:bg-muted"`,
     },
     {
       kind: "disclosure",

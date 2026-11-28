@@ -19,7 +19,7 @@
  *
  * NOT covered here: jsdom has no layout or paint, so the gradient ramp, the
  * metal-edge band position, the drift/glint animation timing and the
- * hover-speed change (`--duration-glint-hover`) cannot be measured — that
+ * hover-speed change (`--duration-fast`) cannot be measured — that
  * visual/timing evidence belongs to a real-browser e2e spec.
  *
  * @covers premium-surface
@@ -38,7 +38,7 @@ function PremiumSurfaceHost() {
   return (
     <button
       type="button"
-      className="foil-value press relative isolate inline-flex h-12 items-center justify-center overflow-hidden rounded-pill px-6 text-sm font-semibold text-value-foreground shadow-btn-value hover:shadow-glow-value active:shadow-btn-down"
+      className="foil-value press relative isolate inline-flex h-12 items-center justify-center overflow-hidden rounded-full px-6 text-sm font-semibold text-action-foreground"
     >
       Claim reward
     </button>

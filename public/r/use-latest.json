@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-latest",
+  "title": "Use Latest",
+  "description": "Ref hook that always holds the latest value of a prop or callback across renders.",
+  "registryDependencies": [
+    "@elattar/source-foundation"
+  ],
+  "files": [
+    {
+      "path": "hooks/use-latest.ts",
+      "content": "import { useEffect, useRef, type RefObject } from \"react\";\r\n\r\n// Assigned in an effect, not during render: never read this ref while rendering.\r\nexport function useLatest<T>(value: T): RefObject<T> {\r\n  const ref = useRef(value);\r\n  useEffect(() => {\r\n    ref.current = value;\r\n  }, [value]);\r\n  return ref;\r\n}\r\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

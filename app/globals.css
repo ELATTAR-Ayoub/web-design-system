@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "../styles/tokens.css";
+@import "../styles/typeset.css";
+@import "../styles/motion.css";
+@import "../styles/utilities.css";
+
+@source not "../.claude";
+
+/* Markdown is not a source of classes: a class named in a document would be emitted. */
+@source not "../**/*.md";

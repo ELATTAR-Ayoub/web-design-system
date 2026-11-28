@@ -1,0 +1,100 @@
+
+@keyframes agent-cube-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes agent-cube-rise {
+  0%, 55%, 100% { transform: translateY(0); }
+  20%, 35% { transform: translateY(-11px); }
+}
+
+@keyframes agent-cube-appear {
+  0% { opacity: 0; transform: translateY(8px); }
+  10% { opacity: 1; transform: translateY(0); }
+  93% { opacity: 1; transform: translateY(0); }
+  95%, 100% { opacity: 0; }
+}
+
+@keyframes agent-cube-drop {
+  0% { opacity: 0; transform: translateY(-24px); }
+  18% { opacity: 1; transform: translateY(0); }
+  93% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+
+@keyframes agent-cube-glide {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(39px, 19.5px); }
+}
+
+@keyframes agent-cube-blinkfade {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes agent-cube-blinkslow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes agent-cube-lift {
+  0%, 100% { transform: translateY(0); }
+  45%, 60% { transform: translateY(-6.5px); }
+}
+
+@keyframes agent-cube-lift2 {
+  0%, 100% { transform: translateY(0); }
+  45%, 60% { transform: translateY(-13px); }
+}
+
+@keyframes agent-cube-settle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes agent-cube-pull {
+  0%, 60%, 100% { transform: translateY(0); }
+  25%, 40% { transform: translateY(-20px); }
+}
+
+@keyframes agent-cube-shake {
+  0%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-2.5px); }
+  40% { transform: translateY(2.5px); }
+  60% { transform: translateY(-2px); }
+  80% { transform: translateY(2px); }
+}
+
+@keyframes agent-cube-bounce {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-16px); }
+  55% { transform: translateY(0); }
+  70% { transform: translateY(-6px); }
+  82% { transform: translateY(0); }
+}
+
+@keyframes agent-cube-spin3d {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+}
+
+@keyframes agent-cube-scene-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.agent-cube-scene.agent-cube-frozen .agent-cube-anim,
+.agent-cube-frozen .agent-cube-scene .agent-cube-anim {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-cube-scene .agent-cube-anim {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

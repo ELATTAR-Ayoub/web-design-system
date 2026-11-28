@@ -5,6 +5,7 @@ import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
+import { Spinner } from "@/components/ui/spinner";
 import {
   InputGroup,
   InputGroupAddon,
@@ -222,7 +223,7 @@ export function EmailField() {
         {
           body: (
             <StateGrid cols={4}>
-              <StateCell label="rest">
+              <StateCell label="rest" note="Empty: the placeholder says what goes here">
                 <InputGroup className="max-w-full">
                   <InputGroupAddon>
                     <Icon icon={AtSign} size="sm" tone="subtle" />
@@ -262,6 +263,21 @@ export function EmailField() {
                   <InputGroupInput placeholder="Unavailable" disabled aria-label="Disabled" />
                 </InputGroup>
               </StateCell>
+              <StateCell label="loading" note="Spinner takes the end addon · aria-busy">
+                <InputGroup className="max-w-full">
+                  <InputGroupAddon>
+                    <Icon icon={AtSign} size="sm" tone="subtle" />
+                  </InputGroupAddon>
+                  <InputGroupInput
+                    defaultValue="collector@pulls.xyz"
+                    aria-busy="true"
+                    aria-label="Loading"
+                  />
+                  <InputGroupAddon align="inline-end">
+                    <Spinner aria-label="Checking the address" />
+                  </InputGroupAddon>
+                </InputGroup>
+              </StateCell>
             </StateGrid>
           ),
         },
@@ -269,9 +285,13 @@ export function EmailField() {
           body: (
             <Note tone="action" title="States the group does not own">
               <p>
-                <strong>pressed, loading, success</strong> are N/A for the same reasons as
-                Input: the group is a container around a synchronous text field, not an
-                action with its own press or async outcome to draw. An
+                <strong>pressed</strong> and <strong>success</strong> are N/A for the same
+                reasons as Input: the group is a container around a text field, not an
+                action with its own press to draw. <strong>loading</strong> is drawn
+                because an addon is exactly where a lookup reports itself: the spinner
+                takes the end addon&rsquo;s slot while the input carries{" "}
+                <code className="type-code">aria-busy</code>. <strong>empty</strong> is the
+                rest cell — the placeholder is the empty state. An
                 InputGroupButton inside the group (the Apply example above) has its own
                 pressed state as a Button, documented on Button&rsquo;s page — it is not a
                 state of the group itself.

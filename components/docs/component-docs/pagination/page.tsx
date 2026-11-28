@@ -1,8 +1,12 @@
+import { CircleAlert } from "lucide-react";
+
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { Code, Meta, Note, Panel, Row } from "@/components/ds/kit";
 
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import {
   Pagination,
   PaginationContent,
@@ -12,9 +16,44 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import { PaginationShowcase } from "./pagination-showcase";
 import { meta } from "./meta";
+
+const PAGE_THREE = ["Mystic Surge #17", "Shadow Core #18", "Celestial Strike #19", "Origin Pulse #20"];
+
+// The pack-grid pager, frozen: page 2 is shown, page 3 has been asked for.
+function PackPager({ requested }: { requested?: boolean }) {
+  return (
+    <Pagination className="mt-5">
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious href="#states" />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#states">1</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#states" isActive={!requested}>
+            2
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#states" isActive={requested} aria-busy={requested || undefined}>
+            3
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationEllipsis />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext href="#states" />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  );
+}
 
 export const spec: ComponentDocSpec = {
   name: "pagination",
@@ -159,6 +198,87 @@ export function PackGridPagination({ page }: { page: number }) {
       source: `<PaginationPrevious href="?page=0" disabled />
 
 <Button variant="outline">Load 25 more pulls</Button>`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "Pagination itself never fetches — the page it points at does. While the next page loads, the pressed number becomes current and busy (aria-current plus aria-busy) and the rows hold their grid as Skeletons, so the pager does not move under the pointer. If the page fails, the pager stays where the reader was and the failure names the page. Load-more carries the same three states on its one button, and says so when the feed has no more.",
+      label: "Pack grid and feed: loading · error · end",
+      render: (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Panel label="loading the next page" note="aria-busy on the page that was pressed">
+            <ul className="grid grid-cols-2 gap-2" aria-busy="true">
+              {PAGE_THREE.map((name) => (
+                <li key={name} className="type-small rounded-md bg-muted px-3 py-2">
+                  <Skeleton as="span" className="bg-background">
+                    <span className="invisible">{name}</span>
+                  </Skeleton>
+                </li>
+              ))}
+            </ul>
+            <span className="sr-only">Loading page 3</span>
+            <PackPager requested />
+          </Panel>
+          <Panel label="error" note="The pager stays on the page you were on">
+            <Alert variant="destructive">
+              <Icon icon={CircleAlert} size="md" tone="inherit" />
+              <AlertTitle>Couldn&rsquo;t load page 3</AlertTitle>
+              <AlertDescription>You&rsquo;re still on page 2. Try again.</AlertDescription>
+              <AlertAction>
+                <Button variant="secondary" size="sm">
+                  Try again
+                </Button>
+              </AlertAction>
+            </Alert>
+            <PackPager />
+          </Panel>
+          <Panel label="load more — loading" note="Button loading; the count waits">
+            <Row align="center" className="flex-col">
+              <Button variant="outline" loading>
+                Loading 25 more pulls…
+              </Button>
+              <span className="type-number-sm text-muted-foreground">48 of 12,480 shown</span>
+            </Row>
+          </Panel>
+          <Panel label="load more — end" note="No button that cannot act">
+            <Row align="center" className="flex-col">
+              <p className="type-small text-muted-foreground">
+                You&rsquo;ve reached the first pull of the season.
+              </p>
+              <span className="type-number-sm text-muted-foreground">12,480 of 12,480 shown</span>
+            </Row>
+          </Panel>
+        </div>
+      ),
+      source: `// loading — the pressed page is current and busy; rows hold their grid
+<ul className="grid grid-cols-2 gap-2" aria-busy="true">
+  {rows.map((name) => (
+    <li key={name} className="type-small rounded-md bg-muted px-3 py-2">
+      <Skeleton as="span" className="bg-background">
+        <span className="invisible">{name}</span>
+      </Skeleton>
+    </li>
+  ))}
+</ul>
+<PaginationLink href="?page=3" isActive aria-busy="true">3</PaginationLink>
+
+// error — stay on the page the reader was on; name the one that failed
+<Alert variant="destructive">
+  <Icon icon={CircleAlert} size="md" tone="inherit" />
+  <AlertTitle>Couldn't load page 3</AlertTitle>
+  <AlertDescription>You're still on page 2. Try again.</AlertDescription>
+  <AlertAction>
+    <Button variant="secondary" size="sm" onClick={retry}>Try again</Button>
+  </AlertAction>
+</Alert>
+
+// load more
+<Button variant="outline" loading={loading}>
+  {loading ? "Loading 25 more pulls…" : "Load 25 more pulls"}
+</Button>
+{shown === total && <p>You've reached the first pull of the season.</p>}`,
     },
     {
       kind: "disclosure",

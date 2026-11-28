@@ -1,6 +1,8 @@
 "use client";
 
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Collapsible,
   CollapsibleContent,
@@ -9,7 +11,7 @@ import {
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import type { DynamicToolUIPart, ToolUIPart } from "ai";
-import { ChevronDownIcon, WrenchIcon } from "lucide-react";
+import { AlertCircleIcon, ChevronDownIcon, WrenchIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { isValidElement } from "react";
 
@@ -59,17 +61,30 @@ const statusTones: Record<ToolPart["state"], NonNullable<ComponentProps<typeof B
   "output-error": "destructive",
 };
 
-// Vendored change: dropped `rounded-full`/`text-xs` — Badge already ships `rounded-full` and `type-label`, so both were redundant, off-scale overrides.
+// The status pill: a Badge whose dot is its optical icon. The dot sits in a
+// 12px glyph box so the badge spaces it exactly as it would an icon; a running
+// tool pulses its dot (the loading state of the header).
 export const getStatusBadge = (status: ToolPart["state"]) => (
-  <Badge className="gap-1.5" data-state={status} variant={statusTones[status]}>
+  <Badge data-state={status} variant={statusTones[status]}>
     <span
       aria-hidden="true"
-      className={cn("size-1.75 shrink-0 rounded-full bg-current", status === "input-available" && "anim-pulse")}
-    />
+      className="glyph-xs inline-flex items-center justify-center"
+      data-optical-icon=""
+    >
+      <span
+        className={cn(
+          "size-1.75 rounded-full bg-current",
+          status === "input-available" && "anim-pulse"
+        )}
+      />
+    </span>
     {statusLabels[status]}
   </Badge>
 );
 
+// The disclosure row shared by every collapsible header in ai-elements: one
+// optical size, a leading glyph, the label, then the chevron. Flush with the
+// rounded-2xl card it opens, so it takes the card's radius.
 export const ToolHeader = ({
   className,
   title,
@@ -83,19 +98,20 @@ export const ToolHeader = ({
 
   return (
     <CollapsibleTrigger
+      aria-busy={state === "input-streaming" || state === "input-available" || undefined}
       className={cn(
-        "flex w-full items-center justify-between gap-4 rounded-2xl px-4.5 py-3.5 transition-colors duration-fast ease-enter hover:bg-accent",
+        "group/disclosure optical optical-xl flex w-full items-center rounded-2xl text-start transition-colors duration-fast ease-enter outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
         className
       )}
       {...props}
     >
-      <div className="flex items-center gap-2">
-        <Icon icon={WrenchIcon} tone="muted" />
-        <span className={title ? "type-nav" : "type-identifier"}>{title ?? derivedName}</span>
-        {getStatusBadge(state)}
-      </div>
+      <Icon icon={WrenchIcon} tone="muted" />
+      <span className={cn("min-w-0 truncate", title ? "type-nav" : "type-identifier")}>
+        {title ?? derivedName}
+      </span>
+      <span className="flex min-w-0 flex-1">{getStatusBadge(state)}</span>
       <Icon
-        className="transition-transform duration-normal ease-enter group-data-[state=open]:rotate-180"
+        className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
         icon={ChevronDownIcon}
         tone="muted"
       />
@@ -122,7 +138,7 @@ export type ToolInputProps = ComponentProps<"div"> & {
 
 export const ToolInput = ({ className, input, ...props }: ToolInputProps) => (
   <div className={cn("space-y-2 overflow-hidden", className)} {...props}>
-    <h4 className="type-label px-2.5 text-muted-foreground">Parameters</h4>
+    <h4 className="type-label optical-inline optical-sm text-muted-foreground">Parameters</h4>
     <CodeBlock code={JSON.stringify(input, null, 2)} language="json" />
   </div>
 );
@@ -130,12 +146,15 @@ export const ToolInput = ({ className, input, ...props }: ToolInputProps) => (
 export type ToolOutputProps = ComponentProps<"div"> & {
   output: ToolPart["output"];
   errorText: ToolPart["errorText"];
+  /** Shown as "Run again" beside a failed call. */
+  onRetry?: () => void;
 };
 
 export const ToolOutput = ({
   className,
   output,
   errorText,
+  onRetry,
   ...props
 }: ToolOutputProps) => {
   if (!(output || errorText)) {
@@ -154,20 +173,31 @@ export const ToolOutput = ({
 
   return (
     <div className={cn("space-y-2", className)} {...props}>
-      <h4 className="type-label px-2.5 text-muted-foreground">
+      <h4 className="type-label optical-inline optical-sm text-muted-foreground">
         {errorText ? "Error" : "Result"}
       </h4>
-      <div
-        className={cn(
-          "overflow-x-auto rounded-xl type-small [&_table]:w-full",
-          errorText
-            ? "bg-destructive/8 px-4.5 py-4 text-destructive-ink"
-            : "text-foreground"
-        )}
-      >
-        {errorText && <div>{errorText}</div>}
-        {Output}
-      </div>
+      {errorText ? (
+        <Alert variant="destructive">
+          <Icon icon={AlertCircleIcon} />
+          <AlertTitle>The tool call failed</AlertTitle>
+          <AlertDescription className="text-destructive-ink">
+            <p>{errorText}</p>
+            <p>{onRetry ? "Run it again, or change the input first." : "Change the input and ask again."}</p>
+          </AlertDescription>
+          {onRetry && (
+            <AlertAction>
+              <Button onClick={onRetry} size="xs" variant="secondary">
+                Run again
+              </Button>
+            </AlertAction>
+          )}
+        </Alert>
+      ) : null}
+      {output ? (
+        <div className="overflow-x-auto rounded-xl type-small text-foreground [&_table]:w-full">
+          {Output}
+        </div>
+      ) : null}
     </div>
   );
 };

@@ -61,7 +61,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
           </div>
         </main>
         <div
-          className="sticky top-(--height-site-header) hidden overflow-y-auto ps-4 pe-4 pt-14 pb-8 scrollbar-thin min-[1200px]:block"
+          className="sticky top-(--height-site-header) hidden overflow-y-auto px-4 pt-14 pb-8 scrollbar-thin min-[1200px]:block"
           style={{ maxHeight: "calc(100dvh - var(--height-site-header))" }}
         >
           <OnThisPage />

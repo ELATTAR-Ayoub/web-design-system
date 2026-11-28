@@ -208,10 +208,12 @@ describe("NativeSelect", () => {
     );
     const select = screen.getByRole("combobox");
     expectNoFixedHeight(select);
-    // 40 at `default`, 32 at `sm` — the ladder `SelectTrigger` uses. It was 32
-    // and 28, which put a native select below its own sibling control.
-    expect(select.className).toMatch(/min-h-10/);
-    expect(select.className).toMatch(/data-\[size=sm\]:min-h-8/);
+    // 40 at `default`, 32 at `sm` — the ladder `SelectTrigger` uses, now as
+    // optical sizes (optical-lg / optical-md), not hand-set min-heights.
+    expect(select.className).toMatch(/(^|\s)optical(\s|$)/);
+    expect(select.className).toMatch(/data-\[size=default\]:optical-lg/);
+    expect(select.className).toMatch(/data-\[size=sm\]:optical-md/);
+    expect(select.className).not.toMatch(/min-h-/);
   });
 
   it("has no axe violations, including with an option group", async () =>{

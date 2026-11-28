@@ -20,6 +20,7 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
+import { Button } from "@/components/ui/button";
 import {
   InputGroup,
   InputGroupAddon,
@@ -34,6 +35,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Icon } from "@/components/ui/icon";
+import { Kbd } from "@/components/ui/kbd";
 import { Spinner } from "@/components/ui/spinner";
 import {
   Tooltip,
@@ -401,7 +403,8 @@ export const PromptInputActionAddAttachments = ({
 
   return (
     <DropdownMenuItem {...props} onSelect={handleSelect}>
-      <Icon className="mr-2" icon={ImageIcon} size="md" /> {label}
+      <Icon icon={ImageIcon} />
+      {label}
     </DropdownMenuItem>
   );
 };
@@ -446,7 +449,7 @@ export const PromptInputActionAddScreenshot = ({
 
   return (
     <DropdownMenuItem {...props} onSelect={handleSelect}>
-      <Icon className="mr-2" icon={Monitor} size="md" />
+      <Icon icon={Monitor} />
       {label}
     </DropdownMenuItem>
   );
@@ -685,59 +688,56 @@ export const PromptInput = ({
     }
   }, [files, syncHiddenInput]);
 
+  // Vendored change: one listener set for both drop scopes (the form, or the
+  // whole document with `globalDrop`), and the form carries `data-dragging`
+  // while files are over it so the field can show it is a drop target. The
+  // attribute is written straight to the DOM: no re-render per dragover.
   useEffect(() => {
     const form = formRef.current;
     if (!form) {
       return;
     }
-    if (globalDrop) {
-      return;
-    }
+    const target: HTMLElement | Document = globalDrop ? document : form;
+    const scope: Node = globalDrop ? document.documentElement : form;
+    const hasFiles = (e: DragEvent) =>
+      e.dataTransfer?.types?.includes("Files") ?? false;
+    const setDragging = (on: boolean) => {
+      if (on) {
+        form.dataset.dragging = "";
+      } else {
+        delete form.dataset.dragging;
+      }
+    };
 
     const onDragOver = (e: DragEvent) => {
-      if (e.dataTransfer?.types?.includes("Files")) {
+      if (hasFiles(e)) {
         e.preventDefault();
+        setDragging(true);
+      }
+    };
+    const onDragLeave = (e: DragEvent) => {
+      const next = e.relatedTarget as Node | null;
+      if (!(next && scope.contains(next))) {
+        setDragging(false);
       }
     };
     const onDrop = (e: DragEvent) => {
-      if (e.dataTransfer?.types?.includes("Files")) {
+      if (hasFiles(e)) {
         e.preventDefault();
       }
+      setDragging(false);
       if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
         add(e.dataTransfer.files);
       }
     };
-    form.addEventListener("dragover", onDragOver);
-    form.addEventListener("drop", onDrop);
+    target.addEventListener("dragover", onDragOver as EventListener);
+    target.addEventListener("dragleave", onDragLeave as EventListener);
+    target.addEventListener("drop", onDrop as EventListener);
     return () => {
-      form.removeEventListener("dragover", onDragOver);
-      form.removeEventListener("drop", onDrop);
-    };
-  }, [add, globalDrop]);
-
-  useEffect(() => {
-    if (!globalDrop) {
-      return;
-    }
-
-    const onDragOver = (e: DragEvent) => {
-      if (e.dataTransfer?.types?.includes("Files")) {
-        e.preventDefault();
-      }
-    };
-    const onDrop = (e: DragEvent) => {
-      if (e.dataTransfer?.types?.includes("Files")) {
-        e.preventDefault();
-      }
-      if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
-        add(e.dataTransfer.files);
-      }
-    };
-    document.addEventListener("dragover", onDragOver);
-    document.addEventListener("drop", onDrop);
-    return () => {
-      document.removeEventListener("dragover", onDragOver);
-      document.removeEventListener("drop", onDrop);
+      target.removeEventListener("dragover", onDragOver as EventListener);
+      target.removeEventListener("dragleave", onDragLeave as EventListener);
+      target.removeEventListener("drop", onDrop as EventListener);
+      setDragging(false);
     };
   }, [add, globalDrop]);
 
@@ -866,7 +866,9 @@ export const PromptInput = ({
         ref={formRef}
         {...props}
       >
-        <InputGroup className="overflow-hidden rounded-2xl">{children}</InputGroup>
+        <InputGroup className="overflow-hidden rounded-2xl in-data-dragging:outline-2 in-data-dragging:outline-offset-2 in-data-dragging:outline-dashed in-data-dragging:outline-ring">
+          {children}
+        </InputGroup>
       </form>
     </>
   );
@@ -1017,9 +1019,11 @@ export const PromptInputHeader = ({
   className,
   ...props
 }: PromptInputHeaderProps) => (
+  // Vendored change: the header is the top band, so it takes the top
+  // (`block-start`) padding; upstream gave it the footer's bottom padding.
   <InputGroupAddon
-    align="block-end"
-    className={cn("order-first flex-wrap gap-1", className)}
+    align="block-start"
+    className={cn("flex-wrap gap-1", className)}
     {...props}
   />
 );
@@ -1064,6 +1068,10 @@ export type PromptInputButtonProps = ComponentProps<typeof InputGroupButton> & {
   tooltip?: PromptInputButtonTooltip;
 };
 
+// Vendored change: renders the Button itself at a Button size. The
+// InputGroupButton wrapper re-padded the optical box (`h-6 px-1.5`,
+// `size-8 p-0`), so an icon and a label no longer had equal space around them.
+// The size names are the same, so callers' `size` still works.
 export const PromptInputButton = ({
   variant = "ghost",
   className,
@@ -1075,8 +1083,8 @@ export const PromptInputButton = ({
     size ?? (Children.count(props.children) > 1 ? "sm" : "icon-sm");
 
   const button = (
-    <InputGroupButton
-      className={cn(className)}
+    <Button
+      className={className}
       size={newSize}
       type="button"
       variant={variant}
@@ -1099,7 +1107,7 @@ export const PromptInputButton = ({
       <TooltipContent side={side}>
         {tooltipContent}
         {shortcut && (
-          <span className="ml-2 text-ink-muted">{shortcut}</span>
+          <Kbd className="ms-2">{shortcut}</Kbd>
         )}
       </TooltipContent>
     </Tooltip>
@@ -1120,7 +1128,7 @@ export const PromptInputActionMenuTrigger = ({
 }: PromptInputActionMenuTriggerProps) => (
   <DropdownMenuTrigger asChild>
     <PromptInputButton className={className} {...props}>
-      {children ?? <Icon icon={PlusIcon} size="md" />}
+      {children ?? <Icon icon={PlusIcon} />}
     </PromptInputButton>
   </DropdownMenuTrigger>
 );
@@ -1132,7 +1140,7 @@ export const PromptInputActionMenuContent = ({
   className,
   ...props
 }: PromptInputActionMenuContentProps) => (
-  <DropdownMenuContent align="start" className={cn(className)} {...props} />
+  <DropdownMenuContent align="start" className={className} {...props} />
 );
 
 export type PromptInputActionMenuItemProps = ComponentProps<
@@ -1142,7 +1150,7 @@ export const PromptInputActionMenuItem = ({
   className,
   ...props
 }: PromptInputActionMenuItemProps) => (
-  <DropdownMenuItem className={cn(className)} {...props} />
+  <DropdownMenuItem className={className} {...props} />
 );
 
 export type PromptInputSubmitProps = ComponentProps<typeof InputGroupButton> & {
@@ -1150,6 +1158,10 @@ export type PromptInputSubmitProps = ComponentProps<typeof InputGroupButton> & {
   onStop?: () => void;
 };
 
+// Vendored change: a Button at `icon-sm` (a 32px circle on the primary pill),
+// not InputGroupButton plus a `rounded-full` override. While the request is
+// out it is busy (`aria-busy`, a spinner where the glyph was) but stays
+// clickable, so it can still stop the reply.
 export const PromptInputSubmit = ({
   className,
   variant = "default",
@@ -1162,14 +1174,14 @@ export const PromptInputSubmit = ({
 }: PromptInputSubmitProps) => {
   const isGenerating = status === "submitted" || status === "streaming";
 
-  let statusIcon = <Icon icon={CornerDownLeftIcon} size="md" />;
+  let statusIcon = <Icon icon={CornerDownLeftIcon} />;
 
   if (status === "submitted") {
-    statusIcon = <Spinner />;
+    statusIcon = <Spinner aria-hidden data-optical-icon />;
   } else if (status === "streaming") {
-    statusIcon = <Icon icon={SquareIcon} size="md" />;
+    statusIcon = <Icon icon={SquareIcon} />;
   } else if (status === "error") {
-    statusIcon = <Icon icon={XIcon} size="md" />;
+    statusIcon = <Icon icon={XIcon} />;
   }
 
   const handleClick = useCallback(
@@ -1185,9 +1197,11 @@ export const PromptInputSubmit = ({
   );
 
   return (
-    <InputGroupButton
+    <Button
+      aria-busy={status === "submitted" || undefined}
       aria-label={isGenerating ? "Stop" : "Submit"}
-      className={cn("rounded-full", className)}
+      className={className}
+      data-status={status}
       onClick={handleClick}
       size={size}
       type={isGenerating && onStop ? "button" : "submit"}
@@ -1195,7 +1209,7 @@ export const PromptInputSubmit = ({
       {...props}
     >
       {children ?? statusIcon}
-    </InputGroupButton>
+    </Button>
   );
 };
 
@@ -1209,16 +1223,19 @@ export type PromptInputSelectTriggerProps = ComponentProps<
   typeof SelectTrigger
 >;
 
+// The quiet trigger: no fill at rest and the toolbar's 32px (`sm`) height, so
+// it lines up with the toolbar buttons. Only colour is restyled here.
 export const PromptInputSelectTrigger = ({
   className,
+  size = "sm",
   ...props
 }: PromptInputSelectTriggerProps) => (
   <SelectTrigger
     className={cn(
-      "type-nav border-none bg-transparent text-muted-foreground shadow-none transition-colors duration-fast ease-enter",
-      "hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground",
+      "type-nav bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground",
       className
     )}
+    size={size}
     {...props}
   />
 );
@@ -1231,7 +1248,7 @@ export const PromptInputSelectContent = ({
   className,
   ...props
 }: PromptInputSelectContentProps) => (
-  <SelectContent className={cn(className)} {...props} />
+  <SelectContent className={className} {...props} />
 );
 
 export type PromptInputSelectItemProps = ComponentProps<typeof SelectItem>;
@@ -1240,7 +1257,7 @@ export const PromptInputSelectItem = ({
   className,
   ...props
 }: PromptInputSelectItemProps) => (
-  <SelectItem className={cn(className)} {...props} />
+  <SelectItem className={className} {...props} />
 );
 
 export type PromptInputSelectValueProps = ComponentProps<typeof SelectValue>;
@@ -1249,7 +1266,7 @@ export const PromptInputSelectValue = ({
   className,
   ...props
 }: PromptInputSelectValueProps) => (
-  <SelectValue className={cn(className)} {...props} />
+  <SelectValue className={className} {...props} />
 );
 
 export type PromptInputHoverCardProps = ComponentProps<typeof HoverCard>;
@@ -1286,14 +1303,14 @@ export type PromptInputTabsListProps = HTMLAttributes<HTMLDivElement>;
 export const PromptInputTabsList = ({
   className,
   ...props
-}: PromptInputTabsListProps) => <div className={cn(className)} {...props} />;
+}: PromptInputTabsListProps) => <div className={className} {...props} />;
 
 export type PromptInputTabProps = HTMLAttributes<HTMLDivElement>;
 
 export const PromptInputTab = ({
   className,
   ...props
-}: PromptInputTabProps) => <div className={cn(className)} {...props} />;
+}: PromptInputTabProps) => <div className={className} {...props} />;
 
 export type PromptInputTabLabelProps = HTMLAttributes<HTMLHeadingElement>;
 
@@ -1303,7 +1320,7 @@ export const PromptInputTabLabel = ({
 }: PromptInputTabLabelProps) => (
   // oxlint-disable-next-line eslint-plugin-jsx-a11y(heading-has-content)
   <h3
-    className={cn("type-label mb-2 px-3 text-muted-foreground", className)}
+    className={cn("type-label optical-inline optical-sm mb-2 text-muted-foreground", className)}
     {...props}
   />
 );
@@ -1325,7 +1342,7 @@ export const PromptInputTabItem = ({
 }: PromptInputTabItemProps) => (
   <div
     className={cn(
-      "type-small flex items-center gap-2 rounded-md px-2.5 py-1.75 text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground",
+      "optical optical-sm type-small flex items-center rounded-md text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground",
       className
     )}
     {...props}
@@ -1337,7 +1354,7 @@ export type PromptInputCommandProps = ComponentProps<typeof Command>;
 export const PromptInputCommand = ({
   className,
   ...props
-}: PromptInputCommandProps) => <Command className={cn(className)} {...props} />;
+}: PromptInputCommandProps) => <Command className={className} {...props} />;
 
 export type PromptInputCommandInputProps = ComponentProps<typeof CommandInput>;
 
@@ -1345,7 +1362,7 @@ export const PromptInputCommandInput = ({
   className,
   ...props
 }: PromptInputCommandInputProps) => (
-  <CommandInput className={cn(className)} {...props} />
+  <CommandInput className={className} {...props} />
 );
 
 export type PromptInputCommandListProps = ComponentProps<typeof CommandList>;
@@ -1354,7 +1371,7 @@ export const PromptInputCommandList = ({
   className,
   ...props
 }: PromptInputCommandListProps) => (
-  <CommandList className={cn(className)} {...props} />
+  <CommandList className={className} {...props} />
 );
 
 export type PromptInputCommandEmptyProps = ComponentProps<typeof CommandEmpty>;
@@ -1363,7 +1380,7 @@ export const PromptInputCommandEmpty = ({
   className,
   ...props
 }: PromptInputCommandEmptyProps) => (
-  <CommandEmpty className={cn(className)} {...props} />
+  <CommandEmpty className={className} {...props} />
 );
 
 export type PromptInputCommandGroupProps = ComponentProps<typeof CommandGroup>;
@@ -1372,7 +1389,7 @@ export const PromptInputCommandGroup = ({
   className,
   ...props
 }: PromptInputCommandGroupProps) => (
-  <CommandGroup className={cn(className)} {...props} />
+  <CommandGroup className={className} {...props} />
 );
 
 export type PromptInputCommandItemProps = ComponentProps<typeof CommandItem>;
@@ -1381,7 +1398,7 @@ export const PromptInputCommandItem = ({
   className,
   ...props
 }: PromptInputCommandItemProps) => (
-  <CommandItem className={cn(className)} {...props} />
+  <CommandItem className={className} {...props} />
 );
 
 export type PromptInputCommandSeparatorProps = ComponentProps<
@@ -1392,5 +1409,5 @@ export const PromptInputCommandSeparator = ({
   className,
   ...props
 }: PromptInputCommandSeparatorProps) => (
-  <CommandSeparator className={cn(className)} {...props} />
+  <CommandSeparator className={className} {...props} />
 );

@@ -3,11 +3,17 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { ChevronDownIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
+import { fieldBoxClassName } from "@/components/ui/input"
 
 type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
   size?: "sm" | "default"
 }
 
+// The field box (optical-lg, or optical-md when sm) with the chevron in the
+// trailing icon slot. The select cannot hold an svg, so the slot is drawn by
+// hand from the same numbers: the end padding is one slot, 2·py + 1lh (the
+// glyph plus the space each side of it), and the chevron sits py + (lh − 16)/2
+// from the end: 10 + 2 = 12 (end-3) at default, 6 + 2 = 8 (end-2) at sm.
 function NativeSelect({
   className,
   size = "default",
@@ -15,20 +21,26 @@ function NativeSelect({
 }: NativeSelectProps) {
   return (
     <div
-      className={cn(
-        "group/native-select relative w-fit has-[select:disabled]:opacity-40",
-        className
-      )}
+      className={cn("group/native-select relative w-fit", className)}
       data-slot="native-select-wrapper"
       data-size={size}
     >
       <select
         data-slot="native-select"
         data-size={size}
-        className="min-h-10 w-full min-w-0 appearance-none rounded-lg border-0 bg-muted py-1 pr-9 pl-3 type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter select-none placeholder:text-muted-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:ring-[1.5px] aria-invalid:ring-destructive data-[size=sm]:min-h-8 data-[size=sm]:rounded-md data-[size=sm]:py-0.5"
+        className={cn(
+          "optical appearance-none select-none pe-[calc(2*var(--py)+var(--lh))] data-[size=default]:optical-lg data-[size=sm]:optical-md data-[size=sm]:rounded-md",
+          fieldBoxClassName,
+          "placeholder:text-muted-foreground"
+        )}
         {...props}
       />
-      <Icon icon={ChevronDownIcon} className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground select-none" aria-hidden="true" data-slot="native-select-icon" />
+      <Icon
+        icon={ChevronDownIcon}
+        className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground select-none group-data-[size=sm]/native-select:end-2 group-has-[select:disabled]/native-select:opacity-40"
+        aria-hidden="true"
+        data-slot="native-select-icon"
+      />
     </div>
   )
 }

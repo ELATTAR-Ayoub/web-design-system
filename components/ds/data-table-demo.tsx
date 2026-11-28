@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Empty, EmptyDescription, EmptyTitle } from "@/components/ui/empty";
 import { Icon } from "@/components/ui/icon";
-import { Input } from "@/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -134,24 +134,22 @@ export function DataTableDemo({ loading = false }: { loading?: boolean }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="relative max-w-xs flex-1">
-          <Input
+        {/* The search glyph is an addon, not an absolutely placed icon over
+            hand padding: the group spaces it. */}
+        <InputGroup className="max-w-xs flex-1">
+          <InputGroupAddon>
+            <Icon icon={Search} size="sm" tone="muted" />
+          </InputGroupAddon>
+          <InputGroupInput
             value={query}
             onChange={(e) =>
               table.getColumn("card")?.setFilterValue(e.target.value)
             }
             placeholder="Filter by card"
             aria-label="Filter by card"
-            className="pl-10"
             disabled={loading}
           />
-          <Icon
-            icon={Search}
-            size="sm"
-            tone="muted"
-            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2"
-          />
-        </div>
+        </InputGroup>
         {selected > 0 && (
           <span className="type-small text-muted-foreground">
             {selected} selected
@@ -184,7 +182,9 @@ export function DataTableDemo({ loading = false }: { loading?: boolean }) {
                           size="xs"
                           onClick={header.column.getToggleSortingHandler()}
                           disabled={loading}
-                          className="-mx-2 gap-1.5 rounded-sm px-2 py-1"
+                          // Pulled out by its own derived inset, so the label
+                          // lines up with the cells below it.
+                          className="-mx-(--pad)"
                         >
                           {flexRender(
                             header.column.columnDef.header,

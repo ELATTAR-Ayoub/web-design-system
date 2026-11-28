@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
-import { SchemaDisplay } from "@/components/ai-elements/schema-display";
+import { SchemaDisplay, SchemaDisplayParameters } from "@/components/ai-elements/schema-display";
 
 const setup = () => userEvent.setup({ pointerEventsCheck: 0 });
 
@@ -126,5 +126,14 @@ describe("SchemaDisplay", () => {
     expect(screen.getByText("Fetch a single user by id.").className).toMatch(
       /\btype-body\b/
     );
+  });
+
+  it("loading shows skeleton rows under aria-busy; an empty section says so", () => {
+    const { container, unmount } = render(<SchemaDisplay loading method="GET" path="/x" />);
+    expect(container.firstElementChild).toHaveAttribute("aria-busy", "true");
+    expect(container.querySelector('[data-slot="schema-display-skeleton"]')).toBeInTheDocument();
+    unmount();
+    render(<SchemaDisplay method="GET" path="/x"><SchemaDisplayParameters /></SchemaDisplay>);
+    expect(screen.getByText("No parameters.")).toBeInTheDocument();
   });
 });

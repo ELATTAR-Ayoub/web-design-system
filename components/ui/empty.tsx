@@ -31,7 +31,8 @@ const emptyMediaVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        icon: "flex size-10 shrink-0 items-center justify-center rounded-full bg-background text-muted-foreground [&_svg:not([class*='size-'])]:size-4.5",
+        // An icon-only optical lg pill: a 40px circle, the glyph concentric.
+        icon: "optical optical-lg optical-pill type-small bg-background text-muted-foreground",
       },
     },
     defaultVariants: {

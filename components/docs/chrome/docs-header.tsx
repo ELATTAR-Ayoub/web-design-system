@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import {
   Sheet,
+  SheetBody,
   SheetContent,
   SheetHeader,
   SheetTitle,
@@ -20,6 +21,7 @@ import { cn } from "@/lib/utils";
 
 import { DocsRailTree } from "./docs-rail";
 import { DocsSearch } from "./docs-search";
+import { NAV_ITEM, NAV_ITEM_CURRENT, NAV_ITEM_REST, TOP_NAV_ITEM_CURRENT } from "./nav-item";
 
 const DESTINATIONS = [
   { title: "Documentation", href: `${DS_ROOT}/docs/introduction` },
@@ -35,7 +37,9 @@ function useIsActive() {
 
 /** The top bar: 56px, sticky, the page showing through a blur, no rule under
  *  it. The views button hides the views column on a wide screen and opens it
- *  as a drawer under 900px. */
+ *  as a drawer under 900px. It lives here, in the bar's fixed first slot and
+ *  never inside the rail, so collapsing the rail moves everything around it
+ *  and the button itself by 0px (reel 09): a second click lands on it again. */
 export function DocsHeader({
   viewsHidden,
   onToggleViews,
@@ -61,7 +65,6 @@ export function DocsHeader({
           onClick={toggle}
           aria-label={viewsHidden ? "Show views" : "Hide views"}
           aria-expanded={!viewsHidden}
-          className="rounded-md text-muted-foreground hover:text-foreground"
         >
           <Icon icon={PanelLeftIcon} size="md" tone="inherit" />
         </Button>
@@ -78,12 +81,7 @@ export function DocsHeader({
               key={destination.href}
               href={destination.href}
               aria-current={current ? "page" : undefined}
-              className={cn(
-                "rounded-md px-2.5 py-1.5 transition-colors duration-fast ease-enter",
-                current
-                  ? "type-nav text-foreground"
-                  : "type-small text-muted-foreground hover:bg-accent hover:text-foreground",
-              )}
+              className={cn(NAV_ITEM, current ? TOP_NAV_ITEM_CURRENT : NAV_ITEM_REST)}
             >
               {destination.title}
             </Link>
@@ -97,15 +95,15 @@ export function DocsHeader({
       </div>
 
       <Sheet open={drawer} onOpenChange={setDrawer}>
-        <SheetContent side="left" className="w-(--width-sidebar-mobile) overflow-y-auto px-4">
-          <SheetHeader className="px-0">
+        <SheetContent side="left" className="w-(--width-sidebar-mobile)">
+          <SheetHeader>
             <SheetTitle asChild>
               <Link href={DS_ROOT} onClick={() => setDrawer(false)}>
                 <Logo />
               </Link>
             </SheetTitle>
           </SheetHeader>
-          <div className="flex flex-col gap-7">
+          <SheetBody className="flex flex-col gap-7">
             <nav aria-label="Primary" className="flex flex-col gap-0.5">
               {DESTINATIONS.map((destination) => {
                 const current = isActive(destination.href);
@@ -115,12 +113,7 @@ export function DocsHeader({
                     href={destination.href}
                     onClick={() => setDrawer(false)}
                     aria-current={current ? "page" : undefined}
-                    className={cn(
-                      "rounded-md px-3 py-1.75 transition-colors duration-fast ease-enter",
-                      current
-                        ? "type-nav bg-accent text-foreground"
-                        : "type-small text-muted-foreground hover:bg-accent hover:text-foreground",
-                    )}
+                    className={cn(NAV_ITEM, current ? NAV_ITEM_CURRENT : NAV_ITEM_REST)}
                   >
                     {destination.title}
                   </Link>
@@ -132,7 +125,7 @@ export function DocsHeader({
               <ThemeToggle className="self-start" />
             </div>
             <DocsRailTree onNavigate={() => setDrawer(false)} />
-          </div>
+          </SheetBody>
         </SheetContent>
       </Sheet>
     </header>

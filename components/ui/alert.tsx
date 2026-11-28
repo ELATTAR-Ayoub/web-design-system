@@ -5,8 +5,13 @@ import { cn } from "@/lib/utils"
 
 // `.callout`: a filled muted surface, never bordered. The tone shows on the
 // glyph (the -ink end of its hue) and, for the state tones, as a faint tint.
+//
+// An optical row (xl): the glyph is centred on the FIRST line of the title and
+// sits as far from the edge as from the text, however far the words wrap. A
+// grid, not a flex row, so title and description stack in the text column;
+// an action takes a last column and centres on the first line too.
 const alertVariants = cva(
-  "group/alert relative grid w-full gap-1 overflow-hidden rounded-xl bg-muted px-4.5 py-4 text-left type-small text-foreground has-data-[slot=alert-action]:pr-20 has-[>svg]:grid-cols-[1.25rem_1fr] has-[>svg]:gap-x-3 *:[svg]:row-span-2 *:[svg]:mt-0.75 *:[svg:not([class*='size-'])]:size-4.5",
+  "group/alert optical-row optical-xl glyph-md relative grid w-full grid-cols-[minmax(0,1fr)] gap-y-1 overflow-hidden rounded-xl bg-muted text-left type-small text-foreground has-[>svg]:grid-cols-[auto_minmax(0,1fr)] has-data-[slot=alert-action]:grid-cols-[minmax(0,1fr)_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_minmax(0,1fr)_auto] has-data-[slot=alert-description]:*:[svg]:row-span-2",
   {
     variants: {
       variant: {
@@ -77,7 +82,12 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-action"
-      className={cn("absolute top-3 right-3", className)}
+      // A line-tall slot: whatever the control's height, it centres on the
+      // first line, level with the glyph and the title.
+      className={cn(
+        "col-end-[-1] row-start-1 flex h-(--lh) items-center group-has-data-[slot=alert-description]/alert:row-span-2 group-has-data-[slot=alert-description]/alert:self-start",
+        className
+      )}
       {...props}
     />
   )

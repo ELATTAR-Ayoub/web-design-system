@@ -25,7 +25,7 @@ function FullScreenInner() {
   return (
     <div className="flex h-full w-full flex-col gap-3 p-4">
       <div className="flex items-center gap-3">
-        <Button asChild variant="ghost" size="sm" className="gap-2">
+        <Button asChild variant="ghost" size="sm">
           <Link href={docRoute("agent-workspace")}>
             <Icon icon={ArrowLeftIcon} size="sm" tone="inherit" aria-hidden />
             Back to the docs

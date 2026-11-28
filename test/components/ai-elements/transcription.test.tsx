@@ -54,4 +54,14 @@ describe("Transcription", () => {
     await userEvent.setup().click(screen.getByText("world"));
     expect(onSeek).toHaveBeenCalledWith(3);
   });
+  it("words are bare text buttons, not optical Button boxes, and an empty transcript can say so", () => {
+    render(<Example currentTime={0} />);
+    expect(screen.getByRole("button", { name: "world" }).className).not.toMatch(/(?:^|\s)(?:optical|p-0|h-auto)(?:\s|$)/);
+    render(
+      <Transcription empty="Listening…" segments={[]}>
+        {() => null}
+      </Transcription>,
+    );
+    expect(screen.getByText("Listening…")).toHaveClass("text-muted-foreground");
+  });
 });

@@ -28,6 +28,7 @@ import type { AgentProfile } from "@/components/agent/core/types";
 import type { SpeechVoice } from "@/components/agent/voice/speech";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { Item } from "@/components/ui/item";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio";
 import { Slider } from "@/components/ui/slider";
@@ -116,18 +117,24 @@ function AutonomySection({
         {AUTONOMY_MODES.map((mode) => {
           const detail = AUTONOMY_DETAIL[mode];
           return (
-            <Label
+            // A two-line row with two markers: the system Item (an optical row),
+            // each marker on the first line. Selected reads from the radio and
+            // the fill; disabled drops the hover and the pointer.
+            <Item
               key={mode}
-              htmlFor={`workspace-autonomy-${mode}`}
-              className="flex min-h-(--size-target-min) cursor-pointer items-center gap-3 rounded-md px-2 py-2 transition-colors duration-fast hover:bg-accent has-disabled:cursor-not-allowed"
+              asChild
+              size="xs"
+              className="cursor-pointer hover:bg-accent has-data-[state=checked]:bg-muted has-disabled:cursor-not-allowed has-disabled:hover:bg-transparent"
             >
-              <RadioGroupItem id={`workspace-autonomy-${mode}`} value={mode} />
-              <Icon icon={detail.icon} size="md" tone="muted" aria-hidden />
-              <span className="flex min-w-0 flex-col">
-                <span className="type-small text-foreground">{AUTONOMY_LABEL[mode]}</span>
-                <span className="type-small text-muted-foreground">{detail.description}</span>
-              </span>
-            </Label>
+              <label htmlFor={`workspace-autonomy-${mode}`}>
+                <RadioGroupItem className="glyph-lg" data-optical-icon="" id={`workspace-autonomy-${mode}`} value={mode} />
+                <Icon icon={detail.icon} size="md" tone="muted" aria-hidden />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="text-foreground">{AUTONOMY_LABEL[mode]}</span>
+                  <span className="text-muted-foreground">{detail.description}</span>
+                </span>
+              </label>
+            </Item>
           );
         })}
       </RadioGroup>

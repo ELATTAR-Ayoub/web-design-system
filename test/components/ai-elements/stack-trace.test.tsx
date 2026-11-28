@@ -114,14 +114,32 @@ describe("StackTrace", () => {
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith(trace);
   });
 
-  it("the header trigger keeps 44px; the copy button stays a plain icon button", () => {
+  it("the header is the shared optical disclosure row; the copy button is a square icon button", () => {
     const { container } = renderStackTrace();
-    expect(container.querySelector('[data-slot="collapsible-trigger"]')).toHaveClass(
-      "min-h-(--size-target-min)"
-    );
+    const header = container.querySelector('[data-slot="collapsible-trigger"]');
+    expect(header).toHaveClass("optical", "optical-md");
+    expect(header?.className).not.toMatch(/(^|\s)(px|py|gap|min-h)-/);
     expect(screen.getByRole("button", { name: "Copy stack trace" })).toHaveAttribute(
       "data-size",
-      "icon"
+      "icon-sm"
     );
+  });
+
+  it("a path without onFilePathClick is plain text, not a disabled button", () => {
+    render(
+      <StackTrace trace={trace} defaultOpen>
+        <StackTraceContent>
+          <StackTraceFrames />
+        </StackTraceContent>
+      </StackTrace>
+    );
+    expect(screen.getAllByText(/UserList\.tsx/)[0].closest("button")).toBeNull();
+  });
+
+  it("a failed copy says so on the button", async () => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: vi.fn().mockRejectedValue(new Error("no")) }, configurable: true });
+    renderStackTrace();
+    fireEvent.click(screen.getByRole("button", { name: "Copy stack trace" }));
+    await screen.findByRole("button", { name: "Copy failed, try again" });
   });
 });

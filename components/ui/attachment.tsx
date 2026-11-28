@@ -20,15 +20,17 @@ import {
 import { Icon } from "@/components/ui/icon"
 import { IconSwap } from "@/components/ui/icon-swap"
 
+// Concentric: the media well's radius is the chip's (`--att-r`) minus the
+// padding round it (`--att-pad`), at every size.
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl bg-muted text-foreground transition-colors duration-fast ease-enter has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-[>a,>button]:hover:bg-accent data-[state=error]:bg-destructive/8",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-(--att-r) bg-muted [--att-r:var(--radius-xl)] text-foreground transition-colors duration-fast ease-enter has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-[>a,>button]:hover:bg-accent data-[state=error]:bg-destructive/8",
   {
     variants: {
       size: {
         default:
-          "type-small gap-2 has-data-[slot=attachment-content]:px-2.5 has-data-[slot=attachment-content]:py-2 has-data-[slot=attachment-media]:p-2",
-        sm: "type-small gap-2.5 has-data-[slot=attachment-content]:px-2 has-data-[slot=attachment-content]:py-1.5 has-data-[slot=attachment-media]:p-1.5",
-        xs: "type-small gap-1.5 rounded-lg has-data-[slot=attachment-content]:px-1.5 has-data-[slot=attachment-content]:py-1 has-data-[slot=attachment-media]:p-1",
+          "type-small gap-2 has-data-[slot=attachment-content]:px-2.5 has-data-[slot=attachment-content]:py-2 [--att-pad:--spacing(2)] has-data-[slot=attachment-media]:p-(--att-pad)",
+        sm: "type-small gap-2.5 has-data-[slot=attachment-content]:px-2 has-data-[slot=attachment-content]:py-1.5 [--att-pad:--spacing(1.5)] has-data-[slot=attachment-media]:p-(--att-pad)",
+        xs: "type-small gap-1.5 [--att-r:var(--radius-lg)] has-data-[slot=attachment-content]:px-1.5 has-data-[slot=attachment-content]:py-1 [--att-pad:--spacing(1)] has-data-[slot=attachment-media]:p-(--att-pad)",
       },
       orientation: {
         horizontal: "min-w-40 items-center",
@@ -54,6 +56,7 @@ function Attachment({
       data-state={state}
       data-size={size}
       data-orientation={orientation}
+      aria-busy={state === "uploading" || state === "processing" || undefined}
       className={cn(attachmentVariants({ size, orientation }), className)}
       {...props}
     />
@@ -61,7 +64,7 @@ function Attachment({
 }
 
 const attachmentMediaVariants = cva(
-  "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-background text-muted-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-md group-data-[state=error]/attachment:text-destructive-ink group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6! [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5",
+  "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-[calc(var(--att-r)-var(--att-pad))] bg-background text-muted-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[state=error]/attachment:text-destructive-ink group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6! [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       variant: {
@@ -144,7 +147,7 @@ function AttachmentMedia({
             type="button"
             variant="secondary"
             size="icon"
-            className="absolute top-3 right-3"
+            className="absolute top-3 end-3"
             aria-label="Close"
           >
             <Icon icon={XIcon} size="md" tone="inherit" />
@@ -212,7 +215,7 @@ function AttachmentActions({
     <div
       data-slot="attachment-actions"
       className={cn(
-        "relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:right-3 group-data-[orientation=vertical]/attachment:gap-1",
+        "relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:end-3 group-data-[orientation=vertical]/attachment:gap-1",
         className
       )}
       {...props}

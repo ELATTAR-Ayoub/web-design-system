@@ -7,7 +7,9 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/combobox";
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { InputGroupAddon } from "@/components/ui/input-group";
+import { Spinner } from "@/components/ui/spinner";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
@@ -397,6 +399,56 @@ export function SetField() {
                   </ComboboxContent>
                 </Combobox>
               </StateCell>
+              <StateCell label="loading" note="Options in flight · aria-busy">
+                <Combobox items={[] as string[]}>
+                  <ComboboxInput
+                    placeholder="Search card sets"
+                    aria-label="Loading"
+                    aria-busy="true"
+                    showTrigger={false}
+                  >
+                    <InputGroupAddon align="inline-end">
+                      <Spinner aria-hidden />
+                    </InputGroupAddon>
+                  </ComboboxInput>
+                  <ComboboxContent>
+                    <ComboboxEmpty role="status">Loading sets…</ComboboxEmpty>
+                  </ComboboxContent>
+                </Combobox>
+              </StateCell>
+              <StateCell label="failed to load" note="Open the list — it says what to do next">
+                <Combobox items={[] as string[]}>
+                  <ComboboxInput placeholder="Search card sets" aria-label="Failed to load" />
+                  <ComboboxContent>
+                    <ComboboxEmpty role="alert">
+                      Sets didn&rsquo;t load. Close the list and open it again to retry.
+                    </ComboboxEmpty>
+                  </ComboboxContent>
+                </Combobox>
+              </StateCell>
+              <StateCell label="error" note="aria-invalid + FieldError">
+                <Field data-invalid="true">
+                  <FieldLabel htmlFor="cb-invalid">Card set</FieldLabel>
+                  <Combobox items={SETS} defaultInputValue="Eclipse">
+                    <ComboboxInput
+                      id="cb-invalid"
+                      aria-invalid
+                      aria-describedby="cb-invalid-error"
+                    />
+                    <ComboboxContent>
+                      <ComboboxEmpty>No matching set.</ComboboxEmpty>
+                      <ComboboxList>
+                        {SETS.map((s) => (
+                          <ComboboxItem key={s} value={s}>
+                            {s}
+                          </ComboboxItem>
+                        ))}
+                      </ComboboxList>
+                    </ComboboxContent>
+                  </Combobox>
+                  <FieldError id="cb-invalid-error">Pick a set from the list.</FieldError>
+                </Field>
+              </StateCell>
             </StateGrid>
           ),
         },
@@ -404,10 +456,16 @@ export function SetField() {
           body: (
             <Note tone="action" title="Reading the N/A rows">
               <p>
-                <strong>pressed</strong>, <strong>loading</strong> and{" "}
-                <strong>success</strong> are N/A for the same reasons as Select:
-                opening the list has no separate held-down look, and choosing an
-                item is synchronous.
+                <strong>pressed</strong> and <strong>success</strong> are N/A
+                for the same reasons as Select: opening the list has no separate
+                held-down look, and choosing an item is its own confirmation.{" "}
+                <strong>loading</strong> and <strong>failed to load</strong> only
+                exist when the options come from a server: the spinner takes the
+                trigger&rsquo;s slot, the input carries{" "}
+                <code className="type-code">aria-busy</code>, and the message lives
+                in <code className="type-code">ComboboxEmpty</code> — the slot an
+                empty list already shows, so no match, loading and failure share
+                one footprint.
               </p>
             </Note>
           ),

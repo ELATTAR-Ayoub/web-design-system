@@ -4,6 +4,11 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "vaul"
 
 import { cn } from "@/lib/utils"
+import {
+  PanelHeaderBody,
+  panelFooterClassName,
+  panelHeaderClassName,
+} from "@/components/ui/dialog"
 
 function Drawer({
   ...props
@@ -51,7 +56,7 @@ function DrawerContent({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Content>) {
   return (
-    <DrawerPortal data-slot="drawer-portal">
+    <DrawerPortal>
       <DrawerOverlay />
       <DrawerPrimitive.Content
         data-slot="drawer-content"
@@ -61,23 +66,35 @@ function DrawerContent({
         )}
         {...props}
       >
-        <div className="mx-auto mt-3 hidden h-1 w-10 shrink-0 rounded-full bg-accent group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
+        {/* The grab handle: bottom drawers only. */}
+        <div aria-hidden className="mx-auto mt-3 hidden h-1 w-10 shrink-0 rounded-full bg-accent group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
         {children}
       </DrawerPrimitive.Content>
     </DrawerPortal>
   )
 }
 
-function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
+function DrawerHeader({
+  className,
+  icon,
+  children,
+  ...props
+}: React.ComponentProps<"div"> & {
+  /** A leading glyph, centred on the title's first line. */
+  icon?: React.ReactNode
+}) {
   return (
     <div
       data-slot="drawer-header"
       className={cn(
-        "flex shrink-0 flex-col gap-0.5 p-4 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-0.5 md:text-left",
+        panelHeaderClassName,
+        "group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:text-start",
         className
       )}
       {...props}
-    />
+    >
+      <PanelHeaderBody icon={icon}>{children}</PanelHeaderBody>
+    </div>
   )
 }
 
@@ -95,7 +112,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-footer"
-      className={cn("mt-auto flex shrink-0 flex-col gap-2 p-4", className)}
+      className={cn(panelFooterClassName, "mt-auto flex-col", className)}
       {...props}
     />
   )

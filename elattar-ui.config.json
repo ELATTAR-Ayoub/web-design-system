@@ -1,0 +1,52 @@
+{
+  "literalAllowed": [
+    "components/agent/avatar/avatar.css",
+    "components/docs/docs-motion.css",
+    "components/ui/sheet.css"
+  ],
+  "componentCss": [
+    "components/docs/docs-motion.css"
+  ],
+  "sharedControls": [
+    {
+      "file": "components/ui/questionnaire.tsx",
+      "names": [
+        "checkboxControlClassName",
+        "CheckboxMark",
+        "radioControlClassName",
+        "RadioIndicator"
+      ],
+      "msg": "questionnaire choices must compose the shared Checkbox/Radio chassis and mark; do not redraw them locally"
+    }
+  ],
+  "retiredMotionExempt": [
+    "lib/motion-names.ts",
+    "components/agent/avatar/"
+  ],
+  "deadUtilityExempt": [
+    "lib/motion-names.ts"
+  ],
+  "allowVars": [
+    "--gap",
+    "--width",
+    "--initial-height",
+    "--lift-amount",
+    "--toasts-before",
+    "--scale",
+    "--y",
+    "--swipe-amount-x",
+    "--swipe-amount-y",
+    "--anchor-width",
+    "--available-width",
+    "--available-height",
+    "--transform-origin",
+    "--shiki-dark",
+    "--shiki-dark-bg"
+  ],
+  "allowVarPrefixes": [
+    "--sonner-"
+  ],
+  "emphasisExclude": [
+    "/design-system/components/"
+  ]
+}

@@ -64,7 +64,7 @@ export function TeamSwitcherHeader() {
                     {team.plan}
                   </span>
                 </span>
-                <Icon icon={ChevronsUpDown} className="ml-auto group-data-[collapsible=icon]:hidden" />
+                <Icon icon={ChevronsUpDown} className="group-data-[collapsible=icon]:hidden" />
               </SidebarMenuButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent
@@ -76,14 +76,10 @@ export function TeamSwitcherHeader() {
               <DropdownMenuLabel>Teams</DropdownMenuLabel>
               {TEAMS.map((t) => (
                 <DropdownMenuItem key={t.name} onSelect={() => setTeam(t)}>
-                  {t.name}
+                  {/* The label takes the room, so the check needs no margin. */}
+                  <span className="min-w-0 flex-1 truncate">{t.name}</span>
                   {t.name === team.name && (
-                    <Icon
-                      icon={Check}
-                      size="sm"
-                      tone="inherit"
-                      className="ml-auto"
-                    />
+                    <Icon icon={Check} size="sm" tone="inherit" label="Current team" />
                   )}
                 </DropdownMenuItem>
               ))}
@@ -120,7 +116,7 @@ export function VersionSwitcherHeader() {
                     v{version}
                   </span>
                 </span>
-                <Icon icon={ChevronsUpDown} className="ml-auto group-data-[collapsible=icon]:hidden" />
+                <Icon icon={ChevronsUpDown} className="group-data-[collapsible=icon]:hidden" />
               </SidebarMenuButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent
@@ -131,14 +127,9 @@ export function VersionSwitcherHeader() {
             >
               {VERSIONS.map((v) => (
                 <DropdownMenuItem key={v} onSelect={() => setVersion(v)}>
-                  <span className="type-number-sm">v{v}</span>
+                  <span className="type-number-sm min-w-0 flex-1 truncate">v{v}</span>
                   {v === version && (
-                    <Icon
-                      icon={Check}
-                      size="sm"
-                      tone="inherit"
-                      className="ml-auto"
-                    />
+                    <Icon icon={Check} size="sm" tone="inherit" label="Current version" />
                   )}
                 </DropdownMenuItem>
               ))}

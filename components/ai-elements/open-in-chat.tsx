@@ -86,7 +86,7 @@ export const OpenInTrigger = ({ children, ...props }: OpenInTriggerProps) => (
     {children ?? (
       <Button type="button" variant="secondary">
         Open in chat
-        <Icon icon={ChevronDownIcon} size="md" />
+        <Icon icon={ChevronDownIcon} />
       </Button>
     )}
   </DropdownMenuTrigger>
@@ -101,17 +101,23 @@ export const OpenInLink = ({ target, ...props }: OpenInLinkProps) => {
   const { query } = useOpenInContext();
   return (
     <DropdownMenuItem asChild {...props}>
-      <a
-        className="flex items-center gap-2"
-        href={target.createUrl(query)}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        <span className="shrink-0">
-          {target.icon ?? <Icon icon={MessageCircleIcon} size="md" />}
-        </span>
-        <span className="flex-1">{target.title}</span>
-        <Icon className="shrink-0" icon={ExternalLinkIcon} size="md" />
+      {/* The item owns the row's layout and spacing; the link only adds the
+          target. A caller's icon is wrapped as the row's leading icon. */}
+      <a href={target.createUrl(query)} rel="noopener noreferrer" target="_blank">
+        {target.icon ? (
+          <span
+            aria-hidden="true"
+            className="inline-flex shrink-0 items-center justify-center"
+            data-optical-icon
+          >
+            {target.icon}
+          </span>
+        ) : (
+          <Icon icon={MessageCircleIcon} />
+        )}
+        <span className="min-w-0 flex-1 truncate">{target.title}</span>
+        <Icon icon={ExternalLinkIcon} />
+        <span className="sr-only">(opens in a new tab)</span>
       </a>
     </DropdownMenuItem>
   );

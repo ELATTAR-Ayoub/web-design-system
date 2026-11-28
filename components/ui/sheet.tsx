@@ -4,9 +4,12 @@ import * as React from "react"
 import { Dialog as SheetPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { XIcon } from "lucide-react"
-import { Icon } from "@/components/ui/icon"
+import {
+  PanelClose,
+  PanelHeaderBody,
+  panelFooterClassName,
+  panelHeaderClassName,
+} from "@/components/ui/dialog"
 import "./sheet.css"
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
@@ -47,6 +50,7 @@ function SheetOverlay({
   )
 }
 
+// Toasts sit outside the sheet; a click on one must not dismiss it.
 function keepOpenForToasts(
   handler: React.ComponentProps<typeof SheetPrimitive.Content>["onInteractOutside"]
 ): React.ComponentProps<typeof SheetPrimitive.Content>["onInteractOutside"] {
@@ -85,35 +89,34 @@ function SheetContent({
         onInteractOutside={keepOpenForToasts(onInteractOutside)}
       >
         {children}
-        {showCloseButton && (
-          <SheetPrimitive.Close data-slot="sheet-close" asChild>
-            <Button
-              variant="ghost"
-              // overflow-visible: Button's overflow-hidden would clip the ::after hit area.
-              className="absolute top-4 right-4 overflow-visible rounded-md after:absolute after:-inset-1.5"
-              size="icon-sm"
-            >
-              <Icon icon={XIcon}
-              />
-              <span className="sr-only">Close</span>
-            </Button>
-          </SheetPrimitive.Close>
-        )}
+        {showCloseButton && <PanelClose close={SheetPrimitive.Close} slot="sheet-close" />}
       </SheetPrimitive.Content>
     </SheetPortal>
   )
 }
 
-function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
+function SheetHeader({
+  className,
+  icon,
+  children,
+  ...props
+}: React.ComponentProps<"div"> & {
+  /** A leading glyph, centred on the title's first line. */
+  icon?: React.ReactNode
+}) {
   return (
     <div
       data-slot="sheet-header"
       className={cn(
-        "flex shrink-0 flex-col gap-1.5 bg-muted px-5 py-4 group-data-[close-button]/sheet-content:pr-14",
+        panelHeaderClassName,
+        // The end reserve is the close button's inset + box + the inset again.
+        "bg-muted group-data-[close-button]/sheet-content:pe-14",
         className
       )}
       {...props}
-    />
+    >
+      <PanelHeaderBody icon={icon}>{children}</PanelHeaderBody>
+    </div>
   )
 }
 
@@ -131,10 +134,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn(
-        "mt-auto flex shrink-0 flex-col gap-2 bg-muted px-5 py-4",
-        className
-      )}
+      className={cn(panelFooterClassName, "mt-auto flex-col bg-muted", className)}
       {...props}
     />
   )

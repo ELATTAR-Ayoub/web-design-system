@@ -110,7 +110,8 @@ function Disabled({
                 aria-hidden={!disabled}
                 tabIndex={disabled ? 0 : -1}
                 className={cn(
-                  "relative shrink-0 rounded-full text-muted-foreground",
+                  // optical-pill, not rounded-full: the icon-only ghost becomes a circle.
+                  "shrink-0 optical-pill text-muted-foreground",
                   "after:absolute after:-inset-2.5",
                   !disabled && "invisible"
                 )}

@@ -8,6 +8,65 @@ import { Disabled } from "@/components/ui/disabled"
 import { CheckIcon, ChevronRightIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
 
+/* ── Menu geometry ────────────────────────────────────────────────────────────
+   One set of classes for every list of choices in a floating panel: dropdown,
+   context menu, menubar, select, combobox and command import these.
+
+   Panel  rounded-xl (14) with p-1.5 (6): the item radius is 14 − 6 = 8
+          (rounded-md), so a highlighted row is concentric with the panel. The
+          same 6 plus the row's own optical padding means a label clears the
+          panel side by exactly what the first label clears the top.
+   Item   an `optical-md` row (32 at 14/20). A leading svg is the icon slot,
+          inset like any optical icon; a trailing shortcut or indicator takes
+          the free space with an auto start margin.
+   Inset  an item with no icon lines its text up with items that have one:
+          the text of an icon row starts at 2·py + 1lh, whatever the glyph.
+   State  the highlight is `data-highlighted` (Radix and Base UI both set it
+          on the active row, pointer or keyboard); cmdk is `data-selected`. */
+const menuSurfaceClassName =
+  "rounded-xl bg-popover text-popover-foreground shadow-lg"
+
+const menuPanelClassName = cn(menuSurfaceClassName, "p-1.5")
+
+// A wrapper inside an optical box whose own svg children must behave as the
+// box's icons (Select's ItemText, an input-group addon): same size, same inset,
+// same gap. The arithmetic is the `optical` icon rule, read from the box's
+// inherited --py / --pad / --lh. (Requested as an `optical-slot` utility.)
+const opticalSlotClassName =
+  "flex min-w-0 items-center gap-(--pad) *:[svg]:size-(--icon-size) *:[svg]:shrink-0 *:[svg]:mx-[calc(var(--py)-var(--pad)+(var(--lh)-var(--icon-size))/2)] *:data-optical-icon:size-(--icon-size) *:data-optical-icon:shrink-0 *:data-optical-icon:mx-[calc(var(--py)-var(--pad)+(var(--lh)-var(--icon-size))/2)]"
+
+// The row without its state selectors: cmdk writes every data attribute as
+// "true" | "false", so a bare `data-disabled:` would match every row there.
+const menuRowClassName =
+  "group/menu-row optical optical-md relative flex w-full cursor-default items-center rounded-md type-small text-muted-foreground outline-hidden transition-colors duration-fast ease-enter select-none [&_svg]:pointer-events-none"
+
+const menuItemClassName = cn(
+  menuRowClassName,
+  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground data-disabled:pointer-events-none data-disabled:opacity-40 data-inset:ps-[calc(2*var(--py)+var(--lh))]"
+)
+
+const menuItemDestructiveClassName =
+  "data-[variant=destructive]:text-destructive-ink data-[variant=destructive]:data-highlighted:bg-destructive/10 data-[variant=destructive]:data-highlighted:text-destructive-ink data-[variant=destructive]:*:[svg]:text-destructive-ink"
+
+// A label sits in the item's 14/20 box, so its text starts where an item's
+// does; the words themselves are set small.
+const menuLabelClassName =
+  "optical-inline optical-md pt-2 pb-1 type-small text-muted-foreground data-inset:ps-[calc(2*var(--py-md)+var(--lh))]"
+
+const menuSeparatorClassName = "pt-2"
+
+const menuShortcutClassName =
+  "ms-auto type-xsmall text-muted-foreground group-data-highlighted/menu-row:text-foreground"
+
+// The check of a checkbox/radio row: a 16px slot that is always there, so the
+// row keeps its width whether or not it is checked.
+const menuIndicatorClassName =
+  "pointer-events-none flex items-center justify-center text-action-ink"
+
+function MenuLabelText({ children }: { children?: React.ReactNode }) {
+  return <span className="type-xsmall">{children}</span>
+}
+
 function DropdownMenu({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
@@ -45,7 +104,11 @@ function DropdownMenuContent({
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         align={align}
-        className={cn("z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) min-w-40 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-2 text-popover-foreground shadow-lg data-[state=closed]:overflow-hidden data-open:anim-open data-closed:anim-close", className )}
+        className={cn(
+          menuPanelClassName,
+          "z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) min-w-40 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto data-[state=closed]:overflow-hidden data-open:anim-open data-closed:anim-close",
+          className
+        )}
         {...props}
       />
     </DropdownMenuPrimitive.Portal>
@@ -78,10 +141,7 @@ function DropdownMenuItem({
       data-inset={inset}
       data-variant={variant}
       disabled={disabled}
-      className={cn(
-        "group/dropdown-menu-item relative flex cursor-default items-center gap-2 rounded-md px-2.5 py-1.75 type-small text-muted-foreground outline-hidden transition-colors duration-fast ease-enter select-none focus:bg-accent focus:text-foreground not-data-[variant=destructive]:focus:**:text-foreground data-inset:pl-9 data-[variant=destructive]:text-destructive-ink data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive-ink data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive-ink",
-        className
-      )}
+      className={cn(menuItemClassName, menuItemDestructiveClassName, className)}
       {...props}
     />
   )
@@ -117,23 +177,20 @@ function DropdownMenuCheckboxItem({
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
       disabled={disabled}
-      className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-md py-1.75 pr-9 pl-2.5 type-small text-muted-foreground data-[state=checked]:text-foreground outline-hidden transition-colors duration-fast ease-enter select-none focus:bg-accent focus:text-foreground focus:**:text-foreground data-inset:pl-9 data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn(menuItemClassName, "data-[state=checked]:text-foreground", className)}
       checked={checked}
       {...props}
     >
+      {children}
       <span
-        className="pointer-events-none absolute right-2.5 flex items-center justify-center text-action-ink"
+        data-optical-icon=""
+        className={cn(menuIndicatorClassName, "ms-auto!")}
         data-slot="dropdown-menu-checkbox-item-indicator"
       >
         <DropdownMenuPrimitive.ItemIndicator>
-          <Icon icon={CheckIcon}
-          />
+          <Icon icon={CheckIcon} />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
-      {children}
     </DropdownMenuPrimitive.CheckboxItem>
   )
 
@@ -178,22 +235,19 @@ function DropdownMenuRadioItem({
       data-slot="dropdown-menu-radio-item"
       data-inset={inset}
       disabled={disabled}
-      className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-md py-1.75 pr-9 pl-2.5 type-small text-muted-foreground data-[state=checked]:text-foreground outline-hidden transition-colors duration-fast ease-enter select-none focus:bg-accent focus:text-foreground focus:**:text-foreground data-inset:pl-9 data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn(menuItemClassName, "data-[state=checked]:text-foreground", className)}
       {...props}
     >
+      {children}
       <span
-        className="pointer-events-none absolute right-2.5 flex items-center justify-center text-action-ink"
+        data-optical-icon=""
+        className={cn(menuIndicatorClassName, "ms-auto!")}
         data-slot="dropdown-menu-radio-item-indicator"
       >
         <DropdownMenuPrimitive.ItemIndicator>
-          <Icon icon={CheckIcon}
-          />
+          <Icon icon={CheckIcon} />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
-      {children}
     </DropdownMenuPrimitive.RadioItem>
   )
 
@@ -214,6 +268,7 @@ function DropdownMenuRadioItem({
 function DropdownMenuLabel({
   className,
   inset,
+  children,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Label> & {
   inset?: boolean
@@ -222,12 +277,11 @@ function DropdownMenuLabel({
     <DropdownMenuPrimitive.Label
       data-slot="dropdown-menu-label"
       data-inset={inset}
-      className={cn(
-        "px-2.5 pt-2 pb-1 type-xsmall text-muted-foreground data-inset:pl-9",
-        className
-      )}
+      className={cn(menuLabelClassName, className)}
       {...props}
-    />
+    >
+      <MenuLabelText>{children}</MenuLabelText>
+    </DropdownMenuPrimitive.Label>
   )
 }
 
@@ -238,7 +292,7 @@ function DropdownMenuSeparator({
   return (
     <DropdownMenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
-      className={cn("pt-2", className)}
+      className={cn(menuSeparatorClassName, className)}
       {...props}
     />
   )
@@ -251,10 +305,7 @@ function DropdownMenuShortcut({
   return (
     <span
       data-slot="dropdown-menu-shortcut"
-      className={cn(
-        "ml-auto type-xsmall text-muted-foreground group-focus/dropdown-menu-item:text-foreground",
-        className
-      )}
+      className={cn(menuShortcutClassName, className)}
       {...props}
     />
   )
@@ -278,14 +329,11 @@ function DropdownMenuSubTrigger({
     <DropdownMenuPrimitive.SubTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
-      className={cn(
-        "flex cursor-default items-center gap-2 rounded-md px-2.5 py-1.75 type-small text-muted-foreground outline-hidden transition-colors duration-fast ease-enter select-none focus:bg-accent focus:text-foreground not-data-[variant=destructive]:focus:**:text-foreground data-inset:pl-9 data-open:bg-accent data-open:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn(menuItemClassName, "data-open:bg-accent data-open:text-foreground", className)}
       {...props}
     >
       {children}
-      <Icon icon={ChevronRightIcon} className="ml-auto" />
+      <Icon icon={ChevronRightIcon} className="ms-auto! rtl:rotate-180" />
     </DropdownMenuPrimitive.SubTrigger>
   )
 }
@@ -297,10 +345,28 @@ function DropdownMenuSubContent({
   return (
     <DropdownMenuPrimitive.SubContent
       data-slot="dropdown-menu-sub-content"
-      className={cn("z-50 min-w-24 origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden rounded-xl bg-popover p-2 text-popover-foreground shadow-lg data-open:anim-open data-closed:anim-close", className )}
+      className={cn(
+        menuPanelClassName,
+        "z-50 min-w-24 origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden data-open:anim-open data-closed:anim-close",
+        className
+      )}
       {...props}
     />
   )
+}
+
+export {
+  MenuLabelText,
+  menuIndicatorClassName,
+  menuItemClassName,
+  menuItemDestructiveClassName,
+  menuLabelClassName,
+  menuPanelClassName,
+  menuRowClassName,
+  menuSeparatorClassName,
+  menuSurfaceClassName,
+  opticalSlotClassName,
+  menuShortcutClassName,
 }
 
 export {

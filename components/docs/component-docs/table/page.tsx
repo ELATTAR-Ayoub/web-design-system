@@ -4,6 +4,7 @@ import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { Code, Meta, Note, Panel } from "@/components/ds/kit";
 
 import { TransactionTableShowcase } from "./table-showcase";
+import { TableStatesShowcase } from "./table-states";
 
 import { meta } from "./meta";
 
@@ -152,6 +153,61 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
       kind: "install",
       id: "installation",
       title: "Installation",
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "The three states every table that fetches its rows will meet. The header stays put in all of them, so the columns never shift when data lands. Loading is skeleton rows that take each cell's own typography, so they are exactly as tall as real rows; empty says what will appear and offers one way in; a failed load says what happened and offers a retry.",
+      label: "Loading, empty, error",
+      render: <TableStatesShowcase />,
+      source: `// Loading: same header, skeleton cells in each cell's own type, aria-busy on the table.
+<Table aria-busy="true" aria-label="Transactions, loading">
+  <TableHeader>…</TableHeader>
+  <TableBody>
+    {SKELETON_ROWS.map((key) => (
+      <TableRow key={key}>
+        <TableCell className="pr-0"><Checkbox disabled aria-label="Select row" /></TableCell>
+        <TableCell><Skeleton className="h-(--lh) w-28" /></TableCell>
+        <TableCell><Skeleton className="h-(--lh) w-36" /></TableCell>
+        <TableCell className="type-number-base"><Skeleton className="ml-auto h-(--lh) w-20" /></TableCell>
+        <TableCell className="text-right">
+          {/* A Badge's optical box with nothing in it */}
+          <Skeleton as="span" className="optical optical-xs optical-pill type-label w-20 align-middle" />
+        </TableCell>
+      </TableRow>
+    ))}
+  </TableBody>
+</Table>
+
+// Empty: one row spanning every column.
+<TableRow>
+  <TableCell colSpan={5} className="whitespace-normal">
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon"><Icon icon={ReceiptText} size="md" tone="muted" /></EmptyMedia>
+        <EmptyTitle>No transactions yet</EmptyTitle>
+        <EmptyDescription>Deposits, pack purchases and sales show up here the moment they settle.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent><Button size="sm">Make a deposit</Button></EmptyContent>
+    </Empty>
+  </TableCell>
+</TableRow>
+
+// Error: what happened, and the next step.
+<TableRow>
+  <TableCell colSpan={5} className="whitespace-normal">
+    <Alert variant="destructive">
+      <Icon icon={XCircle} size="md" tone="inherit" />
+      <AlertTitle>Transactions didn't load</AlertTitle>
+      <AlertDescription>
+        The connection dropped before the list arrived. Your balance is unaffected — try again, or check back in a minute.
+      </AlertDescription>
+      <AlertAction><Button variant="secondary" size="sm" onClick={refetch}>Try again</Button></AlertAction>
+    </Alert>
+  </TableCell>
+</TableRow>`,
     },
     {
       kind: "snippet",

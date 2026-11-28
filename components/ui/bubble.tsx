@@ -96,8 +96,8 @@ const bubbleReactionsVariants = cva(
         bottom: "bottom-0 translate-y-3/4",
       },
       align: {
-        start: "left-3",
-        end: "right-3",
+        start: "start-3",
+        end: "end-3",
       },
     },
     defaultVariants: {
@@ -147,11 +147,12 @@ function BubbleReactions({
               aria-pressed={r.mine ?? false}
               onClick={() => onReact?.(r.label)}
               className={cn(
-                "group/reaction press inline-flex h-7 items-center gap-1 rounded-full px-2 type-small",
-                "outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                // An optical sm pill (28): emoji and count clear the cap evenly.
+                "group/reaction press optical optical-sm optical-pill inline-flex items-center type-small",
+                "outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
                 r.mine
                   ? "bg-action text-action-foreground"
-                  : "bg-muted text-foreground hover:bg-accent"
+                  : "bg-muted text-foreground hover:bg-accent active:bg-accent"
               )}
             >
               <span aria-hidden>{r.emoji}</span>
@@ -162,9 +163,11 @@ function BubbleReactions({
                   showCount === "always"
                     ? "w-4 opacity-100"
                     : cn(
-                        "w-0 opacity-0 transition-[width,opacity] duration-fast ease-enter",
-                        "group-hover/reaction:w-4 group-hover/reaction:opacity-100",
-                        "group-focus-visible/reaction:w-4 group-focus-visible/reaction:opacity-100"
+                        // Hidden, the count also gives back the gap, so the pill
+                        // stays even round the emoji alone.
+                        "-ms-(--pad) w-0 opacity-0 transition-[width,opacity,margin] duration-fast ease-enter",
+                        "group-hover/reaction:ms-0 group-hover/reaction:w-4 group-hover/reaction:opacity-100",
+                        "group-focus-visible/reaction:ms-0 group-focus-visible/reaction:w-4 group-focus-visible/reaction:opacity-100"
                       )
                 )}
               >

@@ -51,7 +51,7 @@ function BreadcrumbLink({
   return (
     <Comp
       data-slot="breadcrumb-link"
-      className={cn("rounded-sm transition-colors duration-fast ease-enter hover:text-foreground", className)}
+      className={cn("inline-flex items-center gap-1.5 rounded-sm glyph-sm outline-none transition-colors duration-fast ease-enter hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-(--icon-size)", className)}
       {...props}
     />
   )
@@ -64,7 +64,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       role="link"
       aria-disabled="true"
       aria-current="page"
-      className={cn("text-foreground", className)}
+      className={cn("inline-flex items-center gap-1.5 glyph-sm text-foreground [&>svg]:size-(--icon-size)", className)}
       {...props}
     />
   )
@@ -80,11 +80,11 @@ function BreadcrumbSeparator({
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn("text-subtle-foreground [&>svg]:size-3.5", className)}
+      className={cn("glyph-sm text-subtle-foreground [&>svg]:size-(--icon-size) rtl:[&>svg]:rotate-180", className)}
       {...props}
     >
       {children ?? (
-        <Icon icon={ChevronRightIcon} />
+        <Icon icon={ChevronRightIcon} size="sm" />
       )}
     </li>
   )
@@ -100,13 +100,12 @@ function BreadcrumbEllipsis({
       role="presentation"
       aria-hidden="true"
       className={cn(
-        "flex size-5 items-center justify-center [&>svg]:size-4",
+        "flex size-5 items-center justify-center",
         className
       )}
       {...props}
     >
-      <Icon icon={MoreHorizontalIcon}
-      />
+      <Icon icon={MoreHorizontalIcon} />
       <span className="sr-only">More</span>
     </span>
   )

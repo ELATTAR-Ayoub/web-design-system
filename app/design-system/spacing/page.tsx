@@ -8,6 +8,8 @@ import {
 } from "@/components/ds/kit";
 import { SpacingStep } from "@/components/ds/token-swatch";
 
+import { OpticalSpecimen } from "./optical-specimen";
+
 const SPACING = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24];
 
 const LEVELS = [
@@ -22,7 +24,7 @@ const RADII = [
   { name: "lg", px: "10", cls: "rounded-lg", use: "Rows, inputs, tiles inside a surface" },
   { name: "xl", px: "14", cls: "rounded-xl", use: "Surfaces, callouts, code, the pager" },
   { name: "2xl", px: "18", cls: "rounded-2xl", use: "Figures, dialogs, nodes" },
-  { name: "full", px: "", cls: "rounded-full", use: "Buttons, badges, segmented controls" },
+  { name: "full", px: "", cls: "rounded-full", use: "A disc: an avatar, a dot. A padded pill takes optical-pill, its real half-height" },
 ];
 
 export default function SpacingPage() {
@@ -35,7 +37,7 @@ export default function SpacingPage() {
         meta={[
           { k: "Base", v: "4px" },
           { k: "Section", v: "96" },
-          { k: "Radius", v: "6 to 18, and full" },
+          { k: "Radius", v: "6 to 18, pills by height" },
           { k: "Column", v: "704" },
         ]}
       />
@@ -67,6 +69,23 @@ export default function SpacingPage() {
         description="Groups are made with space and fill, never with lines. The bigger the group, the more room around it."
       >
         <Meta items={LEVELS} />
+      </DsSection>
+
+      <DsSection
+        id="optical"
+        toc="Optical spacing"
+        title="Icon and label: one input, equal space on every side"
+        description={
+          <>
+            Every icon-and-label shape takes one decision, its block padding, from{" "}
+            <Code>optical-xs</Code> to <Code>optical-xl</Code>. The side padding, the gap, the icon&rsquo;s inset and a
+            pill&rsquo;s radius are derived from it, so the space above, beside and between reads the same at any size and
+            with the icon on either side. Never add <Code>px-*</Code>, <Code>gap-*</Code> or <Code>h-*</Code> to one: pick
+            another size. The read-outs below are measured from the rendered boxes.
+          </>
+        }
+      >
+        <OpticalSpecimen />
       </DsSection>
 
       <DsSection

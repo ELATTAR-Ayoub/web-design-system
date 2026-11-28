@@ -37,19 +37,33 @@ function ButtonGroup({
   )
 }
 
+// A label pill beside buttons: the same optical box as the button size it
+// sits with, so the text clears its edges by what a button's label does.
+const BUTTON_GROUP_TEXT_SIZE = {
+  xs: "optical-sm",
+  sm: "optical-md",
+  default: "optical-lg",
+} as const
+
 function ButtonGroupText({
   className,
   asChild = false,
+  size = "default",
   ...props
 }: React.ComponentProps<"div"> & {
   asChild?: boolean
+  /** Match the buttons in the group: xs 28 · sm 32 · default 40. */
+  size?: keyof typeof BUTTON_GROUP_TEXT_SIZE
 }) {
   const Comp = asChild ? Slot.Root : "div"
 
   return (
     <Comp
+      data-slot="button-group-text"
+      data-size={size}
       className={cn(
-        "flex items-center gap-2 rounded-full bg-muted px-3 type-nav text-muted-foreground tabular [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+        "optical optical-pill flex items-center bg-muted type-nav text-muted-foreground tabular [&_svg]:pointer-events-none",
+        BUTTON_GROUP_TEXT_SIZE[size],
         className
       )}
       {...props}

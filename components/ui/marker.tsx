@@ -4,8 +4,11 @@ import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
+// A label line, not a box: no padding of its own. The glyph is centred on the
+// FIRST line (start-aligned, a half-leading margin) so a wrapping label never
+// drags it to the middle. glyph-* on the marker sizes a raw svg.
 const markerVariants = cva(
-  "group/marker relative flex min-h-4 w-full items-center gap-2 text-left type-small text-muted-foreground [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-[0.2em] [a]:transition-colors [a]:duration-fast [a]:hover:text-foreground",
+  "group/marker relative flex w-full items-start gap-2 glyph-md text-left type-small text-muted-foreground [&>svg]:size-(--icon-size) [&>svg]:shrink-0 [&>svg]:my-[calc((var(--lh)-var(--icon-size))/2)] [a]:underline [a]:underline-offset-[0.2em] [a]:transition-colors [a]:duration-fast [a]:hover:text-foreground",
   {
     variants: {
       variant: {
@@ -46,7 +49,7 @@ function MarkerIcon({ className, ...props }: React.ComponentProps<"span">) {
       data-slot="marker-icon"
       aria-hidden="true"
       className={cn(
-        "size-4 shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex size-(--icon-size) shrink-0 my-[calc((var(--lh)-var(--icon-size))/2)] *:[svg]:size-full",
         className
       )}
       {...props}

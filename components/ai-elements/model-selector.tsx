@@ -15,6 +15,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -52,9 +54,7 @@ export const ModelSelectorContent = ({
     {...props}
   >
     <DialogTitle className="sr-only">{title}</DialogTitle>
-    <Command className="**:data-[slot=command-input-wrapper]:h-auto">
-      {children}
-    </Command>
+    <Command>{children}</Command>
   </DialogContent>
 );
 
@@ -66,24 +66,72 @@ export const ModelSelectorDialog = (props: ModelSelectorDialogProps) => (
 
 export type ModelSelectorInputProps = ComponentProps<typeof CommandInput>;
 
-export const ModelSelectorInput = ({
-  className,
+// The search field keeps CommandInput's own height: no padding override.
+export const ModelSelectorInput = (props: ModelSelectorInputProps) => (
+  <CommandInput {...props} />
+);
+
+export type ModelSelectorListProps = ComponentProps<typeof CommandList> & {
+  /** The model list is still loading: skeleton rows the height of real ones. */
+  loading?: boolean;
+  /** Loading failed: shown in place of the list, with `onRetry` as the way out. */
+  error?: ReactNode;
+  onRetry?: () => void;
+};
+
+// Vendored change: optional loading and error states. Loading keeps the list's
+// footprint with item-height skeleton rows; an error says what happened and
+// offers a retry, so the dialog never sits empty with no way forward.
+export const ModelSelectorList = ({
+  loading = false,
+  error,
+  onRetry,
+  children,
   ...props
-}: ModelSelectorInputProps) => (
-  <CommandInput className={cn("h-auto py-3.5", className)} {...props} />
-);
+}: ModelSelectorListProps) => {
+  if (error) {
+    return (
+      <CommandList {...props}>
+        <div
+          className="flex flex-col items-center gap-3 py-6 text-center type-small text-muted-foreground"
+          data-slot="model-selector-error"
+          role="alert"
+        >
+          <p className="text-destructive-ink">{error}</p>
+          {onRetry && (
+            <Button onClick={onRetry} size="sm" type="button" variant="secondary">
+              Try again
+            </Button>
+          )}
+        </div>
+      </CommandList>
+    );
+  }
 
-export type ModelSelectorListProps = ComponentProps<typeof CommandList>;
+  if (loading) {
+    return (
+      <CommandList aria-busy {...props}>
+        <div className="flex flex-col gap-1 p-2" data-slot="model-selector-loading">
+          <span className="sr-only">Loading models</span>
+          {SKELETON_ROWS.map((row) => (
+            <Skeleton className="min-h-(--size-target-min) rounded-md" key={row} />
+          ))}
+        </div>
+      </CommandList>
+    );
+  }
 
-export const ModelSelectorList = (props: ModelSelectorListProps) => (
-  <CommandList {...props} />
-);
+  return <CommandList {...props}>{children}</CommandList>;
+};
+
+const SKELETON_ROWS = ["a", "b", "c", "d"] as const;
 
 export type ModelSelectorEmptyProps = ComponentProps<typeof CommandEmpty>;
 
-export const ModelSelectorEmpty = (props: ModelSelectorEmptyProps) => (
-  <CommandEmpty {...props} />
-);
+export const ModelSelectorEmpty = ({
+  children = "No models match that search.",
+  ...props
+}: ModelSelectorEmptyProps) => <CommandEmpty {...props}>{children}</CommandEmpty>;
 
 export type ModelSelectorGroupProps = ComponentProps<typeof CommandGroup>;
 
@@ -190,6 +238,7 @@ export const ModelSelectorLogo = ({
       {...(props as ComponentProps<"img">)}
       alt={`${provider} logo`}
       className={cn("size-5 shrink-0 rounded-full object-contain", className)}
+      data-optical-icon
       data-slot="model-selector-logo"
       height={20}
       src={src}
@@ -203,6 +252,7 @@ export const ModelSelectorLogo = ({
         "type-label inline-grid size-5 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground",
         className
       )}
+      data-optical-icon
       data-provider={provider}
       data-slot="model-selector-logo"
     >
@@ -232,5 +282,5 @@ export const ModelSelectorName = ({
   className,
   ...props
 }: ModelSelectorNameProps) => (
-  <span className={cn("flex-1 truncate text-left", className)} {...props} />
+  <span className={cn("min-w-0 flex-1 truncate text-start", className)} {...props} />
 );

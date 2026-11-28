@@ -25,7 +25,7 @@ import { compensationOrder, RUN_STATUS_LABEL } from "@/components/agent/core/run
 import type { ActivityEntry, Effect, PlanStep, Run, RunStatus } from "@/components/agent/core/run";
 import type { AgentTransport } from "@/components/agent/core/types";
 import { queueMessages } from "@/components/agent/workspace/reply-model";
-import { formatDuration, RECORD_CONFIRMATION, StepStatusMark } from "@/components/agent/workspace/step-status";
+import { formatDuration, MARK_ROW, RECORD_CONFIRMATION, StepStatusMark } from "@/components/agent/workspace/step-status";
 import { WorkflowDialog } from "@/components/agent/workspace/workflow-dialog";
 import {
   Confirmation,
@@ -123,7 +123,8 @@ function ProposedPlan({ transport, run, className }: RunInlineProps) {
     <Plan className={className} defaultOpen isStreaming={streaming}>
       <PlanHeader>
         <div className="flex min-w-0 flex-col gap-1">
-          <div className="flex items-center gap-2">
+          {/* The title's role on the row, so the glyph centres on its line. */}
+          <div className={cn(MARK_ROW, "type-h5")}>
             <Icon icon={FileTextIcon} size="md" tone="muted" />
             <PlanTitle>{run.goal}</PlanTitle>
           </div>
@@ -156,7 +157,7 @@ function ProposedPlan({ transport, run, className }: RunInlineProps) {
             >
               <ConfirmationTitle>
                 <ConfirmationRejected>
-                  <span className="inline-flex items-center gap-2">
+                  <span className={MARK_ROW}>
                     <Icon icon={XIcon} size="sm" tone="error" />
                     <span>{notice.text}</span>
                   </span>
@@ -198,12 +199,11 @@ function ProposedPlan({ transport, run, className }: RunInlineProps) {
                     </div>
                     <Button
                       aria-label={`Edit step ${i + 1}`}
-                      className="-my-1.5 shrink-0"
                       onClick={() => {
                         setDraft(step.title);
                         setEditing(step.id);
                       }}
-                      size="icon"
+                      size="icon-xs"
                       variant="ghost"
                     >
                       <Icon icon={PencilIcon} size="sm" tone="inherit" />
@@ -271,18 +271,19 @@ function StepRow({
   return (
     <TaskItem className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
-        <StepStatusMark status={step.status} />
-        {step.status === "running" ? (
-          <Shimmer as="span" className="type-small">{step.title}</Shimmer>
-        ) : (
-          <span className={cn("type-small", step.status === "pending" || step.status === "skipped" ? "text-muted-foreground" : "text-foreground")}>
-            {step.title}
-          </span>
-        )}
-        {step.ms !== undefined && <span className="ml-auto type-small text-muted-foreground">{formatDuration(step.ms)}</span>}
+        <span className={cn(MARK_ROW, "min-w-0 flex-1 type-small")}>
+          <StepStatusMark status={step.status} />
+          {step.status === "running" ? (
+            <Shimmer as="span">{step.title}</Shimmer>
+          ) : (
+            <span className={step.status === "pending" || step.status === "skipped" ? "text-muted-foreground" : "text-foreground"}>
+              {step.title}
+            </span>
+          )}
+        </span>
+        {step.ms !== undefined && <span className="type-small text-muted-foreground">{formatDuration(step.ms)}</span>}
         {step.status === "failed" && transport.retryStep && (
           <Button
-            className={step.ms === undefined ? "ml-auto" : undefined}
             onClick={() => {
               transport.retryStep?.(step.id);
               toast.success(`Retrying "${step.title}"`);
@@ -308,13 +309,13 @@ function StepRow({
           <ConfirmationTitle>
             <ConfirmationRequest>This step is low confidence. Verify it before it goes ahead, or skip it.</ConfirmationRequest>
             <ConfirmationAccepted>
-              <span className="inline-flex items-center gap-2">
+              <span className={MARK_ROW}>
                 <Icon icon={CheckIcon} size="sm" tone="success" />
                 <span>Verified</span>
               </span>
             </ConfirmationAccepted>
             <ConfirmationRejected>
-              <span className="inline-flex items-center gap-2">
+              <span className={MARK_ROW}>
                 <Icon icon={MinusIcon} size="sm" tone="muted" />
                 <span>Skipped</span>
               </span>
@@ -388,11 +389,7 @@ function RunTask({ transport, run, className }: RunInlineProps) {
     <Task className={cn("flex flex-col gap-3", className)} defaultOpen>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <TaskTrigger className="min-w-0 flex-1" title={`${run.goal} · ${done} of ${run.plan.length}`}>
-          <Button
-            type="button"
-            variant="ghost"
-            className="relative h-auto min-h-0 w-full justify-start gap-2 overflow-visible rounded-none bg-transparent px-0 text-left after:absolute after:inset-x-0 after:-inset-y-3 hover:bg-transparent active:bg-transparent"
-          >
+          <Button type="button" variant="ghost" size="sm" className="w-full justify-start text-foreground">
             <Icon icon={ListChecksIcon} size="sm" tone="inherit" />
             <span className="min-w-0 truncate">{`${run.goal} · ${done} of ${run.plan.length}`}</span>
             <Icon className="transition-transform duration-normal ease-enter group-data-[state=open]:rotate-180" icon={ChevronDownIcon} size="sm" tone="inherit" />
@@ -586,7 +583,7 @@ export function RunInline({ transport, run, className }: RunInlineProps) {
           >
             <ConfirmationTitle>
               <ConfirmationAccepted>
-                <span className="inline-flex items-center gap-2">
+                <span className={MARK_ROW}>
                   <Icon icon={CheckIcon} size="sm" tone="success" />
                   <span>{`Plan v${run.version} approved`}</span>
                 </span>
@@ -613,7 +610,8 @@ export function RunQueue({ transport, run, className }: RunInlineProps) {
     [next[index], next[index + by]] = [next[index + by], next[index]];
     transport.reorderQueue?.(next);
   };
-  const revealOnTouch = "focus-visible:opacity-100 pointer-coarse:opacity-100";
+  // Reordering, sending and removing change the queue: never hover-only (reel 03).
+  const revealOnTouch = "opacity-100";
 
   return (
     <Queue className={cn("max-h-40 w-full overflow-y-auto border-0", className)}>

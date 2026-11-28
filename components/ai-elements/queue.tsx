@@ -37,7 +37,9 @@ export type QueueItemProps = ComponentProps<"li">;
 export const QueueItem = ({ className, ...props }: QueueItemProps) => (
   <li
     className={cn(
-      "group flex flex-col gap-1 rounded-lg px-3 py-1.75 type-small transition-colors duration-fast ease-enter hover:bg-accent",
+      // A list row on the optical rhythm. Concentric: the queue is 18 with 8
+      // padding, so a row is 10 (rounded-lg).
+      "group optical-row optical-sm flex-col items-stretch gap-y-1 rounded-lg type-small transition-colors duration-fast ease-enter hover:bg-accent",
       className
     )}
     {...props}
@@ -54,8 +56,11 @@ export const QueueItemIndicator = ({
   ...props
 }: QueueItemIndicatorProps) => (
   <span
+    aria-hidden="true"
+    data-optical-icon=""
+    data-state={completed ? "completed" : "pending"}
     className={cn(
-      "mt-1 inline-block size-2.5 shrink-0 rounded-full",
+      "inline-block size-2.5 shrink-0 rounded-full",
       completed
         ? "bg-success"
         : "ring-[1.5px] ring-subtle-foreground ring-inset",
@@ -97,10 +102,9 @@ export const QueueItemDescription = ({
 }: QueueItemDescriptionProps) => (
   <div
     className={cn(
-      "ml-6 type-small",
-      completed
-        ? "text-muted-foreground line-through"
-        : "text-muted-foreground",
+      // Under the content: the indicator (10) plus the row gap (8).
+      "ms-4.5 type-small text-muted-foreground",
+      completed && "line-through",
       className
     )}
     {...props}
@@ -121,7 +125,7 @@ export type QueueItemActionProps = Omit<
   "variant" | "size"
 >;
 
-// Vendored change: `size-auto rounded p-1` overrode the icon-button ladder with a raw size.
+// Vendored change: `size-auto rounded p-1` overrode the icon-button ladder with a raw size. The action is always visible (a hover-only control cannot be found by touch or by eye, reel 03); it is drawn at icon-xs, pulled back to the line with negative block margin and given a 40px hit area by `after:`.
 export const QueueItemAction = ({
   className,
   children,
@@ -129,17 +133,15 @@ export const QueueItemAction = ({
 }: QueueItemActionProps) => (
   <Button
     className={cn(
-      "-m-2 opacity-0 transition-opacity duration-fast ease-enter hover:bg-transparent group-hover:opacity-100 focus-visible:opacity-100",
+      "-my-1 overflow-visible after:absolute after:-inset-1.5",
       className
     )}
-    size="icon"
+    size="icon-xs"
     type="button"
     variant="ghost"
     {...props}
   >
-    <span className="grid size-6 place-items-center rounded-full group-hover/button:bg-background">
-      {children}
-    </span>
+    {children}
   </Button>
 );
 
@@ -178,7 +180,7 @@ export const QueueItemFile = ({
 }: QueueItemFileProps) => (
   <span
     className={cn(
-      "flex items-center gap-1 rounded-sm bg-background px-2 py-1 type-identifier text-muted-foreground",
+      "optical optical-xs inline-flex items-center rounded-sm bg-background type-identifier text-muted-foreground",
       className
     )}
     {...props}
@@ -209,27 +211,34 @@ export const QueueSection = ({
   defaultOpen = true,
   ...props
 }: QueueSectionProps) => (
-  <Collapsible className={cn(className)} defaultOpen={defaultOpen} {...props} />
+  <Collapsible className={className} defaultOpen={defaultOpen} {...props} />
 );
 
 export type QueueSectionTriggerProps = ComponentProps<"button">;
 
+// The shared disclosure row: label, then the chevron. Concentric with the
+// queue (18 − 8 = 10).
 export const QueueSectionTrigger = ({
   children,
   className,
   ...props
 }: QueueSectionTriggerProps) => (
-  <CollapsibleTrigger asChild>
-    <button
-      className={cn(
-        "group flex w-full items-center justify-between rounded-lg px-3 py-2 text-left type-nav text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground",
-        className
-      )}
-      type="button"
-      {...props}
-    >
+  <CollapsibleTrigger
+    className={cn(
+      "group/disclosure optical optical-md flex w-full items-center rounded-lg text-start type-nav text-muted-foreground transition-colors duration-fast ease-enter outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+      className
+    )}
+    type="button"
+    {...props}
+  >
+    <span className="flex min-w-0 flex-1 items-center gap-(--pad)">
       {children}
-    </button>
+    </span>
+    <Icon
+      className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
+      icon={ChevronDownIcon}
+      tone="inherit"
+    />
   </CollapsibleTrigger>
 );
 
@@ -239,6 +248,7 @@ export type QueueSectionLabelProps = ComponentProps<"span"> & {
   icon?: React.ReactNode;
 };
 
+// Vendored change: the chevron moved from the front of the label to the end of the trigger, as on every other disclosure row. The label takes the optical gap from the trigger it sits in.
 export const QueueSectionLabel = ({
   count,
   label,
@@ -246,14 +256,12 @@ export const QueueSectionLabel = ({
   className,
   ...props
 }: QueueSectionLabelProps) => (
-  <span className={cn("flex items-center gap-2", className)} {...props}>
-    <Icon
-      className="transition-transform duration-normal ease-enter group-data-[state=closed]:-rotate-90"
-      icon={ChevronDownIcon}
-      tone="inherit"
-    />
+  <span
+    className={cn("flex min-w-0 items-center gap-(--pad)", className)}
+    {...props}
+  >
     {icon}
-    <span>
+    <span className="truncate">
       {count} {label}
     </span>
   </span>
@@ -267,7 +275,7 @@ export const QueueSectionContent = ({
   className,
   ...props
 }: QueueSectionContentProps) => (
-  <CollapsibleContent className={cn(className)} {...props} />
+  <CollapsibleContent className={className} {...props} />
 );
 
 export type QueueProps = ComponentProps<"div">;

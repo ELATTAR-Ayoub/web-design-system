@@ -134,7 +134,7 @@ import type {
 import { RUN_IN_FLIGHT, toolApproval, toolState, stepChainStatus, type Reply } from "./reply-model";
 import { toolOutput, type ImageStage, type ToolOutput as OutputData } from "./tool-output";
 import { RunInline } from "./run-inline";
-import { RECORD_CONFIRMATION } from "./step-status";
+import { MARK_ROW, RECORD_CONFIRMATION } from "./step-status";
 import {
   CopyGlyph,
   ProducedFiles,
@@ -255,11 +255,11 @@ function MarkdownBlockCode({ className, children }: React.ComponentProps<"code">
     const command = code.replace(/^\$\s+/, "");
     return (
       <Snippet className="my-4 max-w-full" code={command}>
-        <SnippetAddon className="pl-1">
+        <SnippetAddon>
           <SnippetText>$</SnippetText>
         </SnippetAddon>
         <SnippetInput aria-label="Command" />
-        <SnippetAddon align="inline-end" className="pr-2">
+        <SnippetAddon align="inline-end">
           <SnippetCopyButton onCopy={onCopy} onError={copyFailed} />
         </SnippetAddon>
       </Snippet>
@@ -531,13 +531,13 @@ function ActionConfirmation({ turn, transport }: { turn: ActionTurn; transport: 
             : `Allow the agent to ${humanise(turn.action)}?`}
         </ConfirmationRequest>
         <ConfirmationAccepted>
-          <span className="inline-flex items-center gap-2">
+          <span className={MARK_ROW}>
             <Icon icon={CheckIcon} size="md" tone="success" />
             <span>Approved</span>
           </span>
         </ConfirmationAccepted>
         <ConfirmationRejected>
-          <span className="inline-flex items-center gap-2">
+          <span className={MARK_ROW}>
             <Icon icon={XIcon} size="md" tone="error" />
             <span>{approval?.reason ? `Rejected: ${approval.reason}` : "Rejected"}</span>
           </span>

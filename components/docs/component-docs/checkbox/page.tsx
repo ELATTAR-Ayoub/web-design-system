@@ -117,21 +117,23 @@ export function TermsField() {
 
           <Panel label="Bulk selection header">
             <div className="flex max-w-lg flex-col gap-1.5">
-              <div className="flex items-center gap-3 rounded-lg px-4 py-3">
-                <Checkbox checked="indeterminate" aria-label="Select all cards" />
-                <span className="type-small text-foreground">3 of 12 cards selected</span>
-                <span className="type-number-sm ml-auto text-foreground">$2,481.00</span>
+              {/* Optical rows: the box is the marker, centred on the first line
+                  with the same space above it as beside it. */}
+              <div className="optical-row optical-md glyph-lg type-small rounded-lg">
+                <Checkbox data-optical-icon checked="indeterminate" aria-label="Select all cards" />
+                <span className="text-foreground">3 of 12 cards selected</span>
+                <span className="type-number-sm ms-auto text-foreground">$2,481.00</span>
               </div>
               {["Voidwing Ascendant", "Emberlash Prime", "Tidecaller"].map((n) => (
-                <div key={n} className="flex items-center gap-3 rounded-lg bg-accent px-4 py-3">
-                  <Checkbox defaultChecked aria-label={n} />
-                  <span className="type-small text-foreground">{n}</span>
+                <div key={n} className="optical-row optical-md glyph-lg type-small rounded-lg bg-accent">
+                  <Checkbox data-optical-icon defaultChecked aria-label={n} />
+                  <span className="text-foreground">{n}</span>
                 </div>
               ))}
               {["Stonewarden", "Glasswing Drift"].map((n) => (
-                <div key={n} className="flex items-center gap-3 rounded-lg bg-muted px-4 py-3">
-                  <Checkbox aria-label={n} />
-                  <span className="type-small text-muted-foreground">{n}</span>
+                <div key={n} className="optical-row optical-md glyph-lg type-small rounded-lg bg-muted">
+                  <Checkbox data-optical-icon aria-label={n} />
+                  <span className="text-muted-foreground">{n}</span>
                 </div>
               ))}
             </div>

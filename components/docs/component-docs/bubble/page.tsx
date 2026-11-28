@@ -5,6 +5,9 @@ import {
   BubbleReactions,
 } from "@/components/ui/bubble";
 import { CodeBlock } from "@/components/ds/code-block";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 import { Code, DoDont, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
@@ -139,6 +142,88 @@ export function Reply() {
 <Bubble>
   <BubbleContent asChild>
     <button type="button">Open the set</button>
+  </BubbleContent>
+</Bubble>`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "The states a bubble passes through on its way to the other side. Sending and failed are captions under the bubble, not a change to it — the words are what the reader came for. A failed bubble takes the destructive variant and says what to do next. Loading history is a skeleton that takes a bubble's own padding and radius, so the thread lands without a jump.",
+      label: "Delivery states",
+      render: (
+        <StateGrid cols={4}>
+          <StateCell label="sent">
+            <BubbleGroup className="w-full">
+              <Bubble align="end">
+                <BubbleContent>Hold the strongest box.</BubbleContent>
+              </Bubble>
+            </BubbleGroup>
+          </StateCell>
+          <StateCell label="sending" note="Caption carries the spinner">
+            <BubbleGroup className="w-full">
+              <Bubble align="end" aria-busy="true">
+                <BubbleContent>Hold the strongest box.</BubbleContent>
+                <span role="status" className="flex items-center gap-1 self-end type-xsmall text-muted-foreground">
+                  <Spinner aria-hidden className="glyph-xs" />
+                  Sending…
+                </span>
+              </Bubble>
+            </BubbleGroup>
+          </StateCell>
+          <StateCell label="failed" note="destructive · the caption is the next step">
+            <BubbleGroup className="w-full">
+              <Bubble align="end" variant="destructive">
+                <BubbleContent>Hold the strongest box.</BubbleContent>
+                <span role="alert" className="flex items-center gap-1 self-end type-xsmall text-muted-foreground">
+                  Not sent.
+                  <Button variant="ghost" size="xs">
+                    Retry
+                  </Button>
+                </span>
+              </Bubble>
+            </BubbleGroup>
+          </StateCell>
+          <StateCell label="loading" note="History in flight · a bubble's footprint">
+            <BubbleGroup className="w-full" aria-busy="true">
+              <span role="status" className="sr-only">Loading earlier messages</span>
+              <Bubble>
+                <BubbleContent asChild>
+                  <Skeleton className="w-40">&nbsp;</Skeleton>
+                </BubbleContent>
+              </Bubble>
+              <Bubble align="end">
+                <BubbleContent asChild>
+                  <Skeleton className="w-28">&nbsp;</Skeleton>
+                </BubbleContent>
+              </Bubble>
+            </BubbleGroup>
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `// Sending: the bubble is unchanged; a caption under it carries the spinner.
+<Bubble align="end" aria-busy="true">
+  <BubbleContent>Hold the strongest box.</BubbleContent>
+  <span role="status" className="flex items-center gap-1 self-end type-xsmall text-muted-foreground">
+    <Spinner aria-hidden className="glyph-xs" />
+    Sending…
+  </span>
+</Bubble>
+
+// Failed: destructive, and the caption is the next step.
+<Bubble align="end" variant="destructive">
+  <BubbleContent>Hold the strongest box.</BubbleContent>
+  <span role="alert" className="flex items-center gap-1 self-end type-xsmall text-muted-foreground">
+    Not sent.
+    <Button variant="ghost" size="xs" onClick={resend}>Retry</Button>
+  </span>
+</Bubble>
+
+// Loading history: BubbleContent's padding and radius on a Skeleton.
+<Bubble>
+  <BubbleContent asChild>
+    <Skeleton className="w-40">&nbsp;</Skeleton>
   </BubbleContent>
 </Bubble>`,
     },

@@ -136,7 +136,7 @@ export function ShippingNoteField() {
         {
           body: (
             <StateGrid cols={4}>
-              <StateCell label="rest">
+              <StateCell label="rest" note="Empty: the placeholder says what goes here">
                 <Textarea placeholder="Shipping note" aria-label="Rest" />
               </StateCell>
               <StateCell label="focus-visible" note="Click or tab into it">

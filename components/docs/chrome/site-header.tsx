@@ -19,6 +19,8 @@ import { PageContainer } from "@/components/docs/layout/page-container";
 import { cn } from "@/lib/utils";
 import type { SiteNavItem } from "@/lib/docs/nav";
 
+import { NAV_ITEM, NAV_ITEM_CURRENT, NAV_ITEM_REST, TOP_NAV_ITEM_CURRENT } from "./nav-item";
+
 function SiteHeader({
   brand,
   items,
@@ -57,12 +59,7 @@ function SiteHeader({
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={cn(
-                "rounded-md px-2.5 py-1.5 transition-colors duration-fast ease-enter",
-                isActive(item.href)
-                  ? "type-nav text-foreground"
-                  : "type-small text-muted-foreground hover:bg-accent hover:text-foreground",
-              )}
+              className={cn(NAV_ITEM, isActive(item.href) ? TOP_NAV_ITEM_CURRENT : NAV_ITEM_REST)}
             >
               {item.title}
             </Link>
@@ -80,7 +77,7 @@ function SiteHeader({
                   width between 768 and 1023 had no way to reach navigation at
                   all — no row, no trigger. One breakpoint, read from the same
                   place the row reads it, closes the gap. */}
-              <Button variant="ghost" size="icon-sm" className="rounded-md text-muted-foreground hover:text-foreground lg:hidden">
+              <Button variant="ghost" size="icon-sm" className="lg:hidden">
                 <Icon icon={Menu} size="md" tone="inherit" />
                 <span className="sr-only">{menuLabel}</span>
               </Button>
@@ -100,12 +97,7 @@ function SiteHeader({
                     <Link
                       href={item.href}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className={cn(
-                        "rounded-md px-3 py-1.75 transition-colors duration-fast ease-enter",
-                        isActive(item.href)
-                          ? "type-nav bg-accent text-foreground"
-                          : "type-small text-muted-foreground hover:bg-accent hover:text-foreground",
-                      )}
+                      className={cn(NAV_ITEM, isActive(item.href) ? NAV_ITEM_CURRENT : NAV_ITEM_REST)}
                     >
                       {item.title}
                     </Link>

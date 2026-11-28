@@ -6,19 +6,24 @@ import { Toggle as TogglePrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
+// Optical box: one `--py` per size, so a label, an icon with a label (either
+// side) and an icon alone all read with equal space on every side; icon-only
+// comes out square. Heights at 14/20 text: sm 28 · default 32 · lg 40.
+// Pressed is two cues, never fill alone: the fill plus an inset hairline,
+// because the hover fill and the pressed fill are the same grey in light.
 const toggleVariants = cva(
-  "group/toggle inline-flex items-center justify-center gap-1.5 rounded-md type-nav whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow] duration-fast ease-enter hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive aria-pressed:bg-muted aria-pressed:text-foreground data-[state=on]:bg-muted data-[state=on]:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/toggle optical inline-flex items-center justify-center type-nav whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow] duration-fast ease-enter outline-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:bg-accent disabled:pointer-events-none disabled:opacity-40 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive data-[state=on]:bg-muted data-[state=on]:text-foreground data-[state=on]:ring-1 data-[state=on]:ring-inset data-[state=on]:ring-border [&_svg]:pointer-events-none",
   {
     variants: {
       variant: {
         default: "bg-transparent",
-        outline: "bg-transparent ring-1 ring-inset ring-border hover:bg-accent",
+        outline:
+          "bg-transparent ring-1 ring-inset ring-border data-[state=on]:ring-ring",
       },
       size: {
-        default:
-          "min-h-8 min-w-8 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        sm: "min-h-7 min-w-7 rounded-md px-2.5 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "min-h-10 min-w-10 rounded-lg px-3.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        default: "optical-md rounded-md",
+        sm: "optical-sm glyph-sm rounded-md",
+        lg: "optical-lg rounded-lg",
       },
     },
     defaultVariants: {
@@ -38,6 +43,7 @@ function Toggle({
   return (
     <TogglePrimitive.Root
       data-slot="toggle"
+      data-size={size}
       className={cn(toggleVariants({ variant, size, className }))}
       {...props}
     />

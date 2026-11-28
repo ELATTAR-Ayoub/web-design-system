@@ -88,7 +88,7 @@ export const ConversationScrollButton = ({
       <Button
         // Vendored change: an icon-only button needs a name; a caller's own aria-label (spread after) still wins.
         aria-label="Scroll to the latest message"
-        className={cn("absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-popover shadow-lg hover:bg-accent", className)}
+        className={cn("absolute bottom-4 left-1/2 -translate-x-1/2 bg-popover shadow-lg hover:bg-accent", className)}
         onClick={handleScrollToBottom}
         size="icon"
         type="button"
@@ -156,7 +156,9 @@ export const ConversationDownload = ({
     <Button
       // Vendored change: an icon-only button needs a name; a caller's own aria-label (spread after) still wins.
       aria-label="Download conversation"
-      className={cn("absolute top-4 right-4", className)}
+      className={cn("absolute end-4 top-4", className)}
+      // Nothing to download yet: the empty conversation disables it.
+      disabled={messages.length === 0}
       onClick={handleDownload}
       size="icon"
       type="button"

@@ -250,7 +250,10 @@ describe("SidebarMenuButton", () => {
   it("rows use a natural height, so a long label cannot be clipped", () => {
     render(shell());
     const row = screen.getByRole("button", { name: "Wishlist" });
-    expect(row.className).toContain("h-auto");
+    // An optical row: padding + one line, a floor (min-block-size), never a
+    // fixed height, and no hand-set h-*/py-* fighting the optical box.
+    expect(row.className).toMatch(/(^|\s)optical(\s|$)/);
+    expect(row.className).not.toMatch(/(^|\s)(h-\d|py-)/);
   });
 });
 

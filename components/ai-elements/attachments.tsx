@@ -8,9 +8,11 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { Icon, type IconSize } from "@/components/ui/icon";
+import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 import type { FileUIPart, SourceDocumentUIPart } from "ai";
 import {
+  CircleAlertIcon,
   FileTextIcon,
   GlobeIcon,
   ImageIcon,
@@ -115,6 +117,8 @@ interface AttachmentContextValue {
   mediaCategory: AttachmentMediaCategory;
   onRemove?: () => void;
   variant: AttachmentVariant;
+  loading: boolean;
+  invalid: boolean;
 }
 
 const AttachmentContext = createContext<AttachmentContextValue | null>(null);
@@ -162,11 +166,21 @@ export const Attachments = ({
 export type AttachmentProps = HTMLAttributes<HTMLDivElement> & {
   data: AttachmentData;
   onRemove?: () => void;
+  /** Still uploading or processing: the preview shows a spinner and the item is `aria-busy`. */
+  loading?: boolean;
+  /** The upload failed or the file was rejected: the item is tinted and marked `aria-invalid`. */
+  invalid?: boolean;
 };
 
+// Spacing is optical (styles/utilities.css). The inline chip is a 32px control
+// on the 14/20 nav role whose preview and remove control are its icons (20px
+// boxes, `glyph-lg`), so both ends sit as far from the edge as from the top.
+// The list row is a card row whose thumbnail is concentric with its corners.
 export const Attachment = ({
   data,
   onRemove,
+  loading = false,
+  invalid = false,
   className,
   children,
   ...props
@@ -175,29 +189,35 @@ export const Attachment = ({
   const mediaCategory = getMediaCategory(data);
 
   const contextValue = useMemo<AttachmentContextValue>(
-    () => ({ data, mediaCategory, onRemove, variant }),
-    [data, mediaCategory, onRemove, variant]
+    () => ({ data, invalid, loading, mediaCategory, onRemove, variant }),
+    [data, invalid, loading, mediaCategory, onRemove, variant]
   );
 
   return (
     <AttachmentContext.Provider value={contextValue}>
       <div
+        aria-busy={loading || undefined}
+        aria-invalid={invalid || undefined}
         className={cn(
           "group relative",
-          variant === "grid" && "size-24 overflow-hidden rounded-xl",
+          variant === "grid" &&
+            "size-24 overflow-hidden rounded-xl aria-invalid:ring-[1.5px] aria-invalid:ring-destructive",
           variant === "inline" && [
-            "flex h-8 cursor-pointer select-none items-center gap-1.5",
+            "optical optical-sm glyph-lg flex cursor-pointer select-none items-center",
             // Vendored change: a filled chip, so it reads as a thing in the message box rather than an outline drawn on the box's own surface.
-            "rounded-md bg-muted px-1.5 text-foreground",
+            "rounded-md bg-muted text-foreground",
             "type-nav transition-colors duration-fast ease-enter",
-            "hover:bg-accent",
+            "hover:bg-accent aria-invalid:bg-destructive/8 aria-invalid:text-destructive-ink",
           ],
           variant === "list" && [
-            "flex w-full items-center gap-3 rounded-2xl bg-background px-4 py-3.5 shadow-sm",
+            "optical optical-lg flex w-full items-center rounded-2xl bg-background type-nav shadow-sm",
             "transition-transform duration-fast ease-enter hover:-translate-y-0.5",
+            "aria-invalid:bg-destructive/8",
           ],
           className
         )}
+        data-slot="attachment"
+        data-variant={variant}
         {...props}
       >
         {children}
@@ -215,7 +235,8 @@ export const AttachmentPreview = ({
   className,
   ...props
 }: AttachmentPreviewProps) => {
-  const { data, mediaCategory, variant } = useAttachmentContext();
+  const { data, invalid, loading, mediaCategory, variant } =
+    useAttachmentContext();
 
   const iconSize: IconSize = variant === "inline" ? "xs" : "md";
 
@@ -224,6 +245,14 @@ export const AttachmentPreview = ({
   );
 
   const renderContent = () => {
+    if (loading) {
+      return <Spinner aria-label="Uploading" />;
+    }
+
+    if (invalid) {
+      return <Icon icon={CircleAlertIcon} label="Upload failed" size={iconSize} tone="error" />;
+    }
+
     if (mediaCategory === "image" && data.type === "file" && data.url) {
       return renderAttachmentImage(data.url, data.filename, variant === "grid");
     }
@@ -232,8 +261,7 @@ export const AttachmentPreview = ({
       return <video className="size-full object-cover" muted src={data.url} />;
     }
 
-    const Icon = mediaCategoryIcons[mediaCategory];
-    return fallbackIcon ?? renderIcon(Icon);
+    return fallbackIcon ?? renderIcon(mediaCategoryIcons[mediaCategory]);
   };
 
   return (
@@ -241,10 +269,14 @@ export const AttachmentPreview = ({
       className={cn(
         "flex shrink-0 items-center justify-center overflow-hidden",
         variant === "grid" && "size-full bg-muted",
-        variant === "inline" && "size-5 rounded-sm bg-background",
-        variant === "list" && "size-10 rounded-lg bg-muted",
+        // Inline, the preview is the chip's icon, sized by the chip's `glyph-lg`.
+        variant === "inline" && "rounded-sm bg-background",
+        // Concentric inside the list card: its corners less the padding.
+        variant === "list" && "size-10 rounded-md bg-muted",
         className
       )}
+      data-optical-icon={variant === "inline" ? "" : undefined}
+      data-slot="attachment-preview"
       {...props}
     >
       {renderContent()}
@@ -284,10 +316,23 @@ export type AttachmentRemoveProps = ComponentProps<typeof Button> & {
   label?: string;
 };
 
+// Inline, the remove control is the chip's trailing icon: a 20px glyph box
+// placed by the chip's optical rule (reel 02: the same space on every side as
+// the preview opposite it), its hit area stretched to 40px by a pseudo-element.
+// It is the `link` Button, the one variant with no optical box of its own, so
+// the chip's rule sizes it; only its colour and the hit area are set here.
+const inlineRemoveClass =
+  "cursor-pointer overflow-visible rounded-sm text-muted-foreground no-underline transition-colors duration-fast ease-enter after:absolute after:-inset-2.5 hover:bg-accent hover:text-foreground";
+
 export const AttachmentRemove = ({
   label = "Remove",
   className,
   children,
+  size,
+  variant: buttonVariant,
+  emphasis,
+  asChild,
+  loading,
   ...props
 }: AttachmentRemoveProps) => {
   const { data, onRemove, variant } = useAttachmentContext();
@@ -300,11 +345,13 @@ export const AttachmentRemove = ({
     return null;
   }
 
-  // Vendored change: dropped `rounded-full`/`rounded` — Button already ships `rounded-full`.
-  const isList = variant === "list";
-  const iconSize: IconSize = isList ? "md" : "xs";
+  const glyph = children ?? (
+    <Icon icon={XIcon} size={variant === "list" ? "md" : "sm"} />
+  );
 
-  // Vendored change: removing asks first, through AlertDialogConfirm.
+  // Vendored change: removing asks first, through AlertDialogConfirm, and the
+  // control is always visible: a destructive action is never hidden behind
+  // hover (upstream faded it in on hover only).
   return (
     <AlertDialogConfirm
       action="Remove"
@@ -312,43 +359,39 @@ export const AttachmentRemove = ({
       onConfirm={onRemove}
       title="Remove this attachment?"
     >
-      <Button
-        aria-label={label}
-        className={cn(
-          variant === "grid" && [
-            "absolute top-0 right-0 p-0 hover:bg-transparent",
-            "opacity-0 transition-opacity duration-fast ease-enter group-hover:opacity-100 focus-visible:opacity-100",
-          ],
-          variant === "inline" && [
-            "-m-2.5 p-0 hover:bg-transparent",
-            "opacity-0 transition-opacity duration-fast ease-enter group-hover:opacity-100 focus-visible:opacity-100",
-          ],
-          isList && "shrink-0",
-          className
-        )}
-        onClick={handleClick}
-        size="icon"
-        type="button"
-        variant="ghost"
-        {...props}
-      >
-        {children ??
-          (isList ? (
-            <Icon icon={XIcon} size={iconSize} tone="inherit" />
-          ) : (
-            <span
-              className={cn(
-                "grid place-items-center rounded-full group-hover/button:bg-accent",
-                variant === "grid"
-                  ? "size-6 bg-background shadow-sm"
-                  : "size-5"
-              )}
-            >
-              <Icon icon={XIcon} size={iconSize} tone="inherit" />
-            </span>
-          ))}
-        <span className="sr-only">{label}</span>
-      </Button>
+      {variant === "inline" ? (
+        <Button
+          aria-label={label}
+          className={cn(inlineRemoveClass, className)}
+          data-optical-icon=""
+          data-slot="attachment-remove"
+          onClick={handleClick}
+          type="button"
+          variant="link"
+          {...props}
+        >
+          {glyph}
+        </Button>
+      ) : (
+        <Button
+          aria-label={label}
+          asChild={asChild}
+          className={cn(
+            variant === "grid" && "absolute top-1 right-1 shadow-sm",
+            className
+          )}
+          data-slot="attachment-remove"
+          emphasis={emphasis}
+          loading={loading}
+          onClick={handleClick}
+          size={size ?? (variant === "grid" ? "icon-xs" : "icon-sm")}
+          type="button"
+          variant={buttonVariant ?? (variant === "grid" ? "secondary" : "ghost")}
+          {...props}
+        >
+          {glyph}
+        </Button>
+      )}
     </AlertDialogConfirm>
   );
 };
@@ -399,6 +442,7 @@ export const AttachmentEmpty = ({
       "flex items-center justify-center p-4 type-small text-muted-foreground",
       className
     )}
+    data-slot="attachment-empty"
     {...props}
   >
     {children ?? "No attachments"}

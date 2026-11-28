@@ -60,7 +60,7 @@ function Identity({
 }) {
   return (
     <>
-      <Avatar className="size-8 shrink-0">
+      <Avatar>
         {user.avatar && <AvatarImage src={user.avatar} alt="" />}
         <AvatarFallback>
           {initials(user.name)}
@@ -101,7 +101,7 @@ export function UserMenu({
           <DropdownMenuTrigger asChild>
             <SidebarMenuButton size="lg" tooltip={user.name}>
               <Identity user={user} collapsible />
-          <Icon icon={ChevronsUpDown} className="ml-auto group-data-[collapsible=icon]:hidden" />
+              <Icon icon={ChevronsUpDown} className="ms-auto group-data-[collapsible=icon]:hidden" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
 

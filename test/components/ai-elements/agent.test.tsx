@@ -76,7 +76,10 @@ describe("Agent", () => {
   it("the tool accordion expands to show its JSON schema, and the output schema renders", async () => {
     render(<Example />);
     const trigger = screen.getByRole("button", { name: /Search the web/ });
-    expect(trigger.className).toContain("min-h-(--size-target-min)");
+    // The accordion owns its row (48 tall): no height or padding override,
+    // only the radius concentric with the 10px item.
+    expect(trigger.className).not.toContain("min-h-(--size-target-min)");
+    expect(trigger).toHaveClass("rounded-lg");
     await userEvent.setup({ pointerEventsCheck: 0 }).click(trigger);
     expect(await screen.findByText(/"properties"/)).toBeInTheDocument();
     expect(document.querySelector('pre[data-language="json"]')).not.toBeNull();

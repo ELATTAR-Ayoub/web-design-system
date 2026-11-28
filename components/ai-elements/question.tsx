@@ -9,9 +9,12 @@ import type {
   ReactNode,
 } from "react";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { CircleAlertIcon } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -34,6 +37,7 @@ type SelectionMode = "multiple" | "single";
 
 interface QuestionContextValue {
   disabled: boolean;
+  submitting: boolean;
   selectedValues: readonly string[];
   selectionMode: SelectionMode;
   setText: (text: string) => void;
@@ -100,6 +104,8 @@ export const Question = ({
   ...props
 }: QuestionProps) => {
   const [internalValue, setInternalValue] = useState(defaultValue);
+  const [submitting, setSubmitting] = useState(false);
+  const [failed, setFailed] = useState(false);
   const value = controlledValue ?? internalValue;
 
   const setValue = useCallback(
@@ -134,19 +140,20 @@ export const Question = ({
   const contextValue = useMemo(
     () => ({
       disabled,
+      submitting,
       selectedValues: value.selectedValues,
       selectionMode,
       setText,
       text: value.text,
       toggleValue,
     }),
-    [disabled, selectionMode, setText, toggleValue, value]
+    [disabled, selectionMode, setText, submitting, toggleValue, value]
   );
 
   const handleSubmit = useCallback(
     async (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
-      if (disabled) {
+      if (disabled || submitting) {
         return;
       }
 
@@ -155,28 +162,42 @@ export const Question = ({
         return;
       }
 
-      await onSubmit?.(
-        {
-          selectedValues: value.selectedValues,
-          text: text.length > 0 ? text : undefined,
-        },
-        event
-      );
+      // Vendored change: an async `onSubmit` shows on the submit button while it runs, and a rejection shows an error instead of vanishing.
+      setFailed(false);
+      setSubmitting(true);
+      try {
+        await onSubmit?.(
+          {
+            selectedValues: value.selectedValues,
+            text: text.length > 0 ? text : undefined,
+          },
+          event
+        );
+      } catch {
+        setFailed(true);
+      } finally {
+        setSubmitting(false);
+      }
     },
-    [disabled, onSubmit, value]
+    [disabled, onSubmit, submitting, value]
   );
 
   return (
     <QuestionContext.Provider value={contextValue}>
       <form
-        className={cn(
-          "space-y-4 rounded-2xl bg-muted p-5",
-          className
-        )}
+        aria-busy={submitting || undefined}
+        className={cn("space-y-4 rounded-2xl bg-muted p-5", className)}
         onSubmit={handleSubmit}
         {...props}
       >
         {children}
+        {failed && (
+          <Alert variant="destructive">
+            <Icon icon={CircleAlertIcon} />
+            <AlertTitle>Your answer was not sent</AlertTitle>
+            <AlertDescription>Nothing was lost. Submit again to retry.</AlertDescription>
+          </Alert>
+        )}
       </form>
     </QuestionContext.Provider>
   );
@@ -247,8 +268,9 @@ export const QuestionOption = ({
   return (
     <Button
       aria-checked={isSelected}
-      // Vendored change: an unchosen option is a filled tile on the question's muted surface, not an outline.
-      className={cn("h-auto whitespace-normal", !variant && !isSelected && "bg-background hover:bg-accent", className)}
+      // Vendored change: an unchosen option is a filled pill on the question's muted surface, not an outline; the chosen one is the primary pill.
+      className={cn(!variant && !isSelected && "bg-background hover:bg-accent", className)}
+      data-state={isSelected ? "on" : "off"}
       disabled={question.disabled || disabled}
       onClick={handleClick}
       role={role}
@@ -311,6 +333,7 @@ export type QuestionSubmitProps = ComponentProps<typeof Button> & {
 export const QuestionSubmit = ({
   children = "Submit",
   disabled,
+  loading,
   ...props
 }: QuestionSubmitProps) => {
   const question = useQuestion();
@@ -320,6 +343,7 @@ export const QuestionSubmit = ({
   return (
     <Button
       disabled={question.disabled || disabled || !hasResponse}
+      loading={loading ?? question.submitting}
       type="submit"
       {...props}
     >

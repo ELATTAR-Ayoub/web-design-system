@@ -2,7 +2,6 @@ import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { Code, Meta, Note, StateCell, StateGrid } from "@/components/ds/kit";
 
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Stat, StatDeltaMark } from "@/components/ui/stat";
@@ -249,10 +248,9 @@ export function RevenueCard() {
         "A Stat is not a control and carries no hover, focus or pressed state of its own — applying one would promise an affordance that is not there. When a figure navigates, the wrapper is the control: it takes the surface change on hover, the global focus ring, and press for the press. The container is still a real Card, so the composition this teaches — a Stat inside a Card — is not repainted by hand.",
       label: "Stat inside a navigating wrapper",
       render: (
-        <Button
-          type="button"
-          variant="ghost"
-          className="group h-auto overflow-visible rounded-xl p-0 text-left hover:bg-transparent active:bg-transparent"
+        <a
+          href="#when-a-stat-navigates"
+          className="group press block rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <Card className="group-hover:bg-accent transition-colors duration-fast ease-enter">
             <CardContent>
@@ -264,19 +262,18 @@ export function RevenueCard() {
               />
             </CardContent>
           </Card>
-        </Button>
+        </a>
       ),
-      source: `<Button
-  type="button"
-  variant="ghost"
-  className="group h-auto overflow-visible rounded-xl p-0 text-left hover:bg-transparent active:bg-transparent"
+      source: `<a
+  href="/revenue"
+  className="group press block rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 >
   <Card className="group-hover:bg-accent transition-colors duration-fast ease-enter">
     <CardContent>
       <Stat label="Revenue" value="$12,480" delta={{ value: "8.2%", direction: "up" }} hint="vs last month" />
     </CardContent>
   </Card>
-</Button>`,
+</a>`,
     },
     {
       kind: "disclosure",

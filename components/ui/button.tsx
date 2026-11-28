@@ -13,16 +13,18 @@ import { Spinner } from "@/components/ui/spinner"
 // label, a label with an icon on either side, and an icon alone all have equal
 // visible space on every side. An icon-only size is the same class as its
 // text size: with nothing but a glyph inside, the box comes out square.
+// The filled primary pill: `default` and its retired alias `premium`.
+const primaryPill =
+  "optical optical-pill bg-action text-action-foreground hover:-translate-y-px hover:brightness-[.92] aria-expanded:brightness-[.92]"
+
 const buttonStyles = cva(
   "group/button relative isolate inline-flex min-w-0 max-w-full shrink-0 items-center justify-center overflow-hidden border-0 whitespace-nowrap outline-none select-none press focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive [&_svg]:pointer-events-none",
   {
     variants: {
       variant: {
-        default:
-          "optical optical-pill bg-action text-action-foreground hover:-translate-y-px hover:brightness-[.92] aria-expanded:brightness-[.92]",
+        default: primaryPill,
         // No look of its own any more: `premium` is the primary pill.
-        premium:
-          "optical optical-pill bg-action text-action-foreground hover:-translate-y-px hover:brightness-[.92] aria-expanded:brightness-[.92]",
+        premium: primaryPill,
         secondary:
           "optical optical-pill bg-muted text-foreground hover:bg-accent aria-expanded:bg-accent",
         // The quiet `.btn`: 8px corners and the one hairline a control may own.
@@ -132,7 +134,7 @@ function Button({
     </>
   )
 
-  const button = (
+  return (
     <Comp
       data-slot="button"
       data-variant={variant}
@@ -146,8 +148,6 @@ function Button({
       {content}
     </Comp>
   )
-
-  return button
 }
 
 export { Button, ButtonLabel, buttonVariants }

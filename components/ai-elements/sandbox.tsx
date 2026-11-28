@@ -45,24 +45,22 @@ export const SandboxHeader = ({
   ...props
 }: SandboxHeaderProps) => (
   <CollapsibleTrigger
+    aria-busy={state === "input-streaming" || state === "input-available" || undefined}
     className={cn(
       // Vendored change: a sandbox is an ink surface in both themes, so its status pill sits on the ink surface like a badge on a figure.
-      "flex min-h-(--size-target-min) w-full items-center justify-between gap-4 px-5 py-3.5 [&_[data-slot=badge]]:bg-ink-surface [&_[data-slot=badge]]:text-ink-muted",
+      // The shared disclosure row on ink; the ring is inset because the card clips.
+      "group/disclosure optical optical-xl flex w-full items-center rounded-xl text-start text-ink-foreground transition-colors duration-fast ease-enter outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40 data-[state=open]:rounded-b-none [&_[data-slot=badge]]:bg-ink-surface [&_[data-slot=badge]]:text-ink-muted",
       className
     )}
     {...props}
   >
-    <div className="flex items-center gap-2">
-      <Icon className="text-ink-muted" icon={Code} size="md" tone="inherit" />
-      <span className="type-nav text-ink-foreground">{title}</span>
-      {getStatusBadge(state)}
-    </div>
-    {/* Vendored change: raw lucide chevron replaced with `<Icon>`, and the bare `transition-transform` (no duration/easing) was silently instant. */}
+    <Icon className="text-ink-muted" icon={Code} tone="inherit" />
+    <span className="type-nav min-w-0 truncate">{title}</span>
+    <span className="flex min-w-0 flex-1">{getStatusBadge(state)}</span>
     <Icon
       icon={ChevronDownIcon}
-      size="md"
       tone="inherit"
-      className="text-ink-muted transition-transform duration-normal ease-enter group-data-[state=open]:rotate-180"
+      className="text-ink-muted transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
     />
   </CollapsibleTrigger>
 );
@@ -91,7 +89,7 @@ export const SandboxTabsBar = ({
 }: SandboxTabsBarProps) => (
   <div
     className={cn(
-      "flex w-full items-center px-3",
+      "optical-inline optical-md flex w-full items-center",
       className
     )}
     {...props}
@@ -106,7 +104,7 @@ export const SandboxTabsList = ({
   ...props
 }: SandboxTabsListProps) => (
   <TabsList
-    className={cn("h-auto w-full justify-start gap-0 p-0", className)}
+    className={cn("w-full justify-start", className)}
     variant="line"
     {...props}
   />
@@ -120,7 +118,7 @@ export const SandboxTabsTrigger = ({
 }: SandboxTabsTriggerProps) => (
   <TabsTrigger
     className={cn(
-      "h-auto min-h-(--size-target-min) flex-none rounded-none px-2 py-2 text-ink-muted hover:text-ink-foreground data-active:text-ink-foreground",
+      "flex-none text-ink-muted hover:text-ink-foreground not-data-active:hover:bg-ink-surface data-active:text-ink-foreground",
       className
     )}
     {...props}

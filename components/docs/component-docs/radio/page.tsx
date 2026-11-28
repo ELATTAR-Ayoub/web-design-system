@@ -1,5 +1,6 @@
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
@@ -236,6 +237,17 @@ export function PlanChoice() {
                 <RadioGroup>
                   <RadioGroupItem value="a" aria-invalid aria-label="Error" />
                 </RadioGroup>
+              </StateCell>
+              <StateCell label="loading options" note="Options fetched (e.g. shipping rates) · aria-busy">
+                <div aria-busy="true" className="flex flex-col gap-3 type-small">
+                  <span role="status" className="sr-only">Loading options</span>
+                  {["w-24", "w-32"].map((w) => (
+                    <span key={w} className="flex items-center gap-2">
+                      <Skeleton className="size-5 rounded-full" />
+                      <Skeleton className={`h-(--lh) ${w}`} />
+                    </span>
+                  ))}
+                </div>
               </StateCell>
             </StateGrid>
           ),

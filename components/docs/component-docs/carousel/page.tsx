@@ -1,5 +1,9 @@
+import { CircleAlert, PackageOpen } from "lucide-react";
+
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Carousel,
   CarouselContent,
@@ -7,6 +11,16 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import { Icon } from "@/components/ui/icon";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
@@ -141,6 +155,120 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
   <CarouselPrevious />
   <CarouselNext />
 </Carousel>`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "A carousel of fetched items has three states before it has slides. Loading keeps the track: the same items at the same basis, each a Skeleton of the loaded card's own blocks, so nothing reflows when the data lands. Empty and error replace the track, because arrows over nothing are a control that cannot act — and both say what to do next.",
+      label: "Featured packs: loading · empty · error",
+      render: (
+        <div className="grid gap-4">
+          <Panel label="loading" note="Skeleton slides at the loaded footprint">
+            <Carousel opts={{ align: "start" }} className="w-full" aria-busy="true">
+              <CarouselContent>
+                {PACKS.slice(0, 3).map(([name, price]) => (
+                  <CarouselItem key={name} className="basis-1/2 lg:basis-1/3">
+                    <div className="rounded-lg bg-muted p-4">
+                      <AspectRatio ratio={3 / 4} className="mb-4">
+                        <Skeleton className="size-full bg-background" />
+                      </AspectRatio>
+                      <Skeleton className="type-small w-fit bg-background">
+                        <span className="invisible">Eclipse series</span>
+                      </Skeleton>
+                      <Skeleton className="type-h4 mt-1.5 w-fit bg-background">
+                        <span className="invisible">{name}</span>
+                      </Skeleton>
+                      <div className="mt-3 flex items-center justify-between">
+                        <Skeleton as="span" className="type-number-md bg-background">
+                          <span className="invisible">{price}</span>
+                        </Skeleton>
+                        <Skeleton as="span" className="rounded-full bg-background">
+                          <Badge variant="secondary" className="invisible">
+                            6 Cards
+                          </Badge>
+                        </Skeleton>
+                      </div>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
+            <span className="sr-only">Loading featured packs</span>
+          </Panel>
+          <Panel label="empty" note="No track, no arrows — a way forward">
+            <Empty>
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <Icon icon={PackageOpen} size="xl" tone="action" />
+                </EmptyMedia>
+                <EmptyTitle>No featured packs right now</EmptyTitle>
+                <EmptyDescription>
+                  The next drop is featured here the moment it goes live.
+                </EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <Button variant="outline">Browse all packs</Button>
+              </EmptyContent>
+            </Empty>
+          </Panel>
+          <Panel label="error" note="What failed, then the retry">
+            <Alert variant="destructive">
+              <Icon icon={CircleAlert} size="md" tone="inherit" />
+              <AlertTitle>Couldn&rsquo;t load featured packs</AlertTitle>
+              <AlertDescription>Check your connection and try again.</AlertDescription>
+              <AlertAction>
+                <Button variant="secondary" size="sm">
+                  Try again
+                </Button>
+              </AlertAction>
+            </Alert>
+          </Panel>
+        </div>
+      ),
+      source: `// loading — the track stays; each slide is the card's blocks as Skeletons
+<Carousel opts={{ align: "start" }} aria-busy="true">
+  <CarouselContent>
+    {placeholders.map((key) => (
+      <CarouselItem key={key} className="basis-1/2 lg:basis-1/3">
+        <div className="rounded-lg bg-muted p-4">
+          <AspectRatio ratio={3 / 4} className="mb-4">
+            <Skeleton className="size-full bg-background" />
+          </AspectRatio>
+          <Skeleton className="type-h4 mt-1.5 w-fit bg-background">
+            <span className="invisible">Eclipse Vault</span>
+          </Skeleton>
+        </div>
+      </CarouselItem>
+    ))}
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+
+// empty — no track and no arrows; say what happens next
+<Empty>
+  <EmptyHeader>
+    <EmptyTitle>No featured packs right now</EmptyTitle>
+    <EmptyDescription>The next drop is featured here the moment it goes live.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button variant="outline">Browse all packs</Button>
+  </EmptyContent>
+</Empty>
+
+// error
+<Alert variant="destructive">
+  <Icon icon={CircleAlert} size="md" tone="inherit" />
+  <AlertTitle>Couldn't load featured packs</AlertTitle>
+  <AlertDescription>Check your connection and try again.</AlertDescription>
+  <AlertAction>
+    <Button variant="secondary" size="sm" onClick={retry}>Try again</Button>
+  </AlertAction>
+</Alert>`,
     },
     {
       kind: "disclosure",

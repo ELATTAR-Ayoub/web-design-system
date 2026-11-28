@@ -54,7 +54,9 @@ export function WorkspaceHeader({
   return (
     <header
       data-slot="workspace-header"
-      className={cn("flex items-center gap-3 px-4 py-3", className)}
+      // A header band on the optical rhythm: one size sets the block padding,
+      // the side inset and the gap between avatar, name and controls.
+      className={cn("optical optical-lg type-small flex items-center", className)}
     >
       {leading}
 
@@ -63,8 +65,8 @@ export function WorkspaceHeader({
       </div>
 
       <div className="min-w-0 flex-1">
-        <p className="type-small truncate text-foreground">{name}</p>
-        {title ? <p className="type-small truncate text-muted-foreground">{title}</p> : null}
+        <p className="truncate text-foreground">{name}</p>
+        {title ? <p className="truncate text-muted-foreground">{title}</p> : null}
       </div>
 
       {presence.mounted ? (
@@ -82,8 +84,8 @@ export function WorkspaceHeader({
                   <Button
                     type="button"
                     variant="ghost"
-                    size="icon-sm"
-                    className="min-h-(--size-target-min) min-w-(--size-target-min)"
+                    // icon-lg is the 44px touch floor, square by construction.
+                    size="icon-lg"
                     aria-label="Open workspace settings"
                   >
                     <Icon icon={SettingsIcon} size="sm" tone="inherit" aria-hidden />

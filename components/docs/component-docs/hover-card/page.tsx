@@ -7,7 +7,8 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
-import { Code, Meta, Note, Row } from "@/components/ds/kit";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Code, Meta, Note, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -28,7 +29,7 @@ export const spec: ComponentDocSpec = {
             <span className="text-foreground">Legendary pull</span> ·{" "}
           <HoverCard defaultOpen>
             <HoverCardTrigger asChild>
-              <Button variant="link" className="px-0">Voidwing Ascendant</Button>
+              <Button variant="link">Voidwing Ascendant</Button>
             </HoverCardTrigger>
             <HoverCardContent className="w-72">
               <div className="mb-3 h-32 rounded-lg bg-muted" />
@@ -94,6 +95,76 @@ export function CardPreview() {
     </HoverCard>
   );
 }`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "A preview that fetches the card it describes has two more states than the loaded one. Loading draws a Skeleton of the exact footprint — same image block, same line boxes — so the panel does not jump when the data lands. Failure says so in the panel, and the next step is the gesture itself, because a hover card never holds a button. Hover each.",
+      label: "Card preview: loading · error",
+      render: (
+        <StateGrid cols={2}>
+          <StateCell label="loading" note="Skeleton at the loaded footprint">
+            <HoverCard>
+              <HoverCardTrigger asChild>
+                <Button variant="link">Voidwing Ascendant</Button>
+              </HoverCardTrigger>
+              <HoverCardContent className="w-72" aria-busy="true">
+                <Skeleton className="mb-3 h-32" />
+                <Skeleton className="type-h4 w-fit">
+                  <span className="invisible">Voidwing Ascendant</span>
+                </Skeleton>
+                <Skeleton className="type-small mt-1 w-fit">
+                  <span className="invisible">Eclipse Vault · #044 of 250</span>
+                </Skeleton>
+                <div className="mt-3 flex items-baseline justify-between pt-3">
+                  <Skeleton as="span" className="type-small">
+                    <span className="invisible">Legendary</span>
+                  </Skeleton>
+                  <Skeleton as="span" className="type-number-md">
+                    <span className="invisible">$1,240.00</span>
+                  </Skeleton>
+                </div>
+                <span className="sr-only">Loading the preview</span>
+              </HoverCardContent>
+            </HoverCard>
+          </StateCell>
+          <StateCell label="error" note="No button: hovering again is the retry">
+            <HoverCard>
+              <HoverCardTrigger asChild>
+                <Button variant="link">Voidwing Ascendant</Button>
+              </HoverCardTrigger>
+              <HoverCardContent className="w-72">
+                <p className="type-small text-foreground">Couldn&rsquo;t load the preview.</p>
+                <p className="type-small mt-1 text-muted-foreground">
+                  Move away and hover again, or open the card to see it in full.
+                </p>
+              </HoverCardContent>
+            </HoverCard>
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `// loading — every block of the loaded panel, as a Skeleton of the same box.
+// The invisible text gives each bar the real line height, so nothing jumps.
+<HoverCardContent className="w-72" aria-busy="true">
+  <Skeleton className="mb-3 h-32" />
+  <Skeleton className="type-h4 w-fit">
+    <span className="invisible">Voidwing Ascendant</span>
+  </Skeleton>
+  <Skeleton className="type-small mt-1 w-fit">
+    <span className="invisible">Eclipse Vault · #044 of 250</span>
+  </Skeleton>
+  <span className="sr-only">Loading the preview</span>
+</HoverCardContent>
+
+// error — say what failed and what to do; no action inside a hover card
+<HoverCardContent className="w-72">
+  <p className="type-small text-foreground">Couldn't load the preview.</p>
+  <p className="type-small mt-1 text-muted-foreground">
+    Move away and hover again, or open the card to see it in full.
+  </p>
+</HoverCardContent>`,
     },
     {
       kind: "disclosure",

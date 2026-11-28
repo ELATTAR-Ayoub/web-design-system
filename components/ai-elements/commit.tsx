@@ -11,6 +11,8 @@ import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import {
   CheckIcon,
+  ChevronDownIcon,
+  CircleAlertIcon,
   CopyIcon,
   FileIcon,
   GitCommitIcon,
@@ -18,7 +20,7 @@ import {
   PlusIcon,
 } from "lucide-react";
 import type { ComponentProps, HTMLAttributes } from "react";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Children, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 export type CommitProps = ComponentProps<typeof Collapsible>;
 
@@ -33,16 +35,19 @@ export const Commit = ({ className, children, ...props }: CommitProps) => (
 
 export type CommitHeaderProps = ComponentProps<typeof CollapsibleTrigger>;
 
+// The disclosure row of the card: avatar, message and metadata, actions, and
+// a trailing chevron that says it opens. One optical box spaces all of it;
+// flush to the 18px card, it takes the same 18px corners.
 export const CommitHeader = ({
   className,
   children,
   ...props
 }: CommitHeaderProps) => (
   <CollapsibleTrigger asChild {...props}>
-        {/* Vendored change: the header holds its own buttons (copy), so it cannot be a <button>; upstream left a bare div that the keyboard could not reach. */}
+    {/* Vendored change: the header holds its own buttons (copy), so it cannot be a <button>; upstream left a bare div that the keyboard could not reach. */}
     <div
       className={cn(
-        "group flex min-h-(--size-target-min) cursor-pointer items-center justify-between gap-4 rounded-2xl px-4.5 py-3.5 text-left outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "group/disclosure optical optical-lg flex w-full cursor-pointer items-center rounded-2xl text-start outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
       onKeyDown={(event) => {
@@ -56,6 +61,11 @@ export const CommitHeader = ({
       tabIndex={0}
     >
       {children}
+      <Icon
+        className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
+        icon={ChevronDownIcon}
+        tone="muted"
+      />
     </div>
   </CollapsibleTrigger>
 );
@@ -67,13 +77,8 @@ export const CommitHash = ({
   children,
   ...props
 }: CommitHashProps) => (
-  <span className={cn("type-identifier", className)} {...props}>
-    <Icon
-      className="mr-1 inline-block"
-      icon={GitCommitIcon}
-      size="xs"
-      tone="muted"
-    />
+  <span className={cn("type-identifier inline-flex items-center gap-1", className)} {...props}>
+    <Icon icon={GitCommitIcon} size="xs" tone="muted" />
     {children}
   </span>
 );
@@ -99,7 +104,7 @@ export const CommitMetadata = ({
 }: CommitMetadataProps) => (
   <div
     className={cn(
-      "type-small flex items-center gap-2 text-muted-foreground",
+      "type-small flex flex-wrap items-center gap-2 text-muted-foreground",
       className
     )}
     {...props}
@@ -127,7 +132,7 @@ export const CommitInfo = ({
   children,
   ...props
 }: CommitInfoProps) => (
-  <div className={cn("flex flex-1 flex-col", className)} {...props}>
+  <div className={cn("flex min-w-0 flex-1 flex-col", className)} {...props}>
     {children}
   </div>
 );
@@ -153,8 +158,9 @@ export const CommitAuthorAvatar = ({
   className,
   ...props
 }: CommitAuthorAvatarProps) => (
-  <Avatar className={cn("size-8", className)} {...props}>
-    <AvatarFallback className="type-small">{initials}</AvatarFallback>
+  <Avatar className={className} {...props}>
+    {/* On the muted card the fallback disc is the page colour, not muted on muted. */}
+    <AvatarFallback className="bg-background type-small">{initials}</AvatarFallback>
   </Avatar>
 );
 
@@ -220,6 +226,14 @@ export const CommitActions = ({
   </div>
 );
 
+const COPY_GLYPH = { copied: CheckIcon, error: CircleAlertIcon, idle: CopyIcon } as const;
+const COPY_LABEL = {
+  copied: "Commit hash copied",
+  error: "Copy failed. Try again",
+  idle: "Copy commit hash",
+} as const;
+const COPY_TONE = { copied: "success", error: "error", idle: "inherit" } as const;
+
 export type CommitCopyButtonProps = ComponentProps<typeof Button> & {
   hash: string;
   onCopy?: () => void;
@@ -236,29 +250,38 @@ export const CommitCopyButton = ({
   className,
   ...props
 }: CommitCopyButtonProps) => {
-  const [isCopied, setIsCopied] = useState(false);
+  const [state, setState] = useState<"idle" | "copied" | "error">("idle");
   const timeoutRef = useRef<number>(0);
+
+  // Vendored change: a failed copy shows on the button (alert glyph, "try
+  // again" name) as well as through `onError`, then returns to idle.
+  const settle = useCallback(
+    (next: "copied" | "error") => {
+      setState(next);
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = window.setTimeout(() => setState("idle"), timeout);
+    },
+    [timeout]
+  );
 
   const copyToClipboard = useCallback(async () => {
     if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
       onError?.(new Error("Clipboard API not available"));
+      settle("error");
       return;
     }
 
     try {
-      if (!isCopied) {
+      if (state !== "copied") {
         await navigator.clipboard.writeText(hash);
-        setIsCopied(true);
+        settle("copied");
         onCopy?.();
-        timeoutRef.current = window.setTimeout(
-          () => setIsCopied(false),
-          timeout
-        );
       }
     } catch (error) {
       onError?.(error as Error);
+      settle("error");
     }
-  }, [hash, onCopy, onError, timeout, isCopied]);
+  }, [hash, onCopy, onError, settle, state]);
 
   useEffect(
     () => () => {
@@ -267,19 +290,20 @@ export const CommitCopyButton = ({
     []
   );
 
-  const Glyph = isCopied ? CheckIcon : CopyIcon;
+  const Glyph = COPY_GLYPH[state];
 
   return (
     <Button
       // Vendored change: an icon-only button needs a name; a caller's own aria-label (spread after) still wins.
-      aria-label={isCopied ? "Commit hash copied" : "Copy commit hash"}
-      className={cn("shrink-0", className)}
+      aria-label={COPY_LABEL[state]}
+      className={className}
+      data-state={state}
       onClick={copyToClipboard}
       size="icon"
       variant="ghost"
       {...props}
     >
-      {children ?? <Icon icon={Glyph} size="sm" tone="inherit" />}
+      {children ?? <Icon icon={Glyph} size="sm" tone={COPY_TONE[state]} />}
     </Button>
   );
 };
@@ -303,8 +327,15 @@ export const CommitFiles = ({
   children,
   ...props
 }: CommitFilesProps) => (
-  <div className={cn("flex flex-col gap-0.5 rounded-xl bg-background p-2", className)} {...props}>
-    {children}
+  // 8px in from the 18px card: 10px corners; rows 8px in again take 6px.
+  <div className={cn("flex flex-col gap-0.5 rounded-lg bg-background p-2", className)} {...props}>
+    {Children.count(children) === 0 ? (
+      <p className="optical-row optical-sm type-small text-muted-foreground">
+        No file changes in this commit.
+      </p>
+    ) : (
+      children
+    )}
   </div>
 );
 
@@ -317,7 +348,7 @@ export const CommitFile = ({
 }: CommitFileProps) => (
   <div
     className={cn(
-      "type-small flex items-center justify-between gap-2 rounded-md px-2.5 py-1.75 transition-colors duration-fast ease-enter hover:bg-accent",
+      "optical optical-sm flex items-center rounded-sm type-small transition-colors duration-fast ease-enter hover:bg-accent",
       className
     )}
     {...props}
@@ -328,12 +359,14 @@ export const CommitFile = ({
 
 export type CommitFileInfoProps = HTMLAttributes<HTMLDivElement>;
 
+// A grouping for callers only: `contents` hands the status, the glyph and the
+// path straight to the row's optical box, so the glyph is spaced as an icon.
 export const CommitFileInfo = ({
   className,
   children,
   ...props
 }: CommitFileInfoProps) => (
-  <div className={cn("flex min-w-0 items-center gap-2", className)} {...props}>
+  <div className={cn("contents", className)} {...props}>
     {children}
   </div>
 );
@@ -382,7 +415,7 @@ export const CommitFileIcon = ({
 }: CommitFileIconProps) => (
   <Icon
     {...props}
-    className={cn("shrink-0", className)}
+    className={className}
     icon={FileIcon}
     size="sm"
     tone="muted"
@@ -396,7 +429,7 @@ export const CommitFilePath = ({
   children,
   ...props
 }: CommitFilePathProps) => (
-  <span className={cn("type-identifier truncate", className)} {...props}>
+  <span className={cn("type-identifier min-w-0 flex-1 truncate", className)} {...props}>
     {children}
   </span>
 );
@@ -434,10 +467,10 @@ export const CommitFileAdditions = ({
   }
 
   return (
-    <span className={cn("text-success-ink", className)} {...props}>
+    <span className={cn("inline-flex items-center text-success-ink", className)} {...props}>
       {children ?? (
         <>
-          <Icon className="inline-block" icon={PlusIcon} size="xs" tone="success" />
+          <Icon icon={PlusIcon} size="xs" tone="success" />
           {count}
         </>
       )}
@@ -460,10 +493,10 @@ export const CommitFileDeletions = ({
   }
 
   return (
-    <span className={cn("text-destructive-ink", className)} {...props}>
+    <span className={cn("inline-flex items-center text-destructive-ink", className)} {...props}>
       {children ?? (
         <>
-          <Icon className="inline-block" icon={MinusIcon} size="xs" tone="error" />
+          <Icon icon={MinusIcon} size="xs" tone="error" />
           {count}
         </>
       )}

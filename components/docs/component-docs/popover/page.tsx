@@ -1,4 +1,4 @@
-import { Info } from "lucide-react";
+import { Bell, Info, RotateCw } from "lucide-react";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
@@ -13,9 +13,39 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Code, Meta, Row } from "@/components/ds/kit";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Code, Meta, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
+
+const ODDS: [string, string][] = [
+  ["Common", "68.00%"],
+  ["Uncommon", "21.00%"],
+  ["Rare", "8.00%"],
+  ["Epic", "2.58%"],
+  ["Legendary", "0.42%"],
+];
+
+// The odds explainer, frozen in a state: the header never waits, the table does.
+function OddsPopoverState({ children }: { children: React.ReactNode }) {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="outline">
+          <Icon icon={Info} size="sm" tone="inherit" />
+          How odds work
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-80">
+        <PopoverHeader>
+          <PopoverTitle>Per-card odds</PopoverTitle>
+          <PopoverDescription>Every card in a pack is rolled independently.</PopoverDescription>
+        </PopoverHeader>
+        {children}
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 export const spec: ComponentDocSpec = {
   name: "popover",
@@ -160,6 +190,93 @@ export function OddsExplainer() {
       source: `<PopoverContent className="w-56" aria-label="Quick sort options">
   {/* no PopoverTitle — an explicit aria-label names the panel instead */}
 </PopoverContent>`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "A popover that shows fetched data keeps its header (the reader already knows what they asked for) and lets only the data wait. Loading draws the table as Skeleton rows of the same line boxes; a panel with nothing in it says so in words, not with blank space; a failure says what failed and keeps the retry inside the panel. Open each.",
+      label: "Odds · notifications: loading · empty · error",
+      render: (
+        <StateGrid cols={3}>
+          <StateCell label="loading" note="Rows keep their line boxes">
+            <OddsPopoverState>
+              <div aria-busy="true">
+                <dl className="mt-4 space-y-2">
+                  {ODDS.map(([k, v]) => (
+                    <div key={k} className="flex justify-between">
+                      <Skeleton as="span" className="type-small">
+                        <span className="invisible">{k}</span>
+                      </Skeleton>
+                      <Skeleton as="span" className="type-number-sm">
+                        <span className="invisible">{v}</span>
+                      </Skeleton>
+                    </div>
+                  ))}
+                </dl>
+                <span className="sr-only">Loading the odds</span>
+              </div>
+            </OddsPopoverState>
+          </StateCell>
+          <StateCell label="empty" note="Says so, in words">
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="outline">
+                  <Icon icon={Bell} size="sm" tone="inherit" />
+                  Notifications
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-80">
+                <PopoverHeader>
+                  <PopoverTitle>Notifications</PopoverTitle>
+                  <PopoverDescription>
+                    You&rsquo;re all caught up. Price drops and big pulls from cards you
+                    follow land here.
+                  </PopoverDescription>
+                </PopoverHeader>
+              </PopoverContent>
+            </Popover>
+          </StateCell>
+          <StateCell label="error" note="What failed, retry in the panel">
+            <OddsPopoverState>
+              <div className="mt-4 flex flex-col items-start gap-3">
+                <p className="type-small text-foreground">
+                  Couldn&rsquo;t load the odds for Eclipse Vault. Try again.
+                </p>
+                <Button variant="outline" size="sm">
+                  <Icon icon={RotateCw} size="sm" tone="inherit" />
+                  Try again
+                </Button>
+              </div>
+            </OddsPopoverState>
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `// loading — the table as Skeleton rows; invisible text keeps each line box
+<div aria-busy="true">
+  <dl className="mt-4 space-y-2">
+    {ODDS.map(([k, v]) => (
+      <div key={k} className="flex justify-between">
+        <Skeleton as="span" className="type-small"><span className="invisible">{k}</span></Skeleton>
+        <Skeleton as="span" className="type-number-sm"><span className="invisible">{v}</span></Skeleton>
+      </div>
+    ))}
+  </dl>
+  <span className="sr-only">Loading the odds</span>
+</div>
+
+// empty — words, not blank space
+<PopoverDescription>
+  You're all caught up. Price drops and big pulls from cards you follow land here.
+</PopoverDescription>
+
+// error — what failed, and the retry inside the panel
+<p className="type-small text-foreground">Couldn't load the odds for Eclipse Vault. Try again.</p>
+<Button variant="outline" size="sm" onClick={retry}>
+  <Icon icon={RotateCw} size="sm" tone="inherit" />
+  Try again
+</Button>`,
     },
     {
       kind: "disclosure",

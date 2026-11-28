@@ -29,6 +29,7 @@ function Switch({
         "aria-invalid:ring-[1.5px] aria-invalid:ring-destructive",
         "data-[state=unchecked]:bg-chart-track",
         "data-[state=checked]:bg-action",
+        "enabled:hover:brightness-[.92]",
         "data-disabled:cursor-not-allowed data-disabled:opacity-40",
         className
       )}
@@ -42,7 +43,10 @@ function Switch({
           "group-data-[size=default]/switch:size-5 group-data-[size=sm]/switch:size-4",
           "data-[state=unchecked]:translate-x-0",
           "group-data-[size=default]/switch:data-[state=checked]:translate-x-5",
-          "group-data-[size=sm]/switch:data-[state=checked]:translate-x-4"
+          "group-data-[size=sm]/switch:data-[state=checked]:translate-x-4",
+          // Logical travel: the thumb ends at the inline end in RTL too.
+          "rtl:group-data-[size=default]/switch:data-[state=checked]:-translate-x-5",
+          "rtl:group-data-[size=sm]/switch:data-[state=checked]:-translate-x-4"
         )}
       />
     </SwitchPrimitive.Root>

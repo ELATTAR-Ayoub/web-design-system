@@ -7,6 +7,7 @@ import {
   Note,
   PageFootNav,
 } from "@/components/ds/kit";
+import { Badge } from "@/components/ui/badge";
 import { CodeBlock } from "@/components/ds/code-block";
 import { ContrastBadge, NeutralRamp, ThemeSwatch } from "@/components/ds/token-swatch";
 import {
@@ -187,7 +188,8 @@ export default function ColorsPage() {
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="flex flex-col gap-3 rounded-xl bg-muted p-5">
               <p className="type-label text-muted-foreground">A fill with its own label</p>
-              <span className="type-cta inline-flex h-10 w-fit items-center rounded-full bg-action px-4.5 text-action-foreground">
+              {/* An optical pill (styles/utilities.css), the primary button's box. */}
+              <span className="optical optical-lg optical-pill type-cta inline-flex w-fit items-center bg-action text-action-foreground">
                 Publish the run
               </span>
               <p className="type-small text-muted-foreground">
@@ -222,17 +224,15 @@ export default function ColorsPage() {
       >
         <div className="flex flex-col gap-5">
           <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              { name: "Success", fill: "bg-success", tint: "bg-success/14 text-success-ink", badge: "Published", ink: "--success-ink · 72%" },
-              { name: "Warning", fill: "bg-warning", tint: "bg-warning/16 text-warning-ink", badge: "Held", ink: "--warning-ink · 62%" },
-              { name: "Destructive", fill: "bg-destructive", tint: "bg-destructive/14 text-destructive-ink", badge: "Stopped at budget", ink: "--destructive-ink · 72%" },
-            ].map((state) => (
+            {([
+              { name: "Success", fill: "bg-success", variant: "success", badge: "Published", ink: "--success-ink · 72%" },
+              { name: "Warning", fill: "bg-warning", variant: "warning", badge: "Held", ink: "--warning-ink · 62%" },
+              { name: "Destructive", fill: "bg-destructive", variant: "destructive", badge: "Stopped at budget", ink: "--destructive-ink · 72%" },
+            ] as const).map((state) => (
               <div key={state.name} className="flex flex-col gap-3 rounded-xl bg-muted p-5">
                 <span className={`block h-10 rounded-lg ${state.fill}`} />
                 <p className="type-nav text-foreground">{state.name}</p>
-                <span className={`type-label inline-flex h-5.5 w-fit items-center rounded-full px-2 ${state.tint}`}>
-                  {state.badge}
-                </span>
+                <Badge variant={state.variant}>{state.badge}</Badge>
                 <p className="type-xsmall text-muted-foreground">{state.ink}</p>
               </div>
             ))}

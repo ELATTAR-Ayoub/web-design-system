@@ -1,4 +1,5 @@
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
@@ -189,6 +190,20 @@ export function BetaToggle() {
               </StateCell>
               <StateCell label="error" note="aria-invalid">
                 <Switch aria-invalid aria-label="Error" />
+              </StateCell>
+              <StateCell label="saving" note="The setting saves remotely · aria-busy">
+                <div className="flex items-center gap-2">
+                  <Spinner aria-label="Saving" />
+                  <Switch defaultChecked disabled aria-busy="true" aria-label="Beta features, saving" />
+                </div>
+              </StateCell>
+              <StateCell label="save failed" note="Flipped back, with the next step">
+                <Field className="items-center">
+                  <Switch aria-label="Beta features" aria-describedby="sw-save-failed" />
+                  <FieldError id="sw-save-failed" className="text-center">
+                    Didn&rsquo;t save. Try again.
+                  </FieldError>
+                </Field>
               </StateCell>
             </StateGrid>
           ),

@@ -18,6 +18,12 @@ import {
 } from "@/components/ui/input-group"
 import { SearchIcon, CheckIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
+import { Spinner } from "@/components/ui/spinner"
+import {
+  menuRowClassName,
+  menuSeparatorClassName,
+  menuShortcutClassName,
+} from "@/components/ui/dropdown-menu"
 
 function Command({
   className,
@@ -45,7 +51,9 @@ function Command({
       ref={ref}
       data-slot="command"
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-xl bg-popover p-2 text-popover-foreground",
+        // The menu panel: 14 radius, 6 inset, so rows (rounded-md) are
+        // concentric with it.
+        "flex size-full flex-col overflow-hidden rounded-xl bg-popover p-1.5 text-popover-foreground",
         className
       )}
       {...props}
@@ -68,10 +76,6 @@ function CommandDialog({
 }) {
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
       <DialogContent
         className={cn(
           "top-1/3 translate-y-0 overflow-hidden rounded-2xl p-0",
@@ -79,7 +83,14 @@ function CommandDialog({
         )}
         showCloseButton={showCloseButton}
       >
-        <Command>{children}</Command>
+        {/* Inside the content, so the dialog is named by it and nothing
+            renders into the page while the palette is closed. */}
+        <DialogHeader className="sr-only">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
+        {/* In the 2xl dialog the inset is 10, so rows stay 18 − 10 = 8. */}
+        <Command className="rounded-2xl p-2.5">{children}</Command>
       </DialogContent>
     </Dialog>
   )
@@ -87,22 +98,31 @@ function CommandDialog({
 
 function CommandInput({
   className,
+  loading = false,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Input>) {
+}: React.ComponentProps<typeof CommandPrimitive.Input> & {
+  /** Results are still arriving: a spinner takes the search glyph's slot. */
+  loading?: boolean
+}) {
   return (
-    <div data-slot="command-input-wrapper" className="p-2 pb-0">
-      {/* The input owns data-slot, so the group's own focus selector never matches. */}
-      <InputGroup className="min-h-10 rounded-lg *:data-[slot=input-group-addon]:pl-3">
+    <div data-slot="command-input-wrapper" className="pb-1.5">
+      {/* On the panel's 6px inset the field's corner is 14 − 6 = 8. The input
+          owns data-slot, so the group's own focus selector never matches. */}
+      <InputGroup className="[--slot-radius:var(--radius-md)]" aria-busy={loading || undefined}>
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
-            "w-full type-small disabled:cursor-not-allowed disabled:opacity-40",
+            "w-full min-w-0 flex-1 bg-transparent type-small outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-40",
             className
           )}
           {...props}
         />
         <InputGroupAddon>
-          <Icon icon={SearchIcon} className="size-4 shrink-0 text-muted-foreground" />
+          {loading ? (
+            <Spinner aria-hidden className="text-muted-foreground" />
+          ) : (
+            <Icon icon={SearchIcon} className="text-muted-foreground" />
+          )}
         </InputGroupAddon>
       </InputGroup>
     </div>
@@ -132,7 +152,7 @@ function CommandEmpty({
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn("py-6 text-center type-small text-muted-foreground", className)}
+      className={cn("optical optical-xl justify-center text-center type-small text-muted-foreground", className)}
       {...props}
     />
   )
@@ -146,7 +166,8 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "overflow-hidden p-2 text-foreground **:[[cmdk-group-heading]]:px-2.5 **:[[cmdk-group-heading]]:pt-1 **:[[cmdk-group-heading]]:pb-2 **:[[cmdk-group-heading]]:type-xsmall **:[[cmdk-group-heading]]:text-muted-foreground",
+        // The heading is the menu label: the row's inline inset, small words.
+        "overflow-hidden text-foreground not-first:pt-1.5 **:[[cmdk-group-heading]]:optical-inline **:[[cmdk-group-heading]]:optical-md **:[[cmdk-group-heading]]:pt-2 **:[[cmdk-group-heading]]:pb-1 **:[[cmdk-group-heading]]:type-xsmall **:[[cmdk-group-heading]]:text-muted-foreground",
         className
       )}
       {...props}
@@ -161,7 +182,7 @@ function CommandSeparator({
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
-      className={cn("pt-2", className)}
+      className={cn(menuSeparatorClassName, className)}
       {...props}
     />
   )
@@ -181,13 +202,15 @@ function CommandItem({
       data-slot="command-item"
       disabled={disabled}
       className={cn(
-        "group/command-item relative flex min-h-(--size-target-min) cursor-default items-center gap-2 rounded-md px-2.5 py-1.75 type-small text-muted-foreground outline-hidden select-none transition-colors duration-fast ease-enter data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-40 data-selected:bg-accent data-selected:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
+        menuRowClassName,
+        // cmdk writes data-selected / data-disabled as "true" | "false".
+        "group/command-item data-[selected=true]:bg-accent data-[selected=true]:text-foreground data-[selected=true]:*:[svg]:text-foreground data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-40",
         className
       )}
       {...props}
     >
       {children}
-      <Icon icon={CheckIcon} className="ml-auto text-action-ink opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+      <Icon icon={CheckIcon} className="ms-auto! text-action-ink opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
     </CommandPrimitive.Item>
   )
 
@@ -212,10 +235,7 @@ function CommandShortcut({
   return (
     <span
       data-slot="command-shortcut"
-      className={cn(
-        "ml-auto type-xsmall text-muted-foreground",
-        className
-      )}
+      className={cn(menuShortcutClassName, "group-data-[selected=true]/command-item:text-foreground", className)}
       {...props}
     />
   )

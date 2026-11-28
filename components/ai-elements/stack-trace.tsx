@@ -15,6 +15,7 @@ import {
   CheckIcon,
   ChevronDownIcon,
   CopyIcon,
+  XIcon,
 } from "lucide-react";
 import type { ComponentProps } from "react";
 import {
@@ -217,7 +218,9 @@ export const StackTraceHeader = memo(
           {/* Vendored change: the header holds its own buttons (copy), so it cannot be a <button>; upstream left a bare div that the keyboard could not reach. */}
           <div
             className={cn(
-              "flex min-h-(--size-target-min) w-full cursor-pointer items-center gap-3 px-5 py-3.5 text-left transition-colors duration-fast ease-enter outline-none hover:bg-ink-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+              // The shared disclosure row on the ink surface: one optical size,
+              // the warning glyph leading and the chevron trailing.
+              "group/disclosure optical optical-md flex w-full cursor-pointer items-center rounded-xl text-start transition-colors duration-fast ease-enter outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
               className
             )}
             onKeyDown={(event) => {
@@ -240,18 +243,23 @@ export const StackTraceHeader = memo(
 
 export type StackTraceErrorProps = ComponentProps<"div">;
 
-// Vendored change: the row wraps, so a narrow header moves the message to its own line instead of squeezing it.
+// Vendored change: the type and message wrap, so a narrow header moves the
+// message to its own line instead of squeezing it. The glyph stays centred on
+// the FIRST line (the optical-row rule), and every gap is the header's `--pad`.
 export const StackTraceError = memo(
   ({ className, children, ...props }: StackTraceErrorProps) => (
     <div
-      className={cn(
-        "flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 overflow-hidden",
-        className
-      )}
+      className={cn("flex min-w-0 flex-1 items-start gap-(--pad)", className)}
       {...props}
     >
-      <Icon className="text-ink-signal" icon={AlertTriangleIcon} size="md" tone="inherit" />
-      {children}
+      <Icon
+        className="my-[calc((var(--lh)-var(--icon-size))/2)] shrink-0 text-ink-signal"
+        icon={AlertTriangleIcon}
+        size="md"
+      />
+      <div className="flex min-w-0 flex-1 flex-wrap gap-x-(--pad) overflow-hidden">
+        {children}
+      </div>
     </div>
   )
 );
@@ -311,6 +319,12 @@ export const StackTraceActions = memo(
   )
 );
 
+const COPY_LABELS = {
+  idle: "Copy stack trace",
+  copied: "Copied",
+  failed: "Copy failed, try again",
+} as const;
+
 export type StackTraceCopyButtonProps = ComponentProps<typeof Button> & {
   onCopy?: () => void;
   onError?: (error: Error) => void;
@@ -327,28 +341,37 @@ export const StackTraceCopyButton = memo(
     "aria-label": ariaLabel,
     ...props
   }: StackTraceCopyButtonProps) => {
-    const [isCopied, setIsCopied] = useState(false);
+    const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
     const timeoutRef = useRef<number>(0);
     const { raw } = useStackTrace();
 
+    // Vendored change: a failed copy shows on the button (a cross, "Copy
+    // failed, try again") instead of only reaching an optional `onError`.
+    const settle = useCallback(
+      (next: "copied" | "failed") => {
+        setStatus(next);
+        window.clearTimeout(timeoutRef.current);
+        timeoutRef.current = window.setTimeout(() => setStatus("idle"), timeout);
+      },
+      [timeout]
+    );
+
     const copyToClipboard = useCallback(async () => {
       if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
+        settle("failed");
         onError?.(new Error("Clipboard API not available"));
         return;
       }
 
       try {
         await navigator.clipboard.writeText(raw);
-        setIsCopied(true);
+        settle("copied");
         onCopy?.();
-        timeoutRef.current = window.setTimeout(
-          () => setIsCopied(false),
-          timeout
-        );
       } catch (error) {
+        settle("failed");
         onError?.(error as Error);
       }
-    }, [raw, onCopy, onError, timeout]);
+    }, [raw, onCopy, onError, settle]);
 
     useEffect(
       () => () => {
@@ -359,21 +382,29 @@ export const StackTraceCopyButton = memo(
 
     return (
       <Button
-        aria-label={ariaLabel ?? (isCopied ? "Copied" : "Copy stack trace")}
-        className={cn("text-ink-muted hover:bg-ink-raised hover:text-ink-foreground", className)}
+        aria-label={ariaLabel ?? COPY_LABELS[status]}
+        className={cn(
+          "text-ink-muted hover:bg-ink-raised hover:text-ink-foreground",
+          className
+        )}
+        data-status={status}
         onClick={copyToClipboard}
-        size="icon"
+        size="icon-sm"
         variant="ghost"
         {...props}
       >
         {children ?? (
-          <IconSwap
-            active={isCopied ? "check" : "copy"}
-            icons={{
-              copy: <Icon icon={CopyIcon} size="sm" tone="inherit" />,
-              check: <Icon className="text-ink-success" icon={CheckIcon} size="sm" tone="inherit" />,
-            }}
-          />
+          // `data-optical-icon` gives the swap the icon box, so the button stays square.
+          <span className="glyph-sm" data-optical-icon>
+            <IconSwap
+              active={status}
+              icons={{
+                idle: <Icon icon={CopyIcon} size="sm" />,
+                copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
+                failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
+              }}
+            />
+          </span>
         )}
       </Button>
     );
@@ -386,16 +417,18 @@ export const StackTraceExpandButton = memo(
   ({ className, ...props }: StackTraceExpandButtonProps) => {
     const { isOpen } = useStackTrace();
 
+    // The trailing chevron of the disclosure row: `data-optical-icon` gives it
+    // the header's icon box and inset, so no size of its own.
     return (
       <div
-        className={cn("flex size-7 items-center justify-center", className)}
+        className={cn("flex items-center justify-center text-ink-muted", className)}
+        data-optical-icon
         {...props}
       >
         <Icon
-          className={cn("text-ink-muted transition-transform duration-normal ease-enter", isOpen ? "rotate-180" : "rotate-0")}
+          className={cn("transition-transform duration-normal ease-enter", isOpen && "rotate-180")}
           icon={ChevronDownIcon}
           size="md"
-          tone="inherit"
         />
       </div>
     );
@@ -457,22 +490,31 @@ const FilePathButton = memo(
       }
     }, [frame, onFilePathClick]);
 
-    return (
-      /* Vendored change: raw <button> replaced by the system Button (ghost); `[font:inherit]` keeps the surrounding identifier role. */
-      <Button
-        className={cn(
-          /* Vendored change: on the ink surface the hover lifts the path to the ink foreground. */
-          "inline h-auto min-h-0 rounded-none bg-transparent p-0 text-left [font:inherit] text-inherit underline decoration-dotted whitespace-normal hover:bg-transparent hover:text-ink-foreground active:bg-transparent",
-          onFilePathClick && "cursor-pointer"
-        )}
-        disabled={!onFilePathClick}
-        onClick={handleClick}
-        type="button"
-        variant="ghost"
-      >
+    const label = (
+      <>
         {frame.filePath}
         {frame.lineNumber !== null && `:${frame.lineNumber}`}
         {frame.columnNumber !== null && `:${frame.columnNumber}`}
+      </>
+    );
+
+    // Vendored change: with no `onFilePathClick` the path is plain text, not a
+    // disabled (dimmed, unreachable) button that looks broken.
+    if (!onFilePathClick) {
+      return <span>{label}</span>;
+    }
+
+    return (
+      /* Vendored change: the system Button's `link` variant (no optical box to
+         fight); `[font:inherit]` keeps the surrounding identifier role, and on
+         the ink surface the hover lifts the path to the ink foreground. */
+      <Button
+        className="inline cursor-pointer text-start [font:inherit] text-inherit decoration-dotted whitespace-normal hover:text-ink-foreground"
+        onClick={handleClick}
+        type="button"
+        variant="link"
+      >
+        {label}
       </Button>
     );
   }

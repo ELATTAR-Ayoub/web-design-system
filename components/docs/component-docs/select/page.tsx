@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
+import { Spinner } from "@/components/ui/spinner";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
@@ -356,6 +357,15 @@ export function SortSelect() {
                   <SelectContent />
                 </Select>
               </StateCell>
+              <StateCell label="loading options" note="Options fetched · aria-busy, opens when they land">
+                <Select disabled>
+                  <SelectTrigger className="w-40" aria-label="Card set, loading" aria-busy="true" disabled>
+                    <Spinner aria-hidden />
+                    <SelectValue placeholder="Loading sets…" />
+                  </SelectTrigger>
+                  <SelectContent />
+                </Select>
+              </StateCell>
             </StateGrid>
           ),
         },
@@ -368,8 +378,12 @@ export function SortSelect() {
                 open/closed distinction — there is no separate held-down look.
               </p>
               <p className="mt-2">
-                <strong>loading</strong> and <strong>success</strong> are N/A:
-                choosing an option is synchronous. An async consequence of the
+                <strong>success</strong> is N/A, and so is <strong>loading</strong>{" "}
+                once the options are on the page: choosing an option is
+                synchronous. The one wait Select can show is its options still
+                arriving — the trigger stays disabled with a spinner in its icon
+                slot and <code className="type-code">aria-busy</code> until the
+                list lands. An async consequence of the
                 choice (saving a filter, submitting a form) is owned by whatever
                 the change caused, not by the control.
               </p>

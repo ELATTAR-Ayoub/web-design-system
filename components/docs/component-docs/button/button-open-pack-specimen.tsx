@@ -60,7 +60,7 @@ export function OpenPackSpecimen() {
               </p>
             </div>
             <Badge variant="premium">
-              <Icon icon={RarityGlyph} size="xs" tone="inherit" data-icon="inline-start" />
+              <Icon icon={RarityGlyph} size="xs" tone="inherit" />
               {pull.rarity}
             </Badge>
           </div>

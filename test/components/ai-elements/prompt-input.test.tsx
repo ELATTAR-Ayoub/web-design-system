@@ -92,7 +92,10 @@ describe("PromptInput", () => {
 
     it("submitted shows a spinner and the Stop affordance", () => {
       render(<PromptInputSubmit onStop={vi.fn()} status="submitted" />);
-      expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument();
+      const stop = screen.getByRole("button", { name: "Stop" });
+      expect(stop).toHaveAttribute("aria-busy", "true");
+      expect(stop).not.toBeDisabled();
+      expect(stop.querySelector("[data-slot=spinner]")).toHaveAttribute("data-optical-icon");
     });
 
     it("streaming clicking calls onStop instead of submitting", async () => {
@@ -109,7 +112,7 @@ describe("PromptInput", () => {
     });
   });
 
-  it("tool buttons keep the toolbar size, submit stays the upstream icon-sm (InputGroupButton has no larger size), the select trigger uses a type role", () => {
+  it("tool buttons and submit are optical Buttons at a Button size (no padding overrides), the select trigger uses a type role", () => {
     render(
       <>
         <PromptInputButton>Tool</PromptInputButton>
@@ -122,6 +125,14 @@ describe("PromptInput", () => {
     expect(screen.getByRole("button", { name: "Tool" })).toHaveAttribute("data-size", "icon-sm");
     expect(screen.getByRole("button", { name: "Submit" })).toHaveAttribute("data-size", "icon-sm");
     expect(screen.getByRole("button", { name: "Tool" }).className).not.toContain("size-target-min");
+    for (const name of ["Tool", "Submit"]) {
+      const b = screen.getByRole("button", { name });
+      expect(b).toHaveClass("optical", "optical-md");
+      expect(b.className).not.toMatch(/\b(?:p|px|py|h|size)-\d/);
+    }
+    // the submit is the primary pill: its radius is the optical one, not rounded-full
+    expect(screen.getByRole("button", { name: "Submit" })).toHaveClass("optical-pill");
+    expect(screen.getByRole("button", { name: "Submit" })).not.toHaveClass("rounded-full");
     const trigger = screen.getByRole("combobox");
     expect(trigger.className).toContain("type-nav");
     expect(trigger.className).not.toMatch(/\bfont-medium\b/);
@@ -146,5 +157,17 @@ describe("PromptInput", () => {
       expect(item.className).toContain("type-small");
       expect(item.className).not.toMatch(/\btext-xs\b/);
     });
+  });
+
+  it("tab items are optical rows and the label shares their inline inset", () => {
+    render(
+      <PromptInputTabsList>
+        <PromptInputTabLabel>Files</PromptInputTabLabel>
+        <PromptInputTabItem>readme.md</PromptInputTabItem>
+      </PromptInputTabsList>,
+    );
+    expect(screen.getByText("readme.md")).toHaveClass("optical", "optical-sm");
+    expect(screen.getByText("Files")).toHaveClass("optical-inline", "optical-sm");
+    expect(screen.getByText("readme.md").className).not.toMatch(/\b(?:px|py|gap)-/);
   });
 });

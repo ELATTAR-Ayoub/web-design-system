@@ -1,6 +1,8 @@
 import { Search } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Command,
   CommandEmpty,
@@ -271,6 +273,30 @@ export function GlobalPalette() {
                   </CommandList>
                 </Command>
               </StateCell>
+              <StateCell label="loading" note="Remote results in flight · aria-busy">
+                <Command shouldFilter={false} className="w-56 rounded-lg bg-muted">
+                  <CommandInput defaultValue="eclipse" aria-label="Loading" />
+                  <CommandList aria-busy="true">
+                    <CommandEmpty role="status" className="flex items-center justify-center gap-2">
+                      <Spinner aria-hidden />
+                      Searching packs…
+                    </CommandEmpty>
+                  </CommandList>
+                </Command>
+              </StateCell>
+              <StateCell label="error" note="Search failed · next step in the row">
+                <Command shouldFilter={false} className="w-56 rounded-lg bg-muted">
+                  <CommandInput defaultValue="eclipse" aria-label="Error" />
+                  <CommandList>
+                    <CommandEmpty role="alert" className="flex flex-col items-center gap-3">
+                      Search didn&rsquo;t reach the server. Check your connection, then try again.
+                      <Button variant="secondary" size="sm">
+                        Try again
+                      </Button>
+                    </CommandEmpty>
+                  </CommandList>
+                </Command>
+              </StateCell>
             </StateGrid>
           ),
         },
@@ -283,11 +309,16 @@ export function GlobalPalette() {
                 from a press — there is no separate held-down look to draw.
               </p>
               <p className="mt-2">
-                <strong>loading</strong> and <strong>success</strong> are N/A on
-                Command itself: filtering is synchronous, client-side text
-                matching. A palette backed by an async search is a product
-                composition with its own loading state, not something Command
-                draws.
+                <strong>loading</strong> and <strong>error</strong> belong to a
+                palette backed by a remote search: pass{" "}
+                <code className="type-code">shouldFilter={"{false}"}</code>, mark the
+                list <code className="type-code">aria-busy</code> while the request
+                is in flight, and put the spinner or the failure in{" "}
+                <code className="type-code">CommandEmpty</code> — the slot a list
+                with no rows already shows, so loading, no match and failure share
+                one footprint. Client-side filtering is synchronous and never
+                needs them. <strong>success</strong> is N/A: a result list is its
+                own success.
               </p>
             </Note>
           ),

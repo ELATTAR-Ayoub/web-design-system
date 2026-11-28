@@ -144,14 +144,14 @@ export function DepositAction() {
       id: "sizes",
       title: "Sizes",
       description:
-        "32 / 40 / 48 / 56, plus a 24px step for dense internal use, and a matching icon-only ladder.",
+        "Sizes are optical, not fixed heights. Each size sets one input, the block padding (optical-sm to optical-xl, styles/utilities.css); the side padding, the icon-to-text gap, the icon's inset and the pill radius are all derived from it, so the visible space above, beside and between is equal with the icon on either side or alone. At 14/20 text: xs 28, sm 32, default 40. lg and xl set 18/28 text and land at about 43 and 54. The icon ladder uses the same classes, so with only a glyph inside the box comes out square: icon-xs 28, icon-sm 32, icon 40, icon-lg 44. An outline button at the default size is 32, the quiet .btn. Never pass px-*, gap-*, h-* or size-* to change it: pick another size.",
       label: "Sizes",
       render: (
         <div className="space-y-6">
           <Row align="end">
             <div className="text-center">
               <Button size="xs">Extra small</Button>
-              <p className="type-small mt-3 text-muted-foreground">xs · 24px</p>
+              <p className="type-small mt-3 text-muted-foreground">xs · 28px</p>
             </div>
             <div className="text-center">
               <Button size="sm">Small</Button>
@@ -163,11 +163,11 @@ export function DepositAction() {
             </div>
             <div className="text-center">
               <Button size="lg">Large</Button>
-              <p className="type-small mt-3 text-muted-foreground">lg · 48px</p>
+              <p className="type-small mt-3 text-muted-foreground">lg · ≈43px, 18/28 text</p>
             </div>
             <div className="text-center">
               <Button size="xl">Hero</Button>
-              <p className="type-small mt-3 text-muted-foreground">xl · 56px</p>
+              <p className="type-small mt-3 text-muted-foreground">xl · ≈54px, 18/28 text</p>
             </div>
           </Row>
           <Row align="end" className="pt-6">
@@ -175,7 +175,7 @@ export function DepositAction() {
               <Button size="icon-xs" variant="ghost" aria-label="Search, extra small">
                 <Icon icon={Search} size="xs" tone="inherit" />
               </Button>
-              <p className="type-small mt-3 text-muted-foreground">icon-xs · 24px</p>
+              <p className="type-small mt-3 text-muted-foreground">icon-xs · 28px</p>
             </div>
             <div className="text-center">
               <Button size="icon-sm" variant="ghost" aria-label="Search, small">
@@ -187,13 +187,13 @@ export function DepositAction() {
               <Button size="icon" variant="outline" aria-label="Search">
                 <Icon icon={Search} size="md" tone="inherit" />
               </Button>
-              <p className="type-small mt-3 text-muted-foreground">icon · 40px</p>
+              <p className="type-small mt-3 text-muted-foreground">icon · 40px, square</p>
             </div>
             <div className="text-center">
               <Button size="icon-lg" aria-label="Search, large">
                 <Icon icon={Search} size="lg" tone="inherit" />
               </Button>
-              <p className="type-small mt-3 text-muted-foreground">icon-lg · 48px</p>
+              <p className="type-small mt-3 text-muted-foreground">icon-lg · 44px, the touch floor</p>
             </div>
           </Row>
         </div>
@@ -419,7 +419,7 @@ export function DepositAction() {
                 },
                 {
                   k: "Target size",
-                  v: "default (40px), lg (48px) and xl (56px) all clear --size-target-min (44px) or are close enough that the icon variants at those steps meet it exactly; xs (24px) and sm (32px) are documented as dense/internal-only precisely because they sit under the floor — RULES reserves them for chips inside a combobox or attachment, never a standalone target.",
+                  v: "icon-lg is 44px, exactly --size-target-min, and xl (≈54px) clears it; default (40px) and lg (≈43px) sit just under and take their target from the surrounding row. xs (28px) and sm (32px) are dense/internal-only precisely because they sit under the floor — RULES reserves them for chips inside a combobox or attachment, never a standalone target.",
                 },
               ]}
             />
@@ -461,8 +461,8 @@ export function DepositAction() {
             <Meta
               items={[
                 {
-                  k: "Fixed heights",
-                  v: "Every size step (min-h-8 through min-h-14) is a fixed pixel value with no sm:/md:/lg: variant — a button does not shrink itself at a narrow viewport; a caller reaching for a smaller control on mobile passes a smaller size explicitly.",
+                  k: "Optical heights",
+                  v: "Every size step is one optical class with no sm:/md:/lg: variant: the height is two block paddings plus one line box, never a min-h-* — a button does not shrink itself at a narrow viewport; a caller reaching for a smaller control on mobile passes a smaller size explicitly.",
                 },
                 {
                   k: "Width and truncation",
@@ -470,11 +470,11 @@ export function DepositAction() {
                 },
                 {
                   k: "Target size at 200% zoom",
-                  v: "Because height is a fixed rem-based value rather than tied to font metrics, a button stays at its own size under 200% text zoom rather than growing or shrinking with it; the label inside may wrap if it no longer fits, per Width and truncation above.",
+                  v: "The padding is in em and the box in lh, so under 200% text zoom the whole button scales with its text and every derived space keeps its ratio; the label truncates rather than wraps if it no longer fits, per Width and truncation above.",
                 },
                 {
                   k: "RTL",
-                  v: "Icon placement (leading/trailing) is written with logical spacing, so an icon-and-label button reads correctly right-to-left without a mirrored variant.",
+                  v: "The optical box is order-free: the icon's inset is applied on both inline sides, so a leading or trailing icon, in LTR or RTL, lands the same distance from the edge and the text without a mirrored variant.",
                 },
                 {
                   k: "Measured",

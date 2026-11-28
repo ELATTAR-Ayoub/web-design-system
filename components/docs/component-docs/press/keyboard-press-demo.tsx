@@ -13,7 +13,7 @@ export function PressKeyboardDemo() {
     <Button
       type="button"
       variant="outline"
-      size="icon"
+      size="icon-lg"
       aria-label="press, keyboard-driven"
       data-pressed={pressed || undefined}
       onKeyDown={(event) => {
@@ -23,7 +23,6 @@ export function PressKeyboardDemo() {
         if (activateKeys.has(event.key)) setPressed(false)
       }}
       onBlur={() => setPressed(false)}
-      className="size-11"
     >
       <span className="type-label text-muted-foreground">key</span>
     </Button>

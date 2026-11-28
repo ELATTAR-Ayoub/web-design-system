@@ -21,7 +21,9 @@ export const Checkpoint = ({
   <div
     className={cn(
       // Vendored change: the trailing Separator rule is gone — space and fill, never lines; the checkpoint is a filled row.
-      "flex items-center gap-1 overflow-hidden rounded-lg bg-muted px-2 py-1 text-muted-foreground",
+      // One optical size sets the inset and the gap; the glyph is a direct
+      // child, so it sits as far from the edge as from the top.
+      "optical optical-sm flex items-center overflow-hidden rounded-lg bg-muted text-muted-foreground",
       className
     )}
     {...props}
@@ -44,7 +46,7 @@ export const CheckpointIcon = ({
 }: CheckpointIconProps) =>
   children ?? (
     <Icon
-      className={cn("shrink-0", className)}
+      className={className}
       icon={BookmarkIcon}
       size={size}
       tone={tone}

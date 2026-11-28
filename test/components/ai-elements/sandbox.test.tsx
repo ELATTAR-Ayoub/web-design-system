@@ -82,11 +82,14 @@ describe("Sandbox", () => {
     expect(trigger).toHaveAttribute("data-state", "closed");
   });
 
-  it("header trigger and tab triggers meet the 44px target floor", () => {
+  it("the header is the optical disclosure row at the 44px floor; tabs keep their own size", () => {
     renderSandbox("output-available");
     const header = screen.getByText("primes.py").closest("button") as HTMLButtonElement;
-    expect(header.className).toContain("min-h-(--size-target-min)");
-    expect(screen.getByRole("tab", { name: "Code" }).className).toContain("min-h-(--size-target-min)");
+    expect(header).toHaveClass("optical", "optical-xl");
+    expect(header.className).not.toMatch(/(^|\s)(px|py|gap|min-h|h)-/);
+    const tab = screen.getByRole("tab", { name: "Code" });
+    expect(tab).toHaveClass("optical");
+    expect(tab.className).not.toMatch(/(^|\s)(px|py|min-h|h)-/);
   });
 
   it("the tab list travels on the line variant instead of a manually-drawn border-b-2", () => {

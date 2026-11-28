@@ -52,7 +52,9 @@ export const Plan = ({
   return (
     <PlanContext.Provider value={contextValue}>
       <Collapsible asChild data-slot="plan" {...props}>
-        <Card className={cn("rounded-2xl", className)}>{children}</Card>
+        <Card aria-busy={isStreaming || undefined} className={cn("rounded-2xl", className)}>
+          {children}
+        </Card>
       </Collapsible>
     </PlanContext.Provider>
   );
@@ -80,7 +82,7 @@ export const PlanTitle = ({ children, ...props }: PlanTitleProps) => {
 
   return (
     <CardTitle data-slot="plan-title" {...props}>
-      {isStreaming ? <Shimmer>{children}</Shimmer> : children}
+      {isStreaming ? <Shimmer as="span">{children}</Shimmer> : children}
     </CardTitle>
   );
 };
@@ -105,7 +107,7 @@ export const PlanDescription = ({
       data-slot="plan-description"
       {...props}
     >
-      {isStreaming ? <Shimmer>{children}</Shimmer> : children}
+      {isStreaming ? <Shimmer as="span">{children}</Shimmer> : children}
     </CardDescription>
   );
 };
@@ -136,7 +138,7 @@ export type PlanTriggerProps = ComponentProps<typeof CollapsibleTrigger>;
 export const PlanTrigger = ({ className, ...props }: PlanTriggerProps) => (
   <CollapsibleTrigger asChild>
     <Button
-      className={cn(className)}
+      className={className}
       data-slot="plan-trigger"
       size="icon"
       variant="ghost"

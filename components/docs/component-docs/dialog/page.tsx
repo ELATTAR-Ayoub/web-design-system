@@ -1,8 +1,9 @@
-import { PackageOpen, Truck } from "lucide-react";
+import { CircleAlert, PackageOpen, Truck } from "lucide-react";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -18,7 +19,7 @@ import {
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
-import { Code, Meta, Note, Row } from "@/components/ds/kit";
+import { Code, Meta, Note, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -156,6 +157,104 @@ export function ConfirmDialog() {
     </Dialog>
   );
 }`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "A dialog whose confirm sends a request has two states between the press and the close. Submitting puts the loading on the button that was pressed (aria-busy, disabled, spinner in its icon slot) and holds Cancel, so the request cannot be abandoned half-way. A failure stays in the dialog, in an Alert above the decision, with the answer the reader needs first — was I charged? Success is the dialog closing, confirmed by a toast on the page beneath. Open each.",
+      label: "Confirm purchase: submitting · error",
+      render: (
+        <StateGrid cols={2}>
+          <StateCell label="submitting" note="Button loading; Cancel held">
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline">Open Pack</Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Confirm your purchase</DialogTitle>
+                  <DialogDescription>
+                    You are about to open 3 packs of Eclipse Vault.
+                  </DialogDescription>
+                </DialogHeader>
+                <dl className="my-2 flex flex-col gap-1 rounded-xl bg-muted p-2">
+                  <div className="flex justify-between px-4 py-3">
+                    <dt className="type-small text-muted-foreground">Total</dt>
+                    <dd className="type-number-md text-foreground">$144.00</dd>
+                  </div>
+                </dl>
+                <DialogFooter>
+                  <Button variant="ghost" disabled>
+                    Cancel
+                  </Button>
+                  <Button variant="premium" loading>
+                    Opening packs…
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </StateCell>
+          <StateCell label="error" note="Alert in the body, retry on the same button">
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline">Open Pack</Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Confirm your purchase</DialogTitle>
+                  <DialogDescription>
+                    You are about to open 3 packs of Eclipse Vault.
+                  </DialogDescription>
+                </DialogHeader>
+                <Alert variant="destructive">
+                  <Icon icon={CircleAlert} size="md" tone="inherit" />
+                  <AlertTitle>Couldn&rsquo;t open your packs</AlertTitle>
+                  <AlertDescription>
+                    Your card wasn&rsquo;t charged. Check your connection and try again.
+                  </AlertDescription>
+                </Alert>
+                <dl className="my-2 flex flex-col gap-1 rounded-xl bg-muted p-2">
+                  <div className="flex justify-between px-4 py-3">
+                    <dt className="type-small text-muted-foreground">Total</dt>
+                    <dd className="type-number-md text-foreground">$144.00</dd>
+                  </div>
+                </dl>
+                <DialogFooter>
+                  <DialogClose asChild>
+                    <Button variant="ghost">Cancel</Button>
+                  </DialogClose>
+                  <Button variant="premium">Try again</Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
+
+<DialogContent>
+  <DialogHeader>…</DialogHeader>
+  {status === "error" && (
+    <Alert variant="destructive">
+      <Icon icon={CircleAlert} size="md" tone="inherit" />
+      <AlertTitle>Couldn't open your packs</AlertTitle>
+      <AlertDescription>
+        Your card wasn't charged. Check your connection and try again.
+      </AlertDescription>
+    </Alert>
+  )}
+  <dl>{/* the summary */}</dl>
+  <DialogFooter>
+    <DialogClose asChild>
+      <Button variant="ghost" disabled={status === "submitting"}>Cancel</Button>
+    </DialogClose>
+    <Button variant="premium" loading={status === "submitting"} onClick={confirm}>
+      {status === "submitting" ? "Opening packs…" : status === "error" ? "Try again" : "Confirm & Open"}
+    </Button>
+  </DialogFooter>
+</DialogContent>`,
     },
     {
       kind: "showcase",

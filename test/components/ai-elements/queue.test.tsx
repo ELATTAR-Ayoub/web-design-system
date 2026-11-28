@@ -58,8 +58,11 @@ describe("Queue", () => {
     expect(screen.getByText("desc")).toHaveClass("type-small");
     expect(screen.getByText("file.txt")).toHaveClass("max-w-20");
     const action = screen.getByLabelText("Remove");
-    // nested control: 40px icon target pulled back with negative margin, row does not grow
-    expect(action).toHaveClass("size-10", "-m-2");
+    // nested control: drawn at icon-xs, pulled back to the line, 40px hit area
+    // from ::after; always visible, never hover-only
+    expect(action).toHaveAttribute("data-size", "icon-xs");
+    expect(action).toHaveClass("-my-1", "after:-inset-1.5");
+    expect(action).not.toHaveClass("opacity-0");
     expect(action.className).not.toContain("size-target-min");
     await userEvent.setup().click(action);
     expect(onRemove).toHaveBeenCalledTimes(1);

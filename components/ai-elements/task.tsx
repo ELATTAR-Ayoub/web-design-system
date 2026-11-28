@@ -5,7 +5,6 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import { ChevronDownIcon, SearchIcon } from "lucide-react";
@@ -20,7 +19,7 @@ export const TaskItemFile = ({
 }: TaskItemFileProps) => (
   <div
     className={cn(
-      "inline-flex items-center gap-1 rounded-sm bg-background px-1.5 py-0.5 type-identifier text-foreground",
+      "optical optical-xs inline-flex items-center rounded-sm bg-background type-identifier text-foreground",
       className
     )}
     {...props}
@@ -51,32 +50,34 @@ export type TaskTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
   title: string;
 };
 
+// Vendored change: the trigger is a button, not a div, so the keyboard can reach it. With no children it is the quiet disclosure row shared with reasoning and chain of thought (`after:` stretches it to a 44px target); children still replace it through `asChild`.
 export const TaskTrigger = ({
   children,
   className,
   title,
   ...props
-}: TaskTriggerProps) => (
-  <CollapsibleTrigger asChild className={cn("group", className)} {...props}>
-    {children ?? (
-      // Vendored change: the trigger is a button, not a div, so the keyboard can reach it; `after:` restores a 44px target. The button is the system `Button` (ghost), not a raw element.
-      <Button
-        className="relative h-auto min-h-0 w-full justify-start gap-2 overflow-visible rounded-none bg-transparent px-0 text-left after:absolute after:inset-x-0 after:-inset-y-3 text-muted-foreground hover:bg-transparent hover:text-foreground active:bg-transparent"
-        type="button"
-        variant="ghost"
-      >
-        <Icon icon={SearchIcon} size="sm" tone="inherit" />
-        <span className="type-small">{title}</span>
-        <Icon
-          className="transition-transform duration-normal ease-enter group-data-[state=open]:rotate-180"
-          icon={ChevronDownIcon}
-          size="sm"
-          tone="inherit"
-        />
-      </Button>
-    )}
-  </CollapsibleTrigger>
-);
+}: TaskTriggerProps) =>
+  children ? (
+    <CollapsibleTrigger asChild className={cn("group", className)} {...props}>
+      {children}
+    </CollapsibleTrigger>
+  ) : (
+    <CollapsibleTrigger
+      className={cn(
+        "group/disclosure optical optical-sm relative flex w-full items-center rounded-lg text-start type-small text-muted-foreground transition-colors duration-fast ease-enter outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+        className
+      )}
+      {...props}
+    >
+      <Icon icon={SearchIcon} tone="inherit" />
+      <span className="min-w-0 flex-1 truncate">{title}</span>
+      <Icon
+        className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
+        icon={ChevronDownIcon}
+        tone="inherit"
+      />
+    </CollapsibleTrigger>
+  );
 
 export type TaskContentProps = ComponentProps<typeof CollapsibleContent>;
 

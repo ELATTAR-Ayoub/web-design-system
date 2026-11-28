@@ -170,4 +170,35 @@ describe("TestResults: errors", () => {
     );
     expect(screen.getByText("custom").parentElement).toHaveClass("text-destructive-ink");
   });
+
+describe("TestResults: states", () => {
+  it("loading holds the header footprint with a skeleton under aria-busy", () => {
+    const { container } = render(<TestResults loading />);
+    expect(container.firstElementChild).toHaveAttribute("aria-busy", "true");
+    expect(container.querySelector('[data-slot="test-results-skeleton"]')).toBeInTheDocument();
+  });
+
+  it("an empty run says so with a next step, and progress reads 0% not NaN", () => {
+    render(
+      <TestResults summary={{ failed: 0, passed: 0, skipped: 0, total: 0 }}>
+        <TestResultsProgress />
+      </TestResults>
+    );
+    expect(screen.getByText("0%")).toBeInTheDocument();
+    const { container } = render(<TestResults summary={{ failed: 0, passed: 0, skipped: 0, total: 0 }} />);
+    expect(container).toHaveTextContent(/No tests ran/);
+  });
+
+  it("the suite header is the optical disclosure row with a trailing chevron", () => {
+    render(
+      <TestSuite name="Auth" status="passed">
+        <TestSuiteName />
+      </TestSuite>
+    );
+    const trigger = screen.getByText("Auth").closest('[data-slot="collapsible-trigger"]') as HTMLElement;
+    expect(trigger).toHaveClass("optical", "optical-md");
+    expect(trigger.className).not.toMatch(/\b(px|py|gap|min-h)-/);
+    expect(trigger.lastElementChild?.tagName.toLowerCase()).toBe("svg");
+  });
+});
 });

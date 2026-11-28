@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
-import { CheckIcon, CopyIcon, EyeIcon, EyeOffIcon } from "lucide-react";
+import { CheckIcon, CircleAlertIcon, CopyIcon, EyeIcon, EyeOffIcon } from "lucide-react";
 import type { ComponentProps, HTMLAttributes } from "react";
 import {
+  Children,
   createContext,
   useCallback,
   useContext,
@@ -76,6 +77,8 @@ export const EnvironmentVariables = ({
 
 export type EnvironmentVariablesHeaderProps = HTMLAttributes<HTMLDivElement>;
 
+// The card's header band: one optical box (lg), so the title clears the top
+// and the side by the same visible space.
 export const EnvironmentVariablesHeader = ({
   className,
   children,
@@ -83,7 +86,7 @@ export const EnvironmentVariablesHeader = ({
 }: EnvironmentVariablesHeaderProps) => (
   <div
     className={cn(
-      "flex items-center justify-between gap-3 px-4.5 py-3.5",
+      "optical optical-lg flex items-center justify-between",
       className
     )}
     {...props}
@@ -99,7 +102,7 @@ export const EnvironmentVariablesTitle = ({
   children,
   ...props
 }: EnvironmentVariablesTitleProps) => (
-  <h3 className={cn("type-h5", className)} {...props}>
+  <h3 className={cn("type-h5 min-w-0 truncate", className)} {...props}>
     {children ?? "Environment Variables"}
   </h3>
 );
@@ -114,13 +117,7 @@ export const EnvironmentVariablesToggle = ({
 
   return (
     <div className={cn("flex items-center gap-2", className)}>
-      <span className="flex items-center">
-        {showValues ? (
-          <Icon icon={EyeIcon} size="sm" tone="muted" />
-        ) : (
-          <Icon icon={EyeOffIcon} size="sm" tone="muted" />
-        )}
-      </span>
+      <Icon icon={showValues ? EyeIcon : EyeOffIcon} size="sm" tone="muted" />
       <Switch
         aria-label="Toggle value visibility"
         checked={showValues}
@@ -139,7 +136,13 @@ export const EnvironmentVariablesContent = ({
   ...props
 }: EnvironmentVariablesContentProps) => (
   <div className={cn("flex flex-col gap-1 px-2 pb-2", className)} {...props}>
-    {children}
+    {Children.count(children) === 0 ? (
+      <p className="optical-row optical-md rounded-lg bg-background type-small text-muted-foreground">
+        No environment variables set.
+      </p>
+    ) : (
+      children
+    )}
   </div>
 );
 
@@ -161,7 +164,7 @@ export const EnvironmentVariableGroup = ({
   children,
   ...props
 }: EnvironmentVariableGroupProps) => (
-  <div className={cn("flex items-center gap-2", className)} {...props}>
+  <div className={cn("flex min-w-0 items-center gap-2", className)} {...props}>
     {children}
   </div>
 );
@@ -199,7 +202,7 @@ export const EnvironmentVariableValue = ({
   return (
     <span
       className={cn(
-        "type-identifier text-muted-foreground",
+        "type-identifier min-w-0 truncate text-muted-foreground",
         !showValues && "select-none",
         className
       )}
@@ -227,17 +230,17 @@ export const EnvironmentVariable = ({
   return (
     <EnvironmentVariableContext.Provider value={envVarContextValue}>
       <div
+        // 8px in from the 18px card: 10px corners. A single-line row, so
+        // one optical box (md) spaces name, value and copy button.
         className={cn(
-          "flex items-center justify-between gap-4 rounded-lg bg-background px-4 py-3",
+          "optical optical-md flex items-center justify-between rounded-lg bg-background",
           className
         )}
         {...props}
       >
         {children ?? (
           <>
-            <div className="flex items-center gap-2">
-              <EnvironmentVariableName />
-            </div>
+            <EnvironmentVariableName />
             <EnvironmentVariableValue />
           </>
         )}
@@ -245,6 +248,9 @@ export const EnvironmentVariable = ({
     </EnvironmentVariableContext.Provider>
   );
 };
+
+const COPY_GLYPH = { copied: CheckIcon, error: CircleAlertIcon, idle: CopyIcon } as const;
+const COPY_TONE = { copied: "success", error: "error", idle: "inherit" } as const;
 
 export type EnvironmentVariableCopyButtonProps = ComponentProps<
   typeof Button
@@ -264,7 +270,7 @@ export const EnvironmentVariableCopyButton = ({
   className,
   ...props
 }: EnvironmentVariableCopyButtonProps) => {
-  const [isCopied, setIsCopied] = useState(false);
+  const [state, setState] = useState<"idle" | "copied" | "error">("idle");
   const timeoutRef = useRef<number>(0);
   const { name, value } = useContext(EnvironmentVariableContext);
 
@@ -277,21 +283,33 @@ export const EnvironmentVariableCopyButton = ({
     return formatMap[copyFormat]();
   }, [name, value, copyFormat]);
 
+  // Vendored change: a failed copy shows on the button (alert glyph, "try
+  // again" name) as well as through `onError`, then returns to idle.
+  const settle = useCallback(
+    (next: "copied" | "error") => {
+      setState(next);
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = window.setTimeout(() => setState("idle"), timeout);
+    },
+    [timeout]
+  );
+
   const copyToClipboard = useCallback(async () => {
     if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
       onError?.(new Error("Clipboard API not available"));
+      settle("error");
       return;
     }
 
     try {
       await navigator.clipboard.writeText(getTextToCopy());
-      setIsCopied(true);
+      settle("copied");
       onCopy?.();
-      timeoutRef.current = window.setTimeout(() => setIsCopied(false), timeout);
     } catch (error) {
       onError?.(error as Error);
+      settle("error");
     }
-  }, [getTextToCopy, onCopy, onError, timeout]);
+  }, [getTextToCopy, onCopy, onError, settle]);
 
   useEffect(
     () => () => {
@@ -300,19 +318,24 @@ export const EnvironmentVariableCopyButton = ({
     []
   );
 
-  const Glyph = isCopied ? CheckIcon : CopyIcon;
+  const label = {
+    copied: `${name} copied`,
+    error: `Copying ${name} failed. Try again`,
+    idle: `Copy ${name}`,
+  }[state];
 
   return (
     <Button
       // Vendored change: an icon-only button needs a name; a caller's own aria-label (spread after) still wins.
-      aria-label={isCopied ? `${name} copied` : `Copy ${name}`}
-      className={cn("shrink-0", className)}
+      aria-label={label}
+      className={className}
+      data-state={state}
       onClick={copyToClipboard}
       size="icon"
       variant="ghost"
       {...props}
     >
-      {children ?? <Icon icon={Glyph} size="xs" tone="inherit" />}
+      {children ?? <Icon icon={COPY_GLYPH[state]} size="sm" tone={COPY_TONE[state]} />}
     </Button>
   );
 };

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { CheckboxMark, checkboxControlClassName } from "@/components/ui/checkbox"
 import { Icon } from "@/components/ui/icon"
+import { fieldBoxClassName, fieldTextClassName } from "@/components/ui/input"
 import { Kbd } from "@/components/ui/kbd"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { RadioIndicator, radioControlClassName } from "@/components/ui/radio"
@@ -118,7 +119,10 @@ function QuestionnaireChoice({
       data-slot="questionnaire-choice"
       disabled={disabled}
       className={cn(
-        "group/questionnaire-choice relative flex min-h-(--size-target-min) cursor-pointer items-start gap-3 rounded-lg bg-muted px-4.5 py-3.5 text-start type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter select-none hover:bg-accent has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-ring data-invalid:ring-[1.5px] data-invalid:ring-destructive data-checked:ring-[1.5px] data-checked:ring-action-ink",
+        // An optical-row at xl: 44 on one line (the touch floor), the
+        // indicator centred on the label's first line with the same space on
+        // every side, the label free to wrap.
+        "group/questionnaire-choice optical-row optical-xl relative cursor-pointer rounded-lg bg-muted text-start type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter select-none hover:bg-accent has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-ring data-invalid:ring-[1.5px] data-invalid:ring-destructive data-checked:ring-[1.5px] data-checked:ring-action-ink",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-40",
         className
       )}
@@ -136,8 +140,11 @@ function QuestionnaireChoice({
           <span
             aria-hidden="true"
             data-slot="questionnaire-choice-indicator"
+            // The 20px control is the row's marker: its own --icon-size lets
+            // optical-row centre it on the first line.
+            data-optical-icon=""
             className={cn(
-              "pointer-events-none translate-y-0.5",
+              "pointer-events-none [--icon-size:--spacing(5)]",
               state.type === "radio" ? radioControlClassName : checkboxControlClassName,
               "bg-background",
               state.checked && "bg-action text-action-foreground ring-0",
@@ -173,7 +180,9 @@ function QuestionnaireChoice({
                     onClick={(event) => event.stopPropagation()}
                     className={cn(
                       // pointer-events-auto: the disabled choice sets pointer-events-none on everything inside it.
-                      "pointer-events-auto relative z-20 ms-auto shrink-0 translate-y-0.5 self-start rounded-full text-muted-foreground",
+                      // A 28px button on a 20px line: it gives back its own
+                      // block padding so it centres on the first line.
+                      "pointer-events-auto relative z-20 -my-(--py-sm) ms-auto shrink-0 rounded-full text-muted-foreground",
                       "after:absolute after:-inset-2.5",
                       !disabled && "invisible"
                     )}
@@ -217,7 +226,8 @@ function QuestionnaireChoiceShortcut({
     <QuestionnairePrimitive.ChoiceShortcut
       data-slot="questionnaire-choice-shortcut"
       className={cn(
-        "pointer-events-none ms-auto hidden shrink-0 translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex",
+        // A 20px key cap on a 20px line: on the first line with no nudge.
+        "pointer-events-none ms-auto hidden shrink-0 group-data-[shortcut]/questionnaire-choice:inline-flex",
         className
       )}
       render={(renderProps, state) => (
@@ -239,9 +249,11 @@ function QuestionnaireInput({
     >
       <QuestionnairePrimitive.Input
         data-slot="questionnaire-input"
+        // The Input's field box; 44 on touch screens, 40 from sm.
         className={cn(
-          "min-h-10 w-full min-w-0 rounded-lg border-0 bg-muted px-3 py-1 type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive sm:min-h-0",
-          "placeholder:text-muted-foreground",
+          "optical optical-lg max-sm:optical-xl",
+          fieldBoxClassName,
+          fieldTextClassName,
           className
         )}
         {...props}
@@ -271,7 +283,7 @@ function QuestionnaireActions({
     <div
       data-slot="questionnaire-actions"
       className={cn(
-        "grid min-h-(--size-target-min) w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 sm:min-h-8",
+        "grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2",
         className
       )}
       {...props}
@@ -294,7 +306,7 @@ function QuestionnairePrevious({
       data-variant={variant}
       className={cn(
         buttonVariants({ size, variant }),
-        "col-start-1 row-start-1 min-h-(--size-target-min) justify-self-start sm:min-h-0",
+        "max-sm:optical-xl col-start-1 row-start-1 justify-self-start",
         className
       )}
       {...props}
@@ -319,7 +331,7 @@ function QuestionnaireSkip({
       data-variant={variant}
       className={cn(
         buttonVariants({ size, variant }),
-        "col-start-2 row-start-1 min-h-(--size-target-min) justify-self-end sm:min-h-0",
+        "max-sm:optical-xl col-start-2 row-start-1 justify-self-end",
         className
       )}
       {...props}
@@ -344,7 +356,7 @@ function QuestionnaireNext({
       data-variant={variant}
       className={cn(
         buttonVariants({ size, variant }),
-        "col-start-3 row-start-1 min-h-(--size-target-min) justify-self-end sm:min-h-0",
+        "max-sm:optical-xl col-start-3 row-start-1 justify-self-end",
         className
       )}
       {...props}
@@ -369,7 +381,7 @@ function QuestionnaireSubmit({
       data-variant={variant}
       className={cn(
         buttonVariants({ size, variant }),
-        "col-start-3 row-start-1 min-h-(--size-target-min) justify-self-end sm:min-h-0",
+        "max-sm:optical-xl col-start-3 row-start-1 justify-self-end",
         className
       )}
       {...props}

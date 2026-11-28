@@ -47,6 +47,7 @@ export type AgentWorkspaceProps = {
     onArchive?: (id: string) => void;
     onDelete?: (id: string) => void;
     onRestore?: (item: ConversationSummary) => void;
+    loading?: boolean;
   };
   models?: ModelOption[];
   sources?: PromptSource[];
@@ -218,7 +219,7 @@ export function AgentWorkspace({
         title={title}
         leading={
           hasHistory ? (
-            <SidebarTrigger className="min-h-(--size-target-min) min-w-(--size-target-min)" />
+            <SidebarTrigger size="icon-lg" />
           ) : undefined
         }
         voiceState={shownVoiceState}

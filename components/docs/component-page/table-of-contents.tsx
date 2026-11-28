@@ -4,12 +4,17 @@ import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
 
+import { TOP_NAV_ITEM_CURRENT } from "@/components/docs/chrome/nav-item";
+
 import { ExpandAllToggle } from "./doc-section";
 import { anchorsFor, tocFor, type ComponentDocSpec } from "./types";
 
 /* The wide-screen "On this page" list is the shell's (`chrome/on-this-page`),
    read from the sections' `data-toc`. Under 1200px that column goes, and this
-   strip of filled pills takes its place at the top of the page. */
+   strip of filled pills takes its place at the top of the page. Each pill is
+   an optical pill (32, the Expand all button's height). The current one takes
+   the nav item's cues (`chrome/nav-item.ts`): tint, weight, and a bar under
+   it with a gap each side; the strip leaves room for that bar below. */
 
 function useActiveAnchor(ids: string[]): string | null {
   const [active, setActive] = useState<string | null>(ids[0] ?? null);
@@ -50,7 +55,7 @@ export function AnchorStrip({
   return (
     <nav
       aria-label="Sections"
-      className="-mx-4 overflow-x-auto px-4 pt-8 scrollbar-thin sm:-mx-6 sm:px-6 min-[1200px]:hidden"
+      className="-mx-4 overflow-x-auto px-4 pt-8 pb-2 scrollbar-thin sm:-mx-6 sm:px-6 min-[1200px]:hidden"
     >
       <ul className="flex w-max items-center gap-1.5">
         <li>
@@ -64,10 +69,10 @@ export function AnchorStrip({
                 href={`#${entry.id}`}
                 aria-current={current ? "location" : undefined}
                 className={cn(
-                  "block rounded-full px-3 py-1.5 whitespace-nowrap transition-colors duration-fast ease-enter",
+                  "optical optical-md optical-pill relative flex items-center whitespace-nowrap transition-colors duration-fast ease-enter",
                   current
-                    ? "type-nav bg-accent text-foreground"
-                    : "type-small bg-muted text-muted-foreground hover:bg-accent hover:text-foreground",
+                    ? TOP_NAV_ITEM_CURRENT
+                    : "type-small bg-muted text-muted-foreground hover:bg-accent hover:text-foreground active:bg-accent",
                 )}
               >
                 {entry.title}

@@ -24,6 +24,7 @@ import {
   SidebarMenuAction,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSkeleton,
 } from "@/components/ui/sidebar";
 
 export type WorkspaceHistoryProps = {
@@ -35,7 +36,11 @@ export type WorkspaceHistoryProps = {
   onDelete?: (id: string) => void;
   onRestore?: (item: ConversationSummary) => void;
   now?: number;
+  /** The list is still being fetched: draw skeleton rows at the rows' footprint. */
+  loading?: boolean;
 };
+
+const SKELETON_ROWS = 5;
 
 export type HistoryBucket = "Today" | "Yesterday" | "Previous 7 days" | "Older";
 
@@ -74,6 +79,7 @@ export function WorkspaceHistory({
   onDelete,
   onRestore,
   now,
+  loading = false,
 }: WorkspaceHistoryProps) {
   // Read once per mount so server and client group identically.
   const [mountedAt] = React.useState(() => Date.now());
@@ -97,14 +103,24 @@ export function WorkspaceHistory({
     <>
       <SidebarHeader>
         {onNew ? (
-          <Button variant="outline" className="w-full justify-start gap-2" onClick={onNew}>
+          <Button variant="outline" className="w-full justify-start" onClick={onNew}>
             <Icon icon={PlusIcon} size="sm" tone="inherit" aria-hidden />
             New chat
           </Button>
         ) : null}
       </SidebarHeader>
       <SidebarContent>
-        {groups.length === 0 ? (
+        {loading ? (
+          <SidebarGroup aria-busy="true" aria-label="Loading conversations">
+            <SidebarMenu>
+              {Array.from({ length: SKELETON_ROWS }, (_, i) => (
+                <SidebarMenuItem key={i}>
+                  <SidebarMenuSkeleton />
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+        ) : groups.length === 0 ? (
           <p className="type-small px-6 py-4 text-muted-foreground">No conversations yet.</p>
         ) : (
           groups.map((group) => (

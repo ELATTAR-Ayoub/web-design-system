@@ -34,7 +34,9 @@ export function PreviewCode({
 
   return (
     <div className={cn("min-w-0 rounded-xl bg-muted p-1.5", className)}>
-      <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 py-2">
+      {/* The header band: optical padding at the small size on 14/20, so the
+          label clears the band's edge by what it clears its top. */}
+      <div className="optical optical-sm type-small flex flex-wrap items-center justify-between gap-y-2">
         <span id={headingId} className="type-label text-muted-foreground">
           {label}
         </span>
@@ -68,7 +70,8 @@ export function PreviewCode({
       <div
         data-slot="preview-stage"
         hidden={view !== "preview"}
-        className={cn("overflow-hidden rounded-lg bg-background", flush ? "" : "p-4 sm:p-6", stageClassName)}
+        // Concentric with the frame: 14 outer − 6 padding = 8, `rounded-md`.
+        className={cn("overflow-hidden rounded-md bg-background", flush ? "" : "p-4 sm:p-6", stageClassName)}
       >
         {children}
       </div>
@@ -78,7 +81,7 @@ export function PreviewCode({
           <CodeBlock
             code={source!}
             language={language}
-            className="max-h-(--height-doc-code) overflow-auto rounded-lg scrollbar-thin"
+            className="max-h-(--height-doc-code) overflow-auto rounded-md scrollbar-thin"
           />
         </div>
       )}

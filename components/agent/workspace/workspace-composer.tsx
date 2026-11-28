@@ -519,7 +519,7 @@ export function WorkspaceComposer({
       />
       {recording ? (
         <MicSelector onValueChange={setMicId} value={micId}>
-          <MicSelectorTrigger aria-label="Choose microphone" className="-ml-1 px-1" size="sm" type="button" variant="ghost" />
+          <MicSelectorTrigger aria-label="Choose microphone" size="icon-sm" type="button" variant="ghost" />
           <MicSelectorContent popoverOptions={{ align: "end", side: "top" }}>
             <MicSelectorInput />
             <MicSelectorEmpty />
@@ -629,12 +629,13 @@ export function WorkspaceComposer({
         {offerSummarise ? (
           <PromptInputButton
             aria-label="Summarise"
+            aria-busy={summarising || undefined}
             disabled={summarising || status !== "ready"}
             onClick={handleSummarise}
             tooltip="Condense this conversation to free up context"
             type="button"
           >
-            {summarising ? <Spinner /> : <Icon icon={ListCollapseIcon} size="md" />}
+            {summarising ? <Spinner aria-hidden data-optical-icon="" /> : <Icon icon={ListCollapseIcon} size="md" />}
             <span className="hidden @sm/composer:inline">Summarise</span>
           </PromptInputButton>
         ) : null}

@@ -87,4 +87,10 @@ describe("Terminal", () => {
       expect((span as HTMLElement).style.backgroundColor).toBe("");
     }
   });
+  it("shows an empty state before any output, and a running status while streaming", () => {
+    const { rerender } = render(<Terminal output="" />);
+    expect(screen.getByText("No output yet")).toBeInTheDocument();
+    rerender(<Terminal isStreaming output="" />);
+    expect(screen.getByRole("status")).toHaveTextContent("Running");
+  });
 });

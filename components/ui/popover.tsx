@@ -78,7 +78,10 @@ function PopoverContent({
           naming?.hasDescription ? naming.descriptionId : undefined
         }
         className={cn(
-          "z-50 flex w-72 origin-(--radix-popover-content-transform-origin) flex-col gap-3 rounded-xl bg-popover p-4 type-small text-popover-foreground shadow-lg outline-hidden data-open:anim-open data-closed:anim-close",
+          // Optical panel padding: `--py-xl` above and below, the derived pad
+          // beside, so the first line clears the side by what it clears the
+          // top (12 + 5 = 17 at 14/20). A caller's `p-*` still replaces it.
+          "optical optical-xl z-50 flex w-72 origin-(--radix-popover-content-transform-origin) flex-col gap-3 rounded-xl bg-popover type-small text-popover-foreground shadow-lg outline-hidden data-open:anim-open data-closed:anim-close",
           className
         )}
         {...props}

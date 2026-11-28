@@ -1,11 +1,14 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Row } from "@/components/ds/kit";
+import { CircleAlert, Plus, RotateCw } from "lucide-react";
+
+import { Code, Meta, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
@@ -13,6 +16,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Spinner } from "@/components/ui/spinner";
 
 import { DropdownMenuShowcase } from "./dropdown-menu-showcase";
 import { meta } from "./meta";
@@ -37,11 +42,11 @@ const [appearance, setAppearance] = useState("system");
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
-    <Button variant="ghost" className="gap-2.5 px-2">
-      <Avatar className="size-7">
+    <Button variant="ghost" className="glyph-xl">
+      <Avatar size="sm" data-optical-icon>
         <AvatarFallback className="type-number-sm">VW</AvatarFallback>
       </Avatar>
-      <span className="type-small text-foreground">voidwing</span>
+      <span className="text-foreground">voidwing</span>
     </Button>
   </DropdownMenuTrigger>
   <DropdownMenuContent align="start" className="w-64">
@@ -170,6 +175,92 @@ export function AccountMenu() {
   <DropdownMenuRadioItem value="value">Highest value</DropdownMenuRadioItem>
   <DropdownMenuRadioItem value="rarity">Rarity</DropdownMenuRadioItem>
 </DropdownMenuRadioGroup>`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "A menu whose items arrive from a request has three more states than the ones it rests in. Each holds the row's footprint — a Spinner in the icon slot, not a taller panel — and none is an empty panel the reader has to guess about. Open each.",
+      label: "Saved searches: loading · empty · error",
+      render: (
+        <StateGrid cols={3}>
+          <StateCell label="loading" note="aria-busy on the content">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline">Saved searches</Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-60" aria-busy="true">
+                <DropdownMenuItem disabled>
+                  <Spinner aria-hidden />
+                  Loading saved searches…
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </StateCell>
+          <StateCell label="empty" note="A disabled row, never a blank panel">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline">Saved searches</Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-60">
+                <DropdownMenuItem disabled>No saved searches yet</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <Icon icon={Plus} size="sm" tone="subtle" />
+                  Save this search
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </StateCell>
+          <StateCell label="error" note="Says what failed, offers the retry">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline">Saved searches</Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-60">
+                <DropdownMenuItem disabled>
+                  <Icon icon={CircleAlert} size="sm" tone="error" />
+                  Couldn&rsquo;t load your searches.
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <Icon icon={RotateCw} size="sm" tone="subtle" />
+                  Try again
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `// loading — the row keeps its height; the Spinner takes the icon slot
+<DropdownMenuContent aria-busy="true">
+  <DropdownMenuItem disabled>
+    <Spinner aria-hidden />
+    Loading saved searches…
+  </DropdownMenuItem>
+</DropdownMenuContent>
+
+// empty — say so, and offer the way to fill it
+<DropdownMenuContent>
+  <DropdownMenuItem disabled>No saved searches yet</DropdownMenuItem>
+  <DropdownMenuSeparator />
+  <DropdownMenuItem>
+    <Icon icon={Plus} size="sm" tone="subtle" />
+    Save this search
+  </DropdownMenuItem>
+</DropdownMenuContent>
+
+// error — what failed, then the next step
+<DropdownMenuContent>
+  <DropdownMenuItem disabled>
+    <Icon icon={CircleAlert} size="sm" tone="error" />
+    Couldn't load your searches.
+  </DropdownMenuItem>
+  <DropdownMenuItem onSelect={(event) => { event.preventDefault(); retry(); }}>
+    <Icon icon={RotateCw} size="sm" tone="subtle" />
+    Try again
+  </DropdownMenuItem>
+</DropdownMenuContent>`,
     },
     {
       kind: "disclosure",

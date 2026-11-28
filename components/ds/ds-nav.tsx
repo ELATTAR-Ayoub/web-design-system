@@ -42,6 +42,15 @@ function groupByFamily(
   return out;
 }
 
+// A nav row on the optical box (32 at 14/20). The current page carries more
+// than a fill (reel 10): weight, the fill, and an ink bar on the inline-start
+// side with a gap on both sides — off the item and off the panel edge.
+const NAV_ITEM =
+  "optical optical-md relative flex rounded-md outline-none transition-colors duration-fast ease-enter focus-visible:ring-2 focus-visible:ring-ring";
+const NAV_ITEM_CURRENT =
+  "type-nav bg-accent text-foreground before:absolute before:inset-y-2 before:-start-2.5 before:w-0.75 before:rounded-full before:bg-foreground";
+const NAV_ITEM_REST = "type-small text-muted-foreground hover:bg-accent hover:text-foreground";
+
 function NavTree({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
 
@@ -65,8 +74,10 @@ function NavTree({ onNavigate }: { onNavigate?: () => void }) {
             {groupByFamily(group.categories).map(({ family, entries }) => (
               <div key={family ?? "_"} className={family ? "mb-5" : undefined}>
                 {family && (
-                  <p className="type-xsmall px-3 pb-2 text-muted-foreground">
-                    {FAMILY_LABEL[family]}
+                  // The inset is derived at the rows' 14px, so the label's
+                  // text starts where theirs does.
+                  <p className="type-small optical-inline optical-md pb-2 text-muted-foreground">
+                    <span className="type-xsmall">{FAMILY_LABEL[family]}</span>
                   </p>
                 )}
                 <ul className="flex flex-col gap-0.5">
@@ -79,12 +90,7 @@ function NavTree({ onNavigate }: { onNavigate?: () => void }) {
                       href={href}
                       onClick={onNavigate}
                       aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "block rounded-md px-3 py-1.75 transition-colors duration-fast ease-enter",
-                        active
-                          ? "type-nav bg-accent text-foreground"
-                          : "type-small text-muted-foreground hover:bg-accent hover:text-foreground",
-                      )}
+                      className={cn(NAV_ITEM, active ? NAV_ITEM_CURRENT : NAV_ITEM_REST)}
                     >
                       {category.title}
                     </Link>

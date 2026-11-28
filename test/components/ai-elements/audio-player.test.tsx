@@ -5,7 +5,7 @@
  * proves the composition mounts, wires its slots, and takes its colours from
  * system tokens.
  */
-import { render } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -97,6 +97,33 @@ describe("AudioPlayer", () => {
     remote.unmount();
     render(<Example remote={false} />);
     expect(document.querySelector("audio")).toHaveAttribute("src", "data:audio/mpeg;base64,AAAA");
+  });
+
+  it("shows a loading spinner while the audio loads and an error with a retry when it fails", () => {
+    render(<Example />);
+    const audio = document.querySelector("audio") as HTMLAudioElement;
+    const load = vi.spyOn(audio, "load").mockImplementation(() => {});
+    fireEvent(audio, new Event("loadstart"));
+    expect(document.querySelector('[data-slot="audio-player"]')).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByRole("status", { name: "Loading audio" })).toBeInTheDocument();
+    fireEvent(audio, new Event("canplay"));
+    expect(document.querySelector('[data-slot="audio-player-status"]')).toBeNull();
+    fireEvent(audio, new Event("error"));
+    expect(screen.getByRole("alert")).toHaveTextContent("Couldn't load the audio.");
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(load).toHaveBeenCalled();
+  });
+
+  it("every icon-only control, mute included, is the icon-sm Button", () => {
+    render(<Example />);
+    for (const slot of [
+      "audio-player-play-button",
+      "audio-player-seek-backward-button",
+      "audio-player-seek-forward-button",
+      "audio-player-mute-button",
+    ]) {
+      expect(document.querySelector(`[data-slot="${slot}"]`), slot).toHaveAttribute("data-size", "icon-sm");
+    }
   });
 
   it("toolbar buttons stay small; the ranges keep a usable hit height", () => {

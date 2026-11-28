@@ -56,7 +56,8 @@ function RadioGroupItem({
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "disabled:cursor-not-allowed disabled:opacity-40",
         "aria-invalid:ring-[1.5px] aria-invalid:ring-destructive",
-        "data-[state=checked]:bg-action data-[state=checked]:ring-0",
+        "enabled:hover:ring-ring enabled:active:bg-accent",
+        "data-[state=checked]:bg-action data-[state=checked]:ring-0 enabled:data-[state=checked]:hover:brightness-[.92]",
         className
       )}
       {...props}

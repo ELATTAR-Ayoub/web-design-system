@@ -31,7 +31,7 @@ const FONT_SIZES = [
 // the later one wins, as a caller's className should.
 const TYPE_ROLES = FONT_SIZES.map((role) => `type-${role}`)
 
-export const twMerge = extendTailwindMerge<"typeset" | "ground" | "mark" | "optical-size" | "optical-shape" | "glyph-size">({
+export const twMerge = extendTailwindMerge<"typeset" | "ground" | "mark" | "optical-size" | "optical-shape" | "glyph-size" | "optical-inline">({
   extend: {
     classGroups: {
       "font-size": [{ text: [...FONT_SIZES] }],
@@ -46,10 +46,14 @@ export const twMerge = extendTailwindMerge<"typeset" | "ground" | "mark" | "opti
       // replaces it and the rectangle loses the curve compensation with it.
       "optical-size": ["optical-xs", "optical-sm", "optical-md", "optical-lg", "optical-xl"],
       "optical-shape": ["optical-pill"],
+      // `optical-inline` sets inline padding, so a later p-*/px-* replaces it.
+      "optical-inline": ["optical-inline"],
       "glyph-size": ["glyph-xs", "glyph-sm", "glyph-md", "glyph-lg", "glyph-xl"],
     },
     conflictingClassGroups: {
       rounded: ["optical-shape"],
+      p: ["optical-inline"],
+      px: ["optical-inline"],
     },
   },
 })

@@ -4,7 +4,7 @@ import * as React from "react"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react"
+import { ChevronDownIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
 
 function Accordion({
@@ -33,6 +33,9 @@ function AccordionItem({
   )
 }
 
+// An `optical-row` at xl (44 on one line, the touch floor): the title may wrap
+// and the chevron stays centred on its first line, as far from the end as the
+// title is from the top. One chevron, turned when open.
 function AccordionTrigger({
   className,
   children,
@@ -43,14 +46,17 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger relative flex flex-1 items-center justify-between gap-4 rounded-xl px-4.5 py-3.5 text-left type-nav text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
+          "group/accordion-trigger optical-row optical-xl relative flex-1 rounded-xl text-start type-nav text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40",
           className
         )}
         {...props}
       >
         {children}
-        <Icon icon={ChevronDownIcon} data-slot="accordion-trigger-icon" className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden" />
-        <Icon icon={ChevronUpIcon} data-slot="accordion-trigger-icon" className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline" />
+        <Icon
+          icon={ChevronDownIcon}
+          data-slot="accordion-trigger-icon"
+          className="pointer-events-none ms-auto! text-muted-foreground transition-transform duration-normal ease-enter group-hover/accordion-trigger:text-foreground group-aria-expanded/accordion-trigger:rotate-180"
+        />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )
@@ -67,9 +73,11 @@ function AccordionContent({
       className="overflow-hidden type-small [--unfold-h:var(--radix-accordion-content-height)] data-open:anim-expand data-closed:anim-collapse"
       {...props}
     >
+      {/* The trigger's inline inset (same size, same 14/20 metrics), so the
+          answer starts under the question's first letter. */}
       <div
         className={cn(
-          "px-4.5 pt-0 pb-4 text-muted-foreground [&_a]:text-action-ink [&_a]:underline [&_a]:underline-offset-[0.2em] [&_p:not(:last-child)]:mb-4",
+          "optical-inline optical-xl pb-(--py-xl) text-muted-foreground [&_a]:text-action-ink [&_a]:underline [&_a]:underline-offset-[0.2em] [&_p:not(:last-child)]:mb-4",
           className
         )}
       >

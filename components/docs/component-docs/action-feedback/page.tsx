@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Code, Meta, Note, Row } from "@/components/ds/kit";
+import { Code, Meta, Note, Row, StateCell, StateGrid } from "@/components/ds/kit";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
@@ -139,6 +139,22 @@ export const spec: ComponentDocSpec = {
                 },
               ]}
             />
+          ),
+        },
+        {
+          label: "The host states press smooths",
+          body: (
+            <StateGrid cols={3}>
+              <StateCell label="rest" note="Hover it: colour at 240ms, the 1px rise at 420ms">
+                <Button>Publish</Button>
+              </StateCell>
+              <StateCell label="loading" note="Button loading · the spinner takes the icon slot; nothing moves">
+                <Button loading>Publish</Button>
+              </StateCell>
+              <StateCell label="disabled" note="40% opacity · press never animates it">
+                <Button disabled>Publish</Button>
+              </StateCell>
+            </StateGrid>
           ),
         },
       ],

@@ -4,12 +4,13 @@
   "title": "Textarea",
   "description": "The `textarea` base component (shadcn/Radix chassis, restyled through Elattar Design System tokens).",
   "registryDependencies": [
-    "@elattar/source-foundation"
+    "@elattar/source-foundation",
+    "@elattar/input"
   ],
   "files": [
     {
       "path": "components/ui/textarea.tsx",
-      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\n        \"flex field-sizing-content min-h-20 w-full rounded-lg border-0 bg-muted px-3 py-2.5 type-small text-foreground\",\n        \"transition-[background-color,box-shadow] duration-fast ease-enter\",\n        \"placeholder:text-muted-foreground\",\n        \"hover:bg-accent\",\n        \"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n        \"disabled:cursor-not-allowed disabled:opacity-40\",\n        \"aria-invalid:ring-[1.5px] aria-invalid:ring-destructive\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea }\n",
+      "content": "import * as React from \"react\"\r\n\r\nimport { cn } from \"@/lib/utils\"\r\nimport { fieldBoxClassName, fieldTextClassName } from \"@/components/ui/input\"\r\n\r\n// The input's box (optical-lg), grown to its content: the first line sits\r\n// exactly where a one-line input puts its text.\r\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\r\n  return (\r\n    <textarea\r\n      data-slot=\"textarea\"\r\n      className={cn(\r\n        \"optical optical-lg flex field-sizing-content min-h-20\",\r\n        fieldBoxClassName,\r\n        fieldTextClassName,\r\n        className\r\n      )}\r\n      {...props}\r\n    />\r\n  )\r\n}\r\n\r\nexport { Textarea }\r\n",
       "type": "registry:ui"
     }
   ],

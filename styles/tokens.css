@@ -398,7 +398,9 @@
   --secondary-foreground: var(--foreground);
   --border: var(--neutral-200);
   --input: var(--border);
-  --ring: var(--neutral-400);
+  /* One step darker than the reference (neutral 400 measures 2.59:1 on white,
+     under the 3:1 a focus ring needs); neutral 500 is 4.8:1. */
+  --ring: var(--neutral-500);
 
   /* The accent. Change these three to re-accent the whole system. */
   --action: var(--neutral-900);

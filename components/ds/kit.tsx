@@ -10,7 +10,23 @@ import { siblings, type DsGroup } from "@/lib/ds/nav";
 
 /* The documentation kit, on the reading system: space and fill, never lines.
    Groups are gaps and filled surfaces (`bg-muted`, a `bg-background` tile on
-   it). No border separates one area from another. */
+   it). No border separates one area from another.
+
+   Nested fills are concentric: a tile inside a `rounded-xl` (14) surface with
+   `p-1.5` (6) takes 14 − 6 = 8, `rounded-md`. Icon-and-text pieces sit on the
+   optical utilities (styles/utilities.css), never hand padding. */
+
+/** The inset a tile keeps inside a specimen surface, and the radius that keeps
+ *  the two corners concentric (outer `rounded-xl` − `p-1.5` = `rounded-md`). */
+const SURFACE = "rounded-xl bg-muted p-1.5";
+const TILE = "rounded-md bg-background";
+
+/** A glyph beside text that may wrap, inside a tile that already has its
+ *  padding: the glyph centres on the FIRST line. `optical-row` without the box
+ *  (see the `optical-mark` utility request). Put the text's type role on the
+ *  row so the glyph reads the right line height. */
+const MARK_ROW =
+  "flex items-start gap-2.5 [&>svg]:my-[calc((var(--lh)-var(--icon-size))/2)]";
 
 export type PageFact = { k: string; v: React.ReactNode };
 
@@ -103,16 +119,17 @@ export function Panel({
   flush?: boolean;
 }) {
   return (
-    <div className={cn("min-w-0 rounded-xl bg-muted p-1.5", className)}>
+    <div className={cn("min-w-0", SURFACE, className)}>
       {(label || note) && (
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-3.5 pt-2.5 pb-2.5">
+        <div className="optical optical-lg type-label flex flex-wrap items-baseline justify-between gap-y-1">
           {label && <span className="type-label text-muted-foreground">{label}</span>}
           {note && <span className="type-xsmall text-muted-foreground">{note}</span>}
         </div>
       )}
       <div
         className={cn(
-          "min-w-0 overflow-hidden rounded-lg bg-background",
+          "min-w-0 overflow-hidden",
+          TILE,
           flush ? "" : "p-4 sm:p-6",
           bodyClassName,
         )}
@@ -193,8 +210,8 @@ export function StateCell({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-3 rounded-xl bg-muted p-1.5 pb-4", className)}>
-      <div className="flex min-h-20 items-center justify-center rounded-lg bg-background p-4">
+    <div className={cn("flex flex-col gap-3 pb-4", SURFACE, className)}>
+      <div className={cn("flex min-h-20 items-center justify-center p-4", TILE)}>
         {children}
       </div>
       <div className="flex flex-col gap-1 px-2 text-center">
@@ -270,9 +287,9 @@ export function DoDont({
         <p className="type-nav text-foreground">Do</p>
         <ul className="flex flex-col gap-1.5">
           {dos.map((d) => (
-            <li key={d} className="grid grid-cols-[1rem_1fr] gap-2.5">
-              <Icon icon={Check} size="sm" tone="success" className="mt-0.75" />
-              <span className="type-small text-muted-foreground">{d}</span>
+            <li key={d} className={cn(MARK_ROW, "type-small text-muted-foreground")}>
+              <Icon icon={Check} size="sm" tone="success" />
+              <span>{d}</span>
             </li>
           ))}
         </ul>
@@ -281,9 +298,9 @@ export function DoDont({
         <p className="type-nav text-foreground">Don&rsquo;t</p>
         <ul className="flex flex-col gap-1.5">
           {donts.map((d) => (
-            <li key={d} className="grid grid-cols-[1rem_1fr] gap-2.5">
-              <Icon icon={X} size="sm" tone="error" className="mt-0.75" />
-              <span className="type-small text-muted-foreground">{d}</span>
+            <li key={d} className={cn(MARK_ROW, "type-small text-muted-foreground")}>
+              <Icon icon={X} size="sm" tone="error" />
+              <span>{d}</span>
             </li>
           ))}
         </ul>
@@ -309,18 +326,15 @@ export function Note({
   return (
     <div
       role="note"
+      // An optical row: the glyph centres on the first line, as far from the
+      // edge as from the text, however many lines follow.
       className={cn(
-        "grid grid-cols-[1.25rem_minmax(0,1fr)] gap-3 rounded-xl bg-muted px-4.5 py-4",
+        "optical-row optical-xl type-small rounded-xl bg-muted text-muted-foreground",
         className,
       )}
     >
-      <Icon
-        icon={danger ? TriangleAlert : Info}
-        size="md"
-        tone={danger ? "error" : "muted"}
-        className="mt-1"
-      />
-      <div className="type-small text-muted-foreground">
+      <Icon icon={danger ? TriangleAlert : Info} size="md" tone={danger ? "error" : "muted"} />
+      <div className="min-w-0">
         {title && <p className="type-nav mb-1 text-foreground">{title}</p>}
         {children}
       </div>
@@ -351,15 +365,15 @@ export function IndexCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col gap-2 rounded-xl bg-muted p-5 transition-colors duration-fast ease-enter hover:bg-accent"
+      className="group flex flex-col gap-2 rounded-xl bg-muted p-5 outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="type-h5 text-foreground">{title}</h3>
+      <div className={cn(MARK_ROW, "type-h5 justify-between")}>
+        <h3 className="text-foreground">{title}</h3>
         <Icon
           icon={ArrowRight}
           size="md"
           tone="muted"
-          className="mt-1 transition-transform duration-normal ease-enter group-hover:translate-x-0.75"
+          className="transition-transform duration-normal ease-enter group-hover:translate-x-0.75 group-focus-visible:translate-x-0.75"
         />
       </div>
       <p className="type-small grow text-muted-foreground">{blurb}</p>
@@ -368,7 +382,7 @@ export function IndexCard({
           {contents.map((c) => (
             <li
               key={c}
-              className="type-xsmall rounded-full bg-background px-2.5 py-1 text-muted-foreground"
+              className="type-xsmall optical optical-xs optical-pill bg-background text-muted-foreground"
             >
               {c}
             </li>
@@ -378,6 +392,10 @@ export function IndexCard({
     </Link>
   );
 }
+
+/** One optical box: the arrow sits as far from the edge as from the text. */
+const PAGER_LINK =
+  "group optical optical-xl type-small flex min-w-0 items-center rounded-xl bg-muted outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 /** Previous and next page: two filled cards, no rule above them. */
 export function Pager({
@@ -393,7 +411,7 @@ export function Pager({
       {prev ? (
         <Link
           href={prev.href}
-          className="group flex min-w-0 items-center gap-3.5 rounded-xl bg-muted px-4.5 py-4 transition-colors duration-fast ease-enter hover:bg-accent"
+          className={cn(PAGER_LINK, "justify-start")}
         >
           <Icon
             icon={ArrowLeft}
@@ -412,7 +430,7 @@ export function Pager({
       {next ? (
         <Link
           href={next.href}
-          className="group flex min-w-0 items-center justify-end gap-3.5 rounded-xl bg-muted px-4.5 py-4 text-right transition-colors duration-fast ease-enter hover:bg-accent sm:col-start-2"
+          className={cn(PAGER_LINK, "justify-end text-right sm:col-start-2")}
         >
           <span className="flex min-w-0 flex-col gap-0.5">
             <span className="type-label text-muted-foreground">Next</span>

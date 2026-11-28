@@ -10,7 +10,7 @@ export const spec: ComponentDocSpec = {
   name: "voice",
   omitted: {
     preview: "voice is a hook with no rendered surface of its own — there is nothing to place. The Examples section below shows a small control built on top of it.",
-    states: "A hook has no interaction state of its own — isSpeaking and isPaused are data useBrowserSpeech returns, consumed and rendered as state by whatever control a caller builds, such as the Speak / Stop button in Examples.",
+    states: "A hook has no interaction state of its own — isSpeaking and isPaused are data useBrowserSpeech returns, consumed and rendered as state by whatever control a caller builds, such as the Speak / Stop button in Examples. That specimen also holds the voice list's place with a Skeleton while the browser is still listing its voices, so nothing jumps when they land.",
     keyboard: "The hook renders no element, so it is never focused or reached by Tab. Keyboard behaviour belongs to the control built on top — the native button and select in Examples.",
     responsive: "A hook with no markup has no layout to reflow, zoom or mirror. The specimen under Examples is built from the system's own Button and Select, which carry their own responsive behaviour.",
   },

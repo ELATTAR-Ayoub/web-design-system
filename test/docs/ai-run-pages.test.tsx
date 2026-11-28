@@ -124,9 +124,9 @@ describe("main controls", () => {
     expect(screen.getByRole("button", { name: "Export invoices for a month as CSV" })).toBeInTheDocument();
   });
 
-  it("ai-context: the trigger shows the used percentage and the ring is named", () => {
+  it("ai-context: the trigger is named with the used percentage", () => {
     render(<ContextShowcase />);
-    expect(screen.getAllByRole("img", { name: "Model context usage" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: /^Model context usage: [\d.]+% used$/ }).length).toBeGreaterThan(0);
     expect(screen.getAllByText("27.2%").length).toBeGreaterThan(0);
   });
 });

@@ -9,7 +9,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import type { LanguageModelUsage } from "ai";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { createContext, useContext, useMemo } from "react";
 import { getUsage } from "tokenlens";
 
@@ -18,6 +18,17 @@ const ICON_RADIUS = 10;
 const ICON_VIEWBOX = 24;
 const ICON_CENTER = 12;
 const ICON_STROKE_WIDTH = 2;
+
+// Built once, not on every render of every row.
+const percentFormat = new Intl.NumberFormat("en-US", {
+  maximumFractionDigits: 1,
+  style: "percent",
+});
+const compactFormat = new Intl.NumberFormat("en-US", { notation: "compact" });
+const currencyFormat = new Intl.NumberFormat("en-US", {
+  currency: "USD",
+  style: "currency",
+});
 
 type ModelId = string;
 
@@ -40,6 +51,19 @@ const useContextValue = () => {
   return context;
 };
 
+// Vendored change: an unknown window (`maxTokens` of 0) reads as 0% used
+// instead of NaN, and usage past the window is clamped to 100%.
+const usedFraction = (usedTokens: number, maxTokens: number) =>
+  maxTokens > 0 ? Math.min(Math.max(usedTokens / maxTokens, 0), 1) : 0;
+
+const costOf = (
+  modelId: ModelId | undefined,
+  usage: Parameters<typeof getUsage>[0]["usage"]
+) =>
+  currencyFormat.format(
+    (modelId ? getUsage({ modelId, usage }).costUSD?.totalUSD : undefined) ?? 0
+  );
+
 export type ContextProps = ComponentProps<typeof HoverCard> & ContextSchema;
 
 export const Context = ({
@@ -61,20 +85,17 @@ export const Context = ({
   );
 };
 
+// A 20px ring drawn as the trigger's icon: a direct svg child of the optical
+// Button, sized by the trigger's `glyph-lg`.
 const ContextIcon = () => {
   const { usedTokens, maxTokens } = useContextValue();
   const circumference = 2 * Math.PI * ICON_RADIUS;
-  const usedPercent = usedTokens / maxTokens;
-  const dashOffset = circumference * (1 - usedPercent);
+  const dashOffset = circumference * (1 - usedFraction(usedTokens, maxTokens));
 
   return (
     <svg
-      aria-label="Model context usage"
-      height="20"
-      role="img"
-      style={{ color: "currentcolor" }}
+      aria-hidden="true"
       viewBox={`0 0 ${ICON_VIEWBOX} ${ICON_VIEWBOX}`}
-      width="20"
     >
       <circle
         cx={ICON_CENTER}
@@ -85,6 +106,7 @@ const ContextIcon = () => {
         strokeWidth={ICON_STROKE_WIDTH}
       />
       <circle
+        className="origin-center -rotate-90"
         cx={ICON_CENTER}
         cy={ICON_CENTER}
         fill="none"
@@ -94,7 +116,6 @@ const ContextIcon = () => {
         strokeDashoffset={dashOffset}
         strokeLinecap="round"
         strokeWidth={ICON_STROKE_WIDTH}
-        style={{ transform: "rotate(-90deg)", transformOrigin: "center" }}
       />
     </svg>
   );
@@ -102,21 +123,27 @@ const ContextIcon = () => {
 
 export type ContextTriggerProps = ComponentProps<typeof Button>;
 
-export const ContextTrigger = ({ children, ...props }: ContextTriggerProps) => {
+export const ContextTrigger = ({
+  children,
+  className,
+  ...props
+}: ContextTriggerProps) => {
   const { usedTokens, maxTokens } = useContextValue();
-  const usedPercent = usedTokens / maxTokens;
-  const renderedPercent = new Intl.NumberFormat("en-US", {
-    maximumFractionDigits: 1,
-    style: "percent",
-  }).format(usedPercent);
+  const renderedPercent = percentFormat.format(
+    usedFraction(usedTokens, maxTokens)
+  );
 
   return (
     <HoverCardTrigger asChild>
       {children ?? (
-        <Button type="button" variant="ghost" {...props}>
-          <span className="type-nav text-muted-foreground">
-            {renderedPercent}
-          </span>
+        <Button
+          aria-label={`Model context usage: ${renderedPercent} used`}
+          className={cn("glyph-lg tabular-nums", className)}
+          type="button"
+          variant="ghost"
+          {...props}
+        >
+          {renderedPercent}
           <ContextIcon />
         </Button>
       )}
@@ -126,6 +153,9 @@ export const ContextTrigger = ({ children, ...props }: ContextTriggerProps) => {
 
 export type ContextContentProps = ComponentProps<typeof HoverCardContent>;
 
+// The card's 8px padding holds three bands whose text is inset optically
+// (`optical-md` at the small role); the footer's fill is concentric with the
+// card: 14px corners less the 8px padding.
 export const ContextContent = ({
   className,
   ...props
@@ -136,6 +166,8 @@ export const ContextContent = ({
   />
 );
 
+const bandClass = "optical optical-md w-full type-small";
+
 export type ContextContentHeaderProps = ComponentProps<"div">;
 
 export const ContextContentHeader = ({
@@ -144,32 +176,25 @@ export const ContextContentHeader = ({
   ...props
 }: ContextContentHeaderProps) => {
   const { usedTokens, maxTokens } = useContextValue();
-  const usedPercent = usedTokens / maxTokens;
-  const displayPct = new Intl.NumberFormat("en-US", {
-    maximumFractionDigits: 1,
-    style: "percent",
-  }).format(usedPercent);
-  const used = new Intl.NumberFormat("en-US", {
-    notation: "compact",
-  }).format(usedTokens);
-  const total = new Intl.NumberFormat("en-US", {
-    notation: "compact",
-  }).format(maxTokens);
+  const fraction = usedFraction(usedTokens, maxTokens);
 
   return (
-    <div className={cn("w-full space-y-2 px-2.5 py-2", className)} {...props}>
+    <div className={cn(bandClass, "space-y-2", className)} {...props}>
       {children ?? (
         <>
-          <div className="type-small flex items-center justify-between gap-3">
-            <p className="type-number-sm">{displayPct}</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="type-number-sm">{percentFormat.format(fraction)}</p>
             <p className="type-number-sm text-muted-foreground">
-              {used} / {total}
+              {compactFormat.format(usedTokens)} /{" "}
+              {maxTokens > 0 ? compactFormat.format(maxTokens) : "—"}
             </p>
           </div>
-          <div className="space-y-2">
-            {/* Vendored change: a thin meter — the card already says the figure in words. */}
-            <Progress className="h-2 bg-muted" value={usedPercent * PERCENT_MAX} />
-          </div>
+          {/* Vendored change: a thin meter — the card already says the figure in words. */}
+          <Progress
+            aria-label="Context used"
+            className="h-2 bg-muted"
+            value={fraction * PERCENT_MAX}
+          />
         </>
       )}
     </div>
@@ -183,7 +208,10 @@ export const ContextContentBody = ({
   className,
   ...props
 }: ContextContentBodyProps) => (
-  <div className={cn("flex w-full flex-col gap-1.5 px-2.5 py-2", className)} {...props}>
+  <div
+    className={cn(bandClass, "flex flex-col gap-y-1.5 empty:hidden", className)}
+    {...props}
+  >
     {children}
   </div>
 );
@@ -196,24 +224,16 @@ export const ContextContentFooter = ({
   ...props
 }: ContextContentFooterProps) => {
   const { modelId, usage } = useContextValue();
-  const costUSD = modelId
-    ? getUsage({
-        modelId,
-        usage: {
-          input: usage?.inputTokens ?? 0,
-          output: usage?.outputTokens ?? 0,
-        },
-      }).costUSD?.totalUSD
-    : undefined;
-  const totalCost = new Intl.NumberFormat("en-US", {
-    currency: "USD",
-    style: "currency",
-  }).format(costUSD ?? 0);
+  const totalCost = costOf(modelId, {
+    input: usage?.inputTokens ?? 0,
+    output: usage?.outputTokens ?? 0,
+  });
 
   return (
     <div
       className={cn(
-        "type-small flex w-full items-center justify-between gap-3 rounded-lg bg-muted px-2.5 py-2",
+        bandClass,
+        "flex items-center justify-between rounded-sm bg-muted",
         className
       )}
       {...props}
@@ -228,23 +248,28 @@ export const ContextContentFooter = ({
   );
 };
 
-const TokensWithCost = ({
+// One usage row: label left, figure and cost right. Shared by the four rows.
+const UsageRow = ({
+  label,
   tokens,
   costText,
-}: {
-  tokens?: number;
-  costText?: string;
+  className,
+  ...props
+}: ComponentProps<"div"> & {
+  label: ReactNode;
+  tokens: number;
+  costText: string;
 }) => (
-  <span>
-    {tokens === undefined
-      ? "—"
-      : new Intl.NumberFormat("en-US", {
-          notation: "compact",
-        }).format(tokens)}
-    {costText ? (
+  <div
+    className={cn("type-small flex items-center justify-between gap-3", className)}
+    {...props}
+  >
+    <span className="text-muted-foreground">{label}</span>
+    <span className="tabular-nums">
+      {compactFormat.format(tokens)}
       <span className="ml-2 text-muted-foreground">• {costText}</span>
-    ) : null}
-  </span>
+    </span>
+  </div>
 );
 
 export type ContextInputUsageProps = ComponentProps<"div">;
@@ -265,25 +290,14 @@ export const ContextInputUsage = ({
     return null;
   }
 
-  const inputCost = modelId
-    ? getUsage({
-        modelId,
-        usage: { input: inputTokens, output: 0 },
-      }).costUSD?.totalUSD
-    : undefined;
-  const inputCostText = new Intl.NumberFormat("en-US", {
-    currency: "USD",
-    style: "currency",
-  }).format(inputCost ?? 0);
-
   return (
-    <div
-      className={cn("type-small flex items-center justify-between", className)}
+    <UsageRow
+      className={className}
+      costText={costOf(modelId, { input: inputTokens, output: 0 })}
+      label="Input"
+      tokens={inputTokens}
       {...props}
-    >
-      <span className="text-muted-foreground">Input</span>
-      <TokensWithCost costText={inputCostText} tokens={inputTokens} />
-    </div>
+    />
   );
 };
 
@@ -305,25 +319,14 @@ export const ContextOutputUsage = ({
     return null;
   }
 
-  const outputCost = modelId
-    ? getUsage({
-        modelId,
-        usage: { input: 0, output: outputTokens },
-      }).costUSD?.totalUSD
-    : undefined;
-  const outputCostText = new Intl.NumberFormat("en-US", {
-    currency: "USD",
-    style: "currency",
-  }).format(outputCost ?? 0);
-
   return (
-    <div
-      className={cn("type-small flex items-center justify-between", className)}
+    <UsageRow
+      className={className}
+      costText={costOf(modelId, { input: 0, output: outputTokens })}
+      label="Output"
+      tokens={outputTokens}
       {...props}
-    >
-      <span className="text-muted-foreground">Output</span>
-      <TokensWithCost costText={outputCostText} tokens={outputTokens} />
-    </div>
+    />
   );
 };
 
@@ -345,25 +348,14 @@ export const ContextReasoningUsage = ({
     return null;
   }
 
-  const reasoningCost = modelId
-    ? getUsage({
-        modelId,
-        usage: { reasoningTokens },
-      }).costUSD?.totalUSD
-    : undefined;
-  const reasoningCostText = new Intl.NumberFormat("en-US", {
-    currency: "USD",
-    style: "currency",
-  }).format(reasoningCost ?? 0);
-
   return (
-    <div
-      className={cn("type-small flex items-center justify-between", className)}
+    <UsageRow
+      className={className}
+      costText={costOf(modelId, { reasoningTokens })}
+      label="Reasoning"
+      tokens={reasoningTokens}
       {...props}
-    >
-      <span className="text-muted-foreground">Reasoning</span>
-      <TokensWithCost costText={reasoningCostText} tokens={reasoningTokens} />
-    </div>
+    />
   );
 };
 
@@ -385,24 +377,13 @@ export const ContextCacheUsage = ({
     return null;
   }
 
-  const cacheCost = modelId
-    ? getUsage({
-        modelId,
-        usage: { cacheReads: cacheTokens, input: 0, output: 0 },
-      }).costUSD?.totalUSD
-    : undefined;
-  const cacheCostText = new Intl.NumberFormat("en-US", {
-    currency: "USD",
-    style: "currency",
-  }).format(cacheCost ?? 0);
-
   return (
-    <div
-      className={cn("type-small flex items-center justify-between", className)}
+    <UsageRow
+      className={className}
+      costText={costOf(modelId, { cacheReads: cacheTokens, input: 0, output: 0 })}
+      label="Cache"
+      tokens={cacheTokens}
       {...props}
-    >
-      <span className="text-muted-foreground">Cache</span>
-      <TokensWithCost costText={cacheCostText} tokens={cacheTokens} />
-    </div>
+    />
   );
 };

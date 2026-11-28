@@ -58,7 +58,10 @@ function PaginationLink({
       size={size}
       className={cn(
         "rounded-md type-small",
-        isActive && "bg-accent type-nav text-foreground",
+        // Current page: fill, an inset hairline and weight, never fill alone
+        // (the hover fill is the same grey).
+        isActive &&
+          "bg-muted type-nav text-foreground ring-1 ring-inset ring-border hover:bg-muted",
         disabled && "pointer-events-none opacity-40",
         className
       )}
@@ -93,10 +96,10 @@ function PaginationPrevious({
     <PaginationLink
       aria-label="Go to previous page"
       size="default"
-      className={cn("pl-1.5!", className)}
+      className={className}
       {...props}
     >
-      <Icon icon={ChevronLeftIcon} data-icon="inline-start" />
+      <Icon icon={ChevronLeftIcon} data-icon="inline-start" className="rtl:rotate-180" />
       <span className="hidden sm:block">{text}</span>
     </PaginationLink>
   )
@@ -111,11 +114,11 @@ function PaginationNext({
     <PaginationLink
       aria-label="Go to next page"
       size="default"
-      className={cn("pr-1.5!", className)}
+      className={className}
       {...props}
     >
       <span className="hidden sm:block">{text}</span>
-      <Icon icon={ChevronRightIcon} data-icon="inline-end" />
+      <Icon icon={ChevronRightIcon} data-icon="inline-end" className="rtl:rotate-180" />
     </PaginationLink>
   )
 }
@@ -129,13 +132,13 @@ function PaginationEllipsis({
       aria-hidden
       data-slot="pagination-ellipsis"
       className={cn(
-        "flex size-8 items-center justify-center text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
+        // The same optical lg square as a page link: the row keeps one rhythm.
+        "optical optical-lg inline-flex items-center justify-center type-small text-muted-foreground",
         className
       )}
       {...props}
     >
-      <Icon icon={MoreHorizontalIcon}
-      />
+      <Icon icon={MoreHorizontalIcon} />
       <span className="sr-only">More pages</span>
     </span>
   )

@@ -1,9 +1,15 @@
-import { BadgeCheck, Bell, CreditCard, LogOut } from "lucide-react";
+import { BadgeCheck, Bell, CircleAlert, CreditCard, LogOut, RotateCw } from "lucide-react";
 
 import { Code, Meta, Panel } from "@/components/ds/kit";
 import { PartStage } from "@/components/ds/sidebar-specimens";
 import { Icon } from "@/components/ui/icon";
-import { SidebarFooter } from "@/components/ui/sidebar";
+import {
+  SidebarFooter,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar";
+import { Skeleton } from "@/components/ui/skeleton";
 import { UserMenu, type UserMenuItem } from "@/components/ui/user-menu";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
@@ -128,6 +134,101 @@ const items: UserMenuItem[] = [
     </PartStage>
   </Panel>
 </div>`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "UserMenu takes a resolved user, so the two states before it are the caller's to draw — in the same SidebarMenuButton row, at the same size, so the footer does not jump when the session lands. Loading is the identity as a Skeleton (avatar circle, name and email line boxes) on a busy, disabled row. A failed session load is a row that says so and is itself the retry.",
+      label: "Session: loading · error",
+      render: (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Panel label="loading" note="Skeleton at the identity's footprint" flush>
+            <PartStage className="w-full rounded-none border-0">
+              <SidebarFooter>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton size="lg" disabled aria-busy="true">
+                      <Skeleton className="size-8 shrink-0 rounded-full" />
+                      <span className="grid min-w-0 flex-1">
+                        <Skeleton as="span" className="type-nav w-fit">
+                          <span className="invisible">Ayoub Elattar</span>
+                        </Skeleton>
+                        <Skeleton as="span" className="type-small w-fit">
+                          <span className="invisible">ayoub@eclipsevault.example</span>
+                        </Skeleton>
+                      </span>
+                      <span className="sr-only">Loading your account</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarFooter>
+            </PartStage>
+          </Panel>
+          <Panel label="error" note="The row is the retry" flush>
+            <PartStage className="w-full rounded-none border-0">
+              <SidebarFooter>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton size="lg">
+                      <Icon icon={CircleAlert} tone="error" />
+                      <span className="grid min-w-0 flex-1">
+                        <span className="type-nav truncate text-foreground">
+                          Couldn&rsquo;t load your account
+                        </span>
+                        <span className="type-small truncate text-muted-foreground">
+                          Select to try again
+                        </span>
+                      </span>
+                      <Icon icon={RotateCw} tone="subtle" />
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarFooter>
+            </PartStage>
+          </Panel>
+        </div>
+      ),
+      source: `if (session.status === "loading") {
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <SidebarMenuButton size="lg" disabled aria-busy="true">
+          <Skeleton className="size-8 shrink-0 rounded-full" />
+          <span className="grid min-w-0 flex-1">
+            <Skeleton as="span" className="type-nav w-fit">
+              <span className="invisible">Ayoub Elattar</span>
+            </Skeleton>
+            <Skeleton as="span" className="type-small w-fit">
+              <span className="invisible">ayoub@eclipsevault.example</span>
+            </Skeleton>
+          </span>
+          <span className="sr-only">Loading your account</span>
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  );
+}
+
+if (session.status === "error") {
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <SidebarMenuButton size="lg" onClick={session.retry}>
+          <Icon icon={CircleAlert} tone="error" />
+          <span className="grid min-w-0 flex-1">
+            <span className="type-nav truncate text-foreground">Couldn't load your account</span>
+            <span className="type-small truncate text-muted-foreground">Select to try again</span>
+          </span>
+          <Icon icon={RotateCw} tone="subtle" />
+        </SidebarMenuButton>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  );
+}
+
+return <UserMenu user={session.user} items={items} />;`,
     },
     {
       kind: "disclosure",

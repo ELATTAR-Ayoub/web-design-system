@@ -35,6 +35,8 @@ export type TranscriptionProps = Omit<ComponentProps<"div">, "children"> & {
   currentTime?: number;
   onSeek?: (time: number) => void;
   children: (segment: TranscriptionSegment, index: number) => ReactNode;
+  /** Shown, muted, when there is no spoken text yet. Nothing by default. */
+  empty?: ReactNode;
 };
 
 export const Transcription = ({
@@ -43,6 +45,7 @@ export const Transcription = ({
   onSeek,
   className,
   children,
+  empty,
   ...props
 }: TranscriptionProps) => {
   const [currentTime, setCurrentTime] = useControllableState({
@@ -56,6 +59,11 @@ export const Transcription = ({
     [currentTime, onSeek, setCurrentTime, segments]
   );
 
+  const spoken = useMemo(
+    () => segments.filter((segment) => segment.text.trim()),
+    [segments]
+  );
+
   return (
     <TranscriptionContext.Provider value={contextValue}>
       <div
@@ -63,9 +71,13 @@ export const Transcription = ({
         data-slot="transcription"
         {...props}
       >
-        {segments
-          .filter((segment) => segment.text.trim())
-          .map((segment, index) => children(segment, index))}
+        {spoken.length > 0
+          ? spoken.map((segment, index) => children(segment, index))
+          : empty != null && (
+              <span className="text-muted-foreground" data-slot="transcription-empty">
+                {empty}
+              </span>
+            )}
       </div>
     </TranscriptionContext.Provider>
   );
@@ -100,16 +112,15 @@ export const TranscriptionSegment = ({
   );
 
   return (
-    // Vendored change: raw <button> replaced by the system Button (ghost); `[font:inherit]` keeps the body role of the transcript on each word.
+    // Vendored change: each word is the `link` Button — the one variant with no optical box — because a word in running text is not a control box: it takes no padding, height or radius of its own (as a ghost Button it needed eight overrides to undo them). `[font:inherit]` keeps the transcript's body role.
     <Button
       className={cn(
-        "inline h-auto min-h-0 w-auto justify-start rounded-none bg-transparent p-0 text-left [font:inherit] whitespace-normal transition-colors duration-fast ease-enter hover:bg-transparent active:bg-transparent",
+        "inline rounded-sm text-left [font:inherit] whitespace-normal no-underline select-text transition-colors duration-fast ease-enter",
         isActive && "text-action-ink",
         // Vendored change: every grey is readable — read words are the foreground, words still to come are the muted grey (upstream faded them to 60%).
         isPast && "text-foreground",
         !(isActive || isPast) && "text-muted-foreground",
-        onSeek && "cursor-pointer hover:text-foreground",
-        !onSeek && "cursor-default",
+        onSeek ? "cursor-pointer hover:text-foreground" : "cursor-default",
         className
       )}
       data-active={isActive}
@@ -117,10 +128,11 @@ export const TranscriptionSegment = ({
       data-slot="transcription-segment"
       onClick={handleClick}
       type="button"
-      variant="ghost"
+      variant="link"
       {...props}
     >
-      {segment.text}
+      {/* A fragment, so Button does not wrap the word in its truncating label. */}
+      <>{segment.text}</>
     </Button>
   );
 };

@@ -1,4 +1,4 @@
-import { Code, Note } from "@/components/ds/kit";
+import { Code, Note, StateCell, StateGrid } from "@/components/ds/kit";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -6,6 +6,7 @@ import {
   Field,
   FieldContent,
   FieldDescription,
+  FieldError,
   FieldLabel,
   FieldTitle,
 } from "@/components/ui/field";
@@ -48,12 +49,65 @@ function SelectionRows() {
   );
 }
 
+/** The row-level states Field owns: the control's own look comes with it. */
+function SelectionRowStates() {
+  return (
+    <StateGrid cols={2}>
+      <StateCell label="rest">
+      <Field orientation="horizontal">
+        <Checkbox id="sc-st-rest" />
+        <FieldContent>
+          <FieldLabel htmlFor="sc-st-rest">
+            <FieldTitle>Weekly digest</FieldTitle>
+          </FieldLabel>
+          <FieldDescription>One email each Monday.</FieldDescription>
+        </FieldContent>
+      </Field>
+      </StateCell>
+      <StateCell label="checked">
+      <Field orientation="horizontal">
+        <Checkbox id="sc-st-on" defaultChecked />
+        <FieldContent>
+          <FieldLabel htmlFor="sc-st-on">
+            <FieldTitle>Weekly digest</FieldTitle>
+          </FieldLabel>
+          <FieldDescription>One email each Monday.</FieldDescription>
+        </FieldContent>
+      </Field>
+      </StateCell>
+      <StateCell label="disabled" note="data-disabled dims the label with the control">
+      <Field orientation="horizontal" data-disabled="true">
+        <Checkbox id="sc-st-off" disabled />
+        <FieldContent>
+          <FieldLabel htmlFor="sc-st-off">
+            <FieldTitle>Weekly digest</FieldTitle>
+          </FieldLabel>
+          <FieldDescription>Turn on email first, under Account.</FieldDescription>
+        </FieldContent>
+      </Field>
+      </StateCell>
+      <StateCell label="error" note="data-invalid · aria-invalid · FieldError">
+      <Field orientation="horizontal" data-invalid="true">
+        <Checkbox id="sc-st-err" aria-invalid aria-describedby="sc-st-err-msg" />
+        <FieldContent>
+          <FieldLabel htmlFor="sc-st-err">
+            <FieldTitle>I agree to the pack odds disclosure</FieldTitle>
+          </FieldLabel>
+          <FieldError id="sc-st-err-msg">
+            Tick this to continue — the odds are on the pack page.
+          </FieldError>
+        </FieldContent>
+      </Field>
+      </StateCell>
+    </StateGrid>
+  );
+}
+
 export const spec: ComponentDocSpec = {
   name: "selection-control",
   omitted: {
     usage: "There is no separate minimal call to show — composing Field with Checkbox, Radio or Switch already IS the usage, and the Preview section's source is that exact snippet. A Usage section here would repeat it under a second heading rather than say anything new.",
     api: "SelectionControl exports nothing of its own — no component, no props. The real API surface is Field's (FieldContent, FieldLabel, FieldTitle, FieldDescription) plus whichever control is composed in, and each is tabled on its own page. Inventing a props list for a name that has no implementation would be worse than pointing at the real ones.",
-    states: "The row has no interaction state independent of the control it wraps — a checked/unchecked Checkbox or an on/off Switch carries its own full state model, documented on that component's own page. Duplicating it here would drift the moment one page's copy was updated and the other's was not.",
     keyboard: "Keyboard behaviour belongs entirely to the control inside the row (Checkbox, Radio or Switch) — Field and its label add no key handling of their own beyond the native label-click-forwards-to-control association covered in Accessibility above. See the control's own page for its key table.",
     responsive: "Field's horizontal orientation here is a fixed two-column row at every width this page's Preview renders — there is no breakpoint in Field or in this composition that changes that layout. A caller who needs the row to stack on narrow screens does so with the same className lever every other flex layout in this system uses, not through something SelectionControl configures.",
   },
@@ -95,6 +149,29 @@ export const spec: ComponentDocSpec = {
           item to add, and that is deliberate rather than an omission.
         </Note>
       ),
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "The control carries its own checked, focus and hover looks (see Checkbox, Radio and Switch). What the row adds is the cascade: data-disabled on the Field dims the label and description with the control, and data-invalid turns the row's text to the destructive ink and pairs it with a FieldError that says how to fix it. Loading and empty are N/A — a row is a choice already on the page.",
+      label: "Row states",
+      render: <SelectionRowStates />,
+      source: `<Field orientation="horizontal" data-invalid="true">
+  <Checkbox id="odds" aria-invalid aria-describedby="odds-error" />
+  <FieldContent>
+    <FieldLabel htmlFor="odds">
+      <FieldTitle>I agree to the pack odds disclosure</FieldTitle>
+    </FieldLabel>
+    <FieldError id="odds-error">Tick this to continue — the odds are on the pack page.</FieldError>
+  </FieldContent>
+</Field>
+
+<Field orientation="horizontal" data-disabled="true">
+  <Checkbox id="digest" disabled />
+  …
+</Field>`,
     },
     {
       kind: "disclosure",

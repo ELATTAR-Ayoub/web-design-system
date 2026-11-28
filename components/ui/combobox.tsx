@@ -4,7 +4,6 @@ import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
 import { Disabled } from "@/components/ui/disabled"
 import {
   InputGroup,
@@ -14,6 +13,15 @@ import {
 } from "@/components/ui/input-group"
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
+import { Spinner } from "@/components/ui/spinner"
+import {
+  MenuLabelText,
+  menuIndicatorClassName,
+  menuItemClassName,
+  menuLabelClassName,
+  menuSeparatorClassName,
+  menuSurfaceClassName,
+} from "@/components/ui/dropdown-menu"
 
 const Combobox = ComboboxPrimitive.Root
 
@@ -32,7 +40,7 @@ function ComboboxTrigger({
       data-slot="combobox-trigger"
       aria-label={ariaLabel}
       className={cn(
-        "relative [&_svg:not([class*='size-'])]:size-4",
+        "relative",
         className,
         // Last so it wins: Button's overflow-hidden would clip the ::after hit area.
         "overflow-visible after:absolute after:-inset-2.75"
@@ -40,7 +48,7 @@ function ComboboxTrigger({
       {...props}
     >
       {children}
-      <Icon icon={ChevronDownIcon} className="pointer-events-none size-4 text-muted-foreground" />
+      <Icon icon={ChevronDownIcon} className="pointer-events-none text-muted-foreground" />
     </ComboboxPrimitive.Trigger>
   )
 }
@@ -70,19 +78,27 @@ function ComboboxInput({
   disabled = false,
   showTrigger = true,
   showClear = false,
+  loading = false,
   ...props
 }: ComboboxPrimitive.Input.Props & {
   showTrigger?: boolean
   showClear?: boolean
+  /** Options are still arriving: a spinner takes the trigger's slot. */
+  loading?: boolean
 }) {
   return (
-    <InputGroup className={cn("w-auto", className)}>
+    <InputGroup
+      className={cn("w-auto", className)}
+      data-loading={loading || undefined}
+      aria-busy={loading || undefined}
+    >
       <ComboboxPrimitive.Input
         render={<InputGroupInput disabled={disabled} />}
         {...props}
       />
       <InputGroupAddon align="inline-end">
-        {showTrigger && (
+        {loading && <Spinner aria-hidden className="text-muted-foreground" />}
+        {showTrigger && !loading && (
           <InputGroupButton
             size="icon-xs"
             variant="ghost"
@@ -127,7 +143,13 @@ function ComboboxContent({
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
           data-chips={!!anchor}
-          className={cn("group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-lg data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-2 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:min-h-8 *:data-[slot=input-group]:rounded-md data-open:anim-open data-closed:anim-close", className )}
+          className={cn(
+            menuSurfaceClassName,
+            // A search field inside the panel sits on the panel's 6px inset, so
+            // its corner is 14 - 6 = 8, and takes the row size (32).
+            "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1.5 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:w-auto *:data-[slot=input-group]:optical-md *:data-[slot=input-group]:[--slot-radius:var(--radius-md)] data-open:anim-open data-closed:anim-close",
+            className
+          )}
           {...props}
         />
       </ComboboxPrimitive.Positioner>
@@ -140,7 +162,7 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
     <ComboboxPrimitive.List
       data-slot="combobox-list"
       className={cn(
-        "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-2 data-empty:p-0",
+        "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1.5 overflow-y-auto overscroll-contain p-1.5 data-empty:p-0",
         className
       )}
       {...props}
@@ -161,20 +183,16 @@ function ComboboxItem({
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       disabled={disabled}
-      className={cn(
-        "relative flex w-full min-h-(--size-target-min) cursor-default items-center gap-2 rounded-md py-1.75 pr-8 pl-2.5 type-small text-muted-foreground outline-hidden select-none transition-colors duration-fast ease-enter data-highlighted:bg-accent data-highlighted:text-foreground data-selected:text-foreground not-data-[variant=destructive]:data-highlighted:**:text-foreground data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn(menuItemClassName, "data-selected:text-foreground", className)}
       {...props}
     >
       {children}
-      <ComboboxPrimitive.ItemIndicator
-        render={
-          <span className="pointer-events-none absolute right-2.5 flex size-4 items-center justify-center text-action-ink" />
-        }
-      >
-        <Icon icon={CheckIcon} className="pointer-events-none" />
-      </ComboboxPrimitive.ItemIndicator>
+      {/* The check slot is always there, so a row keeps its width. */}
+      <span data-optical-icon="" className={cn(menuIndicatorClassName, "ms-auto!")}>
+        <ComboboxPrimitive.ItemIndicator>
+          <Icon icon={CheckIcon} />
+        </ComboboxPrimitive.ItemIndicator>
+      </span>
     </ComboboxPrimitive.Item>
   )
 
@@ -204,14 +222,17 @@ function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
 
 function ComboboxLabel({
   className,
+  children,
   ...props
 }: ComboboxPrimitive.GroupLabel.Props) {
   return (
     <ComboboxPrimitive.GroupLabel
       data-slot="combobox-label"
-      className={cn("type-xsmall px-2.5 pt-2 pb-1 text-muted-foreground", className)}
+      className={cn(menuLabelClassName, className)}
       {...props}
-    />
+    >
+      <MenuLabelText>{children as React.ReactNode}</MenuLabelText>
+    </ComboboxPrimitive.GroupLabel>
   )
 }
 
@@ -226,7 +247,9 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
       className={cn(
-        "hidden w-full justify-center py-2 text-center type-small text-muted-foreground group-data-empty/combobox-content:flex",
+        // A row-sized message on the panel's inset: an empty list keeps the
+        // footprint of one row.
+        "optical optical-md m-1.5 hidden justify-center text-center type-small text-muted-foreground group-data-empty/combobox-content:flex",
         className
       )}
       {...props}
@@ -241,7 +264,7 @@ function ComboboxSeparator({
   return (
     <ComboboxPrimitive.Separator
       data-slot="combobox-separator"
-      className={cn("pt-2", className)}
+      className={cn(menuSeparatorClassName, className)}
       {...props}
     />
   )
@@ -256,7 +279,9 @@ function ComboboxChips({
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       className={cn(
-        "flex min-h-10 flex-wrap items-center gap-1 rounded-lg bg-muted px-3 py-1 type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter hover:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-aria-invalid:ring-[1.5px] has-aria-invalid:ring-destructive has-data-[slot=combobox-chip]:px-2",
+        // The field box (optical-lg, 40). A chip is 22 on a 20px line, so it
+        // gives back 1px above and below and the field keeps its height.
+        "optical optical-lg flex flex-wrap items-center gap-y-1 rounded-lg bg-muted type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter hover:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-aria-invalid:ring-[1.5px] has-aria-invalid:ring-destructive *:data-[slot=combobox-chip]:-my-px",
         className
       )}
       {...props}
@@ -264,6 +289,9 @@ function ComboboxChips({
   )
 }
 
+// A chip is a badge-sized pill (optical-xs at 12/16 = 22). Its remove control
+// is the chip's trailing icon: a bare 12px glyph button in the icon slot, its
+// hit area grown past the chip by ::after.
 function ComboboxChip({
   className,
   children,
@@ -276,7 +304,7 @@ function ComboboxChip({
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "flex h-6 w-fit items-center justify-center gap-1 rounded-full bg-background px-2 type-xsmall whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-40 has-data-[slot=combobox-chip-remove]:pr-0",
+        "optical optical-xs optical-pill flex w-fit items-center justify-center bg-background type-xsmall whitespace-nowrap text-foreground data-highlighted:ring-[1.5px] data-highlighted:ring-ring has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-40",
         className
       )}
       {...props}
@@ -284,11 +312,11 @@ function ComboboxChip({
       {children}
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
-          render={<Button variant="ghost" size="icon-xs" />}
-          className="-ml-1 text-muted-foreground hover:text-foreground"
+          data-optical-icon=""
           data-slot="combobox-chip-remove"
+          className="relative flex items-center justify-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-2 [--icon-size:--spacing(3)]"
         >
-          <Icon icon={XIcon} className="pointer-events-none" />
+          <Icon icon={XIcon} size="xs" className="pointer-events-none" />
         </ComboboxPrimitive.ChipRemove>
       )}
     </ComboboxPrimitive.Chip>

@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Spinner } from "@/components/ui/spinner";
-import { cn } from "@/lib/utils";
 import { MicIcon, SquareIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -70,7 +69,17 @@ export type SpeechInputProps = ComponentProps<typeof Button> & {
   onListeningChange?: (listening: boolean) => void;
   // Vendored change: record and hand the audio to `onAudioRecorded` even where SpeechRecognition exists.
   preferMediaRecorder?: boolean;
+  // Vendored change: a failure (microphone blocked, recognition error, transcription throwing) used to be swallowed. It now marks the button invalid, names the next step in its label, and is reported here so the caller can show it.
+  onError?: (message: string) => void;
 };
+
+const ERROR_MESSAGES = {
+  microphone: "Microphone unavailable. Allow microphone access, then try again.",
+  recognition: "Dictation stopped with an error. Try again.",
+  transcription: "Couldn't transcribe the recording. Try again.",
+} as const;
+
+type SpeechInputError = keyof typeof ERROR_MESSAGES;
 
 const detectSpeechInputMode = (preferMediaRecorder?: boolean): SpeechInputMode => {
   if (typeof window === "undefined") {
@@ -100,10 +109,12 @@ export const SpeechInput = ({
   deviceId,
   onListeningChange,
   preferMediaRecorder,
+  onError,
   variant = "default",
   ...props
 }: SpeechInputProps) => {
   const [isListening, setIsListening] = useState(false);
+  const [error, setError] = useState<SpeechInputError | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [mode] = useState<SpeechInputMode>(() =>
     detectSpeechInputMode(preferMediaRecorder)
@@ -120,6 +131,7 @@ export const SpeechInput = ({
     useRef<SpeechInputProps["onAudioRecorded"]>(onAudioRecorded);
   const deviceIdRef = useRef(deviceId);
   const onListeningChangeRef = useRef(onListeningChange);
+  const onErrorRef = useRef(onError);
   const lastListeningRef = useRef(false);
 
   // Vendored change: these were plain assignments in the render body, which is reading/writing a ref during render (react-hooks/refs).
@@ -128,7 +140,14 @@ export const SpeechInput = ({
     onAudioRecordedRef.current = onAudioRecorded;
     deviceIdRef.current = deviceId;
     onListeningChangeRef.current = onListeningChange;
+    onErrorRef.current = onError;
   });
+
+  const fail = useCallback((kind: SpeechInputError) => {
+    setIsListening(false);
+    setError(kind);
+    onErrorRef.current?.(ERROR_MESSAGES[kind]);
+  }, []);
 
   // Vendored change: report the listening flag upward (only on a real change).
   useEffect(() => {
@@ -180,8 +199,18 @@ export const SpeechInput = ({
       }
     };
 
-    const handleError = () => {
-      setIsListening(false);
+    const handleError = (event: Event) => {
+      const code = (event as SpeechRecognitionErrorEvent).error;
+      // "aborted" and "no-speech" are a normal stop, not a failure.
+      if (code === "aborted" || code === "no-speech") {
+        setIsListening(false);
+        return;
+      }
+      fail(
+        code === "not-allowed" || code === "audio-capture"
+          ? "microphone"
+          : "recognition"
+      );
     };
 
     speechRecognition.addEventListener("start", handleStart);
@@ -202,7 +231,7 @@ export const SpeechInput = ({
       recognitionRef.current = null;
       setIsRecognitionReady(false);
     };
-  }, [mode, lang]);
+  }, [mode, lang, fail]);
 
   useEffect(
     () => () => {
@@ -257,6 +286,7 @@ export const SpeechInput = ({
               onTranscriptionChangeRef.current?.(transcript);
             }
           } catch {
+            fail("transcription");
           } finally {
             setIsProcessing(false);
           }
@@ -264,7 +294,7 @@ export const SpeechInput = ({
       };
 
       const handleError = () => {
-        setIsListening(false);
+        fail("microphone");
         for (const track of stream.getTracks()) {
           track.stop();
         }
@@ -279,9 +309,9 @@ export const SpeechInput = ({
       mediaRecorder.start();
       setIsListening(true);
     } catch {
-      setIsListening(false);
+      fail("microphone");
     }
-  }, []);
+  }, [fail]);
 
   const stopMediaRecorder = useCallback(() => {
     if (mediaRecorderRef.current?.state === "recording") {
@@ -291,6 +321,7 @@ export const SpeechInput = ({
   }, []);
 
   const toggleListening = useCallback(() => {
+    setError(null);
     if (mode === "speech-recognition" && recognitionRef.current) {
       if (isListening) {
         recognitionRef.current.stop();
@@ -312,35 +343,49 @@ export const SpeechInput = ({
     (mode === "media-recorder" && !onAudioRecorded) ||
     isProcessing;
 
-  return (
-    <div className="relative inline-flex items-center justify-center">
-      {/* Vendored change: upstream pinged three rings around the button while listening. */}
+  const label = isProcessing
+    ? "Transcribing"
+    : isListening
+      ? "Stop dictation"
+      : error
+        ? `Start dictation. ${ERROR_MESSAGES[error]}`
+        : mode === "none"
+          ? "Dictation isn't available in this browser"
+          : "Start dictation";
 
-      {/* Vendored change: swapped hand-rolled bg-primary / bg-destructive and hover opacity overrides for the button's own `variant`. */}
-      <Button
-        aria-label={
-          isProcessing
-            ? "Transcribing"
-            : isListening
-              ? "Stop dictation"
-              : "Start dictation"
-        }
-        // Vendored change: no aria-pressed — the label already names the next action, and a pressed state on a label that changes reads twice.
-        className={cn("relative z-10", className)}
-        disabled={isDisabled}
-        onClick={toggleListening}
-        // Vendored change: standalone main action is 40px; a consumer may pass size="icon-sm" inside a toolbar.
-        size="icon"
-        {...props}
-        // Vendored change: a caller's `variant` styles the button at rest only.
-        variant={isListening ? "destructive" : variant}
-      >
-        {isProcessing && <Spinner />}
-        {!isProcessing && isListening && <Icon icon={SquareIcon} size="md" />}
-        {!(isProcessing || isListening) && (
-          <Icon icon={MicIcon} size="md" />
-        )}
-      </Button>
-    </div>
+  // Vendored change: upstream pinged three rings around the button while
+  // listening, inside a wrapper that only existed to hold them; both are gone.
+  // Swapped hand-rolled bg-primary / bg-destructive and hover opacity overrides
+  // for the button's own `variant`.
+  return (
+    <Button
+      aria-busy={isProcessing || undefined}
+      aria-invalid={error ? true : undefined}
+      aria-label={label}
+      // Vendored change: no aria-pressed — the label already names the next action, and a pressed state on a label that changes reads twice.
+      className={className}
+      data-state={
+        isProcessing
+          ? "processing"
+          : isListening
+            ? "listening"
+            : error
+              ? "error"
+              : "idle"
+      }
+      disabled={isDisabled}
+      onClick={toggleListening}
+      // Vendored change: standalone main action is 40px; a consumer may pass size="icon-sm" inside a toolbar.
+      size="icon"
+      title={error ? ERROR_MESSAGES[error] : undefined}
+      {...props}
+      // Vendored change: a caller's `variant` styles the button at rest only.
+      variant={isListening ? "destructive" : variant}
+    >
+      {/* The spinner is the icon while transcribing: `data-optical-icon` keeps the button square. */}
+      {isProcessing && <Spinner aria-hidden data-optical-icon="" />}
+      {!isProcessing && isListening && <Icon icon={SquareIcon} size="md" />}
+      {!(isProcessing || isListening) && <Icon icon={MicIcon} size="md" />}
+    </Button>
   );
 };

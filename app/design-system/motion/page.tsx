@@ -1,5 +1,6 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 
@@ -53,7 +54,7 @@ const NAMED: Named[] = [
   {
     name: "anim-change",
     use: "A node or a chip arriving into a figure: a small scale and a fade.",
-    stage: (run) => <span key={run} className="anim-change type-label rounded-full bg-action px-2.5 py-1 text-action-foreground">Rank 1</span>,
+    stage: (run) => <Badge key={run} variant="action" className="anim-change">Rank 1</Badge>,
   },
   {
     name: "anim-grow-x",

@@ -6,7 +6,7 @@ import { PencilIcon } from "lucide-react";
 
 import { remVarToPx, useContainerInlineSize } from "@/components/agent/core/use-container-width";
 import type { PlanStep, Run } from "@/components/agent/core/run";
-import { formatDuration, STEP_STATUS_LABEL, StepStatusMark } from "@/components/agent/workspace/step-status";
+import { formatDuration, MARK_ROW, STEP_STATUS_LABEL, StepStatusMark } from "@/components/agent/workspace/step-status";
 import { Canvas } from "@/components/ai-elements/canvas";
 import { Connection } from "@/components/ai-elements/connection";
 import { Controls } from "@/components/ai-elements/controls";
@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 export type WorkflowDialogProps = {
   run: Run;
@@ -112,7 +113,7 @@ function StepNode({ data }: FlowNodeProps<StepFlowNode>) {
         )}
       </NodeContent>
       <NodeFooter className="justify-between gap-2">
-        <span className="inline-flex items-center gap-2 type-small">
+        <span className={cn(MARK_ROW, "type-small")}>
           <StepStatusMark decorative status={step.status} />
           {STEP_STATUS_LABEL[step.status]}
         </span>
@@ -164,7 +165,7 @@ function WorkflowGraph({ run, onEditStep }: Pick<WorkflowDialogProps, "run" | "o
       >
         <Controls showInteractive={false} />
         <Panel position="top-left">
-          <p className="px-2 py-1 type-small">
+          <p className="optical optical-sm type-small">
             <span className="text-foreground">{run.goal}</span>
             <span className="text-muted-foreground">{` · Plan v${run.version}`}</span>
           </p>

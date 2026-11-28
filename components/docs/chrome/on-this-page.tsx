@@ -5,11 +5,15 @@ import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 
+import { NAV_BAR, NAV_ITEM } from "./nav-item";
+
 /* On this page: a text list of the page's sections, read from the DOM. Any
    element inside `#main` with an `id` and a `data-toc` label is an entry
    (`DsSection` and the component-page sections set both); `data-toc-depth="2"`
-   indents it under the one before. The current section sits on a travelling
-   `bg-accent` indicator with a small accent square at its right. */
+   indents it under the one before. The current section takes the nav item's
+   three cues (reel 10, `nav-item.ts`): the strong weight on the row, and a
+   travelling `bg-accent` indicator carrying the inline-start bar, so the tint
+   and the bar slide together instead of each row repainting. */
 
 type Entry = { id: string; title: string; depth: 1 | 2 };
 
@@ -134,7 +138,7 @@ export function OnThisPage({ className }: { className?: string }) {
 
   return (
     <nav ref={listRef} aria-label="On this page" className={cn("relative flex flex-col gap-0.5", className)}>
-      <p className="type-nav px-2.5 pb-2 text-foreground">On this page</p>
+      <p className="type-nav optical-inline optical-md pb-2 text-foreground">On this page</p>
       {entries.map((entry) => {
         const current = entry.id === active;
         return (
@@ -145,24 +149,27 @@ export function OnThisPage({ className }: { className?: string }) {
             aria-current={current ? "location" : undefined}
             onClick={() => setActive(entry.id)}
             className={cn(
-              "relative z-10 flex items-center rounded-md py-1.75 pr-7 transition-colors duration-fast ease-enter",
-              entry.depth === 2 ? "pl-5.5" : "pl-2.5",
+              NAV_ITEM,
+              "z-10",
               current
                 ? "type-nav text-foreground"
                 : "type-small text-muted-foreground hover:text-foreground",
             )}
           >
-            {entry.title}
+            {/* The indent is inside the box, so the row keeps its optical
+                padding and the indicator still spans the list. */}
+            {entry.depth === 2 ? <span className="ps-3">{entry.title}</span> : entry.title}
           </a>
         );
       })}
       <span
         ref={indicatorRef}
         aria-hidden
-        className="toggle-slide pointer-events-none absolute inset-x-0 top-0 z-0 rounded-md bg-accent opacity-0"
-      >
-        <span className="absolute top-1/2 right-3 size-1.5 -translate-y-1/2 bg-action-ink" />
-      </span>
+        className={cn(
+          "toggle-slide pointer-events-none absolute inset-x-0 top-0 z-0 rounded-md bg-accent opacity-0",
+          NAV_BAR,
+        )}
+      />
     </nav>
   );
 }

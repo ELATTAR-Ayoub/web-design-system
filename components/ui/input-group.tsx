@@ -5,36 +5,61 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+import { opticalSlotClassName } from "@/components/ui/dropdown-menu"
+import { fieldStateClassName, fieldTextClassName } from "@/components/ui/input"
 
-function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
+/* The group IS the field box: `optical-lg` (40) or `optical-md` (32, sm), so
+   the control inside carries no padding and an addon's glyph is the box's
+   optical icon: as far from the side and from the text as from the top.
+
+   A button in an addon is placed so its glyph lands in that same icon slot:
+   its edge margin is  group py − group pad − button py,  and its corner is
+   concentric with the field's,  field radius − (group py − button py).
+   `--slot-py` / `--slot-pad` / `--slot-radius` carry the group's values past
+   the button, which has a --py of its own. */
+const inputGroupVariants = cva(
+  "group/input-group optical relative flex w-full min-w-0 items-center rounded-(--slot-radius) bg-muted [--slot-pad:var(--pad)] [--slot-py:var(--py)] has-[[data-slot=input-group-control]:disabled]:opacity-40 has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-ring in-data-[slot=combobox-content]:has-[[data-slot=input-group-control]:focus-visible]:outline-0 has-[[data-slot][aria-invalid=true]]:ring-[1.5px] has-[[data-slot][aria-invalid=true]]:ring-destructive has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:items-stretch has-[>[data-align=block-start]]:items-stretch has-[>[data-align^=block]]:gap-y-(--py)",
+  {
+    variants: {
+      size: {
+        default: "optical-lg [--slot-radius:var(--radius-lg)]",
+        sm: "optical-md [--slot-radius:var(--radius-md)]",
+      },
+    },
+    defaultVariants: {
+      size: "default",
+    },
+  }
+)
+
+function InputGroup({
+  className,
+  size = "default",
+  ...props
+}: React.ComponentProps<"div"> & VariantProps<typeof inputGroupVariants>) {
   return (
     <div
       data-slot="input-group"
+      data-size={size}
       role="group"
-      className={cn(
-        "group/input-group relative flex min-h-10 w-full min-w-0 items-center rounded-lg bg-muted transition-[background-color,box-shadow] duration-fast ease-enter hover:bg-accent has-[[data-slot=input-group-control]:disabled]:opacity-40 has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-ring in-data-[slot=combobox-content]:has-[[data-slot=input-group-control]:focus-visible]:outline-0 has-[[data-slot][aria-invalid=true]]:ring-[1.5px] has-[[data-slot][aria-invalid=true]]:ring-destructive has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pr-2 has-[>[data-align=inline-start]]:[&>input]:pl-2",
-        className
-      )}
+      className={cn(inputGroupVariants({ size }), fieldStateClassName, className)}
       {...props}
     />
   )
 }
 
 const inputGroupAddonVariants = cva(
-  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 type-nav text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-40 [&>kbd]:rounded-sm [&>svg:not([class*='size-'])]:size-4",
+  cn(
+    opticalSlotClassName,
+    "cursor-text type-nav text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-40"
+  ),
   {
     variants: {
       align: {
-        "inline-start":
-          "order-first pl-3 has-[>button]:-ml-0.5 has-[>kbd]:-ml-0.5",
-        "inline-end":
-          "order-last pr-3 has-[>button]:-mr-0.5 has-[>kbd]:-mr-0.5",
-        "block-start":
-          "order-first w-full justify-start px-3 pt-2 group-has-[>input]/input-group:pt-2",
-        "block-end":
-          "order-last w-full justify-start px-3 pb-2 group-has-[>input]/input-group:pb-2",
+        "inline-start": "order-first",
+        "inline-end": "order-last",
+        "block-start": "order-first w-full justify-start",
+        "block-end": "order-last w-full justify-start",
       },
     },
     defaultVariants: {
@@ -65,23 +90,10 @@ function InputGroupAddon({
   )
 }
 
-const inputGroupButtonVariants = cva(
-  "flex items-center gap-2 type-small shadow-none",
-  {
-    variants: {
-      size: {
-        xs: "h-6 gap-1 rounded-sm px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
-        sm: "",
-        "icon-xs":
-          "size-6 rounded-sm p-0 has-[>svg]:p-0",
-        "icon-sm": "size-8 rounded-md p-0 has-[>svg]:p-0",
-      },
-    },
-    defaultVariants: {
-      size: "xs",
-    },
-  }
-)
+// In an addon: the edge buttons take the icon slot (see the group), and on a
+// block row they sit the same inset from the top or bottom edge.
+const inputGroupButtonClassName =
+  "shadow-none in-data-[slot=input-group-addon]:rounded-[calc(var(--slot-radius)-var(--slot-py)+var(--py))] in-data-[slot=input-group-addon]:first:ms-[calc(var(--slot-py)-var(--slot-pad)-var(--py))] in-data-[slot=input-group-addon]:last:me-[calc(var(--slot-py)-var(--slot-pad)-var(--py))] in-data-[align=block-start]:-mt-(--py) in-data-[align=block-end]:-mb-(--py)"
 
 function InputGroupButton({
   className,
@@ -89,16 +101,16 @@ function InputGroupButton({
   variant = "ghost",
   size = "xs",
   ...props
-}: Omit<React.ComponentProps<typeof Button>, "size"> &
-  VariantProps<typeof inputGroupButtonVariants>) {
+}: Omit<React.ComponentProps<typeof Button>, "size"> & {
+  size?: "xs" | "sm" | "icon-xs" | "icon-sm" | null
+}) {
   return (
     <Button
       type={type}
       data-size={size}
       variant={variant}
-      // Pass size to Button too, or it falls back to its default min-height.
       size={size ?? "xs"}
-      className={cn(inputGroupButtonVariants({ size }), className)}
+      className={cn(inputGroupButtonClassName, className)}
       {...props}
     />
   )
@@ -108,7 +120,8 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       className={cn(
-        "flex items-center gap-2 type-small text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+        opticalSlotClassName,
+        "type-small text-muted-foreground [&_svg]:pointer-events-none",
         className
       )}
       {...props}
@@ -116,18 +129,18 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
+// The bare control: the group already carries the box, fill, hover and focus.
+const inputGroupControlClassName =
+  "min-w-0 flex-1 border-0 bg-transparent p-0 type-small text-foreground outline-none disabled:cursor-not-allowed"
+
 function InputGroupInput({
   className,
   ...props
 }: React.ComponentProps<"input">) {
   return (
-    <Input
+    <input
       data-slot="input-group-control"
-      className={cn(
-        // h-auto: the group already carries the field's height, fill and focus outline; Input's own would stack.
-        "h-auto min-h-0 flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 hover:bg-transparent focus-visible:outline-0 disabled:bg-transparent aria-invalid:ring-0",
-        className
-      )}
+      className={cn(inputGroupControlClassName, fieldTextClassName, className)}
       {...props}
     />
   )
@@ -138,10 +151,11 @@ function InputGroupTextarea({
   ...props
 }: React.ComponentProps<"textarea">) {
   return (
-    <Textarea
+    <textarea
       data-slot="input-group-control"
       className={cn(
-        "flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 hover:bg-transparent focus-visible:outline-0 disabled:bg-transparent aria-invalid:ring-0",
+        inputGroupControlClassName,
+        "field-sizing-content min-h-16 w-full resize-none placeholder:text-muted-foreground",
         className
       )}
       {...props}

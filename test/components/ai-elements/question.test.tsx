@@ -57,4 +57,19 @@ describe("Question", () => {
     expect(screen.getByRole("radio", { name: "A" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Submit" })).toBeDisabled();
   });
+
+  it("async submit: busy while it runs, an error with a retry hint if it fails", async () => {
+    const user = userEvent.setup();
+    let reject: (reason?: unknown) => void = () => {};
+    const onSubmit = vi.fn(() => new Promise<void>((_, r) => { reject = r; }));
+    render(tree({ onSubmit }));
+    await user.click(screen.getByRole("radio", { name: "A" }));
+    await user.click(screen.getByRole("button", { name: "Submit" }));
+    const submit = screen.getByRole("button", { name: "Submit" });
+    expect(submit).toHaveAttribute("aria-busy", "true");
+    expect(submit).toBeDisabled();
+    reject(new Error("offline"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your answer was not sent");
+    expect(screen.getByRole("button", { name: "Submit" })).not.toHaveAttribute("aria-busy");
+  });
 });

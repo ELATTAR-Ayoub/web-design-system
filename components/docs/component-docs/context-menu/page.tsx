@@ -1,12 +1,17 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Panel } from "@/components/ds/kit";
+import { CircleAlert, Heart, Plus, RotateCw } from "lucide-react";
+
+import { Code, Meta, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Icon } from "@/components/ui/icon";
+import { Spinner } from "@/components/ui/spinner";
 
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
   ContextMenuContent,
   ContextMenuGroup,
+  ContextMenuItem,
   ContextMenuLabel,
   ContextMenuRadioGroup,
   ContextMenuRadioItem,
@@ -134,6 +139,118 @@ export function CardContextMenu({ children }: { children: React.ReactNode }) {
   <ContextMenuCheckboxItem checked>Sold cards</ContextMenuCheckboxItem>
   <ContextMenuCheckboxItem>Shipped cards</ContextMenuCheckboxItem>
 </ContextMenuGroup>`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "A context menu is opened on something, so the fixed actions for that thing never wait — only the group that depends on a request does. That group alone shows loading, empty or error, each at a normal row's height. Right-click each.",
+      label: "Add to collection: loading · empty · error",
+      render: (
+        <StateGrid cols={3}>
+          <StateCell label="loading" note="aria-busy on the group that waits">
+            <ContextMenu>
+              <ContextMenuTrigger asChild>
+                <div className="grid h-20 w-full cursor-context-menu place-items-center rounded-lg bg-muted">
+                  <p className="type-small text-muted-foreground">Right-click</p>
+                </div>
+              </ContextMenuTrigger>
+              <ContextMenuContent className="w-60">
+                <ContextMenuItem>
+                  <Icon icon={Heart} size="sm" tone="subtle" />
+                  Favourite
+                </ContextMenuItem>
+                <ContextMenuSeparator />
+                <ContextMenuLabel>Add to collection</ContextMenuLabel>
+                <ContextMenuGroup aria-busy="true">
+                  <ContextMenuItem disabled>
+                    <Spinner aria-hidden />
+                    Loading collections…
+                  </ContextMenuItem>
+                </ContextMenuGroup>
+              </ContextMenuContent>
+            </ContextMenu>
+          </StateCell>
+          <StateCell label="empty" note="Say so, then offer the way to fill it">
+            <ContextMenu>
+              <ContextMenuTrigger asChild>
+                <div className="grid h-20 w-full cursor-context-menu place-items-center rounded-lg bg-muted">
+                  <p className="type-small text-muted-foreground">Right-click</p>
+                </div>
+              </ContextMenuTrigger>
+              <ContextMenuContent className="w-60">
+                <ContextMenuItem>
+                  <Icon icon={Heart} size="sm" tone="subtle" />
+                  Favourite
+                </ContextMenuItem>
+                <ContextMenuSeparator />
+                <ContextMenuLabel>Add to collection</ContextMenuLabel>
+                <ContextMenuItem disabled>No collections yet</ContextMenuItem>
+                <ContextMenuItem>
+                  <Icon icon={Plus} size="sm" tone="subtle" />
+                  New collection
+                </ContextMenuItem>
+              </ContextMenuContent>
+            </ContextMenu>
+          </StateCell>
+          <StateCell label="error" note="What failed, then the retry">
+            <ContextMenu>
+              <ContextMenuTrigger asChild>
+                <div className="grid h-20 w-full cursor-context-menu place-items-center rounded-lg bg-muted">
+                  <p className="type-small text-muted-foreground">Right-click</p>
+                </div>
+              </ContextMenuTrigger>
+              <ContextMenuContent className="w-60">
+                <ContextMenuItem>
+                  <Icon icon={Heart} size="sm" tone="subtle" />
+                  Favourite
+                </ContextMenuItem>
+                <ContextMenuSeparator />
+                <ContextMenuLabel>Add to collection</ContextMenuLabel>
+                <ContextMenuItem disabled>
+                  <Icon icon={CircleAlert} size="sm" tone="error" />
+                  Couldn&rsquo;t load collections.
+                </ContextMenuItem>
+                <ContextMenuItem>
+                  <Icon icon={RotateCw} size="sm" tone="subtle" />
+                  Try again
+                </ContextMenuItem>
+              </ContextMenuContent>
+            </ContextMenu>
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `<ContextMenuContent>
+  <ContextMenuItem>Favourite</ContextMenuItem>
+  <ContextMenuSeparator />
+  <ContextMenuLabel>Add to collection</ContextMenuLabel>
+
+  {/* loading — only the group that waits is busy */}
+  <ContextMenuGroup aria-busy="true">
+    <ContextMenuItem disabled>
+      <Spinner aria-hidden />
+      Loading collections…
+    </ContextMenuItem>
+  </ContextMenuGroup>
+
+  {/* empty */}
+  <ContextMenuItem disabled>No collections yet</ContextMenuItem>
+  <ContextMenuItem>
+    <Icon icon={Plus} size="sm" tone="subtle" />
+    New collection
+  </ContextMenuItem>
+
+  {/* error */}
+  <ContextMenuItem disabled>
+    <Icon icon={CircleAlert} size="sm" tone="error" />
+    Couldn't load collections.
+  </ContextMenuItem>
+  <ContextMenuItem onSelect={retry}>
+    <Icon icon={RotateCw} size="sm" tone="subtle" />
+    Try again
+  </ContextMenuItem>
+</ContextMenuContent>`,
     },
     {
       kind: "disclosure",

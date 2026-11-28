@@ -1,18 +1,32 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note } from "@/components/ds/kit";
+import { CircleAlert } from "lucide-react";
 
+import { Code, Meta, Note, StateCell, StateGrid } from "@/components/ds/kit";
+
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Icon } from "@/components/ui/icon";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import { PackCardShowcase } from "./card-showcase";
 
 import { meta } from "./meta";
+
+const COLLECTION: [string, string][] = [
+  ["Total value", "$12,480.65"],
+  ["Cards owned", "1,284"],
+  ["Packs opened", "412"],
+  ["Best pull", "$4,900.00"],
+];
 
 export const spec: ComponentDocSpec = {
   name: "card",
@@ -141,6 +155,103 @@ export function CompetitionCard() {
     },
     {
       kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "Card has no loading prop — what waits is its content, so the content draws the state. The header never waits (it names what is coming); the body does. Loading is each figure as a Skeleton of its own line boxes, so the card holds its height when the numbers land; empty and error say what is true and give the next step, inside the same chassis.",
+      label: "Your collection: loading · empty · error",
+      render: (
+        <StateGrid cols={3}>
+          <StateCell label="loading" note="Same grid, same line boxes">
+            <Card className="w-full" aria-busy="true">
+              <CardHeader>
+                <CardTitle>Your collection</CardTitle>
+                <CardDescription>Across 8 card sets.</CardDescription>
+              </CardHeader>
+              <CardContent className="grid grid-cols-2 gap-5">
+                {COLLECTION.map(([k, v]) => (
+                  <div key={k}>
+                    <p className="type-small text-muted-foreground">{k}</p>
+                    <Skeleton className="type-number-md mt-1.5 w-fit">
+                      <span className="invisible">{v}</span>
+                    </Skeleton>
+                  </div>
+                ))}
+                <span className="sr-only">Loading your collection</span>
+              </CardContent>
+            </Card>
+          </StateCell>
+          <StateCell label="empty" note="What is true, and the way to change it">
+            <Card className="w-full">
+              <CardHeader>
+                <CardTitle>Your collection</CardTitle>
+                <CardDescription>No cards yet.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="type-small text-muted-foreground">
+                  Cards land here the moment a pack finishes opening.
+                </p>
+              </CardContent>
+              <CardFooter>
+                <Button className="w-full">Browse packs</Button>
+              </CardFooter>
+            </Card>
+          </StateCell>
+          <StateCell label="error" note="What failed, then the retry">
+            <Card className="w-full">
+              <CardHeader>
+                <CardTitle>Your collection</CardTitle>
+                <CardDescription>Across 8 card sets.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Alert variant="destructive">
+                  <Icon icon={CircleAlert} size="md" tone="inherit" />
+                  <AlertTitle>Couldn&rsquo;t load your figures</AlertTitle>
+                  <AlertDescription>Your cards are safe. Try again in a moment.</AlertDescription>
+                </Alert>
+              </CardContent>
+              <CardFooter>
+                <Button variant="outline" className="w-full">
+                  Try again
+                </Button>
+              </CardFooter>
+            </Card>
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `// loading — labels stay, values are Skeletons of their own line boxes
+<Card aria-busy="true">
+  <CardHeader>
+    <CardTitle>Your collection</CardTitle>
+    <CardDescription>Across 8 card sets.</CardDescription>
+  </CardHeader>
+  <CardContent className="grid grid-cols-2 gap-5">
+    {figures.map(([label, value]) => (
+      <div key={label}>
+        <p className="type-small text-muted-foreground">{label}</p>
+        <Skeleton className="type-number-md mt-1.5 w-fit">
+          <span className="invisible">{value}</span>
+        </Skeleton>
+      </div>
+    ))}
+    <span className="sr-only">Loading your collection</span>
+  </CardContent>
+</Card>
+
+// empty
+<CardDescription>No cards yet.</CardDescription>
+<CardFooter><Button className="w-full">Browse packs</Button></CardFooter>
+
+// error
+<Alert variant="destructive">
+  <Icon icon={CircleAlert} size="md" tone="inherit" />
+  <AlertTitle>Couldn't load your figures</AlertTitle>
+  <AlertDescription>Your cards are safe. Try again in a moment.</AlertDescription>
+</Alert>
+<CardFooter><Button variant="outline" className="w-full" onClick={retry}>Try again</Button></CardFooter>`,
+    },
+    {
+      kind: "showcase",
       id: "examples",
       title: "Examples",
       description:
@@ -153,12 +264,7 @@ export function CompetitionCard() {
             <CardDescription>Across 8 card sets.</CardDescription>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-5">
-            {[
-              ["Total value", "$12,480.65"],
-              ["Cards owned", "1,284"],
-              ["Packs opened", "412"],
-              ["Best pull", "$4,900.00"],
-            ].map(([k, v]) => (
+            {COLLECTION.map(([k, v]) => (
               <div key={k}>
                 <p className="type-small text-muted-foreground">{k}</p>
                 <p className="type-number-md mt-1.5 text-foreground">{v}</p>

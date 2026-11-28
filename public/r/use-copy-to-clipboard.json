@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-copy-to-clipboard",
+  "title": "Use Copy To Clipboard",
+  "description": "Hook that copies text and reports idle, copied or failed, so every copy button shows the same three states.",
+  "registryDependencies": [
+    "@elattar/source-foundation"
+  ],
+  "files": [
+    {
+      "path": "hooks/use-copy-to-clipboard.ts",
+      "content": "\"use client\";\n\nimport { useCallback, useEffect, useRef, useState } from \"react\";\n\nexport type CopyStatus = \"idle\" | \"copied\" | \"failed\";\n\n/**\n * Copies text and reports what happened, so every copy button shows the same\n * three states: idle, copied, and failed (the clipboard can be blocked by\n * permissions or an insecure origin). The status returns to idle after\n * `timeout`, and a pending reset is cleared before it is re-armed or when the\n * component unmounts.\n */\nexport function useCopyToClipboard({\n  timeout = 2000,\n  onCopy,\n  onError,\n}: {\n  timeout?: number;\n  onCopy?: () => void;\n  onError?: (error: Error) => void;\n} = {}) {\n  const [status, setStatus] = useState<CopyStatus>(\"idle\");\n  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);\n\n  useEffect(() => () => clearTimeout(timer.current), []);\n\n  const settle = useCallback(\n    (next: CopyStatus) => {\n      clearTimeout(timer.current);\n      setStatus(next);\n      timer.current = setTimeout(() => setStatus(\"idle\"), timeout);\n    },\n    [timeout],\n  );\n\n  const copy = useCallback(\n    async (text: string) => {\n      try {\n        if (typeof window === \"undefined\" || !navigator.clipboard?.writeText) {\n          throw new Error(\"Clipboard API not available\");\n        }\n        await navigator.clipboard.writeText(text);\n        settle(\"copied\");\n        onCopy?.();\n        return true;\n      } catch (error) {\n        settle(\"failed\");\n        onError?.(error instanceof Error ? error : new Error(String(error)));\n        return false;\n      }\n    },\n    [settle, onCopy, onError],\n  );\n\n  return { status, copy };\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

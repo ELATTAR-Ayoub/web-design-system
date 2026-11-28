@@ -81,24 +81,18 @@ export const ChainOfThoughtHeader = memo(
       <Collapsible onOpenChange={setIsOpen} open={isOpen}>
         <CollapsibleTrigger
           className={cn(
-            // Vendored change: a line of small text is a ~20px target; `after:` restores 44px without moving the layout.
-            "relative after:absolute after:inset-x-0 after:-inset-y-3 flex w-full items-center gap-2 type-small text-muted-foreground transition-colors duration-fast ease-enter hover:text-foreground",
+            // The quiet disclosure row shared with reasoning and task;
+            // `after:` stretches the ~28px row to a 44px target.
+            "group/disclosure optical optical-sm relative flex w-full items-center rounded-lg text-start type-small text-muted-foreground transition-colors duration-fast ease-enter outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
             className
           )}
           {...props}
         >
           <SystemIcon icon={BrainIcon} tone="inherit" />
-          <span className="flex-1 text-left">
+          <span className="min-w-0 flex-1 truncate">
             {children ?? "Chain of Thought"}
           </span>
-          <SystemIcon
-            className={cn(
-              "transition-transform duration-normal ease-enter",
-              isOpen ? "rotate-180" : "rotate-0"
-            )}
-            icon={ChevronDownIcon}
-            tone="inherit"
-          />
+          <SystemIcon className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180" icon={ChevronDownIcon} tone="inherit" />
         </CollapsibleTrigger>
       </Collapsible>
     );
@@ -112,13 +106,18 @@ export type ChainOfThoughtStepProps = ComponentProps<"div"> & {
   status?: "complete" | "active" | "pending";
 };
 
+// Pending is held back further than done; the active step is the one in ink
+// and its glyph pulses (the step that is still working).
 const stepStatusStyles = {
   active: "text-foreground",
   complete: "text-muted-foreground",
-  pending: "text-muted-foreground",
+  pending: "text-subtle-foreground",
 };
 
 // Vendored change: the tw-animate fade/slide-in entrance classes are replaced with the system's shared arrival animation, anim-enter.
+// An optical row: the glyph is centred on the label's first line however far
+// the description wraps, and sits where the header's glyph sits (same size).
+// The rail runs from under the glyph to the end of the step.
 export const ChainOfThoughtStep = memo(
   ({
     className,
@@ -130,18 +129,25 @@ export const ChainOfThoughtStep = memo(
     ...props
   }: ChainOfThoughtStepProps) => (
     <div
+      aria-current={status === "active" ? "step" : undefined}
       className={cn(
-        "anim-enter flex type-small gap-2",
+        "anim-enter optical-row optical-sm relative type-small",
         stepStatusStyles[status],
         className
       )}
+      data-status={status}
       {...props}
     >
-      <div className="relative mt-0.5">
-        <SystemIcon icon={StepIcon} tone="inherit" />
-        <div className="absolute top-7 bottom-0 left-1/2 -ml-px w-0.5 rounded-full bg-subtle-foreground/40" />
-      </div>
-      <div className="flex-1 space-y-2 overflow-hidden">
+      <SystemIcon
+        className={cn(status === "active" && "anim-pulse")}
+        icon={StepIcon}
+        tone="inherit"
+      />
+      <span
+        aria-hidden="true"
+        className="absolute start-[calc(var(--px)+var(--cap)/2-1px)] top-[calc(var(--py)+var(--lh))] bottom-0 w-0.5 rounded-full bg-subtle-foreground/40"
+      />
+      <div className="min-w-0 flex-1 space-y-2">
         <div>{label}</div>
         {description && (
           <div className="type-small text-muted-foreground">{description}</div>
@@ -168,7 +174,7 @@ export type ChainOfThoughtSearchResultProps = ComponentProps<typeof Badge>;
 // Vendored change: dropped `gap-1 px-2 py-0.5 font-normal text-xs` — every value duplicated Badge's own defaults, and `font-normal`/`text-xs` fought `type-label`'s own weight.
 export const ChainOfThoughtSearchResult = memo(
   ({ className, children, ...props }: ChainOfThoughtSearchResultProps) => (
-    <Badge className={cn(className)} variant="secondary" {...props}>
+    <Badge className={className} variant="secondary" {...props}>
       {children}
     </Badge>
   )
@@ -186,7 +192,7 @@ export const ChainOfThoughtContent = memo(
       <Collapsible open={isOpen}>
         {/* Vendored change: dropped the hand-rolled tw-animate enter/exit classes — CollapsibleContent already plays anim-expand/anim-collapse off the measured Radix height. */}
         <CollapsibleContent
-          className={cn("mt-2 space-y-3 text-foreground outline-none", className)}
+          className={cn("mt-2 text-foreground outline-none", className)}
           {...props}
         >
           {children}

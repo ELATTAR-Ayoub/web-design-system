@@ -16,12 +16,12 @@ describe("Suggestion", () => {
     expect(onClick).toHaveBeenCalledWith("Tell me more");
     expect(screen.getByRole("button", { name: "Custom label" })).toBeInTheDocument();
   });
-  it("relies on the Button pill, not a stock radius", () => {
+  it("is an optical pill at the Button sm size, with no padding override", () => {
     render(<Suggestion suggestion="a" />);
     const b = screen.getByRole("button");
-    expect(b).toHaveClass("rounded-full");
-    // compact pill: Button `sm` (32px), no hit-area override
-    expect(b).toHaveClass("min-h-8");
+    expect(b).toHaveClass("optical", "optical-pill", "optical-md");
+    expect(b).not.toHaveClass("rounded-full");
+    expect(b.className).not.toMatch(/(^|\s)(px|py|p|h|min-h)-/);
     expect(b.className).not.toContain("size-target-min");
   });
 });

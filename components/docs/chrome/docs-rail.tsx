@@ -10,6 +10,8 @@ import { DOC_SECTIONS, DS_ROOT } from "@/lib/ds/nav";
 import { foundationCopy } from "@/components/ds/foundation-copy";
 import { cn } from "@/lib/utils";
 
+import { NAV_ITEM, NAV_ITEM_CURRENT, NAV_ITEM_REST } from "./nav-item";
+
 type RailEntry = { title: string; href: string };
 type RailGroup = { label: string; entries: RailEntry[] };
 
@@ -71,12 +73,7 @@ export function DocsRailTree({ onNavigate }: { onNavigate?: () => void }) {
                 href={entry.href}
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex items-center justify-between rounded-md px-3 py-1.75 transition-colors duration-fast ease-enter",
-                  active
-                    ? "type-nav bg-accent text-foreground"
-                    : "type-small text-muted-foreground hover:bg-accent hover:text-foreground",
-                )}
+                className={cn(NAV_ITEM, active ? NAV_ITEM_CURRENT : NAV_ITEM_REST)}
               >
                 {entry.title}
               </Link>

@@ -205,7 +205,8 @@ function ChartTooltipContent({
   return (
     <div
       className={cn(
-        "grid min-w-48 max-w-72 items-start gap-2 rounded-lg bg-ink-surface px-3.5 py-3 type-xsmall text-ink-foreground shadow-lg",
+        // The tooltip surface on the optical rhythm (lg at 12/16 text).
+        "optical-row optical-lg grid min-w-48 max-w-72 items-start gap-y-2 rounded-lg bg-ink-surface type-xsmall text-ink-foreground shadow-lg",
         className
       )}
     >

@@ -63,13 +63,15 @@ function Calendar({
           defaultClassNames.nav
         ),
         button_previous: cn(
-          buttonVariants({ variant: buttonVariant }),
-          "size-(--cell-size) p-0 select-none aria-disabled:opacity-40",
+          // An icon-only optical md button: a 32px square, the cell size.
+          buttonVariants({ variant: buttonVariant, size: "icon-sm" }),
+          "select-none aria-disabled:pointer-events-none aria-disabled:opacity-40",
           defaultClassNames.button_previous
         ),
         button_next: cn(
-          buttonVariants({ variant: buttonVariant }),
-          "size-(--cell-size) p-0 select-none aria-disabled:opacity-40",
+          // An icon-only optical md button: a 32px square, the cell size.
+          buttonVariants({ variant: buttonVariant, size: "icon-sm" }),
+          "select-none aria-disabled:pointer-events-none aria-disabled:opacity-40",
           defaultClassNames.button_next
         ),
         month_caption: cn(
@@ -92,7 +94,7 @@ function Calendar({
           "select-none",
           captionLayout === "label"
             ? "type-nav"
-            : "flex items-center gap-1 rounded-(--cell-radius) type-nav [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
+            : "flex items-center gap-1 rounded-(--cell-radius) glyph-sm type-nav [&>svg]:size-(--icon-size) [&>svg]:text-muted-foreground",
           defaultClassNames.caption_label
         ),
         month_grid: cn("w-full border-collapse", defaultClassNames.month_grid),
@@ -159,18 +161,18 @@ function Calendar({
         Chevron: ({ className, orientation }) => {
           if (orientation === "left") {
             return (
-              <Icon icon={ChevronLeftIcon} className={cn("size-4", className)} />
+              <Icon icon={ChevronLeftIcon} className={className} />
             )
           }
 
           if (orientation === "right") {
             return (
-              <Icon icon={ChevronRightIcon} className={cn("size-4", className)} />
+              <Icon icon={ChevronRightIcon} className={className} />
             )
           }
 
           return (
-            <Icon icon={ChevronDownIcon} className={cn("size-4", className)} />
+            <Icon icon={ChevronDownIcon} size="sm" className={className} />
           )
         },
         DayButton: ({ ...props }) => (
@@ -205,11 +207,12 @@ function CalendarDayButton({
     if (modifiers.focused) ref.current?.focus()
   }, [modifiers.focused])
 
+  // A day is a grid cell, not an icon-and-label shape: its box is the cell
+  // (`--cell-size`, square), so it is a plain button rather than an optical one.
   return (
-    <Button
+    <button
       ref={ref}
-      variant="ghost"
-      size="icon"
+      type="button"
       data-day={calendarDayKey(day.date)}
       data-selected-single={
         modifiers.selected &&
@@ -221,7 +224,7 @@ function CalendarDayButton({
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 rounded-(--cell-radius) border-0 type-small tabular text-foreground hover:bg-accent group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:outline-2 group-data-[focused=true]/day:outline-offset-2 group-data-[focused=true]/day:outline-ring data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-action data-[range-end=true]:text-action-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-action data-[range-start=true]:text-action-foreground data-[selected-single=true]:bg-action data-[selected-single=true]:text-action-foreground [&>span]:text-muted-foreground",
+        "relative isolate z-10 flex aspect-square w-full min-w-(--cell-size) flex-col items-center justify-center gap-1 rounded-(--cell-radius) border-0 bg-transparent type-small tabular text-foreground outline-none transition-colors duration-fast ease-enter select-none hover:bg-accent active:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:outline-2 group-data-[focused=true]/day:outline-offset-2 group-data-[focused=true]/day:outline-ring data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-action data-[range-end=true]:text-action-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-action data-[range-start=true]:text-action-foreground data-[selected-single=true]:bg-action data-[selected-single=true]:text-action-foreground [&>span]:text-muted-foreground",
         defaultClassNames.day,
         className
       )}

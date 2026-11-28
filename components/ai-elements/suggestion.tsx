@@ -45,10 +45,9 @@ export const Suggestion = ({
 
   return (
     <Button
-      // Vendored change: dropped `rounded-full` — Button already ships `rounded-full`, so the arbitrary stock radius was both redundant and off-scale.
-      // Vendored change: a suggestion is a standalone tap target, so the 32px pill keeps its look and restores a 44px hit area with ::after (overflow-visible lets it through Button's overflow-hidden).
+      // Vendored change: a suggestion is a standalone tap target, so the 32px optical pill keeps its look and restores a 44px hit area with ::after (overflow-visible lets it through Button's overflow-hidden). Its padding is the pill's own; pick a `size` to change it.
       className={cn(
-        "relative cursor-pointer overflow-visible px-4 after:absolute after:inset-x-0 after:-inset-y-1.5",
+        "cursor-pointer overflow-visible after:absolute after:inset-x-0 after:-inset-y-1.5",
         className
       )}
       onClick={handleClick}

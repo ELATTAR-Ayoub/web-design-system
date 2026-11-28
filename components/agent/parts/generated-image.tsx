@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AlertCircleIcon } from "lucide-react";
+import { AlertCircleIcon, RotateCcwIcon } from "lucide-react";
 
 import { usePresence } from "@/components/agent/core/use-presence";
 import type { ImageStage } from "@/components/agent/workspace/tool-output";
@@ -70,12 +70,12 @@ export function GeneratedImage({
           aria-hidden="true"
           data-part="pill"
           className={cn(
-            "type-label absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-full bg-background px-2.5 py-1",
+            "type-label optical optical-xs optical-pill glyph-sm absolute bottom-2 left-2 inline-flex items-center bg-background",
             failed ? "text-destructive-ink" : "text-foreground",
             pill.className,
           )}
         >
-          {failed ? <Icon icon={AlertCircleIcon} size="sm" tone="inherit" /> : <Spinner aria-hidden="true" className="size-3.5" />}
+          {failed ? <Icon icon={AlertCircleIcon} size="sm" tone="inherit" /> : <Spinner aria-hidden="true" data-optical-icon="" />}
           {label}
         </span>
       ) : null}
@@ -83,6 +83,7 @@ export function GeneratedImage({
       {failed && onRetry ? (
         <div className="absolute inset-0 grid place-items-center">
           <Button size="sm" variant="outline" onClick={onRetry}>
+            <Icon icon={RotateCcwIcon} size="sm" tone="inherit" />
             Retry
           </Button>
         </div>

@@ -19,7 +19,7 @@ import {
 } from "@/components/ai-elements/inline-citation";
 
 describe("InlineCitation", () => {
-  it("shows hostname +n on the trigger with the pill radius", () => {
+  it("shows hostname +n on the trigger as a Badge pill", () => {
     render(
       <InlineCitation>
         <InlineCitationText>claim</InlineCitationText>
@@ -30,7 +30,8 @@ describe("InlineCitation", () => {
     );
     const trig = screen.getByText(/a\.test/);
     expect(trig).toHaveTextContent("a.test +1");
-    expect(trig).toHaveClass("rounded-full");
+    // The pill shape is the Badge's own, not a local radius.
+    expect(trig).toHaveAttribute("data-variant", "secondary");
   });
   it("trigger falls back to unknown", () => {
     render(

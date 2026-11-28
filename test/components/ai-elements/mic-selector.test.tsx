@@ -107,4 +107,15 @@ describe("MicSelector", () => {
     await waitFor(() => expect(screen.queryAllByText("USB Mic")).toHaveLength(1));
     expect(screen.queryByText("Built-in Mic")).not.toBeInTheDocument();
   });
+
+  it("says why the list is empty and offers a retry when the browser refuses", async () => {
+    const user = setup();
+    const media = navigator.mediaDevices as unknown as { enumerateDevices: ReturnType<typeof vi.fn> };
+    media.enumerateDevices.mockRejectedValue(new Error("NotAllowedError"));
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    render(<Example />);
+    await user.click(screen.getByRole("button"));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Allow microphone access/);
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+  });
 });

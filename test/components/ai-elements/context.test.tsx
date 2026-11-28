@@ -49,13 +49,18 @@ function Example(props: {
 }
 
 describe("Context", () => {
-  it("renders the used-percentage trigger with the restyled type-nav label", () => {
+  it("renders the used-percentage trigger as an optical ghost Button with the ring as its 20px icon", () => {
     render(<Example maxTokens={1000} usedTokens={250} />);
-    const trigger = screen.getByRole("button");
+    const trigger = screen.getByRole("button", { name: /25% used/ });
     expect(trigger).toHaveTextContent("25%");
-    const percentLabel = trigger.querySelector("span");
-    expect(percentLabel?.className).toContain("type-nav");
-    expect(percentLabel?.className).not.toMatch(/\bfont-medium\b/);
+    expect(trigger).toHaveClass("optical", "glyph-lg", "type-nav");
+    expect(trigger.querySelector(":scope > svg")).toBeInTheDocument();
+    expect(trigger.querySelector("[data-slot=button-label]")?.className).not.toMatch(/\bfont-medium\b/);
+  });
+
+  it("an unknown window reads as 0%, never NaN", () => {
+    render(<Example maxTokens={0} usedTokens={250} />);
+    expect(screen.getByRole("button")).toHaveTextContent("0%");
   });
 
   it("input/output usage rows only render when their token count is non-zero", async () => {

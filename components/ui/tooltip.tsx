@@ -125,7 +125,9 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "z-50 inline-flex w-fit max-w-72 origin-(--radix-tooltip-content-transform-origin) items-center gap-1.5 rounded-lg bg-ink-surface px-3 py-2 type-small text-ink-foreground shadow-lg has-data-[slot=kbd]:pr-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:anim-open data-open:anim-open data-closed:anim-close",
+          // An optical row (md, 32 for one line): an icon or a key cap sits on the
+          // first line with even space round it, however far the words wrap.
+          "z-50 optical-row optical-md inline-flex w-fit max-w-72 origin-(--radix-tooltip-content-transform-origin) rounded-lg bg-ink-surface type-small text-ink-foreground shadow-lg **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:anim-open data-open:anim-open data-closed:anim-close",
           className
         )}
         {...props}

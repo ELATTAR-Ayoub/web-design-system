@@ -41,8 +41,7 @@ SOFTWARE.
 
 ## 3. Fonts
 
-- **Inter** (`public/fonts/inter-variable.woff2`), licensed under the SIL Open Font License 1.1, Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter). The full text is in [public/fonts/OFL.txt](public/fonts/OFL.txt).
-- **Geist Mono** (npm package `geist`), licensed under the SIL Open Font License 1.1, Copyright (c) 2023 Vercel, in collaboration with basement.studio.
+- **Geist** (`public/fonts/geist-variable.woff2`) and **Geist Serif** (`public/fonts/geist-serif-variable.woff2`), copied from the npm package `geist`, licensed under the SIL Open Font License 1.1, Copyright (c) 2023 Vercel, in collaboration with basement.studio. The full text is in [public/fonts/OFL.txt](public/fonts/OFL.txt).
 
 ## 4. npm dependencies
 

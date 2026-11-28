@@ -5,17 +5,18 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import {
-  ChevronRightIcon,
+  ChevronDownIcon,
   FileIcon,
   FolderIcon,
   FolderOpenIcon,
 } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import {
+  Children,
   createContext,
   useCallback,
   useContext,
@@ -60,12 +61,29 @@ const moveInTree = (event: React.KeyboardEvent<HTMLElement>) => {
   rows[Math.max(0, Math.min(rows.length - 1, to))]?.focus();
 };
 
+// One row for files and folders: an optical box at the 44px touch floor
+// (xl on 14/20 text), the glyph first, the name filling, a folder's chevron
+// last. The tree pads by 8px inside its 18px corners, so rows take 10px.
+const rowClass = (selected: boolean) =>
+  cn(
+    "optical optical-xl glyph-sm flex w-full cursor-pointer items-center rounded-lg text-start text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground",
+    selected && "bg-background text-foreground type-nav shadow-sm hover:bg-background"
+  );
+
+// The treeitem takes focus; its visible row draws the ring.
+const treeitemFocus =
+  "outline-none [&:focus-visible>[data-slot=file-tree-row]]:ring-2 [&:focus-visible>[data-slot=file-tree-row]]:ring-ring";
+
 export type FileTreeProps = Omit<HTMLAttributes<HTMLDivElement>, "onSelect"> & {
   expanded?: Set<string>;
   defaultExpanded?: Set<string>;
   selectedPath?: string;
   onSelect?: (path: string) => void;
   onExpandedChange?: (expanded: Set<string>) => void;
+  /** The listing is still loading: rows hold their footprint as skeletons. */
+  loading?: boolean;
+  /** Shown when the tree has no entries. */
+  emptyMessage?: ReactNode;
 };
 
 export const FileTree = ({
@@ -74,6 +92,8 @@ export const FileTree = ({
   selectedPath,
   onSelect,
   onExpandedChange,
+  loading = false,
+  emptyMessage = "No files yet. Files the agent creates will appear here.",
   className,
   children,
   ...props
@@ -100,9 +120,24 @@ export const FileTree = ({
     [expandedPaths, onSelect, selectedPath, togglePath]
   );
 
+  let body: ReactNode = children;
+  if (loading) {
+    body = [0, 1, 2].map((row) => (
+      <div className="optical optical-xl glyph-sm flex items-center" key={row}>
+        <Skeleton as="span" className="rounded-sm" data-optical-icon />
+        <Skeleton as="span" className="h-3.5 w-32 rounded-sm" />
+      </div>
+    ));
+  } else if (Children.count(children) === 0) {
+    body = (
+      <p className="optical-row optical-xl text-muted-foreground">{emptyMessage}</p>
+    );
+  }
+
   return (
     <FileTreeContext.Provider value={contextValue}>
       <div
+        aria-busy={loading || undefined}
         className={cn(
           // Vendored change: file names are names, not code — sans, on a filled surface.
           "type-small rounded-2xl bg-muted",
@@ -112,7 +147,7 @@ export const FileTree = ({
         role="tree"
         {...props}
       >
-        <div className="p-2">{children}</div>
+        <div className="p-2">{body}</div>
       </div>
     </FileTreeContext.Provider>
   );
@@ -120,12 +155,18 @@ export const FileTree = ({
 
 export type FileTreeIconProps = HTMLAttributes<HTMLSpanElement>;
 
+// The glyph slot of a row: an optical icon, so a custom icon of any size sits
+// on the same axis as the stock ones.
 export const FileTreeIcon = ({
   className,
   children,
   ...props
 }: FileTreeIconProps) => (
-  <span className={cn("shrink-0", className)} {...props}>
+  <span
+    className={cn("inline-flex items-center justify-center", className)}
+    data-optical-icon
+    {...props}
+  >
     {children}
   </span>
 );
@@ -137,7 +178,7 @@ export const FileTreeName = ({
   children,
   ...props
 }: FileTreeNameProps) => (
-  <span className={cn("truncate", className)} {...props}>
+  <span className={cn("min-w-0 flex-1 truncate", className)} {...props}>
     {children}
   </span>
 );
@@ -153,6 +194,8 @@ const FileTreeFolderContext = createContext<FileTreeFolderContextType>({
   name: "",
   path: "",
 });
+
+const stopPropagation = (e: React.SyntheticEvent) => e.stopPropagation();
 
 export type FileTreeFolderProps = HTMLAttributes<HTMLDivElement> & {
   path: string;
@@ -208,7 +251,7 @@ export const FileTreeFolder = ({
     <FileTreeFolderContext.Provider value={folderContextValue}>
       <Collapsible onOpenChange={handleOpenChange} open={isExpanded}>
         <div
-          className={cn("", className)}
+          className={cn(treeitemFocus, className)}
           aria-expanded={isExpanded}
           aria-label={name}
           onKeyDown={handleKeyDown}
@@ -218,49 +261,39 @@ export const FileTreeFolder = ({
           tabIndex={0}
           {...props}
         >
+          {/* Vendored change: the row selects on click (as a file row does); the trailing chevron alone toggles. */}
           <div
-            className={cn(
-              "flex w-full items-center gap-1 rounded-md px-2.5 py-1 text-left text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground",
-              isSelected && "bg-background text-foreground type-nav shadow-sm hover:bg-background"
-            )}
+            className={rowClass(isSelected)}
+            data-slot="file-tree-row"
+            onClick={handleSelect}
           >
-            <CollapsibleTrigger asChild>
-              {/* Vendored change: raw <button> replaced by the system Button (ghost). */}
-              <Button
-                aria-label={`${isExpanded ? "Collapse" : "Expand"} ${name}`}
-                className="-m-3.5 h-auto min-h-0 rounded-none bg-transparent p-3.5 hover:bg-transparent active:bg-transparent"
-                tabIndex={-1}
-                type="button"
-                variant="ghost"
-              >
-                <Icon
-                  className={cn(
-                    "transition-transform duration-normal ease-enter",
-                    isExpanded && "rotate-90"
-                  )}
-                  icon={ChevronRightIcon}
-                  size="sm"
-                  tone="muted"
-                />
-              </Button>
-            </CollapsibleTrigger>
-            {/* Vendored change: raw <button> replaced by the system Button (ghost). */}
-            <Button
-              className="h-auto min-h-(--size-target-min) min-w-0 flex-1 justify-start gap-1 rounded-none bg-transparent p-0 text-left hover:bg-transparent active:bg-transparent"
-              onClick={handleSelect}
+            <FileTreeIcon>
+              <Icon
+                icon={isExpanded ? FolderOpenIcon : FolderIcon}
+                size="sm"
+                tone="muted"
+              />
+            </FileTreeIcon>
+            <FileTreeName>{name}</FileTreeName>
+            {/* The chevron is drawn at icon size and sits on the icon axis;
+                `after:` gives back a 42px hit area inside the 44px row. */}
+            <CollapsibleTrigger
+              aria-label={`${isExpanded ? "Collapse" : "Expand"} ${name}`}
+              className="press relative inline-flex items-center justify-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-3.5 hover:text-foreground"
+              data-optical-icon
+              onClick={stopPropagation}
               tabIndex={-1}
               type="button"
-              variant="ghost"
             >
-              <FileTreeIcon>
-                {isExpanded ? (
-                  <Icon icon={FolderOpenIcon} size="sm" tone="muted" />
-                ) : (
-                  <Icon icon={FolderIcon} size="sm" tone="muted" />
+              <Icon
+                className={cn(
+                  "transition-transform duration-normal ease-enter",
+                  isExpanded && "rotate-180"
                 )}
-              </FileTreeIcon>
-              <FileTreeName>{name}</FileTreeName>
-            </Button>
+                icon={ChevronDownIcon}
+                size="sm"
+              />
+            </CollapsibleTrigger>
           </div>
           <CollapsibleContent>
             <div className="ml-3 pl-3" role="group">
@@ -324,10 +357,11 @@ export const FileTreeFile = ({
     <FileTreeFileContext.Provider value={fileContextValue}>
       <div
         className={cn(
-          "flex min-h-(--size-target-min) cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground",
-          isSelected && "bg-background text-foreground type-nav shadow-sm hover:bg-background",
+          rowClass(isSelected),
+          "outline-none focus-visible:ring-2 focus-visible:ring-ring",
           className
         )}
+        data-slot="file-tree-row"
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         role="treeitem"
@@ -338,7 +372,6 @@ export const FileTreeFile = ({
       >
         {children ?? (
           <>
-            <span className="size-4 shrink-0" />
             <FileTreeIcon>
               {icon ?? <Icon icon={FileIcon} size="sm" tone="muted" />}
             </FileTreeIcon>
@@ -351,8 +384,6 @@ export const FileTreeFile = ({
 };
 
 export type FileTreeActionsProps = HTMLAttributes<HTMLDivElement>;
-
-const stopPropagation = (e: React.SyntheticEvent) => e.stopPropagation();
 
 export const FileTreeActions = ({
   className,

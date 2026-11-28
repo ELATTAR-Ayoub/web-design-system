@@ -12,13 +12,6 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
-import {
-  ActiveIndicator,
-  useActiveIndicator,
-} from "@/components/ui/active-indicator";
-import { Button } from "@/components/ui/button";
-import { Stat } from "@/components/ui/stat";
-import { cn } from "@/lib/utils";
 
 import {
   BROWSER_CONFIG,
@@ -30,6 +23,7 @@ import {
   MONTHS_DESKTOP_MOBILE,
   PLOT,
 } from "./data";
+import { SeriesToggle } from "./series-toggle";
 import { ChartFigure } from "./source";
 
 const BAR_RADIUS_TOKEN = "--radius-md";
@@ -377,10 +371,6 @@ const BAR_INTERACTIVE_SERIES: readonly BarInteractiveSeries[] = ["desktop", "mob
 
 export function BarInteractiveControls({ children }: { children: React.ReactNode }) {
   const [activeChart, setActiveChart] = useState<BarInteractiveSeries>("desktop");
-  const { containerRef, indicatorRef, arrivalRef } = useActiveIndicator(
-    '[data-slot="bar-series-option"][data-state="on"]',
-    "anim-enter",
-  );
 
   const totals = useMemo(
     () => ({
@@ -392,51 +382,15 @@ export function BarInteractiveControls({ children }: { children: React.ReactNode
 
   return (
     <BarInteractiveSeriesContext.Provider value={activeChart}>
-      <div
-        ref={containerRef}
-        className="relative mb-5 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1"
-      >
-        {/* The selected tile sits on a travelling thumb, the segmented
-            control's: `bg-background shadow-sm` on the muted strip. The
-            series' grey lives on the swatch, not on the thumb. */}
-        <ActiveIndicator
-          indicatorRef={indicatorRef}
-          arrivalRef={arrivalRef}
-          className="block size-full rounded-lg bg-background shadow-sm"
-        />
-        {BAR_INTERACTIVE_SERIES.map((key) => (
-          <Button
-            key={key}
-            type="button"
-            variant="ghost"
-            data-slot="bar-series-option"
-            data-state={activeChart === key ? "on" : "off"}
-            aria-pressed={activeChart === key}
-            onClick={() => setActiveChart(key)}
-            className={cn(
-              "relative z-10 h-auto min-h-0 flex-col items-stretch justify-start rounded-lg bg-transparent px-4 py-3 text-left whitespace-normal hover:bg-transparent active:bg-transparent",
-            )}
-          >
-            {/* Every tile says what colour it is, selected or not — otherwise
-                the strip cannot be read until you have clicked both. Exactly
-                `pie.tsx`'s `PieInteractiveControls` swatch (`size-3
-                rounded-sm`, colour off the same lookup the plot paints with),
-                so the two interactive pickers share one idiom rather than
-                inventing a second. `aria-hidden`: it is a restatement of the
-                label beside it, and §7 / trap 11 are satisfied by the label
-                and `aria-pressed`, never by the hue. */}
-            <span
-              aria-hidden
-              className="absolute top-3 right-4 size-2.5 rounded-sm"
-              style={{ backgroundColor: BAR_INTERACTIVE_FILL[key] }}
-            />
-            <Stat
-              label={String(BAR_INTERACTIVE_CONFIG[key].label)}
-              value={totals[key].toLocaleString()}
-            />
-          </Button>
-        ))}
-      </div>
+      <SeriesToggle
+        slot="bar-series-option"
+        series={BAR_INTERACTIVE_SERIES}
+        active={activeChart}
+        onChange={setActiveChart}
+        label={(key) => String(BAR_INTERACTIVE_CONFIG[key].label)}
+        value={(key) => totals[key].toLocaleString()}
+        swatch={(key) => BAR_INTERACTIVE_FILL[key]}
+      />
       {children}
     </BarInteractiveSeriesContext.Provider>
   );

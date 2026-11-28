@@ -16,8 +16,9 @@ describe("Task", () => {
       </Task>,
     );
     expect(screen.getByText("a.ts")).toBeVisible();
-    expect(screen.getByText("Searching")).toHaveClass("type-small");
-    const trigger = screen.getByText("Searching").parentElement as HTMLElement;
+    const trigger = screen.getByText("Searching").closest("button") as HTMLElement;
+    // The quiet disclosure row: small text on one optical size.
+    expect(trigger).toHaveClass("type-small", "optical", "optical-sm");
     expect(trigger).toHaveAttribute("data-state", "open");
     await userEvent.setup().click(trigger);
     expect(trigger).toHaveAttribute("data-state", "closed");

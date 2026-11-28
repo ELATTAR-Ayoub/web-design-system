@@ -5,6 +5,11 @@ import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 import { Button, ButtonLabel } from "@/components/ui/button"
+import {
+  PanelHeaderBody,
+  panelFooterClassName,
+  panelHeaderClassName,
+} from "@/components/ui/dialog"
 import { Spinner } from "@/components/ui/spinner"
 import {
   Tooltip,
@@ -95,17 +100,32 @@ function AlertDialogContent({
 
 function AlertDialogHeader({
   className,
+  children,
   ...props
 }: React.ComponentProps<"div">) {
+  // The media is the header's leading marker: it leaves the text column and
+  // sits on the title's first line (optical-row), or above it when `sm`.
+  const parts = React.Children.toArray(children)
+  const isMedia = (child: React.ReactNode) =>
+    React.isValidElement(child) && child.type === AlertDialogMedia
+  const media = parts.filter(isMedia)
+  const text = parts.filter((child) => !isMedia(child))
+
   return (
     <div
       data-slot="alert-dialog-header"
       className={cn(
-        "grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
+        panelHeaderClassName,
+        // Bleeds to the panel's top and sides so the band's optical padding is
+        // the text inset; the bottom is the panel's gap.
+        "-mx-5 -mt-5 pb-0",
+        "group-data-[size=sm]/alert-dialog-content:flex-col group-data-[size=sm]/alert-dialog-content:items-center group-data-[size=sm]/alert-dialog-content:gap-y-3 group-data-[size=sm]/alert-dialog-content:text-center",
         className
       )}
       {...props}
-    />
+    >
+      <PanelHeaderBody icon={media.length ? media : undefined}>{text}</PanelHeaderBody>
+    </div>
   )
 }
 
@@ -117,7 +137,8 @@ function AlertDialogFooter({
     <div
       data-slot="alert-dialog-footer"
       className={cn(
-        "-mx-5 -mb-5 flex min-w-0 flex-col-reverse gap-2 rounded-b-2xl bg-muted px-5 py-4 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end [&>[data-slot=tooltip]]:min-w-0",
+        panelFooterClassName,
+        "-mx-5 -mb-5 min-w-0 flex-col-reverse rounded-b-2xl bg-muted group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end [&>[data-slot=tooltip]]:min-w-0",
         className
       )}
       {...props}
@@ -132,8 +153,12 @@ function AlertDialogMedia({
   return (
     <div
       data-slot="alert-dialog-media"
+      // A 40px disc carrying a 24px glyph (lucide's own size). With
+      // `data-optical-icon` and its own `--icon-size`, the header's optical-row
+      // sizes it and centres it on the title's first line.
+      data-optical-icon=""
       className={cn(
-        "mb-2 inline-flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground sm:group-data-[size=default]/alert-dialog-content:row-span-2 *:[svg:not([class*='size-'])]:size-6",
+        "inline-flex items-center justify-center rounded-full bg-muted text-muted-foreground [--icon-size:--spacing(10)]",
         className
       )}
       {...props}
@@ -149,7 +174,7 @@ function AlertDialogTitle({
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "type-h4 text-foreground sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
+        "type-h4 text-foreground",
         className
       )}
       {...props}

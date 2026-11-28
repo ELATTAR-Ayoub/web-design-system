@@ -69,6 +69,7 @@
   "tooltip": "npx shadcn@latest add http://127.0.0.1:3200/r/tooltip.json",
   "user-menu": "npx shadcn@latest add http://127.0.0.1:3200/r/user-menu.json",
   "use-mobile": "npx shadcn@latest add http://127.0.0.1:3200/r/use-mobile.json",
+  "use-copy-to-clipboard": "npx shadcn@latest add http://127.0.0.1:3200/r/use-copy-to-clipboard.json",
   "use-latest": "npx shadcn@latest add http://127.0.0.1:3200/r/use-latest.json",
   "use-reduced-motion": "npx shadcn@latest add http://127.0.0.1:3200/r/use-reduced-motion.json",
   "agent-workspace": "npx shadcn@latest add http://127.0.0.1:3200/r/blocks/agent-workspace.json"

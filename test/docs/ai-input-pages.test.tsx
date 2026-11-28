@@ -173,9 +173,10 @@ describe("ai-mic-selector specimens", () => {
 });
 
 describe("ai-speech-input specimens", () => {
-  it("is a button named Start dictation", () => {
+  it("is a dictation button whose name says why when it cannot start", () => {
     render(<SpeechInputSpecimen />);
-    expect(screen.getByRole("button", { name: "Start dictation" })).toBeInTheDocument();
+    // jsdom has no speech recogniser, so the button says so instead of a bare "Start dictation".
+    expect(screen.getByRole("button", { name: "Dictation isn't available in this browser" })).toBeInTheDocument();
     render(<SpeechInputSpecimen disabled compact />);
   });
 });

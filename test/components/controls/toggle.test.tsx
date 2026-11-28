@@ -54,9 +54,12 @@ describe("Toggle", () => {
   it("offers a size that meets the 40px floor for a standalone icon control", () => {
     // RULES §7: an icon-only control never goes below 40px. `default` is 32 and
     // belongs in a toolbar; `lg` is the one a lone toggle should use.
+    // Optical lg: min-block 2py + 1lh = 40 at 14/20 text, and an icon-only
+    // optical box comes out square, so lg is 40 by 40.
     render(<Toggle size="lg" aria-label="Favourite" />);
-    expect(screen.getByRole("button").className).toMatch(/min-h-10/);
-    expect(screen.getByRole("button").className).toMatch(/min-w-10/);
+    const cls = screen.getByRole("button").className.split(/\s+/);
+    expect(cls).toContain("optical");
+    expect(cls).toContain("optical-lg");
   });
 
   it("has no axe violations across off, on and disabled", async () => {

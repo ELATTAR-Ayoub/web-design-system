@@ -75,12 +75,11 @@ function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-separator"
-      className="flex items-center px-1 text-subtle-foreground [&_svg:not([class*='size-'])]:size-4"
+      className="flex items-center px-1 text-subtle-foreground"
       role="separator"
       {...props}
     >
-      <Icon icon={MinusIcon}
-      />
+      <Icon icon={MinusIcon} />
     </div>
   )
 }

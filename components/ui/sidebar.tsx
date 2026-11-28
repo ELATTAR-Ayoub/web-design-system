@@ -282,34 +282,52 @@ function Sidebar({
   )
 }
 
+/* The toggle. `pinned` puts it in the shell's fixed top-start slot (reel 09):
+   the same screen position expanded and collapsed, so a second click undoes
+   the first without moving the pointer. It lands on the rail's icon column
+   (the group's 8px inset, or 16 for floating/inset), and the sidebar header
+   leaves it room. Unpinned, it flows wherever the caller puts it. */
 function SidebarTrigger({
   className,
   onClick,
+  pinned = false,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof Button> & {
+  /** Hold the toggle in the shell's fixed top-start slot, so it never moves. */
+  pinned?: boolean
+}) {
   const { toggleSidebar, state, open, isMobile, openMobile } = useSidebar()
 
   return (
     <Button
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
+      data-pinned={pinned || undefined}
       variant="ghost"
       size="icon-sm"
-      className={cn(className)}
+      className={cn(
+        pinned &&
+          "fixed start-2 top-2 z-20 group-has-[[data-variant=floating]]/sidebar-wrapper:start-4 group-has-[[data-variant=floating]]/sidebar-wrapper:top-4 group-has-[[data-variant=inset]]/sidebar-wrapper:start-4 group-has-[[data-variant=inset]]/sidebar-wrapper:top-4",
+        className
+      )}
       onClick={(event) => {
         onClick?.(event)
         toggleSidebar()
       }}
       {...props}
     >
-      <IconSwap
-        active={state}
-        icons={{
-          expanded: <Icon icon={PanelLeftCloseIcon} />,
-          collapsed: <Icon icon={PanelLeftIcon} />,
-        }}
-        className="size-4"
-      />
+      {/* The swap is the button's one glyph: marked as its optical icon so
+          the button stays square. */}
+      <span data-optical-icon="" className="inline-flex">
+        <IconSwap
+          active={state}
+          icons={{
+            expanded: <Icon icon={PanelLeftCloseIcon} />,
+            collapsed: <Icon icon={PanelLeftIcon} />,
+          }}
+          className="size-full"
+        />
+      </span>
       <span className="sr-only">
         {(isMobile ? openMobile : open) ? "Collapse sidebar" : "Expand sidebar"}
       </span>
@@ -363,7 +381,8 @@ function SidebarInput({
     <Input
       data-slot="sidebar-input"
       data-sidebar="input"
-      className={cn("h-8 w-full rounded-md", className)}
+      // The row size (optical-md, 32) so it lines up with the menu.
+      className={cn("optical-md rounded-md", className)}
       {...props}
     />
   )
@@ -375,7 +394,9 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-header"
       data-sidebar="header"
       className={cn(
-        "flex flex-col gap-2 p-3 group-data-[collapsible=icon]:p-2",
+        // The same 8px inset expanded and collapsed, so no icon moves when the
+        // rail folds (reel 09); a pinned trigger above gets its slot back.
+        "flex flex-col gap-2 p-2 group-has-[[data-sidebar=trigger][data-pinned]]/sidebar-wrapper:pt-12 group-data-[variant=floating]:group-has-[[data-sidebar=trigger][data-pinned]]/sidebar-wrapper:pt-10 group-data-[variant=inset]:group-has-[[data-sidebar=trigger][data-pinned]]/sidebar-wrapper:pt-10",
         className
       )}
       {...props}
@@ -389,7 +410,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-footer"
       data-sidebar="footer"
       className={cn(
-        "mt-auto flex flex-col gap-2 p-3 group-data-[collapsible=icon]:p-2",
+        "mt-auto flex flex-col gap-2 p-2",
         className
       )}
       {...props}
@@ -406,7 +427,7 @@ function SidebarSeparator({
       data-slot="sidebar-separator"
       data-sidebar="separator"
       className={cn(
-        "mx-3 w-auto bg-transparent group-data-[collapsible=icon]:mx-2 group-data-[collapsible=icon]:w-auto!",
+        "mx-2 w-auto bg-transparent group-data-[collapsible=icon]:w-auto!",
         className
       )}
       {...props}
@@ -434,7 +455,9 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-group"
       data-sidebar="group"
       className={cn(
-        "relative flex w-full min-w-0 flex-col p-3 group-data-[collapsible=icon]:p-2",
+        // 8px: the rail's icon column in both states, and room for the
+        // current item's bar (3 gap + 2 bar + 3 gap) outside its fill.
+        "relative flex w-full min-w-0 flex-col p-2",
         className
       )}
       {...props}
@@ -442,9 +465,13 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// The row box (optical-md, 32, in the rows' 14/20 metrics) so the label's text
+// starts where a row's does; the words are set small. The end keeps one slot
+// (2·py + 1lh) free for a group action.
 function SidebarGroupLabel({
   className,
   asChild = false,
+  children,
   ...props
 }: React.ComponentProps<"div"> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "div"
@@ -454,11 +481,13 @@ function SidebarGroupLabel({
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        "type-xsmall flex h-8 shrink-0 items-center rounded-md px-3 pr-10 text-sidebar-foreground transition-[margin,opacity] duration-normal ease-move group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-4 [&>svg]:shrink-0",
+        "optical optical-md flex shrink-0 items-center rounded-md pe-[calc(2*var(--py)+var(--lh))] type-small text-sidebar-foreground outline-none transition-[margin,opacity] duration-normal ease-move group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
       {...props}
-    />
+    >
+      {asChild ? children : <span className="min-w-0 truncate type-xsmall">{children}</span>}
+    </Comp>
   )
 }
 
@@ -473,7 +502,9 @@ function SidebarGroupAction({
       variant="ghost"
       size="icon-xs"
       className={cn(
-        "absolute top-4 right-3 group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden",
+        // In the label's trailing slot: 28 in a 32 row is a 2px inset, so the
+        // corner is 8 − 2 = 6 (rounded-sm); the group's 8px inset is outside.
+        "absolute end-2.5 top-2.5 rounded-sm group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden",
         className
       )}
       {...props}
@@ -517,15 +548,15 @@ function SidebarCollapsibleGroup({
     <Collapsible defaultOpen={defaultOpen} {...props}>
       <SidebarGroup className={className}>
         <div className="flex min-w-0 items-center">
-          <SidebarGroupLabel className="px-0">{label}</SidebarGroupLabel>
+          <SidebarGroupLabel className="pe-0">{label}</SidebarGroupLabel>
           <CollapsibleTrigger asChild>
             <Button
               variant="ghost"
               size="xs"
               aria-label={toggleLabel}
               className={cn(
-                "group/disclosure mx-2 h-6 min-w-8 flex-1 px-0 hover:bg-transparent active:bg-transparent aria-expanded:bg-transparent",
-                action && "mr-8",
+                "group/disclosure min-w-8 flex-1 hover:bg-transparent active:bg-transparent aria-expanded:bg-transparent",
+                action && "me-8",
               )}
             >
               <span
@@ -565,11 +596,16 @@ function SidebarMenu({
       className={cn("relative flex w-full min-w-0 flex-col gap-1", className)}
       {...props}
     >
+      {/* The current item (reel 10): this travelling tint, the nav weight on
+          the label and a bar on inline-start with a 3px gap from the fill and
+          from the group edge. Never beside the scrollbar. */}
       <ActiveIndicator
         indicatorRef={indicatorRef}
         arrivalRef={arrivalRef}
-        className="block size-full rounded-md bg-sidebar-accent"
-      />
+        className="relative block size-full rounded-md bg-sidebar-accent"
+      >
+        <span className="absolute inset-y-1/4 -start-1.25 w-0.5 rounded-full bg-foreground" />
+      </ActiveIndicator>
       {children}
     </ul>
   )
@@ -586,10 +622,11 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
   )
 }
 
+// Rows on the optical scale at 14/20: sm 28, default 32, lg 40.
 const MENU_BUTTON_SIZE = {
   sm: "xs",
   default: "sm",
-  lg: "lg",
+  lg: "default",
 } as const
 
 function SidebarMenuButton({
@@ -625,13 +662,10 @@ function SidebarMenuButton({
         props["aria-label"] ?? (typeof tooltip === "string" ? tooltip : undefined)
       }
       className={cn(
-        "peer/menu-button group/menu-button w-full justify-start text-left group-has-data-[sidebar=menu-action]/menu-item:pr-10 group-has-data-[sidebar=menu-badge]/menu-item:pr-16 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:[&>svg~span]:hidden [&>span:last-child]:truncate",
-        "rounded-md",
-        {
-          sm: "h-auto px-3 py-1",
-          default: "h-auto px-3 py-1.75",
-          lg: "h-auto px-3 py-2.5",
-        }[size],
+        // Collapsed, every row is the md square (32) on the rail: the label
+        // leaves, the icon keeps its place. An action keeps one slot free at
+        // the end (2·py + 1lh); a badge, two.
+        "peer/menu-button group/menu-button w-full justify-start text-start group-has-data-[sidebar=menu-action]/menu-item:pe-[calc(2*var(--py)+var(--lh))] group-has-data-[sidebar=menu-badge]/menu-item:pe-16 group-data-[collapsible=icon]:optical-md group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:[&>svg~span]:hidden [&>span:last-child]:truncate",
         // The `.nav-item` ladder: a quiet row in the small role, the current
         // page in the nav role. Picked here, not through a data variant (§5.7).
         variant === "ghost" && (isActive ? "type-nav" : "type-small"),
@@ -679,7 +713,9 @@ function SidebarMenuAction({
       variant="ghost"
       size="icon-xs"
       className={cn(
-        "absolute top-1/2 right-1 -translate-y-1/2 rounded-md group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground after:absolute after:-inset-2 md:after:hidden",
+        // The row's trailing icon slot: a 28 button in a 32 row sits 2px in
+        // from the end and the top, so its corner is 8 − 2 = 6 (rounded-sm).
+        "absolute end-0.5 top-1/2 -translate-y-1/2 rounded-sm group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground after:absolute after:-inset-2 md:after:hidden",
         showOnHover &&
           "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0",
         className
@@ -700,7 +736,8 @@ function SidebarMenuBadge({
       data-sidebar="menu-badge"
       variant={variant}
       className={cn(
-        "type-number-sm pointer-events-none absolute top-1/2 right-2 h-5 min-w-5 -translate-y-1/2 px-1.5 select-none group-data-[collapsible=icon]:hidden",
+        // A 22 badge in a 32 row: 5px from the top, so 5px from the end.
+        "type-number-sm pointer-events-none absolute end-1.25 top-1/2 -translate-y-1/2 select-none group-data-[collapsible=icon]:hidden",
         className
       )}
       {...props}
@@ -727,12 +764,16 @@ function SidebarMenuSkeleton({
     <div
       data-slot="sidebar-menu-skeleton"
       data-sidebar="menu-skeleton"
-      className={cn("flex h-8 items-center gap-2 rounded-md px-2", className)}
+      // The default row's footprint (optical-md, 32), icon in the icon slot,
+      // so nothing jumps when the real rows arrive.
+      aria-hidden
+      className={cn("optical optical-md flex items-center rounded-md type-small", className)}
       {...props}
     >
       {showIcon && (
         <Skeleton
-          className="size-4 rounded-md"
+          className="rounded-sm"
+          data-optical-icon=""
           data-sidebar="menu-skeleton-icon"
         />
       )}
@@ -755,7 +796,10 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
       data-slot="sidebar-menu-sub"
       data-sidebar="menu-sub"
       className={cn(
-        "ml-4 flex min-w-0 flex-col gap-0.5 py-1 pl-2 group-data-[collapsible=icon]:hidden",
+        // 13 + 8 + a row's 11 = 32 = where a parent row's text starts after its
+        // icon (2·py + 1lh), so sub labels line up under it; the 8 is the
+        // room the current item's bar needs.
+        "ms-3.25 flex min-w-0 flex-col gap-0.5 py-1 ps-2 group-data-[collapsible=icon]:hidden",
         className
       )}
       {...props}
@@ -771,7 +815,11 @@ function SidebarMenuSubItem({
     <li
       data-slot="sidebar-menu-sub-item"
       data-sidebar="menu-sub-item"
-      className={cn("group/menu-sub-item relative", className)}
+      className={cn(
+        // The current sub item's bar, in the list's 8px start padding.
+        "group/menu-sub-item relative has-[>[data-active=true]]:before:absolute has-[>[data-active=true]]:before:inset-y-1/4 has-[>[data-active=true]]:before:-start-1.25 has-[>[data-active=true]]:before:w-0.5 has-[>[data-active=true]]:before:rounded-full has-[>[data-active=true]]:before:bg-foreground",
+        className
+      )}
       {...props}
     />
   )
@@ -802,7 +850,7 @@ function SidebarMenuSubButton({
       variant={variant}
       size={size === "md" ? "sm" : "xs"}
       className={cn(
-        "w-full justify-start rounded-md px-3 group-data-[collapsible=icon]:hidden [&>span:last-child]:truncate",
+        "w-full justify-start group-data-[collapsible=icon]:hidden [&>span:last-child]:truncate",
         variant === "ghost" && (isActive ? "type-nav" : "type-small"),
         isActive && variant === "ghost" &&
           // Reaches Button after its variant classes; tailwind-merge keeps the last in a group.

@@ -30,7 +30,7 @@ export function CommandPaletteSpecimen() {
 
   return (
     <>
-      <Button variant="outline" onClick={() => setOpen(true)} className="gap-2">
+      <Button variant="outline" onClick={() => setOpen(true)}>
         Open the palette
         <Kbd aria-hidden>⌘J</Kbd>
       </Button>

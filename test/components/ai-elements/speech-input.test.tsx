@@ -283,4 +283,23 @@ describe("SpeechInput — chosen input device and listening callback (vendored)"
     act(() => instances[0].dispatchEvent(new Event("error")));
     expect(onListeningChange).toHaveBeenLastCalledWith(false);
   });
+
+  it("a recognition failure marks the button invalid, names the next step and reports it", async () => {
+    const instances = stubSpeechRecognitionCtor();
+    const onError = vi.fn();
+    const user = setup();
+    render(<SpeechInput onError={onError} />);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    await user.click(screen.getByRole("button"));
+    act(() => instances[0].dispatchEvent(Object.assign(new Event("error"), { error: "not-allowed" })));
+    const button = screen.getByRole("button", { name: /Allow microphone access, then try again/ });
+    expect(button).toHaveAttribute("aria-invalid", "true");
+    expect(button).toHaveAttribute("data-state", "error");
+    expect(onError).toHaveBeenCalledWith(expect.stringContaining("Microphone unavailable"));
+    // trying again clears it
+    await user.click(button);
+    expect(screen.getByRole("button", { name: "Stop dictation" })).not.toHaveAttribute("aria-invalid");
+  });
 });

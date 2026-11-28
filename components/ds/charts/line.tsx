@@ -12,10 +12,6 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart";
 import { ICON_SIZES } from "@/components/ui/icon";
-import { ActiveIndicator, useActiveIndicator } from "@/components/ui/active-indicator";
-import { Button } from "@/components/ui/button";
-import { Stat } from "@/components/ui/stat";
-import { cn } from "@/lib/utils";
 
 import {
   BROWSER_CONFIG,
@@ -27,6 +23,7 @@ import {
   MONTHS_DESKTOP_MOBILE,
   PLOT,
 } from "./data";
+import { SeriesToggle } from "./series-toggle";
 import { ChartFigure } from "./source";
 
 export function LineDefault() {
@@ -354,10 +351,6 @@ const LINE_INTERACTIVE_SERIES: readonly LineInteractiveSeries[] = ["desktop", "m
 
 export function LineInteractiveControls({ children }: { children: React.ReactNode }) {
   const [activeChart, setActiveChart] = useState<LineInteractiveSeries>("desktop");
-  const { containerRef, indicatorRef, arrivalRef } = useActiveIndicator(
-    '[data-slot="line-series-option"][data-state="on"]',
-    "anim-enter",
-  );
 
   const totals = useMemo(
     () => ({
@@ -369,48 +362,15 @@ export function LineInteractiveControls({ children }: { children: React.ReactNod
 
   return (
     <LineInteractiveSeriesContext.Provider value={activeChart}>
-      <div
-        ref={containerRef}
-        className="relative mb-5 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1"
-      >
-        {/* The selected tile sits on a travelling thumb, the segmented
-            control's: `bg-background shadow-sm` on the muted strip. The
-            series' grey lives on the swatch, not on the thumb. */}
-        <ActiveIndicator
-          indicatorRef={indicatorRef}
-          arrivalRef={arrivalRef}
-          className="block size-full rounded-lg bg-background shadow-sm"
-        />
-        {LINE_INTERACTIVE_SERIES.map((key) => (
-          <Button
-            key={key}
-            type="button"
-            variant="ghost"
-            data-slot="line-series-option"
-            data-state={activeChart === key ? "on" : "off"}
-            aria-pressed={activeChart === key}
-            onClick={() => setActiveChart(key)}
-            className={cn(
-              "relative z-10 h-auto min-h-0 flex-col items-stretch justify-start rounded-lg bg-transparent px-4 py-3 text-left whitespace-normal hover:bg-transparent active:bg-transparent",
-            )}
-          >
-            {/* Every tile says what colour it is, selected or not — `pie.tsx`'s
-                `PieInteractiveControls` swatch, same geometry, colour off the
-                same lookup the plot strokes with. `aria-hidden`: the label
-                beside it and `aria-pressed` are the non-colour signals §7 and
-                trap 11 ask for. */}
-            <span
-              aria-hidden
-              className="absolute top-3 right-4 size-2.5 rounded-sm"
-              style={{ backgroundColor: LINE_INTERACTIVE_STROKE[key] }}
-            />
-            <Stat
-              label={String(LINE_INTERACTIVE_CONFIG[key].label)}
-              value={totals[key].toLocaleString()}
-            />
-          </Button>
-        ))}
-      </div>
+      <SeriesToggle
+        slot="line-series-option"
+        series={LINE_INTERACTIVE_SERIES}
+        active={activeChart}
+        onChange={setActiveChart}
+        label={(key) => String(LINE_INTERACTIVE_CONFIG[key].label)}
+        value={(key) => totals[key].toLocaleString()}
+        swatch={(key) => LINE_INTERACTIVE_STROKE[key]}
+      />
       {children}
     </LineInteractiveSeriesContext.Provider>
   );

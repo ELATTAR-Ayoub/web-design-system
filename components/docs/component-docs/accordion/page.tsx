@@ -1,6 +1,7 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Panel } from "@/components/ds/kit";
+import { Code, Meta, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import {
   Accordion,
@@ -129,6 +130,81 @@ export function Faq() {
       ),
       source: `<Accordion type="single" collapsible>{/* one open at a time, or none */}</Accordion>
 <Accordion type="multiple" defaultValue={["fees", "limits"]}>{/* several open at once */}</Accordion>`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "Closed, open and disabled are the trigger's. Loading and failed-to-load are for a panel whose body is fetched the first time it opens: the panel opens at once onto skeleton lines in the body's own type, then the answer or a failure with its next step replaces them in place.",
+      label: "Accordion states",
+      render: (
+        <StateGrid cols={3}>
+          <StateCell label="closed">
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="a">
+                <AccordionTrigger>Grading turnaround</AccordionTrigger>
+                <AccordionContent>Eight working days from the vault receiving the card.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </StateCell>
+          <StateCell label="open">
+            <Accordion type="single" collapsible defaultValue="a" className="w-full">
+              <AccordionItem value="a">
+                <AccordionTrigger>Grading turnaround</AccordionTrigger>
+                <AccordionContent>Eight working days from the vault receiving the card.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </StateCell>
+          <StateCell label="disabled" note="Visible, not openable">
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="a" disabled>
+                <AccordionTrigger>Bulk grading</AccordionTrigger>
+                <AccordionContent>Available on the annual plan.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </StateCell>
+          <StateCell label="loading" note="Body fetched on first open · aria-busy">
+            <Accordion type="single" collapsible defaultValue="a" className="w-full">
+              <AccordionItem value="a">
+                <AccordionTrigger>Shipping to your region</AccordionTrigger>
+                <AccordionContent aria-busy="true">
+                  <span role="status" className="sr-only">Loading the answer</span>
+                  <Skeleton className="h-(--lh) w-full" />
+                  <Skeleton className="mt-1 h-(--lh) w-2/3" />
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </StateCell>
+          <StateCell label="failed to load" note="Says what happened and what to do">
+            <Accordion type="single" collapsible defaultValue="a" className="w-full">
+              <AccordionItem value="a">
+                <AccordionTrigger>Shipping to your region</AccordionTrigger>
+                <AccordionContent role="alert">
+                  This answer didn&rsquo;t load. Close the panel and open it again to retry.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `// Disabled: the item, not the trigger.
+<AccordionItem value="bulk" disabled>…</AccordionItem>
+
+// A body fetched on first open: skeleton lines in the body's own type.
+<AccordionContent aria-busy={loading || undefined}>
+  {loading ? (
+    <>
+      <span role="status" className="sr-only">Loading the answer</span>
+      <Skeleton className="h-(--lh) w-full" />
+      <Skeleton className="mt-1 h-(--lh) w-2/3" />
+    </>
+  ) : error ? (
+    <span role="alert">This answer didn't load. Close the panel and open it again to retry.</span>
+  ) : (
+    answer
+  )}
+</AccordionContent>`,
     },
     {
       kind: "showcase",

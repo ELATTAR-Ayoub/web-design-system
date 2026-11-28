@@ -101,17 +101,41 @@ describe("VoiceSelectorPreview", () => {
     await user.click(screen.getByRole("button", { name: "Play preview" }));
     expect(onPlay).toHaveBeenCalledTimes(1);
 
-    // Nested in a row: 24px visual (size-6), 44px hit area via a 10px
-    // pseudo-element outset on each side (24 + 2 x 10).
-    const cls = screen.getByRole("button").className;
-    expect(cls).toContain("size-6");
-    expect(cls).toContain("overflow-visible");
-    expect(cls).toContain("after:-inset-2.5");
+    // Nested in a row: a 28px square icon-only Button, no size override.
+    const button = screen.getByRole("button");
+    expect(button).toHaveAttribute("data-size", "icon-xs");
+    expect(button).toHaveClass("optical", "glyph-xs");
+    expect(button.className).not.toMatch(/\bsize-6\b|after:-inset/);
 
     rerender(<VoiceSelectorPreview playing />);
     expect(screen.getByRole("button", { name: "Pause preview" })).toBeEnabled();
 
     rerender(<VoiceSelectorPreview loading />);
-    expect(screen.getByRole("button")).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Loading preview" })).toBeDisabled();
+    expect(screen.getByRole("button")).toHaveAttribute("aria-busy", "true");
+
+    rerender(<VoiceSelectorPreview error />);
+    expect(screen.getByRole("button", { name: /Preview failed/ })).toHaveAttribute("aria-invalid", "true");
+  });
+});
+
+describe("VoiceSelectorList loading", () => {
+  it("holds the rows with skeletons and announces the wait", async () => {
+    const user = setup();
+    render(
+      <VoiceSelector>
+        <VoiceSelectorTrigger>Pick a voice</VoiceSelectorTrigger>
+        <VoiceSelectorContent>
+          <VoiceSelectorInput placeholder="Search voices..." />
+          <VoiceSelectorList loading>
+            <VoiceSelectorItem value="ada">Ada</VoiceSelectorItem>
+          </VoiceSelectorList>
+        </VoiceSelectorContent>
+      </VoiceSelector>,
+    );
+    await user.click(screen.getByText("Pick a voice"));
+    expect(await screen.findByText("Loading voices")).toBeInTheDocument();
+    expect(document.querySelectorAll("[data-slot=voice-selector-loading] [data-slot=skeleton]")).toHaveLength(3);
+    expect(screen.queryByText("Ada")).toBeNull();
   });
 });

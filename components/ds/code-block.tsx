@@ -113,15 +113,19 @@ function CopyButton({ code, copy = defaultCopy }: { code: string; copy?: CopyFn 
       size="xs"
       onClick={onCopy}
       aria-label={copied ? "Copied" : "Copy code"}
-      className="type-xsmall h-7 min-h-7 shrink-0 gap-1.5 bg-ink-raised px-3 text-ink-foreground hover:bg-ink-raised hover:text-ink-foreground hover:brightness-125"
+      // Size is the Button's (xs: 28 tall, optical); only the ink colours are local.
+      className="bg-ink-raised text-ink-foreground hover:bg-ink-raised hover:text-ink-foreground hover:brightness-125 focus-visible:ring-offset-ink"
     >
-      <IconSwap
-        active={copied ? "copied" : "idle"}
-        icons={{
-          idle: <Icon icon={CopyIcon} size="xs" tone="inherit" />,
-          copied: <Icon icon={CheckIcon} size="xs" tone="inherit" />,
-        }}
-      />
+      {/* A wrapper, not an svg: `data-optical-icon` puts it on the icon math. */}
+      <span data-optical-icon="" className="glyph-sm inline-grid place-items-center">
+        <IconSwap
+          active={copied ? "copied" : "idle"}
+          icons={{
+            idle: <Icon icon={CopyIcon} size="sm" tone="inherit" />,
+            copied: <Icon icon={CheckIcon} size="sm" tone="inherit" />,
+          }}
+        />
+      </span>
       {copied ? "Copied" : "Copy"}
     </Button>
   );
@@ -164,7 +168,8 @@ export function CodeBlock({
           <code className="type-code text-ink-foreground">{code}</code>
         </pre>
       )}
-      <div className="absolute top-3 right-3">
+      {/* Inset 6 inside the 14 corner, so the button's 8 corner is concentric. */}
+      <div className="absolute top-1.5 right-1.5">
         <CopyButton code={code} copy={copy} />
       </div>
     </div>

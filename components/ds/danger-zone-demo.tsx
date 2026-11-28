@@ -63,14 +63,16 @@ export function DangerZone({
       aria-labelledby={headingId}
       className="overflow-hidden rounded-xl bg-muted"
     >
-      <div className="flex items-center gap-2 bg-destructive/8 px-5 py-3">
+      {/* One size (xl at 14px) sets the band and the body's side inset, so the
+          shield, the heading and the row below share one left edge rhythm. */}
+      <div className="optical optical-xl type-small flex items-center bg-destructive/8">
         <Icon icon={ShieldAlert} size="sm" tone="error" />
         <h3 id={headingId} className="type-label text-destructive-ink">
           Danger zone
         </h3>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+      <div className="optical-inline optical-xl type-small flex flex-wrap items-center justify-between gap-4 py-4">
         {loading ? (
           <DangerZoneRowSkeleton />
         ) : status === "deleted" ? (
@@ -127,7 +129,7 @@ export function DangerZone({
       </div>
 
       {status === "failed" && failure && (
-        <div className="anim-enter px-5 pb-5">
+        <div className="anim-enter optical-inline optical-xl type-small pb-5">
           <Alert variant="destructive">
             <Icon icon={TriangleAlert} tone="error" />
             <AlertTitle>Account not deleted</AlertTitle>

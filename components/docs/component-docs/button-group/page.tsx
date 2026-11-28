@@ -10,7 +10,8 @@ import {
   ButtonGroupText,
 } from "@/components/ui/button-group";
 import { Icon } from "@/components/ui/icon";
-import { Code, Meta, Note, Row } from "@/components/ds/kit";
+import { Spinner } from "@/components/ui/spinner";
+import { Code, Meta, Note, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -22,7 +23,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Joins related buttons into one visually continuous control by removing the borders and corner radii at each seam.",
+        "Groups related buttons into one control. Each member keeps its own pill shape and they sit a small gap apart — space, never a fused border, is what makes them read as one unit.",
       render: (
         <Row>
           <ButtonGroup>
@@ -225,8 +226,56 @@ export function SortBar() {
       id: "states",
       title: "States",
       description:
-        "ButtonGroup renders no state of its own — every rest, hover, focus, pressed, loading and disabled state belongs to the Button (or other control) placed inside it. See the Button page's States section.",
+        "ButtonGroup renders no state of its own — every rest, hover, focus, pressed, loading and disabled state belongs to the Button (or other control) placed inside it. See the Button page's States section. The grid shows how those member states read together: one member disabled at a limit, a group waiting on a save, and one member working while its neighbour waits. empty and error are N/A — a group of actions has no content to be missing, and a failed action reports through a toast or the field it changed.",
       blocks: [
+        {
+          body: (
+            <StateGrid cols={4}>
+              <StateCell label="rest">
+                <ButtonGroup aria-label="Quantity">
+                  <Button variant="outline" size="icon" aria-label="Decrease quantity">
+                    <Icon icon={Minus} size="sm" tone="inherit" />
+                  </Button>
+                  <ButtonGroupText className="type-number-base">3</ButtonGroupText>
+                  <Button variant="outline" size="icon" aria-label="Increase quantity">
+                    <Icon icon={Plus} size="sm" tone="inherit" />
+                  </Button>
+                </ButtonGroup>
+              </StateCell>
+              <StateCell label="disabled member" note="At the minimum, decrease stops">
+                <ButtonGroup aria-label="Quantity">
+                  <Button variant="outline" size="icon" aria-label="Decrease quantity" disabled>
+                    <Icon icon={Minus} size="sm" tone="inherit" />
+                  </Button>
+                  <ButtonGroupText className="type-number-base">1</ButtonGroupText>
+                  <Button variant="outline" size="icon" aria-label="Increase quantity">
+                    <Icon icon={Plus} size="sm" tone="inherit" />
+                  </Button>
+                </ButtonGroup>
+              </StateCell>
+              <StateCell label="loading" note="Quantity saving · aria-busy">
+                <ButtonGroup aria-label="Quantity" aria-busy="true">
+                  <Button variant="outline" size="icon" aria-label="Decrease quantity" disabled>
+                    <Icon icon={Minus} size="sm" tone="inherit" />
+                  </Button>
+                  <ButtonGroupText className="type-number-base"><Spinner aria-label="Updating quantity" /></ButtonGroupText>
+                  <Button variant="outline" size="icon" aria-label="Increase quantity" disabled>
+                    <Icon icon={Plus} size="sm" tone="inherit" />
+                  </Button>
+                </ButtonGroup>
+              </StateCell>
+              <StateCell label="loading action" note="Button loading on the member that is working">
+                <ButtonGroup>
+                  <Button loading>Open Pack</Button>
+                  <ButtonGroupSeparator />
+                  <Button size="icon" aria-label="More open options" disabled>
+                    <Icon icon={ChevronDown} size="sm" tone="inherit" />
+                  </Button>
+                </ButtonGroup>
+              </StateCell>
+            </StateGrid>
+          ),
+        },
         {
           body: (
             <Note tone="action" title="What the group itself adds">

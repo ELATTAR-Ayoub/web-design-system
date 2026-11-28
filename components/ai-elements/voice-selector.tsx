@@ -20,9 +20,11 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 import {
+  CircleAlertIcon,
   CircleSmallIcon,
   MarsIcon,
   MarsStrokeIcon,
@@ -124,9 +126,7 @@ export const VoiceSelectorContent = ({
     {...props}
   >
     <DialogTitle className="sr-only">{title}</DialogTitle>
-    <Command className="**:data-[slot=command-input-wrapper]:h-auto">
-      {children}
-    </Command>
+    <Command>{children}</Command>
   </DialogContent>
 );
 
@@ -138,23 +138,49 @@ export const VoiceSelectorDialog = (props: VoiceSelectorDialogProps) => (
 
 export type VoiceSelectorInputProps = ComponentProps<typeof CommandInput>;
 
-export const VoiceSelectorInput = ({
-  className,
-  ...props
-}: VoiceSelectorInputProps) => (
-  <CommandInput className={cn("h-auto py-3.5", className)} {...props} />
+// The field, list rows and groups keep the Command parts' own sizes: no
+// height or padding overrides here.
+export const VoiceSelectorInput = (props: VoiceSelectorInputProps) => (
+  <CommandInput {...props} />
 );
 
-export type VoiceSelectorListProps = ComponentProps<typeof CommandList>;
+export type VoiceSelectorListProps = ComponentProps<typeof CommandList> & {
+  /** The voices are still being fetched: rows are held by skeletons of the same height. */
+  loading?: boolean;
+};
 
-export const VoiceSelectorList = (props: VoiceSelectorListProps) => (
-  <CommandList {...props} />
+const LOADING_ROWS = ["a", "b", "c"];
+
+export const VoiceSelectorList = ({
+  loading = false,
+  children,
+  ...props
+}: VoiceSelectorListProps) => (
+  <CommandList aria-busy={loading || undefined} {...props}>
+    {loading ? (
+      <div className="flex flex-col gap-1 p-2" data-slot="voice-selector-loading">
+        <span className="sr-only" role="status">
+          Loading voices
+        </span>
+        {LOADING_ROWS.map((row) => (
+          <Skeleton className="min-h-(--size-target-min) rounded-md" key={row} />
+        ))}
+      </div>
+    ) : (
+      children
+    )}
+  </CommandList>
 );
 
 export type VoiceSelectorEmptyProps = ComponentProps<typeof CommandEmpty>;
 
-export const VoiceSelectorEmpty = (props: VoiceSelectorEmptyProps) => (
-  <CommandEmpty {...props} />
+export const VoiceSelectorEmpty = ({
+  children,
+  ...props
+}: VoiceSelectorEmptyProps) => (
+  <CommandEmpty {...props}>
+    {children ?? "No voices match. Try another name or accent."}
+  </CommandEmpty>
 );
 
 export type VoiceSelectorGroupProps = ComponentProps<typeof CommandGroup>;
@@ -165,11 +191,8 @@ export const VoiceSelectorGroup = (props: VoiceSelectorGroupProps) => (
 
 export type VoiceSelectorItemProps = ComponentProps<typeof CommandItem>;
 
-export const VoiceSelectorItem = ({
-  className,
-  ...props
-}: VoiceSelectorItemProps) => (
-  <CommandItem className={cn("px-4 py-2", className)} {...props} />
+export const VoiceSelectorItem = (props: VoiceSelectorItemProps) => (
+  <CommandItem {...props} />
 );
 
 export type VoiceSelectorShortcutProps = ComponentProps<typeof CommandShortcut>;
@@ -483,13 +506,19 @@ export type VoiceSelectorPreviewProps = Omit<
 > & {
   playing?: boolean;
   loading?: boolean;
+  /** The preview failed to load or play: the button says so and offers another try. */
+  error?: boolean;
   onPlay?: () => void;
 };
 
+// A 28px icon-only Button (`icon-xs`), square by the optical rule, nested in a
+// 40px row. The spinner and glyphs are 12px (`glyph-xs`), so loading swaps the
+// glyph without moving anything.
 export const VoiceSelectorPreview = ({
   className,
   playing,
   loading,
+  error,
   onPlay,
   onClick,
   ...props
@@ -504,23 +533,29 @@ export const VoiceSelectorPreview = ({
   );
 
   let icon = <Icon icon={PlayIcon} size="xs" />;
+  let label = "Play preview";
 
   if (loading) {
-    icon = <Spinner className="size-3" />;
+    icon = <Spinner aria-hidden data-optical-icon="" />;
+    label = "Loading preview";
+  } else if (error) {
+    icon = <Icon icon={CircleAlertIcon} size="xs" />;
+    label = "Preview failed. Play to try again";
   } else if (playing) {
     icon = <Icon icon={PauseIcon} size="xs" />;
+    label = "Pause preview";
   }
 
   return (
     <Button
-      aria-label={playing ? "Pause preview" : "Play preview"}
-      className={cn(
-        "size-6 overflow-visible after:absolute after:-inset-2.5",
-        className
-      )}
+      aria-busy={loading || undefined}
+      aria-invalid={error && !loading ? true : undefined}
+      aria-label={label}
+      className={cn("glyph-xs", className)}
+      data-state={loading ? "loading" : error ? "error" : playing ? "playing" : "idle"}
       disabled={loading}
       onClick={handleClick}
-      size="icon-sm"
+      size="icon-xs"
       type="button"
       variant="secondary"
       {...props}

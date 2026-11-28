@@ -42,10 +42,12 @@ describe("JSXPreview", () => {
     );
 
     await waitFor(() => expect(onError).toHaveBeenCalled());
-    const error = await screen.findByText((_, node) => node?.tagName === "SPAN" && !!node.textContent);
-    const errorBox = error.closest("div");
-    expect(errorBox?.className).toContain("text-destructive-ink");
-    expect(errorBox?.className).not.toContain("text-destructive ");
+    const errorBox = await screen.findByRole("alert");
+    expect(errorBox).toHaveAttribute("data-slot", "alert");
+    expect(errorBox).toHaveTextContent("This preview could not render");
+    // A next step, not just the parser's message.
+    expect(errorBox).toHaveTextContent(/Fix the markup/);
+    expect(errorBox.className).not.toContain("text-destructive ");
   });
 
   it("JSXPreviewError supports a render-prop child", async () => {

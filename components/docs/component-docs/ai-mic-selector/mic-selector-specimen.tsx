@@ -54,7 +54,7 @@ export function MicSelectorCompactSpecimen() {
     <div className="flex items-center">
       <Icon icon={MicIcon} size="md" tone="muted" label="Microphone" />
       <MicSelector onValueChange={setValue} value={value}>
-        <MicSelectorTrigger aria-label="Choose microphone" className="-ml-1 px-1" size="sm" type="button" variant="ghost" />
+        <MicSelectorTrigger aria-label="Choose microphone" size="sm" type="button" variant="ghost" />
         <MicSelectorContent popoverOptions={{ align: "start", side: "bottom" }}>
           <DeviceList />
         </MicSelectorContent>

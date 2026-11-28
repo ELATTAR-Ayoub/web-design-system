@@ -7,16 +7,17 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Icon, type IconTone } from "@/components/ui/icon";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
 import {
   CheckCircle2Icon,
-  ChevronRightIcon,
+  ChevronDownIcon,
   LoaderCircleIcon,
   CircleIcon,
   XCircleIcon,
 } from "lucide-react";
-import type { ComponentProps, HTMLAttributes } from "react";
+import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
 import { createContext, useContext, useMemo } from "react";
 
 type TestStatus = "passed" | "failed" | "skipped" | "running";
@@ -44,6 +45,8 @@ const formatDuration = (ms: number) => {
 
 export type TestResultsHeaderProps = HTMLAttributes<HTMLDivElement>;
 
+// A one-line band of pills: the optical box puts the same space beside the
+// pills as above them.
 export const TestResultsHeader = ({
   className,
   children,
@@ -51,7 +54,7 @@ export const TestResultsHeader = ({
 }: TestResultsHeaderProps) => (
   <div
     className={cn(
-      "flex items-center justify-between gap-3 px-2.5 py-2",
+      "optical optical-sm flex flex-wrap items-center justify-between",
       className
     )}
     {...props}
@@ -94,21 +97,21 @@ export const TestResultsSummary = ({
   }
 
   return (
-    <div className={cn("flex items-center gap-3", className)} {...props}>
+    <div className={cn("flex flex-wrap items-center gap-2", className)} {...props}>
       {children ?? (
         <>
-          <Badge className="gap-1" variant="success">
+          <Badge variant="success">
             <Icon icon={CheckCircle2Icon} size="xs" tone="inherit" />
             {summary.passed} passed
           </Badge>
           {summary.failed > 0 && (
-            <Badge className="gap-1" variant="destructive">
+            <Badge variant="destructive">
               <Icon icon={XCircleIcon} size="xs" tone="inherit" />
               {summary.failed} failed
             </Badge>
           )}
           {summary.skipped > 0 && (
-            <Badge className="gap-1" variant="warning">
+            <Badge variant="warning">
               <Icon icon={CircleIcon} size="xs" tone="inherit" />
               {summary.skipped} skipped
             </Badge>
@@ -121,29 +124,54 @@ export const TestResultsSummary = ({
 
 export type TestResultsProps = HTMLAttributes<HTMLDivElement> & {
   summary?: TestResultsSummary;
+  /** The run is still going: the header keeps its footprint as a skeleton. */
+  loading?: boolean;
 };
 
+// Vendored change: `loading` shows a header-sized skeleton under `aria-busy`,
+// and an empty run (total 0) says so with a next step instead of "0 passed".
 export const TestResults = ({
   summary,
+  loading = false,
   className,
   children,
   ...props
 }: TestResultsProps) => {
   const contextValue = useMemo(() => ({ summary }), [summary]);
 
+  let fallback: ReactNode = null;
+  if (loading && !summary) {
+    fallback = (
+      <TestResultsHeader data-slot="test-results-skeleton">
+        <Skeleton as="span" className="h-5.5 w-24 rounded-full bg-accent" />
+        <Skeleton as="span" className="h-4 w-12 rounded-sm bg-accent" />
+      </TestResultsHeader>
+    );
+  } else if (summary?.total === 0) {
+    fallback = (
+      <TestResultsHeader>
+        <span className="type-small text-muted-foreground">
+          No tests ran. Check the test filter or the file pattern.
+        </span>
+      </TestResultsHeader>
+    );
+  } else if (summary) {
+    fallback = (
+      <TestResultsHeader>
+        <TestResultsSummary />
+        <TestResultsDuration />
+      </TestResultsHeader>
+    );
+  }
+
   return (
     <TestResultsContext.Provider value={contextValue}>
       <div
-        className={cn("flex flex-col gap-1.5 rounded-2xl bg-muted p-2", className)}
+        aria-busy={loading || undefined}
+        className={cn("flex flex-col gap-2 rounded-2xl bg-muted p-2", className)}
         {...props}
       >
-        {children ??
-          (summary && (
-            <TestResultsHeader>
-              <TestResultsSummary />
-              <TestResultsDuration />
-            </TestResultsHeader>
-          ))}
+        {children ?? fallback}
       </div>
     </TestResultsContext.Provider>
   );
@@ -162,8 +190,9 @@ export const TestResultsProgress = ({
     return null;
   }
 
-  const passedPercent = (summary.passed / summary.total) * 100;
-  const failedPercent = (summary.failed / summary.total) * 100;
+  // An empty run has no ratio: 0%, not NaN.
+  const passedPercent = summary.total ? (summary.passed / summary.total) * 100 : 0;
+  const failedPercent = summary.total ? (summary.failed / summary.total) * 100 : 0;
 
   return (
     <div className={cn("space-y-2", className)} {...props}>
@@ -193,12 +222,14 @@ export const TestResultsProgress = ({
 
 export type TestResultsContentProps = HTMLAttributes<HTMLDivElement>;
 
+// The card already pads by 8px, so suites sit 8px in and take the concentric
+// radius: 18 − 8 = 10 (`rounded-lg`).
 export const TestResultsContent = ({
   className,
   children,
   ...props
 }: TestResultsContentProps) => (
-  <div className={cn("space-y-2 p-4", className)} {...props}>
+  <div className={cn("flex flex-col gap-2", className)} {...props}>
     {children}
   </div>
 );
@@ -267,12 +298,19 @@ export const TestSuite = ({
 
   return (
     <TestSuiteContext.Provider value={contextValue}>
-      <Collapsible className={cn("rounded-xl bg-background", className)} {...props}>
+      <Collapsible className={cn("rounded-lg bg-background", className)} {...props}>
         {children}
       </Collapsible>
     </TestSuiteContext.Provider>
   );
 };
+
+// The ai-elements disclosure row (same recipe as tool, reasoning, file tree):
+// leading icon, label, trailing chevron, all spaced by the optical box.
+const disclosureRow =
+  "group/disclosure optical optical-md flex w-full items-center rounded-xl text-start transition-colors duration-fast ease-enter outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
+const disclosureChevron =
+  "transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180";
 
 export type TestSuiteNameProps = ComponentProps<typeof CollapsibleTrigger>;
 
@@ -285,20 +323,12 @@ export const TestSuiteName = ({
 
   return (
     <CollapsibleTrigger
-      className={cn(
-        "group flex min-h-(--size-target-min) w-full items-center gap-2 rounded-xl px-4 py-3 text-left transition-colors duration-fast ease-enter hover:bg-accent",
-        className
-      )}
+      className={cn(disclosureRow, "rounded-lg", className)}
       {...props}
     >
-      <Icon
-        className="shrink-0 transition-transform duration-normal ease-enter group-data-[state=open]:rotate-90"
-        icon={ChevronRightIcon}
-        size="md"
-        tone="muted"
-      />
       <StatusIcon status={status} />
-      <span className="type-nav">{children ?? name}</span>
+      <span className="type-nav min-w-0 flex-1 truncate">{children ?? name}</span>
+      <Icon className={disclosureChevron} icon={ChevronDownIcon} tone="muted" />
     </CollapsibleTrigger>
   );
 };
@@ -406,7 +436,8 @@ export const TestStatus = ({
 
   return (
     <span
-      className={cn("shrink-0", STATUS_TEXT_CLASS[status], className)}
+      className={cn("inline-flex items-center justify-center", STATUS_TEXT_CLASS[status], className)}
+      data-optical-icon
       {...props}
     >
       {children ?? <StatusIcon status={status} />}
@@ -435,7 +466,11 @@ export const Test = ({
 
   return (
     <TestContext.Provider value={contextValue}>
-      <div className={cn("type-small flex items-center gap-2 rounded-md px-2.5 py-1.75", className)} {...props}>
+      <div
+        className={cn("optical-row optical-sm flex-wrap rounded-sm type-small", className)}
+        data-state={status}
+        {...props}
+      >
         {children ?? (
           <>
             <TestStatus />
@@ -455,7 +490,10 @@ export const TestError = ({
   children,
   ...props
 }: TestErrorProps) => (
-  <div className={cn("mt-2 rounded-lg bg-destructive/8 px-3.5 py-3", className)} {...props}>
+  <div
+    className={cn("optical-row optical-md mt-2 basis-full flex-col rounded-md bg-destructive/8", className)}
+    {...props}
+  >
     {children}
   </div>
 );

@@ -5,6 +5,7 @@ import { SquareIcon, Volume2Icon } from "lucide-react";
 import { speakableText, useBrowserSpeech } from "@/components/agent";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const SAMPLE = "**Three sealed boxes** match. Want me to put the strongest one on hold?";
@@ -33,14 +34,18 @@ export function SpeechSpecimen() {
               ))}
             </SelectContent>
           </Select>
-        ) : null}
+        ) : (
+          // Chrome lists its voices a moment after load: hold the trigger's
+          // place so the Speak button does not jump sideways when they land.
+          <Skeleton className="min-h-10 min-w-0 flex-1 basis-60" />
+        )}
         {speech.isSpeaking ? (
-          <Button variant="outline" className="gap-2" onClick={speech.stop}>
+          <Button variant="outline" onClick={speech.stop}>
             <Icon icon={SquareIcon} size="sm" tone="inherit" aria-hidden />
             Stop
           </Button>
         ) : (
-          <Button className="gap-2" onClick={() => speech.speak(speakableText(SAMPLE))}>
+          <Button onClick={() => speech.speak(speakableText(SAMPLE))}>
             <Icon icon={Volume2Icon} size="sm" tone="inherit" aria-hidden />
             Speak
           </Button>

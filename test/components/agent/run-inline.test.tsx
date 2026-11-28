@@ -284,7 +284,8 @@ describe("RunInline - Task", () => {
     expect(screen.getByText(/Write dist.zip: disk full/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Retry: Write dist.zip" }));
     expect(transport.retryEffect).toHaveBeenCalledWith("e1");
-    const row = screen.getByText("Upload").parentElement as HTMLElement;
+    // The title sits in the status mark's optical row; the step row holds it and the Retry.
+    const row = screen.getByText("Upload").closest("div") as HTMLElement;
     await userEvent.click(within(row).getByRole("button", { name: /Retry/ }));
     expect(transport.retryStep).toHaveBeenCalledWith("s1");
   });

@@ -153,13 +153,13 @@ export type ReasoningTriggerProps = ComponentProps<
 
 const defaultGetThinkingMessage = (isStreaming: boolean, duration?: number) => {
   if (isStreaming || duration === 0) {
-    return <Shimmer>Thinking...</Shimmer>;
+    return <Shimmer as="span">Thinking...</Shimmer>;
   }
   if (duration === undefined) {
-    return <p>Thought for a few seconds</p>;
+    return <span>Thought for a few seconds</span>;
   }
   // Vendored change: "1 second", not "1 seconds".
-  return <p>Thought for {duration} {duration === 1 ? "second" : "seconds"}</p>;
+  return <span>Thought for {duration} {duration === 1 ? "second" : "seconds"}</span>;
 };
 
 export const ReasoningTrigger = memo(
@@ -169,13 +169,16 @@ export const ReasoningTrigger = memo(
     getThinkingMessage = defaultGetThinkingMessage,
     ...props
   }: ReasoningTriggerProps) => {
-    const { isStreaming, isOpen, duration } = useReasoning();
+    const { isStreaming, duration } = useReasoning();
 
     return (
       <CollapsibleTrigger
+        aria-busy={isStreaming || undefined}
         className={cn(
-          // Vendored change: a line of small text is a ~20px target; `after:` restores 44px without moving the layout.
-          "relative after:absolute after:inset-x-0 after:-inset-y-3 flex w-full items-center gap-2 type-small text-muted-foreground transition-colors duration-fast ease-enter hover:text-foreground",
+          // The quiet disclosure row (reasoning, chain of thought, task): a
+          // small-text optical row that fills on hover; `after:` stretches the
+          // ~28px row to a 44px target without moving the layout.
+          "group/disclosure optical optical-sm relative flex w-full items-center rounded-lg text-start type-small text-muted-foreground transition-colors duration-fast ease-enter outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
           className
         )}
         {...props}
@@ -183,15 +186,10 @@ export const ReasoningTrigger = memo(
         {children ?? (
           <>
             <Icon icon={BrainIcon} tone="inherit" />
-            {getThinkingMessage(isStreaming, duration)}
-            <Icon
-              className={cn(
-                "transition-transform duration-normal ease-enter",
-                isOpen ? "rotate-180" : "rotate-0"
-              )}
-              icon={ChevronDownIcon}
-              tone="inherit"
-            />
+            <span className="min-w-0 flex-1 truncate">
+              {getThinkingMessage(isStreaming, duration)}
+            </span>
+            <Icon className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180" icon={ChevronDownIcon} tone="inherit" />
           </>
         )}
       </CollapsibleTrigger>
@@ -211,7 +209,7 @@ const streamdownPlugins = { cjk, code, math, mermaid };
 export const ReasoningContent = memo(
   ({ className, children, ...props }: ReasoningContentProps) => (
     <CollapsibleContent
-      className={cn("mt-4 type-small text-muted-foreground outline-none", className)}
+      className={cn("optical-inline optical-sm mt-2 type-small text-muted-foreground outline-none", className)}
       {...props}
     >
       <Streamdown plugins={streamdownPlugins}>{children}</Streamdown>

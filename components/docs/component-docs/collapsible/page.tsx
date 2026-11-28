@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Panel } from "@/components/ds/kit";
+import { Code, Meta, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -47,7 +47,7 @@ export const spec: ComponentDocSpec = {
     <Button variant="outline">Advanced filters</Button>
   </CollapsibleTrigger>
   <CollapsibleContent>
-    <div className="rounded-lg border p-4">Volatility, print run size, pack type…</div>
+    <div className="rounded-lg bg-muted p-4">Volatility, print run size, pack type…</div>
   </CollapsibleContent>
 </Collapsible>`,
     },
@@ -79,6 +79,64 @@ export function AdvancedFilters() {
     </Collapsible>
   );
 }`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "Collapsible draws nothing itself: closed and open are data-state on the root, trigger and content, and the trigger's own hover, focus and disabled looks are the Button's. disabled on the root stops the trigger opening the panel. Loading, empty and error belong to whatever the panel holds, not to the disclosure.",
+      label: "Collapsible states",
+      render: (
+        <StateGrid cols={3}>
+          <StateCell label="closed">
+            <Collapsible className="w-full">
+              <CollapsibleTrigger asChild>
+                <Button variant="outline" className="w-full justify-between">
+                  Advanced filters
+                  <Icon icon={ChevronRight} size="sm" tone="subtle" />
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent className="pt-2">
+                <p className="type-small text-muted-foreground">Volatility, print run size, pack type.</p>
+              </CollapsibleContent>
+            </Collapsible>
+          </StateCell>
+          <StateCell label="open" note="defaultOpen">
+            <Collapsible defaultOpen className="w-full">
+              <CollapsibleTrigger asChild>
+                <Button variant="outline" className="w-full justify-between">
+                  Advanced filters
+                  <Icon icon={ChevronRight} size="sm" tone="subtle" />
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent className="pt-2">
+                <p className="type-small text-muted-foreground">Volatility, print run size, pack type.</p>
+              </CollapsibleContent>
+            </Collapsible>
+          </StateCell>
+          <StateCell label="disabled" note="disabled on the root">
+            <Collapsible disabled className="w-full">
+              <CollapsibleTrigger asChild>
+                <Button variant="outline" className="w-full justify-between">
+                  Advanced filters
+                  <Icon icon={ChevronRight} size="sm" tone="subtle" />
+                </Button>
+              </CollapsibleTrigger>
+              <CollapsibleContent className="pt-2">
+                <p className="type-small text-muted-foreground">Volatility, print run size, pack type.</p>
+              </CollapsibleContent>
+            </Collapsible>
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `<Collapsible defaultOpen>…</Collapsible>
+<Collapsible disabled>
+  <CollapsibleTrigger asChild>
+    <Button variant="outline">Advanced filters</Button>
+  </CollapsibleTrigger>
+  <CollapsibleContent>…</CollapsibleContent>
+</Collapsible>`,
     },
     {
       kind: "disclosure",

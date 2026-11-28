@@ -74,9 +74,9 @@ describe("WebPreview", () => {
     const trigger = screen.getByRole("button", { name: "Console" });
     expect(trigger).toHaveAttribute("data-state", "closed");
     expect(screen.queryByText("failed")).not.toBeInTheDocument();
-    // The type role is on a span: Button's own text-sm would beat it on the button.
+    // The shared optical disclosure row: one size class, label in a span.
     expect(screen.getByText("Console").className).toContain("type-nav");
-    expect(trigger.className).toContain("min-h-(--size-target-min)");
+    expect(trigger).toHaveClass("optical", "optical-md");
     fireEvent.click(trigger);
     expect(trigger).toHaveAttribute("data-state", "open");
 
@@ -84,5 +84,43 @@ describe("WebPreview", () => {
     expect(screen.getByText("failed").className).toContain("text-ink-signal");
     expect(screen.getByText("deprecated api").className).toContain("text-ink-warning");
     expect(screen.getByText("loaded").className).toContain("text-ink-foreground");
+  });
+
+  it("WebPreviewBody: empty without a URL, busy until the frame loads, then ready", () => {
+    const { rerender } = render(
+      <WebPreview>
+        <WebPreviewBody />
+      </WebPreview>
+    );
+    const frame = screen.getByTitle("Preview");
+    const body = frame.parentElement as HTMLElement;
+    expect(body).toHaveAttribute("data-state", "empty");
+    expect(screen.getByText(/Enter a URL/)).toBeInTheDocument();
+
+    rerender(
+      <WebPreview>
+        <WebPreviewBody src="https://example.com" />
+      </WebPreview>
+    );
+    expect(body).toHaveAttribute("data-state", "loading");
+    expect(body).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByRole("status", { name: "Loading preview" })).toBeInTheDocument();
+
+    fireEvent.load(screen.getByTitle("Preview"));
+    expect(body).toHaveAttribute("data-state", "ready");
+    expect(body).not.toHaveAttribute("aria-busy");
+  });
+
+  it("WebPreviewBody: an error shows what happened and a Reload that calls onRetry", () => {
+    const onRetry = vi.fn();
+    render(
+      <WebPreview defaultUrl="https://example.com">
+        <WebPreviewBody error="The site refused the connection." onRetry={onRetry} />
+      </WebPreview>
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("The preview did not load");
+    expect(screen.getByText("The site refused the connection.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Reload" }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });

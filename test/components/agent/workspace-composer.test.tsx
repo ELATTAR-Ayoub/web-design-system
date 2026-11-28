@@ -555,9 +555,9 @@ describe("WorkspaceComposer — context meter", () => {
 
   it("renders only when the transport reports usage", () => {
     const { rerender } = render(<Harness />);
-    expect(screen.queryByRole("img", { name: "Model context usage" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Model context usage/ })).not.toBeInTheDocument();
     rerender(<Harness transport={makeTransport({ usage: usage(20_000) })} />);
-    expect(screen.getByRole("img", { name: "Model context usage" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Model context usage: [\d.]+% used$/ })).toBeInTheDocument();
     expect(screen.getByText("20%")).toBeInTheDocument();
   });
 

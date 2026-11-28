@@ -51,37 +51,67 @@ describe("Attachments", () => {
     await user.click(within(confirm).getByRole("button", { name: "Remove" }));
     expect(onRemove).toHaveBeenCalled();
   });
-  it("remove control sizes: grid/inline keep small visuals with a 40px hit area, list is the icon size", () => {
-    const sizes = {} as Record<string, HTMLElement>;
+  it("remove control is optical and always visible: grid a small pill, inline the chip's trailing icon, list a square icon button", () => {
     for (const variant of ["grid", "inline", "list"] as const) {
       const { unmount } = render(
         <Attachments variant={variant}>
           <Attachment data={doc} onRemove={() => {}}>
+            <AttachmentPreview />
             <AttachmentRemove />
           </Attachment>
         </Attachments>,
       );
-      sizes[variant] = screen.getByRole("button", { name: "Remove" });
-      expect(sizes[variant]).toHaveClass("size-10");
-      expect(sizes[variant].className).not.toContain("size-target-min");
-      if (variant === "list") {
-        expect(sizes[variant].className).not.toContain("-m-");
-      } else {
-        expect(sizes[variant].querySelector("span.rounded-full")).toHaveClass(variant === "grid" ? "size-6" : "size-5");
+      const remove = screen.getByRole("button", { name: "Remove" });
+      // never hidden behind hover, never a padding override
+      expect(remove.className).not.toMatch(/opacity-0|\bp-0\b|-m-/);
+      if (variant === "grid") {
+        expect(remove).toHaveAttribute("data-size", "icon-xs");
+        expect(remove).toHaveClass("optical", "optical-pill", "absolute", "top-1", "right-1");
       }
-      if (variant === "inline") expect(sizes[variant]).toHaveClass("-m-2.5");
-      if (variant === "grid") expect(sizes[variant]).toHaveClass("top-0", "right-0");
+      if (variant === "list") {
+        expect(remove).toHaveAttribute("data-size", "icon-sm");
+        expect(remove).toHaveClass("optical", "rounded-md");
+      }
+      if (variant === "inline") {
+        // a glyph box placed by the chip's optical rule, hit area stretched by ::after
+        expect(remove).toHaveAttribute("data-optical-icon");
+        expect(remove).toHaveClass("after:-inset-2.5");
+      }
       unmount();
     }
   });
-  it("inline chip is compact (h-8) and uses the nav role", () => {
+  it("inline chip is an optical 32px control (sm) in the nav role, preview as its icon", () => {
     const { container } = render(
       <Attachments variant="inline">
-        <Attachment data={doc} />
+        <Attachment data={doc}>
+          <AttachmentPreview />
+        </Attachment>
       </Attachments>,
     );
-    const chip = container.querySelector(".group.relative");
-    expect(chip).toHaveClass("h-8", "type-nav");
+    const chip = container.querySelector("[data-slot=attachment]");
+    expect(chip).toHaveClass("optical", "optical-sm", "glyph-lg", "type-nav");
+    expect(chip?.className).not.toMatch(/\b(h-8|px-|gap-)/);
+    expect(container.querySelector("[data-slot=attachment-preview]")).toHaveAttribute("data-optical-icon");
+  });
+  it("loading and invalid states", () => {
+    const { container, rerender } = render(
+      <Attachments variant="inline">
+        <Attachment data={doc} loading>
+          <AttachmentPreview />
+        </Attachment>
+      </Attachments>,
+    );
+    expect(container.querySelector("[data-slot=attachment]")).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByRole("status", { name: "Uploading" })).toBeInTheDocument();
+    rerender(
+      <Attachments variant="inline">
+        <Attachment data={doc} invalid>
+          <AttachmentPreview />
+        </Attachment>
+      </Attachments>,
+    );
+    expect(container.querySelector("[data-slot=attachment]")).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText("Upload failed")).toBeInTheDocument();
   });
   it("renders image preview and hides remove without onRemove", () => {
     render(

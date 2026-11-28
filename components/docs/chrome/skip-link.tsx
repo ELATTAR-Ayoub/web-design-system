@@ -15,15 +15,18 @@ function SkipLink({
       data-slot="skip-link"
       href={`#${targetId}`}
       className={cn(
-        "sr-only",
+        "sr-only outline-none",
         "focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50",
-        "focus:rounded-full focus:bg-card focus:px-4 focus:py-2 focus:shadow-lg",
-        "type-nav text-foreground",
         className,
       )}
       {...props}
     >
-      {children}
+      {/* The pill is the inner box: `sr-only` / `not-sr-only` reset the
+          anchor's padding, so the optical padding cannot live on it. The
+          focus ring follows the pill's real radius. */}
+      <span className="optical optical-md optical-pill type-nav flex bg-card text-foreground shadow-lg in-focus-visible:outline-2 in-focus-visible:outline-offset-2 in-focus-visible:outline-ring">
+        {children}
+      </span>
     </a>
   );
 }

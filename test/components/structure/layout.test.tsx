@@ -153,12 +153,13 @@ describe("Accordion", () => {
    * `**:data-[slot=accordion-trigger-icon]:*` rules apply for the first time,
    * which is why the slot is asserted rather than assumed.
    */
-  it("both chevrons are hidden from assistive tech and carry the styling slot", () => {
+  it("the chevron is hidden from assistive tech and carries the styling slot", () => {
     const { container } = render(faq());
     const icons = container.querySelectorAll(
       '[data-slot="accordion-trigger-icon"]',
     );
-    expect(icons).toHaveLength(6);
+    // One chevron per trigger, turned when open (was a down/up pair).
+    expect(icons).toHaveLength(3);
     for (const icon of Array.from(icons)) {
       expect(icon).toHaveAttribute("aria-hidden", "true");
     }

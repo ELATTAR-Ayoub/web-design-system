@@ -33,7 +33,11 @@ export const SourcesTrigger = ({
 }: SourcesTriggerProps) => (
   <CollapsibleTrigger
     // Vendored change: a line of small text is a ~20px target; `after:` restores 44px without moving the layout.
-    className={cn("relative after:absolute after:inset-x-0 after:-inset-y-3 flex items-center gap-2", className)}
+    // The quiet disclosure row (as reasoning), sized to its label.
+    className={cn(
+      "group/disclosure optical optical-sm relative flex w-fit items-center rounded-lg text-start transition-colors duration-fast ease-enter outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+      className
+    )}
     {...props}
   >
     {children ?? (
@@ -42,7 +46,12 @@ export const SourcesTrigger = ({
         <span className="type-nav">
           Used {count} {count === 1 ? "source" : "sources"}
         </span>
-        <Icon icon={ChevronDownIcon} size="sm" tone="inherit" />
+        <Icon
+          className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
+          icon={ChevronDownIcon}
+          size="sm"
+          tone="inherit"
+        />
       </>
     )}
   </CollapsibleTrigger>
@@ -63,9 +72,13 @@ export const SourcesContent = ({
 
 export type SourceProps = ComponentProps<"a">;
 
-export const Source = ({ href, title, children, ...props }: SourceProps) => (
+// Vendored change: `className` now reaches the link (upstream dropped it).
+export const Source = ({ className, href, title, children, ...props }: SourceProps) => (
   <a
-    className="flex items-center gap-2 rounded-lg bg-muted px-3.5 py-2.5 transition-colors duration-fast ease-enter hover:bg-accent"
+    className={cn(
+      "optical optical-md flex items-center rounded-lg bg-muted transition-colors duration-fast ease-enter outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:bg-accent",
+      className
+    )}
     href={href}
     rel="noreferrer"
     target="_blank"
@@ -74,7 +87,7 @@ export const Source = ({ href, title, children, ...props }: SourceProps) => (
     {children ?? (
       <>
         <Icon icon={BookIcon} size="sm" tone="inherit" />
-        <span className="block type-nav">{title}</span>
+        <span className="min-w-0 truncate type-nav">{title}</span>
       </>
     )}
   </a>

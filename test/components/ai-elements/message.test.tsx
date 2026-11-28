@@ -58,6 +58,31 @@ describe("Message", () => {
     expect(copy.className).not.toContain("size-target-min");
     expect(screen.getByTestId("md")).toHaveTextContent("**hi**");
   });
+  it("a streaming reply with no text yet shows a busy status; with text it is aria-busy", () => {
+    const { rerender } = render(<MessageResponse isAnimating>{""}</MessageResponse>);
+    const pending = screen.getByRole("status");
+    expect(pending).toHaveAttribute("aria-busy", "true");
+    expect(pending).toHaveTextContent("Writing a reply");
+    rerender(<MessageResponse isAnimating>{"Hel"}</MessageResponse>);
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByTestId("md")).toHaveTextContent("Hel");
+  });
+  it("the branch page is a plain optical label, not an overridden ButtonGroupText", async () => {
+    render(
+      <MessageBranch>
+        <MessageBranchContent>
+          <div key="a">A</div>
+          <div key="b">B</div>
+        </MessageBranchContent>
+        <MessageBranchSelector>
+          <MessageBranchPage />
+        </MessageBranchSelector>
+      </MessageBranch>,
+    );
+    const page = await screen.findByText("1 of 2");
+    expect(page).toHaveClass("optical", "optical-md");
+    expect(page.className).not.toMatch(/(^|\s)(px|py|bg)-/);
+  });
   it("branches: page counter and next/previous wrap", async () => {
     const user = userEvent.setup();
     const onBranchChange = vi.fn();

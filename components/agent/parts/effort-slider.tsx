@@ -16,6 +16,8 @@ export type EffortSliderProps = {
   value: string;
   onValueChange: (level: string) => void;
   onEscape?: () => void;
+  /** Read-only: shown at its value, not focusable, not draggable. */
+  disabled?: boolean;
   className?: string;
 };
 
@@ -40,12 +42,13 @@ const STEP_BY_KEY: Record<string, number> = {
   ArrowDown: -1,
 };
 
-export function EffortSlider({ efforts, value, onValueChange, onEscape, className }: EffortSliderProps) {
+export function EffortSlider({ efforts, value, onValueChange, onEscape, disabled = false, className }: EffortSliderProps) {
   const last = efforts.length - 1;
   const index = Math.max(0, efforts.indexOf(value));
   const maxed = isMaxEffort(efforts, value);
 
   const select = (target: number) => {
+    if (disabled) return;
     const next = Math.max(0, Math.min(last, target));
     if (next !== index) onValueChange(efforts[next]);
   };
@@ -72,7 +75,7 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, classNam
   };
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0) return;
+    if (disabled || event.button !== 0) return;
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
@@ -83,7 +86,12 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, classNam
   };
 
   return (
-    <div data-slot="effort-slider" data-max={maxed ? "" : undefined} className={className}>
+    <div
+      data-slot="effort-slider"
+      data-max={maxed ? "" : undefined}
+      data-disabled={disabled ? "" : undefined}
+      className={cn(disabled && "opacity-40", className)}
+    >
       <div className="type-small flex items-center gap-2">
         <span className="text-muted-foreground">Effort</span>
         <span className="text-foreground">{value}</span>
@@ -97,13 +105,14 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, classNam
       </div>
       <div
         role="slider"
-        tabIndex={0}
+        tabIndex={disabled ? -1 : 0}
+        aria-disabled={disabled || undefined}
         aria-label="Effort"
         aria-valuemin={0}
         aria-valuemax={last}
         aria-valuenow={index}
         aria-valuetext={value}
-        className="relative mt-2.5 h-5.5 cursor-pointer touch-none rounded-full select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="relative mt-2.5 h-5.5 cursor-pointer touch-none aria-disabled:cursor-not-allowed rounded-full select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         onPointerDown={handlePointerDown}
         onPointerMove={(event) => {
           if (event.buttons & 1) followPointer(event);

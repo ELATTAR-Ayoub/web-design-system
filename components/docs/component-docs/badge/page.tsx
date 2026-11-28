@@ -17,7 +17,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Three emphasis levels together: a filled chip, a tinted semantic colour, and an unfilled outline. Every variant is flat, with no gradient or shadow. The full eleven-variant set is in Variants below.",
+        "Three emphasis levels together: a filled chip, a tinted semantic colour, and an unfilled outline. Every variant is flat, with no gradient or shadow. The full twelve-variant set is in Variants below.",
       render: (
         <div className="flex w-full max-w-md flex-col gap-1 rounded-xl bg-muted p-2">
           {[
@@ -121,35 +121,40 @@ export function StatusChip() {
       id: "examples",
       title: "Examples",
       description:
-        "A leading or trailing icon, and asChild for rendering as a link — the only case where Badge's hover and press styling on an [a] child actually applies.",
-      label: "Icons and asChild",
+        "A leading or trailing icon, a status dot, and asChild for rendering as a link — the only case where Badge's hover and press styling on an [a] child actually applies. The badge is an optical pill (optical-xs on 12/16 text, 22 tall): the icon is a plain direct child, with no data-icon marker or margin, and the box insets it as far from the round end and from the text as it sits from the top, on either side. The radius is the badge's real half-height, and the text end gets back the area the round cap takes.",
+      label: "Icons, dot and asChild",
       render: (
         <Row>
           <Badge variant="premium">
-            <Icon icon={Sparkle} data-icon="inline-start" />
+            <Icon icon={Sparkle} size="xs" />
             Featured
           </Badge>
           <Badge variant="success">
-            <Icon icon={Check} data-icon="inline-start" />
+            <Icon icon={Check} size="xs" />
             Verified
+          </Badge>
+          <Badge variant="warning" dot>
+            Low supply
           </Badge>
           <Badge variant="secondary" asChild>
             <a href="#examples">
-              <Icon icon={LinkIcon} data-icon="inline-end" />
               View source
+              <Icon icon={LinkIcon} size="xs" />
             </a>
           </Badge>
         </Row>
       ),
       source: `<Badge variant="success">
-  <Icon icon={Check} data-icon="inline-start" />
+  <Icon icon={Check} size="xs" />
   Verified
 </Badge>
 
+<Badge variant="warning" dot>Low supply</Badge>
+
 <Badge variant="secondary" asChild>
   <a href="/docs">
-    <Icon icon={LinkIcon} data-icon="inline-end" />
     View source
+    <Icon icon={LinkIcon} size="xs" />
   </a>
 </Badge>`,
     },
@@ -168,12 +173,16 @@ export function StatusChip() {
                   v: "\"default\" · \"secondary\" · \"destructive\" · \"outline\" · \"ghost\" · \"link\" · \"action\" · \"premium\" · \"success\" · \"warning\" · \"info\" · \"inferred\". Default: \"default\".",
                 },
                 {
+                  k: "dot",
+                  v: "boolean. Default: false. A leading 6px status dot in the badge's own colour, inset by the optical box like an icon.",
+                },
+                {
                   k: "asChild",
                   v: "boolean. Default: false. Renders the single child via Radix Slot instead of a <span> — used to make a Badge-styled element an <a> or <button>.",
                 },
                 {
                   k: "...props",
-                  v: "Every other native <span> attribute (or the wrapped element's attributes, under asChild), forwarded directly. Badge adds no props beyond variant and asChild.",
+                  v: "Every other native <span> attribute (or the wrapped element's attributes, under asChild), forwarded directly. Badge adds no props beyond variant, dot and asChild. Do not pass px-*, py-*, gap-*, h-* or rounded-full: the spacing is derived from one block padding, and an override breaks the equal space around the icon and the text.",
                 },
               ]}
             />
@@ -184,8 +193,19 @@ export function StatusChip() {
           body: (
             <p className="type-small text-muted-foreground">
               The class-variance-authority function Badge is built on (<Code>variant</Code>
-              {" "}only — there is no size axis). Exported so a consumer can apply the
-              identical class set to an element Badge itself does not render.
+              {" "}only — there is no size axis: a badge is always optical-xs, 22 tall on the
+              12/16 label role). Exported so a consumer can apply the identical class set to an
+              element Badge itself does not render.
+            </p>
+          ),
+        },
+        {
+          label: "BadgeDot",
+          body: (
+            <p className="type-small text-muted-foreground">
+              The status dot <Code>dot</Code> renders, exported for a badge that needs the dot
+              somewhere other than first (under <Code>asChild</Code>, say). A 6px disc in the
+              current colour carrying <Code>data-optical-icon</Code>, so the box insets it.
             </p>
           ),
         },
@@ -260,7 +280,7 @@ export function StatusChip() {
               items={[
                 {
                   k: "Sizing",
-                  v: "inline-flex w-fit shrink-0 whitespace-nowrap — the label never wraps inside a badge at any width; a badge sized for its text stays exactly that size from 375px to 1920px.",
+                  v: "An optical pill: one block padding (optical-xs, 0.25em) and everything else derived — side padding, gap, icon inset, the half-height radius and the round-end compensation — so it is 22 tall on 12/16 text with or without an icon. inline-flex w-fit shrink-0 whitespace-nowrap: the label never wraps, and a badge sized for its text stays exactly that size from 375px to 1920px.",
                 },
                 {
                   k: "In a flex row",
@@ -268,7 +288,7 @@ export function StatusChip() {
                 },
                 {
                   k: "200% zoom / RTL",
-                  v: "Because the chip is shrink-to-fit rather than fixed-width, doubling the text size widens the pill rather than clipping it, and the pill's icon slots (data-icon=\"inline-start\"/\"inline-end\") are logical rather than physical, so they swap sides correctly under RTL — measured with no overflow in either case.",
+                  v: "The padding is in em and the radius in lh, so doubling the text size scales the whole pill rather than clipping it; the icon inset is applied on both inline sides, so a leading or trailing icon lands the same under RTL with no marker — measured with no overflow in either case.",
                 },
                 {
                   k: "Measured",

@@ -33,7 +33,9 @@ export const ArtifactHeader = ({
 }: ArtifactHeaderProps) => (
   <div
     className={cn(
-      "flex items-center justify-between gap-3 px-4.5 py-3.5",
+      // A header band: block padding and the inline inset both derive from
+      // one optical size, so the title clears the edge by what it clears the top.
+      "optical optical-lg flex items-center justify-between",
       className
     )}
     {...props}
@@ -56,7 +58,7 @@ export const ArtifactClose = ({
     variant={variant}
     {...props}
   >
-    {children ?? <Icon icon={XIcon} size="md" tone="inherit" />}
+    {children ?? <Icon icon={XIcon} tone="inherit" />}
     <span className="sr-only">Close</span>
   </Button>
 );
@@ -112,7 +114,7 @@ export const ArtifactAction = ({
       variant={variant}
       {...props}
     >
-      {Glyph ? <Icon icon={Glyph} size="md" tone="inherit" /> : children}
+      {Glyph ? <Icon icon={Glyph} tone="inherit" /> : children}
       <span className="sr-only">{label || tooltip}</span>
     </Button>
   );
@@ -139,5 +141,6 @@ export const ArtifactContent = ({
   className,
   ...props
 }: ArtifactContentProps) => (
-  <div className={cn("m-2 mt-0 flex-1 overflow-auto rounded-xl bg-background p-4.5", className)} {...props} />
+  // Concentric: the card is 18 and this sits 8 in, so it is 10 (rounded-lg).
+  <div className={cn("m-2 mt-0 flex-1 overflow-auto rounded-lg bg-background p-4.5", className)} {...props} />
 );

@@ -12,10 +12,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import {
-  ButtonGroup,
-  ButtonGroupText,
-} from "@/components/ui/button-group";
+import { ButtonGroup } from "@/components/ui/button-group";
 import {
   Tooltip,
   TooltipContent,
@@ -23,6 +20,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Icon } from "@/components/ui/icon";
+import { Shimmer } from "./shimmer";
 import { SYSTEM_CODE_THEME } from "@/lib/code-theme";
 import { cn } from "@/lib/utils";
 import { cjk } from "@streamdown/cjk";
@@ -103,6 +101,9 @@ export type MessageActionProps = ComponentProps<typeof Button> & {
   label?: string;
 };
 
+// An action is an icon-only Button: the `icon-*` sizes come out square from the
+// optical box, so nothing here sets a size, padding or glyph size by hand.
+
 export const MessageAction = ({
   tooltip,
   children,
@@ -112,10 +113,17 @@ export const MessageAction = ({
   className,
   ...props
 }: MessageActionProps) => {
+  const name = label || tooltip;
   const button = (
-    <Button className={className} size={size} type="button" variant={variant} {...props}>
+    <Button
+      aria-label={name}
+      className={className}
+      size={size}
+      type="button"
+      variant={variant}
+      {...props}
+    >
       {children}
-      <span className="sr-only">{label || tooltip}</span>
     </Button>
   );
 
@@ -263,10 +271,7 @@ export const MessageBranchSelector = ({
 
   return (
     <ButtonGroup
-      className={cn(
-        "[&>*:not(:first-child)]:rounded-l-md [&>*:not(:last-child)]:rounded-r-md",
-        className
-      )}
+      className={className}
       orientation="horizontal"
       {...props}
     />
@@ -291,7 +296,7 @@ export const MessageBranchPrevious = ({
       variant="ghost"
       {...props}
     >
-      {children ?? <Icon icon={ChevronLeftIcon} size="sm" tone="inherit" />}
+      {children ?? <Icon icon={ChevronLeftIcon} size="sm" />}
     </Button>
   );
 };
@@ -314,7 +319,7 @@ export const MessageBranchNext = ({
       variant="ghost"
       {...props}
     >
-      {children ?? <Icon icon={ChevronRightIcon} size="sm" tone="inherit" />}
+      {children ?? <Icon icon={ChevronRightIcon} size="sm" />}
     </Button>
   );
 };
@@ -327,16 +332,21 @@ export const MessageBranchPage = ({
 }: MessageBranchPageProps) => {
   const { currentBranch, totalBranches } = useMessageBranch();
 
+  // Vendored change: a plain optical label at the branch buttons' size, not a
+  // ButtonGroupText with its fill, padding and border overridden away. It
+  // announces the new page when a branch button moves it.
   return (
-    <ButtonGroupText
+    <span
+      aria-live="polite"
       className={cn(
-        "border-none bg-transparent type-number-sm text-muted-foreground shadow-none",
+        "optical optical-md inline-flex items-center whitespace-nowrap type-number-sm text-muted-foreground",
         className
       )}
+      data-slot="message-branch-page"
       {...props}
     >
       {currentBranch + 1} of {totalBranches}
-    </ButtonGroupText>
+    </span>
   );
 };
 
@@ -405,7 +415,7 @@ const streamdownLinkSafety = {
 
 const DiagramError = ({ error, retry }: MermaidErrorComponentProps) => (
   <Alert variant="destructive">
-    <Icon icon={TriangleAlertIcon} tone="inherit" />
+    <Icon icon={TriangleAlertIcon} />
     <AlertTitle>This diagram could not be drawn</AlertTitle>
     <AlertDescription>
       <p className="type-code break-all">{error}</p>
@@ -422,21 +432,45 @@ const streamdownShikiTheme: ComponentProps<typeof Streamdown>["shikiTheme"] = [
   SYSTEM_CODE_THEME,
 ];
 
+// Vendored change: a reply that is streaming but has no text yet shows a
+// one-line "Writing" status (the first line's footprint, so the text replaces it
+// without a jump), and a streaming reply is `aria-busy` until it settles.
 export const MessageResponse = memo(
-  ({ className, ...props }: MessageResponseProps) => (
-    <Streamdown
-      className={cn(
-        "prose streamdown-chrome size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-        className
-      )}
-      components={streamdownComponents}
-      linkSafety={streamdownLinkSafety}
-      mermaid={streamdownMermaid}
-      plugins={streamdownPlugins}
-      shikiTheme={streamdownShikiTheme}
-      {...props}
-    />
-  ),
+  ({ className, ...props }: MessageResponseProps) => {
+    const waiting =
+      props.isAnimating &&
+      (props.children == null ||
+        (typeof props.children === "string" && props.children.trim() === ""));
+
+    if (waiting) {
+      return (
+        <p
+          aria-busy="true"
+          className={cn("type-body text-muted-foreground", className)}
+          data-slot="message-response-pending"
+          role="status"
+        >
+          <Shimmer as="span">Writing a reply…</Shimmer>
+        </p>
+      );
+    }
+
+    return (
+      <Streamdown
+        aria-busy={props.isAnimating || undefined}
+        className={cn(
+          "prose streamdown-chrome size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
+          className
+        )}
+        components={streamdownComponents}
+        linkSafety={streamdownLinkSafety}
+        mermaid={streamdownMermaid}
+        plugins={streamdownPlugins}
+        shikiTheme={streamdownShikiTheme}
+        {...props}
+      />
+    );
+  },
   (prevProps, nextProps) =>
     prevProps.children === nextProps.children &&
     nextProps.isAnimating === prevProps.isAnimating

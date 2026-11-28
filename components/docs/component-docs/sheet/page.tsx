@@ -1,8 +1,9 @@
-import { SlidersHorizontal } from "lucide-react";
+import { CircleAlert, SearchX, SlidersHorizontal } from "lucide-react";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Icon } from "@/components/ui/icon";
@@ -18,10 +19,56 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Slider } from "@/components/ui/slider";
-import { Meta, Row } from "@/components/ds/kit";
+import { Meta, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
+
+const RARITIES = ["Rare", "Epic", "Legendary", "Mythic"];
+
+// One filter sheet, frozen in a state: the description and the footer are the
+// parts that wait on the result count, so they are the parts that change.
+function FilterSheetState({
+  description,
+  notice,
+  footer,
+}: {
+  description: React.ReactNode;
+  notice?: React.ReactNode;
+  footer: React.ReactNode;
+}) {
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button variant="outline">
+          <Icon icon={SlidersHorizontal} size="sm" tone="inherit" />
+          Filters
+        </Button>
+      </SheetTrigger>
+      <SheetContent>
+        <SheetHeader>
+          <SheetTitle>Filter packs</SheetTitle>
+          <SheetDescription asChild>{description}</SheetDescription>
+        </SheetHeader>
+        <SheetBody className="space-y-6">
+          {notice}
+          <div>
+            <p className="type-small mb-4 text-muted-foreground">Rarity floor</p>
+            <div className="space-y-3">
+              {RARITIES.map((r) => (
+                <Label key={r} className="gap-3 type-small text-muted-foreground">
+                  <Checkbox defaultChecked={r === "Mythic"} /> {r}
+                </Label>
+              ))}
+            </div>
+          </div>
+        </SheetBody>
+        <SheetFooter>{footer}</SheetFooter>
+      </SheetContent>
+    </Sheet>
+  );
+}
 
 export const spec: ComponentDocSpec = {
   name: "sheet",
@@ -188,6 +235,103 @@ export function FilterSheet() {
 <SheetContent side="right">…</SheetContent>
 <SheetContent side="top">…</SheetContent>
 <SheetContent side="bottom">…</SheetContent>`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "The filter sheet waits on one thing — the count of packs the filters match. While it recounts, the count is a Skeleton of its own line and Apply carries the loading; when nothing matches, the sheet says so and names the filter to loosen; when the count fails, the filters are kept and the retry is the button already under the reader's thumb. Open each.",
+      label: "Filter packs: counting · no matches · error",
+      render: (
+        <StateGrid cols={3}>
+          <StateCell label="loading" note="Count skeleton, Apply loading">
+            <FilterSheetState
+              description={
+                <p aria-busy="true">
+                  <Skeleton as="span" className="w-fit">
+                    <span className="invisible">184 packs match your current filters.</span>
+                  </Skeleton>
+                  <span className="sr-only">Counting matching packs</span>
+                </p>
+              }
+              footer={
+                <>
+                  <Button loading>Apply filters</Button>
+                  <Button variant="ghost" disabled>
+                    Reset and close
+                  </Button>
+                </>
+              }
+            />
+          </StateCell>
+          <StateCell label="empty" note="Names the filter to loosen">
+            <FilterSheetState
+              description={<p>No packs match your current filters.</p>}
+              notice={
+                <Alert>
+                  <Icon icon={SearchX} size="md" tone="inherit" />
+                  <AlertTitle>Nothing at Mythic in this price range</AlertTitle>
+                  <AlertDescription>Lower the rarity floor or widen the price range.</AlertDescription>
+                </Alert>
+              }
+              footer={
+                <>
+                  <Button disabled>Apply filters</Button>
+                  <Button variant="ghost">Reset filters</Button>
+                </>
+              }
+            />
+          </StateCell>
+          <StateCell label="error" note="Filters kept, retry in place">
+            <FilterSheetState
+              description={<p>184 packs matched before this change.</p>}
+              notice={
+                <Alert variant="destructive">
+                  <Icon icon={CircleAlert} size="md" tone="inherit" />
+                  <AlertTitle>Couldn&rsquo;t update the count</AlertTitle>
+                  <AlertDescription>Your filters are kept. Try again in a moment.</AlertDescription>
+                </Alert>
+              }
+              footer={
+                <>
+                  <Button>Try again</Button>
+                  <SheetClose asChild>
+                    <Button variant="ghost">Close</Button>
+                  </SheetClose>
+                </>
+              }
+            />
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `// loading — the count keeps its line box; Apply carries the wait
+<SheetDescription asChild>
+  <p aria-busy="true">
+    <Skeleton as="span" className="w-fit">
+      <span className="invisible">184 packs match your current filters.</span>
+    </Skeleton>
+    <span className="sr-only">Counting matching packs</span>
+  </p>
+</SheetDescription>
+<SheetFooter>
+  <Button loading>Apply filters</Button>
+  <Button variant="ghost" disabled>Reset and close</Button>
+</SheetFooter>
+
+// empty — say which filter to loosen
+<Alert>
+  <Icon icon={SearchX} size="md" tone="inherit" />
+  <AlertTitle>Nothing at Mythic in this price range</AlertTitle>
+  <AlertDescription>Lower the rarity floor or widen the price range.</AlertDescription>
+</Alert>
+
+// error — keep the filters, offer the retry
+<Alert variant="destructive">
+  <Icon icon={CircleAlert} size="md" tone="inherit" />
+  <AlertTitle>Couldn't update the count</AlertTitle>
+  <AlertDescription>Your filters are kept. Try again in a moment.</AlertDescription>
+</Alert>`,
     },
     {
       kind: "disclosure",

@@ -28,14 +28,18 @@ function Tabs({
   )
 }
 
+// `default` is a pill track of optical sm (28) pill triggers. Concentric: the
+// track radius is the trigger's (`--py-sm` + half a line) plus the track
+// padding, and the travelling thumb takes the trigger's radius exactly.
+// `line` is text over a travelling rule: optical lg (40) rectangles.
 const tabsListVariants = cva(
-  "group/tabs-list relative inline-flex w-fit items-center justify-center text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col group-data-vertical/tabs:items-stretch",
+  "group/tabs-list relative inline-flex w-fit items-center justify-center type-nav text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col group-data-vertical/tabs:items-stretch",
   {
     variants: {
       variant: {
         default:
-          "isolate gap-0.5 rounded-full bg-muted p-0.75 group-data-vertical/tabs:w-full group-data-vertical/tabs:rounded-xl",
-        line: "gap-4 rounded-none bg-transparent group-data-horizontal/tabs:h-10",
+          "isolate gap-0.5 bg-muted [--track-pad:--spacing(0.75)] p-(--track-pad) rounded-[calc(var(--py-sm)+var(--lh)/2+var(--track-pad))] group-data-vertical/tabs:w-full",
+        line: "gap-1 rounded-none bg-transparent",
       },
     },
     defaultVariants: {
@@ -43,6 +47,27 @@ const tabsListVariants = cva(
     },
   }
 )
+
+const tabsTriggerVariants = cva(
+  "relative z-10 optical inline-flex flex-1 items-center justify-center type-nav whitespace-nowrap text-muted-foreground transition-colors duration-normal ease-enter outline-none group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 aria-invalid:text-destructive-ink [&_svg]:pointer-events-none data-active:bg-transparent data-active:text-foreground",
+  {
+    variants: {
+      variant: {
+        // An idle pill gets a faint wash on hover; the thumb is the selection.
+        default:
+          "optical-sm optical-pill data-[state=inactive]:hover:bg-background/50 data-[state=inactive]:active:bg-background/70",
+        line: "optical-lg rounded-md data-[state=inactive]:hover:bg-accent",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+type TabsVariant = NonNullable<VariantProps<typeof tabsListVariants>["variant"]>
+
+const TabsVariantContext = React.createContext<TabsVariant>("default")
 
 function TabsList({
   className,
@@ -54,25 +79,28 @@ function TabsList({
   const { containerRef, indicatorRef, arrivalRef } = useActiveIndicator(
     '[data-slot="tabs-trigger"][data-state="active"]',
   )
+  const resolved: TabsVariant = variant ?? "default"
 
   return (
     <TabsPrimitive.List
       ref={containerRef}
       data-slot="tabs-list"
-      data-variant={variant}
-      className={cn(tabsListVariants({ variant }), className)}
+      data-variant={resolved}
+      className={cn(tabsListVariants({ variant: resolved }), className)}
       {...props}
     >
       <ActiveIndicator
         indicatorRef={indicatorRef}
         arrivalRef={arrivalRef}
         className={
-          variant === "line"
-            ? "absolute rounded-full bg-action-ink group-data-horizontal/tabs:inset-x-0 group-data-horizontal/tabs:bottom-0 group-data-horizontal/tabs:h-0.5 group-data-vertical/tabs:inset-y-0 group-data-vertical/tabs:right-0 group-data-vertical/tabs:w-0.5"
-            : "block size-full rounded-full bg-background shadow-sm group-data-vertical/tabs:rounded-lg"
+          resolved === "line"
+            ? "absolute rounded-full bg-action-ink group-data-horizontal/tabs:inset-x-0 group-data-horizontal/tabs:bottom-0 group-data-horizontal/tabs:h-0.5 group-data-vertical/tabs:inset-y-0 group-data-vertical/tabs:end-0 group-data-vertical/tabs:w-0.5"
+            : "block size-full rounded-[calc(var(--py-sm)+var(--lh)/2)] bg-background shadow-sm"
         }
       />
-      {children}
+      <TabsVariantContext.Provider value={resolved}>
+        {children}
+      </TabsVariantContext.Provider>
     </TabsPrimitive.List>
   )
 }
@@ -81,15 +109,12 @@ function TabsTrigger({
   className,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+  const variant = React.useContext(TabsVariantContext)
+
   return (
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
-      className={cn(
-        "relative z-10 inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 type-nav whitespace-nowrap text-muted-foreground group-data-horizontal/tabs:h-7 group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start group-data-vertical/tabs:rounded-lg group-data-vertical/tabs:py-1.75 group-data-[variant=line]/tabs-list:h-full group-data-[variant=line]/tabs-list:rounded-md group-data-[variant=line]/tabs-list:px-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        "transition-colors duration-normal ease-enter",
-        "data-active:bg-transparent data-active:text-foreground",
-        className
-      )}
+      className={cn(tabsTriggerVariants({ variant }), className)}
       {...props}
     />
   )
@@ -102,7 +127,7 @@ function TabsContent({
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn("flex-1 type-small", className)}
+      className={cn("flex-1 type-small outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", className)}
       {...props}
     />
   )

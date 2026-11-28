@@ -21,7 +21,8 @@ export type NodeProps = ComponentProps<typeof Card> & {
 export const Node = ({ handles, className, ...props }: NodeProps) => (
   <Card
     className={cn(
-      "node-container relative size-full h-auto w-sm gap-0 rounded-2xl border-0 bg-background p-0 shadow-sm ring-0 transition-transform duration-fast ease-enter hover:-translate-y-0.5",
+      // Vendored change: selected and keyboard-focused read on the card itself — xyflow marks them on its wrapper (`.selected`, focus), which upstream left unstyled.
+      "node-container relative w-sm gap-0 rounded-2xl border-0 bg-background p-0 shadow-sm ring-0 transition-[translate,box-shadow] duration-fast ease-enter hover:-translate-y-0.5 in-[.selected]:ring-2 in-[.selected]:ring-ring in-focus-visible:ring-2 in-focus-visible:ring-ring",
       className
     )}
     {...props}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import { AlertCircle } from "lucide-react";
@@ -179,7 +180,11 @@ export const JSXPreview = memo(
 
     return (
       <JSXPreviewContext.Provider value={contextValue}>
-        <div className={cn("relative", className)} {...props}>
+        <div
+          aria-busy={isStreaming || undefined}
+          className={cn("relative", className)}
+          {...props}
+        >
           {children}
         </div>
       </JSXPreviewContext.Provider>
@@ -282,23 +287,25 @@ export const JSXPreviewError = memo(
       return null;
     }
 
+    // Vendored change: the system's destructive callout with a title and a next
+    // step, not a hand-built grid; a render-prop child replaces the description.
     return (
-      <div
-        className={cn(
-          "grid grid-cols-[1.25rem_1fr] items-start gap-3 rounded-xl bg-destructive/8 px-4.5 py-4 type-small text-foreground [&>svg]:mt-0.5 [&>svg]:text-destructive-ink",
-          className
-        )}
-        {...props}
-      >
-        {children ? (
-          renderChildren(children, error)
-        ) : (
-          <>
-            <Icon icon={AlertCircle} size="md" tone="inherit" className="shrink-0" />
-            <span>{error.message}</span>
-          </>
-        )}
-      </div>
+      <Alert className={className} variant="destructive" {...props}>
+        <Icon icon={AlertCircle} />
+        <AlertTitle>This preview could not render</AlertTitle>
+        <AlertDescription>
+          {children ? (
+            renderChildren(children, error)
+          ) : (
+            <>
+              <span className="block type-code break-words text-foreground">{error.message}</span>
+              <span className="block">
+                Fix the markup and the preview renders again.
+              </span>
+            </>
+          )}
+        </AlertDescription>
+      </Alert>
     );
   }
 );

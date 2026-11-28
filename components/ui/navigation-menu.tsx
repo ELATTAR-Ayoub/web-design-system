@@ -60,8 +60,9 @@ function NavigationMenuItem({
   )
 }
 
+// An optical-md row (32 at 14/20): the chevron is the trailing optical icon.
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger press inline-flex h-8 w-max items-center justify-center gap-1.5 rounded-md px-2.5 type-small whitespace-nowrap text-muted-foreground select-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 data-[state=open]:bg-accent data-[state=open]:text-foreground"
+  "group/navigation-menu-trigger optical optical-md press inline-flex w-max items-center justify-center rounded-md type-small whitespace-nowrap text-muted-foreground outline-none select-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 data-[state=open]:bg-accent data-[state=open]:text-foreground"
 )
 
 function NavigationMenuTrigger({
@@ -93,6 +94,8 @@ function NavigationMenuContent({
     <NavigationMenuPrimitive.Content
       data-slot="navigation-menu-content"
       className={cn(
+        // 8 inset: a link's corner is 14 − 8 = 6 (rounded-sm), and the
+        // current link's bar has 3px of room on each side of it.
         "top-0 left-0 w-full p-2",
         "data-[motion^=from-]:anim-enter data-[motion^=to-]:anim-exit [--enter-y:0px] [--enter-scale:1]",
         "group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-2 group-data-[viewport=false]/navigation-menu:overflow-hidden group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-lg",
@@ -127,13 +130,19 @@ function NavigationMenuViewport({
 
 function NavigationMenuLink({
   className,
+  active,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Link>) {
   return (
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
+      active={active}
       className={cn(
-        "press flex items-center gap-2 rounded-md px-2.5 py-1.75 type-small text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-active:bg-accent data-active:text-foreground [&_svg:not([class*='size-'])]:size-4",
+        // The current link reads in the nav weight, the rest in small.
+        active ? "type-nav" : "type-small",
+        // An optical-md row. Current (reel 10): a tint, the nav weight and,
+        // in a panel list, a bar on inline-start with a gap on both sides.
+        "optical optical-md press relative flex items-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-active:bg-accent data-active:text-foreground in-data-[slot=navigation-menu-content]:rounded-sm in-data-[slot=navigation-menu-content]:data-active:before:absolute in-data-[slot=navigation-menu-content]:data-active:before:inset-y-1/4 in-data-[slot=navigation-menu-content]:data-active:before:-start-1.25 in-data-[slot=navigation-menu-content]:data-active:before:w-0.5 in-data-[slot=navigation-menu-content]:data-active:before:rounded-full in-data-[slot=navigation-menu-content]:data-active:before:bg-foreground",
         className
       )}
       {...props}

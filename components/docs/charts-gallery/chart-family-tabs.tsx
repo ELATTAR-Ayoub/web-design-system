@@ -18,7 +18,9 @@ export function ChartFamilyTabs({
   const [pending, startTransition] = useTransition();
 
   return (
-    <div aria-busy={pending}>
+    // Loading: the group dims in place while the next family renders, so the
+    // state is visible and nothing shifts.
+    <div aria-busy={pending} className="transition-opacity duration-fast ease-enter aria-busy:opacity-60">
       <div className="max-w-full overflow-x-auto pb-2 scrollbar-thin">
         <ToggleGroup
           type="single"

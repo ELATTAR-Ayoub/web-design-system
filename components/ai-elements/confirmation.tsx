@@ -63,6 +63,7 @@ export const Confirmation = ({
   className,
   approval,
   state,
+  variant,
   ...props
 }: ConfirmationProps) => {
   const contextValue = useMemo(() => ({ approval, state }), [approval, state]);
@@ -73,7 +74,13 @@ export const Confirmation = ({
 
   return (
     <ConfirmationContext.Provider value={contextValue}>
-      <Alert className={cn("flex flex-col gap-2", className)} {...props} />
+      {/* Vendored change: an approved request reads as done (the success callout) unless the caller picks a variant. */}
+      <Alert
+        className={cn("flex flex-col gap-2", className)}
+        data-state={state}
+        variant={variant ?? (approval.approved === true ? "success" : "default")}
+        {...props}
+      />
     </ConfirmationContext.Provider>
   );
 };
@@ -165,7 +172,7 @@ export const ConfirmationActions = ({
 
 export type ConfirmationActionProps = ComponentProps<typeof Button>;
 
-// Vendored change: `h-8 px-3 text-sm` duplicated Button's own `sm` size step (32px, `min-h-8 gap-1.5 px-3.5 text-small`) by hand — use the real size variant.
+// Vendored change: `h-8 px-3 text-sm` restated a size by hand — the real `sm` size (optical, 32px). Pass `loading` while the response is sent.
 export const ConfirmationAction = ({
   size = "sm",
   ...props

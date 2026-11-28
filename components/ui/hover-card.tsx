@@ -32,7 +32,8 @@ function HoverCardContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 w-64 origin-(--radix-hover-card-content-transform-origin) rounded-xl bg-popover p-4 type-small text-popover-foreground shadow-lg outline-hidden data-open:anim-open data-closed:anim-close",
+          // The popover's optical padding (see popover.tsx).
+          "optical optical-xl z-50 w-64 origin-(--radix-hover-card-content-transform-origin) rounded-xl bg-popover type-small text-popover-foreground shadow-lg outline-hidden data-open:anim-open data-closed:anim-close",
           className
         )}
         {...props}

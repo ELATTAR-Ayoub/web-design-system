@@ -44,7 +44,7 @@ function DemoNav() {
 
 function InsetHeader({ label }: { label: string }) {
   return (
-    <header className="flex h-14 shrink-0 items-center gap-3 px-6">
+    <header className="optical optical-lg type-small flex shrink-0 items-center">
       <SidebarTrigger />
       <span className="type-label text-muted-foreground">{label}</span>
     </header>
@@ -156,6 +156,7 @@ function Knob<T extends string>({
             key={o}
             size="sm"
             variant={value === o ? "default" : "outline"}
+            aria-pressed={value === o}
             onClick={() => onChange(o)}
           >
             {o}

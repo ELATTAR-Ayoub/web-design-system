@@ -127,11 +127,137 @@
   }
 }
 
+/* A first-line marker with no box of its own: a glyph, dot or avatar beside
+   text that may wrap, inside a parent that already owns the padding. The
+   parent sets `align-items: start`. */
+@utility optical-marker {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex-shrink: 0;
+  margin-block: calc((var(--lh) - var(--icon-size)) / 2);
+}
+
+/* A mark beside text that may wrap, inside a container that already owns its
+   padding (a step line, a do/don't item, a status line): the glyph sits on
+   the first line, and the gap is the optical `--px` of the row's size. */
+@utility optical-mark {
+  display: flex;
+  align-items: flex-start;
+  column-gap: calc(var(--py-size, var(--py-sm)) + (var(--lh) - var(--cap)) / 2);
+
+  & > svg,
+  & > [data-optical-icon] {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex-shrink: 0;
+    margin-block: calc((var(--lh) - var(--icon-size)) / 2);
+  }
+}
+
+/* A disclosure header: a full-width optical row (pair it with `optical` and a
+   size) whose trailing `[data-disclosure-chevron]` turns half a turn when the
+   row is open. Hover fills, disabled dims. */
+@utility disclosure-row {
+  display: flex;
+  inline-size: 100%;
+  align-items: center;
+  text-align: start;
+  transition: background-color var(--duration-fast) var(--ease-enter);
+
+  &:hover {
+    background-color: var(--accent);
+  }
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.4;
+  }
+  & [data-disclosure-chevron] {
+    transition: rotate var(--duration-normal) var(--ease-enter);
+  }
+  &[data-state="open"] [data-disclosure-chevron],
+  &[aria-expanded="true"] [data-disclosure-chevron] {
+    rotate: 180deg;
+  }
+}
+
+/* A quiet glyph button on the ink surface (code, terminal, stack trace). */
+@utility ink-icon-button {
+  color: var(--ink-muted);
+
+  &:hover,
+  &[aria-expanded="true"] {
+    background-color: var(--ink-raised);
+    color: var(--ink-fg);
+  }
+}
+
+/* A control whose glyph is drawn somewhere the optical box cannot see (a
+   shadow root, a canvas): force the square the optical math would give. */
+@utility optical-square {
+  aspect-ratio: 1;
+  padding-inline: 0;
+  justify-content: center;
+}
+
+/* A segmented control: a pill track of optical pills with one travelling
+   thumb. The radii are concentric: the thumb takes the segment's own pill
+   radius and the track adds its padding to it, so the curves share a centre.
+   The segment size is the track's `optical-*` size (default sm, 28 tall). */
+@utility segmented-track {
+  --seg-py: var(--py-size, var(--py-sm));
+  --track-pad: calc(var(--spacing) * 0.75);
+  padding: var(--track-pad);
+  border-radius: calc(var(--seg-py) + var(--lh) / 2 + var(--track-pad));
+}
+
+@utility segmented-thumb {
+  border-radius: calc(var(--seg-py, var(--py-sm)) + var(--lh) / 2);
+}
+
+/* An icon slot inside a larger box (a select trigger's value, a menu row's
+   content): the glyph gets the optical inset without the slot owning the
+   box's padding. Reads `--py` / `--pad` from the enclosing `optical` box. */
+@utility optical-slot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  column-gap: var(--pad);
+
+  & > svg,
+  & > [data-optical-icon] {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex-shrink: 0;
+    margin-inline: calc(var(--py) - var(--pad) + (var(--lh) - var(--icon-size)) / 2);
+  }
+}
+
+/* Reserve one icon slot (one square of the box's own size) at the start or
+   end: an inset menu row lining up with icon rows, a native select's
+   chevron, a sidebar row's trailing action. */
+@utility optical-reserve-start {
+  padding-inline-start: calc(2 * var(--py) + var(--lh) - var(--optical-border, 0px));
+}
+
+@utility optical-reserve-end {
+  padding-inline-end: calc(2 * var(--py) + var(--lh) - var(--optical-border, 0px));
+}
+
+/* An even band: the same `--py` on every side and between its children. A
+   dialog or sheet footer's button row, whose corner is then concentric with
+   the panel's (panel radius − py). */
+@utility optical-band {
+  --py: var(--py-size, var(--py-lg));
+  padding: var(--py);
+  gap: var(--py);
+}
+
 /* The same inline rhythm without the box: a header or footer band whose
    padding is already set, so text in it clears the edge by what it clears the
    top. Applies `--px` as inline padding only. */
 @utility optical-inline {
-  --px: calc(var(--py-size, var(--py-lg)) + (var(--lh) - var(--cap)) / 2);
+  --py: var(--py-size, var(--py-lg));
+  --px: calc(var(--py) + (var(--lh) - var(--cap)) / 2);
   padding-inline: var(--px);
 }
 
@@ -161,11 +287,16 @@
    One definition for the live toast and its preview. Popover surface, the
    large shadow, no border. Colour lives on the glyph only. */
 .cn-toast.cn-toast.cn-toast {
+  /* The optical row (see `optical-row`), written out because Sonner's own
+     selectors need this specificity: the glyph sits on the title's first line
+     with the same space on every side. */
+  --py: var(--py-xl);
+  --px: calc(var(--py) + (var(--lh) - var(--cap)) / 2);
   display: flex;
   align-items: flex-start;
-  gap: calc(var(--spacing) * 3);
+  column-gap: var(--px);
   width: min(var(--width, 22.25rem), 100%);
-  padding: calc(var(--spacing) * 3.5) calc(var(--spacing) * 4);
+  padding: var(--py) var(--px);
   border: 0;
   border-radius: var(--radius-xl);
   background-color: var(--popover);
@@ -181,9 +312,13 @@
 }
 
 .cn-toast.cn-toast.cn-toast [data-icon] {
+  --icon-size: 1rem;
   display: flex;
   flex-shrink: 0;
-  margin-top: calc(var(--spacing) * 0.5);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  margin-block: calc((var(--lh) - var(--icon-size)) / 2);
+  margin-inline: calc((var(--cap) - var(--icon-size)) / 2);
   color: var(--muted-foreground);
 }
 

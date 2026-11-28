@@ -4,24 +4,27 @@ import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
-// `.badge`: a 22px pill in the label role. Grey by default; a hue only for a
-// state (good, warn, signal); the accent only for the solid badge.
+// `.badge`: a 22px pill in the label role (optical xs on 12/16 text). Grey by
+// default; a hue only for a state (good, warn, signal); the accent only for the
+// solid badge. A leading or trailing icon, spinner or status dot is a direct
+// child (`svg` or `data-optical-icon`): the optical box insets it as far from
+// the edge and the text as it sits from the top, in either position.
 const badgeVariants = cva(
-  "group/badge type-label inline-flex min-h-5.5 w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full px-2 whitespace-nowrap transition-colors duration-fast ease-enter outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge optical optical-xs optical-pill glyph-xs type-label inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap transition-colors duration-fast ease-enter outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-40 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive [&>svg]:pointer-events-none",
   {
     variants: {
       variant: {
-        default: "bg-muted text-muted-foreground [a]:hover:bg-accent [a]:hover:text-foreground",
-        secondary: "bg-muted text-muted-foreground [a]:hover:bg-accent [a]:hover:text-foreground",
-        destructive: "bg-destructive/14 text-destructive-ink",
+        default: "bg-muted text-muted-foreground [a]:hover:bg-accent [a]:hover:text-foreground [a]:active:bg-accent",
+        secondary: "bg-muted text-muted-foreground [a]:hover:bg-accent [a]:hover:text-foreground [a]:active:bg-accent",
+        destructive: "bg-destructive/14 text-destructive-ink [a]:hover:bg-destructive/20",
         // No hairline: an "outline" badge is the quiet one that sits on a fill.
         outline: "bg-background text-muted-foreground [a]:hover:bg-accent [a]:hover:text-foreground",
         ghost: "text-muted-foreground hover:bg-accent hover:text-foreground",
-        link: "text-action-ink underline underline-offset-[0.2em]",
-        action: "bg-action text-action-foreground",
-        premium: "bg-action text-action-foreground",
-        success: "bg-success/14 text-success-ink",
-        warning: "bg-warning/16 text-warning-ink",
+        link: "text-action-ink underline underline-offset-[0.2em] hover:text-foreground",
+        action: "bg-action text-action-foreground [a]:hover:brightness-[.92]",
+        premium: "bg-action text-action-foreground [a]:hover:brightness-[.92]",
+        success: "bg-success/14 text-success-ink [a]:hover:bg-success/20",
+        warning: "bg-warning/16 text-warning-ink [a]:hover:bg-warning/22",
         // There is no info hue: an info badge is the grey default.
         info: "bg-muted text-muted-foreground",
         // Dashed means inferred. The only dashed badge.
@@ -34,13 +37,32 @@ const badgeVariants = cva(
   }
 )
 
+// A status dot: a 6px disc in the current colour, inset like an icon.
+function BadgeDot({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="badge-dot"
+      data-optical-icon=""
+      aria-hidden="true"
+      className={cn("rounded-full bg-current [--icon-size:--spacing(1.5)]", className)}
+      {...props}
+    />
+  )
+}
+
 function Badge({
   className,
   variant = "default",
   asChild = false,
+  dot = false,
+  children,
   ...props
 }: React.ComponentProps<"span"> &
-  VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
+  VariantProps<typeof badgeVariants> & {
+    asChild?: boolean
+    /** A leading status dot in the badge's own colour. */
+    dot?: boolean
+  }) {
   const Comp = asChild ? Slot.Root : "span"
 
   return (
@@ -49,8 +71,17 @@ function Badge({
       data-variant={variant}
       className={cn(badgeVariants({ variant }), className)}
       {...props}
-    />
+    >
+      {dot && !asChild ? (
+        <>
+          <BadgeDot />
+          {children}
+        </>
+      ) : (
+        children
+      )}
+    </Comp>
   )
 }
 
-export { Badge, badgeVariants }
+export { Badge, BadgeDot, badgeVariants }

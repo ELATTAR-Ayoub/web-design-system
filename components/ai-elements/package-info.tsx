@@ -3,9 +3,9 @@
 import { Badge } from "@/components/ui/badge";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
-import { ArrowRightIcon, MinusIcon, PackageIcon, PlusIcon } from "lucide-react";
+import { ArrowRightIcon, PackageIcon } from "lucide-react";
 import type { HTMLAttributes } from "react";
-import { createContext, useContext, useMemo } from "react";
+import { Children, createContext, useContext, useMemo } from "react";
 
 type ChangeType = "major" | "minor" | "patch" | "added" | "removed";
 
@@ -28,7 +28,7 @@ export const PackageInfoHeader = ({
   ...props
 }: PackageInfoHeaderProps) => (
   <div
-    className={cn("flex items-center justify-between gap-2", className)}
+    className={cn("flex flex-wrap items-center justify-between gap-2", className)}
     {...props}
   >
     {children}
@@ -45,9 +45,9 @@ export const PackageInfoName = ({
   const { name } = useContext(PackageInfoContext);
 
   return (
-    <div className={cn("flex items-center gap-2", className)} {...props}>
+    <div className={cn("flex min-w-0 items-center gap-2", className)} {...props}>
       <Icon icon={PackageIcon} size="sm" tone="muted" />
-      <span className="type-identifier">{children ?? name}</span>
+      <span className="type-identifier min-w-0 truncate">{children ?? name}</span>
     </div>
   );
 };
@@ -65,13 +65,6 @@ const changeTypeVariants: Record<
   removed: "secondary",
 };
 
-const changeTypeIcons: Record<ChangeType, React.ReactNode> = {
-  added: <Icon icon={PlusIcon} size="xs" tone="inherit" />,
-  major: <Icon icon={ArrowRightIcon} size="xs" tone="inherit" />,
-  minor: <Icon icon={ArrowRightIcon} size="xs" tone="inherit" />,
-  patch: <Icon icon={ArrowRightIcon} size="xs" tone="inherit" />,
-  removed: <Icon icon={MinusIcon} size="xs" tone="inherit" />,
-};
 
 export type PackageInfoChangeTypeProps = HTMLAttributes<HTMLDivElement>;
 
@@ -87,12 +80,20 @@ export const PackageInfoChangeType = ({
   }
 
   return (
+    // A status pill: the state dot is the pill's optical icon.
     <Badge
-      className={cn("gap-1", className)}
+      className={className}
+      data-state={changeType}
       variant={changeTypeVariants[changeType]}
       {...props}
     >
-      {changeTypeIcons[changeType]}
+      <span
+        aria-hidden
+        className="glyph-xs inline-flex items-center justify-center"
+        data-optical-icon
+      >
+        <span className="size-1.75 rounded-full bg-current" />
+      </span>
       {children ?? changeType.charAt(0).toUpperCase() + changeType.slice(1)}
     </Badge>
   );
@@ -157,8 +158,10 @@ export const PackageInfo = ({
 
   return (
     <PackageInfoContext.Provider value={contextValue}>
+      {/* The card's inset is optical (lg at 14/20): the same space above the
+          name as beside it, whatever type each child sets. */}
       <div
-        className={cn("rounded-2xl bg-muted px-4.5 py-4", className)}
+        className={cn("optical-row optical-lg flex-col rounded-2xl bg-muted type-small", className)}
         {...props}
       >
         {children ?? (
@@ -189,12 +192,16 @@ export const PackageInfoDescription = ({
 
 export type PackageInfoContentProps = HTMLAttributes<HTMLDivElement>;
 
+// Nested 10px inside the 18px card: 8px corners (`rounded-md`).
 export const PackageInfoContent = ({
   className,
   children,
   ...props
 }: PackageInfoContentProps) => (
-  <div className={cn("mt-3 rounded-xl bg-background p-4", className)} {...props}>
+  <div
+    className={cn("optical-row optical-md mt-3 flex-col rounded-md bg-background", className)}
+    {...props}
+  >
     {children}
   </div>
 );
@@ -206,10 +213,16 @@ export const PackageInfoDependencies = ({
   children,
   ...props
 }: PackageInfoDependenciesProps) => (
-  <div className={cn("space-y-2", className)} {...props}>
+  <div className={cn("w-full space-y-2", className)} {...props}>
     {/* Vendored change: upstream's hand-rolled `font-medium`/`tracking-wide`/uppercase is the system's label role. */}
     <span className="type-label text-muted-foreground">Dependencies</span>
-    <div className="space-y-1">{children}</div>
+    <div className="space-y-1">
+      {Children.count(children) === 0 ? (
+        <p className="type-small text-muted-foreground">No dependencies.</p>
+      ) : (
+        children
+      )}
+    </div>
   </div>
 );
 

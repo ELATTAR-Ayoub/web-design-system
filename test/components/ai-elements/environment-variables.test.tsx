@@ -120,4 +120,13 @@ describe("EnvironmentVariables", () => {
     await user.click(screen.getByRole("button"));
     await waitFor(() => expect(onError).toHaveBeenCalled());
   });
+
+  it("says so when there are no variables", () => {
+    render(
+      <EnvironmentVariables>
+        <EnvironmentVariablesContent />
+      </EnvironmentVariables>
+    );
+    expect(screen.getByText("No environment variables set.")).toBeInTheDocument();
+  });
 });

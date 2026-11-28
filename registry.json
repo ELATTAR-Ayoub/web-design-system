@@ -113,7 +113,8 @@
         "@elattar/button",
         "@elattar/source-foundation",
         "@elattar/spinner",
-        "@elattar/tooltip"
+        "@elattar/tooltip",
+        "@elattar/dialog"
       ],
       "files": [
         {
@@ -422,7 +423,9 @@
         "@elattar/button",
         "@elattar/disabled",
         "@elattar/input-group",
-        "@elattar/source-foundation"
+        "@elattar/source-foundation",
+        "@elattar/spinner",
+        "@elattar/dropdown-menu"
       ],
       "files": [
         {
@@ -444,7 +447,9 @@
         "@elattar/dialog",
         "@elattar/disabled",
         "@elattar/input-group",
-        "@elattar/source-foundation"
+        "@elattar/source-foundation",
+        "@elattar/spinner",
+        "@elattar/dropdown-menu"
       ],
       "files": [
         {
@@ -479,7 +484,8 @@
       ],
       "registryDependencies": [
         "@elattar/disabled",
-        "@elattar/source-foundation"
+        "@elattar/source-foundation",
+        "@elattar/dropdown-menu"
       ],
       "files": [
         {
@@ -555,7 +561,8 @@
         "vaul"
       ],
       "registryDependencies": [
-        "@elattar/source-foundation"
+        "@elattar/source-foundation",
+        "@elattar/dialog"
       ],
       "files": [
         {
@@ -673,7 +680,8 @@
         "@elattar/button",
         "@elattar/input",
         "@elattar/source-foundation",
-        "@elattar/textarea"
+        "@elattar/textarea",
+        "@elattar/dropdown-menu"
       ],
       "files": [
         {
@@ -799,7 +807,8 @@
       ],
       "registryDependencies": [
         "@elattar/disabled",
-        "@elattar/source-foundation"
+        "@elattar/source-foundation",
+        "@elattar/dropdown-menu"
       ],
       "files": [
         {
@@ -852,7 +861,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@elattar/source-foundation"
+        "@elattar/source-foundation",
+        "@elattar/input"
       ],
       "files": [
         {
@@ -970,7 +980,8 @@
         "@elattar/kbd",
         "@elattar/popover",
         "@elattar/radio",
-        "@elattar/source-foundation"
+        "@elattar/source-foundation",
+        "@elattar/input"
       ],
       "files": [
         {
@@ -1046,7 +1057,9 @@
       ],
       "registryDependencies": [
         "@elattar/disabled",
-        "@elattar/source-foundation"
+        "@elattar/source-foundation",
+        "@elattar/spinner",
+        "@elattar/dropdown-menu"
       ],
       "files": [
         {
@@ -1084,7 +1097,8 @@
       ],
       "registryDependencies": [
         "@elattar/button",
-        "@elattar/source-foundation"
+        "@elattar/source-foundation",
+        "@elattar/dialog"
       ],
       "files": [
         {
@@ -1256,7 +1270,8 @@
       "title": "Textarea",
       "description": "The `textarea` base component (shadcn/Radix chassis, restyled through Elattar Design System tokens).",
       "registryDependencies": [
-        "@elattar/source-foundation"
+        "@elattar/source-foundation",
+        "@elattar/input"
       ],
       "files": [
         {
@@ -1380,6 +1395,21 @@
       ]
     },
     {
+      "name": "use-copy-to-clipboard",
+      "type": "registry:hook",
+      "title": "Use Copy To Clipboard",
+      "description": "Hook that copies text and reports idle, copied or failed, so every copy button shows the same three states.",
+      "registryDependencies": [
+        "@elattar/source-foundation"
+      ],
+      "files": [
+        {
+          "path": "hooks/use-copy-to-clipboard.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
       "name": "use-latest",
       "type": "registry:hook",
       "title": "Use Latest",
@@ -1467,7 +1497,10 @@
         "@elattar/tabs",
         "@elattar/textarea",
         "@elattar/tooltip",
-        "@elattar/use-reduced-motion"
+        "@elattar/use-reduced-motion",
+        "@elattar/item",
+        "@elattar/skeleton",
+        "@elattar/kbd"
       ],
       "files": [
         {

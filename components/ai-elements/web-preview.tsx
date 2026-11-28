@@ -1,5 +1,6 @@
 "use client";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
@@ -8,6 +9,7 @@ import {
 } from "@/components/ui/collapsible";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Tooltip,
   TooltipContent,
@@ -15,7 +17,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { ChevronDownIcon } from "lucide-react";
+import { CircleAlertIcon, ChevronDownIcon, GlobeIcon, TerminalIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import {
   createContext,
@@ -112,7 +114,7 @@ export type WebPreviewNavigationButtonProps = ComponentProps<typeof Button> & {
   tooltip?: string;
 };
 
-/** Vendored change: the upstream `h-8 w-8 p-0` override is routed onto the real `icon-sm` size (32px). */
+/** Vendored change: the upstream `h-8 w-8 p-0` override is the real `icon-sm` size: an optical 32px square. */
 export const WebPreviewNavigationButton = ({
   onClick,
   disabled,
@@ -124,7 +126,6 @@ export const WebPreviewNavigationButton = ({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button
-          className="hover:text-foreground"
           disabled={disabled}
           onClick={onClick}
           size="icon-sm"
@@ -188,28 +189,92 @@ export const WebPreviewUrl = ({
 
 // Vendored change: Omit the iframe's own `loading` ("eager" | "lazy") before redefining it — upstream intersected the two, so a JSX loading view did not type-check.
 export type WebPreviewBodyProps = Omit<ComponentProps<"iframe">, "loading"> & {
+  /** Your own loading view, rendered as given (you decide when). Without it the body shows a spinner until the page loads. */
   loading?: ReactNode;
+  /** Vendored change: an iframe cannot report a failed load itself, so the caller says so; the body then shows what went wrong and a Reload. */
+  error?: ReactNode;
+  /** Called by the error state's Reload, after the frame is reloaded. */
+  onRetry?: () => void;
 };
+
+// Overlays cover the frame instead of replacing it, so no state moves the layout.
+const bodyOverlay = "absolute inset-0 grid place-items-center bg-background p-6";
 
 export const WebPreviewBody = ({
   className,
   loading,
+  error,
+  onRetry,
+  onLoad,
   src,
   ...props
 }: WebPreviewBodyProps) => {
   const { url } = useWebPreview();
+  const frameSrc = (src ?? url) || undefined;
+  const [loadedSrc, setLoadedSrc] = useState<string | undefined>();
+  const [reloads, setReloads] = useState(0);
+  const waiting = frameSrc !== undefined && loadedSrc !== frameSrc && !error;
+  const state = error ? "error" : frameSrc === undefined ? "empty" : waiting ? "loading" : "ready";
+
+  const handleLoad = useCallback(
+    (event: React.SyntheticEvent<HTMLIFrameElement>) => {
+      setLoadedSrc(frameSrc);
+      onLoad?.(event);
+    },
+    [frameSrc, onLoad]
+  );
+
+  const handleRetry = useCallback(() => {
+    setLoadedSrc(undefined);
+    setReloads((count) => count + 1);
+    onRetry?.();
+  }, [onRetry]);
 
   return (
-    <div className="flex-1 overflow-hidden rounded-xl bg-background">
+    <div
+      aria-busy={waiting || undefined}
+      className="relative flex-1 overflow-hidden rounded-lg bg-background"
+      data-state={state}
+    >
       <iframe
         className={cn("size-full", className)}
+        key={reloads}
+        onLoad={handleLoad}
         // oxlint-disable-next-line eslint-plugin-react(iframe-missing-sandbox)
         sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation"
-        src={(src ?? url) || undefined}
+        src={frameSrc}
         title="Preview"
         {...props}
       />
-      {loading}
+      {loading !== undefined
+        ? loading
+        : waiting && (
+            <div className={bodyOverlay}>
+              <Spinner aria-label="Loading preview" />
+            </div>
+          )}
+      {state === "empty" && (
+        <div className={cn(bodyOverlay, "type-small text-muted-foreground")}>
+          <p className="optical-row optical-md">
+            <Icon icon={GlobeIcon} tone="muted" />
+            Enter a URL above to preview it here.
+          </p>
+        </div>
+      )}
+      {error && (
+        <div className={bodyOverlay}>
+          <Alert className="max-w-sm" variant="destructive">
+            <Icon icon={CircleAlertIcon} />
+            <AlertTitle>The preview did not load</AlertTitle>
+            <AlertDescription>
+              {error === true ? "Check the address, then reload." : error}
+              <Button className="mt-2" onClick={handleRetry} size="sm" variant="outline">
+                Reload
+              </Button>
+            </AlertDescription>
+          </Alert>
+        </div>
+      )}
     </div>
   );
 };
@@ -233,31 +298,21 @@ export const WebPreviewConsole = ({
   return (
     <Collapsible
       className={cn(// Vendored change: the console is an ink surface in both themes.
-        "overflow-hidden rounded-xl bg-ink text-ink-foreground type-code", className)}
+        "overflow-hidden rounded-lg bg-ink text-ink-foreground type-code", className)}
       onOpenChange={setConsoleOpen}
       open={consoleOpen}
       {...props}
     >
-      <CollapsibleTrigger asChild>
-        <Button
-          className="flex min-h-(--size-target-min) w-full items-center justify-between rounded-none px-5 py-3.5 text-left text-ink-foreground hover:bg-ink-surface hover:text-ink-foreground"
-          variant="ghost"
-        >
-          {/* Vendored change: the role sits on a span, because Button's own `text-sm` (utilities layer) beats `type-nav` (components layer) when both are on the button itself. */}
-          <span className="type-nav">Console</span>
-          {/* Vendored change: raw chevron + a numeric duration (untokenised literal) replaced with `<Icon>` on `duration-normal`/ `ease-enter`, matching every other disclosure chevron in the system. */}
-          <Icon
-            icon={ChevronDownIcon}
-            size="md"
-            tone="inherit"
-            className={cn(
-              "text-ink-muted transition-transform duration-normal ease-enter",
-              consoleOpen && "rotate-180"
-            )}
-          />
-        </Button>
+      {/* The shared disclosure row, on ink: same radius as the console it fills, square at the seam when open. */}
+      <CollapsibleTrigger className="group/disclosure optical optical-md flex w-full items-center rounded-lg text-start text-ink-foreground transition-colors duration-fast ease-enter outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40 data-[state=open]:rounded-b-none">
+        <Icon className="text-ink-muted" icon={TerminalIcon} />
+        <span className="min-w-0 flex-1 truncate type-nav">Console</span>
+        <Icon
+          className="text-ink-muted transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
+          icon={ChevronDownIcon}
+        />
       </CollapsibleTrigger>
-      <CollapsibleContent className="px-5 pb-5 outline-none">
+      <CollapsibleContent className="optical-inline optical-md pb-3 outline-none">
         <div className="max-h-48 space-y-1 overflow-y-auto">
           {logs.length === 0 ? (
             <p className="text-ink-muted">No console output</p>

@@ -58,7 +58,7 @@ export function TaskExamples() {
             <Button
               variant="ghost"
               size="sm"
-              className="h-auto w-full justify-start px-0"
+              className="w-full justify-start"
               type="button"
             >
               Checked the ledger · 2 of 3 steps

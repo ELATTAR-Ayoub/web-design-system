@@ -19,6 +19,7 @@ import { bundledLanguages, type BundledLanguage } from "shiki";
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { cn } from "@/lib/utils";
 import { IconSwap } from "@/components/ui/icon-swap";
 
 import {
@@ -233,32 +234,28 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
 
     case "stack-trace":
       return (
-        <div className={className}>
-          <div className="flex flex-col gap-2">
-            <StackTrace defaultOpen trace={output.trace}>
-              <StackTraceHeader>
-                <StackTraceError>
-                  <StackTraceErrorType />
-                  <StackTraceErrorMessage />
-                </StackTraceError>
-                <StackTraceActions>
-                  <StackTraceCopyButton onCopy={() => toast.success("Stack trace copied")} onError={copyFailed} />
-                  <StackTraceExpandButton />
-                </StackTraceActions>
-              </StackTraceHeader>
-              <StackTraceContent>
-                <StackTraceFrames />
-              </StackTraceContent>
-            </StackTrace>
-            {onRetry ? (
-              <div>
-                <Button onClick={onRetry} variant="outline">
-                  <Icon icon={RotateCcwIcon} size="md" tone="inherit" />
-                  Retry
-                </Button>
-              </div>
-            ) : null}
-          </div>
+        <div className={cn("flex flex-col gap-2", className)}>
+          <StackTrace defaultOpen trace={output.trace}>
+            <StackTraceHeader>
+              <StackTraceError>
+                <StackTraceErrorType />
+                <StackTraceErrorMessage />
+              </StackTraceError>
+              <StackTraceActions>
+                <StackTraceCopyButton onCopy={() => toast.success("Stack trace copied")} onError={copyFailed} />
+                <StackTraceExpandButton />
+              </StackTraceActions>
+            </StackTraceHeader>
+            <StackTraceContent>
+              <StackTraceFrames />
+            </StackTraceContent>
+          </StackTrace>
+          {onRetry ? (
+            <Button className="self-start" onClick={onRetry} variant="outline">
+              <Icon icon={RotateCcwIcon} size="md" tone="inherit" />
+              Retry
+            </Button>
+          ) : null}
         </div>
       );
 
@@ -520,7 +517,7 @@ function FileTreeNode({ node }: { node: FileNode }) {
         <Icon icon={FileIcon} size="sm" tone="muted" />
       </FileTreeIcon>
       <FileTreeName>{node.name}</FileTreeName>
-      <span className="ml-auto flex items-center gap-1 type-small text-muted-foreground">
+      <span className="optical optical-xs ms-auto inline-flex items-center type-small text-muted-foreground">
         <Icon icon={glyph} size="xs" tone={tone} />
         {label}
       </span>
@@ -545,22 +542,20 @@ export function ProducedFiles({ attachments, className }: { attachments: AgentAt
     else files.push(a);
   }
   return (
-    <div className={className}>
-      <div className="flex flex-col gap-4">
-        {images.map((image) => (
-          <Image alt={image.alt} key={image.id} {...image.props} />
-        ))}
-        {files.length ? (
-          <Attachments variant="list">
-            {files.map((file) => (
-              <Attachment data={toData(file)} key={file.id}>
-                <AttachmentPreview />
-                <AttachmentInfo showMediaType />
-              </Attachment>
-            ))}
-          </Attachments>
-        ) : null}
-      </div>
+    <div className={cn("flex flex-col gap-4", className)}>
+      {images.map((image) => (
+        <Image alt={image.alt} key={image.id} {...image.props} />
+      ))}
+      {files.length ? (
+        <Attachments variant="list">
+          {files.map((file) => (
+            <Attachment data={toData(file)} key={file.id}>
+              <AttachmentPreview />
+              <AttachmentInfo showMediaType />
+            </Attachment>
+          ))}
+        </Attachments>
+      ) : null}
     </div>
   );
 }
@@ -579,15 +574,27 @@ export function useCopy(text: string) {
   return { copied, copy };
 }
 
+/** The box an optical control sizes and insets: IconSwap is a wrapper, not an
+ *  svg, so it needs `data-optical-icon` to land on the control's icon math. */
+function GlyphSlot({ children }: { children: React.ReactNode }) {
+  return (
+    <span data-optical-icon="" className="glyph-sm inline-grid shrink-0 place-items-center">
+      {children}
+    </span>
+  );
+}
+
 export function CopyGlyph({ copied }: { copied: boolean }) {
   return (
-    <IconSwap
-      active={copied ? "check" : "copy"}
-      icons={{
-        copy: <Icon icon={CopyIcon} size="sm" tone="inherit" aria-hidden />,
-        check: <Icon icon={CheckIcon} size="sm" tone="success" aria-hidden />,
-      }}
-    />
+    <GlyphSlot>
+      <IconSwap
+        active={copied ? "check" : "copy"}
+        icons={{
+          copy: <Icon icon={CopyIcon} size="sm" tone="inherit" aria-hidden />,
+          check: <Icon icon={CheckIcon} size="sm" tone="success" aria-hidden />,
+        }}
+      />
+    </GlyphSlot>
   );
 }
 
@@ -632,12 +639,14 @@ export function useReadAloud(text: string, speak?: (text: string) => Promise<str
 
 export function ReadAloudGlyph({ active }: { active: boolean }) {
   return (
-    <IconSwap
-      active={active ? "stop" : "play"}
-      icons={{
-        play: <Icon icon={Volume2Icon} size="sm" tone="inherit" aria-hidden />,
-        stop: <Icon icon={SquareIcon} size="sm" tone="inherit" aria-hidden />,
-      }}
-    />
+    <GlyphSlot>
+      <IconSwap
+        active={active ? "stop" : "play"}
+        icons={{
+          play: <Icon icon={Volume2Icon} size="sm" tone="inherit" aria-hidden />,
+          stop: <Icon icon={SquareIcon} size="sm" tone="inherit" aria-hidden />,
+        }}
+      />
+    </GlyphSlot>
   );
 }

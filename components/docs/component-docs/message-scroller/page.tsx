@@ -8,7 +8,14 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller";
-import { Code, Meta, Note, Panel } from "@/components/ds/kit";
+import { XCircle } from "lucide-react";
+
+import { Alert, AlertAction, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import { Icon } from "@/components/ui/icon";
+import { Spinner } from "@/components/ui/spinner";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
@@ -351,9 +358,92 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
                   k: "hidden",
                   v: "data-active=\"false\" — scaled to 95%, faded to 0 opacity and translated off its own edge with a slow ease-in, once that direction has no travel left. Not display:none, so it never abruptly disappears under focus.",
                 },
-                { k: "loading / disabled / success / empty", v: "N/A — the button has no async action of its own; scrolling is synchronous." },
+                { k: "loading / disabled / success / empty (button)", v: "N/A — the button has no async action of its own; scrolling is synchronous." },
+                { k: "empty / loading / failed (thread)", v: "Drawn by the caller inside MessageScrollerContent, at the start edge where older turns would arrive — so the live edge, and the reader's place, never move. Shown below." },
               ]}
             />
+          ),
+        },
+        {
+          label: "The thread around it",
+          body: (
+            <StateGrid cols={3}>
+              <StateCell label="empty" note="Nothing to scroll yet">
+                <div className="h-48 w-full">
+                  <MessageScrollerProvider>
+                    <MessageScroller>
+                      <MessageScrollerViewport>
+                        <MessageScrollerContent className="p-4">
+                          <Empty>
+                            <EmptyHeader>
+                              <EmptyTitle>No messages yet</EmptyTitle>
+                              <EmptyDescription>
+                                Ask about a set, a pack or your Stash to start.
+                              </EmptyDescription>
+                            </EmptyHeader>
+                          </Empty>
+                        </MessageScrollerContent>
+                      </MessageScrollerViewport>
+                    </MessageScroller>
+                  </MessageScrollerProvider>
+                </div>
+              </StateCell>
+              <StateCell label="loading earlier" note="Older turns in flight · aria-busy">
+                <div className="h-48 w-full">
+                  <MessageScrollerProvider>
+                    <MessageScroller>
+                      <MessageScrollerViewport>
+                        <MessageScrollerContent className="p-4">
+                          <div role="status" aria-busy="true" className="flex items-center justify-center gap-2 type-small text-muted-foreground">
+                            <Spinner aria-hidden />
+                            Loading earlier messages…
+                          </div>
+                          <MessageScrollerItem messageId="st-last">
+                            <Message align="end">
+                              <MessageContent>
+                                <Bubble align="end">
+                                  <BubbleContent>Watch Nightfall for me.</BubbleContent>
+                                </Bubble>
+                              </MessageContent>
+                            </Message>
+                          </MessageScrollerItem>
+                        </MessageScrollerContent>
+                      </MessageScrollerViewport>
+                    </MessageScroller>
+                  </MessageScrollerProvider>
+                </div>
+              </StateCell>
+              <StateCell label="failed to load" note="What happened, and a retry">
+                <div className="h-48 w-full">
+                  <MessageScrollerProvider>
+                    <MessageScroller>
+                      <MessageScrollerViewport>
+                        <MessageScrollerContent className="p-4">
+                          <Alert variant="destructive">
+                            <Icon icon={XCircle} size="md" tone="inherit" />
+                            <AlertTitle>Earlier messages didn&rsquo;t load</AlertTitle>
+                            <AlertAction>
+                              <Button variant="secondary" size="sm">
+                                Retry
+                              </Button>
+                            </AlertAction>
+                          </Alert>
+                          <MessageScrollerItem messageId="st-last">
+                            <Message align="end">
+                              <MessageContent>
+                                <Bubble align="end">
+                                  <BubbleContent>Watch Nightfall for me.</BubbleContent>
+                                </Bubble>
+                              </MessageContent>
+                            </Message>
+                          </MessageScrollerItem>
+                        </MessageScrollerContent>
+                      </MessageScrollerViewport>
+                    </MessageScroller>
+                  </MessageScrollerProvider>
+                </div>
+              </StateCell>
+            </StateGrid>
           ),
         },
       ],

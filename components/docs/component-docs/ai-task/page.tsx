@@ -95,7 +95,7 @@ export const spec: ComponentDocSpec = {
       render: <TaskExamples />,
       source: `<Task>
   <TaskTrigger title="Checked the ledger">
-    <Button variant="ghost" size="sm" className="h-auto w-full justify-start px-0">
+    <Button variant="ghost" size="sm" className="w-full justify-start">
       Checked the ledger · 2 of 3 steps
     </Button>
   </TaskTrigger>

@@ -18,6 +18,7 @@ import {
   ConversationScrollButton,
 } from "@/components/ai-elements/conversation";
 import type { OpenInTarget } from "@/components/ai-elements/open-in-chat";
+import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Suggestion, Suggestions } from "@/components/ai-elements/suggestion";
 
 import type { Checkpoint as CheckpointData } from "@/components/agent/core/run";
@@ -62,6 +63,7 @@ export function WorkspaceThread({
 }: WorkspaceThreadProps) {
   const pairs = React.useMemo(() => groupReplies(transport.turns, busy), [transport.turns, busy]);
   const run = transport.runState?.run ?? null;
+  const offline = (transport.runState?.connection ?? "connected") !== "connected";
   const owner = run ? runOwner(pairs, run.startedAt) : null;
 
   const chatPoints = React.useMemo(() => checkpointsByTurn(transport.restorePoints ?? []), [transport.restorePoints]);
@@ -104,8 +106,16 @@ export function WorkspaceThread({
     <TooltipProvider>
       <Conversation aria-label="Conversation" className={cn("min-h-0", className)}>
         <ConversationContent className="mx-auto w-full max-w-3xl gap-10 p-4">
-          {pairs.length === 0 ? (
-            <ConversationEmptyState>
+          {pairs.length === 0 && offline ? (
+            // Empty and offline is its own state: no starters to click into a dead line.
+            <ConversationEmptyState data-state="offline">
+              <h2 className="type-h4">Can&rsquo;t reach the assistant</h2>
+              <p role="status" className="type-small text-muted-foreground">
+                <Shimmer as="span">Reconnecting…</Shimmer>
+              </p>
+            </ConversationEmptyState>
+          ) : pairs.length === 0 ? (
+            <ConversationEmptyState data-state="empty">
               <h2 className="type-h4">How can I help you today?</h2>
               {starters?.length ? (
                 <Suggestions className="w-full flex-wrap justify-center">

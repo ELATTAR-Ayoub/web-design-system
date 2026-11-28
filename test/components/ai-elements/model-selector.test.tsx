@@ -131,4 +131,33 @@ describe("ModelSelector", () => {
     render(<ModelSelectorLogo provider="anthropic" src="/logos/anthropic.svg" />);
     expect(document.querySelector("img")?.getAttribute("src")).toBe("/logos/anthropic.svg");
   });
+
+  it("the logo is the row's optical icon", () => {
+    render(<ModelSelectorLogo provider="openai" />);
+    expect(document.querySelector("[data-slot=model-selector-logo]")).toHaveAttribute("data-optical-icon");
+  });
+
+  it("shows skeleton rows while loading and an error with a retry", async () => {
+    const user = setup();
+    const onRetry = vi.fn();
+    const { rerender } = render(
+      <ModelSelector open>
+        <ModelSelectorContent>
+          <ModelSelectorList loading />
+        </ModelSelectorContent>
+      </ModelSelector>,
+    );
+    expect(await screen.findByText("Loading models")).toBeInTheDocument();
+    expect(document.querySelectorAll("[data-slot=model-selector-loading] [data-slot=skeleton]").length).toBeGreaterThan(0);
+    rerender(
+      <ModelSelector open>
+        <ModelSelectorContent>
+          <ModelSelectorList error="Couldn't load models." onRetry={onRetry} />
+        </ModelSelectorContent>
+      </ModelSelector>,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Couldn't load models.");
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
 });

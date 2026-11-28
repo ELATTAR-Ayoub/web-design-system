@@ -1,6 +1,20 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Panel } from "@/components/ds/kit";
+import { CircleAlert, RotateCw } from "lucide-react";
+
+import { Code, Meta, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Icon } from "@/components/ui/icon";
+import {
+  Menubar,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarLabel,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarTrigger,
+} from "@/components/ui/menubar";
+import { Spinner } from "@/components/ui/spinner";
 
 import { MenubarShowcase } from "./menubar-showcase";
 import { meta } from "./meta";
@@ -95,6 +109,91 @@ export function AdminMenubar() {
     </Menubar>
   );
 }`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "The triggers in the bar never wait — they are the app's own commands. A menu whose list comes from the server (the publish queue here) shows loading, empty or error inside its panel, each at a normal row's height. Open each Queue.",
+      label: "Publish queue: loading · empty · error",
+      render: (
+        <StateGrid cols={3}>
+          <StateCell label="loading" note="aria-busy on the group that waits">
+            <Menubar>
+              <MenubarMenu>
+                <MenubarTrigger>Queue</MenubarTrigger>
+                <MenubarContent>
+                  <MenubarLabel>Publish queue</MenubarLabel>
+                  <MenubarGroup aria-busy="true">
+                    <MenubarItem disabled>
+                      <Spinner aria-hidden />
+                      Loading the queue…
+                    </MenubarItem>
+                  </MenubarGroup>
+                </MenubarContent>
+              </MenubarMenu>
+            </Menubar>
+          </StateCell>
+          <StateCell label="empty" note="Say so, then offer the way to fill it">
+            <Menubar>
+              <MenubarMenu>
+                <MenubarTrigger>Queue</MenubarTrigger>
+                <MenubarContent>
+                  <MenubarLabel>Publish queue</MenubarLabel>
+                  <MenubarItem disabled>Nothing waiting to publish</MenubarItem>
+                  <MenubarSeparator />
+                  <MenubarItem>New pack</MenubarItem>
+                </MenubarContent>
+              </MenubarMenu>
+            </Menubar>
+          </StateCell>
+          <StateCell label="error" note="What failed, then the retry">
+            <Menubar>
+              <MenubarMenu>
+                <MenubarTrigger>Queue</MenubarTrigger>
+                <MenubarContent>
+                  <MenubarLabel>Publish queue</MenubarLabel>
+                  <MenubarItem disabled>
+                    <Icon icon={CircleAlert} size="sm" tone="error" />
+                    Couldn&rsquo;t load the queue.
+                  </MenubarItem>
+                  <MenubarItem>
+                    <Icon icon={RotateCw} size="sm" tone="subtle" />
+                    Try again
+                  </MenubarItem>
+                </MenubarContent>
+              </MenubarMenu>
+            </Menubar>
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `<MenubarContent>
+  <MenubarLabel>Publish queue</MenubarLabel>
+
+  {/* loading */}
+  <MenubarGroup aria-busy="true">
+    <MenubarItem disabled>
+      <Spinner aria-hidden />
+      Loading the queue…
+    </MenubarItem>
+  </MenubarGroup>
+
+  {/* empty */}
+  <MenubarItem disabled>Nothing waiting to publish</MenubarItem>
+  <MenubarSeparator />
+  <MenubarItem>New pack</MenubarItem>
+
+  {/* error */}
+  <MenubarItem disabled>
+    <Icon icon={CircleAlert} size="sm" tone="error" />
+    Couldn't load the queue.
+  </MenubarItem>
+  <MenubarItem onSelect={retry}>
+    <Icon icon={RotateCw} size="sm" tone="subtle" />
+    Try again
+  </MenubarItem>
+</MenubarContent>`,
     },
     {
       kind: "disclosure",

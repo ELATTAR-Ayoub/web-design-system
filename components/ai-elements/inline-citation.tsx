@@ -23,6 +23,7 @@ import {
   useContext,
   useEffect,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 export type InlineCitationProps = ComponentProps<"span">;
@@ -32,7 +33,7 @@ export const InlineCitation = ({
   ...props
 }: InlineCitationProps) => (
   <span
-    className={cn("group inline items-center gap-1", className)}
+    className={cn("group inline", className)}
     {...props}
   />
 );
@@ -59,7 +60,6 @@ export type InlineCitationCardTriggerProps = ComponentProps<typeof Badge> & {
   sources: string[];
 };
 
-// Vendored change: dropped `rounded-full` — Badge already ships `rounded-full`.
 /** Vendored change: upstream called `new URL()` bare, so one malformed source threw and took the whole reply down; a URL that does not parse shows as itself. */
 const hostOf = (url: string) => {
   try {
@@ -76,7 +76,13 @@ export const InlineCitationCardTrigger = ({
 }: InlineCitationCardTriggerProps) => (
   <HoverCardTrigger asChild>
     {/* Vendored change: focusable by default — a hover card the keyboard cannot reach hides its sources from keyboard users. */}
-    <Badge className={cn("ml-1", className)} tabIndex={0} variant="secondary" {...props}>
+    <Badge
+      // The pill is the Badge's own; only the states a trigger needs are added: hover, and held while its card is open.
+      className={cn("ms-1 cursor-default hover:bg-accent hover:text-foreground data-[state=open]:bg-accent data-[state=open]:text-foreground", className)}
+      tabIndex={0}
+      variant="secondary"
+      {...props}
+    >
       {sources[0] ? (
         <>
           {hostOf(sources[0])}{" "}
@@ -103,6 +109,30 @@ const CarouselApiContext = createContext<CarouselApi | undefined>(undefined);
 const useCarouselApi = () => {
   const context = useContext(CarouselApiContext);
   return context;
+};
+
+const noSubscribe = () => () => {};
+
+/** Vendored change: Prev/Next disable at the ends of the carousel instead of silently doing nothing. Read from the carousel API without an effect. */
+const useCanScroll = (direction: "prev" | "next") => {
+  const api = useCarouselApi();
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      if (!api) {
+        return noSubscribe();
+      }
+      api.on("select", onChange).on("reInit", onChange);
+      return () => {
+        api.off("select", onChange).off("reInit", onChange);
+      };
+    },
+    [api]
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => (api ? (direction === "prev" ? api.canScrollPrev() : api.canScrollNext()) : true),
+    () => true
+  );
 };
 
 export type InlineCitationCarouselProps = ComponentProps<typeof Carousel>;
@@ -149,7 +179,8 @@ export const InlineCitationCarouselHeader = ({
 }: InlineCitationCarouselHeaderProps) => (
   <div
     className={cn(
-      "flex items-center justify-between gap-2 rounded-lg bg-muted p-1.5",
+      // Concentric with the 8px icon buttons inside: 14 (xl) − 6 (p-1.5) = 8.
+      "flex items-center justify-between gap-1 rounded-xl bg-muted p-1.5",
       className
     )}
     {...props}
@@ -193,7 +224,7 @@ export const InlineCitationCarouselIndex = ({
   return (
     <div
       className={cn(
-        "flex flex-1 items-center justify-end px-3 py-1 type-number-sm text-muted-foreground",
+        "optical-inline optical-md flex flex-1 items-center justify-end type-number-sm text-muted-foreground",
         className
       )}
       {...props}
@@ -211,6 +242,8 @@ export const InlineCitationCarouselPrev = ({
 }: InlineCitationCarouselPrevProps) => {
   const api = useCarouselApi();
 
+  const canPrev = useCanScroll("prev");
+
   const handleClick = useCallback(() => {
     if (api) {
       api.scrollPrev();
@@ -222,6 +255,7 @@ export const InlineCitationCarouselPrev = ({
     <Button
       aria-label="Previous"
       className={cn("shrink-0", className)}
+      disabled={!canPrev}
       onClick={handleClick}
       size="icon-sm"
       type="button"
@@ -241,6 +275,8 @@ export const InlineCitationCarouselNext = ({
 }: InlineCitationCarouselNextProps) => {
   const api = useCarouselApi();
 
+  const canNext = useCanScroll("next");
+
   const handleClick = useCallback(() => {
     if (api) {
       api.scrollNext();
@@ -252,6 +288,7 @@ export const InlineCitationCarouselNext = ({
     <Button
       aria-label="Next"
       className={cn("shrink-0", className)}
+      disabled={!canNext}
       onClick={handleClick}
       size="icon-sm"
       type="button"

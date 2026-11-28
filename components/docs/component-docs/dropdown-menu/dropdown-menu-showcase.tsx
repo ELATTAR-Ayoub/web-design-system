@@ -34,11 +34,11 @@ export function DropdownMenuShowcase() {
       <p className="type-small text-muted-foreground">Signed in</p>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="gap-2.5 px-2">
-            <Avatar className="size-7">
+          <Button variant="ghost" className="glyph-xl">
+            <Avatar size="sm" data-optical-icon>
               <AvatarFallback className="type-number-sm">VW</AvatarFallback>
             </Avatar>
-            <span className="type-small text-foreground">voidwing</span>
+            <span className="text-foreground">voidwing</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-64">

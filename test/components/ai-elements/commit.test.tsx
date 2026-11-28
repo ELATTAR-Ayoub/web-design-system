@@ -179,4 +179,22 @@ describe("Commit", () => {
     await user.click(container.querySelector("button") as HTMLElement);
     await waitFor(() => expect(onError).toHaveBeenCalled());
   });
+
+  it("shows a failed copy on the button with a next step, and the header is an optical disclosure row", async () => {
+    const user = setup();
+    Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true });
+    const { container } = render(commitCard(undefined, false));
+    const copy = container.querySelector("button") as HTMLElement;
+    await user.click(copy);
+    await waitFor(() => expect(copy).toHaveAttribute("data-state", "error"));
+    expect(copy).toHaveAccessibleName("Copy failed. Try again");
+    const header = container.querySelector("[role=button]") as HTMLElement;
+    expect(header).toHaveClass("optical", "optical-lg");
+    expect(header.className).not.toMatch(/\b(px|py|gap|min-h)-/);
+  });
+
+  it("says so when a commit has no file changes", () => {
+    render(<CommitFiles />);
+    expect(screen.getByText("No file changes in this commit.")).toBeInTheDocument();
+  });
 });

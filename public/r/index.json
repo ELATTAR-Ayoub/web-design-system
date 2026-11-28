@@ -565,6 +565,14 @@
       "addCommand": "npx shadcn@latest add http://127.0.0.1:3200/r/use-mobile.json"
     },
     {
+      "name": "use-copy-to-clipboard",
+      "type": "registry:hook",
+      "title": "Use Copy To Clipboard",
+      "description": "Hook that copies text and reports idle, copied or failed, so every copy button shows the same three states.",
+      "endpoint": "use-copy-to-clipboard.json",
+      "addCommand": "npx shadcn@latest add http://127.0.0.1:3200/r/use-copy-to-clipboard.json"
+    },
+    {
       "name": "use-latest",
       "type": "registry:hook",
       "title": "Use Latest",

@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "@/lib/utils";
 
 export function IconSwap({
@@ -15,9 +13,12 @@ export function IconSwap({
   const activeIdx = Math.max(0, keys.indexOf(active));
 
   return (
+    // An optical icon: inside any `optical` box it takes the glyph slot and
+    // inset, sized from the box's `--icon-size`, so no wrapper is needed.
     <span
+      data-optical-icon
       className={cn(
-        "relative inline-grid place-items-center overflow-hidden",
+        "relative inline-grid size-(--icon-size) shrink-0 place-items-center overflow-hidden",
         className,
       )}
     >

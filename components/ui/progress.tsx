@@ -39,7 +39,8 @@ function Progress({
       data-tone={tone}
       value={value}
       className={cn(
-        "relative flex h-2.5 w-full items-center overflow-hidden rounded-full bg-muted",
+        // Mirrored in RTL so the fill grows from the inline start.
+        "relative flex h-2.5 w-full items-center overflow-hidden rounded-full bg-muted rtl:-scale-x-100",
         className
       )}
       {...props}

@@ -4,13 +4,8 @@ import { useSyncExternalStore } from "react";
 import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 
-import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import {
-  ActiveIndicator,
-  useActiveIndicator,
-} from "@/components/ui/active-indicator";
-import { cn } from "@/lib/utils";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 const OPTIONS = [
   { value: "light", label: "Light", glyph: SunIcon },
@@ -22,51 +17,31 @@ const NEVER_CHANGES = () => () => {};
 const ON_CLIENT = () => true;
 const ON_SERVER = () => false;
 
+// The system's segmented control (a single-choice ToggleGroup: a radiogroup
+// with roving focus and arrow keys). Each segment holds nothing but a glyph,
+// so the optical box comes out square and the travelling thumb is that
+// square; the track is concentric with it.
 export function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
+  // The stored theme is only known on the client: nothing is checked until then.
   const mounted = useSyncExternalStore(NEVER_CHANGES, ON_CLIENT, ON_SERVER);
-  const { containerRef, indicatorRef, arrivalRef } = useActiveIndicator();
 
   return (
-    <div
-      ref={containerRef}
-      role="radiogroup"
+    <ToggleGroup
+      type="single"
       aria-label="Colour theme"
-      className={cn(
-        "relative inline-flex items-center gap-0.5 rounded-full bg-muted p-0.75",
-        className,
-      )}
+      aria-busy={!mounted || undefined}
+      value={mounted ? (theme ?? "") : ""}
+      // A single ToggleGroup can be emptied by clicking the checked segment;
+      // a theme cannot be "none", so that click keeps the current one.
+      onValueChange={(value) => value && setTheme(value)}
+      className={className}
     >
-      <ActiveIndicator
-        indicatorRef={indicatorRef}
-        arrivalRef={arrivalRef}
-        className="block size-full rounded-full bg-background shadow-sm"
-      />
-      {OPTIONS.map(({ value, label, glyph }) => {
-        const active = mounted && theme === value;
-        return (
-          <Button
-            key={value}
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            role="radio"
-            data-state={active ? "on" : "off"}
-            aria-checked={active}
-            aria-label={label}
-            title={label}
-            onClick={() => setTheme(value)}
-            className={cn(
-              "relative z-10 size-7 bg-transparent transition-colors duration-fast ease-enter hover:bg-transparent active:bg-transparent",
-              active
-                ? "text-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            <Icon icon={glyph} size="sm" tone="inherit" />
-          </Button>
-        );
-      })}
-    </div>
+      {OPTIONS.map(({ value, label, glyph }) => (
+        <ToggleGroupItem key={value} value={value} aria-label={label} title={label}>
+          <Icon icon={glyph} size="sm" tone="inherit" />
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
   );
 }

@@ -6,7 +6,8 @@ import { Icon } from "@/components/ui/icon";
 import { IconSwap } from "@/components/ui/icon-swap";
 import { cn } from "@/lib/utils";
 import { TerminalText } from "@/lib/terminal-text";
-import { CheckIcon, CopyIcon, TerminalIcon, Trash2Icon } from "lucide-react";
+import { Spinner } from "@/components/ui/spinner";
+import { CheckIcon, CopyIcon, TerminalIcon, Trash2Icon, XIcon } from "lucide-react";
 import type { ComponentProps, HTMLAttributes } from "react";
 import {
   createContext,
@@ -39,7 +40,9 @@ export const TerminalHeader = ({
   ...props
 }: TerminalHeaderProps) => (
   <div
-    className={cn("flex items-center justify-between gap-3 px-5 pt-3", className)}
+    // A header band on one optical size: the title clears the edge by what it
+    // clears the top, and the icon buttons sit as far from the top as the side.
+    className={cn("optical optical-sm flex items-center justify-between type-xsmall", className)}
     {...props}
   >
     {children}
@@ -54,10 +57,10 @@ export const TerminalTitle = ({
   ...props
 }: TerminalTitleProps) => (
   <div
-    className={cn("type-xsmall flex items-center gap-2 text-ink-muted", className)}
+    className={cn("flex min-w-0 items-center gap-(--pad) text-ink-muted", className)}
     {...props}
   >
-    <Icon icon={TerminalIcon} size="sm" tone="inherit" />
+    <Icon icon={TerminalIcon} size="sm" />
     {children ?? "Terminal"}
   </div>
 );
@@ -75,12 +78,20 @@ export const TerminalStatus = ({
     return null;
   }
 
+  // Vendored change: with no children the status still says something — a
+  // spinner and "Running" — so a streaming terminal always shows it is busy.
   return (
     <div
-      className={cn("type-xsmall flex items-center gap-2 text-ink-muted", className)}
+      className={cn("flex items-center gap-(--pad) text-ink-muted", className)}
+      role="status"
       {...props}
     >
-      {children}
+      {children ?? (
+        <>
+          <Spinner aria-hidden />
+          Running
+        </>
+      )}
     </div>
   );
 };
@@ -97,6 +108,17 @@ export const TerminalActions = ({
   </div>
 );
 
+const COPY_LABELS = {
+  idle: "Copy output",
+  copied: "Copied",
+  failed: "Copy failed, try again",
+} as const;
+
+// A quiet icon button on an ink surface: muted at rest, the raised ink fill
+// and the ink foreground on hover.
+const INK_ICON_BUTTON =
+  "text-ink-muted hover:bg-ink-raised hover:text-ink-foreground aria-expanded:bg-ink-raised aria-expanded:text-ink-foreground";
+
 export type TerminalCopyButtonProps = ComponentProps<typeof Button> & {
   onCopy?: () => void;
   onError?: (error: Error) => void;
@@ -112,25 +134,37 @@ export const TerminalCopyButton = ({
   "aria-label": ariaLabel,
   ...props
 }: TerminalCopyButtonProps) => {
-  const [isCopied, setIsCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timeoutRef = useRef<number>(0);
   const { output } = useContext(TerminalContext);
 
+  // Vendored change: a failed copy shows on the button (a cross, "Copy failed,
+  // try again") instead of only reaching an optional `onError`.
+  const settle = useCallback(
+    (next: "copied" | "failed") => {
+      setStatus(next);
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = window.setTimeout(() => setStatus("idle"), timeout);
+    },
+    [timeout]
+  );
+
   const copyToClipboard = useCallback(async () => {
     if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
+      settle("failed");
       onError?.(new Error("Clipboard API not available"));
       return;
     }
 
     try {
       await navigator.clipboard.writeText(output);
-      setIsCopied(true);
+      settle("copied");
       onCopy?.();
-      timeoutRef.current = window.setTimeout(() => setIsCopied(false), timeout);
     } catch (error) {
+      settle("failed");
       onError?.(error as Error);
     }
-  }, [output, onCopy, onError, timeout]);
+  }, [output, onCopy, onError, settle]);
 
   useEffect(
     () => () => {
@@ -141,21 +175,26 @@ export const TerminalCopyButton = ({
 
   return (
     <Button
-      aria-label={ariaLabel ?? (isCopied ? "Copied" : "Copy output")}
-      className={cn("shrink-0 text-ink-muted hover:bg-ink-raised hover:text-ink-foreground", className)}
+      aria-label={ariaLabel ?? COPY_LABELS[status]}
+      className={cn(INK_ICON_BUTTON, className)}
+      data-status={status}
       onClick={copyToClipboard}
       size="icon-sm"
       variant="ghost"
       {...props}
     >
       {children ?? (
-        <IconSwap
-          active={isCopied ? "check" : "copy"}
-          icons={{
-            copy: <Icon icon={CopyIcon} size="sm" tone="inherit" />,
-            check: <Icon className="text-ink-success" icon={CheckIcon} size="sm" tone="inherit" />,
-          }}
-        />
+        // `data-optical-icon` gives the swap the icon box, so the button stays square.
+        <span className="glyph-sm" data-optical-icon>
+          <IconSwap
+            active={status}
+            icons={{
+              idle: <Icon icon={CopyIcon} size="sm" />,
+              copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
+              failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
+            }}
+          />
+        </span>
       )}
     </Button>
   );
@@ -185,12 +224,12 @@ export const TerminalClearButton = ({
     >
       <Button
         aria-label={ariaLabel ?? "Clear terminal"}
-        className={cn("shrink-0 text-ink-muted hover:bg-ink-raised hover:text-ink-foreground", className)}
+        className={cn(INK_ICON_BUTTON, className)}
         size="icon-sm"
         variant="ghost"
         {...props}
       >
-        {children ?? <Icon icon={Trash2Icon} size="sm" tone="inherit" />}
+        {children ?? <Icon icon={Trash2Icon} size="sm" />}
       </Button>
     </AlertDialogConfirm>
   );
@@ -214,11 +253,15 @@ export const TerminalContent = ({
 
   return (
     <div
+      aria-busy={isStreaming || undefined}
       className={cn("terminal-colors max-h-96 overflow-auto p-5", className)}
       ref={containerRef}
       {...props}
     >
-      {children ?? (
+      {children ??
+        (!output && !isStreaming ? (
+          <p className="type-code text-ink-faint">No output yet</p>
+        ) : (
         <pre className="type-code whitespace-pre-wrap break-words">
           {/* Vendored change: output renders through our own TerminalText (lib/terminal-text.tsx) as term-* classes, not an ANSI package with inline colours. */}
           <TerminalText>{output}</TerminalText>
@@ -226,7 +269,7 @@ export const TerminalContent = ({
             <span className="anim-caret ml-0.5 inline-block h-4 w-2 bg-ink-foreground" />
           )}
         </pre>
-      )}
+        ))}
     </div>
   );
 };
@@ -266,7 +309,7 @@ export const Terminal = ({
           <>
             <TerminalHeader>
               <TerminalTitle />
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-(--pad)">
                 <TerminalStatus />
                 <TerminalActions>
                   <TerminalCopyButton />

@@ -1,8 +1,9 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
+import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Meta, Note, Panel } from "@/components/ds/kit";
+import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { ToggleGroupSortSpecimen } from "./toggle-group-sort-specimen";
 import { meta } from "./meta";
@@ -234,8 +235,41 @@ export function SortGroup() {
       id: "states",
       title: "States",
       description:
-        "Per-item rest, hover, focus, pressed and disabled match Toggle's own States section exactly — the group's own addition is the travelling indicator.",
+        "Per-item rest, hover, focus, pressed and disabled match Toggle's own States section exactly — the group's own additions are the travelling indicator, and a loading state for a group whose choice triggers a fetch: the chosen segment shows a spinner in its icon slot, the others wait, and the group carries aria-busy.",
       blocks: [
+        {
+          body: (
+            <StateGrid cols={4}>
+              <StateCell label="selected" note="The thumb sits under the pressed item">
+                <ToggleGroup type="single" variant="outline" defaultValue="newest" aria-label="Selected">
+                  <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
+                  <ToggleGroupItem value="price">Price</ToggleGroupItem>
+                </ToggleGroup>
+              </StateCell>
+              <StateCell label="disabled item" note="One option unavailable">
+                <ToggleGroup type="single" variant="outline" defaultValue="newest" aria-label="Disabled item">
+                  <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
+                  <ToggleGroupItem value="price" disabled>Price</ToggleGroupItem>
+                </ToggleGroup>
+              </StateCell>
+              <StateCell label="disabled" note="The whole group">
+                <ToggleGroup type="single" variant="outline" defaultValue="newest" aria-label="Disabled" disabled>
+                  <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
+                  <ToggleGroupItem value="price">Price</ToggleGroupItem>
+                </ToggleGroup>
+              </StateCell>
+              <StateCell label="loading" note="A server-side sort in flight · aria-busy">
+                <ToggleGroup type="single" variant="outline" defaultValue="price" aria-label="Loading" aria-busy="true">
+                  <ToggleGroupItem value="newest" disabled>Newest</ToggleGroupItem>
+                  <ToggleGroupItem value="price">
+                    <Spinner aria-hidden />
+                    Price
+                  </ToggleGroupItem>
+                </ToggleGroup>
+              </StateCell>
+            </StateGrid>
+          ),
+        },
         {
           body: (
             <Note tone="action" title="The travelling indicator">

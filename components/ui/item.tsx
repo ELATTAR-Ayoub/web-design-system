@@ -47,8 +47,13 @@ function ItemSeparator({
   )
 }
 
+// An optical row: an icon marker (ItemMedia variant="icon") is centred on
+// the title's first line and sits as far from the edge as from the text,
+// however far the description wraps. Larger media, the content and the actions
+// centre on the row instead. One size class sets every space:
+// xl (default) · lg (sm) · md (xs).
 const itemVariants = cva(
-  "group/item flex w-full flex-wrap items-center rounded-lg type-small transition-colors duration-fast ease-enter outline-none focus-visible:ring-2 focus-visible:ring-ring [a]:hover:bg-accent [button]:cursor-pointer [button]:hover:bg-accent",
+  "group/item optical-row flex-wrap rounded-lg type-small transition-colors duration-fast ease-enter outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-40 aria-busy:cursor-progress aria-invalid:ring-[1.5px] aria-invalid:ring-destructive aria-[current=page]:bg-muted aria-selected:bg-muted [a]:hover:bg-accent [a]:active:bg-accent [button]:cursor-pointer [button]:hover:bg-accent [button]:active:bg-accent [button]:disabled:pointer-events-none [button]:disabled:opacity-40",
   {
     variants: {
       variant: {
@@ -58,9 +63,10 @@ const itemVariants = cva(
         muted: "bg-muted",
       },
       size: {
-        default: "gap-3 px-4.5 py-3.5",
-        sm: "gap-2.5 px-3 py-2.5",
-        xs: "gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0",
+        default: "optical-xl",
+        sm: "optical-lg",
+        // Inside a menu the menu row owns the padding.
+        xs: "optical-md in-data-[slot=dropdown-menu-content]:p-0",
       },
     },
     defaultVariants: {
@@ -91,14 +97,17 @@ function Item({
 }
 
 const itemMediaVariants = cva(
-  "flex shrink-0 items-center justify-center gap-2 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start [&_svg]:pointer-events-none",
+  "flex shrink-0 items-center justify-center gap-2 [&_svg]:pointer-events-none",
   {
     variants: {
       variant: {
-        default: "bg-transparent",
-        icon: "text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
+        default:
+          "self-center bg-transparent group-has-data-[slot=item-description]/item:self-start",
+        // The marker: `--icon-size` (glyph-* on the media) sizes the slot and
+        // the glyph inside it.
+        icon: "glyph-md text-muted-foreground *:[svg]:size-full",
         image:
-          "size-10 overflow-hidden rounded-md group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover",
+          "self-center group-has-data-[slot=item-description]/item:self-start size-10 overflow-hidden rounded-md group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover",
       },
     },
     defaultVariants: {
@@ -116,6 +125,7 @@ function ItemMedia({
     <div
       data-slot="item-media"
       data-variant={variant}
+      data-optical-icon={variant === "icon" ? "" : undefined}
       className={cn(itemMediaVariants({ variant, className }))}
       {...props}
     />
@@ -127,7 +137,7 @@ function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="item-content"
       className={cn(
-        "flex flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none",
+        "flex flex-1 flex-col gap-1 self-center group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none",
         className
       )}
       {...props}
@@ -165,7 +175,7 @@ function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="item-actions"
-      className={cn("flex items-center gap-2", className)}
+      className={cn("flex items-center gap-2 self-center", className)}
       {...props}
     />
   )

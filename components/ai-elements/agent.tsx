@@ -33,21 +33,16 @@ export type AgentHeaderProps = ComponentProps<"div"> & {
 export const AgentHeader = memo(
   ({ className, name, model, ...props }: AgentHeaderProps) => (
     <div
-      className={cn(
-        "flex w-full items-center justify-between gap-4 px-4.5 py-3.5",
-        className
-      )}
+      className={cn("optical optical-xl flex w-full items-center", className)}
       {...props}
     >
-      <div className="flex items-center gap-2">
-        <Icon icon={BotIcon} size="md" tone="muted" />
-        <span className="type-nav">{name}</span>
-        {model && (
-          <Badge className="type-identifier" variant="secondary">
-            {model}
-          </Badge>
-        )}
-      </div>
+      <Icon icon={BotIcon} tone="muted" />
+      <span className="type-nav min-w-0 truncate">{name}</span>
+      {model && (
+        <Badge className="type-identifier" variant="secondary">
+          {model}
+        </Badge>
+      )}
     </div>
   )
 );
@@ -56,7 +51,8 @@ export type AgentContentProps = ComponentProps<"div">;
 
 export const AgentContent = memo(
   ({ className, ...props }: AgentContentProps) => (
-    <div className={cn("flex flex-col gap-5 px-4.5 pb-4.5", className)} {...props} />
+    // Inset by the header's own `--px`, so the body lines up under its glyph.
+    <div className={cn("optical-inline optical-xl flex flex-col gap-5 pb-4.5", className)} {...props} />
   )
 );
 
@@ -101,7 +97,7 @@ export const AgentTool = memo(
         value={value}
         {...props}
       >
-        <AccordionTrigger className="type-nav min-h-(--size-target-min) px-4 py-3 hover:no-underline">
+        <AccordionTrigger className="rounded-lg">
           {tool.description ?? "No description"}
         </AccordionTrigger>
         <AccordionContent className="px-2 pb-2">

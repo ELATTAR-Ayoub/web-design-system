@@ -83,13 +83,14 @@ function AnnouncementBar({
         <span className="type-small text-foreground">{children}</span>
         {action}
         {dismissible && (
-          // The negative block margin stops the 40px control forcing a taller bar.
+          // Out of flow, so the 40px control never sets the bar's height; centred
+          // on the bar, not nudged by a margin.
           <Button
             variant="ghost"
             size="icon"
             aria-label={dismissLabel}
             onClick={dismiss}
-            className="absolute end-4 top-1/2 -my-1 -translate-y-1/2 shrink-0"
+            className="absolute end-4 top-1/2 -translate-y-1/2"
           >
             <Icon icon={X} size="md" tone="inherit" />
           </Button>

@@ -114,8 +114,14 @@ export function Stat({
             ))}
 
           {state === "error" && message ? (
-            <span className="type-small inline-flex items-center gap-1.5 text-destructive-ink">
-              <Icon icon={TriangleAlert} size="xs" tone="inherit" />
+            <span className="type-small inline-flex items-start gap-1.5 text-destructive-ink">
+              {/* Centred on the first line: the message may wrap. */}
+              <Icon
+                icon={TriangleAlert}
+                size="xs"
+                tone="inherit"
+                className="my-[calc((var(--lh)-var(--icon-size))/2)]"
+              />
               {message}
             </span>
           ) : state === "empty" && message ? (

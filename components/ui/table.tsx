@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -38,7 +36,10 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
       data-slot="table-body"
       className={cn(
         // No row rules: a row is found by the fill its cells take on hover.
-        "[&>tr>td:first-child]:rounded-l-md [&>tr>td:last-child]:rounded-r-md",
+        // The fill reaches the container's edge, so its corner is the
+        // container's (rounded-lg, flush: inner = outer − 0). Logical, so RTL
+        // rounds the right end.
+        "[&>tr>td:first-child]:rounded-s-lg [&>tr>td:last-child]:rounded-e-lg",
         "[&>tr:hover>td]:bg-muted [&>tr[data-state=selected]>td]:bg-muted [&>tr:has([aria-expanded=true])>td]:bg-muted",
         className
       )}
@@ -52,7 +53,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
     <tfoot
       data-slot="table-footer"
       className={cn(
-        "type-nav [&>tr>td]:bg-muted [&>tr>td:first-child]:rounded-l-md [&>tr>td:last-child]:rounded-r-md",
+        "type-nav [&>tr>td]:bg-muted [&>tr>td:first-child]:rounded-s-lg [&>tr>td:last-child]:rounded-e-lg",
         className
       )}
       {...props}
@@ -73,16 +74,30 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   )
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+/* Cells are optical boxes (optical-lg at 14/20: 40 tall on one line), so a
+   cell's text clears the side by what it clears the top. The head is set in the
+   same 14/20 box and its 12px label sits inside it, so a column's heading and
+   its values start on one edge. */
+const cellClassName =
+  "optical optical-lg text-start [&:has([role=checkbox])]:pe-0"
+
+function TableHead({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"th">) {
   return (
     <th
       data-slot="table-head"
       className={cn(
-        "px-3 py-2.5 text-left align-middle type-label whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pr-0",
+        cellClassName,
+        "align-middle type-small whitespace-nowrap text-muted-foreground",
         className
       )}
       {...props}
-    />
+    >
+      <span className="type-label">{children}</span>
+    </th>
   )
 }
 
@@ -91,7 +106,8 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "px-3 py-2.75 align-top whitespace-nowrap transition-colors duration-fast ease-enter [&:has([role=checkbox])]:pr-0",
+        cellClassName,
+        "align-top whitespace-nowrap transition-colors duration-fast ease-enter",
         className
       )}
       {...props}

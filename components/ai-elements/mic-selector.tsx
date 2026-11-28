@@ -10,6 +10,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Icon } from "@/components/ui/icon";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Popover,
   PopoverContent,
@@ -32,6 +33,9 @@ const deviceIdRegex = /\(([\da-fA-F]{4}:[\da-fA-F]{4})\)$/;
 
 interface MicSelectorContextType {
   data: MediaDeviceInfo[];
+  loading: boolean;
+  error: string | null;
+  retry?: () => void;
   value: string | undefined;
   onValueChange?: (value: string) => void;
   open: boolean;
@@ -42,6 +46,9 @@ interface MicSelectorContextType {
 
 const MicSelectorContext = createContext<MicSelectorContextType>({
   data: [],
+  error: null,
+  loading: false,
+  retry: undefined,
   onOpenChange: undefined,
   onValueChange: undefined,
   open: false,
@@ -180,7 +187,8 @@ export const MicSelector = ({
     prop: controlledOpen,
   });
   const [width, setWidth] = useState(200);
-  const { devices, loading, hasPermission, loadDevices } = useAudioDevices();
+  const { devices, error, loading, hasPermission, loadDevices } =
+    useAudioDevices();
 
   useEffect(() => {
     if (open && !hasPermission && !loading) {
@@ -191,14 +199,17 @@ export const MicSelector = ({
   const contextValue = useMemo(
     () => ({
       data: devices,
+      error,
+      loading,
       onOpenChange,
       onValueChange,
       open,
+      retry: loadDevices,
       setWidth,
       value,
       width,
     }),
-    [devices, onOpenChange, onValueChange, open, setWidth, value, width]
+    [devices, error, loading, loadDevices, onOpenChange, onValueChange, open, setWidth, value, width]
   );
 
   return (
@@ -240,12 +251,7 @@ export const MicSelectorTrigger = ({
     <PopoverTrigger asChild>
       <Button variant="secondary" {...props} ref={ref}>
         {children}
-        <Icon
-          className="shrink-0"
-          icon={ChevronsUpDownIcon}
-          size="md"
-          tone="muted"
-        />
+        <Icon icon={ChevronsUpDownIcon} tone="muted" />
       </Button>
     </PopoverTrigger>
   );
@@ -291,14 +297,54 @@ export type MicSelectorListProps = Omit<
   children: (devices: MediaDeviceInfo[]) => ReactNode;
 };
 
+// Vendored change: the list shows the device lookup's own states. While the
+// browser lists devices (and asks for permission) the rows are skeletons of
+// the same height; when it fails, the reason and a way to try again.
 export const MicSelectorList = ({
   children,
   ...props
 }: MicSelectorListProps) => {
-  const { data } = useContext(MicSelectorContext);
+  const { data, error, loading, retry } = useContext(MicSelectorContext);
+
+  if (error) {
+    return (
+      <CommandList {...props}>
+        <div
+          className="flex flex-col items-center gap-3 py-6 text-center type-small text-muted-foreground"
+          data-slot="mic-selector-error"
+          role="alert"
+        >
+          <p>
+            <span className="text-destructive-ink">Couldn&apos;t list microphones.</span>{" "}
+            Allow microphone access in the browser, then try again.
+          </p>
+          {retry && (
+            <Button onClick={retry} size="sm" type="button" variant="secondary">
+              Try again
+            </Button>
+          )}
+        </div>
+      </CommandList>
+    );
+  }
+
+  if (loading && data.length === 0) {
+    return (
+      <CommandList aria-busy {...props}>
+        <div className="flex flex-col gap-1 p-2" data-slot="mic-selector-loading">
+          <span className="sr-only">Looking for microphones</span>
+          {SKELETON_ROWS.map((row) => (
+            <Skeleton className="min-h-(--size-target-min) rounded-md" key={row} />
+          ))}
+        </div>
+      </CommandList>
+    );
+  }
 
   return <CommandList {...props}>{children(data)}</CommandList>;
 };
+
+const SKELETON_ROWS = ["a", "b", "c"] as const;
 
 export type MicSelectorEmptyProps = ComponentProps<typeof CommandEmpty>;
 
@@ -364,7 +410,7 @@ export const MicSelectorValue = ({
 
   if (!currentDevice) {
     return (
-      <span className={cn("flex-1 text-left", className)} {...props}>
+      <span className={cn("min-w-0 flex-1 truncate text-start", className)} {...props}>
         Select microphone...
       </span>
     );
@@ -372,7 +418,7 @@ export const MicSelectorValue = ({
 
   return (
     <MicSelectorLabel
-      className={cn("flex-1 text-left", className)}
+      className={cn("min-w-0 flex-1 truncate text-start", className)}
       device={currentDevice}
       {...props}
     />

@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { SYSTEM_CODE_THEME } from "@/lib/code-theme";
 import { cn } from "@/lib/utils";
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, XIcon } from "lucide-react";
 import type { ComponentProps, CSSProperties, HTMLAttributes } from "react";
 import {
   createContext,
@@ -312,8 +312,11 @@ export const CodeBlockHeader = ({
   ...props
 }: HTMLAttributes<HTMLDivElement>) => (
   <div
+    // A header band: block and inline padding from one optical size, so the
+    // filename clears the edge by what it clears the top, and the header's
+    // icon buttons sit the same distance from the top and the side.
     className={cn(
-      "type-xsmall flex items-center justify-between gap-3 px-5 pt-3 text-ink-muted",
+      "optical optical-sm flex items-center justify-between type-xsmall text-ink-muted",
       className
     )}
     {...props}
@@ -327,7 +330,7 @@ export const CodeBlockTitle = ({
   className,
   ...props
 }: HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex items-center gap-2", className)} {...props}>
+  <div className={cn("flex min-w-0 items-center gap-(--pad)", className)} {...props}>
     {children}
   </div>
 );
@@ -337,7 +340,7 @@ export const CodeBlockFilename = ({
   className,
   ...props
 }: HTMLAttributes<HTMLSpanElement>) => (
-  <span className={cn("type-identifier", className)} {...props}>
+  <span className={cn("min-w-0 truncate type-identifier", className)} {...props}>
     {children}
   </span>
 );
@@ -348,7 +351,7 @@ export const CodeBlockActions = ({
   ...props
 }: HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("-my-1 -mr-1 flex items-center gap-2", className)}
+    className={cn("flex shrink-0 items-center gap-1", className)}
     {...props}
   >
     {children}
@@ -396,9 +399,16 @@ export const CodeBlockContent = ({
   }, [code, language]);
 
   const tokenized = asyncTokens ?? syncTokens;
+  // The raw text is the loading state: same lines, same footprint, coloured in
+  // place when the highlighter lands. If it never lands the raw text stays.
+  const highlighting = tokenized === rawTokens;
 
   return (
-    <div className="relative overflow-auto">
+    <div
+      aria-busy={highlighting || undefined}
+      className="relative overflow-auto"
+      data-highlighted={highlighting ? undefined : ""}
+    >
       <CodeBlockBody showLineNumbers={showLineNumbers} tokenized={tokenized} />
     </div>
   );
@@ -443,30 +453,39 @@ export const CodeBlockCopyButton = ({
   "aria-label": ariaLabel,
   ...props
 }: CodeBlockCopyButtonProps) => {
-  const [isCopied, setIsCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timeoutRef = useRef<number>(0);
   const { code } = useContext(CodeBlockContext);
 
+  // Vendored change: a failed copy shows on the button (a cross, "Copy failed,
+  // try again") instead of only reaching an optional `onError`.
+  const settle = useCallback(
+    (next: "copied" | "failed") => {
+      setStatus(next);
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = window.setTimeout(() => setStatus("idle"), timeout);
+    },
+    [timeout]
+  );
+
   const copyToClipboard = useCallback(async () => {
     if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
+      settle("failed");
       onError?.(new Error("Clipboard API not available"));
       return;
     }
 
     try {
-      if (!isCopied) {
+      if (status !== "copied") {
         await navigator.clipboard.writeText(code);
-        setIsCopied(true);
+        settle("copied");
         onCopy?.();
-        timeoutRef.current = window.setTimeout(
-          () => setIsCopied(false),
-          timeout
-        );
       }
     } catch (error) {
+      settle("failed");
       onError?.(error as Error);
     }
-  }, [code, onCopy, onError, timeout, isCopied]);
+  }, [code, onCopy, onError, settle, status]);
 
   useEffect(
     () => () => {
@@ -477,25 +496,42 @@ export const CodeBlockCopyButton = ({
 
   return (
     <Button
-      aria-label={ariaLabel ?? (isCopied ? "Copied" : "Copy code")}
-      className={cn("shrink-0 rounded-full bg-ink-raised text-ink-foreground hover:bg-ink-raised hover:text-ink-foreground", className)}
+      aria-label={ariaLabel ?? COPY_LABELS[status]}
+      className={cn(INK_ICON_BUTTON, className)}
+      data-status={status}
       onClick={copyToClipboard}
-      size="icon"
+      size="icon-sm"
       variant="ghost"
       {...props}
     >
       {children ?? (
-        <IconSwap
-          active={isCopied ? "check" : "copy"}
-          icons={{
-            copy: <Icon icon={CopyIcon} size="sm" tone="inherit" />,
-            check: <Icon className="text-ink-success" icon={CheckIcon} size="sm" tone="inherit" />,
-          }}
-        />
+        // The swap is the button's glyph: `data-optical-icon` gives it the icon
+        // box, so the icon-only button stays square.
+        <span className="glyph-sm" data-optical-icon>
+          <IconSwap
+            active={status}
+            icons={{
+              idle: <Icon icon={CopyIcon} size="sm" />,
+              copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
+              failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
+            }}
+          />
+        </span>
       )}
     </Button>
   );
 };
+
+const COPY_LABELS = {
+  idle: "Copy code",
+  copied: "Copied",
+  failed: "Copy failed, try again",
+} as const;
+
+// A quiet icon button on an ink surface: muted at rest, the raised ink fill
+// and the ink foreground on hover and while its menu is open.
+const INK_ICON_BUTTON =
+  "text-ink-muted hover:bg-ink-raised hover:text-ink-foreground aria-expanded:bg-ink-raised aria-expanded:text-ink-foreground";
 
 export type CodeBlockLanguageSelectorProps = ComponentProps<typeof Select>;
 
@@ -512,8 +548,9 @@ export const CodeBlockLanguageSelectorTrigger = ({
   ...props
 }: CodeBlockLanguageSelectorTriggerProps) => (
   <SelectTrigger
+    // Size and padding are the trigger's own `sm`; only the ink colours change.
     className={cn(
-      "type-xsmall rounded-full border-none bg-ink-raised px-3 text-ink-foreground shadow-none hover:bg-ink-raised",
+      "type-xsmall bg-ink-surface text-ink-foreground hover:bg-ink-raised data-placeholder:text-ink-muted",
       className
     )}
     size="sm"

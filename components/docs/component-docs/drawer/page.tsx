@@ -1,6 +1,9 @@
+import { CircleAlert } from "lucide-react";
+
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -13,9 +16,35 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-import { Meta, Row } from "@/components/ds/kit";
+import { Icon } from "@/components/ui/icon";
+import { Meta, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
+
+// The card-actions drawer, frozen in a state: only the body changes.
+function CardActionsState({ children }: { children: React.ReactNode }) {
+  return (
+    <Drawer>
+      <DrawerTrigger asChild>
+        <Button variant="secondary">Card actions</Button>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Voidwing Ascendant</DrawerTitle>
+          <DrawerDescription>
+            Eclipse Vault · #044 · Legendary · Estimated $1,240.00
+          </DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody className="grid gap-2">{children}</DrawerBody>
+        <DrawerFooter>
+          <DrawerClose asChild>
+            <Button variant="ghost">Close</Button>
+          </DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
 
 export const spec: ComponentDocSpec = {
   name: "drawer",
@@ -136,6 +165,62 @@ export function CardActionsDrawer() {
     </Drawer>
   );
 }`,
+    },
+    {
+      kind: "showcase",
+      id: "states",
+      title: "States",
+      description:
+        "An action in a drawer usually sends a request. While it runs, the pressed button carries the loading and its siblings are held, so a second action cannot race the first; a failure stays in the drawer, above the actions, and says what did not happen. Success closes the drawer and confirms with a toast. Open each.",
+      label: "Card actions: selling · error",
+      render: (
+        <StateGrid cols={2}>
+          <StateCell label="submitting" note="The pressed button loads; siblings held">
+            <CardActionsState>
+              <Button variant="premium" loading>
+                Listing for $1,240.00…
+              </Button>
+              <Button variant="secondary" disabled>
+                Add to Shipment
+              </Button>
+              <Button variant="outline" disabled>
+                Inspect Card
+              </Button>
+            </CardActionsState>
+          </StateCell>
+          <StateCell label="error" note="What did not happen, then the retry">
+            <CardActionsState>
+              <Alert variant="destructive">
+                <Icon icon={CircleAlert} size="md" tone="inherit" />
+                <AlertTitle>Couldn&rsquo;t list the card</AlertTitle>
+                <AlertDescription>
+                  It&rsquo;s still in your Stash and nothing was sold. Try again.
+                </AlertDescription>
+              </Alert>
+              <Button variant="premium">Try selling again</Button>
+              <Button variant="secondary">Add to Shipment</Button>
+              <Button variant="outline">Inspect Card</Button>
+            </CardActionsState>
+          </StateCell>
+        </StateGrid>
+      ),
+      source: `const [status, setStatus] = useState<"idle" | "selling" | "error">("idle");
+const busy = status === "selling";
+
+<DrawerBody className="grid gap-2">
+  {status === "error" && (
+    <Alert variant="destructive">
+      <Icon icon={CircleAlert} size="md" tone="inherit" />
+      <AlertTitle>Couldn't list the card</AlertTitle>
+      <AlertDescription>It's still in your Stash and nothing was sold. Try again.</AlertDescription>
+    </Alert>
+  )}
+  <Button variant="premium" loading={busy} onClick={sell}>
+    {busy ? "Listing for $1,240.00…" : status === "error" ? "Try selling again" : "Sell for $1,240.00"}
+  </Button>
+  <Button variant="secondary" disabled={busy}>Add to Shipment</Button>
+  <Button variant="outline" disabled={busy}>Inspect Card</Button>
+</DrawerBody>`,
     },
     {
       kind: "disclosure",

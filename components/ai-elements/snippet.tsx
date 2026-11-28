@@ -10,7 +10,7 @@ import {
   InputGroupText,
 } from "@/components/ui/input-group";
 import { cn } from "@/lib/utils";
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, XIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import {
   createContext,
@@ -60,10 +60,7 @@ export const SnippetAddon = (props: SnippetAddonProps) => (
 export type SnippetTextProps = ComponentProps<typeof InputGroupText>;
 
 export const SnippetText = ({ className, ...props }: SnippetTextProps) => (
-  <InputGroupText
-    className={cn("pl-2 text-muted-foreground", className)}
-    {...props}
-  />
+  <InputGroupText className={className} {...props} />
 );
 
 export type SnippetInputProps = Omit<
@@ -100,30 +97,39 @@ export const SnippetCopyButton = ({
   "aria-label": ariaLabel,
   ...props
 }: SnippetCopyButtonProps) => {
-  const [isCopied, setIsCopied] = useState(false);
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timeoutRef = useRef<number>(0);
   const { code } = useContext(SnippetContext);
 
+  // Vendored change: a failed copy shows on the button (a cross, "Copy failed,
+  // try again") instead of only reaching an optional `onError`.
+  const settle = useCallback(
+    (next: "copied" | "failed") => {
+      setStatus(next);
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = window.setTimeout(() => setStatus("idle"), timeout);
+    },
+    [timeout]
+  );
+
   const copyToClipboard = useCallback(async () => {
     if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
+      settle("failed");
       onError?.(new Error("Clipboard API not available"));
       return;
     }
 
     try {
-      if (!isCopied) {
+      if (status !== "copied") {
         await navigator.clipboard.writeText(code);
-        setIsCopied(true);
+        settle("copied");
         onCopy?.();
-        timeoutRef.current = window.setTimeout(
-          () => setIsCopied(false),
-          timeout
-        );
       }
     } catch (error) {
+      settle("failed");
       onError?.(error as Error);
     }
-  }, [code, onCopy, onError, timeout, isCopied]);
+  }, [code, onCopy, onError, settle, status]);
 
   useEffect(
     () => () => {
@@ -132,24 +138,37 @@ export const SnippetCopyButton = ({
     []
   );
 
+  const label = COPY_LABELS[status];
+
   return (
     <InputGroupButton
-      aria-label={ariaLabel ?? (isCopied ? "Copied" : "Copy")}
+      aria-label={ariaLabel ?? label}
       className={className}
+      data-status={status}
       onClick={copyToClipboard}
       size="icon-sm"
-      title={isCopied ? "Copied" : "Copy"}
+      title={label}
       {...props}
     >
       {children ?? (
-        <IconSwap
-          active={isCopied ? "check" : "copy"}
-          icons={{
-            copy: <Icon icon={CopyIcon} size="sm" tone="inherit" />,
-            check: <Icon icon={CheckIcon} size="sm" tone="success" />,
-          }}
-        />
+        // `data-optical-icon` gives the swap the icon box, so the button stays square.
+        <span className="glyph-sm" data-optical-icon>
+          <IconSwap
+            active={status}
+            icons={{
+              idle: <Icon icon={CopyIcon} size="sm" />,
+              copied: <Icon icon={CheckIcon} size="sm" tone="success" />,
+              failed: <Icon icon={XIcon} size="sm" tone="error" />,
+            }}
+          />
+        </span>
       )}
     </InputGroupButton>
   );
 };
+
+const COPY_LABELS = {
+  idle: "Copy",
+  copied: "Copied",
+  failed: "Copy failed, try again",
+} as const;

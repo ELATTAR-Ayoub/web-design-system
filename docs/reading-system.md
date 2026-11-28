@@ -169,6 +169,15 @@ apply classes, they never re-type the math.
 | `optical-bordered` | Subtracts a 1px border from the padding so a bordered control is as tall as a filled one. |
 | `optical-row` | Icon/avatar/dot beside text that may WRAP (alert, toast, list row, dialog header with icon, menu item with description). `align-items: start`; the marker is centred on the FIRST line: `margin-block: (1lh − size)/2`, `margin-inline: (1cap − size)/2`. Default size lg; combine with `optical-*` sizes. |
 | `glyph-xs` … `glyph-xl` | The size a container gives its raw svg children (12/14/16/20/24). |
+| `optical-marker` | A first-line marker with no box (parent owns padding and `items-start`): glyph/dot/avatar sized from `--icon-size`, centred on line 1. |
+| `optical-mark` | A mark row (glyph + wrapping text) inside a container that owns its padding: step lines, do/don't items, status lines. Replaces local `MARK_ROW` consts. |
+| `disclosure-row` | Collapsible header: full-width row (+ `optical` + size), hover fill, trailing `[data-disclosure-chevron]` rotates when open. |
+| `ink-icon-button` | Quiet glyph button on the ink surface. Pair with a ghost `Button size="icon-*"`. |
+| `optical-square` | Force a square when the glyph lives where the optical box cannot see it (shadow DOM). |
+| `optical-slot` | Icon slot inside a larger optical box (select value, menu row content); glyph gets the optical inset. |
+| `optical-reserve-start` / `-end` | Reserve one icon square of the box's size at start/end (inset menu rows, native select chevron, sidebar trailing action). Replaces hand-written `calc(2*var(--py)+var(--lh))`. |
+| `optical-band` | Even band: `--py` on every side and between children (dialog/sheet footer button rows). |
+| `segmented-track` / `segmented-thumb` | A segmented control (tabs default, toggle group, theme toggle, chart series toggles): concentric pill track and thumb; segment size from the track's `optical-*` (default sm, 28). Segments are `optical optical-pill`. |
 | `optical-inline` | Inline padding only, `px` derived from the size: a header/footer band whose block padding is set elsewhere. |
 
 Rules:
@@ -184,3 +193,8 @@ Rules:
    spinner wrapper).
 4. Rectangles: `optical` + `rounded-*`. Pills: `optical optical-pill`.
 5. Wrapping text with a leading marker: `optical-row`, never `items-center`.
+
+Shared code (use, never re-implement):
+- Status dot: `BadgeDot` from `components/ui/badge.tsx` (or the Badge `dot` prop).
+- Copy buttons: `useCopyToClipboard()` from `hooks/use-copy-to-clipboard.ts` → `{ status: "idle"|"copied"|"failed", copy(text) }`.
+- Icon swap: `IconSwap` is itself an optical icon (`data-optical-icon`); no wrapper.

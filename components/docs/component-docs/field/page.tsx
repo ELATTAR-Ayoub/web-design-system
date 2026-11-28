@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { CircleCheck, Mail } from "lucide-react";
 
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -16,6 +16,7 @@ import {
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
@@ -307,7 +308,7 @@ export function EmailField() {
       id: "states",
       title: "States",
       description:
-        "Field itself has no interaction states — hover, focus and press belong to the control it wraps (documented on Input, Checkbox, Switch and so on). What Field owns is the error and disabled cascade, and FieldError's own single-versus-list rendering.",
+        "Field itself has no interaction states — hover, focus and press belong to the control it wraps (documented on Input, Checkbox, Switch and so on). What Field owns is the error and disabled cascade, FieldError's own single-versus-list rendering, and the description line an async check writes into: checking, clear, or taken.",
       blocks: [
         {
           body: (
@@ -328,6 +329,57 @@ export function EmailField() {
                 <Field data-disabled="true" className="max-w-40">
                   <FieldLabel htmlFor="st-disabled">Handle</FieldLabel>
                   <Input id="st-disabled" disabled placeholder="ayoub" />
+                </Field>
+              </StateCell>
+              <StateCell label="checking" note="async validation · aria-busy">
+                <Field className="max-w-40">
+                  <FieldLabel htmlFor="st-checking">Handle</FieldLabel>
+                  <InputGroup>
+                    <InputGroupInput
+                      id="st-checking"
+                      defaultValue="ayoub"
+                      aria-busy="true"
+                      aria-describedby="st-checking-note"
+                    />
+                    <InputGroupAddon align="inline-end">
+                      <Spinner aria-hidden />
+                    </InputGroupAddon>
+                  </InputGroup>
+                  <FieldDescription id="st-checking-note" role="status">
+                    Checking it&rsquo;s free…
+                  </FieldDescription>
+                </Field>
+              </StateCell>
+              <StateCell label="valid" note="the check came back clear">
+                <Field className="max-w-40">
+                  <FieldLabel htmlFor="st-valid">Handle</FieldLabel>
+                  <InputGroup>
+                    <InputGroupInput
+                      id="st-valid"
+                      defaultValue="ayoub"
+                      aria-describedby="st-valid-note"
+                    />
+                    <InputGroupAddon align="inline-end">
+                      <Icon icon={CircleCheck} size="sm" tone="success" />
+                    </InputGroupAddon>
+                  </InputGroup>
+                  <FieldDescription id="st-valid-note" role="status">
+                    ayoub is yours to take.
+                  </FieldDescription>
+                </Field>
+              </StateCell>
+              <StateCell label="taken" note="the check came back invalid">
+                <Field data-invalid="true" className="max-w-40">
+                  <FieldLabel htmlFor="st-taken">Handle</FieldLabel>
+                  <Input
+                    id="st-taken"
+                    aria-invalid
+                    defaultValue="admin"
+                    aria-describedby="st-taken-error"
+                  />
+                  <FieldError id="st-taken-error">
+                    admin is taken. Try adding a number or your initials.
+                  </FieldError>
                 </Field>
               </StateCell>
             </StateGrid>

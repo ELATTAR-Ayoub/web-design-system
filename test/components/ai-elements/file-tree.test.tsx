@@ -91,16 +91,26 @@ describe("FileTree", () => {
     expect(fileRow?.className).toMatch(/\bbg-background\b/);
   });
 
-  it("sizes follow RULES: rows keep 44px, the nested chevron is small with its hit area restored", () => {
+  it("sizes follow RULES: rows are the 44px optical box, the nested chevron is an icon with its hit area restored", () => {
     render(tree({ defaultExpanded: new Set(["src"]) }));
     const folderRow = screen.getByText("src").closest('[role="treeitem"]') as HTMLElement;
     const chevron = folderRow.querySelector("button") as HTMLElement;
-    // Hit box = 14px icon (size="sm") + 2 x p-3.5 (14px) = 42px, above the 40px
-    // floor; -m-3.5 cancels the same 14px per side so the row does not grow.
-    expect(chevron).toHaveClass("-m-3.5", "p-3.5");
-    expect(chevron.className).not.toContain("size-target-min");
+    // The chevron is laid out as the row's trailing optical icon (14px); its
+    // ::after spreads 14px per side, a 42px hit box inside the 44px row.
+    expect(chevron).toHaveAttribute("data-optical-icon");
+    expect(chevron).toHaveClass("after:-inset-3.5");
     const fileRow = screen.getByText("index.ts").closest('[role="treeitem"]');
-    expect(fileRow).toHaveClass("min-h-(--size-target-min)");
+    // optical-xl on 14/20 text = 44px, the touch floor.
+    expect(fileRow).toHaveClass("optical", "optical-xl");
+    expect(fileRow?.className).not.toMatch(/\b(px|py|gap|min-h)-/);
+  });
+
+  it("shows an empty message and a loading skeleton", () => {
+    const { rerender } = render(<FileTree />);
+    expect(screen.getByText(/No files yet/)).toBeInTheDocument();
+    rerender(<FileTree loading />);
+    expect(screen.getByRole("tree")).toHaveAttribute("aria-busy", "true");
+    expect(screen.queryByText(/No files yet/)).not.toBeInTheDocument();
   });
 });
 

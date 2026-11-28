@@ -71,16 +71,18 @@ export function CollapsibleDocSection({
         className="group/section"
         data-slot="doc-section"
       >
-        {/* A filled bar, not a rule: the reading system's `details.more`. */}
+        {/* A filled bar, not a rule: the reading system's `details.more`.
+            An optical row in the heading's own type, so the chevron is centred
+            on the title's FIRST line with the same space above it as beside
+            it, however far the description wraps. No hand margin on it. */}
         <summary
           className={cn(
-            "flex cursor-pointer list-none items-start justify-between gap-4 rounded-xl bg-muted px-4.5 py-3.5 outline-none select-none",
-            "transition-colors duration-fast ease-enter hover:bg-accent",
+            "optical-row optical-lg type-h4 cursor-pointer list-none rounded-xl bg-muted select-none",
+            "transition-colors duration-fast ease-enter hover:bg-accent active:bg-accent",
             "[&::-webkit-details-marker]:hidden",
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           )}
         >
-          <span className="flex min-w-0 flex-col gap-1">
+          <span className="flex min-w-0 flex-1 flex-col gap-1">
             <h2 className="type-h4 text-foreground">{title}</h2>
             {description && <p className="type-small text-muted-foreground">{description}</p>}
           </span>
@@ -88,7 +90,7 @@ export function CollapsibleDocSection({
             icon={ChevronDown}
             size="md"
             tone="muted"
-            className="mt-1.5 shrink-0 transition-transform duration-normal ease-enter group-open/section:rotate-180"
+            className="transition-transform duration-normal ease-enter group-open/section:rotate-180"
           />
         </summary>
         <div className="min-w-0 pt-6">{children}</div>

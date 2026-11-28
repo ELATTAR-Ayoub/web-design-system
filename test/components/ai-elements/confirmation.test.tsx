@@ -49,7 +49,9 @@ describe("Confirmation", () => {
     );
     expect(screen.getByText("Allow this?")).toBeInTheDocument();
     const b = screen.getByRole("button", { name: "Approve" });
-    expect(b).toHaveClass("min-h-8");
+    // Button's optical sm size (32px): one size class, no hand height.
+    expect(b).toHaveAttribute("data-size", "sm");
+    expect(b).toHaveClass("optical", "optical-md");
     expect(b.className).not.toContain("size-target-min");
     await userEvent.setup().click(b);
     expect(onClick).toHaveBeenCalled();
@@ -61,6 +63,9 @@ describe("Confirmation", () => {
       </Confirmation>,
     );
     expect(screen.getByText("You approved")).toBeInTheDocument();
+    // An approved request reads as done.
+    expect(screen.getByRole("status")).toHaveAttribute("data-state", "approval-responded");
+    expect(screen.getByRole("status").className).toContain("bg-success/8");
     expect(screen.queryByText("You rejected")).not.toBeInTheDocument();
     expect(screen.queryByText("Allow this?")).not.toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();

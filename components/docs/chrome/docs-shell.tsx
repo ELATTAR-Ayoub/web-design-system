@@ -7,6 +7,7 @@ import { DocsHeader } from "@/components/docs/chrome/docs-header";
 import { DocsRail } from "@/components/docs/chrome/docs-rail";
 import { OnThisPage } from "@/components/docs/chrome/on-this-page";
 import { SkipLink } from "@/components/docs/chrome/skip-link";
+import type { RailGroup } from "@/components/docs/chrome/rail-groups";
 import { DS_ROOT } from "@/lib/ds/nav";
 import { cn } from "@/lib/utils";
 
@@ -23,7 +24,14 @@ const FULL_SCREEN = new Set([`${DS_ROOT}/components/agent-workspace/live`]);
  * Prose pages read in the 44rem column. Component pages carry specimens and
  * take the wider content measure.
  */
-export function DocsShell({ children }: { children: React.ReactNode }) {
+export function DocsShell({
+  railGroups,
+  children,
+}: {
+  /** Built on the server (`buildRailGroups`), so the catalog never ships. */
+  railGroups: readonly RailGroup[];
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const [viewsHidden, setViewsHidden] = useState(false);
 
@@ -35,7 +43,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-dvh flex-col">
       {/* First focusable element: jumps to `#main`, which takes focus via tabIndex={-1}. */}
       <SkipLink targetId="main" />
-      <DocsHeader viewsHidden={viewsHidden} onToggleViews={() => setViewsHidden((v) => !v)} />
+      <DocsHeader railGroups={railGroups} viewsHidden={viewsHidden} onToggleViews={() => setViewsHidden((v) => !v)} />
 
       <div
         className={cn(
@@ -45,7 +53,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
             : "min-[900px]:grid-cols-[var(--width-rail)_minmax(0,1fr)] min-[1200px]:grid-cols-[var(--width-rail)_minmax(0,1fr)_var(--width-rail)]",
         )}
       >
-        <DocsRail hidden={viewsHidden} />
+        <DocsRail groups={railGroups} hidden={viewsHidden} />
         <main
           id="main"
           tabIndex={-1}

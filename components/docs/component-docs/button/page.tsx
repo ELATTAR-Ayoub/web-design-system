@@ -18,7 +18,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Press Open Pack: it loads with Button's own loading prop, then a pull reveals below it — the same round trip a real action takes, not a lone element in space. Every size and state gets its own static specimen further down the page — see Variants and Sizes below.",
+        "Press Open Pack: it loads with Button's own loading prop, then a pull reveals below it, the same round trip a real action takes, not a lone element in space. Every size and state gets its own static specimen further down the page, see Variants and Sizes below.",
       label: "Open a pack",
       render: <OpenPackSpecimen />,
       source: `"use client";
@@ -62,7 +62,7 @@ export function OpenPackSpecimen() {
         )}
       </Button>
       {pull && status === "done" && (
-        <div className="rounded-xl bg-muted p-5 text-left">
+        <div className="rounded-xl bg-muted p-5 text-start">
           <p className="type-h4 text-foreground">{pull.name}</p>
           <Badge variant="premium">{pull.rarity}</Badge>
           <p className="type-number-lg text-foreground">{pull.value}</p>
@@ -148,54 +148,45 @@ export function DepositAction() {
       label: "Sizes",
       render: (
         <div className="space-y-6">
-          <Row align="end">
-            <div className="text-center">
+          <StateGrid cols={5}>
+            <StateCell label="xs" note="28px">
               <Button size="xs">Extra small</Button>
-              <p className="type-small mt-3 text-muted-foreground">xs · 28px</p>
-            </div>
-            <div className="text-center">
+            </StateCell>
+            <StateCell label="sm" note="32px">
               <Button size="sm">Small</Button>
-              <p className="type-small mt-3 text-muted-foreground">sm · 32px</p>
-            </div>
-            <div className="text-center">
+            </StateCell>
+            <StateCell label="default" note="40px">
               <Button>Medium</Button>
-              <p className="type-small mt-3 text-muted-foreground">default · 40px</p>
-            </div>
-            <div className="text-center">
+            </StateCell>
+            <StateCell label="lg" note="≈43px, 18/28 text">
               <Button size="lg">Large</Button>
-              <p className="type-small mt-3 text-muted-foreground">lg · ≈43px, 18/28 text</p>
-            </div>
-            <div className="text-center">
+            </StateCell>
+            <StateCell label="xl" note="≈54px, 18/28 text">
               <Button size="xl">Hero</Button>
-              <p className="type-small mt-3 text-muted-foreground">xl · ≈54px, 18/28 text</p>
-            </div>
-          </Row>
-          <Row align="end" className="pt-6">
-            <div className="text-center">
+            </StateCell>
+          </StateGrid>
+          <StateGrid cols={4}>
+            <StateCell label="icon-xs" note="28px">
               <Button size="icon-xs" variant="ghost" aria-label="Search, extra small">
                 <Icon icon={Search} size="xs" tone="inherit" />
               </Button>
-              <p className="type-small mt-3 text-muted-foreground">icon-xs · 28px</p>
-            </div>
-            <div className="text-center">
+            </StateCell>
+            <StateCell label="icon-sm" note="32px">
               <Button size="icon-sm" variant="ghost" aria-label="Search, small">
                 <Icon icon={Search} size="sm" tone="inherit" />
               </Button>
-              <p className="type-small mt-3 text-muted-foreground">icon-sm · 32px</p>
-            </div>
-            <div className="text-center">
+            </StateCell>
+            <StateCell label="icon" note="40px, square">
               <Button size="icon" variant="outline" aria-label="Search">
                 <Icon icon={Search} size="md" tone="inherit" />
               </Button>
-              <p className="type-small mt-3 text-muted-foreground">icon · 40px, square</p>
-            </div>
-            <div className="text-center">
+            </StateCell>
+            <StateCell label="icon-lg" note="44px, the touch floor">
               <Button size="icon-lg" aria-label="Search, large">
                 <Icon icon={Search} size="lg" tone="inherit" />
               </Button>
-              <p className="type-small mt-3 text-muted-foreground">icon-lg · 44px, the touch floor</p>
-            </div>
-          </Row>
+            </StateCell>
+          </StateGrid>
         </div>
       ),
       source: `<Button size="xs">Extra small</Button>
@@ -272,7 +263,7 @@ export function DepositAction() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Button, ButtonLabel and the buttonVariants config they share.",
       blocks: [
         {
@@ -298,7 +289,7 @@ export function DepositAction() {
                 },
                 {
                   k: "asChild",
-                  v: "boolean. Default: false. Renders the single child via Radix Slot instead of a <button> — for a link that must look like a button. The loading spinner and disabled-from-loading logic are skipped in this mode, since there is no <button> to disable.",
+                  v: "boolean. Default: false. Renders the single child via Radix Slot instead of a <button>. For a link that must look like a button. The loading spinner and disabled-from-loading logic are skipped in this mode, since there is no <button> to disable.",
                 },
                 {
                   k: "disabled",
@@ -331,8 +322,8 @@ export function DepositAction() {
             <p className="type-small text-muted-foreground">
               The class-variance-authority function Button is built on
               (<Code>variant</Code>, <Code>size</Code>, <Code>emphasis</Code>). Exported so a
-              consumer can style a non-button element — an anchor rendered without{" "}
-              <Code>asChild</Code>, for instance — with the identical visual treatment.
+              consumer can style a non-button element: an anchor rendered without{" "}
+              <Code>asChild</Code>, for instance: with the identical visual treatment.
             </p>
           ),
         },
@@ -343,7 +334,7 @@ export function DepositAction() {
       id: "states",
       title: "States",
       description:
-        "Hover, focus and press are live below — interact with them directly.",
+        "Hover, focus and press are live below: interact with them directly.",
       blocks: [
         {
           body: (
@@ -351,14 +342,17 @@ export function DepositAction() {
               <StateCell label="rest">
                 <Button>Open Pack</Button>
               </StateCell>
-              <StateCell label="hover" note="Hover it">
+              <StateCell label="hover" note="lifts 1px, the fill darkens a step">
                 <Button>Open Pack</Button>
               </StateCell>
-              <StateCell label="focus-visible" note="Tab to it">
+              <StateCell label="focus-visible" note="the system focus ring, 2px off the pill">
                 <Button>Open Pack</Button>
               </StateCell>
-              <StateCell label="pressed" note="Click and hold">
+              <StateCell label="pressed" note="settles back to the line">
                 <Button>Open Pack</Button>
+              </StateCell>
+              <StateCell label="selected" note="aria-pressed: the accent fill stays">
+                <Button variant="secondary" aria-pressed="true">Watching</Button>
               </StateCell>
               <StateCell label="loading" note="spinner ahead of the label, aria-busy">
                 <Button loading>Open Pack</Button>
@@ -374,11 +368,11 @@ export function DepositAction() {
         },
         {
           body: (
-            <Note tone="action" title="Reading the N/A rows">
+            <Note tone="action" title="The outcome of a press belongs to the caller">
               <p>
-                <strong>success</strong> is N/A: a Button has no completion state of its own
+                <strong>success</strong> is N/A. A Button has no completion state of its own
                 to draw. The action it triggers is synchronous from the button&rsquo;s point of
-                view — press in, press out — and the outcome (a toast, a navigation, a
+                view, press in, press out, and the outcome (a toast, a navigation, a
                 dialog closing) is owned by whatever the press caused, not by the control
                 itself. See <Code>toaster</Code> and <Code>dialog</Code> for the outcome
                 half of the two-signal pattern.
@@ -407,7 +401,7 @@ export function DepositAction() {
                 { k: "Role", v: "button (native). No role attribute is set or needed." },
                 {
                   k: "Accessible name",
-                  v: "The rendered text content by default. An icon-only button (no visible text) must be given an explicit aria-label — the icon alone announces nothing.",
+                  v: "The rendered text content by default. An icon-only button (no visible text) must be given an explicit aria-label: the icon alone announces nothing.",
                 },
                 {
                   k: "State announcements",
@@ -419,7 +413,7 @@ export function DepositAction() {
                 },
                 {
                   k: "Target size",
-                  v: "icon-lg is 44px, exactly --size-target-min, and xl (≈54px) clears it; default (40px) and lg (≈43px) sit just under and take their target from the surrounding row. xs (28px) and sm (32px) are dense/internal-only precisely because they sit under the floor — RULES reserves them for chips inside a combobox or attachment, never a standalone target.",
+                  v: "icon-lg is 44px, exactly --size-target-min, and xl (≈54px) clears it; default (40px) and lg (≈43px) sit just under and take their target from the surrounding row. xs (28px) and sm (32px) are dense/internal-only precisely because they sit under the floor: RULES reserves them for chips inside a combobox or attachment, never a standalone target.",
                 },
               ]}
             />
@@ -441,7 +435,7 @@ export function DepositAction() {
                 { k: "Enter", v: "Activates the button (native <button> behaviour)." },
                 {
                   k: "During loading",
-                  v: "The control is disabled, so it is skipped by Tab and neither Space nor Enter can re-fire it — the platform-level guard against a double submit.",
+                  v: "The control is disabled, so it is skipped by Tab and neither Space nor Enter can re-fire it: the platform-level guard against a double submit.",
                 },
               ]}
             />
@@ -454,7 +448,7 @@ export function DepositAction() {
       id: "responsive",
       title: "Responsive",
       description:
-        "Button has no breakpoint classes of its own — size is a caller-chosen prop, fixed at every viewport, and the label is what actually adapts to a narrow box.",
+        "Button has no breakpoint classes of its own: size is a caller-chosen prop, fixed at every viewport, and the label is what actually adapts to a narrow box.",
       blocks: [
         {
           body: (
@@ -462,11 +456,11 @@ export function DepositAction() {
               items={[
                 {
                   k: "Optical heights",
-                  v: "Every size step is one optical class with no sm:/md:/lg: variant: the height is two block paddings plus one line box, never a min-h-* — a button does not shrink itself at a narrow viewport; a caller reaching for a smaller control on mobile passes a smaller size explicitly.",
+                  v: "Every size step is one optical class with no sm:/md:/lg: variant: the height is two block paddings plus one line box, never a min-h-*: a button does not shrink itself at a narrow viewport; a caller reaching for a smaller control on mobile passes a smaller size explicitly.",
                 },
                 {
                   k: "Width and truncation",
-                  v: "min-w-0 max-w-full shrink-0 whitespace-nowrap lets a Button shrink inside a narrow flex or grid parent without wrapping its label to a second line; ButtonLabel adds truncate for a label that must ellipsis rather than force the control wider — see the constrained-label specimen under Examples.",
+                  v: "min-w-0 max-w-full shrink-0 whitespace-nowrap lets a Button shrink inside a narrow flex or grid parent without wrapping its label to a second line; ButtonLabel adds truncate for a label that must ellipsis rather than force the control wider: see the constrained-label specimen under Examples.",
                 },
                 {
                   k: "Target size at 200% zoom",

@@ -10,7 +10,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Code, Meta, Row } from "@/components/ds/kit";
+import { Code, Meta, Note, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -56,7 +56,7 @@ export const spec: ComponentDocSpec = {
           TooltipProvider lives once, in <Code>app/layout.tsx</Code>, with{" "}
           <Code>delayDuration</Code> left at its default of 0. The specimens on
           this page rely on that root provider rather than wrapping
-          themselves — a page-level TooltipProvider would give this page its
+          themselves: a page-level TooltipProvider would give this page its
           own open delay, different from the one every other screen shares.
         </p>
       ),
@@ -66,7 +66,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Keep the label to a few words and put the real explanation in a Popover instead — a tooltip is a label, not a place for prose or a form.",
+        "Keep the label to a few words and put the real explanation in a Popover instead: a tooltip is a label, not a place for prose or a form.",
       language: "tsx",
       code: `import {
   Tooltip,
@@ -93,7 +93,7 @@ export function FilterButton() {
       id: "examples",
       title: "Examples",
       description:
-        "An icon-only trigger, and inline text acting as a trigger for supplementary information — cursor-help plus a dotted underline signal there is more to read without a visible icon.",
+        "An icon-only trigger, and inline text acting as a trigger for supplementary information: cursor-help plus a dotted underline signal there is more to read without a visible icon.",
       label: "Icon buttons and inline text",
       render: (
         <Row>
@@ -126,8 +126,64 @@ export function FilterButton() {
     },
     {
       kind: "disclosure",
+      id: "states",
+      title: "States",
+      description:
+        "A tooltip is closed or open. It opens on pointer hover and on keyboard focus of its trigger alike, and closes on Escape, blur or pointer leave; the trigger keeps its own hover, focus and pressed looks.",
+      blocks: [
+        {
+          body: (
+            <StateGrid cols={3}>
+              <StateCell label="closed" note="The trigger alone">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button variant="ghost" size="icon" aria-label="Filter packs">
+                      <Icon icon={SlidersHorizontal} size="md" tone="inherit" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>Filter packs</TooltipContent>
+                </Tooltip>
+              </StateCell>
+              <StateCell label="open on hover or focus" note="The ink label beside the trigger">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button variant="ghost" size="icon" aria-label="Filter packs">
+                      <Icon icon={SlidersHorizontal} size="md" tone="inherit" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>Filter packs</TooltipContent>
+                </Tooltip>
+              </StateCell>
+              <StateCell label="disabled trigger" note="Wrapped so the reason still opens">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <span tabIndex={0} className="inline-flex rounded-md focus-ring">
+                      <Button variant="ghost" size="icon" aria-label="Filter packs" disabled>
+                        <Icon icon={SlidersHorizontal} size="md" tone="inherit" />
+                      </Button>
+                    </span>
+                  </TooltipTrigger>
+                  <TooltipContent>Filters open once the packs load</TooltipContent>
+                </Tooltip>
+              </StateCell>
+            </StateGrid>
+          ),
+        },
+        {
+          body: (
+            <Note tone="action" title="Reading the N/A rows">
+              Loading, empty, error and success are N/A: a tooltip shows a short
+              label the page already has. A label that would need to wait for
+              data belongs in the page, not in a tooltip.
+            </Note>
+          ),
+        },
+      ],
+    },
+    {
+      kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "TooltipProvider",
@@ -136,7 +192,7 @@ export function FilterButton() {
               items={[
                 {
                   k: "delayDuration",
-                  v: "number (ms). Default: 0 on the raw Radix primitive, but this component's own default is overridden by the provider mounted once in app/layout.tsx at 200ms — see the note on the Preview and Installation sections.",
+                  v: "number (ms). Default: 0 on the raw Radix primitive, but this component's own default is overridden by the provider mounted once in app/layout.tsx at 200ms, see the note on the Preview and Installation sections.",
                 },
               ]}
             />
@@ -147,8 +203,8 @@ export function FilterButton() {
           body: (
             <Meta
               items={[
-                { k: "Tooltip", v: "Forwards every prop to Radix TooltipPrimitive.Root — open, onOpenChange, defaultOpen, delayDuration (overrides the provider's for this one instance)." },
-                { k: "TooltipTrigger", v: "Radix TooltipPrimitive.Trigger. Pass asChild to use an existing element — a Button, or plain text — as the trigger." },
+                { k: "Tooltip", v: "Forwards every prop to Radix TooltipPrimitive.Root: open, onOpenChange, defaultOpen, delayDuration (overrides the provider's for this one instance)." },
+                { k: "TooltipTrigger", v: "Radix TooltipPrimitive.Trigger. Pass asChild to use an existing element (a Button, or plain text) as the trigger." },
               ]}
             />
           ),
@@ -161,11 +217,11 @@ export function FilterButton() {
                 { k: "sideOffset", v: "number (px). Default: 6 (this component's own default, not Radix's)." },
                 {
                   k: "Box",
-                  v: "An optical-row at optical-md: 32px for one line, on the ink surface (bg-ink-surface, rounded-lg, shadow-lg), capped at max-w-72 (288px). A glyph or a Kbd placed in the content sits on the first line with even space round it, however far the words wrap — the caller passes no padding or gap.",
+                  v: "An optical-row at optical-md: 32px for one line, on the ink surface (bg-ink-surface, rounded-lg, shadow-lg), capped at max-w-72 (288px). A glyph or a Kbd placed in the content sits on the first line with even space round it, however far the words wrap: the caller passes no padding or gap.",
                 },
                 {
                   k: "...props",
-                  v: "Every Radix TooltipPrimitive.Content prop (side, align, collisionPadding, etc.), forwarded directly. Renders its own arrow (TooltipPrimitive.Arrow) automatically — content is capped at max-w-72, matching the \"short label\" contract.",
+                  v: "Every Radix TooltipPrimitive.Content prop (side, align, collisionPadding, etc.), forwarded directly. Renders its own arrow (TooltipPrimitive.Arrow) automatically: content is capped at max-w-72, matching the \"short label\" contract.",
                 },
               ]}
             />
@@ -178,7 +234,7 @@ export function FilterButton() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "role=\"tooltip\", shown on hover and on keyboard focus — never hover-only — with a shared open delay set once on the provider so timing cannot vary between screens.",
+        "role=\"tooltip\", shown on hover and on keyboard focus (never hover-only) with a shared open delay set once on the provider so timing cannot vary between screens.",
       blocks: [
         {
           body: (
@@ -191,7 +247,7 @@ export function FilterButton() {
                 },
                 {
                   k: "Keyboard equivalence",
-                  v: "Opens on keyboard focus of the trigger, not only pointer hover — the property RULES relies on to allow a tooltip as the delivery mechanism for a clipped label (see alert-dialog).",
+                  v: "Opens on keyboard focus of the trigger, not only pointer hover: the property RULES relies on to allow a tooltip as the delivery mechanism for a clipped label (see alert-dialog).",
                 },
                 {
                   k: "Touch equivalence",
@@ -217,7 +273,7 @@ export function FilterButton() {
             <Meta
               items={[
                 { k: "Tab / Shift+Tab", v: "Moving focus onto the trigger opens the tooltip immediately; moving away closes it." },
-                { k: "Escape", v: "Closes an open tooltip without moving focus. Where a tooltip and a modal overlay are both open (see alert-dialog's clipped-label tooltip), the topmost layer takes the key — the tooltip closes first." },
+                { k: "Escape", v: "Closes an open tooltip without moving focus. Where a tooltip and a modal overlay are both open (see alert-dialog's clipped-label tooltip), the topmost layer takes the key: the tooltip closes first." },
               ]}
             />
           ),
@@ -241,15 +297,15 @@ export function FilterButton() {
                 },
                 {
                   k: "collisionPadding",
-                  v: "Not set by this component (Radix default: 0), so the content can sit flush with the viewport edge before it flips — a caller documenting a product surface with a fixed header or rail should pass collisionPadding to keep tooltips clear of it.",
+                  v: "Not set by this component (Radix default: 0), so the content can sit flush with the viewport edge before it flips, a caller documenting a product surface with a fixed header or rail should pass collisionPadding to keep tooltips clear of it.",
                 },
                 {
                   k: "200% text zoom",
-                  v: "TooltipContent's own text is capped at max-w-72 and wraps rather than growing wider, so zoom increases its height, not its width — the flip logic above still applies at the larger footprint.",
+                  v: "TooltipContent's own text is capped at max-w-72 and wraps rather than growing wider, so zoom increases its height, not its width: the flip logic above still applies at the larger footprint.",
                 },
                 {
                   k: "RTL",
-                  v: "align=\"start\" / \"end\" are logical, not physical — Radix resolves them against the ambient dir, so a tooltip anchored to \"start\" opens from the same edge as a left-to-right reader's leading edge would expect once the page is mirrored.",
+                  v: "align=\"start\" / \"end\" are logical, not physical: Radix resolves them against the ambient dir, so a tooltip anchored to \"start\" opens from the same edge as a left-to-right reader's leading edge would expect once the page is mirrored.",
                 },
               ]}
             />

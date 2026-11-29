@@ -18,10 +18,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Icon } from "@/components/ui/icon";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Label } from "@/components/ui/label";
 import {
   SidebarHeader,
-  SidebarInput,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -56,7 +56,7 @@ export function TeamSwitcherHeader() {
             <DropdownMenuTrigger asChild>
               <SidebarMenuButton size="lg" tooltip={team.name}>
                 <Tile />
-                <span className="grid min-w-0 flex-1 text-left group-data-[collapsible=icon]:hidden">
+                <span className="grid min-w-0 flex-1 text-start group-data-[collapsible=icon]:hidden">
                   <span className="type-nav truncate text-foreground">
                     {team.name}
                   </span>
@@ -108,7 +108,7 @@ export function VersionSwitcherHeader() {
             <DropdownMenuTrigger asChild>
               <SidebarMenuButton size="lg" tooltip={`Version ${version}`}>
                 <Tile />
-                <span className="grid min-w-0 flex-1 text-left group-data-[collapsible=icon]:hidden">
+                <span className="grid min-w-0 flex-1 text-start group-data-[collapsible=icon]:hidden">
                   <span className="type-nav truncate text-foreground">
                     Documentation
                   </span>
@@ -145,22 +145,17 @@ export function SearchFormHeader() {
   return (
     <SidebarHeader>
       <form onSubmit={(event) => event.preventDefault()}>
-        <div className="relative">
-          <Label htmlFor="ds-sidebar-search" className="sr-only">
-            Search the docs
-          </Label>
-          <SidebarInput
-            id="ds-sidebar-search"
-            placeholder="Search the docs…"
-            className="pl-8"
-          />
-          <Icon
-            icon={Search}
-            size="sm"
-            tone="muted"
-            className="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 select-none"
-          />
-        </div>
+        <Label htmlFor="ds-sidebar-search" className="sr-only">
+          Search the docs
+        </Label>
+        {/* The glyph is an addon the group spaces (optical md, 32: the menu
+            rows' height), not an absolutely placed icon over hand padding. */}
+        <InputGroup>
+          <InputGroupAddon>
+            <Icon icon={Search} size="sm" tone="muted" />
+          </InputGroupAddon>
+          <InputGroupInput id="ds-sidebar-search" placeholder="Search the docs…" />
+        </InputGroup>
       </form>
     </SidebarHeader>
   );

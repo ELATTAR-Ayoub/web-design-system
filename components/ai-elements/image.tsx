@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -54,14 +54,15 @@ export const Image = ({
         <Icon icon={CircleAlertIcon} />
         <AlertTitle>{error === true ? "The image couldn't be generated" : error}</AlertTitle>
         <AlertDescription>
-          {onRetry ? (
-            <Button onClick={onRetry} size="xs" type="button" variant="outline">
+          {onRetry ? "Try again, or adjust the prompt." : "Adjust the prompt and generate it again."}
+        </AlertDescription>
+        {onRetry ? (
+          <AlertAction>
+            <Button onClick={onRetry} type="button" variant="outline">
               Try again
             </Button>
-          ) : (
-            "Adjust the prompt and generate it again."
-          )}
-        </AlertDescription>
+          </AlertAction>
+        ) : null}
       </Alert>
     );
   }

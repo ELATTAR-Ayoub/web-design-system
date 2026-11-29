@@ -9,9 +9,9 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "use-reduced-motion",
   omitted: {
-    states: "usePrefersReducedMotion returns a boolean, not a rendered element — there is no hover, focus, loading or disabled state for a value with no markup of its own.",
+    states: "usePrefersReducedMotion returns a boolean, not a rendered element: there is no hover, focus, loading or disabled state for a value with no markup of its own.",
     accessibility: "The hook renders nothing itself, so it has no name, role or announcement; the motion it gates belongs to whatever component reads its return value.",
-    keyboard: "Nothing here is focusable — the hook is a subscription to a media query, not an interactive target reachable by Tab.",
+    keyboard: "Nothing here is focusable: the hook is a subscription to a media query, not an interactive target reachable by Tab.",
   },
   sections: [
     {
@@ -61,7 +61,7 @@ export function ReducedMotionSpecimen() {
       id: "usage",
       title: "Usage",
       description:
-        "The one case CSS cannot reach: motion driven directly from JavaScript — a value written to style on every pointer move, a canvas, a physics loop.",
+        "The one case CSS cannot reach: motion driven directly from JavaScript, a value written to style on every pointer move, a canvas, a physics loop.",
       language: "tsx",
       code: `import { usePrefersReducedMotion } from "@/hooks/use-reduced-motion";
 
@@ -83,7 +83,7 @@ function TextPressure() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "usePrefersReducedMotion(): boolean",
@@ -109,7 +109,7 @@ function TextPressure() {
             <Note tone="action">
               Anything whose movement is a keyframe or a CSS transition is already
               handled by the blanket rule in <Code>styles/motion.css</Code> and should
-              not ask this hook at all — reaching for it there is how a second,
+              not ask this hook at all: reaching for it there is how a second,
               divergent motion policy starts. It exists only for motion a{" "}
               <Code>requestAnimationFrame</Code> loop or similar drives directly, which
               CSS has no opinion about.
@@ -123,7 +123,7 @@ function TextPressure() {
       id: "responsive",
       title: "Responsive",
       description:
-        "This hook's \"responsive\" axis is not viewport width — it's an environmental preference, read the same way at every size.",
+        "This hook's \"responsive\" axis is not viewport width: it's an environmental preference, read the same way at every size.",
       blocks: [
         {
           body: (
@@ -135,7 +135,7 @@ function TextPressure() {
                     <>
                       <Code>usePrefersReducedMotion()</Code> reads{" "}
                       <Code>prefers-reduced-motion</Code>, an OS-level setting with no
-                      relationship to viewport width — the value it returns does not
+                      relationship to viewport width: the value it returns does not
                       change as the window resizes. Measured on this page itself: no
                       overflow at 375, 768, 1440 or 1920px.
                     </>
@@ -147,11 +147,11 @@ function TextPressure() {
                 },
                 {
                   k: "RTL",
-                  v: "No RTL overflow measured. The hook has no directional behaviour — a reduced-motion preference reads identically in either writing direction.",
+                  v: "No RTL overflow measured. The hook has no directional behaviour: a reduced-motion preference reads identically in either writing direction.",
                 },
                 {
                   k: "live, not one-shot",
-                  v: "The subscription is the media query's change event via useSyncExternalStore, so a reader who toggles the OS setting while the page is open sees the value flip immediately — a component driving a requestAnimationFrame loop from it can stop mid-animation rather than only respecting the setting at mount.",
+                  v: "The subscription is the media query's change event via useSyncExternalStore, so a reader who toggles the OS setting while the page is open sees the value flip immediately: a component driving a requestAnimationFrame loop from it can stop mid-animation rather than only respecting the setting at mount.",
                 },
               ]}
             />

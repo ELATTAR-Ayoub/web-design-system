@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { ConversationPreview, ConversationStateGrid } from "./conversation-specimen";
 import { meta } from "./meta";
@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A scrolling log of six messages. It starts at the bottom; scroll up and the round, lifted button appears to jump back to the latest message. The corner button downloads the thread as Markdown.",
+        "A scrolling log of six messages. It starts at the bottom; once the reader scrolls up, a round, lifted button appears that jumps back to the latest message. The corner button downloads the thread as Markdown.",
       label: "Conversation",
       render: <ConversationPreview />,
       source: `import {
@@ -40,7 +40,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It also needs the use-stick-to-bottom package the source imports.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It also needs the use-stick-to-bottom package the source imports.
         </p>
       ),
     },
@@ -81,7 +81,7 @@ export const spec: ComponentDocSpec = {
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest</strong>: pinned to the bottom, so new content scrolls into view; resizing animates (
-                <code className="type-code">initial=&quot;smooth&quot; resize=&quot;smooth&quot;</code>). Scroll up and it stops following until the
+                <Code>initial=&quot;smooth&quot; resize=&quot;smooth&quot;</Code>). Scrolled up, it stops following until the
                 reader returns. <strong>empty</strong>: the thread has no messages, shown by ConversationEmptyState (title, description and an
                 optional icon, or your own children). <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: only on
                 the two buttons, which are system Buttons (the scroll button a secondary pill lifted on the popover surface, the download a
@@ -89,8 +89,8 @@ export const spec: ComponentDocSpec = {
                 the log is not at the bottom, which is its one visibility rule. <strong>loading</strong>: N/A, a log has no loading state of its own;
                 the reply being streamed is the message&apos;s. <strong>success</strong> and <strong>error</strong>: N/A, nothing here reports a
                 result; the download button saves a file and gives no confirmation, so a caller that wants one shows a toast.{" "}
-                <strong>disabled</strong>: ConversationDownload disables itself while <code className="type-code">messages</code> is empty — there
-                is nothing to download yet — and keeps its place at 40% opacity; the scroll button accepts Button&apos;s disabled prop but has no
+                <strong>disabled</strong>: ConversationDownload disables itself while <Code>messages</Code> is empty: there
+                is nothing to download yet: and keeps its place at 40% opacity; the scroll button accepts Button&apos;s disabled prop but has no
                 reason to use it.
               </p>
             </Note>
@@ -101,7 +101,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/conversation.tsx.",
       blocks: [
         {
@@ -180,7 +180,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "Role", v: 'role="log" on the Conversation. A log is a polite live region, so a screen reader announces text added at the bottom.' },
                 { k: "Name", v: 'Pass aria-label to Conversation (the workspace uses "Conversation"); a log with no name is announced as just "log".' },
-                { k: "Icon-only buttons", v: "ConversationScrollButton and ConversationDownload render an icon and no text, so each carries a default name — “Scroll to the latest message” and “Download conversation”. An aria-label you pass wins." },
+                { k: "Icon-only buttons", v: "ConversationScrollButton and ConversationDownload render an icon and no text, so each carries a default name: “Scroll to the latest message” and “Download conversation”. An aria-label you pass wins." },
                 { k: "Target size", v: "Both buttons are size icon, 40px, which meets the icon-only floor." },
                 { k: "Keyboard", v: "The log scrolls with the arrow keys, Page Up and Page Down once focused or when a child is. The buttons take Tab and Enter or Space. The scroll button leaves the tab order when it disappears at the bottom." },
                 { k: "Motion", v: "Stick-to-bottom scrolls with the smooth setting. The following is done by use-stick-to-bottom in JavaScript, not by a CSS animation, so the blanket rule in styles/motion.css does not cover it. The Conversation itself has no CSS motion." },
@@ -201,14 +201,14 @@ export const spec: ComponentDocSpec = {
               <p>
                 A chat that appends at the bottom has two jobs a plain scroll box does not: follow the new text without yanking a reader who has
                 scrolled up, and offer a way back. use-stick-to-bottom does both, and Conversation wraps it with the log role and the buttons. The
-                AgentWorkspace uses it in <code className="type-code">components/agent/workspace/workspace-thread.tsx</code>: one Conversation with
+                AgentWorkspace uses it in <Code>components/agent/workspace/workspace-thread.tsx</Code>: one Conversation with
                 the thread inside ConversationContent, a ConversationEmptyState holding the greeting and the starter suggestions when the thread is
                 empty, and a ConversationScrollButton.
               </p>
               <p className="mt-3">
-                The vendored changes: the scroll and download buttons dropped the arbitrary centring (<code className="type-code">left-[50%]
-                translate-x-[-50%]</code> became <code className="type-code">left-1/2 -translate-x-1/2</code>) and the redundant{" "}
-                <code className="type-code">rounded-full</code> and dark-mode background overrides, since Button&apos;s variants already
+                The vendored changes: the scroll and download buttons dropped the arbitrary centring (<Code>left-[50%]
+                translate-x-[-50%]</Code> became <Code>left-1/2 -translate-x-1/2</Code>) and the redundant{" "}
+                <Code>rounded-full</Code> and dark-mode background overrides, since Button&apos;s variants already
                 carry their radius and themed colours; both carry a default accessible name; and the download button disables itself on an empty
                 thread. The empty state uses type-nav and type-small, and the icons go through the system
                 Icon.

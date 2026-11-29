@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 
@@ -46,7 +44,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger optical-row optical-xl relative flex-1 rounded-xl text-start type-nav text-foreground outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40",
+          "group/accordion-trigger optical-row optical-xl relative flex-1 rounded-xl text-start type-nav text-foreground outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-ring disabled-dim",
           className
         )}
         {...props}
@@ -77,7 +75,7 @@ function AccordionContent({
           answer starts under the question's first letter. */}
       <div
         className={cn(
-          "optical-inline optical-xl pb-(--py-xl) text-muted-foreground [&_a]:text-action-ink [&_a]:underline [&_a]:underline-offset-[0.2em] [&_p:not(:last-child)]:mb-4",
+          "optical-inline optical-xl pb-(--py-xl) text-muted-foreground prose-links [&_p:not(:last-child)]:mb-4",
           className
         )}
       >

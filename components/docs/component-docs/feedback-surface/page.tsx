@@ -4,6 +4,7 @@ import { Meta, Note } from "@/components/ds/kit";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { Icon } from "@/components/ui/icon";
+import { cn } from "@/lib/utils";
 
 import { meta } from "./meta";
 
@@ -24,7 +25,7 @@ function Callout({
   tint?: string;
 }) {
   return (
-    <div role="note" className={`optical-row optical-xl type-body rounded-xl ${tint}`}>
+    <div role="note" className={cn("optical-row optical-xl type-body rounded-xl", tint)}>
       <Icon icon={icon} size="lg" tone={tone} />
       <p className="min-w-0 text-muted-foreground">
         <strong className="text-foreground">{lead}</strong> {body}
@@ -53,7 +54,7 @@ function FeedbackSurfaceSpecimen() {
 export const spec: ComponentDocSpec = {
   name: "feedback-surface",
   omitted: {
-    states: "The callout has no interaction of its own. A toast's entrance and exit, or an alert's dismiss control, belong to those components and are documented on their pages.",
+    states: "The callout has no interaction of its own; its neutral, success, warning and error tones are the Effect above. A toast's entrance and exit, or an alert's dismiss control, belong to those components and are documented on their pages.",
     keyboard: "The surface is a filled box with no focusable part. Any dismiss or action button inside it carries its own keyboard behaviour.",
     responsive: "The row is a glyph and a fluid body, so the text simply wraps at any width and the glyph stays on the first line. There is no breakpoint rule of its own.",
     api: "There is no component here: it is the class recipe Alert, Toaster and Note compose. The props a reader wants belong to those components.",

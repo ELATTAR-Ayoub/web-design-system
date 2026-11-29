@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { ShimmerExamples, ShimmerPreview, ShimmerStateGrid } from "./shimmer-specimen";
@@ -25,7 +25,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It needs the anim-shimmer-text utility in styles/motion.css and no other package.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It needs the anim-shimmer-text utility in styles/motion.css and no other package.
         </p>
       ),
     },
@@ -59,7 +59,7 @@ export const spec: ComponentDocSpec = {
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>loading</strong>: the only state it has. A gradient from the muted foreground to the full foreground sweeps across the text
-                (<code className="type-code">anim-shimmer-text</code>), forever, until the caller unmounts it. <strong>rest</strong>: N/A, there is
+                (<Code>anim-shimmer-text</Code>), forever, until the caller unmounts it. <strong>rest</strong>: N/A, there is
                 no still version; to stop it, render ordinary text instead. <strong>hover</strong>, <strong>focus-visible</strong> and{" "}
                 <strong>pressed</strong>: N/A, it is not interactive. <strong>disabled</strong>: N/A for the same reason.{" "}
                 <strong>success</strong> and <strong>error</strong>: N/A, it reports nothing; swap it for the result. <strong>empty</strong>: an
@@ -87,7 +87,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/shimmer.tsx.",
       blocks: [
         {
@@ -96,7 +96,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "children", v: "string, required. Not a ReactNode: the text is the only thing painted." },
+                { k: "children", v: "string, required. Not a ReactNode. The text is the only thing painted." },
                 { k: "as?", v: 'ElementType, default "p". The element to render.' },
                 { k: "className?", v: 'string. Merged after "anim-shimmer-text inline-block".' },
                 { k: "duration?", v: "number. Deprecated and unused: timing comes from the --duration-shimmer token." },
@@ -138,9 +138,9 @@ export const spec: ComponentDocSpec = {
               <p>
                 A shimmer says &quot;still going&quot; without a spinner taking space. The AgentWorkspace uses it in three places: the chain-of-thought
                 header shows &quot;Working…&quot; in{" "}
-                <code className="type-code">components/agent/workspace/workspace-reply.tsx</code>; a running step&apos;s title in{" "}
-                <code className="type-code">components/agent/workspace/run-inline.tsx</code>; and the composer&apos;s status line in{" "}
-                <code className="type-code">components/agent/workspace/workspace-composer.tsx</code>. Inside the vendored Reasoning, the trigger
+                <Code>components/agent/workspace/workspace-reply.tsx</Code>; a running step&apos;s title in{" "}
+                <Code>components/agent/workspace/run-inline.tsx</Code>; and the composer&apos;s status line in{" "}
+                <Code>components/agent/workspace/workspace-composer.tsx</Code>. Inside the vendored Reasoning, the trigger
                 uses it for &quot;Thinking...&quot;.
               </p>
               <p className="mt-3">

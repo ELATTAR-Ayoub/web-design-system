@@ -17,6 +17,8 @@ import {
 } from "@/components/ui/input-group"
 import { SearchIcon, CheckIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
+import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import {
   menuRowClassName,
@@ -129,6 +131,9 @@ function CommandInput({
   )
 }
 
+const commandListClassName =
+  "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none"
+
 function CommandList({
   className,
   ...props
@@ -136,10 +141,7 @@ function CommandList({
   return (
     <CommandPrimitive.List
       data-slot="command-list"
-      className={cn(
-        "no-scrollbar max-h-72 scroll-py-1 overflow-x-hidden overflow-y-auto outline-none",
-        className
-      )}
+      className={cn(commandListClassName, className)}
       {...props}
     />
   )
@@ -155,6 +157,90 @@ function CommandEmpty({
       className={cn("optical optical-xl justify-center text-center type-small text-muted-foreground", className)}
       {...props}
     />
+  )
+}
+
+// Varied, deterministic label widths, so the rows read as a list and the
+// server and client render the same thing.
+const LOADING_WIDTHS = ["w-3/5", "w-2/5", "w-3/4", "w-1/2", "w-2/3"] as const
+
+/* The list while its items are still arriving: skeleton rows on the item's
+   own footprint (an `optical-md` row, 32 at 14/20, icon in the icon slot), so
+   nothing jumps when the real rows land. It IS the list, busy: render it
+   instead of `CommandList`, so the search field still controls a listbox and
+   assistive tech hears the list named by what is loading. */
+function CommandLoading({
+  rows = 3,
+  icon = false,
+  label = "Loading",
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof CommandPrimitive.List>, "children"> & {
+  /** How many rows to hold (default 3). */
+  rows?: number
+  /** Hold the leading icon slot too, for lists whose items start with a glyph. */
+  icon?: boolean
+  /** What is loading, for assistive tech ("Loading models"). */
+  label?: string
+}) {
+  return (
+    <CommandPrimitive.List
+      data-slot="command-list"
+      aria-busy="true"
+      label={label}
+      className={cn(commandListClassName, className)}
+      {...props}
+    >
+      <div data-slot="command-loading" aria-hidden className="flex flex-col">
+        {Array.from({ length: rows }, (_, row) => (
+          <div
+            key={row}
+            data-slot="command-loading-row"
+            className="optical optical-md flex items-center rounded-md type-small"
+          >
+            {icon && <Skeleton data-optical-icon="" className="rounded-sm" />}
+            <Skeleton className={cn("h-4", LOADING_WIDTHS[row % LOADING_WIDTHS.length])} />
+          </div>
+        ))}
+      </div>
+    </CommandPrimitive.List>
+  )
+}
+
+/* The list could not load: what happened, and the way forward, on the empty
+   state's band. Like `CommandLoading` it takes the list's place; the listbox
+   stays mounted but hidden, so the search field never points at nothing. */
+function CommandError({
+  onRetry,
+  retryLabel = "Try again",
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"div"> & {
+  /** Offer a retry; without it the message stands alone. */
+  onRetry?: () => void
+  retryLabel?: string
+}) {
+  return (
+    <>
+      <CommandPrimitive.List data-slot="command-list" hidden />
+      <div
+        role="alert"
+        data-slot="command-error"
+        className={cn(
+          "optical-band optical-xl flex flex-col items-center text-center type-small text-muted-foreground prose-links",
+          className
+        )}
+        {...props}
+      >
+        {children}
+        {onRetry && (
+          <Button onClick={onRetry} size="sm" type="button" variant="secondary">
+            {retryLabel}
+          </Button>
+        )}
+      </div>
+    </>
   )
 }
 
@@ -235,8 +321,10 @@ export {
   CommandInput,
   CommandList,
   CommandEmpty,
+  CommandError,
   CommandGroup,
   CommandItem,
+  CommandLoading,
   CommandShortcut,
   CommandSeparator,
 }

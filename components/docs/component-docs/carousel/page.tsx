@@ -24,9 +24,28 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
+
+/** A one-line slide for the arrow-state cells: the track is what matters. */
+function MiniTrack({ count }: { count: number }) {
+  return (
+    <Carousel opts={{ align: "start" }} className="mx-12 w-full max-w-32">
+      <CarouselContent>
+        {PACKS.slice(0, count).map(([name]) => (
+          <CarouselItem key={name}>
+            <div className="type-small optical optical-md justify-center rounded-md bg-muted text-foreground">
+              {name}
+            </div>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPrevious />
+      <CarouselNext />
+    </Carousel>
+  );
+}
 
 const PACKS: [string, string][] = [
   ["Eclipse Vault", "$48.00"],
@@ -45,7 +64,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "The featured pack carousel on the landing page. Arrows are always visible and it is fully keyboard navigable — a carousel you can only swipe is inaccessible.",
+        "The featured pack carousel on the landing page. Arrows are always visible and it is fully keyboard navigable: a carousel you can only swipe is inaccessible.",
       render: (
         <Panel label="Featured packs">
           <Carousel opts={{ align: "start" }} className="w-full">
@@ -161,10 +180,21 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
       id: "states",
       title: "States",
       description:
-        "A carousel of fetched items has three states before it has slides. Loading keeps the track: the same items at the same basis, each a Skeleton of the loaded card's own blocks, so nothing reflows when the data lands. Empty and error replace the track, because arrows over nothing are a control that cannot act — and both say what to do next.",
+        "The arrows disable themselves at either end of the track and never disappear, so the layout holds. A carousel of fetched items has three states before it has slides. Loading keeps the track: the same items at the same basis, each a Skeleton of the loaded card's own blocks, so nothing reflows when the data lands. Empty and error replace the track, because arrows over nothing are a control that cannot act, and both say what to do next.",
       label: "Featured packs: loading · empty · error",
       render: (
         <div className="grid gap-4">
+          <StateGrid cols={3}>
+            <StateCell label="at the start" note="Previous is disabled, Next is ready">
+              <MiniTrack count={3} />
+            </StateCell>
+            <StateCell label="hover and focus-visible" note="The arrow is a Button: its hover fill, and the focus ring on keyboard focus">
+              <MiniTrack count={3} />
+            </StateCell>
+            <StateCell label="nothing to scroll" note="One slide: both arrows disabled, still in place">
+              <MiniTrack count={1} />
+            </StateCell>
+          </StateGrid>
           <Panel label="loading" note="Skeleton slides at the loaded footprint">
             <Carousel opts={{ align: "start" }} className="w-full" aria-busy="true">
               <CarouselContent>
@@ -199,7 +229,7 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
             </Carousel>
             <span className="sr-only">Loading featured packs</span>
           </Panel>
-          <Panel label="empty" note="No track, no arrows — a way forward">
+          <Panel label="empty" note="No track, no arrows: a way forward">
             <Empty>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
@@ -273,7 +303,7 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Carousel, its parts, and the useCarousel hook they share context through.",
       blocks: [
         {
@@ -290,7 +320,7 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
                   k: "orientation",
                   v: "\"horizontal\" | \"vertical\". Default: \"horizontal\". Sets Embla's scroll axis and CarouselContent's flex direction and gap side.",
                 },
-                { k: "setApi", v: "(api: CarouselApi) => void. Escape hatch to read Embla's own API — scrollTo, selectedScrollSnap, etc." },
+                { k: "setApi", v: "(api: CarouselApi) => void. Escape hatch to read Embla's own API: scrollTo, selectedScrollSnap, etc." },
               ]}
             />
           ),
@@ -306,7 +336,7 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
                 },
                 {
                   k: "CarouselItem",
-                  v: "role=\"group\" aria-roledescription=\"slide\". Sizing is entirely className-driven — control item width with basis-* (e.g. basis-1/2 lg:basis-1/3).",
+                  v: "role=\"group\" aria-roledescription=\"slide\". Sizing is entirely className-driven: control item width with basis-* (e.g. basis-1/2 lg:basis-1/3).",
                 },
               ]}
             />
@@ -319,7 +349,7 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
               items={[
                 {
                   k: "(shared)",
-                  v: "React.ComponentProps<typeof Button> — both render a real Button (variant \"secondary\", size \"icon-sm\" by default: a filled 32px circle) positioned absolutely 48px outside the track, disabled automatically at the corresponding end of the track. Each carries a visually-hidden \"Previous slide\" / \"Next slide\" label.",
+                  v: "React.ComponentProps<typeof Button>: both render a real Button (variant \"secondary\", size \"icon-sm\" by default: a filled 32px circle) positioned absolutely 48px outside the track, disabled automatically at the corresponding end of the track. Each carries a visually-hidden \"Previous slide\" / \"Next slide\" label.",
                 },
               ]}
             />
@@ -329,7 +359,7 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
           label: "useCarousel",
           body: (
             <p className="type-small text-muted-foreground">
-              The context hook CarouselPrevious/Next are built on — carouselRef,
+              The context hook CarouselPrevious/Next are built on: carouselRef,
               api, orientation, scrollPrev, scrollNext, canScrollPrev,
               canScrollNext. Exported for a custom control that needs the same
               state without hand-rolling a second Embla instance. Throws if used
@@ -352,7 +382,7 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
                 { k: "CarouselItem", v: "role=\"group\" aria-roledescription=\"slide\" on every slide." },
                 {
                   k: "Arrow buttons",
-                  v: "Real disabled <button> elements at either end of the track — removed from interaction and, by platform convention, from the tab sequence's active set, without extra ARIA.",
+                  v: "Real disabled <button> elements at either end of the track, removed from interaction and, by platform convention, from the tab sequence's active set, without extra ARIA.",
                 },
                 {
                   k: "Accessible name",
@@ -375,7 +405,7 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
             <Meta
               items={[
                 { k: "Tab / Shift+Tab", v: "Moves focus through the carousel's focusable content in document order, including the two arrow buttons." },
-                { k: "ArrowLeft", v: "Scrolls to the previous slide. Bound unconditionally by this component — it fires regardless of orientation, so a vertical carousel is still driven by Left/Right rather than Up/Down." },
+                { k: "ArrowLeft", v: "Scrolls to the previous slide. Bound unconditionally by this component: it fires regardless of orientation, so a vertical carousel is still driven by Left/Right rather than Up/Down." },
                 { k: "ArrowRight", v: "Scrolls to the next slide. Same unconditional binding as ArrowLeft." },
                 { k: "Enter / Space on an arrow button", v: "Activates that button (native <button> behaviour)." },
               ]}
@@ -394,10 +424,10 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
           body: (
             <Note tone="action" title="Two slides on mobile, three from lg">
               <p>
-                The preview above uses <code className="type-code">basis-1/2 lg:basis-1/3</code> on
+                The preview above uses <Code>basis-1/2 lg:basis-1/3</Code> on
                 each CarouselItem: two cards fit the narrow viewport, three fit
                 from the lg breakpoint (1024px) up. There is no separate
-                responsive prop — this is a plain Tailwind width class, so any
+                responsive prop: this is a plain Tailwind width class, so any
                 breakpoint the system defines (768px, 1024px) can drive it.
               </p>
             </Note>

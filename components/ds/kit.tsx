@@ -21,6 +21,12 @@ import { siblings, type DsGroup } from "@/lib/ds/nav";
 const SURFACE = "rounded-xl bg-muted p-1.5";
 const TILE = "rounded-md bg-background";
 
+/** A card link's arrow leans the way it goes on hover and on keyboard focus. */
+const ARROW_ON =
+  "transition-transform duration-normal ease-enter group-hover:translate-x-0.75 group-focus-visible:translate-x-0.75";
+const ARROW_BACK =
+  "transition-transform duration-normal ease-enter group-hover:-translate-x-0.75 group-focus-visible:-translate-x-0.75";
+
 export type PageFact = { k: string; v: React.ReactNode };
 
 /** The page header: an optional label, the serif page title (the only serif on
@@ -267,6 +273,27 @@ export function Code({ children }: { children: React.ReactNode }) {
   );
 }
 
+function DoDontList({ title, items, icon, tone }: {
+  title: string;
+  items: string[];
+  icon: typeof Check;
+  tone: "success" | "error";
+}) {
+  return (
+    <div className="flex flex-col gap-2.5 rounded-xl bg-muted p-4.5">
+      <p className="type-nav text-foreground">{title}</p>
+      <ul className="flex flex-col gap-1.5">
+        {items.map((d) => (
+          <li key={d} className="optical-mark type-small text-muted-foreground">
+            <Icon icon={icon} size="sm" tone={tone} />
+            <span>{d}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function DoDont({
   dos,
   donts,
@@ -276,28 +303,8 @@ export function DoDont({
 }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <div className="flex flex-col gap-2.5 rounded-xl bg-muted p-4.5">
-        <p className="type-nav text-foreground">Do</p>
-        <ul className="flex flex-col gap-1.5">
-          {dos.map((d) => (
-            <li key={d} className="optical-mark type-small text-muted-foreground">
-              <Icon icon={Check} size="sm" tone="success" />
-              <span>{d}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="flex flex-col gap-2.5 rounded-xl bg-muted p-4.5">
-        <p className="type-nav text-foreground">Don&rsquo;t</p>
-        <ul className="flex flex-col gap-1.5">
-          {donts.map((d) => (
-            <li key={d} className="optical-mark type-small text-muted-foreground">
-              <Icon icon={X} size="sm" tone="error" />
-              <span>{d}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <DoDontList title="Do" items={dos} icon={Check} tone="success" />
+      <DoDontList title="Don’t" items={donts} icon={X} tone="error" />
     </div>
   );
 }
@@ -358,7 +365,7 @@ export function IndexCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col gap-2 rounded-xl bg-muted p-5 outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="group flex flex-col gap-2 rounded-xl bg-muted p-5 transition-colors duration-fast ease-enter hover:bg-accent focus-ring"
     >
       <div className="optical-mark type-h5 justify-between">
         <h3 className="text-foreground">{title}</h3>
@@ -366,7 +373,7 @@ export function IndexCard({
           icon={ArrowRight}
           size="md"
           tone="muted"
-          className="transition-transform duration-normal ease-enter group-hover:translate-x-0.75 group-focus-visible:translate-x-0.75"
+          className={ARROW_ON}
         />
       </div>
       <p className="type-small grow text-muted-foreground">{blurb}</p>
@@ -388,7 +395,7 @@ export function IndexCard({
 
 /** One optical box: the arrow sits as far from the edge as from the text. */
 const PAGER_LINK =
-  "group optical optical-xl type-small flex min-w-0 items-center rounded-xl bg-muted outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "group optical optical-xl type-small flex min-w-0 items-center rounded-xl bg-muted transition-colors duration-fast ease-enter hover:bg-accent focus-ring";
 
 /** Previous and next page: two filled cards, no rule above them. */
 export function Pager({
@@ -410,7 +417,7 @@ export function Pager({
             icon={ArrowLeft}
             size="md"
             tone="muted"
-            className="transition-transform duration-normal ease-enter group-hover:-translate-x-0.75"
+            className={ARROW_BACK}
           />
           <span className="flex min-w-0 flex-col gap-0.5">
             <span className="type-label text-muted-foreground">Previous</span>
@@ -423,7 +430,7 @@ export function Pager({
       {next ? (
         <Link
           href={next.href}
-          className={cn(PAGER_LINK, "justify-end text-right sm:col-start-2")}
+          className={cn(PAGER_LINK, "justify-end text-end sm:col-start-2")}
         >
           <span className="flex min-w-0 flex-col gap-0.5">
             <span className="type-label text-muted-foreground">Next</span>
@@ -433,7 +440,7 @@ export function Pager({
             icon={ArrowRight}
             size="md"
             tone="muted"
-            className="transition-transform duration-normal ease-enter group-hover:translate-x-0.75"
+            className={ARROW_ON}
           />
         </Link>
       ) : null}

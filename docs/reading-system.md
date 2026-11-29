@@ -173,6 +173,8 @@ apply classes, they never re-type the math.
 | `optical-mark` | A mark row (glyph + wrapping text) inside a container that owns its padding: step lines, do/don't items, status lines. Replaces local `MARK_ROW` consts. |
 | `disclosure-row` | Collapsible header: full-width row (+ `optical` + size), hover fill, trailing `[data-disclosure-chevron]` rotates when open. |
 | `disclosure-row-quiet` | Modifier: muted text that brightens on hover, no fill, 8px taller hit area (reasoning, chain of thought, task). Focus ring is built into `disclosure-row`. |
+| `disclosure-row-inset` / `disclosure-body` | Inset focus ring for a disclosure row flush in a clipping card; the 8px side/bottom inset of its body. |
+| `hit-area-block` | `hit-area` that only reaches in the block axis. |
 | `ink-icon-button` | Quiet glyph button on the ink surface. Pair with a ghost `Button size="icon-*"`. |
 | `optical-square` | Force a square when the glyph lives where the optical box cannot see it (shadow DOM). |
 | `optical-slot` | Icon slot inside a larger optical box (select value, menu row content); glyph gets the optical inset. |
@@ -180,6 +182,11 @@ apply classes, they never re-type the math.
 | `optical-band` | Even band: `--py` on every side and between children (dialog/sheet footer button rows). |
 | `segmented-track` / `segmented-thumb` | A segmented control (tabs default, toggle group, theme toggle, chart series toggles): concentric pill track and thumb; segment size from the track's `optical-*` (default sm, 28). Segments are `optical optical-pill`. |
 | `focus-ring` / `invalid-ring` / `hit-area` | The three repeated interaction marks: keyboard focus ring, aria-invalid ring, invisible 44px target for small controls (owner `relative`). |
+| `disabled-dim` | The one disabled look (`:disabled` and `aria-disabled`): no pointer, 40% opacity. |
+| `glyph-fit` | Raw svg children of a non-optical container take `--icon-size`. |
+| `optical-vars` | `--py`/`--px` without the box (size via `optical-*`), for an element that hands them to children. |
+| `inline-code` | Inline code in running text: muted fill, sm corner (pair with `type-code`). |
+| `focus-ring-within` / `invalid-ring-within` / `focus-ring-inset` | Rings drawn on a container for a focused/invalid child; inset ring for rows inside clipping panels. `invalid-ring` also matches `[data-invalid]`. |
 | `optical-inline` | Inline padding only, `px` derived from the size: a header/footer band whose block padding is set elsewhere. |
 
 Rules:

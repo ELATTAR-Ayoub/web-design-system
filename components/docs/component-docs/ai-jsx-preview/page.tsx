@@ -24,7 +24,7 @@ export const spec: ComponentDocSpec = {
       notes: (
         <>
           <p className="type-small text-muted-foreground">
-            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry.
+            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry.
           </p>
           <p className="type-small mt-2 text-muted-foreground">
             {"It depends on the react-jsx-parser package, which parses the string into React elements. Only HTML elements and the components you pass in components are available to the markup."}
@@ -72,7 +72,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/jsx-preview.tsx.",
       blocks: [
         {

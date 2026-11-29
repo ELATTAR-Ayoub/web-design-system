@@ -199,6 +199,23 @@ describe("InputOTP", () => {
     expect(field).toHaveValue("1234");
   });
 
+  it("carries aria-invalid from the field to every slot, which draws the ring", () => {
+    const { container } = render(
+      <InputOTP maxLength={2} aria-label="One-time code" aria-invalid>
+        <InputOTPGroup>
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+        </InputOTPGroup>
+      </InputOTP>,
+    );
+    const slots = container.querySelectorAll('[data-slot="input-otp-slot"]');
+    expect(slots).toHaveLength(2);
+    for (const slot of slots) {
+      expect(slot).toHaveAttribute("aria-invalid", "true");
+      expect(slot.className).toMatch(/(?:^|\s)invalid-ring(?:\s|$)/);
+    }
+  });
+
   it("has no axe violations", async () => {
     const { container } = render(
       <InputOTP maxLength={2} aria-label="One-time code">

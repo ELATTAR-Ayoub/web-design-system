@@ -26,13 +26,17 @@ function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const emptyMediaVariants = cva(
-  "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none",
   {
     variants: {
       variant: {
         default: "bg-transparent",
-        // An icon-only optical lg pill: a 40px circle, the glyph concentric.
-        icon: "optical optical-lg optical-pill type-small bg-background text-muted-foreground",
+        // A circle one optical lg control across (40 at 14/20), the glyph
+        // centred. The side is set, not grown from the glyph: a 24px glyph
+        // is taller than the 20px line, and would stretch an optical box to
+        // 40×44.
+        // A raw svg takes the 16px glyph; an <Icon> keeps its own size.
+        icon: "optical-lg optical-pill size-[calc(2*var(--py)+var(--lh))] type-small [--py:var(--py-size)] glyph-md bg-background text-muted-foreground *:[svg]:size-(--icon-size)",
       },
     },
     defaultVariants: {
@@ -74,7 +78,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="empty-description"
       className={cn(
-        "type-small text-muted-foreground [&>a]:underline [&>a]:underline-offset-[0.2em] [&>a:hover]:text-foreground",
+        "type-small text-muted-foreground prose-links [&_a:hover]:text-foreground",
         className
       )}
       {...props}

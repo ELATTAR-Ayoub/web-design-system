@@ -17,7 +17,7 @@ import {
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -65,7 +65,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "The minimal import and call — a labelled field, grouped only once the list is long enough to need it.",
+        "The minimal import and call: a labelled field, grouped only once the list is long enough to need it.",
       language: "tsx",
       code: `import { Field, FieldLabel } from "@/components/ui/field";
 import {
@@ -98,7 +98,7 @@ export function SortSelect() {
       id: "sizes",
       title: "Sizes",
       description:
-        "SelectTrigger takes size=\"sm\" | \"default\" — the same two-rung ladder as Input and NativeSelect, so a select sits level with whatever field is beside it.",
+        "SelectTrigger takes size=\"sm\" | \"default\": the same two-rung ladder as Input and NativeSelect, so a select sits level with whatever field is beside it.",
       label: "Trigger sizes",
       render: (
         <div className="flex flex-wrap items-center gap-4">
@@ -202,7 +202,7 @@ export function SortSelect() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
         "Select forwards every prop to Radix's Select.Root beyond the className merges on the styled parts below.",
       blocks: [
@@ -228,7 +228,7 @@ export function SortSelect() {
                 { k: "size", v: '"sm" | "default" (default). The optical rung: default is optical-lg rounded-lg (40 at 14/20), sm is optical-md rounded-md (32). Never pass padding or height classes.' },
                 { k: "loading", v: "boolean. Default false. Options are still arriving: the chevron is replaced by a Spinner in the same slot and the trigger gets aria-busy and data-loading. Pair it with disabled." },
                 { k: "aria-invalid / data-valid", v: 'The field states shared with Input: a 1.5px destructive ring when invalid, a 1.5px success ring when data-valid="true". Hover is the accent fill; open is the accent fill held.' },
-                { k: "disabledReason", v: "Why the select as a whole is disabled, shown via components/ui/disabled.tsx (native mode — Radix's Select.Trigger is a real <button disabled>). Pass `disabled` on the trigger alongside it: Radix's root-level `disabled` reaches the button through context, which the wrapper cannot see, so a reason on a trigger disabled only from the root renders nothing. Falls back to nothing." },
+                { k: "disabledReason", v: "Why the select as a whole is disabled, shown via components/ui/disabled.tsx (native mode: Radix's Select.Trigger is a real <button disabled>). Pass `disabled` on the trigger alongside it: Radix's root-level `disabled` reaches the button through context, which the wrapper cannot see, so a reason on a trigger disabled only from the root renders nothing. Falls back to nothing." },
                 { k: "...props", v: "Every other attribute Radix's Select.Trigger accepts, forwarded directly." },
               ]}
             />
@@ -263,7 +263,7 @@ export function SortSelect() {
           body: (
             <Meta
               items={[
-                { k: "SelectItem", v: "value (required), disabled, disabledReason — one option. Renders a check mark via SelectPrimitive.ItemIndicator when selected. disabledReason surfaces via components/ui/disabled.tsx (aria mode — the row is a Radix role=\"option\" div, not a native-disableable element): an always-on aria-describedby plus a click/tap-reachable popover beside the row." },
+                { k: "SelectItem", v: "value (required), disabled, disabledReason: one option. Renders a check mark via SelectPrimitive.ItemIndicator when selected. disabledReason surfaces via components/ui/disabled.tsx (aria mode, the row is a Radix role=\"option\" div, not a native-disableable element): an always-on aria-describedby plus a click/tap-reachable popover beside the row." },
                 { k: "SelectGroup / SelectLabel", v: "Wrap related items and caption them, as in the grouped Sort by example above." },
                 { k: "SelectSeparator", v: "8px of space between groups, not a rule (the shared menu separator)." },
               ]}
@@ -300,7 +300,18 @@ export function SortSelect() {
                   </SelectContent>
                 </Select>
               </StateCell>
-              <StateCell label="focus-visible" note="Tab to it">
+              <StateCell label="hover and open" note="Accent fill, held while the list is open">
+                <Select defaultValue="a">
+                  <SelectTrigger className="w-40" aria-label="Hover">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="a">Legendary</SelectItem>
+                    <SelectItem value="b">Rare</SelectItem>
+                  </SelectContent>
+                </Select>
+              </StateCell>
+              <StateCell label="focus-visible" note="Ring on keyboard focus">
                 <Select defaultValue="a">
                   <SelectTrigger className="w-40" aria-label="Focus">
                     <SelectValue />
@@ -338,7 +349,7 @@ export function SortSelect() {
                   <SelectContent />
                 </Select>
               </StateCell>
-              <StateCell label="disabled reason" note="Focus it — the reason is announced">
+              <StateCell label="disabled reason" note="The reason is announced">
                 {/* `disabled` on the TRIGGER, not only on the root. Radix
                     disables the button through context, which the reason
                     wrapper around the trigger cannot see — with the flag only
@@ -382,17 +393,17 @@ export function SortSelect() {
               <p>
                 <strong>pressed</strong> is N/A: opening the menu is the
                 trigger&rsquo;s only gesture, and that transition is already the
-                open/closed distinction — there is no separate held-down look.
+                open/closed distinction: there is no separate held-down look.
               </p>
               <p className="mt-2">
                 <strong>loading</strong> is the trigger&rsquo;s{" "}
-                <code className="type-code">loading</code> prop: while the options
+                <Code>loading</Code> prop: while the options
                 are still arriving the chevron becomes a Spinner in the same
                 trailing optical slot (so nothing moves) and the trigger is{" "}
-                <code className="type-code">aria-busy</code>; keep it disabled
+                <Code>aria-busy</Code>; keep it disabled
                 until the list lands. Choosing an option is synchronous.{" "}
                 <strong>success</strong> is{" "}
-                <code className="type-code">data-valid=&quot;true&quot;</code>, set
+                <Code>data-valid=&quot;true&quot;</Code>, set
                 by the caller once the choice is checked. An async consequence of the
                 choice (saving a filter, submitting a form) is owned by whatever
                 the change caused, not by the control.
@@ -418,7 +429,7 @@ export function SortSelect() {
                 { k: "Groups", v: "SelectGroup renders role group, labelled by its SelectLabel via aria-labelledby." },
                 {
                   k: "Accessible name",
-                  v: "None by default — pair the trigger with FieldLabel via htmlFor (see Usage), or supply aria-label for a bare control, as the Preview above does.",
+                  v: "None by default: pair the trigger with FieldLabel via htmlFor (see Usage), or supply aria-label for a bare control, as the Preview above does.",
                 },
                 {
                   k: "State announcements",
@@ -426,7 +437,7 @@ export function SortSelect() {
                 },
                 {
                   k: "Target size",
-                  v: 'Default trigger is optical-lg, 40 tall. The sm rung is optical-md, 32 tall, under --size-target-min (44px) — the same ladder Input documents, extended to Select: text-entry and short-value controls sit level with each other rather than each hitting 44px independently.',
+                  v: 'Default trigger is optical-lg, 40 tall. The sm rung is optical-md, 32 tall, under --size-target-min (44px), the same ladder Input documents, extended to Select: text-entry and short-value controls sit level with each other rather than each hitting 44px independently.',
                 },
               ]}
             />
@@ -447,7 +458,7 @@ export function SortSelect() {
               items={[
                 { k: "Enter / Space / ArrowDown", v: "Opens the trigger's menu." },
                 { k: "ArrowUp / ArrowDown", v: "Moves the highlighted item once open." },
-                { k: "Typing a letter", v: "Typeahead — jumps to the next item whose label starts with what was typed." },
+                { k: "Typing a letter", v: "Jumps to the next item whose label starts with what was typed." },
                 { k: "Enter / Space", v: "Commits the highlighted item and closes the menu." },
                 { k: "Escape", v: "Closes the menu without changing the value." },
                 { k: "Tab", v: "Closes the menu and moves focus to the next element in document order." },
@@ -463,7 +474,7 @@ export function SortSelect() {
       id: "responsive",
       title: "Responsive",
       description:
-        "The trigger sizes to its own value; the panel sizes to the viewport that hosts it — two different owners, each measured.",
+        "The trigger sizes to its own value; the panel sizes to the viewport that hosts it: two different owners, each measured.",
       blocks: [
         {
           body: (
@@ -471,19 +482,19 @@ export function SortSelect() {
               items={[
                 {
                   k: "The trigger",
-                  v: "SelectTrigger is w-fit whitespace-nowrap with the selected value truncated inside SelectValue's own span — it never wraps to a second line or grows the row's height, so it holds a consistent height in a form grid regardless of how long the chosen label is; a caller who needs the trigger itself to shrink on narrow layouts adds their own width class, since the component sets none.",
+                  v: "SelectTrigger is w-fit whitespace-nowrap with the selected value truncated inside SelectValue's own span: it never wraps to a second line or grows the row's height, so it holds a consistent height in a form grid regardless of how long the chosen label is; a caller who needs the trigger itself to shrink on narrow layouts adds their own width class, since the component sets none.",
                 },
                 {
                   k: "The panel",
-                  v: "SelectContent caps its own height at max-h-(--radix-select-content-available-height) — a Radix-computed CSS variable tracking the real space left in the viewport below or above the trigger — so a long option list scrolls inside its own frame rather than running off-screen on a short viewport; SelectScrollUpButton/DownButton appear only once that clipping is real.",
+                  v: "SelectContent caps its own height at max-h-(--radix-select-content-available-height) (a Radix-computed CSS variable tracking the real space left in the viewport below or above the trigger) so a long option list scrolls inside its own frame rather than running off-screen on a short viewport; SelectScrollUpButton/DownButton appear only once that clipping is real.",
                 },
                 {
                   k: "position: item-aligned vs popper",
-                  v: "The default item-aligned mode overlays the open item on the trigger like a native <select>, sized by its content down to min-w-36. position=\"popper\" instead docks below/above the trigger and match its width via min-w-(--radix-select-trigger-width) — the mode to reach for when the trigger's own width should cap the panel on a narrow screen.",
+                  v: "The default item-aligned mode overlays the open item on the trigger like a native <select>, sized by its content down to min-w-36. position=\"popper\" instead docks below/above the trigger and match its width via min-w-(--radix-select-trigger-width): the mode to reach for when the trigger's own width should cap the panel on a narrow screen.",
                 },
                 {
                   k: "Measured",
-                  v: "No overflow at 375, 768, 1440 or 1920, none at 200% text zoom, and none under RTL — align, side and the scroll buttons all come from Radix's own placement logic rather than a hardcoded left/right.",
+                  v: "No overflow at 375, 768, 1440 or 1920, none at 200% text zoom, and none under RTL: align, side and the scroll buttons all come from Radix's own placement logic rather than a hardcoded left/right.",
                 },
               ]}
             />

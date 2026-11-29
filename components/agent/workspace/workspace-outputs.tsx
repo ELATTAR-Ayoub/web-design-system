@@ -2,8 +2,6 @@
 
 import * as React from "react";
 import {
-  CheckIcon,
-  CopyIcon,
   DownloadIcon,
   ExternalLinkIcon,
   FileIcon,
@@ -13,15 +11,15 @@ import {
   RotateCcwIcon,
   Volume2Icon,
   SquareIcon,
-  XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
-import { bundledLanguages, type BundledLanguage } from "shiki";
+// The language table only (no engine, no themes): this module just names languages.
+import { bundledLanguages, type BundledLanguage } from "shiki/langs";
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
-import { IconSwap } from "@/components/ui/icon-swap";
+import { CopyStatusIcon, IconSwap } from "@/components/ui/icon-swap";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 
 import {
@@ -159,18 +157,6 @@ export function codeLanguage(language: string | undefined): BundledLanguage {
   return (name in bundledLanguages ? name : "text") as BundledLanguage;
 }
 
-export async function copyText(text: string, what = "Copied to clipboard"): Promise<boolean> {
-  try {
-    if (!navigator.clipboard?.writeText) throw new Error("Clipboard API not available");
-    await navigator.clipboard.writeText(text);
-    toast.success(what);
-    return true;
-  } catch {
-    toast.error("Couldn't copy. Your browser blocked clipboard access.");
-    return false;
-  }
-}
-
 export const copyFailed = () => toast.error("Couldn't copy. Your browser blocked clipboard access.");
 
 function initials(name: string): string {
@@ -261,25 +247,8 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
         </div>
       );
 
-    case "file-tree": {
-      const nodes = fileTree(output.files);
-      const folders = new Set<string>();
-      const collect = (list: FileNode[]) =>
-        list.forEach((n) => {
-          if (n.type === "folder") {
-            folders.add(n.path);
-            collect(n.children);
-          }
-        });
-      collect(nodes);
-      return (
-        <FileTree className={className} defaultExpanded={folders}>
-          {nodes.map((node) => (
-            <FileTreeNode key={node.path} node={node} />
-          ))}
-        </FileTree>
-      );
-    }
+    case "file-tree":
+      return <FileTreeOutput className={className} files={output.files} />;
 
     case "commit":
       return (
@@ -404,7 +373,7 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
               <SandboxTabContent value="code">
                 <CodeBlock className="border-0" code={output.code} language={language}>
                   <CodeBlockCopyButton
-                    className="absolute top-2 right-2"
+                    className="absolute end-2 top-2"
                     onCopy={() => toast.success("Code copied")}
                     onError={copyFailed}
                     size="icon-sm"
@@ -414,7 +383,7 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
               <SandboxTabContent value="output">
                 <CodeBlock className="border-0" code={output.output || " "} language={codeLanguage("log")}>
                   <CodeBlockCopyButton
-                    className="absolute top-2 right-2"
+                    className="absolute end-2 top-2"
                     onCopy={() => toast.success("Output copied")}
                     onError={copyFailed}
                     size="icon-sm"
@@ -436,12 +405,7 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
               {output.description ? <ArtifactDescription>{output.description}</ArtifactDescription> : null}
             </div>
             <ArtifactActions>
-              <ArtifactAction
-                icon={CopyIcon}
-                label="Copy"
-                onClick={() => void copyText(output.content, "Copied to clipboard")}
-                tooltip="Copy to clipboard"
-              />
+              <ArtifactCopyAction text={output.content} />
               <ArtifactAction
                 icon={DownloadIcon}
                 label="Download"
@@ -496,6 +460,34 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
   }
 }
 
+function folderPaths(list: FileNode[], into = new Set<string>()): Set<string> {
+  for (const n of list) {
+    if (n.type === "folder") {
+      into.add(n.path);
+      folderPaths(n.children, into);
+    }
+  }
+  return into;
+}
+
+function FileTreeOutput({ files, className }: { files: Extract<ToolOutput, { kind: "file-tree" }>["files"]; className?: string }) {
+  const nodes = React.useMemo(() => fileTree(files), [files]);
+  const folders = React.useMemo(() => folderPaths(nodes), [nodes]);
+  return (
+    <FileTree className={className} defaultExpanded={folders}>
+      {nodes.map((node) => (
+        <FileTreeNode key={node.path} node={node} />
+      ))}
+    </FileTree>
+  );
+}
+
+const FILE_CHANGE = {
+  added: { glyph: PlusIcon, tone: "success", label: "Added" },
+  modified: { glyph: PencilIcon, tone: "action", label: "Modified" },
+  deleted: { glyph: MinusIcon, tone: "error", label: "Deleted" },
+} as const;
+
 function FileTreeNode({ node }: { node: FileNode }) {
   if (node.type === "folder") {
     return (
@@ -506,15 +498,12 @@ function FileTreeNode({ node }: { node: FileNode }) {
       </FileTreeFolder>
     );
   }
-  const change = {
-    added: { glyph: PlusIcon, tone: "success", label: "Added" },
-    modified: { glyph: PencilIcon, tone: "action", label: "Modified" },
-    deleted: { glyph: MinusIcon, tone: "error", label: "Deleted" },
-  } as const;
-  const { glyph, tone, label } = change[node.change];
+  const { glyph, tone, label } = FILE_CHANGE[node.change];
   return (
     <FileTreeFile name={node.name} path={node.path}>
-      <span className="size-4 shrink-0" />
+      {/* The folder chevron's slot, empty: an optical icon box, so the file
+          glyph lines up with a folder's at any row size. */}
+      <span aria-hidden data-optical-icon="" />
       <FileTreeIcon>
         <Icon icon={FileIcon} size="sm" tone="muted" />
       </FileTreeIcon>
@@ -571,18 +560,22 @@ export function useCopy(text: string) {
   return { copied: status === "copied", failed: status === "failed", copy: run };
 }
 
-// IconSwap is itself an optical icon; `glyph-sm` keeps its box at the 14px glyph.
+/** The system copy glyph (`CopyStatusIcon`) for the reply's own copy actions. */
 export function CopyGlyph({ copied, failed = false }: { copied: boolean; failed?: boolean }) {
+  return <CopyStatusIcon status={failed ? "failed" : copied ? "copied" : "idle"} />;
+}
+
+/** The artifact's copy action, on the system's copy states (idle, copied, failed). */
+function ArtifactCopyAction({ text }: { text: string }) {
+  const { copied, failed, copy } = useCopy(text);
   return (
-    <IconSwap
-      className="glyph-sm"
-      active={failed ? "failed" : copied ? "check" : "copy"}
-      icons={{
-        copy: <Icon icon={CopyIcon} size="sm" tone="inherit" aria-hidden />,
-        check: <Icon icon={CheckIcon} size="sm" tone="success" aria-hidden />,
-        failed: <Icon icon={XIcon} size="sm" tone="error" aria-hidden />,
-      }}
-    />
+    <ArtifactAction
+      label={failed ? "Copy failed" : copied ? "Copied" : "Copy"}
+      onClick={() => void copy()}
+      tooltip="Copy to clipboard"
+    >
+      <CopyGlyph copied={copied} failed={failed} />
+    </ArtifactAction>
   );
 }
 

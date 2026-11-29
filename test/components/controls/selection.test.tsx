@@ -49,10 +49,13 @@ describe("Checkbox", () => {
 
   it("reclaims a hit area larger than its 20px drawing", () => {
     // RULES §7: a control may be drawn small and give the target back with
-    // negative inset. The measured result is asserted in the Playwright suite;
-    // this only proves the reclaim exists at all.
+    // the `hit-area` utility. The measured result is asserted in the
+    // Playwright suite; this proves the reclaim exists and that its block
+    // reach is 12px (20 + 2 × 12 = 44), not the 8px default (36).
     render(<Checkbox aria-label="Accept" />);
-    expect(screen.getByRole("checkbox").className).toMatch(/after:-inset/);
+    const cls = screen.getByRole("checkbox").className;
+    expect(cls).toMatch(/(?:^|\s)hit-area(?:\s|$)/);
+    expect(cls).toContain("[--hit-block:--spacing(3)]");
   });
 
   it("has no axe violations at rest, checked, mixed, disabled and invalid", async () => {
@@ -250,8 +253,11 @@ describe("Slider", () => {
 
   it("reclaims the 44px hit-target floor around a 20px knob", () => {
     render(<Slider defaultValue={[40]} aria-label="Maximum price" />);
-    // 20px knob + 12px each side = 44. `-inset-2` would only reach 36.
-    expect(screen.getByRole("slider").className).toMatch(/after:-inset-3/);
+    // 18px knob + 13px each side = 44. The 12/8 default would reach 42/34.
+    const cls = screen.getByRole("slider").className;
+    expect(cls).toMatch(/(?:^|\s)hit-area(?:\s|$)/);
+    expect(cls).toContain("[--hit-inline:--spacing(3.25)]");
+    expect(cls).toContain("[--hit-block:--spacing(3.25)]");
   });
 
   it("does not move when disabled", async () => {

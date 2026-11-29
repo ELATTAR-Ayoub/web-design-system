@@ -1,5 +1,3 @@
-"use client";
-
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge, BadgeDot } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -88,7 +86,7 @@ export const ToolHeader = ({
     <CollapsibleTrigger
       aria-busy={state === "input-streaming" || state === "input-available" || undefined}
       className={cn(
-        "disclosure-row optical optical-xl rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "disclosure-row optical optical-xl rounded-2xl",
         className
       )}
       {...props}
@@ -109,7 +107,7 @@ export type ToolContentProps = ComponentProps<typeof CollapsibleContent>;
 export const ToolContent = ({ className, ...props }: ToolContentProps) => (
   <CollapsibleContent
     className={cn(
-      "space-y-4 px-2 pb-2 text-foreground outline-none",
+      "space-y-4 px-2 pb-2 text-foreground",
       className
     )}
     {...props}
@@ -170,7 +168,7 @@ export const ToolOutput = ({
           </AlertDescription>
           {onRetry && (
             <AlertAction>
-              <Button onClick={onRetry} size="xs" variant="secondary">
+              <Button onClick={onRetry} size="sm" variant="secondary">
                 Run again
               </Button>
             </AlertAction>

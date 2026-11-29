@@ -37,8 +37,8 @@ function Header({ disabled = false }: { disabled?: boolean }) {
         </TableHead>
         <TableHead>Type</TableHead>
         <TableHead>Detail</TableHead>
-        <TableHead className="text-right">Amount</TableHead>
-        <TableHead className="text-right">Status</TableHead>
+        <TableHead className="text-end">Amount</TableHead>
+        <TableHead className="text-end">Status</TableHead>
       </TableRow>
     </TableHeader>
   );
@@ -66,9 +66,9 @@ export function TableLoadingState() {
               <Skeleton className="h-(--lh) w-36" />
             </TableCell>
             <TableCell className="type-number-base">
-              <Skeleton className="ml-auto h-(--lh) w-20" />
+              <Skeleton className="ms-auto h-(--lh) w-20" />
             </TableCell>
-            <TableCell className="text-right">
+            <TableCell className="text-end">
               <Skeleton as="span" className="optical optical-xs optical-pill type-label w-20 align-middle" />
             </TableCell>
           </TableRow>
@@ -119,7 +119,7 @@ export function TableErrorState() {
               <AlertTitle>Transactions didn&rsquo;t load</AlertTitle>
               <AlertDescription>
                 The connection dropped before the list arrived. Your balance
-                is unaffected — try again, or check back in a minute.
+                is unaffected: try again, or check back in a minute.
               </AlertDescription>
               <AlertAction>
                 <Button variant="secondary" size="sm">
@@ -156,8 +156,8 @@ export function TableSelectedState() {
             </TableCell>
             <TableCell>{r.type}</TableCell>
             <TableCell className="text-muted-foreground">{r.detail}</TableCell>
-            <TableCell className="type-number-base text-right">{r.amount}</TableCell>
-            <TableCell className="text-right">
+            <TableCell className="type-number-base text-end">{r.amount}</TableCell>
+            <TableCell className="text-end">
               <Badge variant="success">Completed</Badge>
             </TableCell>
           </TableRow>
@@ -167,19 +167,23 @@ export function TableSelectedState() {
   );
 }
 
+/** Each state's panel: a 16px tile inset at every width, so a table keeps its
+ *  columns on a phone. */
+const STATE_PANEL = { flush: true, bodyClassName: "p-4" } as const;
+
 export function TableStatesShowcase() {
   return (
     <div className="grid w-full grid-cols-1 gap-4">
-      <Panel label="selected" note="fill + nav weight + action-ink ring · hover a row to compare" flush bodyClassName="p-4">
+      <Panel label="selected" note="fill + nav weight + action-ink ring, a cue hover never gives" {...STATE_PANEL}>
         <TableSelectedState />
       </Panel>
-      <Panel label="loading" note="aria-busy · skeleton rows at the real row height" flush bodyClassName="p-4">
+      <Panel label="loading" note="aria-busy · skeleton rows at the real row height" {...STATE_PANEL}>
         <TableLoadingState />
       </Panel>
-      <Panel label="empty" note="what will appear here, and one way in" flush bodyClassName="p-4">
+      <Panel label="empty" note="what will appear here, and one way in" {...STATE_PANEL}>
         <TableEmptyState />
       </Panel>
-      <Panel label="error" note="failed to load · says what happened, offers a retry" flush bodyClassName="p-4">
+      <Panel label="error" note="failed to load · says what happened, offers a retry" {...STATE_PANEL}>
         <TableErrorState />
       </Panel>
     </div>

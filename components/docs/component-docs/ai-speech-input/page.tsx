@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { SpeechInputSpecimen } from "./speech-input-specimen";
@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A dictation button. Press it and speak: the browser asks for the microphone, and what it hears is appended below. Press it again to stop. In a browser with neither a speech recogniser nor a recorder the button is disabled.",
+        "A dictation button. While it listens the browser asks for the microphone and what it hears is appended below; a second press stops it. In a browser with neither a speech recogniser nor a recorder the button is disabled.",
       label: "SpeechInput",
       render: (
         <Panel label="Speech Input">
@@ -33,7 +33,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It uses the base Button, Icon and Spinner. Speech recognition and recording need a secure context (https or localhost) and the reader&rsquo;s permission for the microphone.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It uses the base Button, Icon and Spinner. Speech recognition and recording need a secure context (https or localhost) and the reader&rsquo;s permission for the microphone.
         </p>
       ),
     },
@@ -80,9 +80,9 @@ const [listening, setListening] = React.useState(false);
         },
         {
           body: (
-            <Note tone="action" title="Driven by the browser, and N/A rows">
+            <Note tone="action" title="Listening and errors come only from the browser">
               <p>
-                <strong>listening</strong> and <strong>loading</strong> are reached by using the button above: listening swaps the mic for a stop square, switches the Button to its destructive variant and renames it &ldquo;Stop dictation&rdquo;; transcribing (the recorder path while <code>onAudioRecorded</code> runs) shows a spinner, names it &ldquo;Transcribing&rdquo;, sets <code>aria-busy</code> and disables it. They cannot be forced from outside, so no cell fakes them. <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the Button&rsquo;s own. <strong>success</strong> is the text arriving through <code>onTranscriptionChange</code>; the button draws nothing. <strong>error</strong>: a refused microphone, a recognition error or a throwing <code>onAudioRecorded</code> stops listening and marks the button <code>aria-invalid</code> (the Button&rsquo;s destructive ring), appends the next step to its name and title (for example &ldquo;Start dictation. Microphone unavailable. Allow microphone access, then try again.&rdquo;), sets <code>data-state=&quot;error&quot;</code> and calls <code>onError</code> with that message; the next press clears it. It is reached only through the browser, so no cell fakes it either. <strong>empty</strong> does not apply.
+                <strong>listening</strong> and <strong>loading</strong> are reached by using the button above: listening swaps the mic for a stop square, switches the Button to its destructive variant and renames it &ldquo;Stop dictation&rdquo;; transcribing (the recorder path while <Code>onAudioRecorded</Code> runs) shows a spinner, names it &ldquo;Transcribing&rdquo;, sets <Code>aria-busy</Code> and disables it. They cannot be forced from outside, so no cell fakes them. <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the Button&rsquo;s own. <strong>success</strong> is the text arriving through <Code>onTranscriptionChange</Code>; the button draws nothing. <strong>error</strong>: a refused microphone, a recognition error or a throwing <Code>onAudioRecorded</Code> stops listening and marks the button <Code>aria-invalid</Code> (the Button&rsquo;s destructive ring), appends the next step to its name and title (for example &ldquo;Start dictation. Microphone unavailable. Allow microphone access, then try again.&rdquo;), sets <Code>data-state=&quot;error&quot;</Code> and calls <Code>onError</Code> with that message; the next press clears it. It is reached only through the browser, so no cell fakes it either. <strong>empty</strong> does not apply.
               </p>
             </Note>
           ),
@@ -92,7 +92,7 @@ const [listening, setListening] = React.useState(false);
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/speech-input.tsx.",
       blocks: [
         {
@@ -101,15 +101,15 @@ const [listening, setListening] = React.useState(false);
           body: (
             <Meta
               items={[
-                { k: "onTranscriptionChange?", v: "(text: string) => void — called with each final piece of recognised text, or the text returned by onAudioRecorded." },
-                { k: "onAudioRecorded?", v: "(audio: Blob) => Promise<string> — the recorder path: receives a webm blob and returns the transcript. Without it the recorder path leaves the button disabled." },
-                { k: "lang?", v: 'string — the recogniser language. Default "en-US". Changing it recreates the recogniser.' },
-                { k: "deviceId?", v: "string — the input device for the recorder path (a MicSelector value). Ignored by the Web Speech path." },
-                { k: "onListeningChange?", v: "(listening: boolean) => void — called on every start and stop, on both paths, only when the value changes." },
-                { k: "onError?", v: "(message: string) => void — called with the human message when the microphone is blocked, recognition fails or onAudioRecorded throws. The button also shows the failure itself (aria-invalid, name and title)." },
-                { k: "preferMediaRecorder?", v: "boolean — record even where SpeechRecognition exists. Falls back to the recogniser when recording is unavailable." },
-                { k: "size?", v: 'Button size — default "icon" (40px). Pass "icon-sm" inside a toolbar.' },
-                { k: "variant?", v: 'The variant at rest, default "default". While listening the button is always "destructive", whatever was passed — so the composer\'s ghost microphone still turns red while it records.' },
+                { k: "onTranscriptionChange?", v: "(text: string) => void. Called with each final piece of recognised text, or the text returned by onAudioRecorded." },
+                { k: "onAudioRecorded?", v: "(audio: Blob) => Promise<string>. The recorder path: receives a webm blob and returns the transcript. Without it the recorder path leaves the button disabled." },
+                { k: "lang?", v: 'string. The recogniser language. Default "en-US". Changing it recreates the recogniser.' },
+                { k: "deviceId?", v: "string. The input device for the recorder path (a MicSelector value). Ignored by the Web Speech path." },
+                { k: "onListeningChange?", v: "(listening: boolean) => void. Called on every start and stop, on both paths, only when the value changes." },
+                { k: "onError?", v: "(message: string) => void. Called with the human message when the microphone is blocked, recognition fails or onAudioRecorded throws. The button also shows the failure itself (aria-invalid, name and title)." },
+                { k: "preferMediaRecorder?", v: "boolean. Record even where SpeechRecognition exists. Falls back to the recogniser when recording is unavailable." },
+                { k: "size?", v: 'Button size: default "icon" (40px). Pass "icon-sm" inside a toolbar.' },
+                { k: "variant?", v: 'The variant at rest, default "default". While listening the button is always "destructive", whatever was passed, so the composer\'s ghost microphone still turns red while it records.' },
                 { k: "…Button props", v: "Forwarded to the Button. disabled adds to the component's own disabling." },
               ]}
             />
@@ -127,7 +127,7 @@ const [listening, setListening] = React.useState(false);
             <Meta
               items={[
                 { k: "Roles and names", v: 'A button whose name follows its state: "Start dictation", "Stop dictation", "Transcribing", "Dictation isn\'t available in this browser", or "Start dictation." followed by the error\'s next step after a failure (aria-invalid is set then). The name always says what a press does next, so there is no aria-pressed: a pressed state on a label that changes would be read twice.' },
-                { k: "Keyboard", v: "Tab to it, Enter or Space toggles. Nothing else is needed." },
+                { k: "Keyboard", v: "One tab stop; Enter or Space toggles. Nothing else is needed." },
                 { k: "Recording indicator", v: "Recording is carried by three things at once, not by colour alone: the destructive variant, the stop icon and the changed name. There are no pulsing rings." },
                 { k: "Result", v: "Text arrives through your callback. Announce it where it lands, for example in the message box, which a screen reader already reads; the specimen's status line is an aria-live region." },
                 { k: "Target size", v: "The default is the 40px icon size for a standalone main action; icon-sm (32px) is for a toolbar beside other small controls." },
@@ -146,7 +146,7 @@ const [listening, setListening] = React.useState(false);
         {
           body: (
             <p className="type-small text-muted-foreground">
-              Dictation should be one button, whatever the browser can do. The AgentWorkspace composer (<code>components/agent/workspace/workspace-composer.tsx</code>) puts it beside Send with the microphone chevron next to it: with a transport that can transcribe, it records from the chosen device through <code>onAudioRecorded</code>; without one it uses the browser&rsquo;s recogniser and hides the picker. Its <code>onListeningChange</code> feeds the header&rsquo;s voice orb, which shows listening while it records. Vendored changes: <code>deviceId</code>, <code>onListeningChange</code> and <code>preferMediaRecorder</code> were added so a picked microphone can take effect and the listening state can leave the button; the ping rings were removed because the system has no ring motion, and its pulse is the green live-dot breathe, which is wrong on a destructive button; the record button now rides the Button&rsquo;s own variants and sizes; effects that set state in the render tick were deferred to a microtask; and a failure is no longer swallowed: it marks the button invalid, names the next step and is reported through <code>onError</code>.
+              Dictation should be one button, whatever the browser can do. The AgentWorkspace composer (<Code>components/agent/workspace/workspace-composer.tsx</Code>) puts it beside Send with the microphone chevron next to it: with a transport that can transcribe, it records from the chosen device through <Code>onAudioRecorded</Code>; without one it uses the browser&rsquo;s recogniser and hides the picker. Its <Code>onListeningChange</Code> feeds the header&rsquo;s voice orb, which shows listening while it records. Vendored changes: <Code>deviceId</Code>, <Code>onListeningChange</Code> and <Code>preferMediaRecorder</Code> were added so a picked microphone can take effect and the listening state can leave the button; the ping rings were removed because the system has no ring motion, and its pulse is the green live-dot breathe, which is wrong on a destructive button; the record button now rides the Button&rsquo;s own variants and sizes; effects that set state in the render tick were deferred to a microtask; and a failure is no longer swallowed: it marks the button invalid, names the next step and is reported through <Code>onError</Code>.
             </p>
           ),
         },

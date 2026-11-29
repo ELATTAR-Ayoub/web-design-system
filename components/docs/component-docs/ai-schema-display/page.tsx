@@ -24,7 +24,7 @@ export const spec: ComponentDocSpec = {
       notes: (
         <>
           <p className="type-small text-muted-foreground">
-            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry.
+            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry.
           </p>
           <p className="type-small mt-2 text-muted-foreground">
             {"It uses Badge, Collapsible and Icon from components/ui."}
@@ -61,7 +61,7 @@ export const spec: ComponentDocSpec = {
                 { k: "loading", v: "loading: the section rows are replaced by three skeleton rows in the same well, the header stays, and the card carries aria-busy." },
                 { k: "success", v: "N/A: GET, POST, PUT and PATCH are all the secondary (grey) Badge, because a method is not an outcome." },
                 { k: "error", v: "DELETE uses the destructive Badge variant, the one method that harms. A required field gets a destructive \"required\" badge. Neither is a failure state." },
-                { k: "disabled", v: "N/A: the triggers are disclosures with nothing to withhold." },
+                { k: "disabled", v: "N/A. The triggers are disclosures with nothing to withhold." },
                 { k: "empty", v: "Sections with no data are not drawn: no parameters, request body or response means the header (and description) only. A section whose data is an empty array is skipped as well." },
               ]}
             />
@@ -72,7 +72,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/schema-display.tsx.",
       blocks: [
         {

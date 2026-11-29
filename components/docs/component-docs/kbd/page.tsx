@@ -11,9 +11,9 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "kbd",
   omitted: {
-    states: "Kbd is pointer-events-none and select-none by construction — a display-only label with one fixed appearance and no hover, focus, pressed, loading or disabled state to show.",
+    states: "Kbd is pointer-events-none and select-none by construction: a display-only label with one fixed appearance and no hover, focus, pressed, loading or disabled state to show.",
     keyboard: "Kbd documents a key, it does not respond to one: pointer-events-none and the absence of tabindex keep it out of the tab sequence entirely, so there is no keys-and-actions table to write.",
-    responsive: "Kbd is inline-flex w-fit with min-h-5 / min-w-5 floors sized to its own text (glyph-xs sizes a raw svg inside it) — it carries no breakpoint or container query, and nothing about its size, wrapping or direction changes across the widths, zoom or RTL this system measures.",
+    responsive: "Kbd is inline-flex w-fit with min-h-5 / min-w-5 floors sized to its own text (glyph-xs sizes a raw svg inside it): it carries no breakpoint or container query, and nothing about its size, wrapping or direction changes across the widths, zoom or RTL this system measures.",
   },
   sections: [
     {
@@ -21,7 +21,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A keyboard key or shortcut, rendered as a key cap: a filled 20px box (rounded-sm bg-muted, no border, type-xsmall muted ink) — square for a single key, wider for a word — so it sits inside a 16–20px line without raising it. The product is fully keyboard navigable, so shortcuts are surfaced rather than hidden.",
+        "A keyboard key or shortcut, rendered as a key cap: a filled 20px box (rounded-sm bg-muted, no border, type-xsmall muted ink) (square for a single key, wider for a word) so it sits inside a 16–20px line without raising it. The product is fully keyboard navigable, so shortcuts are surfaced rather than hidden.",
       render: (
         <div className="flex w-full max-w-sm flex-col gap-1 rounded-xl bg-muted p-2">
           {[
@@ -73,7 +73,7 @@ export function SearchShortcut() {
       id: "examples",
       title: "Examples",
       description:
-        "A multi-key combination, a single key, and Kbd sitting legibly inside a Tooltip — its fill flips to the raised ink surface (bg-ink-raised, text-ink-muted) when it detects a tooltip ancestor via in-data-[slot=tooltip-content], so it reads on the dark tooltip.",
+        "A multi-key combination, a single key, and Kbd sitting legibly inside a Tooltip: its fill flips to the raised ink surface (bg-ink-raised, text-ink-muted) when it detects a tooltip ancestor via in-data-[slot=tooltip-content], so it reads on the dark tooltip.",
       label: "Shortcut hints",
       render: (
         <div className="space-y-4">
@@ -121,8 +121,8 @@ export function SearchShortcut() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
-      description: "Kbd and KbdGroup. Neither carries a variant or size prop — Kbd is a single fixed treatment.",
+      title: "API reference",
+      description: "Kbd and KbdGroup. Neither carries a variant or size prop: Kbd is a single fixed treatment.",
       blocks: [
         {
           label: "Kbd",
@@ -131,7 +131,7 @@ export function SearchShortcut() {
               items={[
                 {
                   k: "(all)",
-                  v: "React.ComponentProps<\"kbd\">. Renders a native <kbd> element with data-slot=\"kbd\". No variant, size or state props — this is a display-only label with one fixed appearance.",
+                  v: "React.ComponentProps<\"kbd\">. Renders a native <kbd> element with data-slot=\"kbd\". No variant, size or state props: this is a display-only label with one fixed appearance.",
                 },
               ]}
             />
@@ -144,7 +144,7 @@ export function SearchShortcut() {
               items={[
                 {
                   k: "(all)",
-                  v: "React.ComponentProps<\"div\">, though the rendered element is itself a <kbd> with data-slot=\"kbd-group\" — a group of keys read together, e.g. Ctrl+K, rather than a generic wrapper div.",
+                  v: "React.ComponentProps<\"div\">, though the rendered element is itself a <kbd> with data-slot=\"kbd-group\": a group of keys read together, e.g. Ctrl+K, rather than a generic wrapper div.",
                 },
               ]}
             />
@@ -163,7 +163,7 @@ export function SearchShortcut() {
               items={[
                 {
                   k: "Element",
-                  v: "The native <kbd> element, which browsers and assistive tech already recognise as \"keyboard input\" — no role attribute needed.",
+                  v: "The native <kbd> element, which browsers and assistive tech already recognise as \"keyboard input\": no role attribute needed.",
                 },
                 {
                   k: "Not a control",

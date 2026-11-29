@@ -3,12 +3,12 @@
 import { AlertDialogConfirm } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { IconSwap } from "@/components/ui/icon-swap";
+import { CopyStatusIcon, INK_COPY_TONES } from "@/components/ui/icon-swap";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 import { TerminalText } from "@/lib/terminal-text";
 import { Spinner } from "@/components/ui/spinner";
-import { CheckIcon, CopyIcon, TerminalIcon, Trash2Icon, XIcon } from "lucide-react";
+import { TerminalIcon, Trash2Icon } from "lucide-react";
 import type { ComponentProps, HTMLAttributes } from "react";
 import {
   createContext,
@@ -148,15 +148,7 @@ export const TerminalCopyButton = ({
     >
       {children ?? (
         // The swap is itself the button's optical icon, so the button stays square.
-        <IconSwap
-          active={status}
-          className="glyph-sm"
-          icons={{
-            idle: <Icon icon={CopyIcon} size="sm" />,
-            copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
-            failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
-          }}
-        />
+        <CopyStatusIcon status={status} tones={INK_COPY_TONES} />
       )}
     </Button>
   );

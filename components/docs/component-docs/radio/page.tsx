@@ -17,7 +17,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "One choice from a set the user can see at once — the whole option card is the target, not just the 20px circle. Pick a withdrawal method and the fee/arrival summary beneath it actually changes.",
+        "One choice from a set the user can see at once: the whole option card is the target, not just the 20px circle. The fee and arrival summary beneath it follows the chosen method.",
       label: "Withdrawal method",
       render: <PaymentMethodSpecimen />,
       source: `"use client";
@@ -65,7 +65,7 @@ export function PaymentMethodSpecimen() {
       id: "usage",
       title: "Usage",
       description:
-        "Wrap each item in a Label so the whole row — not just the 20px circle — is the click target.",
+        "Wrap each item in a Label so the whole row (not just the 20px circle) is the click target.",
       language: "tsx",
       code: `import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio";
@@ -141,7 +141,7 @@ export function PlanChoice() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
         "RadioGroup wraps Radix's RadioGroupPrimitive.Root; RadioGroupItem wraps RadioGroupPrimitive.Item. Both forward every other prop straight through.",
       blocks: [
@@ -153,11 +153,11 @@ export function PlanChoice() {
                 { k: "value", v: "string | null. Controlled selection, matching one item's value." },
                 { k: "defaultValue", v: "string. Uncontrolled initial selection." },
                 { k: "onValueChange", v: "(value: string) => void." },
-                { k: "name", v: "string — for a bubbled native <input> inside a <form>." },
-                { k: "disabled", v: "boolean — disables every item in the group." },
+                { k: "name", v: "string: for a bubbled native <input> inside a <form>." },
+                { k: "disabled", v: "boolean: disables every item in the group." },
                 { k: "required", v: "boolean." },
-                { k: "orientation", v: "\"horizontal\" | \"vertical\" — governs arrow-key traversal direction. Radix default: \"vertical\"." },
-                { k: "loop", v: "boolean — whether arrow-key traversal wraps from the last item to the first. Radix default: true." },
+                { k: "orientation", v: "\"horizontal\" | \"vertical\": governs arrow-key traversal direction. Radix default: \"vertical\"." },
+                { k: "loop", v: "boolean: whether arrow-key traversal wraps from the last item to the first. Radix default: true." },
                 { k: "dir", v: "\"ltr\" | \"rtl\"." },
               ]}
             />
@@ -169,8 +169,8 @@ export function PlanChoice() {
             <Meta
               items={[
                 { k: "value", v: "string, required. The value this item represents within the group." },
-                { k: "disabled", v: "boolean — disables this item only." },
-                { k: "disabledReason", v: "Why this item is disabled, shown as a reason surface via components/ui/disabled.tsx (native mode — Radix's RadioGroupItem is a real <button disabled>)." },
+                { k: "disabled", v: "boolean: disables this item only." },
+                { k: "disabledReason", v: "Why this item is disabled, shown as a reason surface via components/ui/disabled.tsx (native mode: Radix's RadioGroupItem is a real <button disabled>)." },
                 {
                   k: "...props",
                   v: "Every other attribute Radix's underlying <button> accepts (id, aria-*, etc.), forwarded directly.",
@@ -184,7 +184,7 @@ export function PlanChoice() {
           body: (
             <p className="type-small text-muted-foreground">
               The Tailwind pattern used above for styling a wrapper based on the control
-              inside it — the selected-option-card treatment relies on it rather than a
+              inside it: the selected-option-card treatment relies on it rather than a
               separate selected prop.
             </p>
           ),
@@ -209,7 +209,17 @@ export function PlanChoice() {
                   <RadioGroupItem value="a" aria-label="Selected" />
                 </RadioGroup>
               </StateCell>
-              <StateCell label="focus-visible" note="Tab to it">
+              <StateCell label="hover" note="The ring darkens; a selected dot dims 8%">
+                <RadioGroup>
+                  <RadioGroupItem value="a" aria-label="Hover" />
+                </RadioGroup>
+              </StateCell>
+              <StateCell label="pressed" note="The circle fills with the accent while held">
+                <RadioGroup>
+                  <RadioGroupItem value="a" aria-label="Pressed" />
+                </RadioGroup>
+              </StateCell>
+              <StateCell label="focus-visible" note="Ring on keyboard focus">
                 <RadioGroup>
                   <RadioGroupItem
                     value="a"
@@ -228,7 +238,7 @@ export function PlanChoice() {
                   <RadioGroupItem value="a" disabled aria-label="Disabled selected" />
                 </RadioGroup>
               </StateCell>
-              <StateCell label="disabled reason" note="Focus it — the reason is announced">
+              <StateCell label="disabled reason" note="The reason is announced">
                 <RadioGroup>
                   <RadioGroupItem
                     value="a"
@@ -276,7 +286,7 @@ export function PlanChoice() {
                 },
                 {
                   k: "Accessible name",
-                  v: "Each item needs its own name — a visible label (via a wrapping Label with htmlFor, as in Usage) or an explicit aria-label. RadioGroup itself has no name of its own; a group description belongs in a FieldSet/FieldLegend pair around it.",
+                  v: "Each item needs its own name: a visible label (via a wrapping Label with htmlFor, as in Usage) or an explicit aria-label. RadioGroup itself has no name of its own; a group description belongs in a FieldSet/FieldLegend pair around it.",
                 },
                 {
                   k: "State announcements",
@@ -303,7 +313,7 @@ export function PlanChoice() {
           body: (
             <Meta
               items={[
-                { k: "Tab / Shift+Tab", v: "Enters and leaves the group as one stop — lands on the selected item, or the first item if none is selected." },
+                { k: "Tab / Shift+Tab", v: "Enters and leaves the group as one stop: lands on the selected item, or the first item if none is selected." },
                 { k: "Arrow Down / Arrow Right", v: "Moves selection to the next item and selects it immediately (roving-focus + selection combined)." },
                 { k: "Arrow Up / Arrow Left", v: "Moves selection to the previous item and selects it immediately." },
                 { k: "Home / End", v: "Jumps to the first / last item in the group." },
@@ -319,7 +329,7 @@ export function PlanChoice() {
       id: "responsive",
       title: "Responsive",
       description:
-        "RadioGroup lays out its own items in a plain CSS grid, so its column count — and how it reflows — is entirely the caller's grid-cols choice, not something radio.tsx decides.",
+        "RadioGroup lays out its own items in a plain CSS grid, so its column count (and how it reflows) is entirely the caller's grid-cols choice, not something radio.tsx decides.",
       blocks: [
         {
           body: (
@@ -327,15 +337,15 @@ export function PlanChoice() {
               items={[
                 {
                   k: "The group",
-                  v: "grid w-full gap-2 with no grid-template-columns of its own — one column by default. A caller adds sm:grid-cols-2 or similar to lay items side by side above a breakpoint and stack them below it; RadioGroup does not choose that for you.",
+                  v: "grid w-full gap-2 with no grid-template-columns of its own: one column by default. A caller adds sm:grid-cols-2 or similar to lay items side by side above a breakpoint and stack them below it; RadioGroup does not choose that for you.",
                 },
                 {
                   k: "Touch target",
-                  v: "Each RadioGroupItem is a 20px visual circle, but its real hit area is the ::after pseudo-element's -inset-x-3 -inset-y-2 — expanding it to size-target-min territory without inflating the drawn control, so the target stays reachable at any width or density.",
+                  v: "Each RadioGroupItem is a 20px visual circle, but its real hit area is the ::after pseudo-element's -inset-x-3 -inset-y-2, expanding it to size-target-min territory without inflating the drawn control, so the target stays reachable at any width or density.",
                 },
                 {
                   k: "Measured",
-                  v: "No overflow at 375, 768, 1440 or 1920, none at 200% text zoom, and none under RTL — the grid and the Label beside each item both reflow with the page's own direction, since nothing in radio.tsx hardcodes a left/right offset.",
+                  v: "No overflow at 375, 768, 1440 or 1920, none at 200% text zoom, and none under RTL: the grid and the Label beside each item both reflow with the page's own direction, since nothing in radio.tsx hardcodes a left/right offset.",
                 },
               ]}
             />

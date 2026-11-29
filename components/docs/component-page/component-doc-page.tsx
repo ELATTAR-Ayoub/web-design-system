@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { DsSection } from "@/components/ds/kit";
+import { Code, DsSection } from "@/components/ds/kit";
 import { docMeta } from "@/lib/ds/docs/catalog";
 import { descriptionParts } from "@/lib/ds/docs/description";
 import { FAMILY_EYEBROW } from "@/lib/ds/families";
@@ -11,7 +11,7 @@ import { orderSections } from "@/lib/ds/docs/section-order";
 import { CollapsibleDocSection } from "./doc-section";
 import { DocSectionBody } from "./sections";
 import { AnchorStrip } from "./table-of-contents";
-import type { ComponentDocSpec } from "./types";
+import { anchorsFor, tocFor, type ComponentDocSpec } from "./types";
 
 export function ComponentDocPage({ spec }: { spec: ComponentDocSpec }) {
   const meta = docMeta(spec.name);
@@ -34,9 +34,7 @@ export function ComponentDocPage({ spec }: { spec: ComponentDocSpec }) {
                 `plainDescription`, because none of them can render markup. */}
             {descriptionParts(meta.description).map((part, index) =>
               part.code ? (
-                <code key={index} className="type-code rounded-sm bg-muted px-1.5 text-foreground">
-                  {part.text}
-                </code>
+                <Code key={index}>{part.text}</Code>
               ) : (
                 <span key={index}>{part.text}</span>
               ),
@@ -45,7 +43,7 @@ export function ComponentDocPage({ spec }: { spec: ComponentDocSpec }) {
         )}
       </header>
 
-      <AnchorStrip spec={spec} />
+      <AnchorStrip entries={tocFor(spec)} anchors={anchorsFor(spec)} />
 
       {/* Sorted into the canonical order (`lib/ds/docs/section-order.ts`),
           whatever order the page declared. The Preview is a plain section;

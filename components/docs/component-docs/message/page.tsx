@@ -20,8 +20,8 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "message",
   omitted: {
-    states: "Message is layout only — six flex divs and no data of their own. The interaction and async states belong to whatever is placed inside MessageContent (typically Bubble, which documents rest/hover/loading/error on its own page); Message itself has nothing to be in any of those states about.",
-    keyboard: "Message places nothing in the tab sequence and attaches no key handler — see Accessibility below. Any keyboard behaviour belongs to a focusable child placed inside it, such as a Bubble rendered asChild as a button or link.",
+    states: "Message is layout only: six flex divs and no data of their own. The interaction and async states belong to whatever is placed inside MessageContent (typically Bubble, which documents rest/hover/loading/error on its own page); Message itself has nothing to be in any of those states about.",
+    keyboard: "Message places nothing in the tab sequence and attaches no key handler: see Accessibility below. Any keyboard behaviour belongs to a focusable child placed inside it, such as a Bubble rendered asChild as a button or link.",
   },
   sections: [
     {
@@ -29,7 +29,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "One turn, laid out. Avatar, header, content, footer — and a single align prop that flips the whole row, so the sender's own messages need no second component.",
+        "One turn, laid out. Avatar, header, content, footer: and a single align prop that flips the whole row, so the sender's own messages need no second component.",
       render: (
         <Panel label="A two-turn exchange" note="align: start, then end">
           <MessageGroup>
@@ -101,7 +101,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "A minimal two-turn exchange — Message lays out the row, Bubble paints the surface, and align on Message is the only thing that flips a turn to the other side.",
+        "A minimal two-turn exchange: Message lays out the row, Bubble paints the surface, and align on Message is the only thing that flips a turn to the other side.",
       language: "tsx",
       code: `import {
   Message,
@@ -138,7 +138,7 @@ export function TwoTurnExchange() {
       id: "variants",
       title: "Alignment",
       description:
-        "start (default) or end. end sets flex-row-reverse and, through group-data, pushes every slot inside MessageContent to self-end — it is the only alignment control on Message itself.",
+        "start (default) or end. end sets flex-row-reverse and, through group-data, pushes every slot inside MessageContent to self-end: it is the only alignment control on Message itself.",
       label: "align",
       render: (
         <StateGrid cols={2}>
@@ -183,7 +183,7 @@ export function TwoTurnExchange() {
       id: "examples",
       title: "Examples",
       description:
-        "Every slot but MessageContent is optional. Drop the avatar, header and footer and the row still holds — the layout does not assume any of them are present.",
+        "Every slot but MessageContent is optional. Drop the avatar, header and footer and the row still holds: the layout does not assume any of them are present.",
       label: "No avatar, no header, no footer",
       render: (
         <Panel note="the parts are all optional">
@@ -238,7 +238,7 @@ export function TwoTurnExchange() {
               The layout of one turn: avatar, header, content, footer, and an
               align that mirrors the whole row for the sender&rsquo;s own
               messages. It holds no state and knows nothing about what is
-              inside it — six flex containers sharing one group/message.
+              inside it: six flex containers sharing one group/message.
             </p>
           ),
         },
@@ -264,7 +264,7 @@ export function TwoTurnExchange() {
               that <Code>components/ui</Code>, <Code>components/agent</Code>{" "}
               and the foundations all travel as-is. The next project may want
               a support inbox, a comment thread or a two-person chat and no
-              agent at all — and for that project, Message is the right
+              agent at all: and for that project, Message is the right
               starting point, because AI Message is bound to the AI SDK&rsquo;s
               message shape and a markdown renderer.
               <span className="mt-3 block">
@@ -283,7 +283,7 @@ export function TwoTurnExchange() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
         "Every slot is an optional, className-forwarding <div>. None takes a required prop.",
       blocks: [
@@ -293,11 +293,11 @@ export function TwoTurnExchange() {
               items={[
                 {
                   k: "MessageGroup",
-                  v: "No required props — a flex-col wrapper with an 8px gap. One per conversation, or one per run of turns from the same sender.",
+                  v: "No required props: a flex-col wrapper with an 8px gap. One per conversation, or one per run of turns from the same sender.",
                 },
                 {
                   k: "Message align",
-                  v: "\"start\" (default) or \"end\", optional. The only alignment control — nothing below it takes an align of its own except Bubble, which mirrors it.",
+                  v: "\"start\" (default) or \"end\", optional. The only alignment control: nothing below it takes an align of its own except Bubble, which mirrors it.",
                 },
                 {
                   k: "MessageAvatar",
@@ -305,7 +305,7 @@ export function TwoTurnExchange() {
                 },
                 {
                   k: "MessageContent",
-                  v: "No required props. Everything that is not the avatar — stacks header, bubbles and footer with a 10px gap.",
+                  v: "No required props. Everything that is not the avatar: stacks header, bubbles and footer with a 10px gap.",
                 },
                 {
                   k: "MessageHeader / MessageFooter",
@@ -322,7 +322,7 @@ export function TwoTurnExchange() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "message.tsx is plain <div> markup — no role, no keyboard handling. It is layout only; any interaction lives on whatever is placed inside it.",
+        "message.tsx is plain <div> markup: no role, no keyboard handling. It is layout only; any interaction lives on whatever is placed inside it.",
       blocks: [
         {
           body: (
@@ -330,7 +330,7 @@ export function TwoTurnExchange() {
               items={[
                 {
                   k: "Role",
-                  v: "None. Message and MessageGroup render unstyled semantics beyond a <div> — a screen reader gets whatever the content inside (typically Bubble) provides.",
+                  v: "None. Message and MessageGroup render unstyled semantics beyond a <div>: a screen reader gets whatever the content inside (typically Bubble) provides.",
                 },
                 {
                   k: "Accessible name",
@@ -351,7 +351,7 @@ export function TwoTurnExchange() {
       id: "responsive",
       title: "Responsive",
       description:
-        "A row built to shrink rather than reflow into a different shape — measured with no overflow at 375, 768, 1440 or 1920, at 200% text zoom, or under RTL.",
+        "A row built to shrink rather than reflow into a different shape: measured with no overflow at 375, 768, 1440 or 1920, at 200% text zoom, or under RTL.",
       blocks: [
         {
           body: (
@@ -367,7 +367,7 @@ export function TwoTurnExchange() {
                 },
                 {
                   k: "RTL",
-                  v: "Message sets no dir of its own and mirrors nothing beyond align — flex-row-reverse for align=\"end\" reverses in the row's own inline direction, so it flips the sender's side consistently whichever way the page's own direction runs; measured with no RTL overflow.",
+                  v: "Message sets no dir of its own and mirrors nothing beyond align: flex-row-reverse for align=\"end\" reverses in the row's own inline direction, so it flips the sender's side consistently whichever way the page's own direction runs; measured with no RTL overflow.",
                 },
               ]}
             />

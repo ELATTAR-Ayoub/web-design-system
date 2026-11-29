@@ -1,5 +1,3 @@
-"use client";
-
 export type SpringRole = "control" | "travel" | "content" | "settle";
 
 // The reading system's scale (styles/motion.css): four steps and the loops.

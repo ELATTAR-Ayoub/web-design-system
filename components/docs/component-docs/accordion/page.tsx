@@ -19,9 +19,9 @@ export const spec: ComponentDocSpec = {
       kind: "showcase",
       id: "preview",
       title: "Preview",
-      description: "type=\"single\" collapsible — an FAQ, where only one answer should be open at a time.",
+      description: "type=\"single\" collapsible: an FAQ, where only one answer should be open at a time.",
       render: (
-        <Panel label="Accordion — FAQ">
+        <Panel label="Accordion: FAQ">
           <Accordion type="single" collapsible defaultValue="odds">
             <AccordionItem value="odds">
               <AccordionTrigger>How are the odds decided?</AccordionTrigger>
@@ -136,7 +136,7 @@ export function Faq() {
       id: "states",
       title: "States",
       description:
-        "Closed, open and disabled are the trigger's. Loading and failed-to-load are for a panel whose body is fetched the first time it opens: the panel opens at once onto skeleton lines in the body's own type, then the answer or a failure with its next step replaces them in place.",
+        "Closed, open, hover, focus, pressed and disabled are the trigger's. Loading and failed-to-load are for a panel whose body is fetched the first time it opens: the panel opens at once onto skeleton lines in the body's own type, then the answer or a failure with its next step replaces them in place.",
       label: "Accordion states",
       render: (
         <StateGrid cols={3}>
@@ -150,6 +150,14 @@ export function Faq() {
           </StateCell>
           <StateCell label="open">
             <Accordion type="single" collapsible defaultValue="a" className="w-full">
+              <AccordionItem value="a">
+                <AccordionTrigger>Grading turnaround</AccordionTrigger>
+                <AccordionContent>Eight working days from the vault receiving the card.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </StateCell>
+          <StateCell label="hover, focus, pressed" note="Accent fill on hover and press; a 2px ring on keyboard focus">
+            <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="a">
                 <AccordionTrigger>Grading turnaround</AccordionTrigger>
                 <AccordionContent>Eight working days from the vault receiving the card.</AccordionContent>
@@ -213,7 +221,7 @@ export function Faq() {
       description: "A disabled item stays on the page, present and legible, rather than being removed while its content is not yet available.",
       label: "A disabled item",
       render: (
-        <Panel label="Accordion — a disabled item" note="present, inert, and legible">
+        <Panel label="Accordion: a disabled item" note="present, inert, and legible">
           <Accordion type="single" collapsible>
             <AccordionItem value="open">
               <AccordionTrigger>Grading turnaround</AccordionTrigger>
@@ -234,7 +242,7 @@ export function Faq() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "Accordion",
@@ -265,7 +273,7 @@ export function Faq() {
             <p className="type-small text-muted-foreground">
               <Code>AccordionTrigger</Code> renders inside an{" "}
               <Code>AccordionPrimitive.Header</Code> (an h3-equivalent) with the chevron built
-              in — pass only the trigger text as children. The trigger is an{" "}
+              in: pass only the trigger text as children. The trigger is an{" "}
               <Code>optical-row</Code> at <Code>optical-xl</Code>: 44px on one line, the title
               free to wrap, and the chevron centred on its first line as far from the end as
               the title is from the top. Each item is a filled rounded-xl muted tile, 6px from
@@ -289,8 +297,8 @@ export function Faq() {
               items={[
                 { k: "Trigger", v: "A real <button>, wrapped in an h3-equivalent AccordionPrimitive.Header, with aria-expanded reflecting open state." },
                 { k: "Content", v: "The panel's region is associated with its trigger via Radix's own id wiring." },
-                { k: "Disabled item", v: "The trigger stays in the tree but is inert — removed from the interactive path without disappearing from the accessibility tree." },
-                { k: "Chevron", v: "Decorative — the muted tone, not the trigger's own ink, since a disclosure's words should outweigh its arrow." },
+                { k: "Disabled item", v: "The trigger stays in the tree but is inert: removed from the interactive path without disappearing from the accessibility tree." },
+                { k: "Chevron", v: "Decorative: the muted tone, not the trigger's own ink, since a disclosure's words should outweigh its arrow." },
               ]}
             />
           ),
@@ -310,7 +318,7 @@ export function Faq() {
                 { k: "↑ / ↓", v: "Moves focus between triggers, wrapping at the ends." },
                 { k: "Home / End", v: "Jumps focus to the first / last trigger." },
                 { k: "Enter / Space", v: "Toggles the focused trigger's panel." },
-                { k: "Disabled items", v: "AccordionTrigger renders a real <button disabled>, so it is removed from the Tab sequence by the platform itself and Enter/Space has no effect — the same native behaviour as any other disabled button in this system." },
+                { k: "Disabled items", v: "AccordionTrigger renders a real <button disabled>, so it is removed from the Tab sequence by the platform itself and Enter/Space has no effect: the same native behaviour as any other disabled button in this system." },
               ]}
             />
           ),
@@ -322,7 +330,7 @@ export function Faq() {
       id: "responsive",
       title: "Responsive",
       description:
-        "An accordion has no width or breakpoint logic of its own — it is a full-width block that follows whatever column it is placed in, and its only size axis is the height each panel measures itself to.",
+        "An accordion has no width or breakpoint logic of its own: it is a full-width block that follows whatever column it is placed in, and its only size axis is the height each panel measures itself to.",
       blocks: [
         {
           body: (
@@ -330,11 +338,11 @@ export function Faq() {
               items={[
                 {
                   k: "Width",
-                  v: "w-full with no max-width and no breakpoint classes in accordion.tsx — the trigger row and the panel both stretch to fill their container at every width measured (375, 768, 1440, 1920), rather than capping or centering themselves.",
+                  v: "w-full with no max-width and no breakpoint classes in accordion.tsx: the trigger row and the panel both stretch to fill their container at every width measured (375, 768, 1440, 1920), rather than capping or centering themselves.",
                 },
                 {
                   k: "200% text zoom",
-                  v: "The trigger's chevron is a fixed-size icon beside wrapping text, not a fixed-width column, so a doubled label wraps to a second line rather than clipping or pushing the chevron off the edge — measured with no overflow at 200% zoom.",
+                  v: "The trigger's chevron is a fixed-size icon beside wrapping text, not a fixed-width column, so a doubled label wraps to a second line rather than clipping or pushing the chevron off the edge: measured with no overflow at 200% zoom.",
                 },
                 {
                   k: "RTL",

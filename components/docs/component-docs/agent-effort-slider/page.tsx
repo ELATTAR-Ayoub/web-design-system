@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { EffortSliderSpecimen } from "./effort-slider-specimen";
@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        'A notched track for choosing how long the agent thinks, from "Faster" to "Smarter". Press or drag the track, or focus it and use the arrow keys. At the last level the fill and the thumb take the agent colour.',
+        'A notched track for choosing how long the agent thinks, from "Faster" to "Smarter". The pointer and the arrow keys both move it. At the last level the fill and the thumb take the agent colour.',
       label: "EffortSlider",
       render: (
         <Panel label="Effort Slider">
@@ -92,7 +92,7 @@ const maxed = isMaxEffort(efforts, effort);`,
           body: (
             <Note tone="action" title="Focus, and N/A rows">
               <p>
-                <strong>focus-visible</strong> is a 2px outline offset from the track, shown for keyboard focus only (Tab to the specimen above). <strong>pressed</strong> is the thumb snapping to the nearest notch under the pointer, and following it while dragging. <strong>hover</strong> changes only the cursor. <strong>disabled</strong> is the <code className="type-code">disabled</code> prop: the slider stays visible at its value (so the reader still sees the level in force) at 40% opacity, leaves the tab order, ignores the pointer and the keys, and carries <code className="type-code">aria-disabled</code>. Use it when the level is fixed for this run; hide the chip instead when effort does not apply at all. <strong>loading</strong> and <strong>error</strong> do not apply: the levels are given, and a change is immediate. <strong>empty</strong>: with no levels there is nothing to draw, and the host hides the chip.
+                <strong>focus-visible</strong> is a 2px outline offset from the track, shown for keyboard focus only. <strong>pressed</strong> is the thumb snapping to the nearest notch under the pointer, and following it while dragging. <strong>hover</strong> changes only the cursor. <strong>disabled</strong> is the <Code>disabled</Code> prop: the slider stays visible at its value (so the reader still sees the level in force) at 40% opacity, leaves the tab order, ignores the pointer and the keys, and carries <Code>aria-disabled</Code>. Use it when the level is fixed for this run; hide the chip instead when effort does not apply at all. <strong>loading</strong> and <strong>error</strong> do not apply: the levels are given, and a change is immediate. <strong>empty</strong>: with no levels there is nothing to draw, and the host hides the chip.
               </p>
             </Note>
           ),
@@ -102,7 +102,7 @@ const maxed = isMaxEffort(efforts, effort);`,
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/agent/parts/effort-slider.tsx.",
       blocks: [
         {
@@ -111,12 +111,12 @@ const maxed = isMaxEffort(efforts, effort);`,
           body: (
             <Meta
               items={[
-                { k: "efforts", v: "string[] — required. The level names, low to high; the last is \"max\". One notch per level." },
-                { k: "value", v: "string — required. The current level. A value that is not in efforts is treated as the first." },
-                { k: "onValueChange", v: "(level: string) => void — required. Called only when the level changes, never with the current one." },
-                { k: "onEscape?", v: "() => void — Escape pressed on the track. The host closes its panel and returns focus." },
-                { k: "disabled?", v: "boolean, default false — read-only: shown at its value at 40% opacity, tabIndex -1, aria-disabled, the pointer and keys do nothing, and the outer element gets data-disabled." },
-                { k: "className?", v: "string — on the outer element (data-slot=\"effort-slider\"; data-max is set at the last level)." },
+                { k: "efforts", v: "string[]: required. The level names, low to high; the last is \"max\". One notch per level." },
+                { k: "value", v: "string: required. The current level. A value that is not in efforts is treated as the first." },
+                { k: "onValueChange", v: "(level: string) => void: required. Called only when the level changes, never with the current one." },
+                { k: "onEscape?", v: "() => void: Escape pressed on the track. The host closes its panel and returns focus." },
+                { k: "disabled?", v: "boolean, default false. Read-only: shown at its value at 40% opacity, tabIndex -1, aria-disabled, the pointer and keys do nothing, and the outer element gets data-disabled." },
+                { k: "className?", v: "string: on the outer element (data-slot=\"effort-slider\"; data-max is set at the last level)." },
               ]}
             />
           ),
@@ -127,7 +127,7 @@ const maxed = isMaxEffort(efforts, effort);`,
           body: (
             <Meta
               items={[
-                { k: "isMaxEffort(efforts, value)", v: "boolean — true when there is more than one level and value is the last. One level is never max." },
+                { k: "isMaxEffort(efforts, value)", v: "boolean: true when there is more than one level and value is the last. One level is never max." },
               ]}
             />
           ),
@@ -163,7 +163,7 @@ const maxed = isMaxEffort(efforts, effort);`,
         {
           body: (
             <p className="type-small text-muted-foreground">
-              Effort is a choice between speed and care, and a slider with named notches states that trade more clearly than a list. The AgentWorkspace composer (<code>components/agent/workspace/workspace-composer.tsx</code>) opens it from its Effort chip in a popover above the box, and returns focus to the message so the sparks it arms are seen. At the last level, <code>isMaxEffort</code> is what tells the composer to arm <code>SparkField</code>. It is original to this system and ships with the agent family; the track, thumb, tint and motion all come from the system&rsquo;s tokens.
+              Effort is a choice between speed and care, and a slider with named notches states that trade more clearly than a list. The AgentWorkspace composer (<Code>components/agent/workspace/workspace-composer.tsx</Code>) opens it from its Effort chip in a popover above the box, and returns focus to the message so the sparks it arms are seen. At the last level, <Code>isMaxEffort</Code> is what tells the composer to arm <Code>SparkField</Code>. It is original to this system and ships with the agent family; the track, thumb, tint and motion all come from the system&rsquo;s tokens.
             </p>
           ),
         },

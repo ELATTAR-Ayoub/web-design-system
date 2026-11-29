@@ -992,6 +992,13 @@ export const PLATFORM_CONTRACT: readonly ContractEntry[] = [
     delivery: "react",
   },
   {
+    name: "use-copy-to-clipboard",
+    title: "useCopyToClipboard",
+    family: "components",
+    ownership: "installable",
+    delivery: "react",
+  },
+  {
     name: "use-latest",
     title: "useLatest",
     family: "components",

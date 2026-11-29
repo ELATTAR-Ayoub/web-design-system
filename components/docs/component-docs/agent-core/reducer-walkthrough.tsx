@@ -2,17 +2,13 @@
 
 import { useMemo, useState } from "react";
 
-import {
-  AGENT_STATE_LABEL,
-  AgentAvatar,
-  reduceEvent,
-  resolveState,
-  userTurn,
-  type AgentEvent,
-  type AgentTurn,
-  type ToolStateMap,
-} from "@/components/agent";
+import { CubeAvatar as AgentAvatar } from "@/components/agent/avatar/cube-avatar";
+import { resolveState } from "@/components/agent/core/resolve-state";
+import { AGENT_STATE_LABEL, type ToolStateMap } from "@/components/agent/core/states";
+import { reduceEvent, userTurn } from "@/components/agent/core/timeline";
+import type { AgentEvent, AgentTurn } from "@/components/agent/core/types";
 import { Button } from "@/components/ui/button";
+import { Code } from "@/components/ds/kit";
 
 type Step =
   | { kind: "user"; text: string; note: string }
@@ -21,11 +17,11 @@ type Step =
 const TOOL_STATES: ToolStateMap = { search_inventory: "searching" };
 
 const SCRIPT: Step[] = [
-  { kind: "user", text: "What sealed boxes are left?", note: "the user sends — nothing back yet" },
+  { kind: "user", text: "What sealed boxes are left?", note: "the user sends: nothing back yet" },
   {
     kind: "event",
     event: { type: "text", content: "Let me look that up." },
-    note: "a text delta opens a streaming turn — prose before any tool call is a plan",
+    note: "a text delta opens a streaming turn: prose before any tool call is a plan",
   },
   {
     kind: "event",
@@ -37,9 +33,9 @@ const SCRIPT: Step[] = [
     event: {
       type: "tool_result",
       name: "search_inventory",
-      result: { success: true, result: { matches: 3, topResult: "Eclipse Vault — 1st Edition" } },
+      result: { success: true, result: { matches: 3, topResult: "Eclipse Vault: 1st Edition" } },
     },
-    note: "tool_result finds its call by name and settles it — nothing else is running",
+    note: "tool_result finds its call by name and settles it: nothing else is running",
   },
   {
     kind: "event",
@@ -93,7 +89,7 @@ export function ReducerWalkthrough() {
         <div className="min-w-0">
           <p className="type-body text-foreground" role="status">{AGENT_STATE_LABEL[state]}</p>
           <p className="type-small mt-1 text-muted-foreground">
-            <code className="type-code">resolveState()</code> → {AGENT_STATE_LABEL[state]}
+            <Code>resolveState()</Code> → {AGENT_STATE_LABEL[state]}
           </p>
         </div>
       </div>
@@ -115,7 +111,7 @@ export function ReducerWalkthrough() {
           {stepIndex === 0 ? "Not started" : "Last applied"}
         </p>
         <p className="type-small mt-1 text-foreground">
-          {applied ? applied.note : "Nothing folded yet — press Send to push the user's turn."}
+          {applied ? applied.note : "Nothing folded yet: press Send to push the user's turn."}
         </p>
         {!finished && upcoming && (
           <>

@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { ReasoningPlayground, ReasoningStateGrid } from "./reasoning-specimen";
@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        'Press "Start thinking": the block opens and the label shimmers. Press "Finish thinking": it counts the seconds, then closes itself a second later.',
+        'Start thinking opens the block and the label shimmers. Finish thinking counts the seconds, then the block closes itself a second later.',
       label: "Reasoning",
       render: <ReasoningPlayground />,
       source: `import { Reasoning, ReasoningContent, ReasoningTrigger } from "@/components/ai-elements/reasoning";
@@ -29,7 +29,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It uses the system Collapsible and, for the label while streaming, ai-shimmer; its content is rendered by Streamdown.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It uses the system Collapsible and, for the label while streaming, ai-shimmer; its content is rendered by Streamdown.
         </p>
       ),
     },
@@ -69,12 +69,12 @@ export const spec: ComponentDocSpec = {
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest</strong>: closed, labelled &quot;Thought for a few seconds&quot; when no duration is known or &quot;Thought for N
-                seconds&quot; when it is (&quot;1 second&quot; for one). <strong>loading</strong>: <code className="type-code">isStreaming</code>.
-                The block opens (unless <code className="type-code">{"defaultOpen={false}"}</code> was set), and the label is Shimmer text reading
+                seconds&quot; when it is (&quot;1 second&quot; for one). <strong>loading</strong>: <Code>isStreaming</Code>.
+                The block opens (unless <Code>{"defaultOpen={false}"}</Code> was set), and the label is Shimmer text reading
                 &quot;Thinking...&quot;. A duration of 0 also shows it. <strong>success</strong>: streaming ends, the elapsed seconds replace the
                 label and, if the block is still open, it closes after one second. This happens once; reopening it by hand is left alone.{" "}
-                <strong>hover</strong>: the trigger row fills with the accent and its text goes from muted to full foreground. <strong>focus-visible</strong>: the
-                trigger takes the system focus ring (focus-visible:ring-2 ring-ring). <strong>pressed</strong>: no separate
+                <strong>hover</strong>: the quiet trigger row takes no fill; its text goes from muted to full foreground. <strong>focus-visible</strong>: the
+                trigger takes the system focus ring built into disclosure-row. <strong>pressed</strong>: no separate
                 treatment; the chevron turns 180 degrees when the block opens. <strong>empty</strong>: ReasoningContent with an empty string
                 renders an empty block; callers should not mount Reasoning until there is thought to show. <strong>error</strong> and{" "}
                 <strong>disabled</strong>: N/A. A thought is text the model produced, so there is nothing to fail, and there is no reason to stop
@@ -88,7 +88,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/reasoning.tsx.",
       blocks: [
         {
@@ -115,7 +115,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "getThinkingMessage?", v: "(isStreaming: boolean, duration?: number) => ReactNode. Builds the label." },
                 { k: "children?", v: "ReactNode. Replaces the whole row: brain icon, label and chevron." },
-                { k: "…CollapsibleTrigger props", v: "Base: the shared disclosure row, disclosure-row optical optical-sm (28px), rounded-lg, type-small, muted; hover fills with the accent and goes to the foreground; brain glyph, truncated label, then a trailing chevron that turns when open. An after: pseudo-element stretches the hit area to 44px high." },
+                { k: "…CollapsibleTrigger props", v: "Base: the shared disclosure row, disclosure-row disclosure-row-quiet optical optical-sm (28px), rounded-lg, type-small, muted; hover takes no fill, the text goes to the foreground; brain glyph, truncated label, then a trailing chevron that turns when open. An after: pseudo-element stretches the hit area to 44px high." },
               ]}
             />
           ),
@@ -158,7 +158,7 @@ export const spec: ComponentDocSpec = {
                 { k: "Role and state", v: "The trigger is a button with aria-expanded and aria-controls from Radix Collapsible. The content is the controlled region." },
                 { k: "Name", v: 'The trigger\'s name is its label text: "Thinking...", "Thought for N seconds" or "Thought for a few seconds". A custom label keeps that job; a custom trigger with only an icon would have no name.' },
                 { k: "Keyboard", v: "Tab to the trigger, Enter or Space toggles. The auto-close fires once, one second after streaming ends." },
-                { k: "Target size", v: "The trigger is a 28px optical-sm row. An after: pseudo-element extends the hit area to 44px high without moving the layout." },
+                { k: "Target size", v: "The trigger is a 28px optical-sm row. disclosure-row-quiet extends the hit area 8px above and below, to 44px, without moving the layout." },
                 { k: "Motion", v: "The shimmer label is the anim-shimmer-text CSS utility, the chevron turns with a rotate transition from disclosure-row, and the body opens with anim-expand. All three are CSS, so the blanket prefers-reduced-motion rule in styles/motion.css collapses them." },
               ]}
             />
@@ -177,13 +177,13 @@ export const spec: ComponentDocSpec = {
               <p>
                 A model that thinks before it answers leaves the reader with a pause. Reasoning fills it: show that it is thinking, let the reader
                 read the thought if they want to, and then get out of the way. The AgentWorkspace uses it in{" "}
-                <code className="type-code">components/agent/workspace/workspace-reply.tsx</code> when a reply has thought and nothing else yet:
+                <Code>components/agent/workspace/workspace-reply.tsx</Code> when a reply has thought and nothing else yet:
                 Reasoning is streaming while there is no answer text, its duration comes from the measured time, and its content is the thought
                 steps joined with blank lines. Once the reply has steps or text, the thought moves into the ChainOfThought instead.
               </p>
               <p className="mt-3">
-                The vendored changes: the trigger is the shared <code className="type-code">disclosure-row</code> on the optical rhythm and gets a 44px
-                hit area through an <code className="type-code">after:</code> pseudo-element, because a row of small text is a small target; the label now says &quot;1 second&quot; rather than &quot;1 seconds&quot;; and the
+                The vendored changes: the trigger is the shared <Code>disclosure-row</Code> on the optical rhythm and gets a 44px
+                hit area through an <Code>after:</Code> pseudo-element, because a row of small text is a small target; the label now says &quot;1 second&quot; rather than &quot;1 seconds&quot;; and the
                 hand-rolled enter and exit classes on ReasoningContent are gone, because the system Collapsible already animates from the measured
                 Radix height and a second animation fought it.
               </p>

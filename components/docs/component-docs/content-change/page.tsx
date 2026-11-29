@@ -35,8 +35,9 @@ function ReplayableTabPanel() {
 export const spec: ComponentDocSpec = {
   name: "content-change",
   omitted: {
-    keyboard: "ContentChange renders a plain <div> with no interactive role — it wraps children, and any focusable elements inside it keep whatever keyboard behaviour they already have, documented on their own pages. The wrapper itself defines no key handling.",
-    responsive: "ContentChange sets no width, height or breakpoint rule of its own — the wrapping <div> takes exactly the size children would render at without it, so there is nothing about the wrapper that reflows, zooms or mirrors differently from its content.",
+    states: "ContentChange has one behaviour, not a set of states: when contentKey changes it replays the entrance on the same element, which the Preview shows live. Hover, focus, loading and error belong to the content it wraps.",
+    keyboard: "ContentChange renders a plain <div> with no interactive role: it wraps children, and any focusable elements inside it keep whatever keyboard behaviour they already have, documented on their own pages. The wrapper itself defines no key handling.",
+    responsive: "ContentChange sets no width, height or breakpoint rule of its own: the wrapping <div> takes exactly the size children would render at without it, so there is nothing about the wrapper that reflows, zooms or mirrors differently from its content.",
   },
   sections: [
     {
@@ -44,7 +45,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "The real component. Press Next message to advance to a new one — each press changes contentKey on the same persistent element, exactly the shape a real inbound-message thread uses (shown in Usage below), and the entrance plays again on every change.",
+        "The real component. Each Next message changes contentKey on the same persistent element, exactly the shape a real inbound-message thread uses (shown in Usage below), and the entrance plays again on every change.",
       label: "Next message replays the entrance",
       render: <NextMessageSpecimen />,
       source: `"use client";
@@ -96,7 +97,7 @@ function Thread({ latestMessage }: { latestMessage: Message }) {
       title: "Examples",
       description:
         "The same verified entrance, anim-enter, used here for a tab panel swap rather than a message arrival. Switching between these two tabs is the real-world case ContentChange's contentKey pattern targets.",
-      label: "anim-enter — switch tabs to replay",
+      label: "anim-enter: switch tabs to replay",
       render: <ReplayableTabPanel />,
       source: `<Tabs defaultValue="billing">
   <TabsList aria-label="Replay the entrance with a different panel">
@@ -122,20 +123,20 @@ function Thread({ latestMessage }: { latestMessage: Message }) {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "ContentChange",
           body: (
             <Meta
               items={[
-                { k: "contentKey", v: "React.Key — required. Identifies the current content: a message id, a tab's panel name, a page number." },
+                { k: "contentKey", v: "React.Key: required. Identifies the current content: a message id, a tab's panel name, a page number." },
                 {
                   k: "animationClassName",
                   v: (
                     <>
                       <Code>&quot;anim-enter&quot;</Code> (default, and the only
-                      value accepted) — the one entrance{" "}
+                      value accepted): the one entrance{" "}
                       <Code>styles/motion.css</Code> verifies safe under reduced
                       motion. Not an arbitrary <Code>anim-*</Code> string; its
                       rise, scale and stagger are tuned instead through the
@@ -145,7 +146,7 @@ function Thread({ latestMessage }: { latestMessage: Message }) {
                     </>
                   ),
                 },
-                { k: "children", v: "React.ReactNode — required. Never remounted across a key change; only the animation class is restarted on the same element." },
+                { k: "children", v: "React.ReactNode: required. Never remounted across a key change; only the animation class is restarted on the same element." },
                 { k: "...props", v: "Every other <div> prop, forwarded to the wrapping element." },
               ]}
             />
@@ -158,7 +159,7 @@ function Thread({ latestMessage }: { latestMessage: Message }) {
               A second, lower-level export kept for <Code>Checkbox</Code>,{" "}
               <Code>Radio</Code> and <Code>Switch</Code>, which animate on a Radix
               <Code>data-state</Code> attribute rather than a value the component
-              receives as a prop — there is nothing for a <Code>contentKey</Code> to
+              receives as a prop: there is nothing for a <Code>contentKey</Code> to
               key on in that case. It watches the DOM attribute with a
               <Code>MutationObserver</Code> and replays the same remove/reflow/re-add
               on change. Not intended for direct use outside those three controls.
@@ -172,7 +173,7 @@ function Thread({ latestMessage }: { latestMessage: Message }) {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "ContentChange carries no role of its own — its accessibility story is the reduced-motion guarantee built into which animations it is allowed to play, not a landmark or announcement.",
+        "ContentChange carries no role of its own: its accessibility story is the reduced-motion guarantee built into which animations it is allowed to play, not a landmark or announcement.",
       blocks: [
         {
           body: (
@@ -183,25 +184,25 @@ function Thread({ latestMessage }: { latestMessage: Message }) {
                   v: (
                     <>
                       <Code>animationClassName</Code> only accepts{" "}
-                      <Code>&quot;anim-enter&quot;</Code> — the one entrance{" "}
+                      <Code>&quot;anim-enter&quot;</Code>: the one entrance{" "}
                       <Code>styles/motion.css</Code>&rsquo;s global{" "}
                       <Code>prefers-reduced-motion</Code> block special-cases with an
                       explicit <Code>opacity: 1; transform: none</Code> landing frame, on
                       top of the blanket duration cut. Widening that type to an arbitrary{" "}
                       <Code>anim-*</Code> string would let a caller reach for an
                       unverified keyframe and risk content stuck invisible or
-                      mid-transform under reduced motion (trap 19) — so the type itself is
+                      mid-transform under reduced motion (trap 19), so the type itself is
                       the accessibility guarantee here, not a runtime check.
                     </>
                   ),
                 },
                 {
                   k: "No remount",
-                  v: "The remove/reflow/re-add technique keeps the same DOM element across a contentKey change, which is what keeps focus and scroll position inside children intact — a key-driven remount would throw both away on every replay.",
+                  v: "The remove/reflow/re-add technique keeps the same DOM element across a contentKey change, which is what keeps focus and scroll position inside children intact: a key-driven remount would throw both away on every replay.",
                 },
                 {
                   k: "No announcement",
-                  v: "A visual entrance is not itself an accessible-name or live-region change. If the new content is also new information a screen-reader user needs to hear (an arriving chat message, for instance), that is a separate aria-live region the caller owns — ContentChange only replays the visual pulse.",
+                  v: "A visual entrance is not itself an accessible-name or live-region change. If the new content is also new information a screen-reader user needs to hear (an arriving chat message, for instance), that is a separate aria-live region the caller owns: ContentChange only replays the visual pulse.",
                 },
               ]}
             />

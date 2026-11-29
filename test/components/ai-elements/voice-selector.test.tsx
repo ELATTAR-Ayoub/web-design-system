@@ -134,8 +134,28 @@ describe("VoiceSelectorList loading", () => {
       </VoiceSelector>,
     );
     await user.click(screen.getByText("Pick a voice"));
-    expect(await screen.findByText("Loading voices")).toBeInTheDocument();
+    // CommandLoading is the list itself: a busy listbox named by what it waits on.
+    expect(await screen.findByRole("listbox", { name: "Loading voices" })).toHaveAttribute("aria-busy", "true");
     expect(document.querySelectorAll("[data-slot=voice-selector-loading] [data-slot=skeleton]")).toHaveLength(3);
     expect(screen.queryByText("Ada")).toBeNull();
+  });
+  it("shows an error with a retry in place of the list", async () => {
+    const user = setup();
+    const onRetry = vi.fn();
+    render(
+      <VoiceSelector>
+        <VoiceSelectorTrigger>Pick a voice</VoiceSelectorTrigger>
+        <VoiceSelectorContent>
+          <VoiceSelectorList error="Couldn't load the voices." onRetry={onRetry}>
+            <VoiceSelectorItem value="ada">Ada</VoiceSelectorItem>
+          </VoiceSelectorList>
+        </VoiceSelectorContent>
+      </VoiceSelector>,
+    );
+    await user.click(screen.getByText("Pick a voice"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't load the voices.");
+    expect(screen.queryByText("Ada")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });

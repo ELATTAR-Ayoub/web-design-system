@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { SnippetExamples, SnippetPreview, SnippetStateGrid } from "./snippet-specimen";
@@ -33,7 +33,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It is a thin composition of the system&apos;s InputGroup, so it needs nothing beyond it.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It is a thin composition of the system&apos;s InputGroup, so it needs nothing beyond it.
         </p>
       ),
     },
@@ -65,7 +65,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: a filled muted field (the 40px optical-lg Input Group, rounded-xl here) with the code in the code type role and a copy button whose glyph sits in the group&apos;s icon slot. <strong>hover</strong> and <strong>pressed</strong>: the copy button inherits InputGroupButton and Button; the field has no hover of its own. <strong>focus-visible</strong>: the group draws the focus outline when its input is focused, and the button takes its own. <strong>loading</strong>: N/A — the code is a prop, nothing is fetched. <strong>success</strong>: the copy button swaps to a success-tone check and its name to Copied for <code className="type-code">timeout</code> ms (default 2000); clicking again copies again and restarts the timer. <strong>error</strong>: when the Clipboard API is missing or refuses, the button swaps to an error-tone X and its name to &quot;Copy failed, try again&quot; for the same timeout, and <code className="type-code">onError</code> is called with the error. <strong>disabled</strong>: set <code className="type-code">disabled</code> on the input and the button; the group dims. <strong>empty</strong>: an empty code string shows an empty field and still copies an empty string.
+                <strong>rest</strong>: a filled muted field (the 40px optical-lg Input Group, rounded-xl here) with the code in the code type role and a copy button whose glyph sits in the group&apos;s icon slot. <strong>hover</strong> and <strong>pressed</strong>: the copy button inherits InputGroupButton and Button; the field has no hover of its own. <strong>focus-visible</strong>: the group draws the focus outline when its input is focused, and the button takes its own. <strong>loading</strong>: N/A. The code is a prop, nothing is fetched. <strong>success</strong>: the copy button swaps to a success-tone check and its name to Copied for <Code>timeout</Code> ms (default 2000); clicking again copies again and restarts the timer. <strong>error</strong>: when the Clipboard API is missing or refuses, the button swaps to an error-tone X and its name to &quot;Copy failed, try again&quot; for the same timeout, and <Code>onError</Code> is called with the error. <strong>disabled</strong>: set <Code>disabled</Code> on the input and the button; the group dims. <strong>empty</strong>: an empty code string shows an empty field and still copies an empty string.
               </p>
             </Note>
           ),
@@ -83,7 +83,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/snippet.tsx.",
       blocks: [
         {
@@ -91,7 +91,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "code", v: "string, required — what SnippetInput shows and SnippetCopyButton copies." },
+                { k: "code", v: "string, required. What SnippetInput shows and SnippetCopyButton copies." },
                 { k: "…InputGroup props", v: 'className and the rest; the code type role and rounded-xl are added to the group.' },
               ]}
             />
@@ -117,10 +117,10 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "onCopy?", v: "() => void — after the write succeeds." },
-                { k: "onError?", v: "(error: Error) => void — Clipboard API unavailable or the write failed. The button's own DOM onError is omitted from the props, so an inline (error) => … types its parameter as Error." },
-                { k: "timeout?", v: "number, default 2000 — how long the check stays." },
-                { k: "aria-label?", v: 'string — default "Copy", "Copied" after a copy, "Copy failed, try again" after a failure; the title attribute follows the status label. data-status carries idle, copied or failed.' },
+                { k: "onCopy?", v: "() => void. After the write succeeds." },
+                { k: "onError?", v: "(error: Error) => void: Clipboard API unavailable or the write failed. The button's own DOM onError is omitted from the props, so an inline (error) => … types its parameter as Error." },
+                { k: "timeout?", v: "number, default 2000. How long the check stays." },
+                { k: "aria-label?", v: 'string. Default "Copy", "Copied" after a copy, "Copy failed, try again" after a failure; the title attribute follows the status label. data-status carries idle, copied or failed.' },
                 { k: "…InputGroupButton props", v: "Always icon-sm (a 32px square, placed so its glyph lands in the group's icon slot); children replace the glyph swap." },
               ]}
             />
@@ -157,7 +157,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <Note tone="action">
-              A command or key someone must copy exactly is better in a field than in a paragraph: selectable, one click to copy, no trailing whitespace. The AgentWorkspace does not use Snippet today — its tool results map to Terminal, CodeBlock and the other output components (<code className="type-code">workspace-outputs.tsx</code>) — so this is part of the vendored set for hosts that need it. Vendored changes: the copy goes through the shared useCopyToClipboard hook, so a failure shows on the button as well as through onError; the glyph swap is IconSwap with success and error tones; the group takes the code type role instead of a raw mono class.
+              A command or key someone must copy exactly is better in a field than in a paragraph: selectable, one click to copy, no trailing whitespace. The AgentWorkspace does not use Snippet today: its tool results map to Terminal, CodeBlock and the other output components (<Code>workspace-outputs.tsx</Code>), so this is part of the vendored set for hosts that need it. Vendored changes: the copy goes through the shared useCopyToClipboard hook, so a failure shows on the button as well as through onError; the glyph swap is IconSwap with success and error tones; the group takes the code type role instead of a raw mono class.
             </Note>
           ),
         },

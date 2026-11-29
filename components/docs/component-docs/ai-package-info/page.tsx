@@ -24,7 +24,7 @@ export const spec: ComponentDocSpec = {
       notes: (
         <>
           <p className="type-small text-muted-foreground">
-            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry.
+            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry.
           </p>
           <p className="type-small mt-2 text-muted-foreground">
             {"It uses Badge and Icon from components/ui; the change-type colours are Badge's own semantic variants."}
@@ -54,14 +54,14 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "A filled rounded-2xl bg-muted surface with no border, inset optically (optical-row optical-lg: the same space above the name as beside it): the header row with the package icon, the name and the change-type badge, then the version row." },
-                { k: "hover", v: "N/A: nothing in it is interactive." },
-                { k: "focus-visible", v: "N/A: nothing focusable." },
-                { k: "pressed", v: "N/A: nothing pressable." },
-                { k: "loading", v: "N/A: it renders the data it is given. The workspace only draws it once the tool output is complete." },
+                { k: "rest", v: "A filled rounded-2xl bg-muted surface with no border, inset optically (optical-row optical-lg: the same space above the name as beside it). The header row with the package icon, the name and the change-type badge, then the version row." },
+                { k: "hover", v: "N/A. Nothing in it is interactive." },
+                { k: "focus-visible", v: "N/A. Nothing focusable." },
+                { k: "pressed", v: "N/A. Nothing pressable." },
+                { k: "loading", v: "N/A. It renders the data it is given. The workspace only draws it once the tool output is complete." },
                 { k: "success", v: "The patch change type uses the success Badge variant, meaning a safe update; it is a classification of the change, not the result of an operation." },
                 { k: "error", v: "The major change type uses the destructive Badge variant, a breaking change; again a classification, not a failure. Minor is warning; added and removed are the grey secondary badge (there is no info hue). Every change-type badge carries the Badge status dot." },
-                { k: "disabled", v: "N/A: no controls." },
+                { k: "disabled", v: "N/A. No controls." },
                 { k: "empty", v: "With no changeType the badge is omitted, and with no versions the version row is omitted, leaving the name alone. PackageInfoVersion and PackageInfoChangeType each render null when their data is missing." },
               ]}
             />
@@ -81,7 +81,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/package-info.tsx.",
       blocks: [
         {
@@ -89,7 +89,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "Base classes: optical-row optical-lg flex-col rounded-2xl bg-muted type-small — the inset comes from the one optical size, never hand padding." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "Base classes: optical-row optical-lg flex-col rounded-2xl bg-muted type-small: the inset comes from the one optical size, never hand padding." },
                 { k: "name", v: "string, required. Shown by PackageInfoName." },
                 { k: "currentVersion?", v: "string. The version being moved from." },
                 { k: "newVersion?", v: "string. The version being moved to." },
@@ -195,8 +195,8 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "Roles and names", v: "No roles. The Dependencies heading is a span, not a heading element, and the dependency rows are divs, not a list. The card reads as running text: name, change type, then versions." },
                 { k: "Colour is not the only signal", v: "The change type is always the badge text (Major, Minor, Patch, Added, Removed) beside a status dot, so the severity colour is reinforcement. The versions are text; the arrow between them is decorative." },
-                { k: "Keyboard", v: "None: not interactive." },
-                { k: "Target size", v: "N/A: no controls." },
+                { k: "Keyboard", v: "None, not interactive." },
+                { k: "Target size", v: "N/A. No controls." },
                 { k: "Motion", v: "None." },
               ]}
             />

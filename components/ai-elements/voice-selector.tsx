@@ -6,10 +6,12 @@ import {
   Command,
   CommandDialog,
   CommandEmpty,
+  CommandError,
   CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
+  CommandLoading,
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
@@ -20,7 +22,6 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 import {
@@ -147,30 +148,34 @@ export const VoiceSelectorInput = (props: VoiceSelectorInputProps) => (
 export type VoiceSelectorListProps = ComponentProps<typeof CommandList> & {
   /** The voices are still being fetched: rows are held by skeletons of the same height. */
   loading?: boolean;
+  /** Fetching the voices failed: shown in place of the list, with `onRetry` as the way out. */
+  error?: ReactNode;
+  onRetry?: () => void;
 };
 
-const LOADING_ROWS = ["a", "b", "c"];
-
+// Vendored change: the list shows the fetch's own states, as ModelSelectorList.
 export const VoiceSelectorList = ({
   loading = false,
+  error,
+  onRetry,
   children,
   ...props
-}: VoiceSelectorListProps) => (
-  <CommandList aria-busy={loading || undefined} {...props}>
-    {loading ? (
-      <div className="flex flex-col gap-1 p-2" data-slot="voice-selector-loading">
-        <span className="sr-only" role="status">
-          Loading voices
-        </span>
-        {LOADING_ROWS.map((row) => (
-          <Skeleton className="min-h-(--size-target-min) rounded-md" key={row} />
-        ))}
-      </div>
-    ) : (
-      children
-    )}
-  </CommandList>
-);
+}: VoiceSelectorListProps) => {
+  if (error) {
+    // CommandError takes the list's place (it keeps a hidden listbox mounted).
+    return (
+      <CommandError data-slot="voice-selector-error" onRetry={onRetry}>
+        <p className="text-destructive-ink">{error === true ? "Couldn't load the voices." : error}</p>
+      </CommandError>
+    );
+  }
+  // While loading, CommandLoading is the list itself: busy, named, same footprint.
+  return loading ? (
+    <CommandLoading data-slot="voice-selector-loading" label="Loading voices" {...props} />
+  ) : (
+    <CommandList {...props}>{children}</CommandList>
+  );
+};
 
 export type VoiceSelectorEmptyProps = ComponentProps<typeof CommandEmpty>;
 

@@ -9,6 +9,7 @@ import {
 } from "@/components/ds/kit";
 import { TypesetCatalog } from "@/components/ds/typeset-catalog";
 import { Prose } from "@/components/ui/prose";
+import { DOC_TILE } from "@/components/docs/layout/tile";
 
 export default function TypographyPage() {
   return (
@@ -32,14 +33,14 @@ export default function TypographyPage() {
         description="Both are self-hosted by the @font-face rules in styles/tokens.css, so a consumer that installs the stylesheet gets them with no font loader."
       >
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="flex flex-col gap-3 rounded-xl bg-muted p-5">
+          <div className={DOC_TILE}>
             <p className="type-label text-muted-foreground">Geist</p>
             <p className="type-display text-foreground">Aa 0123</p>
             <p className="type-small text-muted-foreground">
               Every heading, label, number and caption. <Code>--font-sans</Code>
             </p>
           </div>
-          <div className="flex flex-col gap-3 rounded-xl bg-muted p-5">
+          <div className={DOC_TILE}>
             <p className="type-label text-muted-foreground">Geist Serif</p>
             <p className="type-title text-foreground">Aa</p>
             <p className="type-small text-muted-foreground">

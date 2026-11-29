@@ -3,7 +3,7 @@
 import * as React from "react";
 import { toast } from "sonner";
 
-import { Sidebar, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Sidebar, SidebarProvider, SidebarTrigger, SidebarTriggerReserve } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
 import { resolveState } from "@/components/agent/core/resolve-state";
@@ -30,6 +30,10 @@ import {
 
 const DEFAULT_EFFORT_LIST: string[] = [...DEFAULT_EFFORTS];
 
+/* One element, made once, so the memoised header sees the same `leading`
+   on every keystroke. */
+const TOGGLE_RESERVE = <SidebarTriggerReserve />;
+
 export type AgentWorkspaceProps = {
   transport: AgentTransport;
   avatar?: AvatarRenderer;
@@ -48,6 +52,8 @@ export type AgentWorkspaceProps = {
     onDelete?: (id: string) => void;
     onRestore?: (item: ConversationSummary) => void;
     loading?: boolean;
+    error?: React.ReactNode;
+    onRetry?: () => void;
   };
   models?: ModelOption[];
   sources?: PromptSource[];
@@ -60,19 +66,6 @@ export type AgentWorkspaceProps = {
   onHistoryOpenChange?: (open: boolean) => void;
   className?: string;
 };
-
-/** Holds the header's leading space for the pinned sidebar toggle while the
- *  history is closed (or a sheet, on mobile), so the avatar never sits under
- *  it; with the history open the toggle sits over the sidebar instead. */
-function ToggleReserve() {
-  return (
-    <span
-      aria-hidden
-      data-slot="workspace-toggle-reserve"
-      className="size-8 shrink-0 group-has-[[data-slot=sidebar][data-state=expanded]]/sidebar-wrapper:hidden"
-    />
-  );
-}
 
 export function AgentWorkspace({
   transport,
@@ -201,7 +194,7 @@ export function AgentWorkspace({
 
   const shownVoiceState: VoiceState = voiceState === "idle" && speech?.isSpeaking ? "speaking" : voiceState;
 
-  const settings = {
+  const settings = React.useMemo(() => ({
     autonomy,
     onAutonomyChange: setAutonomy,
     length,
@@ -214,16 +207,11 @@ export function AgentWorkspace({
     agent: transport.agent,
     onReset: resetSettings,
     disabled: !transport.isReady,
-  };
+  }), [autonomy, length, temperature, voiceId, speech?.setVoiceId, speech?.isSupported, speech?.voices, transport.agent, resetSettings, transport.isReady]);
 
   const hasHistory = Boolean(conversations);
 
-  // `transform-gpu` makes the frame the containing block of the pinned
-  // sidebar toggle (position: fixed), so it pins to the workspace, not the page.
-  const frame = cn(
-    "relative h-full min-h-0 transform-gpu overflow-hidden rounded-2xl bg-background",
-    className,
-  );
+  const frame = cn("relative h-full min-h-0 overflow-hidden rounded-2xl bg-background", className);
 
   const body = (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -232,7 +220,9 @@ export function AgentWorkspace({
         state={state}
         name={name}
         title={title}
-        leading={hasHistory ? <ToggleReserve /> : undefined}
+        // The pinned history toggle's room, held only while the toggle would
+        // sit over the header (history folded away, or a phone's sheet).
+        leading={hasHistory ? TOGGLE_RESERVE : undefined}
         voiceState={shownVoiceState}
         settings={settings}
         showSettings={Boolean(transport.capabilities.settings)}
@@ -291,16 +281,19 @@ export function AgentWorkspace({
     <SidebarProvider
       open={historyOpen}
       onOpenChange={onHistoryOpenChange}
-      className={frame}
+      // The pinned toggle centres on the header band. The band is optical lg,
+      // but its tallest child is the 44px settings button, 12px over the 20px
+      // line on each side: the band's centre sits that much lower.
+      className={cn("[--sidebar-header-py:calc(var(--py-lg)+--spacing(3))]", frame)}
       data-slot="agent-workspace"
     >
       {/* absolute h-full overrides the Sidebar's fixed h-svh when embedded. */}
       <Sidebar className="absolute h-full" aria-label="Conversations">
         <WorkspaceHistory {...conversations} />
       </Sidebar>
-      {/* The toggle lives in the sidebar's own pinned slot (reel 09): the same
-          spot expanded and collapsed, never inside the header that moves. */}
-      <SidebarTrigger pinned />
+      {/* Pinned by default (reel 09): the toggle renders into the provider's
+          slot, the same spot expanded and collapsed. */}
+      <SidebarTrigger />
       {body}
     </SidebarProvider>
   );

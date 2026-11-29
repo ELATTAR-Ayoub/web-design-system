@@ -35,9 +35,11 @@ import {
   TableBody,
   TableCaption,
   TableCell,
+  TableEmpty,
   TableFooter,
   TableHead,
   TableHeader,
+  TableLoading,
   TableRow,
 } from "@/components/ui/table";
 import {
@@ -182,6 +184,38 @@ describe("Table", () => {
   });
 });
 
+describe("Table — empty and loading", () => {
+  it("says why the body is empty, across every column, without the row hover fill", () => {
+    const { container } = render(
+      <Table aria-label="Vault movements">
+        <TableBody>
+          <TableEmpty colSpan={3}>No movements yet.</TableEmpty>
+        </TableBody>
+      </Table>,
+    );
+    const cell = screen.getByText("No movements yet.");
+    expect(cell).toHaveAttribute("colspan", "3");
+    expect(container.querySelector('[data-slot="table-empty"]')).toHaveAttribute("data-placeholder");
+    expect(container.querySelector('[data-slot="table-body"]')!.className).toContain("tr:not([data-placeholder]):hover");
+  });
+
+  it("holds rows on the cell footprint and marks the body busy", () => {
+    const { container } = render(
+      <Table aria-label="Vault movements">
+        <TableBody loading>
+          <TableLoading rows={2} columns={3} label="Loading movements" />
+        </TableBody>
+      </Table>,
+    );
+    expect(container.querySelector('[data-slot="table-body"]')).toHaveAttribute("aria-busy", "true");
+    expect(screen.getByRole("status")).toHaveTextContent("Loading movements");
+    const rows = container.querySelectorAll('[data-slot="table-loading-row"]');
+    expect(rows).toHaveLength(2);
+    expect(rows[0].querySelectorAll("td")).toHaveLength(3);
+    expect(rows[0].querySelector("td")).toHaveClass("optical", "optical-lg");
+  });
+});
+
 /* ── Stat ──────────────────────────────────────────────────────────────────── */
 
 describe("Stat", () => {
@@ -300,7 +334,7 @@ describe("Stat", () => {
     );
     const root = container.querySelector('[data-slot="stat"]')!;
     expect(root).toHaveAttribute("aria-disabled", "true");
-    expect(root.className).toContain("opacity-45");
+    expect(root.className).toContain("opacity-40");
   });
 
   it("is axe clean in every state", async () => {
@@ -370,7 +404,7 @@ describe("Item", () => {
     render(itemList());
     expect(
       screen.getByRole("link", { name: "Second Print" }).className,
-    ).toContain("focus-visible:ring");
+    ).toMatch(/(?:^|\s)focus-ring(?:\s|$)/);
   });
 
   // RED before the fix: `React.Children.map` runs its callback for `null`,

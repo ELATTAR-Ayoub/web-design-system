@@ -23,7 +23,7 @@ export const spec: ComponentDocSpec = {
         "Four real charts, each with the geometry left visible rather than tucked behind a smooth line: nice-tick axis labels driven by tickCount, an explicit numeric domain, a monotone curve, and a polar plot built from PolarGrid and PolarAngleAxis. Every panel's legend and tooltip are the real ChartLegend/ChartTooltip, wired.",
       render: (
         <div className="grid gap-4 sm:grid-cols-2">
-          <ChartStates title="Nice ticks" note="YAxis tickCount=3 — both axes labelled" skeleton="area">
+          <ChartStates title="Nice ticks" note="YAxis tickCount=3: both axes labelled" skeleton="area">
             <AreaAxes />
           </ChartStates>
           <ChartStates title="Monotone curve" note="Line type=monotone, two series" skeleton="line">
@@ -59,7 +59,7 @@ import { RadarLegend } from "@/components/ds/charts/radar";
       id: "usage",
       title: "Usage",
       description:
-        "There is no chart-geometry import. A caller reaches this maths by setting the same recharts props documented below on an XAxis/YAxis, a Line/Area's type, or a PolarGrid/PolarAngleAxis — inside the ChartContainer the chart item page documents.",
+        "There is no chart-geometry import. A caller reaches this maths by setting the same recharts props documented below on an XAxis/YAxis, a Line/Area's type, or a PolarGrid/PolarAngleAxis, inside the ChartContainer the chart item page documents.",
       language: "tsx",
       code: `import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
@@ -86,7 +86,7 @@ const config = {
       id: "maths",
       title: "The maths, mapped",
       description:
-        "Each piece of chart maths — scales, ticks, curves, polar arcs — paired with the recharts prop that owns the job. Prop names read from node_modules/recharts' own type definitions, not invented.",
+        "Each piece of chart maths (scales, ticks, curves, polar arcs) paired with the recharts prop that owns the job. Prop names read from node_modules/recharts' own type definitions, not invented.",
       blocks: [
         {
           body: (
@@ -99,7 +99,7 @@ const config = {
                       recharts&rsquo; own <Code>getNiceTickValues</Code>, run internally
                       whenever an axis renders. A caller reaches it through{" "}
                       <Code>tickCount</Code> (how many ticks to aim for) and{" "}
-                      <Code>domain</Code> (the interval to nice — <Code>[0,
+                      <Code>domain</Code> (the interval to nice: <Code>[0,
                       &quot;auto&quot;]</Code> is the default on a value axis) on{" "}
                       <Code>XAxis</Code>, <Code>YAxis</Code>,{" "}
                       <Code>PolarAngleAxis</Code> or <Code>PolarRadiusAxis</Code>.
@@ -113,7 +113,7 @@ const config = {
                   v: (
                     <>
                       A categorical axis&rsquo; own scale, chosen by recharts from{" "}
-                      <Code>type=&quot;category&quot;</Code> and the chart family —
+                      <Code>type=&quot;category&quot;</Code> and the chart family:
                       band spacing for <Code>Bar</Code>, point spacing (first and
                       last category on the plot edges) for <Code>Line</Code>/
                       <Code>Area</Code>. Not a prop a caller sets directly; the
@@ -140,7 +140,7 @@ const config = {
                     <>
                       <Code>BarChart</Code>&rsquo;s <Code>barCategoryGap</Code> and{" "}
                       <Code>barGap</Code>, plus <Code>Bar</Code>&rsquo;s own{" "}
-                      <Code>barSize</Code> — the offset and width of each bar
+                      <Code>barSize</Code>: the offset and width of each bar
                       inside its band. Documented with the cartesian family on
                       the <Code>chart-cartesian</Code> page.
                     </>
@@ -151,8 +151,8 @@ const config = {
                   v: (
                     <>
                       <Code>Bar</Code>&rsquo;s <Code>radius</Code> prop (a number
-                      or four corner numbers, pixels only — see{" "}
-                      <Code>chart-cartesian</Code>&rsquo;s API Reference for why
+                      or four corner numbers, pixels only: see{" "}
+                      <Code>chart-cartesian</Code>&rsquo;s API reference for why
                       this system&rsquo;s bars ship square) and{" "}
                       <Code>Pie</Code>/<Code>RadialBar</Code>&rsquo;s{" "}
                       <Code>cornerRadius</Code> for the polar case.
@@ -167,7 +167,7 @@ const config = {
                       prop: <Code>linear</Code>, <Code>natural</Code>,{" "}
                       <Code>monotone</Code>, <Code>step</Code> all exist under
                       that exact spelling in recharts&rsquo; own{" "}
-                      <Code>CurveType</Code> union — the same four
+                      <Code>CurveType</Code> union: the same four
                       curve shapes d3-shape provides.
                       Demonstrated above: <Code>LineMultiple</Code>&rsquo;s{" "}
                       <Code>type=&quot;monotone&quot;</Code>.
@@ -180,7 +180,7 @@ const config = {
                     <>
                       Computed internally by every polar chart from its own{" "}
                       <Code>cx</Code>/<Code>cy</Code>/<Code>innerRadius</Code>/
-                      <Code>outerRadius</Code> — there is no exposed conversion
+                      <Code>outerRadius</Code>: there is no exposed conversion
                       function, only the radii a caller sets on{" "}
                       <Code>Pie</Code>, <Code>Radar</Code>&rsquo;s implicit plot
                       circle, or <Code>RadialBar</Code>.
@@ -204,7 +204,7 @@ const config = {
                       <Code>PolarGrid</Code>&rsquo;s <Code>gridType</Code>{" "}
                       (&quot;polygon&quot;, the default, or &quot;circle&quot;),{" "}
                       <Code>radialLines</Code>, <Code>polarAngles</Code> and{" "}
-                      <Code>polarRadius</Code> — the rings and spokes a{" "}
+                      <Code>polarRadius</Code>: the rings and spokes a{" "}
                       <Code>Radar</Code> series is drawn against. Demonstrated
                       above: <Code>RadarLegend</Code>&rsquo;s{" "}
                       <Code>PolarGrid</Code> + <Code>PolarAngleAxis</Code> pair.
@@ -220,15 +220,15 @@ const config = {
     {
       kind: "showcase",
       id: "examples",
-      title: "Examples — when the geometry is the component",
+      title: "Examples, when the geometry is the component",
       description:
-        "Two documentation specimens from components/ds/charts, kept here beside the chart maths — not because they are this capability. Neither imports recharts, neither takes a scale, a tickCount or a domain: UnitActivityChart lights up twelve fixed rows by comparing a level constant to the datum, and ConversionFunnelChart sizes flexGrow/flexBasis strip segments directly from a percentage. They draw geometry by hand because no scale function fits a twelve-row activity grid or a proportional funnel strip — the opposite of the recharts maths documented above, and not shipped as chart-geometry's own capability.",
+        "Two documentation specimens from components/ds/charts, kept here beside the chart maths, not because they are this capability. Neither imports recharts, neither takes a scale, a tickCount or a domain: UnitActivityChart lights up twelve fixed rows by comparing a level constant to the datum, and ConversionFunnelChart sizes flexGrow/flexBasis strip segments directly from a percentage. They draw geometry by hand because no scale function fits a twelve-row activity grid or a proportional funnel strip: the opposite of the recharts maths documented above, and not shipped as chart-geometry's own capability.",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
-          <ChartStates title="Unit activity" note="hand-drawn — no scale function" skeleton="bar">
+          <ChartStates title="Unit activity" note="hand-drawn: no scale function" skeleton="bar">
             <UnitActivityChart />
           </ChartStates>
-          <ChartStates title="Conversion funnel" note="hand-drawn — no scale function" skeleton="bar">
+          <ChartStates title="Conversion funnel" note="hand-drawn: no scale function" skeleton="bar">
             <ConversionFunnelChart />
           </ChartStates>
         </div>
@@ -256,18 +256,18 @@ import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel"
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
-        "The recharts geometry props a caller actually sets, reached through this system's ChartContainer and the family wrappers in components/ds/charts. Not an exhaustive recharts reference — only the props that carry the scale, tick, curve and arc maths.",
+        "The recharts geometry props a caller actually sets, reached through this system's ChartContainer and the family wrappers in components/ds/charts. Not an exhaustive recharts reference, only the props that carry the scale, tick, curve and arc maths.",
       blocks: [
         {
-          label: "Axis geometry — XAxis, YAxis, PolarAngleAxis, PolarRadiusAxis",
+          label: "Axis geometry: XAxis, YAxis, PolarAngleAxis, PolarRadiusAxis",
           body: (
             <Meta
               items={[
                 {
                   k: "tickCount",
-                  v: "number. How many ticks the nice-tick algorithm aims for — not a guarantee, since niceing can add or drop one to keep the interval round.",
+                  v: "number. How many ticks the nice-tick algorithm aims for, not a guarantee, since niceing can add or drop one to keep the interval round.",
                 },
                 {
                   k: "domain",
@@ -286,7 +286,7 @@ import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel"
           ),
         },
         {
-          label: "Curve — Line, Area",
+          label: "Curve: Line, Area",
           body: (
             <Meta
               items={[
@@ -299,13 +299,13 @@ import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel"
           ),
         },
         {
-          label: "Polar grid — PolarGrid, PolarAngleAxis",
+          label: "Polar grid: PolarGrid, PolarAngleAxis",
           body: (
             <Meta
               items={[
                 {
                   k: "gridType",
-                  v: '"polygon" (default) | "circle" — the connecting shape between rings.',
+                  v: '"polygon" (default) | "circle": the connecting shape between rings.',
                 },
                 {
                   k: "radialLines",
@@ -320,7 +320,7 @@ import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel"
           ),
         },
         {
-          label: "Bar layout and corners — BarChart, Bar, Pie, RadialBar",
+          label: "Bar layout and corners: BarChart, Bar, Pie, RadialBar",
           body: (
             <Meta
               items={[
@@ -330,7 +330,7 @@ import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel"
                 },
                 {
                   k: "radius (Bar) / cornerRadius (Pie, RadialBar)",
-                  v: "Pixels only, no token spelling — see chart-cartesian's API Reference for why this system's Cartesian bars ship square rather than typing a literal that check:tokens cannot see.",
+                  v: "Pixels only, no token spelling: see chart-cartesian's API reference for why this system's Cartesian bars ship square rather than typing a literal that check:tokens cannot see.",
                 },
               ]}
             />
@@ -343,7 +343,7 @@ import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel"
       id: "states",
       title: "States",
       description:
-        "The four preview specimens and the two hand-drawn examples all carry the same Empty · Loading · Error · Ready switch through ChartStates as every other chart family — the shared architecture is documented once, on the chart item page.",
+        "The four preview specimens and the two hand-drawn examples all carry the same Empty · Loading · Error · Ready switch through ChartStates as every other chart family: the shared architecture is documented once, on the chart item page.",
       blocks: [
         {
           body: (
@@ -355,7 +355,7 @@ import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel"
                 },
                 {
                   k: "Skeleton shapes",
-                  v: 'area, line, radial and radar for the four recharts specimens; both hand-drawn examples use "bar" — the closest of the seven ChartSkeletonKind shapes to a cell matrix and a segmented strip.',
+                  v: 'area, line, radial and radar for the four recharts specimens; both hand-drawn examples use "bar": the closest of the seven ChartSkeletonKind shapes to a cell matrix and a segmented strip.',
                 },
               ]}
             />
@@ -378,7 +378,7 @@ import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel"
                 gets the container&rsquo;s <Code>aria-label</Code>/
                 <Code>aria-labelledby</Code> contract. Both render a native{" "}
                 <Code>&lt;figure&gt;</Code> with an <Code>aria-label</Code>{" "}
-                assembled from the same props that drive the drawing — title,
+                assembled from the same props that drive the drawing: title,
                 value and comparison for <Code>UnitActivityChart</Code>; title,
                 total and the derived conversion rate for{" "}
                 <Code>ConversionFunnelChart</Code>. The grid of cells and the
@@ -412,7 +412,7 @@ import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel"
                 },
                 {
                   k: "UnitActivityChart / ConversionFunnelChart",
-                  v: "N/A beyond the state switch — both are read-only figures with no focusable element of their own.",
+                  v: "N/A beyond the state switch: both are read-only figures with no focusable element of their own.",
                 },
               ]}
             />
@@ -431,7 +431,7 @@ import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel"
               items={[
                 {
                   k: "Recharts specimens",
-                  v: "Sized by the shared ResponsiveContainer and the PLOT footprint constant, documented once on the chart item page — this item introduces no responsive behaviour of its own.",
+                  v: "Sized by the shared ResponsiveContainer and the PLOT footprint constant, documented once on the chart item page: this item introduces no responsive behaviour of its own.",
                 },
                 {
                   k: "UnitActivityChart",

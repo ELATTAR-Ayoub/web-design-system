@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -25,8 +25,13 @@ import { compensationOrder, RUN_STATUS_LABEL } from "@/components/agent/core/run
 import type { ActivityEntry, Effect, PlanStep, Run, RunStatus } from "@/components/agent/core/run";
 import type { AgentTransport } from "@/components/agent/core/types";
 import { queueMessages } from "@/components/agent/workspace/reply-model";
-import { formatDuration, RECORD_CONFIRMATION, StepStatusMark } from "@/components/agent/workspace/step-status";
-import { WorkflowDialog } from "@/components/agent/workspace/workflow-dialog";
+import {
+  formatDuration,
+  RECORD_CONFIRMATION,
+  StepStatusMark,
+  WORKFLOW_CANVAS,
+  WORKFLOW_PANEL,
+} from "@/components/agent/workspace/step-status";
 import {
   Confirmation,
   ConfirmationAccepted,
@@ -75,8 +80,10 @@ import { Task, TaskContent, TaskItem, TaskTrigger } from "@/components/ai-elemen
 import { AlertDialogConfirm } from "@/components/ui/alert-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
 export type RunInlineProps = {
@@ -84,6 +91,31 @@ export type RunInlineProps = {
   run: Run;
   className?: string;
 };
+
+/* The workflow view draws on React Flow (@xyflow/react), the heaviest piece of
+   the workspace. It loads on the first "View as workflow", not with every
+   plan, so a workspace that never opens it never ships it. */
+const WorkflowDialog = lazy(() =>
+  import("@/components/agent/workspace/workflow-dialog").then((m) => ({ default: m.WorkflowDialog })),
+);
+
+/** The dialog while its graph loads: the same footprint, busy, so the panel
+ *  opens on the click and the graph fills it without a jump. */
+function WorkflowDialogLoading({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  return (
+    <Dialog onOpenChange={onOpenChange} open={open}>
+      <DialogContent aria-busy="true" className={WORKFLOW_PANEL}>
+        <DialogHeader>
+          <DialogTitle>Workflow</DialogTitle>
+          <DialogDescription>Loading the workflow view…</DialogDescription>
+        </DialogHeader>
+        <div className={cn(WORKFLOW_CANVAS, "grid place-items-center")}>
+          <Spinner />
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 const HANDOFF_OWNERS = ["Me", "Support team", "On-call engineer"] as const;
 const CANCELLABLE: ReadonlySet<RunStatus> = new Set(["running", "paused", "waiting_for_approval", "queued"]);
@@ -102,6 +134,9 @@ function ProposedPlan({ transport, run, className }: RunInlineProps) {
   const [editing, setEditing] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [workflowOpen, setWorkflowOpen] = useState(false);
+  // Mounted from the first open on, so the dialog keeps its exit animation.
+  const [workflowMounted, setWorkflowMounted] = useState(false);
+  if (workflowOpen && !workflowMounted) setWorkflowMounted(true);
 
   const plan: PlanStep[] = run.plan.map((s) => (edits[s.id] ? { ...s, title: edits[s.id] } : s));
   const edited = plan.some((s, i) => s.title !== run.plan[i].title);
@@ -168,7 +203,7 @@ function ProposedPlan({ transport, run, className }: RunInlineProps) {
           <ol className="flex flex-col gap-2">
             {plan.map((step, i) => (
               <li className="flex items-start gap-3" key={step.id}>
-                <span className="w-5 shrink-0 py-1 text-right type-number-sm text-muted-foreground">{i + 1}</span>
+                <span className="w-5 shrink-0 py-1 text-end type-number-sm text-muted-foreground">{i + 1}</span>
                 {editing === step.id ? (
                   <form
                     className="flex min-w-0 flex-1 items-center gap-2"
@@ -233,12 +268,16 @@ function ProposedPlan({ transport, run, className }: RunInlineProps) {
           )}
         </div>
       </PlanContent>
-      <WorkflowDialog
-        onEditStep={setTitle}
-        onOpenChange={setWorkflowOpen}
-        open={workflowOpen}
-        run={{ ...run, plan }}
-      />
+      {workflowMounted ? (
+        <Suspense fallback={<WorkflowDialogLoading onOpenChange={setWorkflowOpen} open={workflowOpen} />}>
+          <WorkflowDialog
+            onEditStep={setTitle}
+            onOpenChange={setWorkflowOpen}
+            open={workflowOpen}
+            run={{ ...run, plan }}
+          />
+        </Suspense>
+      ) : null}
     </Plan>
   );
 }
@@ -349,7 +388,7 @@ function StepRow({
         </Confirmation>
       )}
       {failedEffects.map((effect) => (
-        <div className="flex items-center gap-2 pl-6" key={effect.id}>
+        <div className="flex items-center gap-2 ps-6" key={effect.id}>
           <span className="min-w-0 flex-1 type-small text-destructive-ink">
             {effect.description}
             {effect.error ? `: ${effect.error}` : ""}
@@ -502,7 +541,7 @@ function HandoffForm({ transport, run }: { transport: AgentTransport; run: Run }
           }}
           selectionMode="single"
         >
-          <div className="space-y-1">
+          <div className="flex flex-col gap-1">
             <QuestionPrompt>Who should take this over?</QuestionPrompt>
             <QuestionDescription>Choose an owner and leave a note for them.</QuestionDescription>
           </div>
@@ -610,8 +649,8 @@ export function RunQueue({ transport, run, className }: RunInlineProps) {
     [next[index], next[index + by]] = [next[index + by], next[index]];
     transport.reorderQueue?.(next);
   };
-  // Reordering, sending and removing change the queue: never hover-only (reel 03).
-  const revealOnTouch = "opacity-100";
+  // Reordering, sending and removing change the queue: QueueItemAction is
+  // always visible, never hover-only (reel 03).
 
   return (
     <Queue className={cn("max-h-40 w-full overflow-y-auto border-0", className)}>
@@ -635,7 +674,6 @@ export function RunQueue({ transport, run, className }: RunInlineProps) {
                           <>
                             <QueueItemAction
                               aria-label="Move up"
-                              className={revealOnTouch}
                               disabled={i === 0}
                               onClick={() => move(i, -1)}
                             >
@@ -643,7 +681,6 @@ export function RunQueue({ transport, run, className }: RunInlineProps) {
                             </QueueItemAction>
                             <QueueItemAction
                               aria-label="Move down"
-                              className={revealOnTouch}
                               disabled={i === queued.length - 1}
                               onClick={() => move(i, 1)}
                             >
@@ -654,7 +691,6 @@ export function RunQueue({ transport, run, className }: RunInlineProps) {
                         {transport.sendQueuedNow && (
                           <QueueItemAction
                             aria-label="Send now"
-                            className={revealOnTouch}
                             onClick={() => {
                               transport.sendQueuedNow?.(message.id);
                               toast.success("Sent now");
@@ -673,7 +709,7 @@ export function RunQueue({ transport, run, className }: RunInlineProps) {
                             }}
                             title="Remove this message from the queue?"
                           >
-                            <QueueItemAction aria-label="Remove from queue" className={revealOnTouch}>
+                            <QueueItemAction aria-label="Remove from queue">
                               <Icon icon={Trash2Icon} size="xs" tone="inherit" />
                             </QueueItemAction>
                           </AlertDialogConfirm>

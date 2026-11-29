@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { DocsRailTree } from "./docs-rail";
 import { DocsSearch } from "./docs-search";
 import { NAV_ITEM, NAV_ITEM_CURRENT, NAV_ITEM_REST, TOP_NAV_ITEM_CURRENT } from "./nav-item";
+import type { RailGroup } from "./rail-groups";
 
 const DESTINATIONS = [
   { title: "Documentation", href: `${DS_ROOT}/docs/introduction` },
@@ -41,9 +42,11 @@ function useIsActive() {
  *  never inside the rail, so collapsing the rail moves everything around it
  *  and the button itself by 0px (reel 09): a second click lands on it again. */
 export function DocsHeader({
+  railGroups,
   viewsHidden,
   onToggleViews,
 }: {
+  railGroups: readonly RailGroup[];
   viewsHidden: boolean;
   onToggleViews: () => void;
 }) {
@@ -124,7 +127,7 @@ export function DocsHeader({
               <p className="type-xsmall text-muted-foreground">Theme</p>
               <ThemeToggle className="self-start" />
             </div>
-            <DocsRailTree onNavigate={() => setDrawer(false)} />
+            <DocsRailTree groups={railGroups} onNavigate={() => setDrawer(false)} />
           </SheetBody>
         </SheetContent>
       </Sheet>

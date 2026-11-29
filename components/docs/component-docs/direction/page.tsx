@@ -9,8 +9,8 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "direction",
   omitted: {
-    states: "DirectionProvider renders no DOM node of its own — it is a React context provider around Direction.useDirection's value, nothing else. There is no element here to be at rest, hovered, focused, pressed, loading or empty.",
-    keyboard: "Nothing here is focusable: DirectionProvider mounts no element, so there is no tab stop and no key it responds to. Keyboard behaviour belongs to whatever Radix primitive reads the direction downstream — Select, Tabs, Slider and the rest each document their own.",
+    states: "DirectionProvider renders no DOM node of its own: it is a React context provider around Direction.useDirection's value, nothing else. There is no element here to be at rest, hovered, focused, pressed, loading or empty.",
+    keyboard: "Nothing here is focusable: DirectionProvider mounts no element, so there is no tab stop and no key it responds to. Keyboard behaviour belongs to whatever Radix primitive reads the direction downstream: Select, Tabs, Slider and the rest each document their own.",
     responsive: "DirectionProvider has no layout: it writes no width, no breakpoint rule and nothing that reflows. What it changes is which edge \"start\" and \"end\" resolve to for the primitives beneath it, and that holds the same at 375px as at 1920px.",
   },
   sections: [
@@ -45,7 +45,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Every Radix-built component in this system (Select, DropdownMenu, Tabs, Slider, ...) reads direction through this same provider — wrap the app once near the root rather than passing dir to each one.",
+        "Every Radix-built component in this system (Select, DropdownMenu, Tabs, Slider...) reads direction through this same provider: wrap the app once near the root rather than passing dir to each one.",
       language: "tsx",
       code: `import { DirectionProvider, useDirection } from "@/components/ui/direction";
 
@@ -63,7 +63,7 @@ function Toolbar() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "DirectionProvider",
@@ -81,9 +81,9 @@ function Toolbar() {
                 },
                 {
                   k: "dir",
-                  v: "\"ltr\" | \"rtl\" — an alias for direction, kept for drop-in compatibility with Radix's own prop name. direction wins if both are given.",
+                  v: "\"ltr\" | \"rtl\": an alias for direction, kept for drop-in compatibility with Radix's own prop name. direction wins if both are given.",
                 },
-                { k: "children", v: "React.ReactNode — required." },
+                { k: "children", v: "React.ReactNode: required." },
               ]}
             />
           ),
@@ -109,7 +109,7 @@ function Toolbar() {
         {
           body: (
             <p className="type-body text-muted-foreground">
-              This sets reading direction for the Radix primitives that consume it —
+              This sets reading direction for the Radix primitives that consume it:
               it does not itself write a <Code>dir</Code> attribute to the DOM. Pair
               it with a real <Code>dir</Code> attribute on <Code>&lt;html&gt;</Code> or
               a containing element for the document&rsquo;s own bidi behaviour and CSS

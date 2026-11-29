@@ -20,7 +20,7 @@ import { Stat } from "@/components/ui/stat";
  * selection, so the selected tile never takes the hover fill over it.
  */
 const TILE =
-  "press segmented-thumb relative z-10 text-left data-[state=on]:hover:bg-transparent data-[state=on]:active:bg-transparent";
+  "press segmented-thumb relative z-10 text-start data-[state=on]:hover:bg-transparent data-[state=on]:active:bg-transparent";
 
 export function SeriesToggle<K extends string>({
   slot,

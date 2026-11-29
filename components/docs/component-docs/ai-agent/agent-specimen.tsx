@@ -1,5 +1,3 @@
-"use client";
-
 import type { Tool } from "ai";
 
 import {
@@ -70,7 +68,7 @@ export function AgentStateGrid() {
           </Agent>
         </div>
       </StateCell>
-      <StateCell label="no model" note="model is optional — no badge">
+      <StateCell label="no model" note="model is optional: no badge">
         <div className="w-full">
           <Agent>
             <AgentHeader name="Invoice assistant" />

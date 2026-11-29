@@ -69,8 +69,8 @@ function Identity({
       <span
         className={
           collapsible
-            ? "grid min-w-0 flex-1 text-left group-data-[collapsible=icon]:hidden"
-            : "grid min-w-0 flex-1 text-left"
+            ? "grid min-w-0 flex-1 text-start group-data-[collapsible=icon]:hidden"
+            : "grid min-w-0 flex-1 text-start"
         }
       >
         <span className="type-nav truncate text-foreground">{user.name}</span>

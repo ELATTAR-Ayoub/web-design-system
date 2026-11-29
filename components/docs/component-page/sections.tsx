@@ -143,7 +143,11 @@ function InstallBlock({
           <CommandBlock command={delivery.command} />
         </div>
       )}
-      {section.notes && <div className="mt-5">{section.notes}</div>}
+      {/* Notes read as a muted aside with links in the accent ink, so a page
+          passes its sentences and never re-types the type role. */}
+      {section.notes && (
+        <div className="type-small prose-links mt-5 text-muted-foreground">{section.notes}</div>
+      )}
     </>
   );
 }

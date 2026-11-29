@@ -11,7 +11,7 @@ export const spec: ComponentDocSpec = {
   name: "slider",
   omitted: {
     responsive:
-      "Slider has no breakpoint-specific rule in slider.tsx — the track is w-full and reads its length from whatever container it sits in, horizontal or the data-vertical column, at every viewport. The one real cross-device difference is touch-none plus Radix's own pointer handling, which is a pointer-model concern rather than a layout one, and is unaffected by width.",
+      "Slider has no breakpoint-specific rule in slider.tsx: the track is w-full and reads its length from whatever container it sits in, horizontal or the data-vertical column, at every viewport. The one real cross-device difference is touch-none plus Radix's own pointer handling, which is a pointer-model concern rather than a layout one, and is unaffected by width.",
   },
   sections: [
     {
@@ -19,7 +19,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Ranges where the exact number matters less than the feel. Drag the floor — the readout is always money, not a bare percentage, and a badge names which rarity band it currently covers.",
+        "Ranges where the exact number matters less than the feel. The readout of the floor is always money, not a bare percentage, and a badge names which rarity band it currently covers.",
       label: "Auto-sell floor",
       render: <AutoSellSpecimen />,
       source: `"use client";
@@ -62,7 +62,7 @@ export function AutoSellSpecimen() {
       kind: "snippet",
       id: "usage",
       title: "Usage",
-      description: "value is always an array, even for a single handle — render its own readout beside the track.",
+      description: "value is always an array, even for a single handle: render its own readout beside the track.",
       language: "tsx",
       code: `import { useState } from "react";
 import { Slider } from "@/components/ui/slider";
@@ -88,7 +88,7 @@ export function OddsThreshold() {
       id: "examples",
       title: "Examples",
       description:
-        "A range slider is a Slider configuration, not a separate component — value with two entries makes it a range, and both ends need their own accessible name via thumbLabels.",
+        "A range slider is a Slider configuration, not a separate component: value with two entries makes it a range, and both ends need their own accessible name via thumbLabels.",
       label: "Price range filter (Range Slider)",
       render: (
         <div className="max-w-md">
@@ -126,9 +126,9 @@ export function OddsThreshold() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
-        "Slider wraps Radix's SliderPrimitive.Root and adds one prop of its own — thumbLabels — that Radix does not define.",
+        "Slider wraps Radix's SliderPrimitive.Root and adds one prop of its own (thumbLabels) that Radix does not define.",
       blocks: [
         {
           label: "Slider",
@@ -137,7 +137,7 @@ export function OddsThreshold() {
               items={[
                 {
                   k: "thumbLabels",
-                  v: "string[]. Not a Radix prop — added by this wrapper. One accessible name per thumb, in order. Overrides the derived name described in Accessibility below.",
+                  v: "string[]. Not a Radix prop: added by this wrapper. One accessible name per thumb, in order. Overrides the derived name described in Accessibility below.",
                 },
                 { k: "value", v: "number[]. Controlled. One entry for a single handle, two for a range." },
                 { k: "defaultValue", v: "number[]. Uncontrolled initial value(s)." },
@@ -146,11 +146,11 @@ export function OddsThreshold() {
                 { k: "min", v: "number. Default: 0." },
                 { k: "max", v: "number. Default: 100." },
                 { k: "step", v: "number." },
-                { k: "minStepsBetweenThumbs", v: "number — the minimum gap between two thumbs in a range, expressed in steps." },
+                { k: "minStepsBetweenThumbs", v: "number: the minimum gap between two thumbs in a range, expressed in steps." },
                 { k: "disabled", v: "boolean." },
                 { k: "orientation", v: "\"horizontal\" | \"vertical\", via aria-orientation." },
-                { k: "inverted", v: "boolean — visually reverses the direction of the track." },
-                { k: "name", v: "string — for a bubbled native <input> inside a <form>." },
+                { k: "inverted", v: "boolean: visually reverses the direction of the track." },
+                { k: "name", v: "string: for a bubbled native <input> inside a <form>." },
                 { k: "dir", v: "\"ltr\" | \"rtl\"." },
               ]}
             />
@@ -177,16 +177,16 @@ export function OddsThreshold() {
                   thumbLabels={["Range start", "Range end"]}
                 />
               </StateCell>
-              <StateCell label="focus-visible" note="Tab to a thumb">
+              <StateCell label="focus-visible" note="Ring on the focused thumb">
                 <Slider defaultValue={[40]} className="w-32" aria-label="Focus" />
               </StateCell>
               <StateCell label="disabled">
                 <Slider defaultValue={[40]} disabled className="w-32" aria-label="Disabled" />
               </StateCell>
-              <StateCell label="hover" note="Point at a thumb — its ring takes the accent">
+              <StateCell label="hover" note="The thumb ring takes the accent">
                 <Slider defaultValue={[40]} className="w-32" aria-label="Hover" />
               </StateCell>
-              <StateCell label="pressed" note="Drag a thumb — it grows to 110%">
+              <StateCell label="pressed" note="The held thumb grows to 110%">
                 <Slider defaultValue={[40]} className="w-32" aria-label="Pressed" />
               </StateCell>
             </StateGrid>
@@ -199,7 +199,7 @@ export function OddsThreshold() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "role=\"slider\" lives on each thumb, not on the root — Slider destructures aria-label / aria-labelledby off the root and forwards a derived name to each thumb instead.",
+        "role=\"slider\" lives on each thumb, not on the root: Slider destructures aria-label / aria-labelledby off the root and forwards a derived name to each thumb instead.",
       blocks: [
         {
           body: (
@@ -207,7 +207,7 @@ export function OddsThreshold() {
               items={[
                 {
                   k: "Role",
-                  v: "slider, one per thumb (via Radix). The root itself is a plain <span> with no role, so a name written there labels nothing — Slider forwards it down for you.",
+                  v: "slider, one per thumb (via Radix). The root itself is a plain <span> with no role, so a name written there labels nothing: Slider forwards it down for you.",
                 },
                 {
                   k: "Accessible name",
@@ -215,15 +215,15 @@ export function OddsThreshold() {
                 },
                 {
                   k: "Range slider naming",
-                  v: "Always supply thumbLabels for a two-handle range (e.g. [\"Minimum price\", \"Maximum price\"]) — two ends both named \"Price range\" is no more useful than no name at all.",
+                  v: "Always supply thumbLabels for a two-handle range (e.g. [\"Minimum price\", \"Maximum price\"]): two ends both named \"Price range\" is no more useful than no name at all.",
                 },
                 {
                   k: "Value readout",
-                  v: "Not automatic. The current value must be rendered as visible text beside the track (see Preview and Examples) — a slider without a readout is guesswork for every user, not only assistive-tech ones.",
+                  v: "Not automatic. The current value must be rendered as visible text beside the track (see Preview and Examples): a slider without a readout is guesswork for every user, not only assistive-tech ones.",
                 },
                 {
                   k: "Target size",
-                  v: "The thumb is drawn at 18px (size-4.5) inside a 4px background ring, and after:-inset-3 widens its hit area to 42px — 2px short of the 44px floor (--size-target-min). A slider owns its own row, so the widened target cannot collide with a neighbouring control the way a stacked checkbox row's would.",
+                  v: "The thumb is drawn at 18px (size-4.5) inside a 4px background ring, and after:-inset-3 widens its hit area to 42px, 2px short of the 44px floor (--size-target-min). A slider owns its own row, so the widened target cannot collide with a neighbouring control the way a stacked checkbox row's would.",
                 },
               ]}
             />
@@ -235,7 +235,7 @@ export function OddsThreshold() {
       kind: "disclosure",
       id: "keyboard",
       title: "Keyboard",
-      description: "Keyboard behaviour is per focused thumb — Tab moves between thumbs in a range rather than skipping the control as one stop.",
+      description: "Keyboard behaviour is per focused thumb: Tab moves between thumbs in a range rather than skipping the control as one stop.",
       blocks: [
         {
           body: (

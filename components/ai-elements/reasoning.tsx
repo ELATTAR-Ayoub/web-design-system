@@ -8,23 +8,19 @@ import {
 } from "@/components/ui/collapsible";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
-import { cjk } from "@streamdown/cjk";
-import { code } from "@streamdown/code";
-import { math } from "@streamdown/math";
-import { mermaid } from "@streamdown/mermaid";
 import { BrainIcon, ChevronDownIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import {
   createContext,
+  lazy,
   memo,
-  useCallback,
+  Suspense,
   useContext,
   useEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-import { Streamdown } from "streamdown";
 
 import { Shimmer } from "./shimmer";
 
@@ -118,13 +114,6 @@ export const Reasoning = memo(
       }
     }, [isStreaming, isOpen, setIsOpen, hasAutoClosed]);
 
-    const handleOpenChange = useCallback(
-      (newOpen: boolean) => {
-        setIsOpen(newOpen);
-      },
-      [setIsOpen]
-    );
-
     const contextValue = useMemo(
       () => ({ duration, isOpen, isStreaming, setIsOpen }),
       [duration, isOpen, isStreaming, setIsOpen]
@@ -134,7 +123,7 @@ export const Reasoning = memo(
       <ReasoningContext.Provider value={contextValue}>
         <Collapsible
           className={cn("not-prose mb-4", className)}
-          onOpenChange={handleOpenChange}
+          onOpenChange={setIsOpen}
           open={isOpen}
           {...props}
         >
@@ -175,10 +164,9 @@ export const ReasoningTrigger = memo(
       <CollapsibleTrigger
         aria-busy={isStreaming || undefined}
         className={cn(
-          // The quiet disclosure row (reasoning, chain of thought, task): a
-          // small-text optical row that fills on hover; `after:` stretches the
-          // ~28px row to a 44px target without moving the layout.
-          "disclosure-row optical optical-sm relative rounded-lg type-small text-muted-foreground outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+          // The quiet disclosure row (reasoning, chain of thought, task): muted
+          // small text that brightens on hover, with a 44px hit area.
+          "disclosure-row disclosure-row-quiet optical optical-sm rounded-lg type-small",
           className
         )}
         {...props}
@@ -203,16 +191,35 @@ export type ReasoningContentProps = ComponentProps<
   children: string;
 };
 
-const streamdownPlugins = { cjk, code, math, mermaid };
+// Vendored change: Streamdown and its plugins (shiki, KaTeX, mermaid) load the
+// first time a reasoning body renders, in their own chunk, so the trigger and
+// the collapsed row never pull a markdown engine. Until then the body shows
+// its raw text in the same box.
+const ReasoningMarkdown = lazy(async () => {
+  const [{ Streamdown }, { cjk }, { code }, { math }, { mermaid }] = await Promise.all([
+    import("streamdown"),
+    import("@streamdown/cjk"),
+    import("@streamdown/code"),
+    import("@streamdown/math"),
+    import("@streamdown/mermaid"),
+  ]);
+  const plugins = { cjk, code, math, mermaid };
+  const Renderer = ({ children }: { children: string }) => (
+    <Streamdown plugins={plugins}>{children}</Streamdown>
+  );
+  return { default: Renderer };
+});
 
 // Vendored change: dropped the hand-rolled tw-animate enter/exit classes — CollapsibleContent already plays anim-expand/anim-collapse off the measured Radix height.
 export const ReasoningContent = memo(
   ({ className, children, ...props }: ReasoningContentProps) => (
     <CollapsibleContent
-      className={cn("optical-inline optical-sm mt-2 type-small text-muted-foreground outline-none", className)}
+      className={cn("optical-inline optical-sm mt-2 type-small text-muted-foreground", className)}
       {...props}
     >
-      <Streamdown plugins={streamdownPlugins}>{children}</Streamdown>
+      <Suspense fallback={<p className="whitespace-pre-wrap">{children}</p>}>
+        <ReasoningMarkdown>{children}</ReasoningMarkdown>
+      </Suspense>
     </CollapsibleContent>
   )
 );

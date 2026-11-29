@@ -1,5 +1,3 @@
-"use client";
-
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
 

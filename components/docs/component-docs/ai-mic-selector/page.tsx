@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { MicSelectorCompactSpecimen, MicSelectorSpecimen } from "./mic-selector-specimen";
@@ -57,7 +57,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It sits on the base Popover, Command and Button. It needs a browser with <code>navigator.mediaDevices</code> and a secure context (https or localhost).
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It sits on the base Popover, Command and Button. It needs a browser with <Code>navigator.mediaDevices</Code> and a secure context (https or localhost).
         </p>
       ),
     },
@@ -111,7 +111,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="The other states">
               <p>
-                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the trigger Button&rsquo;s own. <strong>loading</strong>: while the browser lists devices (and asks for permission) with nothing listed yet, <code>MicSelectorList</code> draws three skeleton rows at the 44px row height with <code>aria-busy</code> and a visually hidden &ldquo;Looking for microphones&rdquo;, so the rows land without a jump. <strong>error</strong>: when the device query fails, the list says &ldquo;Couldn&rsquo;t list microphones.&rdquo; in the destructive ink with the next step (allow microphone access, then try again) and a secondary <em>Try again</em> button that re-runs the lookup, as a <code>role=&quot;alert&quot;</code>. Both come from the browser&rsquo;s answer, so this page cannot pin them in a cell; open the selector with microphone access blocked to see the error. <strong>empty</strong> is real: <code>MicSelectorEmpty</code> shows &ldquo;No microphone found.&rdquo; when the browser reports none, or when search matches nothing. <strong>success</strong> does not apply; choosing a row closes the popover. <strong>disabled</strong> is the trigger&rsquo;s <code>disabled</code>.
+                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the trigger Button&rsquo;s own. <strong>loading</strong>: while the browser lists devices (and asks for permission) with nothing listed yet, <Code>MicSelectorList</Code> draws three skeleton rows at the 44px row height with <Code>aria-busy</Code> and a visually hidden &ldquo;Looking for microphones&rdquo;, so the rows land without a jump. <strong>error</strong>: when the device query fails, the list says &ldquo;Couldn&rsquo;t list microphones.&rdquo; in the destructive ink with the next step (allow microphone access, then try again) and a secondary <em>Try again</em> button that re-runs the lookup, as a <Code>role=&quot;alert&quot;</Code>. Both come from the browser&rsquo;s answer rather than from a prop, so no cell here can pin them: a blocked microphone permission shows the error. <strong>empty</strong> is real: <Code>MicSelectorEmpty</Code> shows &ldquo;No microphone found.&rdquo; when the browser reports none, or when search matches nothing. <strong>success</strong> does not apply; choosing a row closes the popover. <strong>disabled</strong> is the trigger&rsquo;s <Code>disabled</Code>.
               </p>
             </Note>
           ),
@@ -121,7 +121,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/mic-selector.tsx.",
       blocks: [
         {
@@ -130,7 +130,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "value? / defaultValue?", v: "string | undefined — the chosen device id, controlled or uncontrolled." },
+                { k: "value? / defaultValue?", v: "string | undefined: the chosen device id, controlled or uncontrolled." },
                 { k: "onValueChange?", v: "(value: string | undefined) => void" },
                 { k: "open? / defaultOpen? / onOpenChange?", v: "Popover open state, controlled or uncontrolled. defaultOpen is false." },
                 { k: "…Popover props", v: "Forwarded. When the popover opens without permission, the component asks for microphone access once so device names are filled in." },
@@ -168,10 +168,10 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "MicSelectorInput", v: 'Command input; placeholder "Search microphones..." by default.' },
-                { k: "MicSelectorList children", v: "(devices: MediaDeviceInfo[]) => ReactNode — required; only audio inputs are passed. While the first lookup runs it renders skeleton rows instead (aria-busy); when the lookup fails it renders the error and Try again instead." },
+                { k: "MicSelectorList children", v: "(devices: MediaDeviceInfo[]) => ReactNode: required; only audio inputs are passed. While the first lookup runs it renders skeleton rows instead (aria-busy); when the lookup fails it renders the error and Try again instead." },
                 { k: "MicSelectorEmpty children?", v: 'Default "No microphone found."' },
                 { k: "MicSelectorItem", v: "Command item. value is the device id; selecting it sets the value and closes the popover." },
-                { k: "MicSelectorLabel device", v: "MediaDeviceInfo — shows the label, with a trailing (vid:pid) in muted text." },
+                { k: "MicSelectorLabel device", v: "MediaDeviceInfo: shows the label, with a trailing (vid:pid) in muted text." },
                 { k: "MicSelectorValue", v: 'The chosen device\'s label, or "Select microphone..." when nothing is chosen.' },
               ]}
             />
@@ -183,7 +183,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "returns", v: "{ devices, loading, error, hasPermission, loadDevices } — devices are audio inputs; loadDevices asks for microphone access and then lists again with full labels. It re-lists on the browser's devicechange event." },
+                { k: "returns", v: "{ devices, loading, error, hasPermission, loadDevices }: devices are audio inputs; loadDevices asks for microphone access and then lists again with full labels. It re-lists on the browser's devicechange event." },
               ]}
             />
           ),
@@ -218,7 +218,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              Dictation is only useful if it listens to the right microphone, and the browser&rsquo;s speech recogniser cannot choose one, but a recorder can. The AgentWorkspace composer (<code>components/agent/workspace/workspace-composer.tsx</code>) puts a <code>MicSelector</code> beside its mic button as a bare chevron, and only when the transport can transcribe audio, because only then does the chosen device take effect. Vendored changes: the popover is never narrower than <code>min-w-64</code> (a chevron-only trigger drew a sliver); the list shows the lookup&rsquo;s own loading skeletons and its failure with a way to try again; and the first device load is deferred to a microtask so the effect does not set state in its own tick.
+              Dictation is only useful if it listens to the right microphone, and the browser&rsquo;s speech recogniser cannot choose one, but a recorder can. The AgentWorkspace composer (<Code>components/agent/workspace/workspace-composer.tsx</Code>) puts a <Code>MicSelector</Code> beside its mic button as a bare chevron, and only when the transport can transcribe audio, because only then does the chosen device take effect. Vendored changes: the popover is never narrower than <Code>min-w-64</Code> (a chevron-only trigger drew a sliver); the list shows the lookup&rsquo;s own loading skeletons and its failure with a way to try again; and the first device load is deferred to a microtask so the effect does not set state in its own tick.
             </p>
           ),
         },

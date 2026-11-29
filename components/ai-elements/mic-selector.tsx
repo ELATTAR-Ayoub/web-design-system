@@ -5,12 +5,13 @@ import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
+  CommandError,
   CommandInput,
   CommandItem,
   CommandList,
+  CommandLoading,
 } from "@/components/ui/command";
 import { Icon } from "@/components/ui/icon";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Popover,
   PopoverContent,
@@ -25,7 +26,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 
@@ -40,8 +40,6 @@ interface MicSelectorContextType {
   onValueChange?: (value: string) => void;
   open: boolean;
   onOpenChange?: (open: boolean) => void;
-  width: number;
-  setWidth?: (width: number) => void;
 }
 
 const MicSelectorContext = createContext<MicSelectorContextType>({
@@ -52,9 +50,7 @@ const MicSelectorContext = createContext<MicSelectorContextType>({
   onOpenChange: undefined,
   onValueChange: undefined,
   open: false,
-  setWidth: undefined,
   value: undefined,
-  width: 200,
 });
 
 export const useAudioDevices = () => {
@@ -186,7 +182,6 @@ export const MicSelector = ({
     onChange: controlledOnOpenChange,
     prop: controlledOpen,
   });
-  const [width, setWidth] = useState(200);
   const { devices, error, loading, hasPermission, loadDevices } =
     useAudioDevices();
 
@@ -205,11 +200,9 @@ export const MicSelector = ({
       onValueChange,
       open,
       retry: loadDevices,
-      setWidth,
       value,
-      width,
     }),
-    [devices, error, loading, loadDevices, onOpenChange, onValueChange, open, setWidth, value, width]
+    [devices, error, loading, loadDevices, onOpenChange, onValueChange, open, value]
   );
 
   return (
@@ -224,38 +217,14 @@ export type MicSelectorTriggerProps = ComponentProps<typeof Button>;
 export const MicSelectorTrigger = ({
   children,
   ...props
-}: MicSelectorTriggerProps) => {
-  const { setWidth } = useContext(MicSelectorContext);
-  const ref = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const resizeObserver = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const newWidth = (entry.target as HTMLElement).offsetWidth;
-        if (newWidth) {
-          setWidth?.(newWidth);
-        }
-      }
-    });
-
-    if (ref.current) {
-      resizeObserver.observe(ref.current);
-    }
-
-    return () => {
-      resizeObserver.disconnect();
-    };
-  }, [setWidth]);
-
-  return (
-    <PopoverTrigger asChild>
-      <Button variant="secondary" {...props} ref={ref}>
-        {children}
-        <Icon icon={ChevronsUpDownIcon} tone="muted" />
-      </Button>
-    </PopoverTrigger>
-  );
-};
+}: MicSelectorTriggerProps) => (
+  <PopoverTrigger asChild>
+    <Button variant="secondary" {...props}>
+      {children}
+      <Icon icon={ChevronsUpDownIcon} tone="muted" />
+    </Button>
+  </PopoverTrigger>
+);
 
 export type MicSelectorContentProps = ComponentProps<typeof Command> & {
   popoverOptions?: ComponentProps<typeof PopoverContent>;
@@ -266,13 +235,13 @@ export const MicSelectorContent = ({
   popoverOptions,
   ...props
 }: MicSelectorContentProps) => {
-  const { width, onValueChange, value } = useContext(MicSelectorContext);
+  const { onValueChange, value } = useContext(MicSelectorContext);
 
   return (
     <PopoverContent
       // Vendored change: the list follows the trigger's width, as upstream, but never narrower than a readable device list — a trigger can be a bare chevron (the workspace composer's), which drew a sliver.
-      className={cn("min-w-64 p-0", className)}
-      style={{ width }}
+      // The width is Radix's own `--radix-popover-trigger-width`, not a ResizeObserver feeding state.
+      className={cn("w-(--radix-popover-trigger-width) min-w-64 p-0", className)}
       {...popoverOptions}
     >
       <Command onValueChange={onValueChange} value={value} {...props} />
@@ -307,44 +276,26 @@ export const MicSelectorList = ({
   const { data, error, loading, retry } = useContext(MicSelectorContext);
 
   if (error) {
+    // CommandError takes the list's place (it keeps a hidden listbox mounted).
     return (
-      <CommandList {...props}>
-        <div
-          className="flex flex-col items-center gap-3 py-6 text-center type-small text-muted-foreground"
-          data-slot="mic-selector-error"
-          role="alert"
-        >
-          <p>
-            <span className="text-destructive-ink">Couldn&apos;t list microphones.</span>{" "}
-            Allow microphone access in the browser, then try again.
-          </p>
-          {retry && (
-            <Button onClick={retry} size="sm" type="button" variant="secondary">
-              Try again
-            </Button>
-          )}
-        </div>
-      </CommandList>
+      <CommandError data-slot="mic-selector-error" onRetry={retry}>
+        <p>
+          <span className="text-destructive-ink">Couldn&apos;t list microphones.</span>{" "}
+          Allow microphone access in the browser, then try again.
+        </p>
+      </CommandError>
     );
   }
 
   if (loading && data.length === 0) {
+    // CommandLoading is the list itself, busy and named by what it waits on.
     return (
-      <CommandList aria-busy {...props}>
-        <div className="flex flex-col gap-1 p-2" data-slot="mic-selector-loading">
-          <span className="sr-only">Looking for microphones</span>
-          {SKELETON_ROWS.map((row) => (
-            <Skeleton className="min-h-(--size-target-min) rounded-md" key={row} />
-          ))}
-        </div>
-      </CommandList>
+      <CommandLoading data-slot="mic-selector-loading" label="Looking for microphones" {...props} />
     );
   }
 
   return <CommandList {...props}>{children(data)}</CommandList>;
 };
-
-const SKELETON_ROWS = ["a", "b", "c"] as const;
 
 export type MicSelectorEmptyProps = ComponentProps<typeof CommandEmpty>;
 

@@ -18,7 +18,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Empty, EmptyDescription, EmptyTitle } from "@/components/ui/empty";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Icon } from "@/components/ui/icon";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -95,7 +95,7 @@ const columns: ColumnDef<Sale>[] = [
     accessorKey: "price",
     header: "Price",
     cell: ({ row }) => (
-      <span className="type-number-sm block text-right text-foreground">
+      <span className="type-number-sm block text-end text-foreground">
         {money.format(row.original.price)}
       </span>
     ),
@@ -132,7 +132,7 @@ export function DataTableDemo({ loading = false }: { loading?: boolean }) {
   const selected = Object.keys(rowSelection).length;
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
         {/* The search glyph is an addon, not an absolutely placed icon over
             hand padding: the group spaces it. */}
@@ -230,18 +230,21 @@ export function DataTableDemo({ loading = false }: { loading?: boolean }) {
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-48">
                   <Empty>
-                    <EmptyTitle>No cards match &ldquo;{query}&rdquo;</EmptyTitle>
-                    <EmptyDescription>
-                      Try a shorter search, or clear the filter to see all eight.
-                    </EmptyDescription>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="mt-4"
-                      onClick={() => table.getColumn("card")?.setFilterValue("")}
-                    >
-                      Clear filter
-                    </Button>
+                    <EmptyHeader>
+                      <EmptyTitle>No cards match &ldquo;{query}&rdquo;</EmptyTitle>
+                      <EmptyDescription>
+                        Try a shorter search, or clear the filter to see all eight.
+                      </EmptyDescription>
+                    </EmptyHeader>
+                    <EmptyContent>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => table.getColumn("card")?.setFilterValue("")}
+                      >
+                        Clear filter
+                      </Button>
+                    </EmptyContent>
                   </Empty>
                 </TableCell>
               </TableRow>

@@ -95,4 +95,28 @@ describe("WorkspaceHistory", () => {
     await user.click(await screen.findByRole("button", { name: "Undo" }));
     expect(onRestore).toHaveBeenCalledWith(items[0]);
   });
+
+  it("the actions menu is always visible, never behind hover (reel 03)", () => {
+    renderHistory({ onArchive: vi.fn(), onDelete: vi.fn() });
+    const action = screen.getByRole("button", { name: "Actions for Today chat" });
+    expect(action.className).not.toMatch(/opacity-0/);
+  });
+
+  it("empty: says so in the rows' inset", () => {
+    renderHistory({ items: [] });
+    expect(screen.getByText("No conversations yet.")).toHaveClass("optical", "optical-md");
+  });
+
+  it("loading: skeleton rows, busy", () => {
+    renderHistory({ loading: true });
+    expect(screen.getByLabelText("Loading conversations")).toHaveAttribute("aria-busy", "true");
+  });
+
+  it("error: says what went wrong and offers a retry", async () => {
+    const onRetry = vi.fn();
+    renderHistory({ error: "Couldn't load your conversations.", onRetry });
+    expect(screen.getByRole("alert")).toHaveTextContent("Couldn't load your conversations.");
+    await setup().click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalled();
+  });
 });

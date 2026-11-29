@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton"
 
 function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
@@ -30,17 +31,27 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   )
 }
 
-function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
+function TableBody({
+  className,
+  loading = false,
+  ...props
+}: React.ComponentProps<"tbody"> & {
+  /** Rows are still arriving: marks the body busy. Pair with `TableLoading`. */
+  loading?: boolean
+}) {
   return (
     <tbody
       data-slot="table-body"
+      aria-busy={loading || undefined}
       className={cn(
         // No row rules: a row is found by the fill its cells take on hover.
         // The fill reaches the container's edge, so its corner is the
         // container's (rounded-lg, flush: inner = outer − 0). Logical, so RTL
         // rounds the right end.
         "[&>tr>td:first-child]:rounded-s-lg [&>tr>td:last-child]:rounded-e-lg",
-        "[&>tr:hover>td]:bg-muted [&>tr[data-selected]>td]:bg-muted [&>tr:has([aria-expanded=true])>td]:bg-muted",
+        // Keyboard focus inside a row lights it like the pointer does. The
+        // empty and loading rows are not rows of data: no fill.
+        "[&>tr:not([data-placeholder]):hover>td]:bg-muted [&>tr:has(:focus-visible)>td]:bg-muted [&>tr[data-selected]>td]:bg-muted [&>tr:has([aria-expanded=true])>td]:bg-muted",
         // Selected is more than the hover fill (reel 10): the row's label
         // weight (TableRow) and a hairline ring in the action ink around the
         // whole row, drawn by the cells' own transparent borders so nothing
@@ -127,6 +138,70 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   )
 }
 
+/* The body with nothing in it: one cell across every column, on the touch
+   band (optical-xl), saying what is missing and, as a child, the way on. */
+function TableEmpty({
+  colSpan,
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"td"> & {
+  /** How many columns the message spans. */
+  colSpan: number
+}) {
+  return (
+    <tr data-slot="table-empty" data-placeholder="">
+      <td
+        colSpan={colSpan}
+        className={cn(
+          cellClassName,
+          "optical-xl text-center whitespace-normal text-muted-foreground",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </td>
+    </tr>
+  )
+}
+
+// Varied, deterministic widths so the held rows read as data.
+const LOADING_WIDTHS = ["w-3/5", "w-2/5", "w-3/4", "w-1/2"] as const
+
+/* Rows on the cells' own footprint (optical-lg, 40) while the data loads, so
+   nothing jumps when it lands. Put it in a `<TableBody loading>`. */
+function TableLoading({
+  rows = 3,
+  columns,
+  label = "Loading",
+}: {
+  /** How many rows to hold (default 3). */
+  rows?: number
+  /** How many columns each row has. */
+  columns: number
+  /** What is loading, for assistive tech. */
+  label?: string
+}) {
+  return (
+    <>
+      {Array.from({ length: rows }, (_, row) => (
+        <tr key={row} data-slot="table-loading-row" data-placeholder="">
+          {Array.from({ length: columns }, (_, column) => (
+            <td key={column} className={cellClassName}>
+              {row === 0 && column === 0 && <span className="sr-only" role="status">{label}</span>}
+              <Skeleton
+                as="span"
+                className={cn("block h-4", LOADING_WIDTHS[(row + column) % LOADING_WIDTHS.length])}
+              />
+            </td>
+          ))}
+        </tr>
+      ))}
+    </>
+  )
+}
+
 function TableCaption({
   className,
   ...props
@@ -149,4 +224,6 @@ export {
   TableRow,
   TableCell,
   TableCaption,
+  TableEmpty,
+  TableLoading,
 }

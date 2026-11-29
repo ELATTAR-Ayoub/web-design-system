@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { SuggestionExamples, SuggestionPlayground, SuggestionStateGrid } from "./suggestion-specimen";
@@ -29,7 +29,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It is built on the system Button and ScrollArea. The system also has agent-suggestions, a standalone row with its own group landmark and 44px chips; this one is the AI Elements version the workspace uses.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It is built on the system Button and ScrollArea. The system also has agent-suggestions, a standalone row with its own group landmark and 44px chips; this one is the AI Elements version the workspace uses.
         </p>
       ),
     },
@@ -61,10 +61,10 @@ export const spec: ComponentDocSpec = {
               <p>
                 <strong>rest</strong>, <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: all inherited from
                 Button&apos;s secondary variant (a muted fill that turns to the accent on hover); the chip draws none of them itself. <strong>disabled</strong>: pass{" "}
-                <code className="type-code">disabled</code> to a Suggestion, which reaches the Button; there is no row-wide switch, so disable
+                <Code>disabled</Code> to a Suggestion, which reaches the Button; there is no row-wide switch, so disable
                 each chip when the composer is busy. <strong>empty</strong>: a Suggestions with no children renders an empty row, so do not mount
                 it without chips. The workspace guards that with a length check. <strong>loading</strong>: pass{" "}
-                <code className="type-code">loading</code>, which reaches the Button: a spinner joins the label, the chip is aria-busy and
+                <Code>loading</Code>, which reaches the Button: a spinner joins the label, the chip is aria-busy and
                 cannot be pressed again. <strong>success</strong> and <strong>error</strong>: N/A. A click calls onClick and returns; the
                 chip has no asynchronous work of its own to report.
               </p>
@@ -87,7 +87,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/suggestion.tsx.",
       blocks: [
         {
@@ -111,7 +111,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "suggestion", v: "string, required. Passed to onClick and shown as the label unless children is given." },
                 { k: "onClick?", v: "(suggestion: string) => void. Receives the suggestion string, not the event." },
-                { k: "variant?", v: 'Button variant, default "secondary": a filled pill, space and fill rather than lines.' },
+                { k: "variant?", v: 'Button variant, default "secondary". A filled pill, space and fill rather than lines.' },
                 { k: "size?", v: 'Button size, default "sm" (optical-md, 32px). Pick a size rather than padding the chip in className.' },
                 { k: "children?", v: "ReactNode. Replaces the label." },
                 { k: "loading? / disabled?", v: "boolean. Forwarded to Button: loading shows a spinner and sets aria-busy; both make the chip inert." },
@@ -153,14 +153,14 @@ export const spec: ComponentDocSpec = {
               <p>
                 Most people do not know what to ask. A row of chips turns a blank composer into a choice. The AgentWorkspace uses Suggestions in two
                 places: under a finished reply, where the model offers follow-ups, in{" "}
-                <code className="type-code">components/agent/workspace/workspace-reply.tsx</code>; and in the empty thread, where the starter
+                <Code>components/agent/workspace/workspace-reply.tsx</Code>; and in the empty thread, where the starter
                 prompts wrap and centre inside the ConversationEmptyState, in{" "}
-                <code className="type-code">components/agent/workspace/workspace-thread.tsx</code>. In both, a chip sends its text as the next
+                <Code>components/agent/workspace/workspace-thread.tsx</Code>. In both, a chip sends its text as the next
                 turn.
               </p>
               <p className="mt-3">
                 The vendored changes: the chip is a filled secondary pill instead of an outline, and it dropped the stock{" "}
-                <code className="type-code">rounded-full</code> and hand padding, because Button&apos;s optical pill already ships the radius and
+                <Code>rounded-full</Code> and hand padding, because Button&apos;s optical pill already ships the radius and
                 the spacing (RULES section 3, controls are pills); an after: pseudo-element restores a 44px hit area.
               </p>
             </Note>

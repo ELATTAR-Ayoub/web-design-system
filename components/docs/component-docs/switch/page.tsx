@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
   name: "switch",
   omitted: {
     responsive:
-      "Both sizes in switch.tsx are fixed pixel dimensions (44×24 default, 36×20 sm) with no breakpoint variant — the same track and thumb render at 375px and 1920px. A caller choosing sm over default is a size decision made once in code, not a runtime response to viewport.",
+      "Both sizes in switch.tsx are fixed pixel dimensions (44×24 default, 36×20 sm) with no breakpoint variant: the same track and thumb render at 375px and 1920px. A caller choosing sm over default is a size decision made once in code, not a runtime response to viewport.",
   },
   sections: [
     {
@@ -21,7 +21,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Only for a setting that takes effect the moment it is flipped — no Save button anywhere in sight. Flip it on and a real panel appears beneath it; flip it off and the panel is gone.",
+        "Only for a setting that takes effect the moment it is flipped: no Save button anywhere in sight. On, a real panel appears beneath it; off, the panel is gone.",
       label: "Beta features",
       render: <BetaFeaturesSpecimen />,
       source: `"use client";
@@ -61,7 +61,7 @@ export function BetaFeaturesSpecimen() {
       kind: "snippet",
       id: "usage",
       title: "Usage",
-      description: "Always pair a Switch with a FieldLabel — a bare switch announces no name.",
+      description: "Always pair a Switch with a FieldLabel: a bare switch announces no name.",
       language: "tsx",
       code: `import { Field, FieldLabel } from "@/components/ui/field";
 import { Switch } from "@/components/ui/switch";
@@ -100,7 +100,7 @@ export function BetaToggle() {
       kind: "showcase",
       id: "examples",
       title: "Examples",
-      description: "A settings list — every row applies immediately, with no Save button anywhere on the screen.",
+      description: "A settings list: every row applies immediately, with no Save button anywhere on the screen.",
       label: "Notification preferences",
       render: (
         <Panel>
@@ -135,9 +135,9 @@ export function BetaToggle() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
-        "Switch wraps Radix's SwitchPrimitive.Root and adds one prop of its own — size — that Radix does not define.",
+        "Switch wraps Radix's SwitchPrimitive.Root and adds one prop of its own (size) that Radix does not define.",
       blocks: [
         {
           label: "Switch",
@@ -146,15 +146,15 @@ export function BetaToggle() {
               items={[
                 {
                   k: "size",
-                  v: "\"sm\" | \"default\". Not a Radix prop — added by this wrapper, read via a data-size attribute the track and thumb key their dimensions off. Default: \"default\" (44×24 track, 20px thumb). \"sm\" is 36×20 with a 16px thumb.",
+                  v: "\"sm\" | \"default\". Not a Radix prop: added by this wrapper, read via a data-size attribute the track and thumb key their dimensions off. Default: \"default\" (44×24 track, 20px thumb). \"sm\" is 36×20 with a 16px thumb.",
                 },
                 { k: "checked", v: "boolean. Controlled." },
                 { k: "defaultChecked", v: "boolean. Uncontrolled initial value." },
                 { k: "onCheckedChange", v: "(checked: boolean) => void." },
                 { k: "disabled", v: "boolean, native Radix prop." },
                 { k: "required", v: "boolean, native Radix prop." },
-                { k: "name", v: "string — for a bubbled native <input> inside a <form>." },
-                { k: "value", v: "string | number | readonly string[] — the value submitted with name." },
+                { k: "name", v: "string: for a bubbled native <input> inside a <form>." },
+                { k: "value", v: "string | number | readonly string[]: the value submitted with name." },
                 {
                   k: "...props",
                   v: "Every other attribute Radix's underlying <button> accepts (id, aria-*, etc.), forwarded directly.",
@@ -179,7 +179,10 @@ export function BetaToggle() {
               <StateCell label="on">
                 <Switch defaultChecked aria-label="On" />
               </StateCell>
-              <StateCell label="focus-visible" note="Tab to it">
+              <StateCell label="hover" note="The track dims 8% under the pointer">
+                <Switch defaultChecked aria-label="Hover" />
+              </StateCell>
+              <StateCell label="focus-visible" note="Ring on keyboard focus">
                 <Switch className="outline-2 outline-offset-2 outline-ring" aria-label="Focus" />
               </StateCell>
               <StateCell label="disabled off">
@@ -224,7 +227,7 @@ export function BetaToggle() {
                 { k: "Role", v: "switch (via Radix), with aria-checked reflecting on/off." },
                 {
                   k: "Accessible name",
-                  v: "None by default. Always pair a Switch with a FieldLabel via htmlFor (see Usage) — a bare switch announces no name.",
+                  v: "None by default. Always pair a Switch with a FieldLabel via htmlFor (see Usage): a bare switch announces no name.",
                 },
                 {
                   k: "State announcements",
@@ -232,7 +235,7 @@ export function BetaToggle() {
                 },
                 {
                   k: "Target size",
-                  v: "The default track is 44×24, and a negative-inset ::after (after:-inset-x-3 after:-inset-y-2) widens the hit area to 68×40 — wide enough, but 4px short of --size-target-min (44px) vertically; inside a Field row the FieldLabel (htmlFor) is a second, full-row target. size=\"sm\" (36×20, hit area 60×36) is for dense settings rows only, matching the xs/sm Button guidance in RULES §7 — never the only control on a screen.",
+                  v: "The default track is 44×24, and a negative-inset ::after (after:-inset-x-3 after:-inset-y-2) widens the hit area to 68×40, wide enough, but 4px short of --size-target-min (44px) vertically; inside a Field row the FieldLabel (htmlFor) is a second, full-row target. size=\"sm\" (36×20, hit area 60×36) is for dense settings rows only, matching the xs/sm Button guidance in RULES §7: never the only control on a screen.",
                 },
               ]}
             />

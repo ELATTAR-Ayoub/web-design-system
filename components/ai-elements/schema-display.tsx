@@ -70,7 +70,7 @@ const methodVariants: Record<
 // The ai-elements disclosure row (same recipe as tool, reasoning, file tree):
 // leading icon, label, trailing chevron, all spaced by the optical box.
 const disclosureRow =
-  "disclosure-row optical optical-md outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "disclosure-row optical optical-md";
 
 // The white well a section's rows sit in: 8px in from the 18px card, so 10px
 // (`rounded-lg`); rows 4px in from that take 6px (`rounded-sm`).

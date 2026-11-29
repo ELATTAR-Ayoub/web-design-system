@@ -52,7 +52,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A picker that changes the data — five months, one slice highlighted at a time — and the real Recharts tooltip on hover. Press a month.",
+        "A picker that changes the data (five months, one slice highlighted at a time) and the real Recharts tooltip on hover. Press a month.",
       render: (
         <ChartStates
           title="Interactive pie"
@@ -157,7 +157,7 @@ const config = {
       id: "pie",
       title: "Pie",
       description:
-        "Parts of one whole, and only when the parts genuinely sum to that whole. Five slices is already near the ceiling — past that a bar chart is easier to read and easier to label.",
+        "Parts of one whole, and only when the parts genuinely sum to that whole. Five slices is already near the ceiling: past that a bar chart is easier to read and easier to label.",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
           <ChartStates title="Simple" note="fill carried on each datum" skeleton="pie">
@@ -172,7 +172,7 @@ const config = {
           <ChartStates title="Custom label" note="label as a render function" skeleton="pie">
             <PieLabelCustom />
           </ChartStates>
-          <ChartStates title="Label list" note="on a card chip — the fill cannot clear AA" skeleton="pie">
+          <ChartStates title="Label list" note="on a card chip: the fill cannot clear AA" skeleton="pie">
             <PieLabelList />
           </ChartStates>
           <ChartStates title="Legend" note="ChartLegendContent, no tooltip" skeleton="pie">
@@ -247,7 +247,7 @@ function PieSimple() {
       id: "radar",
       title: "Radar",
       description:
-        "One subject measured on several axes at once, and best when the shape is the point — comparing two profiles rather than reading any single number off the grid.",
+        "One subject measured on several axes at once, and best when the shape is the point: comparing two profiles rather than reading any single number off the grid.",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
           <ChartStates title="Default" note="polygon grid, radial lines on" skeleton="radar">
@@ -348,7 +348,7 @@ function RadarDefault() {
       id: "radial",
       title: "Radial",
       description:
-        "A bar chart bent around a circle. It buys compactness and costs accuracy — the outer ring is longer than the inner one at the same value — so use it for a gauge or a rough share, never for a comparison the reader has to trust.",
+        "A bar chart bent around a circle. It buys compactness and costs accuracy (the outer ring is longer than the inner one at the same value) so use it for a gauge or a rough share, never for a comparison the reader has to trust.",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
           <ChartStates title="Simple" note="background rings, one bar per tier" skeleton="radial">
@@ -357,7 +357,7 @@ function RadarDefault() {
           <ChartStates title="Grid" note="PolarGrid inside the ring" skeleton="radial">
             <RadialGrid />
           </ChartStates>
-          <ChartStates title="Label" note="on a card chip — the arc cannot clear AA" skeleton="radial">
+          <ChartStates title="Label" note="on a card chip: the arc cannot clear AA" skeleton="radial">
             <RadialLabel />
           </ChartStates>
           <ChartStates title="Text" note="the total in the hole" skeleton="radial">
@@ -405,7 +405,7 @@ function RadialSimple() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
         "Props specific to the three angular families. ChartContainer, ChartTooltipContent and ChartLegendContent are documented once, on the chart item page.",
       blocks: [
@@ -420,7 +420,7 @@ function RadialSimple() {
                 },
                 {
                   k: "fill",
-                  v: "Per slice, carried on the datum itself rather than on the Pie — a Pie has one dataKey and many colours, which is the one place the colour belongs to the data.",
+                  v: "Per slice, carried on the datum itself rather than on the Pie: a Pie has one dataKey and many colours, which is the one place the colour belongs to the data.",
                 },
                 {
                   k: "innerRadius / outerRadius",
@@ -441,7 +441,7 @@ function RadialSimple() {
               items={[
                 {
                   k: "PolarGrid gridType",
-                  v: "polygon (default) or circle. Polygon makes the vertices — the actual axes — easy to find; circle is quieter and reads better with two overlapping series.",
+                  v: "polygon (default) or circle. Polygon makes the vertices (the actual axes) easy to find; circle is quieter and reads better with two overlapping series.",
                 },
                 {
                   k: "PolarGrid radialLines",
@@ -453,7 +453,7 @@ function RadialSimple() {
                 },
                 {
                   k: "PolarRadiusAxis",
-                  v: 'The scale running out from the centre. Usually hidden — tick={false} axisLine={false} — because a radar is read as a shape, not as five separate readings.',
+                  v: 'The scale running out from the centre. Usually hidden (tick={false} axisLine={false}) because a radar is read as a shape, not as five separate readings.',
                 },
                 {
                   k: "fillOpacity",
@@ -491,7 +491,7 @@ function RadialSimple() {
                 Left alone it silently drew one third of its data. The angle
                 axis domain runs to the largest single series rather than to
                 the stack total, so the first ring filled the whole sweep and
-                the two behind it were clipped to nothing — no error, no
+                the two behind it were clipped to nothing: no error, no
                 warning, and a legend that still listed all three. The fix is
                 an explicit{" "}
                 <Code>
@@ -502,7 +502,7 @@ function RadialSimple() {
                 <span className="mt-3 block">
                   The legend came off for a second reason: with one datum and
                   three series keys, <Code>ChartLegendContent</Code> renders
-                  an empty row — a radial legend&rsquo;s payload is built per
+                  an empty row: a radial legend&rsquo;s payload is built per
                   datum, not per series. The tooltip carries the three names
                   instead.
                 </span>
@@ -517,7 +517,7 @@ function RadialSimple() {
       id: "states",
       title: "States",
       description:
-        "Every specimen above carries its own Empty · Loading · Error · Ready switch through ChartStates — the shared architecture is documented on the chart item page.",
+        "Every specimen above carries its own Empty · Loading · Error · Ready switch through ChartStates: the shared architecture is documented on the chart item page.",
       blocks: [
         {
           body: (
@@ -525,11 +525,11 @@ function RadialSimple() {
               items={[
                 {
                   k: "Coverage",
-                  v: "31 variants: Pie 11 · Radar 14 · Radial 6 — every angular chart in shadcn's registry, probed rather than remembered. The registry itself serves 14 Radar and 11 Pie variants; this gallery renders all of them.",
+                  v: "31 variants: Pie 11 · Radar 14 · Radial 6, every angular chart in shadcn's registry, probed rather than remembered. The registry itself serves 14 Radar and 11 Pie variants; this gallery renders all of them.",
                 },
                 {
                   k: "Skeleton shapes",
-                  v: "A ring for Pie, a polygon for Radar, concentric arcs for Radial — each drawn at the plot's real footprint (256px), so choosing a state never moves the panel.",
+                  v: "A ring for Pie, a polygon for Radar, concentric arcs for Radial: each drawn at the plot's real footprint (256px), so choosing a state never moves the panel.",
                 },
               ]}
             />
@@ -544,7 +544,7 @@ function RadialSimple() {
       description:
         "N/A as a separate section here. The accessible name and role, and the measured pie-label contrast finding, belong to the shared ChartContainer and are reported once, on the chart item page, so the same figures are never restated three times.",
       blocks: [
-        { body: <p className="type-small text-muted-foreground">N/A — see description above.</p> },
+        { body: <p className="type-small text-muted-foreground">N/A: see description above.</p> },
       ],
     },
     {
@@ -564,7 +564,7 @@ function RadialSimple() {
                 },
                 {
                   k: "Interactive slice picker",
-                  v: "Pie's interactive variant uses a travelling-pill ToggleGroup — same Arrow-key travel as the state switch.",
+                  v: "Pie's interactive variant uses a travelling-pill ToggleGroup: same Arrow-key travel as the state switch.",
                 },
                 {
                   k: "Error state retry",
@@ -583,7 +583,7 @@ function RadialSimple() {
       description:
         "N/A as a separate section here. Sizing is governed by the shared ResponsiveContainer and the PLOT footprint constant, both documented once on the chart item page; the polar families introduce no responsive behaviour of their own.",
       blocks: [
-        { body: <p className="type-small text-muted-foreground">N/A — see description above.</p> },
+        { body: <p className="type-small text-muted-foreground">N/A: see description above.</p> },
       ],
     },
     {

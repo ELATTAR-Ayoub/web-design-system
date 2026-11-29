@@ -11,10 +11,11 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 
+import { CodeBlock } from "@/components/ds/code-block";
 import { DangerZone } from "@/components/ds/danger-zone-demo";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note, Panel, Row } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -42,7 +43,7 @@ export const spec: ComponentDocSpec = {
               reader sees what is at stake before the dialog restates it. */}
           <div className="flex w-full max-w-md items-center justify-between gap-4 rounded-lg bg-muted px-4 py-3">
             <div className="min-w-0">
-              <p className="type-body truncate text-foreground">Eclipse Vault — 12 cards</p>
+              <p className="type-body truncate text-foreground">Eclipse Vault: 12 cards</p>
               <p className="type-small text-muted-foreground">Estimated $2,481.00 at today&rsquo;s floor</p>
             </div>
           <AlertDialog>
@@ -96,7 +97,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Write the consequence into the confirming button, including the amount — the user should be able to read only the button and still know exactly what happens. Phrase Cancel as the safe choice too, not just \"Cancel\".",
+        "Write the consequence into the confirming button, including the amount: the user should be able to read only the button and still know exactly what happens. Phrase Cancel as the safe choice too, not just \"Cancel\".",
       language: "tsx",
       code: `import {
   AlertDialog,
@@ -125,7 +126,7 @@ export function CloseAccount() {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>Keep my account</AlertDialogCancel>
           <AlertDialogAction>Close my account</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -138,7 +139,7 @@ export function CloseAccount() {
       id: "sizes",
       title: "Sizes",
       description:
-        "default and sm both cap at max-w-xs below the sm breakpoint; sm keeps that cap at desktop width too, centres its header and puts its two footer buttons in an even two-column grid instead of a row — for a panel with two long consequences that both need to stay fully readable.",
+        "default and sm both cap at max-w-xs below the sm breakpoint; sm keeps that cap at desktop width too, centres its header and puts its two footer buttons in an even two-column grid instead of a row: for a panel with two long consequences that both need to stay fully readable.",
       label: "default vs. sm",
       render: (
         <div className="space-y-6">
@@ -157,7 +158,7 @@ export function CloseAccount() {
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogCancel>Keep my account</AlertDialogCancel>
                   <AlertDialogAction>Close my account</AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
@@ -194,7 +195,7 @@ export function CloseAccount() {
             stay reachable from a tooltip on hover <em>and</em> on keyboard
             focus. That tooltip attaches{" "}
             <strong className="text-foreground">only when the label is
-            actually clipped</strong> — measured via a{" "}
+            actually clipped</strong>: measured via a{" "}
             <Code>scrollWidth &gt; clientWidth</Code> check on the
             button&rsquo;s own label element, re-run on resize. Radix focuses
             Cancel automatically when an alert dialog opens, so attaching the
@@ -205,7 +206,7 @@ export function CloseAccount() {
             <br />
             Pass a <Code>tooltip</Code> prop explicitly and it{" "}
             <strong className="text-foreground">always</strong> shows,
-            clipped or not — an explicit prop says something the button does
+            clipped or not: an explicit prop says something the button does
             not, so it is the caller&rsquo;s decision rather than a
             measurement. Where a tooltip is showing, the first Escape
             dismisses it and the second answers the dialog: the topmost layer
@@ -223,11 +224,52 @@ export function CloseAccount() {
 </AlertDialogContent>`,
     },
     {
+      kind: "disclosure",
+      id: "states",
+      title: "States",
+      description:
+        "The dialog itself is open or closed; its states live on the confirming action, which takes loading and disabled.",
+      blocks: [
+        {
+          body: (
+            <AlertDialog>
+              <StateGrid cols={3}>
+                <StateCell label="Rest" note="the consequence, in the destructive fill">
+                  <AlertDialogAction>Delete 3 files</AlertDialogAction>
+                </StateCell>
+                <StateCell label="Loading" note="spinner, aria-busy, same width">
+                  <AlertDialogAction loading>Delete 3 files</AlertDialogAction>
+                </StateCell>
+                <StateCell label="Disabled" note="dimmed, out of the tab order">
+                  <AlertDialogAction disabled>Delete 3 files</AlertDialogAction>
+                </StateCell>
+              </StateGrid>
+            </AlertDialog>
+          ),
+        },
+        {
+          body: (
+            <Meta
+              items={[
+                { k: "closed / open", v: "Closed renders nothing but the trigger. Open puts the panel over a dimmed overlay that does not close on a press, and moves focus to Cancel." },
+                { k: "hover, focus-visible, pressed", v: "The Button's own, on the trigger, Cancel and the action. A clipped label adds a tooltip on hover and on focus." },
+                { k: "loading", v: "AlertDialogAction loading: a spinner before the label, aria-busy, and the button disabled so a second press cannot fire." },
+                { k: "disabled", v: "AlertDialogAction disabled, or DangerZone unavailableReason with the sentence that says why (Examples)." },
+                { k: "error", v: "The caller's: DangerZone keeps the dialog's work visible with an inline destructive Alert and a toast when onDelete rejects (Examples)." },
+                { k: "success", v: "The caller's: the dialog closes, a success toast fires and the row changes to say what happened." },
+                { k: "empty", v: "N/A. An alert dialog always asks one question." },
+              ]}
+            />
+          ),
+        },
+      ],
+    },
+    {
       kind: "showcase",
       id: "examples",
       title: "Examples",
       description:
-        "Danger Zone — where an Alert Dialog actually lives. A settings page collects its irreversible actions into one region of their own, apart from everything reversible above it, so nothing destructive is ever the next control after a text field. This is a composition built on AlertDialog (components/ds/danger-zone-demo.tsx), not a separate registry item.",
+        "Danger Zone: where an Alert Dialog actually lives. A settings page collects its irreversible actions into one region of their own, apart from everything reversible above it, so nothing destructive is ever the next control after a text field. This is a composition built on AlertDialog (components/ds/danger-zone-demo.tsx), not a separate registry item.",
       label: "Settings · Account",
       render: (
         <div className="space-y-6">
@@ -247,7 +289,7 @@ export function CloseAccount() {
               neutral settings reads as an error that has already happened; the faint
               destructive tint and the heading say &ldquo;careful&rdquo;, and the full hue is
               spent on the button, which is the thing that acts. Confirm it and the button
-              spins, a success toast fires, and the row itself changes — because
+              spins, a success toast fires, and the row itself changes: because
               a toast is gone in four seconds and the page must still show what
               happened.
             </p>
@@ -279,7 +321,7 @@ export function CloseAccount() {
                 <Code>DangerZone</Code> takes an <Code>onDelete: () =&gt;
                 Promise&lt;void&gt;</Code> prop precisely so its error state is
                 reachable with the real component instead of only described in
-                prose — reject the promise and the toast, the inline alert and
+                prose: reject the promise and the toast, the inline alert and
                 the return to rest all happen for real. A destructive button
                 whose only tested path is success is the one that ships
                 broken.
@@ -288,19 +330,21 @@ export function CloseAccount() {
                 That specimen is not rendered live on this page: an event
                 handler is a function, and a function prop cannot cross the
                 Server Component boundary this documentation page renders
-                from into a Client Component instance — passing one here
+                from into a Client Component instance: passing one here
                 crashes the production build with &ldquo;Event handlers cannot
                 be passed to Client Component props&rdquo;. The pattern below
                 is exactly what was exercised (and is exercised in this
                 system&rsquo;s own component tests) to reach that state:
               </p>
-              <pre className="type-code mt-3 overflow-x-auto rounded-lg bg-muted p-4 text-muted-foreground">
-{`<DangerZone
+              <CodeBlock
+                className="mt-3"
+                language="tsx"
+                code={`<DangerZone
   onDelete={() =>
     Promise.reject(new Error("The billing service is offline."))
   }
 />`}
-              </pre>
+              />
             </Note>
           </Panel>
 
@@ -366,9 +410,9 @@ export function CloseAccount() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
-        "Built on Radix AlertDialogPrimitive. AlertDialogAction and AlertDialogCancel wrap Button asChild rather than forwarding to it directly — see why below.",
+        "Built on Radix AlertDialogPrimitive. AlertDialogAction and AlertDialogCancel wrap Button asChild rather than forwarding to it directly: see why below.",
       blocks: [
         {
           label: "AlertDialog / AlertDialogTrigger / AlertDialogPortal / AlertDialogOverlay",
@@ -402,7 +446,7 @@ export function CloseAccount() {
                 },
                 {
                   k: "...props",
-                  v: "Every Radix AlertDialogPrimitive.Content prop except onPointerDownOutside and onInteractOutside, which the primitive itself overrides to preventDefault — see Accessibility.",
+                  v: "Every Radix AlertDialogPrimitive.Content prop except onPointerDownOutside and onInteractOutside, which the primitive itself overrides to preventDefault: see Accessibility.",
                 },
               ]}
             />
@@ -436,7 +480,7 @@ export function CloseAccount() {
               items={[
                 {
                   k: "AlertDialogTitle",
-                  v: "Radix AlertDialogPrimitive.Title. Required — it is what the dialog's accessible name is built from.",
+                  v: "Radix AlertDialogPrimitive.Title. Required: it is what the dialog's accessible name is built from.",
                 },
                 {
                   k: "AlertDialogDescription",
@@ -453,7 +497,7 @@ export function CloseAccount() {
               items={[
                 {
                   k: "variant",
-                  v: "Button variant. Default: \"destructive\" — that is what an alert dialog is for. Pass explicitly for the rare irreversible-but-not-destructive case.",
+                  v: "Button variant. Default: \"destructive\". That is what an alert dialog is for. Pass explicitly for the rare irreversible-but-not-destructive case.",
                 },
                 { k: "size", v: "Button size. Default: \"default\"." },
                 {
@@ -466,7 +510,7 @@ export function CloseAccount() {
                 },
                 {
                   k: "...props",
-                  v: "Forwarded to Radix AlertDialogPrimitive.Action (rendered as DialogPrimitive.Close underneath — clicking it closes the dialog).",
+                  v: "Forwarded to Radix AlertDialogPrimitive.Action (rendered as DialogPrimitive.Close underneath: clicking it closes the dialog).",
                 },
               ]}
             />
@@ -485,7 +529,7 @@ export function CloseAccount() {
                 },
                 {
                   k: "...props",
-                  v: "Forwarded to Radix AlertDialogPrimitive.Cancel — this is the button Radix focuses automatically when the dialog opens.",
+                  v: "Forwarded to Radix AlertDialogPrimitive.Cancel: this is the button Radix focuses automatically when the dialog opens.",
                 },
               ]}
             />
@@ -507,7 +551,7 @@ export function CloseAccount() {
                 { k: "onConfirm", v: "() => void. Required. Runs when the action is confirmed, never on the trigger." },
                 {
                   k: "children",
-                  v: "The trigger, made the AlertDialogTrigger with asChild. Leave it out and drive open / onOpenChange instead — the way to confirm from a menu item, which closes its menu before the dialog opens.",
+                  v: "The trigger, made the AlertDialogTrigger with asChild. Leave it out and drive open / onOpenChange instead: the way to confirm from a menu item, which closes its menu before the dialog opens.",
                 },
                 { k: "...props", v: "Every AlertDialog root prop: open, defaultOpen, onOpenChange." },
               ]}
@@ -521,7 +565,7 @@ export function CloseAccount() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "Built on Radix AlertDialogPrimitive, layered on Radix Dialog — with the outside-dismiss behaviour deliberately removed.",
+        "Built on Radix AlertDialogPrimitive, layered on Radix Dialog: with the outside-dismiss behaviour deliberately removed.",
       blocks: [
         {
           body: (
@@ -529,7 +573,7 @@ export function CloseAccount() {
               items={[
                 {
                   k: "Role",
-                  v: "role=\"alertdialog\" (not \"dialog\") with aria-modal=\"true\" — the primitive sets this directly on AlertDialogPrimitive.Content, which is what tells assistive tech this dialog demands a response rather than being dismissible incidentally.",
+                  v: "role=\"alertdialog\" (not \"dialog\") with aria-modal=\"true\". The primitive sets this directly on AlertDialogPrimitive.Content, which is what tells assistive tech this dialog demands a response rather than being dismissible incidentally.",
                 },
                 {
                   k: "Accessible name / description",
@@ -537,11 +581,11 @@ export function CloseAccount() {
                 },
                 {
                   k: "Focus on open",
-                  v: "The Radix AlertDialog primitive moves focus to AlertDialogCancel specifically, not just \"the first focusable element\" — the safe action is what should be easiest to reach immediately after the dialog appears.",
+                  v: "The Radix AlertDialog primitive moves focus to AlertDialogCancel specifically, not just \"the first focusable element\". The safe action is what should be easiest to reach immediately after the dialog appears.",
                 },
                 {
                   k: "Outside dismissal is disabled",
-                  v: "The Radix AlertDialog primitive overrides both onPointerDownOutside and onInteractOutside to event.preventDefault(), read directly from @radix-ui/react-alert-dialog. Clicking the overlay or anywhere outside the panel does nothing — only AlertDialogCancel or AlertDialogAction dismiss it.",
+                  v: "The Radix AlertDialog primitive overrides both onPointerDownOutside and onInteractOutside to event.preventDefault(), read directly from @radix-ui/react-alert-dialog. Clicking the overlay or anywhere outside the panel does nothing: only AlertDialogCancel or AlertDialogAction dismiss it.",
                 },
                 {
                   k: "Focus trap and return",
@@ -577,7 +621,7 @@ export function CloseAccount() {
                 },
                 {
                   k: "Tab / Shift+Tab",
-                  v: "Cycles among the dialog's own focusable elements only — it does not reach the page behind it.",
+                  v: "Cycles among the dialog's own focusable elements only: it does not reach the page behind it.",
                 },
                 {
                   k: "Escape",
@@ -585,7 +629,7 @@ export function CloseAccount() {
                 },
                 {
                   k: "Click outside / on the overlay",
-                  v: "No effect — deliberately, unlike Dialog. See Accessibility.",
+                  v: "No effect: deliberately, unlike Dialog. See Accessibility.",
                 },
               ]}
             />
@@ -598,7 +642,7 @@ export function CloseAccount() {
       id: "responsive",
       title: "Responsive",
       description:
-        "AlertDialogContent is the one component on this page with real breakpoint behaviour — it caps its own width and grows only from the sm breakpoint, and its footer changes from a reversed column to a row at the same point.",
+        "AlertDialogContent is the one component on this page with real breakpoint behaviour: it caps its own width and grows only from the sm breakpoint, and its footer changes from a reversed column to a row at the same point.",
       blocks: [
         {
           body: (
@@ -606,11 +650,11 @@ export function CloseAccount() {
               items={[
                 {
                   k: "Below sm (< 640px)",
-                  v: "Both size=\"default\" and size=\"sm\" are capped at max-w-xs — a narrow phone viewport never sees a wider panel than that, which is why the dialog measured no overflow at 375px.",
+                  v: "Both size=\"default\" and size=\"sm\" are capped at max-w-xs: a narrow phone viewport never sees a wider panel than that, which is why the dialog measured no overflow at 375px.",
                 },
                 {
                   k: "From sm and up",
-                  v: "size=\"default\" grows to sm:max-w-sm; size=\"sm\" stays pinned to max-w-xs — the deliberate difference the Sizes section above documents, for a panel with two long consequences that both need to stay fully readable.",
+                  v: "size=\"default\" grows to sm:max-w-sm; size=\"sm\" stays pinned to max-w-xs: the deliberate difference the Sizes section above documents, for a panel with two long consequences that both need to stay fully readable.",
                 },
                 {
                   k: "Footer",
@@ -622,7 +666,7 @@ export function CloseAccount() {
                 },
                 {
                   k: "Clipped-label tooltip",
-                  v: "AlertDialogAction/Cancel measure their own scrollWidth vs clientWidth on resize, so the tooltip that surfaces a truncated label attaches or detaches as the viewport (and therefore the button's rendered width) changes — see the Sizes note above.",
+                  v: "AlertDialogAction/Cancel measure their own scrollWidth vs clientWidth on resize, so the tooltip that surfaces a truncated label attaches or detaches as the viewport (and therefore the button's rendered width) changes: see the Sizes note above.",
                 },
                 {
                   k: "Measured",

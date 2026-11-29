@@ -24,7 +24,7 @@ export const spec: ComponentDocSpec = {
       notes: (
         <>
           <p className="type-small text-muted-foreground">
-            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry.
+            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry.
           </p>
           <p className="type-small mt-2 text-muted-foreground">
             {"Only hand it an http or https address. The workspace checks with isWebUrl (components/agent/workspace/tool-output.ts) before mounting it; the frame itself does not validate, so a javascript: or data: URL would be loaded as given. The specimens on this page use about:blank with an inline srcDoc and a read-only address field so they never load a remote site."}
@@ -54,13 +54,13 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "A filled rounded-2xl card (bg-muted, p-2, no border): a toolbar row, the frame on a rounded-lg background tile filling the rest, and a Console bar at the bottom when WebPreviewConsole is present." },
+                { k: "rest", v: "A filled rounded-2xl card (bg-muted, p-2, no border). A toolbar row, the frame on a rounded-lg background tile filling the rest, and a Console bar at the bottom when WebPreviewConsole is present." },
                 { k: "hover", v: "WebPreviewNavigationButton takes Button's ghost hover plus a foreground text colour, and opens its tooltip. The Console trigger takes a muted hover fill." },
                 { k: "focus-visible", v: "Inherited: Button's outline on the toolbar buttons and the Console trigger, Input's outline on the address field. The iframe is focusable as a document." },
                 { k: "pressed", v: "Inherited from Button on the toolbar buttons and the Console trigger. N/A on the frame." },
                 { k: "loading", v: "Built in: until the frame fires load, an overlay covers it with a Spinner (\"Loading preview\") and the body is aria-busy, so nothing moves when the page arrives. Pass loading (a ReactNode) to replace that overlay with your own view; you then decide when it shows. The iframe's own loading attribute is omitted from the props." },
-                { k: "success", v: "N/A: loading a page has no completion state the component can observe. The workspace toasts nothing here." },
-                { k: "error", v: "error (ReactNode | true): an iframe cannot report a failed load, so the caller says so. An overlay shows a destructive Alert, \"The preview did not load\", your words (or \"Check the address, then reload.\") and a Reload button that remounts the frame and then calls onRetry. Page errors inside a loaded page still go to the WebPreviewConsole logs, in the destructive ink." },
+                { k: "success", v: "N/A. Loading a page has no completion state the component can observe. The workspace toasts nothing here." },
+                { k: "error", v: "error (ReactNode | true). An iframe cannot report a failed load, so the caller says so. An overlay shows a destructive Alert, \"The preview did not load\", your words (or \"Check the address, then reload.\") and a Reload button that remounts the frame and then calls onRetry. Page errors inside a loaded page still go to the WebPreviewConsole logs, in the destructive ink." },
                 { k: "disabled", v: "WebPreviewNavigationButton forwards disabled to Button and keeps its tooltip. The address field accepts disabled and readOnly through Input. There is no whole-frame disabled state." },
                 { k: "empty", v: "With no URL an overlay reads \"Enter a URL above to preview it here.\" beside a globe glyph (an optical row). With no logs the opened console reads \"No console output\"." },
               ]}
@@ -72,7 +72,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/web-preview.tsx.",
       blocks: [
         {
@@ -83,7 +83,7 @@ export const spec: ComponentDocSpec = {
                 { k: "...ComponentProps<\"div\">", v: "Everything a div takes. Base classes are flex size-full flex-col gap-2 rounded-2xl bg-muted p-2." },
                 { k: "defaultUrl?", v: "string, default \"\". The initial address. Uncontrolled: there is no url prop." },
                 { k: "onUrlChange?", v: "(url: string) => void. Called whenever the url is set, which happens when the user presses Enter in WebPreviewUrl." },
-                { k: "defaultConsoleOpen?", v: "boolean, default false. Starts with the console open — its open state lives in the root, so this is the way to show it open without a press." },
+                { k: "defaultConsoleOpen?", v: "boolean, default false. Starts with the console open: its open state lives in the root, so this is the way to show it open without a press." },
               ]}
             />
           ),

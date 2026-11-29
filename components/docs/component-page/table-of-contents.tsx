@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { TOP_NAV_ITEM_CURRENT } from "@/components/docs/chrome/nav-item";
 
 import { ExpandAllToggle } from "./doc-section";
-import { anchorsFor, tocFor, type ComponentDocSpec } from "./types";
+import type { TocEntry } from "./types";
 
 /* The wide-screen "On this page" list is the shell's (`chrome/on-this-page`),
    read from the sections' `data-toc`. Under 1200px that column goes, and this
@@ -16,7 +16,7 @@ import { anchorsFor, tocFor, type ComponentDocSpec } from "./types";
    the nav item's cues (`chrome/nav-item.ts`): tint, weight, and a bar under
    it with a gap each side; the strip leaves room for that bar below. */
 
-function useActiveAnchor(ids: string[]): string | null {
+function useActiveAnchor(ids: readonly string[]): string | null {
   const [active, setActive] = useState<string | null>(ids[0] ?? null);
   const key = ids.join(",");
 
@@ -42,13 +42,17 @@ function useActiveAnchor(ids: string[]): string | null {
   return active;
 }
 
+/** Takes the entries and anchors as plain data, worked out on the server
+ *  (`tocFor` / `anchorsFor`). Passing the spec itself would serialise every
+ *  section's rendered specimen a second time into the page payload. */
 export function AnchorStrip({
-  spec,
+  entries,
+  anchors,
 }: {
-  spec: ComponentDocSpec;
+  entries: readonly TocEntry[];
+  anchors: readonly string[];
 }) {
-  const entries = tocFor(spec);
-  const active = useActiveAnchor(anchorsFor(spec));
+  const active = useActiveAnchor(anchors);
 
   if (entries.length === 0) return null;
 

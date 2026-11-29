@@ -176,14 +176,14 @@ const catalog: DsCategory[] = [
     slug: "agent-workspace/why",
     title: "Why these components",
     blurb:
-      "One card per workspace component: what it is, where it sits, why it beats the part beside it, and what changed from its source — plus what was left out.",
+      "One card per workspace component: what it is, where it sits, why it beats the part beside it, and what changed from its source, plus what was left out.",
     contents: [],
   },
   {
     family: "agent",
     slug: "agent-workspace/live",
-    title: "AgentWorkspace — full screen",
-    blurb: "The live conversation picker and workspace, full viewport, no docs chrome — for trying every layout at real desktop width.",
+    title: "AgentWorkspace, full screen",
+    blurb: "The live conversation picker and workspace, full viewport, no docs chrome, for trying every layout at real desktop width.",
     contents: [],
   },
 ];
@@ -209,7 +209,7 @@ export const DS_GROUPS: DsGroup[] = [
     title: "Documentation",
     href: `${DS_ROOT}/docs`,
     blurb:
-      "Concise, shadcn-style entry documents: what a piece is, how to install and use it, and the platform differences that matter — no history, no debugging narrative.",
+      "Concise, shadcn-style entry documents: what a piece is, how to install and use it, and the platform differences that matter. No history, no debugging narrative.",
     categories: docs,
   },
 ];

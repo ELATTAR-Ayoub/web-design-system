@@ -43,14 +43,14 @@ describe("useLatest, through its real specimen", () => {
 
     // The directly-closed-over loop was created before "hello" was typed, so
     // it keeps reporting the empty string it started with.
-    expect(screen.getByText("—")).toBeInTheDocument();
+    expect(screen.getByText("None")).toBeInTheDocument();
     // The useLatest-backed loop reads the committed ref and sees the typed value.
     expect(screen.getByText("hello")).toBeInTheDocument();
   });
 
   it("both columns still empty before either tick fires", () => {
     render(<StaleClosureSpecimen />);
-    const dashes = screen.getAllByText("—");
+    const dashes = screen.getAllByText("None");
     expect(dashes).toHaveLength(2);
   });
 

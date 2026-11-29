@@ -5,6 +5,9 @@ import { Tooltip as TooltipPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
+// The ink tooltip surface, shared with the chart tooltip.
+const tooltipSurface = "rounded-lg bg-ink-surface text-ink-foreground shadow-lg"
+
 function TooltipProvider({
   delayDuration = 0,
   ...props
@@ -43,8 +46,15 @@ function Tooltip({
     [isControlled, onOpenChange]
   )
 
+  // Stable while open is: the trigger's outside-press listener re-subscribes
+  // on a new context value, which an inline object gave it every render.
+  const contextValue = React.useMemo(
+    () => ({ open: resolvedOpen, setOpen }),
+    [resolvedOpen, setOpen]
+  )
+
   return (
-    <TooltipOpenContext.Provider value={{ open: resolvedOpen, setOpen }}>
+    <TooltipOpenContext.Provider value={contextValue}>
       <TooltipPrimitive.Root
         data-slot="tooltip"
         open={resolvedOpen}
@@ -127,7 +137,8 @@ function TooltipContent({
         className={cn(
           // An optical row (md, 32 for one line): an icon or a key cap sits on the
           // first line with even space round it, however far the words wrap.
-          "z-50 optical-row optical-md inline-flex w-fit max-w-72 origin-(--radix-tooltip-content-transform-origin) rounded-lg bg-ink-surface type-small text-ink-foreground shadow-lg **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:anim-open data-open:anim-open data-closed:anim-close",
+          "z-50 optical-row optical-md inline-flex w-fit max-w-72 origin-(--radix-tooltip-content-transform-origin) type-small **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:anim-open data-open:anim-open data-closed:anim-close",
+          tooltipSurface,
           className
         )}
         {...props}
@@ -139,4 +150,4 @@ function TooltipContent({
   )
 }
 
-export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger }
+export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, tooltipSurface }

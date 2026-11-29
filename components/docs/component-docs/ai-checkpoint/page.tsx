@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { CheckpointExamples, CheckpointShowcase, CheckpointStateGrid } from "./checkpoint-specimen";
 import { meta } from "./meta";
@@ -14,7 +14,7 @@ export const spec: ComponentDocSpec = {
       kind: "showcase",
       id: "preview",
       title: "Preview",
-      description: "A filled row between two turns: a bookmark and a label. Press the label to restore to that point.",
+      description: "A filled row between two turns: a bookmark and a label. The label restores the chat to that point.",
       label: "Checkpoint",
       render: <CheckpointShowcase />,
       source: `import { Checkpoint, CheckpointIcon, CheckpointTrigger } from "@/components/ai-elements/checkpoint";
@@ -36,7 +36,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It composes the system&apos;s own Button, Icon and Tooltip.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It composes the system&apos;s own Button, Icon and Tooltip.
         </p>
       ),
     },
@@ -73,10 +73,10 @@ export const spec: ComponentDocSpec = {
               <p>
                 <strong>rest</strong>: a muted filled row with the muted bookmark and the ghost label; no rule. <strong>hover</strong>,{" "}
                 <strong>focus-visible</strong>, <strong>pressed</strong> and <strong>disabled</strong>: inherited from Button; with{" "}
-                <code className="type-code">tooltip</code> set, hover or focus also opens the tooltip below the label.{" "}
-                <strong>loading</strong>, <strong>success</strong> and <strong>error</strong>: N/A — the marker only calls{" "}
-                <code className="type-code">onClick</code>; the restore itself, its progress and its result belong to the caller (the
-                workspace shows a toast). <strong>empty</strong>: N/A — a checkpoint with no label is not a checkpoint; the caller omits
+                <Code>tooltip</Code> set, hover or focus also opens the tooltip below the label.{" "}
+                <strong>loading</strong>, <strong>success</strong> and <strong>error</strong>: N/A, the marker only calls{" "}
+                <Code>onClick</Code>; the restore itself, its progress and its result belong to the caller (the
+                workspace shows a toast). <strong>empty</strong>: N/A, a checkpoint with no label is not a checkpoint; the caller omits
                 it.
               </p>
             </Note>
@@ -101,7 +101,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: `Read from ${SRC}.`,
       blocks: [
         { label: "Checkpoint", body: <Meta items={[{ k: "...props", v: "div props. An optical optical-sm row (flex, items-center), rounded-lg bg-muted, muted text, overflow hidden; renders its children and nothing else." }]} /> },
@@ -110,7 +110,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "children?", v: "ReactNode — when given it is returned as is and replaces the bookmark." },
+                { k: "children?", v: "ReactNode: when given it is returned as is and replaces the bookmark." },
                 { k: "tone?", v: 'Icon tone, default "muted".' },
                 { k: "size?", v: 'Icon size word, default "md".' },
                 { k: "...props", v: "Icon props except icon (className, strokeWidth and other SVG props forward)." },
@@ -123,7 +123,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "tooltip?", v: 'string — wraps the Button in a Tooltip (align "start", side "bottom") when set.' },
+                { k: "tooltip?", v: 'string, wraps the Button in a Tooltip (align "start", side "bottom") when set.' },
                 { k: "variant?", v: 'Button variant, default "ghost".' },
                 { k: "size?", v: 'Button size, default "sm".' },
                 { k: "...props", v: 'Button props; type is always "button".' },
@@ -161,8 +161,8 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action">
               The AgentWorkspace marks turn boundaries with Checkpoint in{" "}
-              <code className="type-code">components/agent/workspace/workspace-thread.tsx</code> (TurnCheckpoints): a bookmark, the
-              checkpoint label, and one click to go back, each trigger named &quot;Restore to &lt;label&gt;&quot;. Vendored changes: the trailing Separator rule is gone — the checkpoint is a filled row, space and fill rather than a line; and{" "}
+              <Code>components/agent/workspace/workspace-thread.tsx</Code> (TurnCheckpoints): a bookmark, the
+              checkpoint label, and one click to go back, each trigger named &quot;Restore to &lt;label&gt;&quot;. Vendored changes: the trailing Separator rule is gone, the checkpoint is a filled row, space and fill rather than a line; and{" "}
               CheckpointIcon takes Icon&apos;s props instead of raw LucideProps, so tone and size come from the ladder (a size word, not
               a pixel number) while strokeWidth and the rest of the SVG props still forward.
             </Note>

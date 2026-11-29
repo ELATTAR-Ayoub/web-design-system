@@ -95,7 +95,7 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, disabled
       <div className="type-small flex items-center gap-2">
         <span className="text-muted-foreground">Effort</span>
         <span className="text-foreground">{value}</span>
-        <span className="text-muted-foreground ml-auto inline-flex" title={HELP_TEXT}>
+        <span className="text-muted-foreground ms-auto inline-flex" title={HELP_TEXT}>
           <Icon icon={CircleHelpIcon} size="sm" tone="inherit" label={HELP_TEXT} />
         </span>
       </div>
@@ -112,7 +112,7 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, disabled
         aria-valuemax={last}
         aria-valuenow={index}
         aria-valuetext={value}
-        className="relative mt-2.5 h-5.5 cursor-pointer touch-none aria-disabled:cursor-not-allowed rounded-full select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="group/effort focus-ring relative mt-2.5 h-5.5 cursor-pointer touch-none select-none rounded-full aria-disabled:cursor-not-allowed"
         onPointerDown={handlePointerDown}
         onPointerMove={(event) => {
           if (event.buttons & 1) followPointer(event);
@@ -121,12 +121,16 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, disabled
       >
         {/* The reading system's meter: a muted track, the filled part and the
             thumb in the accent, the thumb lifted off the fill by a ring of
-            the page. */}
-        <span aria-hidden className="absolute inset-x-0 top-1/2 -mt-1.25 h-2.5 rounded-full bg-muted" />
+            the page. Every part is centred on the track by inset-y-0 + my-auto,
+            so no part needs a hand margin. Hover and press deepen the track. */}
+        <span
+          aria-hidden
+          className="absolute inset-x-0 inset-y-0 my-auto h-2.5 rounded-full bg-muted transition-colors duration-fast ease-enter group-hover/effort:bg-accent group-active/effort:bg-accent group-aria-disabled/effort:bg-muted"
+        />
         <span
           data-slot="effort-fill"
           className={cn(
-            "effort-glide absolute top-1/2 left-0 -mt-1.25 h-2.5 rounded-full",
+            "effort-glide absolute inset-y-0 left-0 my-auto h-2.5 rounded-full",
             maxed ? "bg-agent" : "bg-action-ink",
           )}
           style={{ width: fillWidth(index, efforts.length) }}
@@ -135,14 +139,14 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, disabled
           <i
             key={label}
             data-slot="effort-notch"
-            className="bg-subtle-foreground absolute top-1/2 -mt-0.5 -ml-0.5 size-1 rounded-full"
+            className="bg-subtle-foreground absolute inset-y-0 my-auto -ml-0.5 size-1 rounded-full"
             style={{ left: notchLeft(i, efforts.length) }}
           />
         ))}
         <span
           data-slot="effort-thumb"
           className={cn(
-            "effort-glide absolute top-1/2 -mt-2.25 -ml-2.25 size-4.5 rounded-full ring-4 ring-background",
+            "effort-glide absolute inset-y-0 my-auto -ml-2.25 size-4.5 rounded-full ring-4 ring-background",
             maxed ? "bg-agent" : "bg-action-ink",
           )}
           style={{ left: notchLeft(index, efforts.length) }}

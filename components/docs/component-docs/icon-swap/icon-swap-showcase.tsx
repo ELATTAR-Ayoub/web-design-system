@@ -13,7 +13,7 @@ export function SortToggleDemo() {
     <div className="flex flex-col items-center gap-3">
       <Button
         variant="outline"
-        aria-label={dir === "desc" ? "Sorted highest first — sort lowest first" : "Sorted lowest first — sort highest first"}
+        aria-label={dir === "desc" ? "Sorted highest first, sort lowest first" : "Sorted lowest first, sort highest first"}
         onClick={() => setDir((d) => (d === "desc" ? "asc" : "desc"))}
       >
         <IconSwap

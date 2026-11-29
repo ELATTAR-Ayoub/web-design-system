@@ -18,6 +18,9 @@ import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/k
 
 import { meta } from "./meta";
 
+/** The focus ring drawn at rest, so the cell shows what keyboard focus looks like. */
+const FOCUS_SHOWN = "outline-2 outline-offset-2 outline-ring";
+
 export const spec: ComponentDocSpec = {
   name: "input",
   sections: [
@@ -26,7 +29,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A labelled field with helper text, beside the same control composed inside InputGroup for a leading icon — the two shapes Input actually ships in. Type into either; both are the real element, not a picture of one.",
+        "A labelled field with helper text, beside the same control composed inside InputGroup for a leading icon: the two shapes Input actually ships in. Type into either; both are the real element, not a picture of one.",
       render: (
         <FieldGroup className="max-w-sm">
           <Field>
@@ -75,7 +78,7 @@ export const spec: ComponentDocSpec = {
       kind: "snippet",
       id: "usage",
       title: "Usage",
-      description: "The minimal import and call — a labelled field.",
+      description: "The minimal import and call: a labelled field.",
       language: "tsx",
       code: `import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -95,7 +98,7 @@ export function UsernameField() {
       id: "password-toggle",
       title: "Password visibility toggle",
       description:
-        "The Examples panel below shows a bare password Input — a real show/hide control needs client state to flip type between \"password\" and \"text\", which a spec module (this documentation page) cannot hold. This is the controlled pattern a product screen should use instead.",
+        "The Examples panel below shows a bare password Input: a real show/hide control needs client state to flip type between \"password\" and \"text\", which a spec module (this documentation page) cannot hold. This is the controlled pattern a product screen should use instead.",
       language: "tsx",
       code: `"use client";
 
@@ -135,7 +138,7 @@ export function PasswordField() {
       id: "examples",
       title: "Examples",
       description:
-        "Input composed with a Field (for the label/description wiring) and with InputGroup (for a leading icon or addon) — both are separate registry items, shown here because Input is rarely used bare. type is not cosmetic: it drives the mobile keyboard, autofill and native validation, so every text-entry shape the product needs is one Input with a different type, not a separate component. A password field's show/hide toggle needs state to work — it is a real control with its own aria-pressed, so it is shown as a controlled snippet in Usage rather than faked here with an inert icon.",
+        "Input composed with a Field (for the label/description wiring) and with InputGroup (for a leading icon or addon): both are separate registry items, shown here because Input is rarely used bare. type is not cosmetic: it drives the mobile keyboard, autofill and native validation, so every text-entry shape the product needs is one Input with a different type, not a separate component. A password field's show/hide toggle needs state to work: it is a real control with its own aria-pressed, so it is shown as a controlled snippet in Usage rather than faked here with an inert icon.",
       label: "Every type, one component",
       render: (
         <FieldGroup className="max-w-sm">
@@ -172,7 +175,7 @@ export function PasswordField() {
               />
             </InputGroup>
             <FieldDescription>
-              A visibility toggle needs state — see the controlled pattern in Usage.
+              A visibility toggle needs state: see the controlled pattern in Usage.
             </FieldDescription>
           </Field>
           <Field>
@@ -277,7 +280,7 @@ export function PasswordField() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "Input",
@@ -286,7 +289,7 @@ export function PasswordField() {
               items={[
                 {
                   k: "type",
-                  v: "Native input type attribute (text, email, password, search, number, tel, …). No default is imposed — omitting it renders a plain text field, matching the native element.",
+                  v: "Native input type attribute (text, email, password, search, number, tel, …). No default is imposed: omitting it renders a plain text field, matching the native element.",
                 },
                 {
                   k: "className",
@@ -298,7 +301,7 @@ export function PasswordField() {
                 },
                 {
                   k: "aria-invalid",
-                  v: "Native ARIA boolean. Draws a 1.5px destructive ring around the filled box (there is no border) — the single flag the error appearance is keyed on.",
+                  v: "Native ARIA boolean. Draws a 1.5px destructive ring around the filled box (there is no border): the single flag the error appearance is keyed on.",
                 },
                 {
                   k: "data-valid",
@@ -306,7 +309,7 @@ export function PasswordField() {
                 },
                 {
                   k: "...props",
-                  v: "Every other native <input> attribute (value, onChange, placeholder, readOnly, min/max, autoComplete, aria-*, etc.), forwarded directly — Input adds no props of its own. A field that waits on a lookup is shown loading through InputGroup: aria-busy on the group and a Spinner in an InputGroupAddon (see States).",
+                  v: "Every other native <input> attribute (value, onChange, placeholder, readOnly, min/max, autoComplete, aria-*, etc.), forwarded directly, Input adds no props of its own. A field that waits on a lookup is shown loading through InputGroup: aria-busy on the group and a Spinner in an InputGroupAddon (see States).",
                 },
               ]}
             />
@@ -319,7 +322,7 @@ export function PasswordField() {
       id: "states",
       title: "States",
       description:
-        "The distinct states Input actually renders. Hover the live field to see the accent fill and tab into it for the focus outline; error, success, loading and disabled are visible without interaction.",
+        "The distinct states Input renders: the accent fill on hover, the focus outline on keyboard focus, then filled, error, success, loading and disabled.",
       blocks: [
         {
           body: (
@@ -327,8 +330,11 @@ export function PasswordField() {
               <StateCell label="rest">
                 <Input placeholder="Search packs" aria-label="Rest" />
               </StateCell>
-              <StateCell label="focus-visible" note="Click or tab into it">
-                <Input placeholder="Search packs" aria-label="Focus" />
+              <StateCell label="hover" note="The muted fill steps up to the accent">
+                <Input placeholder="Search packs" aria-label="Hover" className="bg-accent" />
+              </StateCell>
+              <StateCell label="focus-visible" note="Keyboard focus: the 2px ring, 2px off the field">
+                <Input placeholder="Search packs" aria-label="Focus" className={FOCUS_SHOWN} />
               </StateCell>
               <StateCell label="filled">
                 <Input defaultValue="Eclipse Vault" aria-label="Filled" />
@@ -358,7 +364,7 @@ export function PasswordField() {
             <Note tone="action" title="States the input does not own">
               <p>
                 <strong>pressed</strong> is N/A: a text field has no momentary press,
-                then release gesture the way a Button does — clicking it produces
+                then release gesture the way a Button does, clicking it produces
                 focus, which is already its own row.
               </p>
               <p className="mt-2">
@@ -408,7 +414,7 @@ export function PasswordField() {
                 { k: "Role", v: "textbox (native, from the input element and its type)." },
                 {
                   k: "Accessible name",
-                  v: "Comes from an associated <label htmlFor> (via FieldLabel) or an explicit aria-label / aria-labelledby. Input renders no label itself — an Input used bare, as in the Preview above, must carry aria-label or it announces as unnamed.",
+                  v: "Comes from an associated <label htmlFor> (via FieldLabel) or an explicit aria-label / aria-labelledby. Input renders no label itself: an Input used bare, as in the Preview above, must carry aria-label or it announces as unnamed.",
                 },
                 {
                   k: "Error announcement",
@@ -416,7 +422,7 @@ export function PasswordField() {
                 },
                 {
                   k: "Placeholder",
-                  v: "Never a substitute for a label — it is not exposed as the accessible name by most screen readers once a value is entered, and it disappears from view entirely while typing.",
+                  v: "Never a substitute for a label: it is not exposed as the accessible name by most screen readers once a value is entered, and it disappears from view entirely while typing.",
                 },
                 {
                   k: "Target size",
@@ -458,7 +464,7 @@ export function PasswordField() {
       id: "responsive",
       title: "Responsive",
       description:
-        "w-full min-w-0, 40 tall from optical-lg and no max-height: Input is fluid by construction, so it never overflows or needs a breakpoint of its own — the width it takes comes entirely from whatever Field, FieldGroup or InputGroup wraps it.",
+        "w-full min-w-0, 40 tall from optical-lg and no max-height: Input is fluid by construction, so it never overflows or needs a breakpoint of its own, the width it takes comes entirely from whatever Field, FieldGroup or InputGroup wraps it.",
       blocks: [
         {
           body: (
@@ -466,7 +472,7 @@ export function PasswordField() {
               items={[
                 {
                   k: "375–1920px",
-                  v: "No layout change — type-small and the optical padding (derived from one block padding, in em) stay constant at every width; only the available width (set by the parent) changes, and min-w-0 lets it shrink inside a flex row (InputGroup) without blowing out the container.",
+                  v: "No layout change: type-small and the optical padding (derived from one block padding, in em) stay constant at every width; only the available width (set by the parent) changes, and min-w-0 lets it shrink inside a flex row (InputGroup) without blowing out the container.",
                 },
                 {
                   k: "200% zoom",
@@ -474,11 +480,11 @@ export function PasswordField() {
                 },
                 {
                   k: "Touch target",
-                  v: "The 40 optical height is 4px under the 44px --size-target-min — see the Target size row in Accessibility above for why that is treated as the RULES §7 inline-text exception rather than a violation.",
+                  v: "The 40 optical height is 4px under the 44px --size-target-min: see the Target size row in Accessibility above for why that is treated as the RULES §7 inline-text exception rather than a violation.",
                 },
                 {
                   k: "RTL",
-                  v: "Caret, text alignment and selection follow dir automatically — Input sets no text-align or padding side explicitly, so nothing needs to be mirrored by hand.",
+                  v: "Caret, text alignment and selection follow dir automatically, Input sets no text-align or padding side explicitly, so nothing needs to be mirrored by hand.",
                 },
               ]}
             />

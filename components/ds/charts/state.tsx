@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ChartLineIcon, TriangleAlertIcon } from "lucide-react";
 
 import { Panel } from "@/components/ds/kit";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -57,25 +57,18 @@ export function ChartStates({
             <Icon icon={TriangleAlertIcon} tone="inherit" />
             <AlertTitle>This series did not load</AlertTitle>
             <AlertDescription>
-              {/* The retry is its own block. Read as a direct child of
-                  AlertDescription it flows INLINE after the full stop — caught
-                  by opening the screenshot, not by any assertion: the words
-                  read "...no partial reading is shown. [Try again]" on one
-                  line, which makes the button look like part of the sentence. */}
               <p>
                 The request for this range failed. Nothing was drawn, and no
                 partial reading is shown.
               </p>
-              <div className="mt-3">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setState("ready")}
-                >
-                  Try again
-                </Button>
-              </div>
             </AlertDescription>
+            {/* The retry is the alert's action slot, on the first line, never
+                inline after the sentence where it reads as part of it. */}
+            <AlertAction>
+              <Button size="sm" variant="outline" onClick={() => setState("ready")}>
+                Try again
+              </Button>
+            </AlertAction>
           </Alert>
         </div>
       ) : state === "empty" ? (

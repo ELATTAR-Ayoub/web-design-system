@@ -15,8 +15,8 @@ function SafeAreaSpecimen() {
       <div className="p-safe rounded-lg bg-background">
         <p className="type-small text-muted-foreground p-4">
           The box around this text carries <Code>p-safe</Code> and nothing else.
-          On a display with no notch, gesture bar or rounded corner — every
-          desktop browser — all four insets report <Code>0px</Code>, so the only
+          On a display with no notch, gesture bar or rounded corner (every
+          desktop browser) all four insets report <Code>0px</Code>, so the only
           padding you see is this paragraph&rsquo;s own. Open the same page in an
           installed PWA on a notched phone, or in a simulator with a home
           indicator, and the box grows by the device&rsquo;s real inset.
@@ -29,9 +29,9 @@ function SafeAreaSpecimen() {
 export const spec: ComponentDocSpec = {
   name: "safe-area",
   omitted: {
-    api: "The seven utilities are CSS classes, not a component — none takes a prop. Every one of them, and exactly what env() value it reads, is listed in \"The seven utilities\" below.",
-    states: "A safe-area utility computes one static padding value from the device's reported inset — there is no interaction and nothing asynchronous about it. It is either 0px (no inset to honour) or the device's real number, decided once by the browser before paint, not something that changes as the user acts on the page.",
-    keyboard: "Padding has no key handler and nothing to focus. The one place \"keyboard\" and safe-area genuinely meet is the on-screen keyboard's own inset on some platforms, and that is a value the browser folds into the same env() number — not a behaviour this utility adds.",
+    api: "The seven utilities are CSS classes, not a component: none takes a prop. Every one of them, and exactly what env() value it reads, is listed in \"The seven utilities\" below.",
+    states: "A safe-area utility computes one static padding value from the device's reported inset: there is no interaction and nothing asynchronous about it. It is either 0px (no inset to honour) or the device's real number, decided once by the browser before paint, not something that changes as the user acts on the page.",
+    keyboard: "Padding has no key handler and nothing to focus. The one place \"keyboard\" and safe-area genuinely meet is the on-screen keyboard's own inset on some platforms, and that is a value the browser folds into the same env() number: not a behaviour this utility adds.",
   },
   sections: [
     {
@@ -70,7 +70,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Reach for these on whatever actually touches the display's edge — the fallback after the comma is load-bearing (see \"When to reach for it\" below).",
+        "Reach for these on whatever actually touches the display's edge: the fallback after the comma is load-bearing (see \"When to reach for it\" below).",
       language: "tsx",
       code: `function BottomActionBar({ children }: { children: React.ReactNode }) {
   return (
@@ -101,17 +101,17 @@ export const spec: ComponentDocSpec = {
                 <Code>@elattar/source-foundation</Code> rather than as its own
                 installable.
               </p>
-              <ul className="type-body text-muted-foreground list-disc space-y-1 pl-5">
+              <ul className="type-body text-muted-foreground list-disc space-y-1 ps-5">
                 <li>
                   <Code>pt-safe</Code>, <Code>pr-safe</Code>, <Code>pb-safe</Code>,{" "}
-                  <Code>pl-safe</Code> — one edge each.
+                  <Code>pl-safe</Code>: one edge each.
                 </li>
                 <li>
-                  <Code>px-safe</Code> and <Code>py-safe</Code> — one axis, because
+                  <Code>px-safe</Code> and <Code>py-safe</Code>: one axis, because
                   a bottom bar wants one class and not two.
                 </li>
                 <li>
-                  <Code>p-safe</Code> — all four, because a full-screen overlay
+                  <Code>p-safe</Code>: all four, because a full-screen overlay
                   wants one class and not four.
                 </li>
               </ul>
@@ -135,7 +135,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <Note tone="action" title="Screen edges only">
-              Use these on something that sits against the edge of the display — a
+              Use these on something that sits against the edge of the display: a
               fixed bottom bar, a full-height drawer, a floating action. Padding a
               component that already lives inside a padded page adds the notch
               twice, and the second copy is invisible on the machine you are
@@ -149,7 +149,7 @@ export const spec: ComponentDocSpec = {
               The <Code>, 0px</Code> fallback in each declaration is load-bearing.
               A bare <Code>env(safe-area-inset-bottom)</Code> resolves to nothing
               on a display that reports no inset, and a declaration whose value
-              resolves to nothing is dropped entirely — taking any shorthand it
+              resolves to nothing is dropped entirely: taking any shorthand it
               shared with it. With the fallback the same class is simply{" "}
               <Code>0px</Code> everywhere it does not apply.
             </p>
@@ -165,13 +165,12 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-body text-muted-foreground">
-              Padding carries no role and no announcement of its own — the utilities do
+              Padding carries no role and no announcement of its own: the utilities do
               not touch the accessibility tree. What they protect is physical reach:
               content padded by <Code>pb-safe</Code> or <Code>p-safe</Code> is pulled
               clear of the home-indicator gesture strip and the rounded display corner,
-              so a button that would otherwise sit under the gesture area — reachable to
-              a screen reader by focus, but not reliably tappable or swipeable past —
-              stays inside the region a finger can actually land on. Omitting the
+              so a button that would otherwise sit under the gesture area (reachable to
+              a screen reader by focus, but not reliably tappable or swipeable past) stays inside the region a finger can actually land on. Omitting the
               utility on a full-bleed action bar is the accessibility failure this page
               exists to prevent, not a cosmetic one.
             </p>
@@ -184,7 +183,7 @@ export const spec: ComponentDocSpec = {
       id: "responsive",
       title: "Responsive",
       description:
-        "This IS the responsive capability — not a component that happens to reflow, but the mechanism for adapting to a device's own physical shape.",
+        "This IS the responsive capability: not a component that happens to reflow, but the mechanism for adapting to a device's own physical shape.",
       blocks: [
         {
           body: (
@@ -192,19 +191,19 @@ export const spec: ComponentDocSpec = {
               items={[
                 {
                   k: "What varies",
-                  v: "The four env(safe-area-inset-*) numbers are per-device and per-orientation, not per-breakpoint — a notch or gesture bar reports a different inset in portrait than in landscape on the same phone, and 0px on every desktop browser regardless of window width. None of the seven utilities key off min-width at all; they key off the hardware.",
+                  v: "The four env(safe-area-inset-*) numbers are per-device and per-orientation, not per-breakpoint: a notch or gesture bar reports a different inset in portrait than in landscape on the same phone, and 0px on every desktop browser regardless of window width. None of the seven utilities key off min-width at all; they key off the hardware.",
                 },
                 {
                   k: "200% text zoom",
-                  v: "Zoom changes font and layout size, not the device's physical bezel, so the safe-area numbers do not move with it — a pb-safe bar keeps the same physical clearance whether the text inside it is doubled or not, though the content it wraps still has to reflow to fit the now-larger text in the remaining width.",
+                  v: "Zoom changes font and layout size, not the device's physical bezel, so the safe-area numbers do not move with it: a pb-safe bar keeps the same physical clearance whether the text inside it is doubled or not, though the content it wraps still has to reflow to fit the now-larger text in the remaining width.",
                 },
                 {
                   k: "RTL",
-                  v: "pl-safe and pr-safe are physical (left/right), not logical (start/end) — env(safe-area-inset-left) is itself a physical value tied to the device's screen edges, not to writing direction, so there is no logical variant to be missing. A component that wants inline-start/end safe-area padding still has to pick pl-safe or pr-safe correctly for the direction it is rendering in.",
+                  v: "pl-safe and pr-safe are physical (left/right), not logical (start/end): env(safe-area-inset-left) is itself a physical value tied to the device's screen edges, not to writing direction, so there is no logical variant to be missing. A component that wants inline-start/end safe-area padding still has to pick pl-safe or pr-safe correctly for the direction it is rendering in.",
                 },
                 {
                   k: "Desktop measurement",
-                  v: "Every width this system tests (375, 768, 1440, 1920) is a desktop browser, where all four insets report 0px and the fallback is what renders — confirmed no overflow at any of them, at 200% zoom, or under RTL. That 0px is the correct, unremarkable answer on hardware with no notch, not a sign the utilities are inert; the SafeAreaSpecimen panel above says so explicitly rather than showing an empty box.",
+                  v: "Every width this system tests (375, 768, 1440, 1920) is a desktop browser, where all four insets report 0px and the fallback is what renders: confirmed no overflow at any of them, at 200% zoom, or under RTL. That 0px is the correct, unremarkable answer on hardware with no notch, not a sign the utilities are inert; the SafeAreaSpecimen panel above says so explicitly rather than showing an empty box.",
                 },
               ]}
             />

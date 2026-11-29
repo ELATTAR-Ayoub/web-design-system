@@ -8,15 +8,12 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Icon } from "@/components/ui/icon";
-import { IconSwap } from "@/components/ui/icon-swap";
+import { CopyStatusIcon, INK_COPY_TONES } from "@/components/ui/icon-swap";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 import {
   AlertTriangleIcon,
-  CheckIcon,
   ChevronDownIcon,
-  CopyIcon,
-  XIcon,
 } from "lucide-react";
 import type { ComponentProps } from "react";
 import {
@@ -218,7 +215,7 @@ export const StackTraceHeader = memo(
             className={cn(
               // The shared disclosure row on the ink surface: one optical size,
               // the warning glyph leading and the chevron trailing.
-              "disclosure-row optical optical-md cursor-pointer rounded-xl outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+              "disclosure-row optical optical-md cursor-pointer rounded-xl hover:bg-ink-surface focus-visible:inset-ring-2 focus-visible:inset-ring-ring",
               className
             )}
             onKeyDown={(event) => {
@@ -354,15 +351,7 @@ export const StackTraceCopyButton = memo(
       >
         {children ?? (
           // The swap is itself the button's optical icon, so the button stays square.
-          <IconSwap
-            active={status}
-            className="glyph-sm"
-            icons={{
-              idle: <Icon icon={CopyIcon} size="sm" />,
-              copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
-              failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
-            }}
-          />
+          <CopyStatusIcon status={status} tones={INK_COPY_TONES} />
         )}
       </Button>
     );
@@ -372,25 +361,18 @@ export const StackTraceCopyButton = memo(
 export type StackTraceExpandButtonProps = ComponentProps<"div">;
 
 export const StackTraceExpandButton = memo(
-  ({ className, ...props }: StackTraceExpandButtonProps) => {
-    const { isOpen } = useStackTrace();
-
+  ({ className, ...props }: StackTraceExpandButtonProps) => (
     // The trailing chevron of the disclosure row: `data-optical-icon` gives it
-    // the header's icon box and inset, so no size of its own.
-    return (
-      <div
-        className={cn("flex items-center justify-center text-ink-muted", className)}
-        data-optical-icon
-        {...props}
-      >
-        <Icon
-          className={cn("transition-transform duration-normal ease-enter", isOpen && "rotate-180")}
-          icon={ChevronDownIcon}
-          size="md"
-        />
-      </div>
-    );
-  }
+    // the header's icon box and inset, so no size of its own. The header
+    // carries `data-state`, so `disclosure-row` turns it (no JS state here).
+    <div
+      className={cn("flex items-center justify-center text-ink-muted", className)}
+      data-optical-icon
+      {...props}
+    >
+      <Icon data-disclosure-chevron="" icon={ChevronDownIcon} size="md" />
+    </div>
+  )
 );
 
 export type StackTraceContentProps = ComponentProps<

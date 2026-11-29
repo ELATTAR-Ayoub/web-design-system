@@ -1,5 +1,3 @@
-"use client";
-
 import { SchemaDisplay } from "@/components/ai-elements/schema-display";
 import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
 

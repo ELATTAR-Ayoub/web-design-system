@@ -46,12 +46,16 @@ function MessageAvatar({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// The content column resolves the bubble's inset once (optical lg on the
+// message's 14/20 text): `--py` and `--px` are registered lengths, so they
+// reach the 12px header and footer as pixels and line their text up with the
+// bubble's, whatever the size of their own text.
 function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-content"
       className={cn(
-        "flex w-full min-w-0 flex-col gap-2.5 wrap-break-word group-data-[align=end]/message:*:data-slot:self-end",
+        "flex w-full min-w-0 flex-col gap-2.5 wrap-break-word [--py:var(--py-lg)] [--px:calc(var(--py)+(var(--lh)-var(--cap))/2)] group-data-[align=end]/message:*:data-slot:self-end",
         className
       )}
       {...props}
@@ -59,12 +63,11 @@ function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-// Header and footer text starts level with the bubble's text (the bubble's
-// optical lg inset at 14/20, about 15px; px-4 is the nearest step, since the
-// em-based `--px` cannot be read at this 12px size), and flush on a ghost
-// bubble, which has no fill to inset from.
+// Header and footer text starts level with the bubble's text (the content
+// column's `--px`, above), and flush on a ghost bubble, which has no fill to
+// inset from.
 const MESSAGE_META =
-  "flex max-w-full min-w-0 items-center gap-2 px-4 type-xsmall text-muted-foreground group-has-data-[variant=ghost]/message:px-0"
+  "flex max-w-full min-w-0 items-center gap-2 px-(--px) type-xsmall text-muted-foreground group-has-data-[variant=ghost]/message:px-0"
 
 function MessageHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (

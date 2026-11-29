@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
   name: "toggle",
   omitted: {
     responsive:
-      "Every size in toggleVariants (sm/default/lg) is one optical step (optical-sm/md/lg: 28/32/40 at 14/20, icon-only comes out square) with no breakpoint variant baked into toggle.tsx — the same control renders identically at 375px and 1920px. Sizing is a prop choice made in code, not a runtime response to viewport width.",
+      "Every size in toggleVariants (sm/default/lg) is one optical step (optical-sm/md/lg: 28/32/40 at 14/20, icon-only comes out square) with no breakpoint variant baked into toggle.tsx, the same control renders identically at 375px and 1920px. Sizing is a prop choice made in code, not a runtime response to viewport width.",
   },
   sections: [
     {
@@ -21,7 +21,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A two-state button that stays visibly pressed once activated — for state that persists, not an action that fires once. Off and on, side by side; click either to feel the pressed edge for yourself.",
+        "A two-state button that stays visibly pressed once activated: for state that persists, not an action that fires once. Off and on, side by side; click either to feel the pressed edge for yourself.",
       render: (
         <Row>
           <div className="text-center">
@@ -97,7 +97,7 @@ export function FavouriteToggle() {
       id: "sizes",
       title: "Sizes",
       description:
-        "sm (28px) and default (32px) belong in a toolbar beside other small controls. lg (40px) is the floor RULES §7 sets for an icon-only control standing on its own — use it whenever the toggle is not surrounded by other dense controls.",
+        "sm (28px) and default (32px) belong in a toolbar beside other small controls. lg (40px) is the floor RULES §7 sets for an icon-only control standing on its own: use it whenever the toggle is not surrounded by other dense controls.",
       label: "Sizes",
       render: (
         <Row align="end">
@@ -128,7 +128,7 @@ export function FavouriteToggle() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Toggle and the toggleVariants config it is built on.",
       blocks: [
         {
@@ -182,7 +182,7 @@ export function FavouriteToggle() {
       id: "states",
       title: "States",
       description:
-        "Hover, focus and press are live below — interact with them directly. On/off is the state this control exists for.",
+        "Hover, focus and press are live on every toggle below: hover takes the accent fill, focus draws the ring. On and off is the state this control exists for.",
       blocks: [
         {
           body: (
@@ -197,7 +197,12 @@ export function FavouriteToggle() {
                   <Icon icon={Heart} size="sm" tone="inherit" />
                 </Toggle>
               </StateCell>
-              <StateCell label="focus-visible" note="Tab to it">
+              <StateCell label="hover" note="Accent fill, foreground ink">
+                <Toggle aria-label="Favourite, hover">
+                  <Icon icon={Heart} size="sm" tone="inherit" />
+                </Toggle>
+              </StateCell>
+              <StateCell label="focus-visible" note="Ring on keyboard focus">
                 <Toggle aria-label="Favourite">
                   <Icon icon={Heart} size="sm" tone="inherit" />
                 </Toggle>
@@ -231,7 +236,7 @@ export function FavouriteToggle() {
             <Note tone="action" title="Reading the N/A rows">
               <p>
                 <strong>loading</strong> and <strong>success</strong> are N/A: Toggle has
-                no asynchronous behaviour of its own — pressed state flips synchronously,
+                no asynchronous behaviour of its own: pressed state flips synchronously,
                 with no request in flight to show progress or completion for.
               </p>
               <p className="mt-2">
@@ -264,7 +269,7 @@ export function FavouriteToggle() {
                 { k: "Role", v: "button (native), with aria-pressed reflecting the on/off state." },
                 {
                   k: "Accessible name",
-                  v: "The rendered text content, or an explicit aria-label for an icon-only toggle — exactly as with Button.",
+                  v: "The rendered text content, or an explicit aria-label for an icon-only toggle: exactly as with Button.",
                 },
                 {
                   k: "aria-invalid",

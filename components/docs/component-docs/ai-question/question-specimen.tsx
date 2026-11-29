@@ -86,12 +86,12 @@ export function QuestionStateGrid() {
           <OwnerQuestion defaultValue={ANSWERED} />
         </div>
       </StateCell>
-      <StateCell label="submitting" note="Press Hand off · an async onSubmit shows on Submit, aria-busy">
+      <StateCell label="submitting" note="Hand off runs an async onSubmit: the spinner shows on Submit, aria-busy">
         <div className="w-full">
           <OwnerQuestion defaultValue={ANSWERED} onSubmit={slowSubmit} />
         </div>
       </StateCell>
-      <StateCell label="error" note="Press Hand off · a rejected onSubmit keeps the answer and says so">
+      <StateCell label="error" note="Hand off rejects: the answer is kept and an Alert says so">
         <div className="w-full">
           <OwnerQuestion defaultValue={ANSWERED} onSubmit={failingSubmit} />
         </div>
@@ -101,7 +101,7 @@ export function QuestionStateGrid() {
           <OwnerQuestion defaultValue={ANSWERED} disabled />
         </div>
       </StateCell>
-      <StateCell label="multiple" note='selectionMode="multiple" — checkboxes'>
+      <StateCell label="multiple" note='selectionMode="multiple": checkboxes'>
         <div className="w-full">
           <OwnerQuestion defaultValue={{ selectedValues: ["Dana", "Priya"], text: "" }} selectionMode="multiple" />
         </div>

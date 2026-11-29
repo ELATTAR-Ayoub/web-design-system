@@ -1,3 +1,5 @@
+import { CheckCircle2 } from "lucide-react";
+
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
@@ -7,10 +9,31 @@ import {
   InputOTPSeparator,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
-import { Meta, Note, Panel } from "@/components/ds/kit";
+import { Icon } from "@/components/ui/icon";
+import { Spinner } from "@/components/ui/spinner";
+import { Meta, Note, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { VerifyCodeSpecimen } from "./input-otp-verify-specimen";
 import { meta } from "./meta";
+
+/** Six slots, three and three: the shape every state cell draws. */
+function Slots(props: Omit<React.ComponentProps<typeof InputOTP>, "maxLength" | "render" | "children">) {
+  return (
+    <InputOTP maxLength={6} {...props}>
+      <InputOTPGroup>
+        <InputOTPSlot index={0} />
+        <InputOTPSlot index={1} />
+        <InputOTPSlot index={2} />
+      </InputOTPGroup>
+      <InputOTPSeparator />
+      <InputOTPGroup>
+        <InputOTPSlot index={3} />
+        <InputOTPSlot index={4} />
+        <InputOTPSlot index={5} />
+      </InputOTPGroup>
+    </InputOTP>
+  );
+}
 
 export const spec: ComponentDocSpec = {
   name: "input-otp",
@@ -111,7 +134,7 @@ export function VerificationCodeField() {
       id: "examples",
       title: "Examples",
       description:
-        "Empty and partially filled, both uncontrolled here via defaultValue so the specimen needs no client state — a real flow passes value and onChange as shown in Usage.",
+        "Empty and partially filled, both uncontrolled here via defaultValue so the specimen needs no client state: a real flow passes value and onChange as shown in Usage.",
       label: "Empty and partially filled",
       render: (
         <div className="space-y-8">
@@ -166,18 +189,18 @@ export function VerificationCodeField() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "InputOTP",
           body: (
             <Meta
               items={[
-                { k: "maxLength", v: "number, required. Sets the digit count — the OTPInput primitive it wraps." },
+                { k: "maxLength", v: "number, required. Sets the digit count: the OTPInput primitive it wraps." },
                 { k: "value", v: "string. Controlled value; pair with onChange for a real flow." },
                 { k: "defaultValue", v: "string. Uncontrolled initial value." },
                 { k: "onChange", v: "(value: string) => void, from the underlying OTPInput." },
-                { k: "onComplete", v: "(value: string) => void — fires once maxLength digits are entered." },
+                { k: "onComplete", v: "(value: string) => void, fires once maxLength digits are entered." },
                 { k: "containerClassName", v: "Merged onto the outer flex container (data-slot=\"input-otp\")." },
                 { k: "className", v: "Merged onto the input-otp package's hidden native input." },
                 { k: "...props", v: "Every other OTPInput prop from the input-otp package, forwarded directly." },
@@ -190,7 +213,7 @@ export function VerificationCodeField() {
           body: (
             <Meta
               items={[
-                { k: "className", v: "Merged onto the group root — a flex row with gap-1.5 between the separate slot boxes; it draws no border or fill of its own." },
+                { k: "className", v: "Merged onto the group root: a flex row with gap-1.5 between the separate slot boxes; it draws no border or fill of its own." },
                 { k: "...props", v: "Every other <div> attribute, forwarded directly." },
               ]}
             />
@@ -202,7 +225,7 @@ export function VerificationCodeField() {
             <Meta
               items={[
                 { k: "index", v: "number, required. Which OTPInputContext slot (char, hasFakeCaret, isActive) this box renders." },
-                { k: "Box", v: "Fixed: a size-10 (40px) filled box — rounded-lg bg-muted, no border, type-nav tabular digits. The active slot (data-active, the caret position) takes the 2px ring outline offset 2px; aria-invalid on the slot draws the 1.5px destructive ring." },
+                { k: "Box", v: "Fixed: a size-10 (40px) filled box, rounded-lg bg-muted, no border, type-nav tabular digits. The active slot (data-active, the caret position) takes the 2px ring outline offset 2px; aria-invalid on the slot draws the 1.5px destructive ring." },
                 { k: "className", v: "Merged onto the slot root." },
                 { k: "...props", v: "Every other <div> attribute, forwarded directly." },
               ]}
@@ -214,7 +237,7 @@ export function VerificationCodeField() {
           body: (
             <Meta
               items={[
-                { k: "role", v: "\"separator\", fixed — a decorative divider between groups, not a slot." },
+                { k: "role", v: "\"separator\", fixed: a decorative divider between groups, not a slot." },
                 { k: "...props", v: "Every other <div> attribute, forwarded directly." },
               ]}
             />
@@ -227,72 +250,42 @@ export function VerificationCodeField() {
       id: "states",
       title: "States",
       description:
-        "InputOTP has one control-level disabled state and one per-slot condition — active — driven by the caret position rather than by focus alone.",
+        "InputOTP has one control-level disabled state and one per-slot condition (active) driven by the caret position rather than by focus alone.",
       blocks: [
         {
           body: (
-            <div className="space-y-6">
-              <Panel label="rest / empty">
-                <InputOTP maxLength={6} aria-label="Rest">
-                  <InputOTPGroup>
-                    <InputOTPSlot index={0} />
-                    <InputOTPSlot index={1} />
-                    <InputOTPSlot index={2} />
-                  </InputOTPGroup>
-                  <InputOTPSeparator />
-                  <InputOTPGroup>
-                    <InputOTPSlot index={3} />
-                    <InputOTPSlot index={4} />
-                    <InputOTPSlot index={5} />
-                  </InputOTPGroup>
-                </InputOTP>
-              </Panel>
-              <Panel label="filled">
-                <InputOTP maxLength={6} defaultValue="408291" aria-label="Filled">
-                  <InputOTPGroup>
-                    <InputOTPSlot index={0} />
-                    <InputOTPSlot index={1} />
-                    <InputOTPSlot index={2} />
-                  </InputOTPGroup>
-                  <InputOTPSeparator />
-                  <InputOTPGroup>
-                    <InputOTPSlot index={3} />
-                    <InputOTPSlot index={4} />
-                    <InputOTPSlot index={5} />
-                  </InputOTPGroup>
-                </InputOTP>
-              </Panel>
-              <Panel label="error" note="aria-invalid on the control and each slot">
-                <InputOTP maxLength={6} defaultValue="4082" aria-invalid aria-label="Error">
-                  <InputOTPGroup>
-                    <InputOTPSlot index={0} aria-invalid />
-                    <InputOTPSlot index={1} aria-invalid />
-                    <InputOTPSlot index={2} aria-invalid />
-                  </InputOTPGroup>
-                  <InputOTPSeparator />
-                  <InputOTPGroup>
-                    <InputOTPSlot index={3} aria-invalid />
-                    <InputOTPSlot index={4} aria-invalid />
-                    <InputOTPSlot index={5} aria-invalid />
-                  </InputOTPGroup>
-                </InputOTP>
-              </Panel>
-              <Panel label="disabled" note="40% opacity on the container">
-                <InputOTP maxLength={6} defaultValue="4082" disabled aria-label="Disabled">
-                  <InputOTPGroup>
-                    <InputOTPSlot index={0} />
-                    <InputOTPSlot index={1} />
-                    <InputOTPSlot index={2} />
-                  </InputOTPGroup>
-                  <InputOTPSeparator />
-                  <InputOTPGroup>
-                    <InputOTPSlot index={3} />
-                    <InputOTPSlot index={4} />
-                    <InputOTPSlot index={5} />
-                  </InputOTPGroup>
-                </InputOTP>
-              </Panel>
-            </div>
+            <StateGrid cols={3}>
+              <StateCell label="rest / empty">
+                <Slots aria-label="Rest" />
+              </StateCell>
+              <StateCell label="filled">
+                <Slots defaultValue="408291" aria-label="Filled" />
+              </StateCell>
+              <StateCell label="error" note="aria-invalid on the control; every slot wears the ring">
+                <Slots defaultValue="4082" aria-invalid aria-label="Error" />
+              </StateCell>
+              <StateCell label="disabled" note="40% opacity on the container">
+                <Slots defaultValue="4082" disabled aria-label="Disabled" />
+              </StateCell>
+              <StateCell label="loading" note="Held while the code is checked">
+                <div className="flex flex-col items-center gap-3" aria-busy="true">
+                  <Slots defaultValue="408291" disabled aria-label="Checking" />
+                  <p role="status" className="type-small optical-mark text-muted-foreground">
+                    <Spinner aria-hidden />
+                    Checking
+                  </p>
+                </div>
+              </StateCell>
+              <StateCell label="success" note="Verified: held, with the outcome beneath">
+                <div className="flex flex-col items-center gap-3">
+                  <Slots defaultValue="408291" disabled aria-label="Verified" />
+                  <p role="status" className="type-small optical-mark text-success-ink">
+                    <Icon icon={CheckCircle2} size="sm" tone="success" />
+                    Email verified
+                  </p>
+                </div>
+              </StateCell>
+            </StateGrid>
           ),
         },
         {
@@ -306,10 +299,11 @@ export function VerificationCodeField() {
                 screenshotted as a fixed state.
               </p>
               <p className="mt-2">
-                <strong>pressed, loading, success</strong> are N/A: entry is synchronous
-                keystroke-by-keystroke, there is no held-down visual distinct from typing,
-                and a completed code&rsquo;s outcome (verified or rejected) belongs to whatever
-                the submission produced, not to the control itself.
+                <strong>pressed</strong> is N/A: entry is synchronous, keystroke by
+                keystroke, with no held-down visual distinct from typing.{" "}
+                <strong>loading</strong> and <strong>success</strong> are the
+                control held (disabled) with the outcome in a status line beneath,
+                the same composition the Preview runs live.
               </p>
             </Note>
           ),
@@ -321,7 +315,7 @@ export function VerificationCodeField() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "InputOTP renders a single hidden native <input> beneath the visible slots — the slots are decorative rendering, and the real text field carries focus, typing, selection and paste.",
+        "InputOTP renders a single hidden native <input> beneath the visible slots: the slots are decorative rendering, and the real text field carries focus, typing, selection and paste.",
       blocks: [
         {
           body: (
@@ -329,7 +323,7 @@ export function VerificationCodeField() {
               items={[
                 {
                   k: "Accessible name",
-                  v: "None by default — pass aria-label (as every specimen above does) or aria-labelledby, since InputOTP renders no visible label of its own.",
+                  v: "None by default: pass aria-label (as every specimen above does) or aria-labelledby, since InputOTP renders no visible label of its own.",
                 },
                 {
                   k: "Paste",
@@ -341,7 +335,7 @@ export function VerificationCodeField() {
                 },
                 {
                   k: "Target size",
-                  v: "Each slot is drawn at size-10 (40px), just under --size-target-min (44px) — the six-slot row is treated as one continuous control rather than six discrete targets, matching how a native OTP input group is operated (typing, not individually tapping each box).",
+                  v: "Each slot is drawn at size-10 (40px), just under --size-target-min (44px): the six-slot row is treated as one continuous control rather than six discrete targets, matching how a native OTP input group is operated (typing, not individually tapping each box).",
                 },
               ]}
             />
@@ -358,7 +352,7 @@ export function VerificationCodeField() {
           body: (
             <Meta
               items={[
-                { k: "Tab / Shift+Tab", v: "Moves focus to and from the whole control in document order — Tab does not step between individual slots." },
+                { k: "Tab / Shift+Tab", v: "Moves focus to and from the whole control in document order: Tab does not step between individual slots." },
                 { k: "Digits", v: "Advance the caret to the next slot automatically as each character is typed." },
                 { k: "Backspace", v: "Deletes the current digit and moves the caret back one slot." },
                 { k: "Left / Right arrows", v: "Move the caret between slots without deleting." },
@@ -374,7 +368,7 @@ export function VerificationCodeField() {
       id: "responsive",
       title: "Responsive",
       description:
-        "Every slot is a fixed size-10 (40px) box laid out in an inline flex row that never wraps — InputOTP does not reflow across widths, it simply stays the width its maxLength dictates.",
+        "Every slot is a fixed size-10 (40px) box laid out in an inline flex row that never wraps, InputOTP does not reflow across widths, it simply stays the width its maxLength dictates.",
       blocks: [
         {
           body: (
@@ -382,11 +376,11 @@ export function VerificationCodeField() {
               items={[
                 {
                   k: "375–1920px",
-                  v: "A 6-digit code (the shape in every specimen above) renders at roughly 290px wide including the gaps and the separator — well inside a 375px viewport with room to spare; there is no breakpoint that changes slot size or wrapping.",
+                  v: "A 6-digit code (the shape in every specimen above) renders at roughly 290px wide including the gaps and the separator: well inside a 375px viewport with room to spare; there is no breakpoint that changes slot size or wrapping.",
                 },
                 {
                   k: "Very long codes",
-                  v: "Because the row never wraps, a maxLength large enough to exceed the viewport (well beyond the 4–8 digit codes this system uses) would overflow rather than reflow — a caller choosing an unusually long code is responsible for checking it fits.",
+                  v: "Because the row never wraps, a maxLength large enough to exceed the viewport (well beyond the 4–8 digit codes this system uses) would overflow rather than reflow: a caller choosing an unusually long code is responsible for checking it fits.",
                 },
                 {
                   k: "200% zoom",

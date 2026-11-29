@@ -53,7 +53,7 @@ function ItemSeparator({
 // centre on the row instead. One size class sets every space:
 // xl (default) · lg (sm) · md (xs).
 const itemVariants = cva(
-  "group/item optical-row flex-wrap rounded-lg type-small transition-colors duration-fast ease-enter outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:pointer-events-none aria-disabled:opacity-40 aria-busy:cursor-progress aria-invalid:ring-[1.5px] aria-invalid:ring-destructive aria-[current=page]:bg-muted aria-selected:bg-muted [a]:hover:bg-accent [a]:active:bg-accent [button]:cursor-pointer [button]:hover:bg-accent [button]:active:bg-accent [button]:disabled:pointer-events-none [button]:disabled:opacity-40",
+  "group/item optical-row flex-wrap rounded-lg type-small transition-colors duration-fast ease-enter focus-ring aria-disabled:pointer-events-none aria-disabled:opacity-40 aria-busy:cursor-progress invalid-ring aria-[current=page]:bg-muted aria-selected:bg-muted [a]:hover:bg-accent [a]:active:bg-accent [button]:cursor-pointer [button]:hover:bg-accent [button]:active:bg-accent [button]:disabled:pointer-events-none [button]:disabled:opacity-40",
   {
     variants: {
       variant: {
@@ -145,12 +145,14 @@ function ItemContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// One line, clamped. The clamp needs a block box (`line-clamp` is its own
+// display), so a badge or glyph in the title flows inline, centred on the text.
 function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="item-title"
       className={cn(
-        "line-clamp-1 flex w-fit items-center gap-2 type-nav text-foreground underline-offset-[0.2em]",
+        "line-clamp-1 w-fit max-w-full type-nav text-foreground underline-offset-[0.2em] *:align-middle",
         className
       )}
       {...props}
@@ -163,7 +165,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="item-description"
       className={cn(
-        "line-clamp-2 text-left type-small text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-foreground",
+        "line-clamp-2 text-start type-small text-muted-foreground prose-links [&_a:hover]:text-foreground",
         className
       )}
       {...props}

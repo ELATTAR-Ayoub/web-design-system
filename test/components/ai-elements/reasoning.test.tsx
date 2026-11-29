@@ -45,5 +45,9 @@ describe("Reasoning", () => {
     expect(screen.queryByText("because reasons")).not.toBeInTheDocument();
     expect(screen.getByText("Thought for 7 seconds")).toBeInTheDocument();
     expect(screen.getByRole("button")).toHaveClass("type-small");
+    // The quiet disclosure row: the utility carries the colour, hit area and
+    // focus ring, so none of them is spelled by hand.
+    expect(screen.getByRole("button")).toHaveClass("disclosure-row", "disclosure-row-quiet");
+    expect(screen.getByRole("button").className).not.toMatch(/focus-visible:ring|after:|text-muted-foreground/);
   });
 });

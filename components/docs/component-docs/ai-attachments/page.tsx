@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import {
   AttachmentHoverSpecimen,
@@ -17,7 +17,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Four attachments as inline chips: an image, a document, audio and a source page. Each chip shows its remove control at rest; press it and confirm.",
+        "Four attachments as inline chips: an image, a document, audio and a source page. Each chip shows its remove control at rest, and removing asks to confirm.",
       label: "Attachments",
       render: (
         <Panel label="Attachments" note="inline">
@@ -48,7 +48,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It uses the base Button, Hover Card and Icon, so those ship with it. Its data type comes from the <code>ai</code> package (<code>FileUIPart</code>, <code>SourceDocumentUIPart</code>).
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It uses the base Button, Hover Card and Icon, so those ship with it. Its data type comes from the <Code>ai</Code> package (<Code>FileUIPart</Code>, <Code>SourceDocumentUIPart</Code>).
         </p>
       ),
     },
@@ -117,7 +117,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="N/A rows">
               <p>
-                <strong>focus-visible</strong> and <strong>pressed</strong> belong to the remove Button, which is the only control inside a chip; the chip itself is not focusable. <strong>loading</strong> (<code>loading</code>) and <strong>error</strong> (<code>invalid</code>) are set by the code that stages the files: the preview slot becomes a Spinner or a red alert glyph, in the same footprint. <strong>success</strong> is the rest state: a staged file is simply there. <strong>disabled</strong> does not apply: leave out <code>onRemove</code> and the remove button is not rendered at all.
+                <strong>focus-visible</strong> and <strong>pressed</strong> belong to the remove Button, which is the only control inside a chip; the chip itself is not focusable. <strong>loading</strong> (<Code>loading</Code>) and <strong>error</strong> (<Code>invalid</Code>) are set by the code that stages the files: the preview slot becomes a Spinner or a red alert glyph, in the same footprint. <strong>success</strong> is the rest state: a staged file is simply there. <strong>disabled</strong> does not apply: leave out <Code>onRemove</Code> and the remove button is not rendered at all.
               </p>
             </Note>
           ),
@@ -155,7 +155,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/attachments.tsx.",
       blocks: [
         {
@@ -164,7 +164,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "variant?", v: '"grid" | "inline" | "list" — default "grid". Grid and inline wrap with gap-2 (grid also right-aligns with ml-auto w-fit); list stacks in a column.' },
+                { k: "variant?", v: '"grid" | "inline" | "list": default "grid". Grid and inline wrap with gap-2 (grid also right-aligns with ml-auto w-fit); list stacks in a column.' },
                 { k: "…div props", v: "Forwarded to the container." },
               ]}
             />
@@ -176,8 +176,8 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "data", v: "AttachmentData — a FileUIPart or SourceDocumentUIPart with an id. Required. It decides the media category: image, video, audio, document (application/ or text/), source or unknown." },
-                { k: "onRemove?", v: "() => void — enables AttachmentRemove." },
+                { k: "data", v: "AttachmentData: a FileUIPart or SourceDocumentUIPart with an id. Required. It decides the media category: image, video, audio, document (application/ or text/), source or unknown." },
+                { k: "onRemove?", v: "() => void: enables AttachmentRemove." },
                 { k: "loading?", v: "boolean, default false. Still uploading or processing: the preview shows a Spinner (\"Uploading\") and the item is aria-busy. The footprint does not change." },
                 { k: "invalid?", v: "boolean, default false. The upload failed or the file was rejected: the item is aria-invalid and the preview shows a red alert glyph labelled \"Upload failed\". The inline chip tints to bg-destructive/8 with destructive ink, the grid tile takes a 1.5px destructive ring, the list row tints. Say why next to it." },
                 { k: "…div props", v: "Forwarded. Grid is a 96px rounded-xl square; inline is a filled 32px chip (optical-sm on 14/20 nav text, bg-muted, no border) whose preview and remove control are its 20px icons, inset as far from the edge as from the top, and which fills with the accent on hover; list is an optical-lg card row on bg-background with a shadow, its thumbnail concentric with its corners." },
@@ -191,7 +191,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "fallbackIcon?", v: "ReactNode — replaces the category icon shown when there is no image or video URL." },
+                { k: "fallbackIcon?", v: "ReactNode: replaces the category icon shown when there is no image or video URL." },
                 { k: "…div props", v: "Forwarded. Loading renders a Spinner, invalid a red alert glyph; otherwise an image or video file with a URL renders the media itself, and everything else renders the category icon at xs (inline) or md size, muted." },
               ]}
             />
@@ -203,7 +203,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "showMediaType?", v: "boolean — also print the media type under the name. Default false." },
+                { k: "showMediaType?", v: "boolean: also print the media type under the name. Default false." },
                 { k: "…div props", v: "Forwarded. Renders nothing in the grid variant. The name is the file name, a source's title, or \"Image\" / \"Attachment\"; it truncates." },
               ]}
             />
@@ -215,7 +215,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "label?", v: 'string — the accessible name, default "Remove". Name the file: "Remove pack-shot.jpg".' },
+                { k: "label?", v: 'string, the accessible name, default "Remove". Name the file: "Remove pack-shot.jpg".' },
                 { k: "children?", v: "Replaces the X glyph." },
                 { k: "…Button props", v: "Forwarded. Inline, it is the chip's trailing optical icon (a 20px glyph box, hit area stretched to 40px); grid is a secondary icon-xs button in the corner; list is a ghost icon-sm button. Always visible: a destructive control is never hidden behind hover. Renders nothing without an onRemove on the Attachment. Its click does not bubble to the chip." },
                 { k: "Confirmation", v: 'Pressing it opens an AlertDialogConfirm naming the attachment; onRemove runs only from its Remove button.' },
@@ -242,10 +242,10 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "getMediaCategory(data)", v: "AttachmentMediaCategory — \"source\" for source documents, otherwise from the media type." },
-                { k: "getAttachmentLabel(data)", v: "string — the name a chip shows." },
+                { k: "getMediaCategory(data)", v: "AttachmentMediaCategory: \"source\" for source documents, otherwise from the media type." },
+                { k: "getAttachmentLabel(data)", v: "string: the name a chip shows." },
                 { k: "useAttachmentsContext()", v: 'The { variant } of the nearest Attachments, or { variant: "grid" } outside one.' },
-                { k: "useAttachmentContext()", v: "The data, category, onRemove and variant of the nearest Attachment — throws outside one." },
+                { k: "useAttachmentContext()", v: "The data, category, onRemove and variant of the nearest Attachment: throws outside one." },
               ]}
             />
           ),
@@ -280,7 +280,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              A message with files needs the same chip in several places, and the three variants cover them: grid for a gallery of images, inline for the row above a text box, list for a manager panel. The AgentWorkspace uses the inline variant in <code>components/agent/workspace/workspace-composer.tsx</code>: each staged file is an <code>Attachment</code> in the composer header, where the preview swaps for the remove button on hover and a hover card shows the full image. Vendored changes: the inline chip is filled (<code>bg-secondary</code>) so it reads as an object in the message box rather than an outline drawn on the box&rsquo;s own surface; the remove button dropped its own rounded classes because Button already ships the pill radius, sizes its icon through <code>Icon</code> instead of a selector hack, and keeps a 40px hit area behind a small visual.
+              A message with files needs the same chip in several places, and the three variants cover them: grid for a gallery of images, inline for the row above a text box, list for a manager panel. The AgentWorkspace uses the inline variant in <Code>components/agent/workspace/workspace-composer.tsx</Code>: each staged file is an <Code>Attachment</Code> in the composer header, where the preview swaps for the remove button on hover and a hover card shows the full image. Vendored changes: the inline chip is filled (<Code>bg-secondary</Code>) so it reads as an object in the message box rather than an outline drawn on the box&rsquo;s own surface; the remove button dropped its own rounded classes because Button already ships the pill radius, sizes its icon through <Code>Icon</Code> instead of a selector hack, and keeps a 40px hit area behind a small visual.
             </p>
           ),
         },

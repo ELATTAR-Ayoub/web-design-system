@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { QueueExamples, QueueShowcase, QueueStateGrid } from "./queue-specimen";
@@ -56,7 +56,7 @@ import { AlertDialogConfirm } from "@/components/ui/alert-dialog";
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It composes the system&apos;s own Button, Collapsible and ScrollArea.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It composes the system&apos;s own Button, Collapsible and ScrollArea.
         </p>
       ),
     },
@@ -121,9 +121,9 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
                 (a hover-only control cannot be found by touch or by eye). <strong>hover</strong>: a row fills with the accent; the section
                 trigger fills with the accent and its text goes to the foreground. <strong>focus-visible</strong>: the system focus ring on
                 the trigger and on each action Button. <strong>pressed</strong>: inherited from Button. <strong>disabled</strong>: a QueueItemAction takes{" "}
-                <code className="type-code">disabled</code> (the workspace disables Move up on the first row and Move down on the last).{" "}
-                <strong>success</strong>: a completed item fills its dot with the success colour, dims and strikes through via the <code className="type-code">completed</code>{" "}
-                prop. <strong>loading</strong> and <strong>error</strong>: N/A — a queued message has no in-flight or failed state; once
+                <Code>disabled</Code> (the workspace disables Move up on the first row and Move down on the last).{" "}
+                <strong>success</strong>: a completed item fills its dot with the success colour, dims and strikes through via the <Code>completed</Code>{" "}
+                prop. <strong>loading</strong> and <strong>error</strong>: N/A. A queued message has no in-flight or failed state; once
                 sent it leaves the queue. <strong>empty</strong>: Queue does not draw an empty state; the caller renders nothing when
                 nothing is queued, which is what the workspace does.
               </p>
@@ -156,7 +156,7 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: `Read from ${SRC}.`,
       blocks: [
         {
@@ -190,8 +190,8 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
             <Meta
               items={[
                 { k: "label", v: "string, required." },
-                { k: "count?", v: "number — printed before the label." },
-                { k: "icon?", v: "ReactNode — before the text, at the optical gap of the trigger." },
+                { k: "count?", v: "number. Printed before the label." },
+                { k: "icon?", v: "ReactNode. Before the text, at the optical gap of the trigger." },
                 { k: "...props", v: "span props. The chevron is not part of the label; it sits at the end of the trigger." },
               ]}
             />
@@ -205,7 +205,7 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
           body: (
             <Meta
               items={[
-                { k: "completed?", v: "boolean, default false — a filled success dot when true, an outlined ring otherwise. A 10px data-optical-icon dot." },
+                { k: "completed?", v: "boolean, default false. A filled success dot when true, an outlined ring otherwise. A 10px data-optical-icon dot." },
                 { k: "...props", v: "span props." },
               ]}
             />
@@ -216,7 +216,7 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
           body: (
             <Meta
               items={[
-                { k: "completed?", v: "boolean, default false — dim and line-through when true." },
+                { k: "completed?", v: "boolean, default false. Dim and line-through when true." },
                 { k: "...props", v: "span props. Clamped to one line." },
               ]}
             />
@@ -236,7 +236,7 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
         { label: "QueueItemActions", body: <Meta items={[{ k: "...props", v: "div props. A flex gap row for the action buttons." }]} /> },
         { label: "QueueItemAction", body: <Meta items={[{ k: "...props", v: "Button props except variant and size (fixed: ghost, icon-xs, a 28px square). Always visible; pulled back to the line with -my-1, with an after:-inset-1.5 hit area that brings the target to 40px." }]} /> },
         { label: "QueueItemAttachment", body: <Meta items={[{ k: "...props", v: "div props. A wrapping row for the files and images of a message." }]} /> },
-        { label: "QueueItemImage", body: <Meta items={[{ k: "...props", v: 'img props. 32px thumbnail; alt defaults to "" (decorative) — pass alt when the image carries meaning.' }]} /> },
+        { label: "QueueItemImage", body: <Meta items={[{ k: "...props", v: 'img props. 32px thumbnail; alt defaults to "" (decorative). Pass alt when the image carries meaning.' }]} /> },
         { label: "QueueItemFile", body: <Meta items={[{ k: "children", v: "The file name; truncated at 80px beside a paperclip glyph, in an optical optical-xs chip on the background surface." }, { k: "...props", v: "span props." }]} /> },
       ],
     },
@@ -252,7 +252,7 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
                 { k: "Roles and names", v: "Items are real li elements in a ul. The section trigger is a button named by its label (for example \"3 Queued\") with aria-expanded from Radix. A QueueItemAction has only a glyph, so it must be given an aria-label; there is no default." },
                 { k: "Keyboard", v: "Tab reaches the section trigger and each enabled action; Enter or Space activates. Disabled actions are skipped." },
                 { k: "Visible actions", v: "Actions are always shown, including Remove, so keyboard, touch and sighted users all find the same controls; no opacity reveal is needed." },
-                { k: "Target size", v: "Each action is a 28px icon-xs Button whose after: pseudo-element extends the hit area to 40px, pulled back with -my-1 so the row does not grow — the nested-control pattern from RULES." },
+                { k: "Target size", v: "Each action is a 28px icon-xs Button whose after: pseudo-element extends the hit area to 40px, pulled back with -my-1 so the row does not grow: the nested-control pattern from RULES." },
                 { k: "Motion", v: "Section content folds on anim-expand/anim-collapse; the chevron turn and the row fill use a transition. Both fall under the prefers-reduced-motion rule." },
               ]}
             />
@@ -269,7 +269,7 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
           body: (
             <Note tone="action">
               The AgentWorkspace docks the Queue above the composer in{" "}
-              <code className="type-code">components/agent/workspace/run-inline.tsx</code> (RunQueue), holding only queued messages: the
+              <Code>components/agent/workspace/run-inline.tsx</Code> (RunQueue), holding only queued messages: the
               plan is not repeated there because it already lives in the reply that owns the run. The rows get Move up, Move down, Send
               now and Remove actions when the transport supports them, and the whole Queue renders nothing when empty. Vendored changes:
               the stock Tailwind shadow went (the frame is a filled surface); the invented 100px file-name cap became max-w-20 (80px); the section

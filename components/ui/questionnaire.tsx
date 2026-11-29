@@ -168,6 +168,10 @@ function QuestionnaireChoice({
                 {disabledReason}
               </span>
               <Popover>
+                {/* A line-tall cell on the label's first line: the 28px glyph
+                    button centres in it and overflows it evenly, so it sits on
+                    the first line without a negative margin. */}
+                <span data-slot="questionnaire-choice-reason" className="ms-auto flex h-(--lh) shrink-0 items-center">
                 <PopoverTrigger asChild>
                   <Button
                     type="button"
@@ -180,16 +184,16 @@ function QuestionnaireChoice({
                     onClick={(event) => event.stopPropagation()}
                     className={cn(
                       // pointer-events-auto: the disabled choice sets pointer-events-none on everything inside it.
-                      // A 28px button on a 20px line: it gives back its own
-                      // block padding so it centres on the first line.
-                      "pointer-events-auto relative z-20 -my-(--py-sm) ms-auto shrink-0 rounded-full text-muted-foreground",
-                      "after:absolute after:-inset-2.5",
+                      // The circle is the 28 box's own pill; the hit area
+                      // reaches 44 on every side.
+                      "pointer-events-auto z-20 optical-pill text-muted-foreground hit-area [--hit-block:--spacing(2)] [--hit-inline:--spacing(2)]",
                       !disabled && "invisible"
                     )}
                   >
                     <Icon icon={Info} size="sm" label="Why is this disabled" />
                   </Button>
                 </PopoverTrigger>
+                </span>
                 <PopoverContent className="w-64" aria-label="Why this is disabled">
                   <p className="type-small text-popover-foreground">
                     {disabledReason}

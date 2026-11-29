@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { VoiceListLoading, VoicePreviewStates, VoiceSelectorSpecimen } from "./voice-selector-specimen";
@@ -68,7 +68,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It sits on the base Dialog, Command, Button and Spinner.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It sits on the base Dialog, Command, Button and Spinner.
         </p>
       ),
     },
@@ -129,9 +129,9 @@ export const spec: ComponentDocSpec = {
         },
         {
           body: (
-            <Note tone="action" title="N/A rows">
+            <Note tone="action" title="The preview carries the only error">
               <p>
-                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the trigger Button&rsquo;s and the Command row&rsquo;s own (the highlighted row fills with the accent). <strong>empty</strong> is <code>VoiceSelectorEmpty</code>, shown when a search matches nothing (type zzz in the preview); its default text is &ldquo;No voices match. Try another name or accent.&rdquo; <strong>disabled</strong> is the trigger&rsquo;s own, plus <code>disabled</code> on a row. <strong>success</strong> does not apply: choosing a row closes the dialog without a request. <strong>error</strong> applies to the preview only: pass <code>error</code> and the button shows an alert glyph, is named &ldquo;Preview failed. Play to try again&rdquo; and carries <code>aria-invalid</code>.
+                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the trigger Button&rsquo;s and the Command row&rsquo;s own (the highlighted row fills with the accent). <strong>empty</strong> is <Code>VoiceSelectorEmpty</Code>, shown when a search matches nothing; its default text is &ldquo;No voices match. Try another name or accent.&rdquo; <strong>disabled</strong> is the trigger&rsquo;s own, plus <Code>disabled</Code> on a row. <strong>success</strong> does not apply: choosing a row closes the dialog without a request. <strong>error</strong> applies to the preview only: pass <Code>error</Code> and the button shows an alert glyph, is named &ldquo;Preview failed. Play to try again&rdquo; and carries <Code>aria-invalid</Code>.
               </p>
             </Note>
           ),
@@ -141,7 +141,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/voice-selector.tsx.",
       blocks: [
         {
@@ -150,11 +150,11 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "value? / defaultValue?", v: "string — the chosen voice id, controlled or uncontrolled." },
+                { k: "value? / defaultValue?", v: "string. The chosen voice id, controlled or uncontrolled." },
                 { k: "onValueChange?", v: "(value: string | undefined) => void" },
                 { k: "open? / defaultOpen? / onOpenChange?", v: "Dialog open state, controlled or uncontrolled. defaultOpen is false." },
                 { k: "VoiceSelectorTrigger", v: "Dialog trigger. Use asChild with your own button." },
-                { k: "useVoiceSelector()", v: "{ value, setValue, open, setOpen } — throws outside VoiceSelector." },
+                { k: "useVoiceSelector()", v: "{ value, setValue, open, setOpen }. Throws outside VoiceSelector." },
               ]}
             />
           ),
@@ -165,8 +165,8 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "title?", v: 'ReactNode — the dialog\'s accessible name, rendered screen-reader-only. Default "Voice Selector".' },
-                { k: "showCloseButton?", v: "boolean — default false. A search dialog has no corner close: it would sit on the search field. Escape and a press outside close it." },
+                { k: "title?", v: 'ReactNode. The dialog\'s accessible name, rendered screen-reader-only. Default "Voice Selector".' },
+                { k: "showCloseButton?", v: "boolean. Default false. A search dialog has no corner close: it would sit on the search field. Escape and a press outside close it." },
                 { k: "…DialogContent props", v: "Forwarded; p-0, and the children are wrapped in a Command. The title is a screen-reader-only DialogTitle; there is no description." },
                 { k: "VoiceSelectorDialog", v: "The Command dialog (CommandDialog) with its props, for a palette-style picker without a trigger." },
               ]}
@@ -180,7 +180,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "VoiceSelectorInput", v: "The Command input at its own size; no height or padding overrides." },
-                { k: "VoiceSelectorList loading?", v: "boolean — while the voices are fetched, three skeleton rows at the target row height replace the children, with aria-busy and a screen-reader \"Loading voices\" status." },
+                { k: "VoiceSelectorList loading?", v: "boolean. While the voices are fetched, three skeleton rows at the target row height replace the children, with aria-busy and a screen-reader \"Loading voices\" status." },
                 { k: "VoiceSelectorList / Empty / Group / Separator", v: "The base Command list, empty message (default \"No voices match. Try another name or accent.\"), group (heading) and separator." },
                 { k: "VoiceSelectorItem", v: "The Command item at its own size; no padding overrides. value is the filter text; onSelect(value); disabled is supported." },
                 { k: "VoiceSelectorShortcut", v: "Right-aligned muted text on a row." },
@@ -198,8 +198,8 @@ export const spec: ComponentDocSpec = {
                 { k: "VoiceSelectorDescription / VoiceSelectorAge", v: "Muted type-small spans; the age is tabular-nums." },
                 { k: "VoiceSelectorAttributes", v: "type-small flex row that holds the attributes and their bullets." },
                 { k: "VoiceSelectorBullet", v: "A separator dot, hidden from assistive technology." },
-                { k: "VoiceSelectorGender value?", v: '"male" | "female" | "transgender" | "androgyne" | "non-binary" | "intersex" — an icon each; a small circle when unset. children replace the icon.' },
-                { k: "VoiceSelectorAccent value?", v: 'A named accent ("american", "british", "japanese", and about thirty more) or any string — draws that region\'s flag; an unknown value draws nothing. children replace it. The flag is a symbol and carries no accessible name of its own, so name the accent in the description too.' },
+                { k: "VoiceSelectorGender value?", v: '"male" | "female" | "transgender" | "androgyne" | "non-binary" | "intersex". An icon each; a small circle when unset. children replace the icon.' },
+                { k: "VoiceSelectorAccent value?", v: 'A named accent ("american", "british", "japanese", and about thirty more) or any string. Draws that region\'s flag; an unknown value draws nothing. children replace it. The flag is a symbol and carries no accessible name of its own, so name the accent in the description too.' },
               ]}
             />
           ),
@@ -210,11 +210,11 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "playing?", v: 'boolean — shows a pause icon and the name "Pause preview"; otherwise a play icon named "Play preview".' },
-                { k: "loading?", v: "boolean — shows a spinner in the glyph's place, names it \"Loading preview\", sets aria-busy and disables the button." },
-                { k: "error?", v: "boolean — the preview failed to load or play: an alert glyph, the name \"Preview failed. Play to try again\" and aria-invalid. Loading wins over error." },
-                { k: "onPlay?", v: "() => void — called on press, after onClick. The press does not bubble, so it does not also select the row." },
-                { k: "…button props", v: 'A Button, variant "secondary", size "icon-xs": a 28px filled square by the optical rule, nested in the row, with 12px glyphs (glyph-xs) so loading swaps the glyph without moving anything. data-state is idle, playing, loading or error.' },
+                { k: "playing?", v: 'boolean. Shows a pause icon and the name "Pause preview"; otherwise a play icon named "Play preview".' },
+                { k: "loading?", v: "boolean. Shows a spinner in the glyph's place, names it \"Loading preview\", sets aria-busy and disables the button." },
+                { k: "error?", v: "boolean. The preview failed to load or play: an alert glyph, the name \"Preview failed. Play to try again\" and aria-invalid. Loading wins over error." },
+                { k: "onPlay?", v: "() => void. Called on press, after onClick. The press does not bubble, so it does not also select the row." },
+                { k: "…button props", v: 'A Button, variant "secondary", size "icon-xs". A 28px filled square by the optical rule, nested in the row, with 12px glyphs (glyph-xs) so loading swaps the glyph without moving anything. data-state is idle, playing, loading or error.' },
               ]}
             />
           ),
@@ -248,7 +248,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              A voice is chosen by ear and by description, so a plain select is too thin; this gives search, a preview button and the usual attributes. The AgentWorkspace uses it in <code>components/agent/workspace/workspace-settings.tsx</code>, in the Voice section of the settings sheet: the rows are the real voices of the reader&rsquo;s machine from the speech adapter (name, language, on this device or online), so it uses only <code>VoiceSelectorName</code> and <code>VoiceSelectorDescription</code> and no preview button, since the browser gives no sample audio. The vendored change is that the content shows no corner close button (<code>showCloseButton</code> defaults to false): the button sat on top of the search field, and Escape and an outside press close it, as the system&rsquo;s Command dialog does. The preview button is a filled 28px icon-xs Button with loading and error faces, the list has a loading skeleton, the input and rows keep the Command parts&rsquo; own sizes, and the row text uses the system&rsquo;s type roles.
+              A voice is chosen by ear and by description, so a plain select is too thin; this gives search, a preview button and the usual attributes. The AgentWorkspace uses it in <Code>components/agent/workspace/workspace-settings.tsx</Code>, in the Voice section of the settings sheet: the rows are the real voices of the reader&rsquo;s machine from the speech adapter (name, language, on this device or online), so it uses only <Code>VoiceSelectorName</Code> and <Code>VoiceSelectorDescription</Code> and no preview button, since the browser gives no sample audio. The vendored change is that the content shows no corner close button (<Code>showCloseButton</Code> defaults to false): the button sat on top of the search field, and Escape and an outside press close it, as the system&rsquo;s Command dialog does. The preview button is a filled 28px icon-xs Button with loading and error faces, the list has a loading skeleton, the input and rows keep the Command parts&rsquo; own sizes, and the row text uses the system&rsquo;s type roles.
             </p>
           ),
         },

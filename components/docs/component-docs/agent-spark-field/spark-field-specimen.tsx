@@ -35,7 +35,7 @@ export function SparkFieldSpecimen({
           onBlur={() => setFocused(false)}
           onChange={() => sparks.current?.bump()}
           onFocus={() => setFocused(true)}
-          placeholder="Click here and type: the sparks flare on each key"
+          placeholder="Each key flares the sparks"
         />
       </div>
       {withSlider ? (

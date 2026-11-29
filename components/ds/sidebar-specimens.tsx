@@ -60,8 +60,10 @@ export function ShellStage({
   return (
     <div
       className={cn(
-        "relative isolate h-96 transform-gpu overflow-hidden rounded-xl bg-muted",
-        "[&_[data-slot=sidebar-container]]:h-full",
+        // The panel is `fixed` to the page by default; inside a stage it is
+        // held to the stage instead, so no transform hack is needed.
+        "relative isolate h-96 overflow-hidden rounded-xl bg-muted",
+        "[&_[data-slot=sidebar-container]]:absolute [&_[data-slot=sidebar-container]]:h-full",
         className,
       )}
     >
@@ -71,9 +73,6 @@ export function ShellStage({
     </div>
   );
 }
-
-export const HOVER = "bg-sidebar-accent text-sidebar-accent-foreground";
-export const FOCUS = "ring-2 ring-sidebar-ring";
 
 export const NAV: { label: string; icon: LucideIcon; count: string | null }[] = [
   { label: "All cards", icon: Layers, count: "1,284" },

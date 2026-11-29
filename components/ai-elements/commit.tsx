@@ -8,13 +8,11 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Icon } from "@/components/ui/icon";
+import { CopyStatusIcon } from "@/components/ui/icon-swap";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 import {
-  CheckIcon,
   ChevronDownIcon,
-  CircleAlertIcon,
-  CopyIcon,
   FileIcon,
   GitCommitIcon,
   MinusIcon,
@@ -48,7 +46,7 @@ export const CommitHeader = ({
     {/* Vendored change: the header holds its own buttons (copy), so it cannot be a <button>; upstream left a bare div that the keyboard could not reach. */}
     <div
       className={cn(
-        "disclosure-row optical optical-lg cursor-pointer rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "disclosure-row optical optical-lg cursor-pointer rounded-2xl",
         className
       )}
       onKeyDown={(event) => {
@@ -227,13 +225,11 @@ export const CommitActions = ({
   </div>
 );
 
-const COPY_GLYPH = { copied: CheckIcon, error: CircleAlertIcon, idle: CopyIcon } as const;
 const COPY_LABEL = {
   copied: "Commit hash copied",
   error: "Copy failed. Try again",
   idle: "Copy commit hash",
 } as const;
-const COPY_TONE = { copied: "success", error: "error", idle: "inherit" } as const;
 
 export type CommitCopyButtonProps = ComponentProps<typeof Button> & {
   hash: string;
@@ -258,8 +254,6 @@ export const CommitCopyButton = ({
   const state = status === "failed" ? "error" : status;
   const copyToClipboard = useCallback(() => copy(hash), [copy, hash]);
 
-  const Glyph = COPY_GLYPH[state];
-
   return (
     <Button
       // Vendored change: an icon-only button needs a name; a caller's own aria-label (spread after) still wins.
@@ -271,7 +265,7 @@ export const CommitCopyButton = ({
       variant="ghost"
       {...props}
     >
-      {children ?? <Icon icon={Glyph} size="sm" tone={COPY_TONE[state]} />}
+      {children ?? <CopyStatusIcon status={status} />}
     </Button>
   );
 };

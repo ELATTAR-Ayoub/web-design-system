@@ -64,8 +64,8 @@ export function ContextMenuShowcase() {
             <ContextMenuLabel>Speed</ContextMenuLabel>
             <ContextMenuSeparator />
             <ContextMenuRadioGroup value={shipping} onValueChange={setShipping}>
-              <ContextMenuRadioItem value="standard">Standard — 5 days</ContextMenuRadioItem>
-              <ContextMenuRadioItem value="expedited">Expedited — 2 days</ContextMenuRadioItem>
+              <ContextMenuRadioItem value="standard">Standard: 5 days</ContextMenuRadioItem>
+              <ContextMenuRadioItem value="expedited">Expedited: 2 days</ContextMenuRadioItem>
               <ContextMenuRadioItem value="overnight">Overnight</ContextMenuRadioItem>
             </ContextMenuRadioGroup>
           </ContextMenuSubContent>

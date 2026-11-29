@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -21,31 +21,28 @@ import {
 } from "@/components/ui/tooltip";
 import { Icon } from "@/components/ui/icon";
 import { Shimmer } from "./shimmer";
-import { SYSTEM_CODE_THEME } from "@/lib/code-theme";
 import { cn } from "@/lib/utils";
-import { cjk } from "@streamdown/cjk";
-import { code } from "@streamdown/code";
-import { math } from "@streamdown/math";
-import { mermaid } from "@streamdown/mermaid";
 import type { UIMessage } from "ai";
 import { ChevronLeftIcon, ChevronRightIcon, TriangleAlertIcon } from "lucide-react";
 import type { ComponentProps, HTMLAttributes, ReactElement } from "react";
 import {
   createContext,
   createElement,
+  lazy,
   memo,
+  Suspense,
   useCallback,
   useContext,
   useEffect,
   useMemo,
   useState,
 } from "react";
-import {
+import type {
+  Components,
+  ExtraProps,
+  LinkSafetyModalProps,
+  MermaidErrorComponentProps,
   Streamdown,
-  type Components,
-  type ExtraProps,
-  type LinkSafetyModalProps,
-  type MermaidErrorComponentProps,
 } from "streamdown";
 
 export type MessageProps = HTMLAttributes<HTMLDivElement> & {
@@ -74,7 +71,9 @@ export const MessageContent = ({
   <div
     className={cn(
       "flex w-fit min-w-0 max-w-full flex-col gap-2 overflow-hidden type-body",
-      "group-[.is-user]:ml-auto group-[.is-user]:rounded-2xl group-[.is-user]:bg-muted group-[.is-user]:px-4.5 group-[.is-user]:py-3 group-[.is-user]:text-foreground",
+      // The user's bubble: the optical-lg rhythm of the 16/28 body, so the words
+      // clear the side by what they clear the top (no hand padding).
+      "group-[.is-user]:optical-inline group-[.is-user]:optical-lg group-[.is-user]:py-(--py) group-[.is-user]:ms-auto group-[.is-user]:rounded-2xl group-[.is-user]:bg-muted group-[.is-user]:text-foreground",
       "group-[.is-assistant]:text-foreground",
       className
     )}
@@ -352,8 +351,6 @@ export const MessageBranchPage = ({
 
 export type MessageResponseProps = ComponentProps<typeof Streamdown>;
 
-const streamdownPlugins = { cjk, code, math, mermaid };
-
 /* Vendored change: the reply speaks the system's type, colour and code roles. */
 const PLAIN_TAGS = [
   "h1",
@@ -419,18 +416,51 @@ const DiagramError = ({ error, retry }: MermaidErrorComponentProps) => (
     <AlertTitle>This diagram could not be drawn</AlertTitle>
     <AlertDescription>
       <p className="type-code break-all">{error}</p>
-      <Button className="mt-2 w-fit" onClick={retry} size="sm" type="button" variant="secondary">
+    </AlertDescription>
+    <AlertAction>
+      <Button onClick={retry} size="sm" type="button" variant="secondary">
         Try again
       </Button>
-    </AlertDescription>
+    </AlertAction>
   </Alert>
 );
 
 const streamdownMermaid = { errorComponent: DiagramError };
-const streamdownShikiTheme: ComponentProps<typeof Streamdown>["shikiTheme"] = [
-  SYSTEM_CODE_THEME,
-  SYSTEM_CODE_THEME,
-];
+
+// Vendored change: Streamdown and its plugins (shiki, KaTeX, mermaid) load on
+// the first reply, in their own chunk, so importing `Message` or its toolbar
+// does not pull a markdown engine into the bundle. Until it lands the reply
+// shows its raw text in the same prose box (same footprint, no jump).
+const StreamdownRenderer = lazy(async () => {
+  const [{ Streamdown }, { cjk }, { code }, { math }, { mermaid }, { SYSTEM_CODE_THEME }] =
+    await Promise.all([
+      import("streamdown"),
+      import("@streamdown/cjk"),
+      import("@streamdown/code"),
+      import("@streamdown/math"),
+      import("@streamdown/mermaid"),
+      import("@/lib/code-theme"),
+    ]);
+  const plugins = { cjk, code, math, mermaid };
+  const shikiTheme: ComponentProps<typeof Streamdown>["shikiTheme"] = [
+    SYSTEM_CODE_THEME,
+    SYSTEM_CODE_THEME,
+  ];
+  const Renderer = (props: ComponentProps<typeof Streamdown>) => (
+    <Streamdown
+      components={streamdownComponents}
+      linkSafety={streamdownLinkSafety}
+      mermaid={streamdownMermaid}
+      plugins={plugins}
+      shikiTheme={shikiTheme}
+      {...props}
+    />
+  );
+  return { default: Renderer };
+});
+
+const RESPONSE_CLASS =
+  "prose streamdown-chrome size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0";
 
 // Vendored change: a reply that is streaming but has no text yet shows a
 // one-line "Writing" status (the first line's footprint, so the text replaces it
@@ -456,19 +486,23 @@ export const MessageResponse = memo(
     }
 
     return (
-      <Streamdown
-        aria-busy={props.isAnimating || undefined}
-        className={cn(
-          "prose streamdown-chrome size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-          className
-        )}
-        components={streamdownComponents}
-        linkSafety={streamdownLinkSafety}
-        mermaid={streamdownMermaid}
-        plugins={streamdownPlugins}
-        shikiTheme={streamdownShikiTheme}
-        {...props}
-      />
+      <Suspense
+        fallback={
+          <div
+            aria-busy="true"
+            className={cn(RESPONSE_CLASS, "whitespace-pre-wrap", className)}
+            data-slot="message-response-loading"
+          >
+            {props.children}
+          </div>
+        }
+      >
+        <StreamdownRenderer
+          aria-busy={props.isAnimating || undefined}
+          className={cn(RESPONSE_CLASS, className)}
+          {...props}
+        />
+      </Suspense>
     );
   },
   (prevProps, nextProps) =>

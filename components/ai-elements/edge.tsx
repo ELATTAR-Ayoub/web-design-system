@@ -132,7 +132,8 @@ const Animated = ({ id, source, target, markerEnd, style }: EdgeProps) => {
     <>
       <BaseEdge id={id} markerEnd={markerEnd} path={edgePath} style={style} />
       {/* Vendored change: `var(--primary)` swapped for `var(--color-action-ink)` — a travelling dot carries no foreground of its own. */}
-      <circle fill="var(--color-action-ink)" r="4">
+      {/* SMIL ignores prefers-reduced-motion, so the dot is hidden there; the wire still shows the link. */}
+      <circle className="motion-reduce:hidden" fill="var(--color-action-ink)" r="4">
         <animateMotion dur="2s" path={edgePath} repeatCount="indefinite" />
       </circle>
     </>

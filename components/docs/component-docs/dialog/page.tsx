@@ -23,6 +23,11 @@ import { Code, Meta, Note, Row, StateCell, StateGrid } from "@/components/ds/kit
 
 import { meta } from "./meta";
 
+/** The order summary every specimen shows: a filled list whose rows clear the
+ *  edge by the optical lg inset. */
+const SUMMARY = "my-2 flex flex-col gap-1 rounded-xl bg-muted p-2";
+const SUMMARY_ROW = "optical-row optical-lg justify-between";
+
 export const spec: ComponentDocSpec = {
   name: "dialog",
   sections: [
@@ -31,7 +36,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A modal confirmation. Press Open Pack to see the real overlay — dismissed by Cancel, the ✕, Escape, or a click outside — then reopen it from the trigger as many times as you like.",
+        "A modal confirmation on the real overlay: Cancel, the ✕, Escape and a click outside all dismiss it, and the trigger reopens it as often as needed.",
       render: (
         <div className="space-y-6">
           <Row>
@@ -58,12 +63,12 @@ export const spec: ComponentDocSpec = {
                     once the cards are revealed.
                   </DialogDescription>
                 </DialogHeader>
-                <dl className="my-2 flex flex-col gap-1 rounded-xl bg-muted p-2">
-                  <div className="optical-row optical-lg justify-between">
+                <dl className={SUMMARY}>
+                  <div className={SUMMARY_ROW}>
                     <dt className="type-small text-muted-foreground">3 × Eclipse Vault</dt>
                     <dd className="type-number-base text-foreground">$144.00</dd>
                   </div>
-                  <div className="optical-row optical-lg justify-between">
+                  <div className={SUMMARY_ROW}>
                     <dt className="type-small text-muted-foreground">Total</dt>
                     <dd className="type-number-md text-foreground">$144.00</dd>
                   </div>
@@ -83,10 +88,9 @@ export const spec: ComponentDocSpec = {
             dialog is a container for a task, and the banding is what makes
             that structure readable at a glance. Escape and clicking the
             overlay both close it here, because nothing in a plain Dialog is
-            destructive — an irreversible decision belongs to{" "}
+            destructive: an irreversible decision belongs to{" "}
             <Code>alert-dialog</Code> instead, which removes both of those
-            exits. Press <Code>Open Pack</Code> above to see it: the
-            specimen starts closed on purpose, because a modal opened on page
+            exits. The specimen above starts closed on purpose, because a modal opened on page
             load puts <Code>pointer-events: none</Code> on the body and takes
             the rest of this page with it.
           </Note>
@@ -122,7 +126,7 @@ export const spec: ComponentDocSpec = {
       kind: "snippet",
       id: "usage",
       title: "Usage",
-      description: "The minimal import and call — a header, a body, and a footer.",
+      description: "The minimal import and call: a header, a body, and a footer.",
       language: "tsx",
       code: `import {
   Dialog,
@@ -163,7 +167,7 @@ export function ConfirmDialog() {
       id: "states",
       title: "States",
       description:
-        "A dialog whose confirm sends a request has two states between the press and the close. Submitting puts the loading on the button that was pressed (aria-busy, disabled, spinner in its icon slot) and holds Cancel, so the request cannot be abandoned half-way. A failure stays in the dialog, in an Alert above the decision, with the answer the reader needs first — was I charged? Success is the dialog closing, confirmed by a toast on the page beneath. Open each.",
+        "A dialog whose confirm sends a request has two states between the press and the close. Submitting puts the loading on the button that was pressed (aria-busy, disabled, spinner in its icon slot) and holds Cancel, so the request cannot be abandoned half-way. A failure stays in the dialog, in an Alert above the decision, with the answer the reader needs first: was I charged? Success is the dialog closing, confirmed by a toast on the page beneath.",
       label: "Confirm purchase: submitting · error",
       render: (
         <StateGrid cols={2}>
@@ -179,8 +183,8 @@ export function ConfirmDialog() {
                     You are about to open 3 packs of Eclipse Vault.
                   </DialogDescription>
                 </DialogHeader>
-                <dl className="my-2 flex flex-col gap-1 rounded-xl bg-muted p-2">
-                  <div className="optical-row optical-lg justify-between">
+                <dl className={SUMMARY}>
+                  <div className={SUMMARY_ROW}>
                     <dt className="type-small text-muted-foreground">Total</dt>
                     <dd className="type-number-md text-foreground">$144.00</dd>
                   </div>
@@ -215,8 +219,8 @@ export function ConfirmDialog() {
                     Your card wasn&rsquo;t charged. Check your connection and try again.
                   </AlertDescription>
                 </Alert>
-                <dl className="my-2 flex flex-col gap-1 rounded-xl bg-muted p-2">
-                  <div className="optical-row optical-lg justify-between">
+                <dl className={SUMMARY}>
+                  <div className={SUMMARY_ROW}>
                     <dt className="type-small text-muted-foreground">Total</dt>
                     <dd className="type-number-md text-foreground">$144.00</dd>
                   </div>
@@ -261,7 +265,7 @@ export function ConfirmDialog() {
       id: "variants",
       title: "Variants",
       description:
-        "default is the standard header/body/footer composition — here with DialogHeader's optional icon, centred on the title's first line with the same space on every side. media adds a full-bleed visual lead via DialogMedia, drops the muted bands so header and footer sit on the panel, and gives the corner close button a bg-popover fill so it reads over the image — for announcements and promotions, not confirmations.",
+        "default is the standard header/body/footer composition: here with DialogHeader's optional icon, centred on the title's first line with the same space on every side. media adds a full-bleed visual lead via DialogMedia, drops the muted bands so header and footer sit on the panel, and gives the corner close button a bg-popover fill so it reads over the image, for announcements and promotions, not confirmations.",
       label: "default vs. media",
       render: (
         <Row>
@@ -334,7 +338,7 @@ export function ConfirmDialog() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "Dialog / DialogTrigger / DialogPortal / DialogClose",
@@ -343,7 +347,7 @@ export function ConfirmDialog() {
               items={[
                 {
                   k: "Dialog",
-                  v: "Forwards every prop straight to Radix DialogPrimitive.Root — open, onOpenChange, defaultOpen, modal. Renders no DOM of its own.",
+                  v: "Forwards every prop straight to Radix DialogPrimitive.Root: open, onOpenChange, defaultOpen, modal. Renders no DOM of its own.",
                 },
                 {
                   k: "DialogTrigger",
@@ -372,7 +376,7 @@ export function ConfirmDialog() {
                 },
                 {
                   k: "showCloseButton",
-                  v: "boolean. Default: true. The ✕ is a ghost icon-sm Button (32px) inset end-3 top-3 from the corner, with a radius concentric with the panel's (2xl minus the inset) and a hit area extended past its box; the header reserves pe-14 for it. false removes both — used when DialogFooter's own showCloseButton covers dismissal instead.",
+                  v: "boolean. Default: true. The ✕ is a ghost icon-sm Button (32px) inset end-3 top-3 from the corner, with a radius concentric with the panel's (2xl minus the inset) and a hit area extended past its box; the header reserves pe-14 for it. false removes both: used when DialogFooter's own showCloseButton covers dismissal instead.",
                 },
                 {
                   k: "...props",
@@ -397,7 +401,7 @@ export function ConfirmDialog() {
                 },
                 {
                   k: "DialogMedia",
-                  v: "React.ComponentProps<\"div\">. A fixed aspect-video, overflow-hidden slot for an image or video — an anatomy slot of variant=\"media\", not a separate component.",
+                  v: "React.ComponentProps<\"div\">. A fixed aspect-video, overflow-hidden slot for an image or video: an anatomy slot of variant=\"media\", not a separate component.",
                 },
               ]}
             />
@@ -410,7 +414,7 @@ export function ConfirmDialog() {
               items={[
                 {
                   k: "DialogTitle",
-                  v: "Radix DialogPrimitive.Title. Required for every dialog — it is what the dialog's accessible name is built from. Rendering DialogContent without one produces a Radix console warning about a missing accessible name.",
+                  v: "Radix DialogPrimitive.Title. Required for every dialog: it is what the dialog's accessible name is built from. Rendering DialogContent without one produces a Radix console warning about a missing accessible name.",
                 },
                 {
                   k: "DialogDescription",
@@ -440,7 +444,7 @@ export function ConfirmDialog() {
                 { k: "Role", v: "role=\"dialog\" (Radix default) with aria-modal=\"true\"." },
                 {
                   k: "Accessible name",
-                  v: "aria-labelledby, pointed automatically at DialogTitle's generated id. DialogTitle is required for this reason — its absence leaves the dialog unnamed.",
+                  v: "aria-labelledby, pointed automatically at DialogTitle's generated id. DialogTitle is required for this reason: its absence leaves the dialog unnamed.",
                 },
                 {
                   k: "Accessible description",
@@ -448,7 +452,7 @@ export function ConfirmDialog() {
                 },
                 {
                   k: "Focus management",
-                  v: "On open, focus moves into the content (the first focusable element, or the content itself). Focus is trapped inside the dialog while open — Tab cannot reach the page behind it — and returns to the trigger on close.",
+                  v: "On open, focus moves into the content (the first focusable element, or the content itself). Focus is trapped inside the dialog while open (Tab cannot reach the page behind it) and returns to the trigger on close.",
                 },
                 {
                   k: "Dismissal",
@@ -495,7 +499,7 @@ export function ConfirmDialog() {
               items={[
                 {
                   k: "Below the sm breakpoint (640px)",
-                  v: "max-w-[calc(100%-2rem)] — the dialog fills the viewport minus a 1rem margin on each side, so it never touches the screen edge on a phone; the footer stacks its buttons (flex-col-reverse), primary on top.",
+                  v: "max-w-[calc(100%-2rem)]: the dialog fills the viewport minus a 1rem margin on each side, so it never touches the screen edge on a phone; the footer stacks its buttons (flex-col-reverse), primary on top.",
                 },
                 {
                   k: "sm and above",

@@ -10,9 +10,9 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "use-mobile",
   omitted: {
-    states: "useIsMobile returns a boolean, not a rendered element — there is no hover, focus, loading or disabled state to report for a value with no markup of its own.",
+    states: "useIsMobile returns a boolean, not a rendered element: there is no hover, focus, loading or disabled state to report for a value with no markup of its own.",
     accessibility: "The hook renders nothing itself, so it has no name, role or announcement; whatever layout a consumer chooses based on its return value carries its own accessibility, documented on that component's page.",
-    keyboard: "Nothing here is focusable — the hook is a subscription to matchMedia, not an interactive target reachable by Tab.",
+    keyboard: "Nothing here is focusable: the hook is a subscription to matchMedia, not an interactive target reachable by Tab.",
   },
   sections: [
     {
@@ -51,7 +51,7 @@ function Toolbar() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "useIsMobile(): boolean",
@@ -63,7 +63,7 @@ function Toolbar() {
                   v: (
                     <>
                       <Code>true</Code> when the viewport matches{" "}
-                      <Code>(max-width: 767px)</Code> — one pixel below the system&rsquo;s
+                      <Code>(max-width: 767px)</Code>, one pixel below the system&rsquo;s
                       768px tablet breakpoint (RULES §2: there are exactly two
                       breakpoints, 768px and 1024px, and no third).
                     </>
@@ -71,7 +71,7 @@ function Toolbar() {
                 },
                 {
                   k: "server snapshot",
-                  v: "false — so SSR renders the desktop layout rather than undefined, and the client never diverges from what the server sent before hydration reconciles.",
+                  v: "false: so SSR renders the desktop layout rather than undefined, and the client never diverges from what the server sent before hydration reconciles.",
                 },
                 {
                   k: "reactivity",
@@ -119,7 +119,7 @@ function Toolbar() {
                     <>
                       Below <Code>768px</Code> the query matches and{" "}
                       <Code>useIsMobile()</Code> returns <Code>true</Code>; at{" "}
-                      <Code>768px</Code> and above it returns <Code>false</Code> — the
+                      <Code>768px</Code> and above it returns <Code>false</Code>: the
                       same 768px/1024px pair every layout in the system uses, not a
                       breakpoint this hook invents. Measured on this page itself: it
                       renders at 375, 768, 1440 and 1920px with no overflow at any of
@@ -130,15 +130,15 @@ function Toolbar() {
                 },
                 {
                   k: "200% text zoom",
-                  v: "The page does not overflow under 200% text-only zoom — nothing about this hook's own output (a boolean) can overflow; what's measured is the documentation shell around it.",
+                  v: "The page does not overflow under 200% text-only zoom: nothing about this hook's own output (a boolean) can overflow; what's measured is the documentation shell around it.",
                 },
                 {
                   k: "RTL",
-                  v: "No RTL overflow measured for this page. The hook has no directional behaviour of its own — it reads a width, not a writing direction.",
+                  v: "No RTL overflow measured for this page. The hook has no directional behaviour of its own: it reads a width, not a writing direction.",
                 },
                 {
                   k: "resize, not just load",
-                  v: "Because the subscription is a MediaQueryList change listener rather than a one-time read, a consumer that resizes the window after mount sees the value flip without a remount — that live transition is the entire reason to reach for this hook over a one-shot window.innerWidth check.",
+                  v: "Because the subscription is a MediaQueryList change listener rather than a one-time read, a consumer that resizes the window after mount sees the value flip without a remount: that live transition is the entire reason to reach for this hook over a one-shot window.innerWidth check.",
                 },
               ]}
             />

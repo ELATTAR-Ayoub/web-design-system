@@ -47,10 +47,23 @@ function usePageEntries(): Entry[] {
     sync();
     const main = document.getElementById("main");
     if (!main) return;
-    // Sections can mount after the first paint (a client page, a lazy specimen).
-    const observer = new MutationObserver(sync);
+    // Sections can mount after the first paint (a client page, a lazy
+    // specimen). A live specimen can mutate the DOM every frame, so the
+    // re-read is coalesced to at most one per frame instead of one per
+    // mutation batch.
+    let frame = 0;
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0;
+        sync();
+      });
+    };
+    const observer = new MutationObserver(schedule);
     observer.observe(main, { childList: true, subtree: true });
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [pathname]);
 
   return entries;
@@ -80,12 +93,22 @@ function useActiveId(entries: Entry[]): [string | null, (id: string) => void] {
       setActive(current);
     };
 
+    // Scroll fires many times a frame; the layout read runs once per frame.
+    let frame = 0;
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(() => {
+        frame = 0;
+        pick();
+      });
+    };
+
     pick();
-    window.addEventListener("scroll", pick, { passive: true });
-    window.addEventListener("resize", pick);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", pick);
-      window.removeEventListener("resize", pick);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
     };
   }, [key]);
 

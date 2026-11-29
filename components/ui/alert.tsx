@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
 // grid, not a flex row, so title and description stack in the text column;
 // an action takes a last column and centres on the first line too.
 const alertVariants = cva(
-  "group/alert optical-row relative grid w-full grid-cols-[minmax(0,1fr)] gap-y-1 overflow-hidden rounded-xl bg-muted text-left type-small text-foreground has-[>svg]:grid-cols-[auto_minmax(0,1fr)] has-data-[slot=alert-action]:grid-cols-[minmax(0,1fr)_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_minmax(0,1fr)_auto] has-data-[slot=alert-description]:*:[svg]:row-span-2",
+  "group/alert optical-row relative grid w-full grid-cols-[minmax(0,1fr)] gap-y-1 overflow-hidden rounded-xl bg-muted text-start type-small text-foreground has-[>svg]:grid-cols-[auto_minmax(0,1fr)] has-data-[slot=alert-action]:grid-cols-[minmax(0,1fr)_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_minmax(0,1fr)_auto] has-data-[slot=alert-description]:*:[svg]:row-span-2",
   {
     variants: {
       variant: {
@@ -63,7 +63,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="alert-title"
       className={cn(
-        "type-nav text-foreground group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-[0.2em] [&_a]:hover:text-foreground",
+        "type-nav text-foreground group-has-[>svg]/alert:col-start-2 prose-links [&_a:hover]:text-foreground",
         className
       )}
       {...props}
@@ -79,7 +79,7 @@ function AlertDescription({
     <div
       data-slot="alert-description"
       className={cn(
-        "text-balance text-muted-foreground md:text-pretty group-has-[>svg]/alert:col-start-2 [&_b]:text-foreground [&_strong]:text-foreground [&_a]:underline [&_a]:underline-offset-[0.2em] [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-2",
+        "text-balance text-muted-foreground md:text-pretty group-has-[>svg]/alert:col-start-2 [&_b]:text-foreground [&_strong]:text-foreground prose-links [&_a:hover]:text-foreground [&_p:not(:last-child)]:mb-2",
         className
       )}
       {...props}

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArchiveIcon, MoreHorizontalIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { AlertCircleIcon, ArchiveIcon, MoreHorizontalIcon, PlusIcon, RotateCcwIcon, Trash2Icon } from "lucide-react";
 import { toast } from "sonner";
 
 import type { ConversationSummary } from "@/components/agent/core/conversations";
@@ -38,6 +38,10 @@ export type WorkspaceHistoryProps = {
   now?: number;
   /** The list is still being fetched: draw skeleton rows at the rows' footprint. */
   loading?: boolean;
+  /** The list could not be fetched: what went wrong, in words for the reader. */
+  error?: React.ReactNode;
+  /** Offered beside `error` as "Try again". */
+  onRetry?: () => void;
 };
 
 const SKELETON_ROWS = 5;
@@ -70,7 +74,7 @@ export function groupHistory(items: ConversationSummary[], now: number) {
   })).filter((g) => g.items.length > 0);
 }
 
-export function WorkspaceHistory({
+export const WorkspaceHistory = React.memo(function WorkspaceHistory({
   items,
   activeId,
   onOpen,
@@ -80,10 +84,13 @@ export function WorkspaceHistory({
   onRestore,
   now,
   loading = false,
+  error,
+  onRetry,
 }: WorkspaceHistoryProps) {
   // Read once per mount so server and client group identically.
   const [mountedAt] = React.useState(() => Date.now());
-  const groups = groupHistory(items, now ?? mountedAt);
+  const groupedAt = now ?? mountedAt;
+  const groups = React.useMemo(() => groupHistory(items, groupedAt), [items, groupedAt]);
   const [pendingDelete, setPendingDelete] = React.useState<ConversationSummary | null>(null);
 
   const remove = (item: ConversationSummary) => {
@@ -120,8 +127,29 @@ export function WorkspaceHistory({
               ))}
             </SidebarMenu>
           </SidebarGroup>
+        ) : error ? (
+          // An optical row in the group's inset: the mark on the first line,
+          // the retry under the words.
+          <SidebarGroup>
+            <div role="alert" className="optical-row optical-md type-small rounded-md text-muted-foreground">
+              <Icon icon={AlertCircleIcon} size="sm" tone="error" aria-hidden />
+              <div className="flex min-w-0 flex-col items-start gap-2">
+                <p>{error}</p>
+                {onRetry ? (
+                  <Button size="sm" variant="outline" onClick={onRetry}>
+                    <Icon icon={RotateCcwIcon} size="sm" tone="inherit" aria-hidden />
+                    Try again
+                  </Button>
+                ) : null}
+              </div>
+            </div>
+          </SidebarGroup>
         ) : groups.length === 0 ? (
-          <p className="type-small px-6 py-4 text-muted-foreground">No conversations yet.</p>
+          // In the group's inset on the row box, so the words start where a
+          // conversation's title would.
+          <SidebarGroup>
+            <p className="optical optical-md type-small text-muted-foreground">No conversations yet.</p>
+          </SidebarGroup>
         ) : (
           groups.map((group) => (
             <SidebarGroup key={group.label} aria-label={group.label}>
@@ -136,7 +164,9 @@ export function WorkspaceHistory({
                       {onArchive || onDelete ? (
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <SidebarMenuAction showOnHover aria-label={`Actions for ${item.title}`}>
+                            {/* Always visible, at low emphasis: Archive and
+                                Delete are never hidden behind hover (reel 03). */}
+                            <SidebarMenuAction className="text-muted-foreground" aria-label={`Actions for ${item.title}`}>
                               <Icon icon={MoreHorizontalIcon} size="sm" tone="inherit" aria-hidden />
                             </SidebarMenuAction>
                           </DropdownMenuTrigger>
@@ -173,4 +203,4 @@ export function WorkspaceHistory({
       />
     </>
   );
-}
+});

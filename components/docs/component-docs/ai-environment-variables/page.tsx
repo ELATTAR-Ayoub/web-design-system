@@ -24,7 +24,7 @@ export const spec: ComponentDocSpec = {
       notes: (
         <>
           <p className="type-small text-muted-foreground">
-            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry.
+            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry.
           </p>
           <p className="type-small mt-2 text-muted-foreground">
             {"It uses Badge, Button, Icon and Switch from components/ui. Treat the values you show as secrets: this component masks them on screen, it does not protect them in the page's data or in the clipboard."}
@@ -54,7 +54,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "A filled rounded-2xl muted card with no border: an optical header band (title, and a switch with an eye glyph), then each variable on its own rounded-lg bg-background row, 4px apart — no rules. Values are masked: one bullet per character, capped at 20, and not selectable." },
+                { k: "rest", v: "A filled rounded-2xl muted card with no border: an optical header band (title, and a switch with an eye glyph), then each variable on its own rounded-lg bg-background row, 4px apart, no rules. Values are masked: one bullet per character, capped at 20, and not selectable." },
                 { k: "hover", v: "The switch and the copy button take their own hover states from Switch and the ghost Button. The rows do not react." },
                 { k: "focus-visible", v: "Inherited: the switch and each copy button show the system focus ring." },
                 { k: "pressed", v: "Inherited from Switch and Button." },
@@ -72,7 +72,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/environment-variables.tsx.",
       blocks: [
         {
@@ -133,7 +133,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "An optical optical-md row (flex, justify-between), rounded-lg bg-background — 8px in from the 18px card, so 10px corners. The one size spaces the name, the value and the copy button." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "An optical optical-md row (flex, justify-between), rounded-lg bg-background: 8px in from the 18px card, so 10px corners. The one size spaces the name, the value and the copy button." },
                 { k: "name", v: "string, required." },
                 { k: "value", v: "string, required." },
                 { k: "children?", v: "ReactNode. Replaces the default name and masked value." },

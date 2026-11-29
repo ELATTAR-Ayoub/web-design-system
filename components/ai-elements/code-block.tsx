@@ -1,8 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
-import { IconSwap } from "@/components/ui/icon-swap";
+import { CopyStatusIcon, INK_COPY_TONES } from "@/components/ui/icon-swap";
 import {
   Select,
   SelectContent,
@@ -11,9 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
-import { SYSTEM_CODE_THEME } from "@/lib/code-theme";
 import { cn } from "@/lib/utils";
-import { CheckIcon, CopyIcon, XIcon } from "lucide-react";
 import type { ComponentProps, CSSProperties, HTMLAttributes } from "react";
 import {
   createContext,
@@ -30,7 +27,6 @@ import type {
   HighlighterGeneric,
   ThemedToken,
 } from "shiki";
-import { createHighlighter } from "shiki";
 
 // oxlint-disable-next-line eslint(no-bitwise)
 const isItalic = (fontStyle: number | undefined) => fontStyle && fontStyle & 1;
@@ -124,10 +120,12 @@ const CodeBlockContext = createContext<CodeBlockContextType>({
   code: "",
 });
 
-const highlighterCache = new Map<
-  string,
-  Promise<HighlighterGeneric<BundledLanguage, BundledTheme>>
->();
+interface LoadedHighlighter {
+  highlighter: HighlighterGeneric<BundledLanguage, BundledTheme>;
+  theme: (typeof import("@/lib/code-theme"))["SYSTEM_CODE_THEME"];
+}
+
+const highlighterCache = new Map<string, Promise<LoadedHighlighter>>();
 
 const tokensCache = new Map<string, TokenizedCode>();
 
@@ -139,18 +137,26 @@ const getTokensCacheKey = (code: string, language: BundledLanguage) => {
   return `${language}:${code.length}:${start}:${end}`;
 };
 
-const getHighlighter = (
-  language: BundledLanguage
-): Promise<HighlighterGeneric<BundledLanguage, BundledTheme>> => {
+// Vendored change: shiki (and the theme built with it) is imported on the first
+// highlight, in its own chunk, so a component that only imports this file (a
+// tool card, an agent card, a sandbox) does not pull the highlighter into its
+// bundle. The raw text is on screen meanwhile.
+const getHighlighter = (language: BundledLanguage): Promise<LoadedHighlighter> => {
   const cached = highlighterCache.get(language);
   if (cached) {
     return cached;
   }
 
-  const highlighterPromise = createHighlighter({
-    langs: [language],
-    themes: [SYSTEM_CODE_THEME],
-  });
+  const highlighterPromise = Promise.all([
+    import("shiki"),
+    import("@/lib/code-theme"),
+  ]).then(async ([{ createHighlighter }, { SYSTEM_CODE_THEME }]) => ({
+    highlighter: await createHighlighter({
+      langs: [language],
+      themes: [SYSTEM_CODE_THEME],
+    }),
+    theme: SYSTEM_CODE_THEME,
+  }));
 
   highlighterCache.set(language, highlighterPromise);
   return highlighterPromise;
@@ -195,13 +201,13 @@ export const highlightCode = (
 
   getHighlighter(language)
     // oxlint-disable-next-line eslint-plugin-promise(prefer-await-to-then)
-    .then((highlighter) => {
+    .then(({ highlighter, theme }) => {
       const availableLangs = highlighter.getLoadedLanguages();
       const langToUse = availableLangs.includes(language) ? language : "text";
 
       const result = highlighter.codeToTokens(code, {
         lang: langToUse,
-        theme: SYSTEM_CODE_THEME,
+        theme,
       });
 
       const tokenized: TokenizedCode = {
@@ -471,15 +477,7 @@ export const CodeBlockCopyButton = ({
     >
       {children ?? (
         // The swap is itself the button's optical icon, so the button stays square.
-        <IconSwap
-          active={status}
-          className="glyph-sm"
-          icons={{
-            idle: <Icon icon={CopyIcon} size="sm" />,
-            copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
-            failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
-          }}
-        />
+        <CopyStatusIcon status={status} tones={INK_COPY_TONES} />
       )}
     </Button>
   );

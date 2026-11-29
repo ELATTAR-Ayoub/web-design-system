@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -76,11 +74,9 @@ function PaginationLink({
         data-disabled={disabled || undefined}
         href={disabled ? undefined : href}
         tabIndex={disabled ? -1 : undefined}
-        onClick={
-          disabled
-            ? (event) => event.preventDefault()
-            : onClick
-        }
+        // No href and no handler: an inert end navigates nowhere, so it
+        // needs no client-side preventDefault.
+        onClick={disabled ? undefined : onClick}
         {...props}
       />
     </Button>

@@ -82,7 +82,7 @@ function BubbleContent({
       className={cn(
         // An optical text box (lg on 14/20): the words clear the side by
         // what they clear the top, so a one-line bubble reads evenly padded.
-        "optical optical-lg w-fit max-w-full min-w-0 overflow-hidden rounded-xl type-small wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:duration-fast [button,a]:ease-enter [button,a]:outline-none [button,a]:focus-visible:outline-2 [button,a]:focus-visible:outline-offset-2 [button,a]:focus-visible:outline-ring",
+        "optical optical-lg w-fit max-w-full min-w-0 overflow-hidden rounded-xl type-small wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-start [button,a]:transition-colors [button,a]:duration-fast [button,a]:ease-enter [button,a]:focus-ring",
         className
       )}
       {...props}
@@ -154,7 +154,7 @@ function BubbleReactions({
               className={cn(
                 // An optical sm pill (28): emoji and count clear the cap evenly.
                 "group/reaction press optical optical-sm optical-pill inline-flex items-center type-small",
-                "outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+                "focus-ring disabled:pointer-events-none disabled:opacity-40",
                 r.mine
                   ? "bg-action text-action-foreground"
                   : "bg-muted text-foreground hover:bg-accent active:bg-accent"
@@ -164,7 +164,7 @@ function BubbleReactions({
               <span
                 aria-hidden
                 className={cn(
-                  "type-number-sm inline-block overflow-hidden text-right",
+                  "type-number-sm inline-block overflow-hidden text-end",
                   showCount === "always"
                     ? "w-4 opacity-100"
                     : cn(

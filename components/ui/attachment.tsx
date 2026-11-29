@@ -240,6 +240,13 @@ function AttachmentAction({
 }) {
   const [saving, setSaving] = React.useState(false)
 
+  // The confirmation holds for a beat, and the timer dies with the control.
+  React.useEffect(() => {
+    if (!saving) return
+    const timer = window.setTimeout(() => setSaving(false), 1600)
+    return () => window.clearTimeout(timer)
+  }, [saving])
+
   if (!href) {
     return (
       <Button
@@ -272,7 +279,6 @@ function AttachmentAction({
           toast(`Saving ${name}`, {
             description: "Your browser is handling the download.",
           })
-          window.setTimeout(() => setSaving(false), 1600)
         }
         onClick?.(event)
       }}

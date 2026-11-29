@@ -262,9 +262,11 @@ export const FileTreeFolder = ({
           {...props}
         >
           {/* Vendored change: the row selects on click (as a file row does); the trailing chevron alone toggles. */}
+          {/* `data-state` on the row lets `disclosure-row` turn the chevron (CSS, no per-row class). */}
           <div
             className={rowClass(isSelected)}
             data-slot="file-tree-row"
+            data-state={isExpanded ? "open" : "closed"}
             onClick={handleSelect}
           >
             <FileTreeIcon>
@@ -276,27 +278,20 @@ export const FileTreeFolder = ({
             </FileTreeIcon>
             <FileTreeName>{name}</FileTreeName>
             {/* The chevron is drawn at icon size and sits on the icon axis;
-                `after:` gives back a 42px hit area inside the 44px row. */}
+                `hit-area` gives back a 42px target inside the 44px row. */}
             <CollapsibleTrigger
               aria-label={`${isExpanded ? "Collapse" : "Expand"} ${name}`}
-              className="press relative inline-flex items-center justify-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-3.5 hover:text-foreground"
+              className="press hit-area relative inline-flex items-center justify-center rounded-sm text-muted-foreground outline-none [--hit-block:--spacing(3.5)] [--hit-inline:--spacing(3.5)] hover:text-foreground"
               data-optical-icon
               onClick={stopPropagation}
               tabIndex={-1}
               type="button"
             >
-              <Icon
-                className={cn(
-                  "transition-transform duration-normal ease-enter",
-                  isExpanded && "rotate-180"
-                )}
-                icon={ChevronDownIcon}
-                size="sm"
-              />
+              <Icon data-disclosure-chevron="" icon={ChevronDownIcon} size="sm" />
             </CollapsibleTrigger>
           </div>
           <CollapsibleContent>
-            <div className="ml-3 pl-3" role="group">
+            <div className="ms-3 ps-3" role="group">
               {children}
             </div>
           </CollapsibleContent>
@@ -356,11 +351,8 @@ export const FileTreeFile = ({
   return (
     <FileTreeFileContext.Provider value={fileContextValue}>
       <div
-        className={cn(
-          rowClass(isSelected),
-          "outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          className
-        )}
+        // The row is the treeitem: `disclosure-row` draws its focus ring.
+        className={cn(rowClass(isSelected), className)}
         data-slot="file-tree-row"
         onClick={handleClick}
         onKeyDown={handleKeyDown}
@@ -391,7 +383,7 @@ export const FileTreeActions = ({
   ...props
 }: FileTreeActionsProps) => (
   <div
-    className={cn("ml-auto flex items-center gap-1", className)}
+    className={cn("ms-auto flex items-center gap-1", className)}
     onClick={stopPropagation}
     onKeyDown={stopPropagation}
     role="group"

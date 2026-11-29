@@ -38,13 +38,13 @@ export function ReducedMotionSpecimen() {
 
         <p className="type-body text-foreground">
           {reduced
-            ? `Reduced motion: the marker holds still and the frame value is printed instead — ${percent}%.`
+            ? `Reduced motion: the marker holds still and the frame value is printed instead, ${percent}%.`
             : `Motion welcome: the marker travels. Frame value ${percent}%.`}
         </p>
         <p className="type-small text-muted-foreground">
           The <code className="type-code">requestAnimationFrame</code> loop runs
           in both branches. What the preference changes is what the frame is used
-          for — never whether the information arrives.
+          for: never whether the information arrives.
         </p>
       </div>
     </Panel>

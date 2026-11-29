@@ -149,4 +149,23 @@ describe("ToggleGroup", () => {
     expect(item.className).not.toContain("optical-sm");
     expect(item.className).not.toContain("type-nav");
   });
+
+  // `outline` used to be erased inside a group (every segment drops its own
+  // ring for the thumb). It now belongs to the track: one hairline round a
+  // clear track, a muted thumb.
+  it("outline draws the hairline on the track, not on each segment", () => {
+    const { container } = render(
+      <ToggleGroup type="single" variant="outline" defaultValue="a" aria-label="View">
+        <ToggleGroupItem value="a">Grid</ToggleGroupItem>
+        <ToggleGroupItem value="b">List</ToggleGroupItem>
+      </ToggleGroup>,
+    );
+    const track = container.querySelector('[data-slot="toggle-group"]')!;
+    expect(track.className).toContain("ring-border");
+    expect(track.className).not.toContain("bg-muted");
+    expect(container.querySelector(".segmented-thumb")!.className).toContain("bg-muted");
+    for (const item of screen.getAllByRole("radio")) {
+      expect(item.className).toContain("ring-0");
+    }
+  });
 });

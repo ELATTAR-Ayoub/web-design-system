@@ -74,7 +74,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Because hover does not exist on touch, anything inside a hover card must also be reachable another way — here, by opening the card's own inspection modal from the feed row directly.",
+        "Because hover does not exist on touch, anything inside a hover card must also be reachable another way: here, by opening the card's own inspection modal from the feed row directly.",
       language: "tsx",
       code: `import {
   HoverCard,
@@ -101,7 +101,7 @@ export function CardPreview() {
       id: "states",
       title: "States",
       description:
-        "A preview that fetches the card it describes has two more states than the loaded one. Loading draws a Skeleton of the exact footprint — same image block, same line boxes — so the panel does not jump when the data lands. Failure says so in the panel, and the next step is the gesture itself, because a hover card never holds a button. Hover each.",
+        "A preview that fetches the card it describes has two more states than the loaded one. Loading draws a Skeleton of the exact footprint (same image block, same line boxes) so the panel does not jump when the data lands. Failure says so in the panel, and the next step is the gesture itself, because a hover card never holds a button. Hover each.",
       label: "Card preview: loading · error",
       render: (
         <StateGrid cols={2}>
@@ -169,7 +169,7 @@ export function CardPreview() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "HoverCard / HoverCardTrigger",
@@ -178,7 +178,7 @@ export function CardPreview() {
               items={[
                 {
                   k: "HoverCard",
-                  v: "Forwards every prop to Radix HoverCardPrimitive.Root — open, onOpenChange, defaultOpen, openDelay, closeDelay.",
+                  v: "Forwards every prop to Radix HoverCardPrimitive.Root: open, onOpenChange, defaultOpen, openDelay, closeDelay.",
                 },
                 {
                   k: "HoverCardTrigger",
@@ -195,7 +195,7 @@ export function CardPreview() {
               items={[
                 { k: "align", v: "\"start\" · \"center\" · \"end\". Default: \"center\"." },
                 { k: "sideOffset", v: "number (px). Default: 6." },
-                { k: "Panel", v: "The shared floating panel from popover.tsx: rounded-xl bg-popover with shadow-lg and no border, padded as an optical optical-xl box (--py-xl above and below, the derived optical inset at the sides — the same panel Popover uses), type-small text." },
+                { k: "Panel", v: "The shared floating panel from popover.tsx: rounded-xl bg-popover with shadow-lg and no border, padded as an optical optical-xl box (--py-xl above and below, the derived optical inset at the sides, the same panel Popover uses), type-small text." },
                 {
                   k: "...props",
                   v: "Every Radix HoverCardPrimitive.Content prop (side, collisionPadding, forceMount, etc.), forwarded directly. Default width is w-64; override per instance as needed.",
@@ -211,7 +211,7 @@ export function CardPreview() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "role=\"dialog\", non-modal — focus is not trapped, and the page behind the card stays fully operable while it is open.",
+        "role=\"dialog\", non-modal: focus is not trapped, and the page behind the card stays fully operable while it is open.",
       blocks: [
         {
           body: (
@@ -220,11 +220,11 @@ export function CardPreview() {
                 { k: "Role", v: "role=\"dialog\" (Radix default for HoverCard)." },
                 {
                   k: "Accessible name",
-                  v: "Not wired automatically the way Popover's is in this system — a HoverCard has no HoverCardTitle. If content needs a name beyond its own visible text, supply aria-label on HoverCardContent directly.",
+                  v: "Not wired automatically the way Popover's is in this system: a HoverCard has no HoverCardTitle. If content needs a name beyond its own visible text, supply aria-label on HoverCardContent directly.",
                 },
                 {
                   k: "Keyboard equivalence",
-                  v: "Opens on keyboard focus of the trigger as well as pointer hover — never hover-only. This is the reason RULES requires anything inside a hover card be reachable another way for touch users, who have neither hover nor a meaningful \"focus without activating\" gesture.",
+                  v: "Opens on keyboard focus of the trigger as well as pointer hover, never hover-only. This is the reason RULES requires anything inside a hover card be reachable another way for touch users, who have neither hover nor a meaningful \"focus without activating\" gesture.",
                 },
                 {
                   k: "Dismissal",
@@ -255,7 +255,7 @@ export function CardPreview() {
           body: (
             <Note tone="error" title="Never the only way to reach something">
               A <Code>HoverCardContent</Code> is not part of the normal tab
-              sequence beyond its trigger — nothing inside it should be the
+              sequence beyond its trigger, nothing inside it should be the
               sole path to information or an action a keyboard-only or
               touch-only user needs, because a user who never focuses the
               trigger in a hover-triggering way never sees it.
@@ -269,7 +269,7 @@ export function CardPreview() {
       id: "responsive",
       title: "Responsive",
       description:
-        "HoverCardContent has no layout of its own that reflows — width is fixed by the className the caller supplies (w-64 by default, overridden to w-72 in the Preview specimen above), and the content inside it stacks or scrolls exactly however that content is authored.",
+        "HoverCardContent has no layout of its own that reflows: width is fixed by the className the caller supplies (w-64 by default, overridden to w-72 in the Preview specimen above), and the content inside it stacks or scrolls exactly however that content is authored.",
       blocks: [
         {
           body: (
@@ -277,7 +277,7 @@ export function CardPreview() {
               items={[
                 {
                   k: "Positioning",
-                  v: "Radix's Popper collision detection flips the card to whichever side keeps it inside the viewport, rather than resizing or stacking it — the card repositions, it never reflows.",
+                  v: "Radix's Popper collision detection flips the card to whichever side keeps it inside the viewport, rather than resizing or stacking it: the card repositions, it never reflows.",
                 },
                 {
                   k: "Narrow widths",
@@ -289,7 +289,7 @@ export function CardPreview() {
                 },
                 {
                   k: "RTL",
-                  v: "align and side are logical, not literal — under dir=\"rtl\" the card mirrors to the opposite edge automatically, the same as every other Radix Popper primitive in this system.",
+                  v: "align and side are logical, not literal: under dir=\"rtl\" the card mirrors to the opposite edge automatically, the same as every other Radix Popper primitive in this system.",
                 },
               ]}
             />

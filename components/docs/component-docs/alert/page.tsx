@@ -194,7 +194,7 @@ export function DepositCleared() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Alert, AlertTitle, AlertDescription and AlertAction.",
       blocks: [
         {
@@ -212,7 +212,7 @@ export function DepositCleared() {
                 },
                 {
                   k: "role",
-                  v: 'Not a settable prop with a default value — computed from variant (see Accessibility) and always present. Pass your own role in the spread to override it; the explicit prop wins.',
+                  v: 'Not a settable prop with a default value. Computed from variant (see Accessibility) and always present. Pass your own role in the spread to override it; the explicit prop wins.',
                 },
                 {
                   k: "...props",
@@ -242,7 +242,7 @@ export function DepositCleared() {
               items={[
                 {
                   k: "(all)",
-                  v: "React.ComponentProps<\"div\">. The last grid column: a line-tall slot (h-(--lh)) that centres a single small action — a Button, typically size=\"sm\" — on the first line, level with the glyph and the title. No required props.",
+                  v: "React.ComponentProps<\"div\">. The last grid column: a line-tall slot (h-(--lh)) that centres a single small action, a Button, typically size=\"sm\", on the first line, level with the glyph and the title. No required props.",
                 },
               ]}
             />
@@ -255,7 +255,7 @@ export function DepositCleared() {
       id: "states",
       title: "States",
       description:
-        "Alert is not a control — it reports, it is not operated — so this section reads as the meanings the component can carry rather than interaction states.",
+        "Alert is not a control, it reports, it is not operated, so this section reads as the meanings the component can carry rather than interaction states.",
       blocks: [
         {
           body: (
@@ -314,7 +314,7 @@ export function DepositCleared() {
         },
         {
           body: (
-            <Note tone="action" title="Reading the N/A rows">
+            <Note tone="action" title="An alert reports, it is not operated">
               <p>
                 <strong>hover</strong>, <strong>focus-visible</strong>,{" "}
                 <strong>pressed</strong> and <strong>disabled</strong> are{" "}
@@ -347,7 +347,7 @@ export function DepositCleared() {
               items={[
                 {
                   k: "Role",
-                  v: 'destructive and warning render role="alert" — an ASSERTIVE live region that interrupts whatever the screen reader is saying. default, info and success render role="status" — announced at the next pause. Pass your own role prop to override either.',
+                  v: 'destructive and warning render role="alert", an ASSERTIVE live region that interrupts whatever the screen reader is saying. default, info and success render role="status", announced at the next pause. Pass your own role prop to override either.',
                 },
                 {
                   k: "Accessible name",
@@ -367,7 +367,7 @@ export function DepositCleared() {
               Stock shadcn writes <Code>role=&quot;alert&quot;</Code> on
               every variant. Five variants on one page would interrupt the
               reader five times for three pieces of news that were not
-              urgent — so only <Code>destructive</Code> and{" "}
+              urgent, so only <Code>destructive</Code> and{" "}
               <Code>warning</Code> keep <Code>alert</Code>;{" "}
               <Code>default</Code>, <Code>info</Code> and{" "}
               <Code>success</Code> are <Code>role=&quot;status&quot;</Code>.
@@ -381,13 +381,13 @@ export function DepositCleared() {
       id: "keyboard",
       title: "Keyboard",
       description:
-        "Alert itself places nothing in the tab sequence — it reports, it does not receive focus. The one exception is whatever AlertAction wraps, which keeps that element's own native keyboard contract.",
+        "Alert itself places nothing in the tab sequence: it reports, it does not receive focus. The one exception is whatever AlertAction wraps, which keeps that element's own native keyboard contract.",
       blocks: [
         {
           body: (
             <Meta
               items={[
-                { k: "The alert region", v: "No keyboard behaviour of its own. A role=\"alert\" or role=\"status\" region is announced to a screen reader wherever the user's focus already is — it is not something Tab visits." },
+                { k: "The alert region", v: "No keyboard behaviour of its own. A role=\"alert\" or role=\"status\" region is announced to a screen reader wherever the user's focus already is: it is not something Tab visits." },
                 { k: "AlertAction", v: "Renders a Button (see the Variants specimen's \"Details\"/\"Retry\" actions), so Tab moves focus to it in document order and Space / Enter activates it exactly as documented on the Button page." },
               ]}
             />
@@ -400,7 +400,7 @@ export function DepositCleared() {
       id: "responsive",
       title: "Responsive",
       description:
-        "Alert is a fluid block, not a fixed card — its width, wrapping and column count all follow the parent it is placed in rather than the viewport directly.",
+        "Alert is a fluid block, not a fixed card: its width, wrapping and column count all follow the parent it is placed in rather than the viewport directly.",
       blocks: [
         {
           body: (
@@ -408,11 +408,11 @@ export function DepositCleared() {
               items={[
                 {
                   k: "Layout",
-                  v: "An optical-row grid: a glyph column appears the moment an icon is present (has-[>svg]:grid-cols-[auto_minmax(0,1fr)]) and an action column when AlertAction is present, regardless of container width — it is not a breakpoint-driven reflow, so a narrow Alert and a wide one both keep the icon in its own column, centred on the first line of the title however far the words wrap.",
+                  v: "An optical-row grid: a glyph column appears the moment an icon is present (has-[>svg]:grid-cols-[auto_minmax(0,1fr)]) and an action column when AlertAction is present, regardless of container width: it is not a breakpoint-driven reflow, so a narrow Alert and a wide one both keep the icon in its own column, centred on the first line of the title however far the words wrap.",
                 },
                 {
                   k: "Description wrapping",
-                  v: "AlertDescription is text-balance by default and switches to text-pretty from the md breakpoint (768px) up — a deliberate difference: balance evens out short, narrow lines, and pretty avoids an orphan word on a long one, which only starts to matter once a line has room to run long.",
+                  v: "AlertDescription is text-balance by default and switches to text-pretty from the md breakpoint (768px) up: a deliberate difference: balance evens out short, narrow lines, and pretty avoids an orphan word on a long one, which only starts to matter once a line has room to run long.",
                 },
                 {
                   k: "AlertAction",
@@ -420,7 +420,7 @@ export function DepositCleared() {
                 },
                 {
                   k: "Measured",
-                  v: "No overflow at 375, 768, 1440 or 1920px, under 200% text zoom, or under RTL — consistent with a component with no fixed width and no viewport-keyed classes of its own.",
+                  v: "No overflow at 375, 768, 1440 or 1920px, under 200% text zoom, or under RTL: consistent with a component with no fixed width and no viewport-keyed classes of its own.",
                 },
               ]}
             />

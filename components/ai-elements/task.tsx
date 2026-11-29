@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Collapsible,
   CollapsibleContent,
@@ -7,6 +5,7 @@ import {
 } from "@/components/ui/collapsible";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
+import { Shimmer } from "./shimmer";
 import { ChevronDownIcon, SearchIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 
@@ -43,18 +42,21 @@ export const Task = ({
   className,
   ...props
 }: TaskProps) => (
-  <Collapsible className={cn(className)} defaultOpen={defaultOpen} {...props} />
+  <Collapsible className={className} defaultOpen={defaultOpen} {...props} />
 );
 
 export type TaskTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
   title: string;
+  /** The task is still running: the title shimmers (as reasoning's "Thinking") and the row is `aria-busy`. */
+  loading?: boolean;
 };
 
-// Vendored change: the trigger is a button, not a div, so the keyboard can reach it. With no children it is the quiet disclosure row shared with reasoning and chain of thought (`after:` stretches it to a 44px target); children still replace it through `asChild`.
+// Vendored change: the trigger is a button, not a div, so the keyboard can reach it. With no children it is the quiet disclosure row shared with reasoning and chain of thought (a 44px hit area); children still replace it through `asChild`.
 export const TaskTrigger = ({
   children,
   className,
   title,
+  loading = false,
   ...props
 }: TaskTriggerProps) =>
   children ? (
@@ -63,14 +65,17 @@ export const TaskTrigger = ({
     </CollapsibleTrigger>
   ) : (
     <CollapsibleTrigger
+      aria-busy={loading || undefined}
       className={cn(
-        "disclosure-row optical optical-sm relative rounded-lg type-small text-muted-foreground outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        "disclosure-row disclosure-row-quiet optical optical-sm rounded-lg type-small",
         className
       )}
       {...props}
     >
       <Icon icon={SearchIcon} tone="inherit" />
-      <span className="min-w-0 flex-1 truncate">{title}</span>
+      <span className="min-w-0 flex-1 truncate">
+        {loading ? <Shimmer as="span">{title}</Shimmer> : title}
+      </span>
       <Icon
         data-disclosure-chevron=""
         icon={ChevronDownIcon}
@@ -88,10 +93,11 @@ export const TaskContent = ({
   ...props
 }: TaskContentProps) => (
   <CollapsibleContent
-    className={cn("text-foreground outline-none", className)}
+    className={cn("text-foreground", className)}
     {...props}
   >
-    <div className="mt-3 space-y-2 rounded-xl bg-muted px-4.5 py-3.5">
+    {/* A text band on the optical-xl rhythm: the same space above the lines as beside them. */}
+    <div className="optical-inline optical-xl mt-3 space-y-2 rounded-xl bg-muted py-(--py)">
       {children}
     </div>
   </CollapsibleContent>

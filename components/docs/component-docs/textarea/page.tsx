@@ -11,7 +11,7 @@ export const spec: ComponentDocSpec = {
   name: "textarea",
   omitted: {
     responsive:
-      "Textarea is w-full with no breakpoint rule in textarea.tsx — it fills whatever container width it is given and grows vertically via field-sizing-content from a min-h-20 floor, at every viewport. There is no separate mobile layout: the same element, the same growth behaviour, only the surrounding Field width changes.",
+      "Textarea is w-full with no breakpoint rule in textarea.tsx: it fills whatever container width it is given and grows vertically via field-sizing-content from a min-h-20 floor, at every viewport. There is no separate mobile layout: the same element, the same growth behaviour, only the surrounding Field width changes.",
   },
   sections: [
     {
@@ -19,14 +19,14 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A single multi-line field. It grows with its content via field-sizing-content rather than scrolling internally, down to a minimum height of 80px — this one already holds three lines, taller than its own floor, to show the grow in the resting screenshot rather than only on typing.",
+        "A single multi-line field. It grows with its content via field-sizing-content rather than scrolling internally, down to a minimum height of 80px: this one already holds three lines, taller than its own floor, to show the grow in the resting screenshot rather than only on typing.",
       render: (
         <div className="max-w-sm">
           <Field>
             <FieldLabel htmlFor="textarea-preview">Shipping note</FieldLabel>
             <Textarea
               id="textarea-preview"
-              defaultValue={"Leave at the front desk.\nRing the bell twice — the dog barks at one.\nText on arrival if no one answers."}
+              defaultValue={"Leave at the front desk.\nRing the bell twice: the dog barks at one.\nText on arrival if no one answers."}
             />
             <FieldDescription>Shown to the courier, not the seller.</FieldDescription>
           </Field>
@@ -47,7 +47,7 @@ export const spec: ComponentDocSpec = {
       kind: "snippet",
       id: "usage",
       title: "Usage",
-      description: "The minimal import and call — a labelled field.",
+      description: "The minimal import and call: a labelled field.",
       language: "tsx",
       code: `import { Field, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
@@ -66,7 +66,7 @@ export function ShippingNoteField() {
       id: "examples",
       title: "Examples",
       description:
-        "Textarea composed with Field for the label/description wiring, and paired with FieldError for the invalid case — the same wiring Input uses, since both share Field's plumbing.",
+        "Textarea composed with Field for the label/description wiring, and paired with FieldError for the invalid case: the same wiring Input uses, since both share Field's plumbing.",
       label: "Common compositions",
       render: (
         <FieldGroup className="max-w-lg">
@@ -97,7 +97,7 @@ export function ShippingNoteField() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "Textarea",
@@ -110,7 +110,7 @@ export function ShippingNoteField() {
                 },
                 {
                   k: "Box",
-                  v: "Input's field box at optical-lg — a muted rounded-lg fill with no border, the first line sitting exactly where a one-line Input puts its text — grown to its content with field-sizing-content from an 80px (min-h-20) floor. Hover fills it with the accent.",
+                  v: "Input's field box at optical-lg (a muted rounded-lg fill with no border, the first line sitting exactly where a one-line Input puts its text) grown to its content with field-sizing-content from an 80px (min-h-20) floor. Hover fills it with the accent.",
                 },
                 {
                   k: "disabled",
@@ -118,7 +118,7 @@ export function ShippingNoteField() {
                 },
                 {
                   k: "aria-invalid",
-                  v: "Native ARIA boolean. Draws a 1.5px destructive ring on the filled field (there is no border to recolour) — the single flag the error appearance is keyed on, same as Input.",
+                  v: "Native ARIA boolean. Draws a 1.5px destructive ring on the filled field (there is no border to recolour): the single flag the error appearance is keyed on, same as Input.",
                 },
                 {
                   k: "data-valid",
@@ -126,7 +126,7 @@ export function ShippingNoteField() {
                 },
                 {
                   k: "...props",
-                  v: "Every other native <textarea> attribute (value, onChange, placeholder, rows, readOnly, aria-*, etc.), forwarded directly — Textarea adds no props of its own beyond styling.",
+                  v: "Every other native <textarea> attribute (value, onChange, placeholder, rows, readOnly, aria-*, etc.), forwarded directly: Textarea adds no props of its own beyond styling.",
                 },
               ]}
             />
@@ -139,7 +139,7 @@ export function ShippingNoteField() {
       id: "states",
       title: "States",
       description:
-        "The distinct states Textarea actually renders. Focus the live field to see its outline, hover it to see the accent fill; aria-invalid, data-valid and disabled are visible without interaction.",
+        "The distinct states Textarea actually renders. The live field draws its outline on focus and the accent fill on hover; aria-invalid, data-valid and disabled are visible without interaction.",
       blocks: [
         {
           body: (
@@ -147,7 +147,10 @@ export function ShippingNoteField() {
               <StateCell label="rest" note="Empty: the placeholder says what goes here">
                 <Textarea placeholder="Shipping note" aria-label="Rest" />
               </StateCell>
-              <StateCell label="focus-visible" note="Click or tab into it">
+              <StateCell label="hover" note="The field fills with the accent">
+                <Textarea placeholder="Shipping note" aria-label="Hover" />
+              </StateCell>
+              <StateCell label="focus-visible" note="Ring on keyboard focus">
                 <Textarea placeholder="Shipping note" aria-label="Focus" />
               </StateCell>
               <StateCell label="filled">
@@ -229,11 +232,11 @@ export function ShippingNoteField() {
                 },
                 {
                   k: "Placeholder",
-                  v: "Never a substitute for a label — it is not exposed as the accessible name by most screen readers once a value is entered, and it disappears from view while typing.",
+                  v: "Never a substitute for a label: it is not exposed as the accessible name by most screen readers once a value is entered, and it disappears from view while typing.",
                 },
                 {
                   k: "Target size",
-                  v: "min-h-20 sets an 80px floor, comfortably above --size-target-min (44px) — a multi-line field is never the tight case Input's 40px floor has to justify.",
+                  v: "min-h-20 sets an 80px floor, comfortably above --size-target-min (44px): a multi-line field is never the tight case Input's 40px floor has to justify.",
                 },
               ]}
             />

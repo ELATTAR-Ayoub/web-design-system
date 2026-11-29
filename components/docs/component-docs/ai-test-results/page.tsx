@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { TestResultsExamples, TestResultsPreview, TestResultsStateGrid } from "./test-results-specimen";
@@ -42,7 +42,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry.
         </p>
       ),
     },
@@ -83,7 +83,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: a filled muted card; each suite a background-coloured well, collapsed, the tests listed inside it. <strong>hover</strong>: the suite header (the shared disclosure row) fills with the accent; test rows have none. <strong>focus-visible</strong>: the suite header is a CollapsibleTrigger button and takes the focus ring. <strong>pressed</strong>: N/A — no press feel on the suite row; its trailing chevron turns half a turn when open. <strong>loading</strong>: <code className="type-code">loading</code> with no summary yet draws a header-sized skeleton and sets <code className="type-code">aria-busy</code>; a test or suite with status <code className="type-code">running</code> draws a spinning loader glyph (<code className="type-code">anim-spin</code>) in action ink. <strong>success</strong>: <code className="type-code">passed</code>, success ink and a check circle. <strong>error</strong>: <code className="type-code">failed</code>, error ink, an X circle and, when given, a TestError block with the message in error ink on a faint destructive tint and the stack on the ink surface. <strong>skipped</strong> is its own status, in grey (a skipped test is not an alert); only the summary badge for skipped uses the warning variant. <strong>disabled</strong>: N/A — a suite can be given <code className="type-code">disabled</code> through the Collapsible, but a result list has nothing to disable. <strong>empty</strong>: no <code className="type-code">summary</code> and no children draws an empty card; a summary with <code className="type-code">total</code> 0 says &quot;No tests ran. Check the test filter or the file pattern.&quot; instead of &quot;0 passed&quot;; duration is omitted when it is zero or missing, and the Failed and Skipped counts are omitted at zero.
+                <strong>rest</strong>: a filled muted card; each suite a background-coloured well, collapsed, the tests listed inside it. <strong>hover</strong>: the suite header (the shared disclosure row) fills with the accent; test rows have none. <strong>focus-visible</strong>: the suite header is a CollapsibleTrigger button and takes the focus ring. <strong>pressed</strong>: N/A. No press feel on the suite row; its trailing chevron turns half a turn when open. <strong>loading</strong>: <Code>loading</Code> with no summary yet draws a header-sized skeleton and sets <Code>aria-busy</Code>; a test or suite with status <Code>running</Code> draws a spinning loader glyph (<Code>anim-spin</Code>) in action ink. <strong>success</strong>: <Code>passed</Code>, success ink and a check circle. <strong>error</strong>: <Code>failed</Code>, error ink, an X circle and, when given, a TestError block with the message in error ink on a faint destructive tint and the stack on the ink surface. <strong>skipped</strong> is its own status, in grey (a skipped test is not an alert); only the summary badge for skipped uses the warning variant. <strong>disabled</strong>: N/A. A suite can be given <Code>disabled</Code> through the Collapsible, but a result list has nothing to disable. <strong>empty</strong>: no <Code>summary</Code> and no children draws an empty card; a summary with <Code>total</Code> 0 says &quot;No tests ran. Check the test filter or the file pattern.&quot; instead of &quot;0 passed&quot;; duration is omitted when it is zero or missing, and the Failed and Skipped counts are omitted at zero.
               </p>
             </Note>
           ),
@@ -101,7 +101,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/test-results.tsx.",
       blocks: [
         {
@@ -109,8 +109,8 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "summary?", v: "{ passed, failed, skipped, total: number; duration?: number (ms) } — shared with Summary, Duration and Progress. With no children it draws the default header." },
-                { k: "loading?", v: "boolean, default false — while there is no summary yet, the default header is a skeleton of the same footprint; the card carries aria-busy." },
+                { k: "summary?", v: "{ passed, failed, skipped, total: number; duration?: number (ms) }. Shared with Summary, Duration and Progress. With no children it draws the default header." },
+                { k: "loading?", v: "boolean, default false. While there is no summary yet, the default header is a skeleton of the same footprint; the card carries aria-busy." },
                 { k: "children?", v: "ReactNode." },
                 { k: "className?", v: "string, plus any div props. The card is flex flex-col gap-2 rounded-2xl bg-muted p-2." },
               ]}
@@ -126,7 +126,7 @@ export const spec: ComponentDocSpec = {
                 { k: "TestResultsSummary", v: "div props; default children are a success Badge with the passed count, plus a destructive Badge for failed and a warning Badge for skipped when above zero. Null without a summary." },
                 { k: "TestResultsDuration", v: 'span props; formats ms under a second as "12ms", otherwise seconds with two decimals. Null when the duration is missing or zero.' },
                 { k: "TestResultsProgress", v: "div props; a two-segment bar (passed in success ink, failed in error ink) and a passed/total caption with a percentage. Children replace it. Null without a summary." },
-                { k: "TestResultsContent", v: "div props; flex flex-col gap-2 — the suites sit 8px in from the card and take its concentric radius." },
+                { k: "TestResultsContent", v: "div props; flex flex-col gap-2: the suites sit 8px in from the card and take its concentric radius." },
               ]}
             />
           ),
@@ -136,11 +136,11 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "TestSuite name", v: "string, required — the suite's title." },
+                { k: "TestSuite name", v: "string, required. The suite's title." },
                 { k: "TestSuite status", v: '"passed" | "failed" | "skipped" | "running", required.' },
                 { k: "TestSuite …Collapsible props", v: "open, defaultOpen, onOpenChange pass through. The suite is a rounded-lg well on the background surface." },
                 { k: "TestSuiteName", v: "CollapsibleTrigger props; the shared disclosure row, disclosure-row optical optical-md (32px), rounded-lg: status glyph, the name (children replace the name) and a trailing chevron." },
-                { k: "TestSuiteStats", v: "passed?, failed?, skipped? (default 0) — counts coloured by status ink, hidden at zero; children replace them." },
+                { k: "TestSuiteStats", v: "passed?, failed?, skipped? (default 0). Counts coloured by status ink, hidden at zero; children replace them." },
                 { k: "TestSuiteContent", v: "CollapsibleContent props; px-2 pb-2, its children in a column with a 2px gap (no dividers)." },
               ]}
             />
@@ -152,8 +152,8 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "Test name, status", v: "string and the four statuses, required." },
-                { k: "Test duration?", v: "number (ms) — shows the duration cell when defined." },
-                { k: "Test children?", v: "ReactNode — replaces the default status, name and duration. The row is optical-row optical-sm, wrapping, rounded-sm, type-small; data-state carries the status." },
+                { k: "Test duration?", v: "number (ms). Shows the duration cell when defined." },
+                { k: "Test children?", v: "ReactNode. Replaces the default status, name and duration. The row is optical-row optical-sm, wrapping, rounded-sm, type-small; data-state carries the status." },
                 { k: "TestStatus", v: "span props; the status glyph in the status ink, a data-optical-icon so the row centres it on the first line; children replace the glyph." },
                 { k: "TestName", v: "span props; the test name, flex-1." },
                 { k: "TestDuration", v: 'span props; "<n>ms" from context. Null when the test has no duration.' },
@@ -204,7 +204,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <Note tone="action">
-              When the agent runs a test suite, a wall of console text hides the one failing test. The AgentWorkspace maps a <code className="type-code">test-results</code> tool result to this component in <code className="type-code">ToolOutputView</code> (<code className="type-code">components/agent/workspace/workspace-outputs.tsx</code>): the summary and duration in the header, one TestSuite per suite opened by default when it failed, and a TestError with the message and stack under each failing test; <code className="type-code">tool-output.ts</code> checks the shape first, and a running tool fills the same shape in through tool progress. Vendored changes: raw palette hues became the -ink roles per status (with the added running status taking action ink); the pulsing running dot became a spinning loader on the motion scale; the progress segments and badges use the system tokens and Badge variants; the suite header is the shared disclosure row in the nav type role; skipped is grey, not an alert; a loading skeleton and a no-tests-ran line were added.
+              When the agent runs a test suite, a wall of console text hides the one failing test. The AgentWorkspace maps a <Code>test-results</Code> tool result to this component in <Code>ToolOutputView</Code> (<Code>components/agent/workspace/workspace-outputs.tsx</Code>): the summary and duration in the header, one TestSuite per suite opened by default when it failed, and a TestError with the message and stack under each failing test; <Code>tool-output.ts</Code> checks the shape first, and a running tool fills the same shape in through tool progress. Vendored changes: raw palette hues became the -ink roles per status (with the added running status taking action ink); the pulsing running dot became a spinning loader on the motion scale; the progress segments and badges use the system tokens and Badge variants; the suite header is the shared disclosure row in the nav type role; skipped is grey, not an alert; a loading skeleton and a no-tests-ran line were added.
             </Note>
           ),
         },

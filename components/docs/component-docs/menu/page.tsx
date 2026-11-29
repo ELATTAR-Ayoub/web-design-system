@@ -98,10 +98,10 @@ function MenubarSpecimen() {
 export const spec: ComponentDocSpec = {
   name: "menu",
   omitted: {
-    usage: "There is no separate minimal call to show beyond DropdownMenu, ContextMenu and Menubar's own — each has a full Usage section on its own page, and the Preview above already shows all three side by side. A fourth snippet here would either repeat one of those three or invent a shape none of them actually is.",
-    api: "menu exports no component of its own to table. DropdownMenu, ContextMenu and Menubar are three separately-tested exports on three different Radix primitives — each has its own root, trigger and content props (Menubar's row of triggers, ContextMenu's pointer anchor) — so a props list here would either merge three APIs into one that does not exist, or duplicate one of the three and drift the moment it changed.",
-    states: "The row states are the same in all three because the row is the same class string (Why below): rest in muted ink, highlighted bg-accent with foreground ink, destructive ink with a bg-destructive/10 highlight, 40% opacity when disabled, and a disabledReason that stays reachable. Each component's own page draws them, with its loading, empty and error menus, against its own trigger — a fourth copy here would only drift.",
-    responsive: "Positioning is entirely Radix's collision-aware Popper for DropdownMenu and ContextMenu, and the browser's own inline layout for Menubar's row of triggers — each repositions or wraps independently, and neither is something this decision page configures. See DropdownMenu, ContextMenu and Menubar's own pages for their specific reflow.",
+    usage: "There is no separate minimal call to show beyond DropdownMenu, ContextMenu and Menubar's own: each has a full Usage section on its own page, and the Preview above already shows all three side by side. A fourth snippet here would either repeat one of those three or invent a shape none of them actually is.",
+    api: "menu exports no component of its own to table. DropdownMenu, ContextMenu and Menubar are three separately-tested exports on three different Radix primitives: each has its own root, trigger and content props (Menubar's row of triggers, ContextMenu's pointer anchor), so a props list here would either merge three APIs into one that does not exist, or duplicate one of the three and drift the moment it changed.",
+    states: "The row states are the same in all three because the row is the same class string (Why below): rest in muted ink, highlighted bg-accent with foreground ink, destructive ink with a bg-destructive/10 highlight, 40% opacity when disabled, and a disabledReason that stays reachable. Each component's own page draws them, with its loading, empty and error menus, against its own trigger: a fourth copy here would only drift.",
+    responsive: "Positioning is entirely Radix's collision-aware Popper for DropdownMenu and ContextMenu, and the browser's own inline layout for Menubar's row of triggers: each repositions or wraps independently, and neither is something this decision page configures. See DropdownMenu, ContextMenu and Menubar's own pages for their specific reflow.",
   },
   sections: [
     {
@@ -109,7 +109,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "The three components this capability actually is, side by side: a trigger you place, a panel that opens at the pointer, and a row of always-visible triggers. Open each — the panels are identical: one panel, one optical-md row, one label, separator and shortcut, defined once (see Why below).",
+        "The three components this capability actually is, side by side: a trigger you place, a panel that opens at the pointer, and a row of always-visible triggers. The panels are identical: one panel, one optical-md row, one label, separator and shortcut, defined once (see Why below).",
       label: "DropdownMenu · ContextMenu · Menubar",
       render: (
         <Row align="start" className="items-stretch">
@@ -188,17 +188,17 @@ export const spec: ComponentDocSpec = {
       blocks: [
         {
           body: (
-            <ul className="type-body list-disc space-y-2 pl-5 text-muted-foreground">
+            <ul className="type-body list-disc space-y-2 ps-5 text-muted-foreground">
               <li>
-                <Code>DropdownMenu</Code> — opens against a trigger you place. The
+                <Code>DropdownMenu</Code>: opens against a trigger you place. The
                 default choice.
               </li>
               <li>
-                <Code>ContextMenu</Code> — opens at the pointer on right-click,
+                <Code>ContextMenu</Code>: opens at the pointer on right-click,
                 with no visible trigger of its own.
               </li>
               <li>
-                <Code>Menubar</Code> — a row of always-visible triggers, for a
+                <Code>Menubar</Code>: a row of always-visible triggers, for a
                 desktop-style command bar rather than one button&rsquo;s menu.
               </li>
             </ul>
@@ -216,7 +216,7 @@ export const spec: ComponentDocSpec = {
             <div className="space-y-4">
               <p className="type-body text-muted-foreground">
                 It is natural to ask for <Code>menu</Code> as the shared body of
-                the menu components. That body already exists — it just lives in{" "}
+                the menu components. That body already exists: it just lives in{" "}
                 <Code>dropdown-menu.tsx</Code> rather than in a module of its own.
               </p>
               <p className="type-body text-muted-foreground">
@@ -233,7 +233,7 @@ export const spec: ComponentDocSpec = {
                 same in every one of them.
               </p>
               <p className="type-body text-muted-foreground">
-                What differs is the Radix primitive underneath — where the panel
+                What differs is the Radix primitive underneath, where the panel
                 anchors (a trigger, the pointer, a row of triggers) and the props
                 that come with it. A separate <Code>menu</Code> component would
                 have to pick one of those or hide all three behind a mode switch,
@@ -253,12 +253,12 @@ export const spec: ComponentDocSpec = {
       blocks: [
         {
           body: (
-            <ul className="type-body list-disc space-y-2 pl-5 text-muted-foreground">
+            <ul className="type-body list-disc space-y-2 ps-5 text-muted-foreground">
               <li>
                 <Code>role=&quot;menu&quot;</Code> on the content and{" "}
                 <Code>role=&quot;menuitem&quot;</Code> (or{" "}
                 <Code>menuitemcheckbox</Code>/<Code>menuitemradio</Code> for a
-                checked item) on each entry — none of this system&rsquo;s three
+                checked item) on each entry: none of this system&rsquo;s three
                 wrappers sets a role explicitly; all of it comes from Radix&rsquo;s
                 own primitives.
               </li>
@@ -271,14 +271,14 @@ export const spec: ComponentDocSpec = {
                 <Code>MenubarTrigger</Code> names its own menu directly.
               </li>
               <li>
-                Closing returns focus to the trigger that opened the menu —
+                Closing returns focus to the trigger that opened the menu:
                 clicking an item, pressing <Code>Escape</Code>, or clicking
                 outside all restore it, so a keyboard user never loses their
                 place after acting.
               </li>
               <li>
                 A destructive item (the <Code>variant=&quot;destructive&quot;</Code>{" "}
-                shown on Delete in the Preview above) changes colour only —
+                shown on Delete in the Preview above) changes colour only:
                 pair it with wording that already says what it does, since
                 colour is never the sole signal per RULES §7.
               </li>
@@ -294,7 +294,7 @@ export const spec: ComponentDocSpec = {
       blocks: [
         {
           body: (
-            <ul className="type-body list-disc space-y-2 pl-5 text-muted-foreground">
+            <ul className="type-body list-disc space-y-2 ps-5 text-muted-foreground">
               <li>
                 All three are built on Radix and share its menu keyboard model:
                 arrow keys move between items, <Code>Enter</Code> and{" "}

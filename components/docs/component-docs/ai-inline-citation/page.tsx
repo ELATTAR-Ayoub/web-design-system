@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { InlineCitationExamples, InlineCitationPreview, InlineCitationStateGrid } from "./inline-citation-specimen";
 import { meta } from "./meta";
@@ -52,7 +52,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It is built on the system HoverCard, Badge, Carousel, Button and Icon.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It is built on the system HoverCard, Badge, Carousel, Button and Icon.
         </p>
       ),
     },
@@ -98,7 +98,7 @@ export const spec: ComponentDocSpec = {
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest</strong>: a secondary Badge (the optical pill, 22px), one step after the text (ms-1), showing the first source&apos;s hostname. <strong>hover</strong>: the badge takes the accent fill, the cited text gets
-                a rounded bg-accent highlight (<code className="type-code">group-hover:bg-accent</code> on InlineCitationText) and the card opens at once,
+                a rounded bg-accent highlight (<Code>group-hover:bg-accent</Code> on InlineCitationText) and the card opens at once,
                 with no open or close delay. <strong>focus-visible</strong>: the same card opens on focus, and the badge shows the system-wide 2px
                 ring. <strong>pressed</strong>: no separate treatment; the badge is not a button. <strong>open</strong>: the badge holds the accent fill while its card is open; the card is a HoverCard
                 portalled outside the text. With several sources the carousel pages between them; the index reads &quot;1/3&quot; and updates on
@@ -127,7 +127,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/inline-citation.tsx.",
       blocks: [
         {
@@ -222,13 +222,13 @@ export const spec: ComponentDocSpec = {
               <p>
                 A claim is more useful when the reader can check it where it stands. InlineCitation attaches the source to the sentence, and the card
                 gives the title, the address and the passage without leaving the page. In the AgentWorkspace,{" "}
-                <code className="type-code">components/agent/workspace/workspace-reply.tsx</code> rewrites markers like [1] and [2] in a reply into
+                <Code>components/agent/workspace/workspace-reply.tsx</Code> rewrites markers like [1] and [2] in a reply into
                 links, and the reply&apos;s markdown renders each one as an InlineCitation whose card holds an InlineCitationSource per source (the
                 carousel header appears only when there is more than one). It also passes{" "}
-                <code className="type-code">tabIndex={"{0}"}</code> to the badge, which is now the default.
+                <Code>tabIndex={"{0}"}</Code> to the badge, which is now the default.
               </p>
               <p className="mt-3">
-                The vendored changes: the trigger drops <code className="type-code">rounded-full</code> because Badge already carries the pill
+                The vendored changes: the trigger drops <Code>rounded-full</Code> because Badge already carries the pill
                 radius; the badge is focusable by default; a URL that does not parse shows as itself instead of throwing; the carousel Previous and Next, which were raw buttons with no target beyond a 16px icon, are now Buttons at icon-sm that disable at the ends; the
                 Source and Quote use the type-nav, type-identifier and type-small roles; and the index syncs its state in a microtask so setState
                 is not called synchronously in an effect.

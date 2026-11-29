@@ -20,8 +20,8 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "empty",
   omitted: {
-    keyboard: "Empty itself holds no focusable element and defines no keyboard behaviour — any affordance it composes (a Button in EmptyContent) has its own keyboard behaviour, documented on that component's own page.",
-    responsive: "Empty is a flex column at every breakpoint, constrained only by EmptyHeader's and EmptyContent's max-w-sm — there is no breakpoint-specific rule in empty.tsx to document separately from that fixed constraint, and nothing here reflows, scrolls or mirrors differently across widths.",
+    keyboard: "Empty itself holds no focusable element and defines no keyboard behaviour: any affordance it composes (a Button in EmptyContent) has its own keyboard behaviour, documented on that component's own page.",
+    responsive: "Empty is a flex column at every breakpoint, constrained only by EmptyHeader's and EmptyContent's max-w-sm: there is no breakpoint-specific rule in empty.tsx to document separately from that fixed constraint, and nothing here reflows, scrolls or mirrors differently across widths.",
   },
   sections: [
     {
@@ -112,11 +112,11 @@ export function EmptyStash() {
       id: "examples",
       title: "Examples",
       description:
-        "Same component, completely different copy and action — the first is empty because the user is new, the second because their filters are too narrow. Brand-specific empty states belong to the product that needs them, not to the chassis.",
+        "Same component, completely different copy and action: the first is empty because the user is new, the second because their filters are too narrow. Brand-specific empty states belong to the product that needs them, not to the chassis.",
       label: "First-time user vs. narrowed filters",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
-          <Panel label="Empty Stash — first-time user">
+          <Panel label="Empty Stash: first-time user">
             <Empty>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
@@ -134,7 +134,7 @@ export function EmptyStash() {
             </Empty>
           </Panel>
 
-          <Panel label="No search results — filters too narrow">
+          <Panel label="No search results: filters too narrow">
             <Empty>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
@@ -171,7 +171,7 @@ export function EmptyStash() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent.",
       blocks: [
         {
@@ -179,7 +179,7 @@ export function EmptyStash() {
           body: (
             <p className="type-small text-muted-foreground">
               React.ComponentProps&lt;&quot;div&quot;&gt;. No required props.
-              The filled frame — rounded-xl bg-muted with px-6 py-10, no border; a
+              The filled frame: rounded-xl bg-muted with px-6 py-10, no border; a
               flex column with gap-4, centred content, text-balance.
             </p>
           ),
@@ -222,7 +222,7 @@ export function EmptyStash() {
                 },
                 {
                   k: "EmptyContent",
-                  v: "React.ComponentProps<\"div\">. Holds the one primary way forward — typically a single Button.",
+                  v: "React.ComponentProps<\"div\">. Holds the one primary way forward: typically a single Button.",
                 },
               ]}
             />
@@ -235,16 +235,16 @@ export function EmptyStash() {
       id: "states",
       title: "States",
       description:
-        "Empty is not a control and has no async lifecycle of its own — it is the static content a page shows once loading has finished and there is genuinely nothing to display. The interaction and async states below are N/A for that reason.",
+        "Empty is not a control and has no async lifecycle of its own: it is the static content a page shows once loading has finished and there is genuinely nothing to display. The interaction and async states below are N/A for that reason.",
       blocks: [
         {
           body: (
             <Meta
               items={[
-                { k: "rest / empty", v: "The only state Empty ever renders — there is no other shape for it to take." },
-                { k: "hover · focus-visible · pressed · disabled", v: "N/A — Empty itself is not interactive; any affordance it carries (a Button in EmptyContent) has its own states, audited on the Button page." },
-                { k: "loading", v: "N/A — Empty is what a screen shows after loading finishes with nothing to show, not a loading indicator itself. Use Skeleton while content is still arriving." },
-                { k: "success", v: "N/A — Empty has no completion of its own to signal." },
+                { k: "rest / empty", v: "The only state Empty ever renders: there is no other shape for it to take." },
+                { k: "hover · focus-visible · pressed · disabled", v: "N/A: Empty itself is not interactive; any affordance it carries (a Button in EmptyContent) has its own states, audited on the Button page." },
+                { k: "loading", v: "N/A: Empty is what a screen shows after loading finishes with nothing to show, not a loading indicator itself. Use Skeleton while content is still arriving." },
+                { k: "success", v: "N/A: Empty has no completion of its own to signal." },
               ]}
             />
           ),
@@ -255,7 +255,7 @@ export function EmptyStash() {
               A blank panel with &ldquo;No results&rdquo; and nothing else is
               an unfinished screen, not a valid empty state. Every Empty needs
               a reason (EmptyDescription) and exactly one primary way forward
-              (EmptyContent) — never zero, and rarely more than one.
+              (EmptyContent), never zero, and rarely more than one.
             </Note>
           ),
         },
@@ -266,7 +266,7 @@ export function EmptyStash() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "Empty renders plain, unstyled-for-a11y <div>/<p> markup — it carries no role or live region of its own, because it is static content rather than an async state announcement.",
+        "Empty renders plain, unstyled-for-a11y <div>/<p> markup: it carries no role or live region of its own, because it is static content rather than an async state announcement.",
       blocks: [
         {
           body: (
@@ -274,11 +274,11 @@ export function EmptyStash() {
               items={[
                 {
                   k: "Role",
-                  v: "None — Empty, EmptyHeader, EmptyMedia and EmptyContent are all plain <div>s; EmptyDescription is a <p>. No ARIA role or live region is set anywhere in empty.tsx.",
+                  v: "None: Empty, EmptyHeader, EmptyMedia and EmptyContent are all plain <div>s; EmptyDescription is a <p>. No ARIA role or live region is set anywhere in empty.tsx.",
                 },
                 {
                   k: "Announcing the transition into empty",
-                  v: "If Empty replaces content that was just loading, pair it with your own aria-busy or live region upstream — Empty itself does not announce that a transition happened, only render the resulting static content.",
+                  v: "If Empty replaces content that was just loading, pair it with your own aria-busy or live region upstream: Empty itself does not announce that a transition happened, only render the resulting static content.",
                 },
                 {
                   k: "Accessible name",

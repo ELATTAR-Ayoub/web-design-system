@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ListChecksIcon, MessageCircleIcon, ZapIcon } from "lucide-react";
+import { ChevronsUpDownIcon, ListChecksIcon, MessageCircleIcon, ZapIcon } from "lucide-react";
 import type { Tool } from "ai";
 
 import {
@@ -167,7 +167,8 @@ function VoiceSection({
             disabled={disabled}
             aria-label={`Read-aloud voice: ${selected?.label ?? "System default"}`}
           >
-            <span className="min-w-0 flex-1 truncate text-left">{selected?.label ?? "System default"}</span>
+            <span className="min-w-0 flex-1 truncate text-start">{selected?.label ?? "System default"}</span>
+            <Icon icon={ChevronsUpDownIcon} size="sm" tone="muted" aria-hidden />
           </Button>
         </VoiceSelectorTrigger>
         <VoiceSelectorContent title="Read-aloud voice">

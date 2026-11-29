@@ -24,7 +24,7 @@ export const spec: ComponentDocSpec = {
       notes: (
         <>
           <p className="type-small text-muted-foreground">
-            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry.
+            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry.
           </p>
           <p className="type-small mt-2 text-muted-foreground">
             {"It needs the media-chrome package, which supplies the controls as web components. AudioPlayerElement takes either a src URL or the AI SDK's speech audio object (base64 and mediaType). Wrap the player in your own border and padding, as the specimens do; it has none."}
@@ -72,7 +72,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/audio-player.tsx.",
       blocks: [
         {

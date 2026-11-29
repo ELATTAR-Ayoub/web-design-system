@@ -74,9 +74,10 @@ export const Confirmation = ({
 
   return (
     <ConfirmationContext.Provider value={contextValue}>
-      {/* Vendored change: an approved request reads as done (the success callout) unless the caller picks a variant. */}
+      {/* Vendored change: an approved request reads as done (the success callout) unless the caller picks a variant.
+          The Alert's own optical-row grid stacks title and actions; no flex layout merged over it. */}
       <Alert
-        className={cn("flex flex-col gap-2", className)}
+        className={className}
         data-state={state}
         variant={variant ?? (approval.approved === true ? "success" : "default")}
         {...props}
@@ -91,7 +92,7 @@ export const ConfirmationTitle = ({
   className,
   ...props
 }: ConfirmationTitleProps) => (
-  <AlertDescription className={cn("inline", className)} {...props} />
+  <AlertDescription className={className} {...props} />
 );
 
 export interface ConfirmationRequestProps {
@@ -164,7 +165,11 @@ export const ConfirmationActions = ({
 
   return (
     <div
-      className={cn("flex items-center justify-end gap-2 self-end", className)}
+      // The text column of the Alert's grid (beside a glyph when there is one), buttons at its end.
+      className={cn(
+        "flex items-center justify-end gap-2 group-has-[>svg]/alert:col-start-2",
+        className
+      )}
       {...props}
     />
   );

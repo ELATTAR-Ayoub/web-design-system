@@ -1,5 +1,3 @@
-"use client";
-
 import { CopyIcon, RefreshCcwIcon } from "lucide-react";
 
 import {

@@ -38,14 +38,14 @@ export function StaleClosureSpecimen() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Panel label="Closed over directly" note="stale">
           <p className="type-identifier min-h-6 text-muted-foreground">
-            {stale || "—"}
+            {stale || "None"}
           </p>
           <p className="type-small mt-2 text-muted-foreground">
             Frozen at whatever the value was when the interval was created.
           </p>
         </Panel>
         <Panel label="Read through useLatest" note="current">
-          <p className="type-identifier min-h-6 text-action-ink">{fresh || "—"}</p>
+          <p className="type-identifier min-h-6 text-action-ink">{fresh || "None"}</p>
           <p className="type-small mt-2 text-muted-foreground">
             The same loop, never rebuilt, seeing the committed value.
           </p>

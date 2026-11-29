@@ -2,7 +2,7 @@ import { Flame, Gavel, Layers, TrendingUp } from "lucide-react";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Panel } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { Icon } from "@/components/ui/icon";
 import {
@@ -40,7 +40,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "With a viewport — one shared panel that resizes between triggers, and a caret that slides beneath whichever trigger is open. Open Packs, then Marketplace, and watch it travel. This is the default.",
+        "With a viewport: one shared panel that resizes between triggers, and a caret that slides beneath whichever trigger is open. Moving from Packs to Marketplace carries it across. This is the default.",
       render: (
         <Panel label="With a viewport" flush>
           <div className="flex min-h-64 items-start justify-center px-5 pt-5 pb-40">
@@ -158,11 +158,11 @@ export function TopNav() {
       id: "variants",
       title: "Variants",
       description:
-        "Without a viewport, each item owns its own panel instead of sharing one resizing surface — right when the panels are very different sizes. The indicator is the caret naming the open trigger, and it is not an active-page marker; that stays aria-current plus the current link's own look: the accent fill, the nav weight and, inside a panel, a bar on inline-start.",
+        "Without a viewport, each item owns its own panel instead of sharing one resizing surface: right when the panels are very different sizes. The indicator is the caret naming the open trigger, and it is not an active-page marker; that stays aria-current plus the current link's own look: the accent fill, the nav weight and, inside a panel, a bar on inline-start.",
       label: "viewport={false}, and the indicator",
       render: (
         <div className="space-y-6">
-          <Panel label="Without a viewport — each item owns its panel" note="viewport={false}" flush>
+          <Panel label="Without a viewport: each item owns its panel" note="viewport={false}" flush>
             <div className="flex min-h-56 items-start justify-center px-5 pt-5 pb-32">
               <NavigationMenu viewport={false}>
                 <NavigationMenuList>
@@ -188,7 +188,7 @@ export function TopNav() {
             </div>
           </Panel>
 
-          <Panel label="Indicator — the caret that names the open trigger" flush>
+          <Panel label="The caret that names the open trigger" flush>
             <div className="flex min-h-56 items-start justify-center px-5 pt-5 pb-32">
               <NavigationMenu>
                 <NavigationMenuList>
@@ -226,8 +226,116 @@ export function TopNav() {
     },
     {
       kind: "disclosure",
+      id: "states",
+      title: "States",
+      description:
+        "A trigger rests in muted ink, takes the accent fill on hover and while its panel is open (the chevron turns half a turn), and draws the focus ring from the keyboard. The current link keeps the fill and takes the strong weight; a disabled trigger dims to 40% and leaves the tab order.",
+      blocks: [
+        {
+          body: (
+            <StateGrid cols={3}>
+              <StateCell label="rest">
+                <NavigationMenu viewport={false}>
+                  <NavigationMenuList>
+                    <NavigationMenuItem>
+                      <NavigationMenuTrigger>Packs</NavigationMenuTrigger>
+                      <NavigationMenuContent>
+                        <ul className="grid w-60 gap-1">
+                          <li>
+                            <NavigationMenuLink asChild>
+                              <a href="#states">Eclipse Vault</a>
+                            </NavigationMenuLink>
+                          </li>
+                        </ul>
+                      </NavigationMenuContent>
+                    </NavigationMenuItem>
+                  </NavigationMenuList>
+                </NavigationMenu>
+              </StateCell>
+              <StateCell label="hover and open" note="Accent fill, the chevron turns">
+                <NavigationMenu viewport={false}>
+                  <NavigationMenuList>
+                    <NavigationMenuItem>
+                      <NavigationMenuTrigger>Packs</NavigationMenuTrigger>
+                      <NavigationMenuContent>
+                        <ul className="grid w-60 gap-1">
+                          <li>
+                            <NavigationMenuLink asChild>
+                              <a href="#states">Eclipse Vault</a>
+                            </NavigationMenuLink>
+                          </li>
+                        </ul>
+                      </NavigationMenuContent>
+                    </NavigationMenuItem>
+                  </NavigationMenuList>
+                </NavigationMenu>
+              </StateCell>
+              <StateCell label="focus-visible" note="Ring on keyboard focus">
+                <NavigationMenu viewport={false}>
+                  <NavigationMenuList>
+                    <NavigationMenuItem>
+                      <NavigationMenuTrigger>Packs</NavigationMenuTrigger>
+                      <NavigationMenuContent>
+                        <ul className="grid w-60 gap-1">
+                          <li>
+                            <NavigationMenuLink asChild>
+                              <a href="#states">Eclipse Vault</a>
+                            </NavigationMenuLink>
+                          </li>
+                        </ul>
+                      </NavigationMenuContent>
+                    </NavigationMenuItem>
+                  </NavigationMenuList>
+                </NavigationMenu>
+              </StateCell>
+              <StateCell label="current" note="data-active: fill and strong weight">
+                <NavigationMenu viewport={false}>
+                  <NavigationMenuList>
+                    <NavigationMenuItem>
+                      <NavigationMenuLink asChild active className={navigationMenuTriggerStyle()}>
+                        <a href="#states" aria-current="page">Leaderboard</a>
+                      </NavigationMenuLink>
+                    </NavigationMenuItem>
+                  </NavigationMenuList>
+                </NavigationMenu>
+              </StateCell>
+              <StateCell label="disabled" note="40%, out of the tab order">
+                <NavigationMenu viewport={false}>
+                  <NavigationMenuList>
+                    <NavigationMenuItem>
+                      <NavigationMenuTrigger disabled>Packs</NavigationMenuTrigger>
+                      <NavigationMenuContent>
+                        <ul className="grid w-60 gap-1">
+                          <li>
+                            <NavigationMenuLink asChild>
+                              <a href="#states">Eclipse Vault</a>
+                            </NavigationMenuLink>
+                          </li>
+                        </ul>
+                      </NavigationMenuContent>
+                    </NavigationMenuItem>
+                  </NavigationMenuList>
+                </NavigationMenu>
+              </StateCell>
+            </StateGrid>
+          ),
+        },
+        {
+          body: (
+            <Note tone="action" title="Reading the N/A rows">
+              Loading, empty, error and success are N/A: a navigation menu is a
+              set of links the page already knows. A panel that fetches its
+              links shows its own Skeleton rows inside{" "}
+              <Code>NavigationMenuContent</Code>, as a menu panel does.
+            </Note>
+          ),
+        },
+      ],
+    },
+    {
+      kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "NavigationMenu",
@@ -236,7 +344,7 @@ export function TopNav() {
               items={[
                 {
                   k: "viewport",
-                  v: "boolean. Default: true — one shared panel that resizes between triggers. false gives each item its own panel, which is right when the panels are very different sizes.",
+                  v: "boolean. Default: true, one shared panel that resizes between triggers. false gives each item its own panel, which is right when the panels are very different sizes.",
                 },
                 { k: "...props", v: "Every Radix NavigationMenuPrimitive.Root prop, forwarded directly." },
               ]}
@@ -250,10 +358,10 @@ export function TopNav() {
               items={[
                 {
                   k: "active",
-                  v: 'boolean. Marks the current destination: accent fill, the nav weight instead of small and, inside a panel, a 2px bar on inline-start with a gap each side (reel 10). Radix writes data-active="" (an empty string, not the literal "true"), so style it with the data-active: Tailwind variant — data-[active=true] matches nothing.',
+                  v: 'boolean. Marks the current destination: accent fill, the nav weight instead of small and, inside a panel, a 2px bar on inline-start with a gap each side (reel 10). Radix writes data-active="" (an empty string, not the literal "true"), so style it with the data-active: Tailwind variant, data-[active=true] matches nothing.',
                 },
                 { k: "Box", v: "An optical-md row (32px at 14/20): a leading Icon placed as a direct child gets the optical inset, so callers pass no padding or gap. rounded-md in the top row, rounded-sm inside a panel (the panel's 14px corner minus its 8px inset)." },
-                { k: "asChild", v: "boolean. Renders the single child via Radix Slot — the usual way to pair it with next/link's Link or a plain <a>." },
+                { k: "asChild", v: "boolean. Renders the single child via Radix Slot: the usual way to pair it with next/link's Link or a plain <a>." },
               ]}
             />
           ),
@@ -262,11 +370,11 @@ export function TopNav() {
           label: "navigationMenuTriggerStyle()",
           body: (
             <p className="type-small text-muted-foreground">
-              The trigger&rsquo;s class-variance-authority function — an{" "}
+              The trigger&rsquo;s class-variance-authority function: an{" "}
               <Code>optical optical-md</Code> row (32px, <Code>rounded-md</Code>), the
-              chevron its trailing optical icon — for a{" "}
+              chevron its trailing optical icon: for a{" "}
               <Code>NavigationMenuLink</Code> that is a plain link rather than a trigger with
-              a panel — pass it to the link&rsquo;s <Code>className</Code> so both sit level in the
+              a panel: pass it to the link&rsquo;s <Code>className</Code> so both sit level in the
               row (see Leaderboard in the Preview above).
             </p>
           ),
@@ -276,7 +384,7 @@ export function TopNav() {
           body: (
             <p className="type-small text-muted-foreground">
               The caret pointing at the open trigger. Optional, and it is{" "}
-              <strong>not</strong> an active-page marker — RULES §3 reserves that role for{" "}
+              <strong>not</strong> an active-page marker: RULES §3 reserves that role for{" "}
               <Code>aria-current</Code> plus the current link&rsquo;s accent fill and nav weight.
             </p>
           ),
@@ -294,8 +402,8 @@ export function TopNav() {
             <Meta
               items={[
                 { k: "Trigger", v: "aria-expanded reflects the panel's open state." },
-                { k: "Active destination", v: 'NavigationMenuLink active sets data-active="" — read with the data-active: variant, not data-[active=true].' },
-                { k: "aria-current on the actual current page", v: 'The trigger/link pattern here marks a destination as active within the panel; the top-nav pattern this composes into still needs aria-current="page" set by hand on whichever item is the current page — the accent fill alone is not announced.' },
+                { k: "Active destination", v: 'NavigationMenuLink active sets data-active="", read with the data-active: variant, not data-[active=true].' },
+                { k: "aria-current on the actual current page", v: 'The trigger/link pattern here marks a destination as active within the panel; the top-nav pattern this composes into still needs aria-current="page" set by hand on whichever item is the current page: the accent fill alone is not announced.' },
               ]}
             />
           ),
@@ -334,14 +442,14 @@ export function TopNav() {
           body: (
             <p className="type-small text-muted-foreground">
               The shared viewport is sized by its content, so a panel whose grid names a
-              fixed width can overflow a narrow screen — <Code>max-w-[calc(100vw-2rem)]</Code>{" "}
+              fixed width can overflow a narrow screen: <Code>max-w-[calc(100vw-2rem)]</Code>{" "}
               is the hard stop that prevents it, and the call site&rsquo;s own grid (
               <Code>md:w-140 md:grid-cols-2</Code> in the Preview above) is responsive on top
               of that so there is nothing left to clip. Below <Code>lg</Code> the viewport
               wrapper spans the screen and centres on it rather than on the (often narrower,
-              off-centre) menu row — without that, a capped panel centred on its row could
-              still start off-screen. The <Code>viewport={false}</Code> branch — each item&rsquo;s
-              own panel — carries the identical cap, since it has no shared viewport to
+              off-centre) menu row: without that, a capped panel centred on its row could
+              still start off-screen. The <Code>viewport={false}</Code> branch: each item&rsquo;s
+              own panel: carries the identical cap, since it has no shared viewport to
               inherit it from.
             </p>
           ),

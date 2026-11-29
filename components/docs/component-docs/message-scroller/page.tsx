@@ -26,13 +26,13 @@ import { MessageScrollerAddDemo } from "./message-scroller-showcase";
 const TRANSCRIPT = [
   { id: "m1", from: "agent", text: "Morning. Three sets on your watchlist moved overnight." },
   { id: "m2", from: "user", text: "Which three?" },
-  { id: "m3", from: "agent", text: "Eclipse Vault, Origin Pulse and Nightfall. Eclipse is the outlier — up 14% on twice the usual volume." },
+  { id: "m3", from: "agent", text: "Eclipse Vault, Origin Pulse and Nightfall. Eclipse is the outlier: up 14% on twice the usual volume." },
   { id: "m4", from: "user", text: "Anything unusual about the volume?" },
   { id: "m5", from: "agent", text: "It is concentrated. Four accounts account for most of it, and all four bought within the same eleven minutes." },
   { id: "m6", from: "user", text: "Show me what I hold in that set." },
   { id: "m7", from: "agent", text: "Six cards, two of them graded. At this morning's mark that is $2,481.00, up $312.00 since Friday." },
   { id: "m8", from: "user", text: "Leave it. What about Nightfall?" },
-  { id: "m9", from: "agent", text: "Flat on price, but the float shrank — nine sealed packs left listed, down from thirty-one." },
+  { id: "m9", from: "agent", text: "Flat on price, but the float shrank: nine sealed packs left listed, down from thirty-one." },
   { id: "m10", from: "user", text: "Watch it and tell me if it drops below five." },
   { id: "m11", from: "agent", text: "Set. I will message you the moment the listed count crosses five, and again if it clears out entirely." },
 ] as const;
@@ -66,11 +66,11 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A transcript viewport that manages its own scroll: fades its overflowing edge, offers a jump-to-end button while you are reading back, and can anchor on a named message. From @shadcn/react, not Radix. Starts with two turns — nothing to scroll to yet, so the button has nothing to offer. Press \"Add message\" and watch it fade in the moment the transcript actually outgrows the viewport.",
+        "A transcript viewport that manages its own scroll: fades its overflowing edge, offers a jump-to-end button while you are reading back, and can anchor on a named message. From @shadcn/react, not Radix. Starts with two turns: nothing to scroll to yet, so the button has nothing to offer. Press \"Add message\" and watch it fade in the moment the transcript actually outgrows the viewport.",
       render: (
         <Panel
           label="Add message"
-          note="starts at the top — the button appears once there is somewhere to jump to"
+          note="starts at the top: the button appears once there is somewhere to jump to"
           flush
           bodyClassName="h-80"
         >
@@ -167,7 +167,7 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
       render: (
         <Panel
           label="The same eleven turns, starting at the live edge"
-          note="defaultScrollPosition=&quot;end&quot; — the default"
+          note="defaultScrollPosition=&quot;end&quot;: the default"
           flush
           bodyClassName="h-80"
         >
@@ -233,7 +233,7 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
               that <Code>components/ui</Code>, <Code>components/agent</Code>{" "}
               and the foundations all travel as-is. The next project may need
               a transcript that jumps to a cited message or prepends older
-              history, and for that this is the right starting point —
+              history, and for that this is the right starting point:
               deleting it because nothing in this repo imports it would
               remove the one piece the next project is most likely to reach
               for first.
@@ -253,7 +253,7 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "The provider, the frame, and the hooks it exposes.",
       blocks: [
         {
@@ -319,10 +319,10 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
             <Meta
               items={[
                 { k: "direction", v: "\"start\" | \"end\", optional, defaults to \"end\"." },
-                { k: "variant / size", v: "Forwarded straight to the underlying Button. Default variant=\"secondary\", size=\"icon-sm\" — a 32px optical square (a circle, as a pill), drawn on bg-background with shadow-lg so it floats over the thread, bg-accent on hover." },
+                { k: "variant / size", v: "Forwarded straight to the underlying Button. Default variant=\"secondary\", size=\"icon-sm\": a 32px optical square (a circle, as a pill), drawn on bg-background with shadow-lg so it floats over the thread, bg-accent on hover." },
                 {
                   k: "Visibility",
-                  v: "Hides itself — opacity and a translate off its own edge — the moment that direction has nowhere left to go, rather than unmounting.",
+                  v: "Opacity and a translate off its own edge: the moment that direction has nowhere left to go, rather than unmounting.",
                 },
               ]}
             />
@@ -347,19 +347,19 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
       id: "states",
       title: "States",
       description:
-        "The one interactive element this component renders is MessageScrollerButton, a real Button underneath — its states are Button's, plus the hidden state this component adds on top.",
+        "The one interactive element this component renders is MessageScrollerButton, a real Button underneath: its states are Button's, plus the hidden state this component adds on top.",
       blocks: [
         {
           body: (
             <Meta
               items={[
-                { k: "rest / hover / focus-visible / pressed", v: "Native Button states — see the Button page. This component sets no visual state of its own beyond them." },
+                { k: "rest / hover / focus-visible / pressed", v: "Native Button states: see the Button page. This component sets no visual state of its own beyond them." },
                 {
                   k: "hidden",
-                  v: "data-active=\"false\" — faded to 0 opacity and translated off its own edge on --duration-slow, once that direction has no travel left. Not display:none, so it never abruptly disappears under focus.",
+                  v: "data-active=\"false\": faded to 0 opacity and translated off its own edge on --duration-slow, once that direction has no travel left. Not display:none, so it never abruptly disappears under focus.",
                 },
-                { k: "loading / disabled / success / empty (button)", v: "N/A — the button has no async action of its own; scrolling is synchronous." },
-                { k: "empty / loading / failed (thread)", v: "Drawn by the caller inside MessageScrollerContent, at the start edge where older turns would arrive — so the live edge, and the reader's place, never move. Shown below." },
+                { k: "loading / disabled / success / empty (button)", v: "N/A: the button has no async action of its own; scrolling is synchronous." },
+                { k: "empty / loading / failed (thread)", v: "Drawn by the caller inside MessageScrollerContent, at the start edge where older turns would arrive: so the live edge, and the reader's place, never move. Shown below." },
               ]}
             />
           ),
@@ -465,7 +465,7 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
                 },
                 {
                   k: "MessageScrollerViewport",
-                  v: "A plain scrollable region (overflow-y-auto) with no explicit role or live-region announcement in source — it is a native scroll container, not an ARIA widget.",
+                  v: "A plain scrollable region (overflow-y-auto) with no explicit role or live-region announcement in source: it is a native scroll container, not an ARIA widget.",
                 },
               ]}
             />
@@ -483,10 +483,10 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
             <Meta
               items={[
                 { k: "Tab / Shift+Tab", v: "Moves focus to and from MessageScrollerButton in document order, when it is visible." },
-                { k: "Space / Enter", v: "Activates the button — native Button behaviour." },
+                { k: "Space / Enter", v: "Activates the button: native Button behaviour." },
                 {
                   k: "Inside the viewport",
-                  v: "Arrow keys, Page Up/Down, Home and End scroll the region as they would any native overflow-y: auto element — the component adds no custom key handling of its own.",
+                  v: "Arrow keys, Page Up/Down, Home and End scroll the region as they would any native overflow-y: auto element, the component adds no custom key handling of its own.",
                 },
               ]}
             />
@@ -507,11 +507,11 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
               items={[
                 {
                   k: "Sizing",
-                  v: "MessageScroller is size-full min-h-0 flex-col — it takes exactly the box its parent gives it and never grows past it, which is what lets the same component sit inside a fixed-height panel on desktop and a full-height mobile sheet without a prop change.",
+                  v: "MessageScroller is size-full min-h-0 flex-col: it takes exactly the box its parent gives it and never grows past it, which is what lets the same component sit inside a fixed-height panel on desktop and a full-height mobile sheet without a prop change.",
                 },
                 {
                   k: "Narrow widths",
-                  v: "MessageScrollerItem is min-w-0 shrink-0, so a wide child (a long unbroken token, a table) scrolls within its own item rather than forcing the whole viewport wider — measured with no overflow at 375, 768, 1440 or 1920.",
+                  v: "MessageScrollerItem is min-w-0 shrink-0, so a wide child (a long unbroken token, a table) scrolls within its own item rather than forcing the whole viewport wider: measured with no overflow at 375, 768, 1440 or 1920.",
                 },
                 {
                   k: "200% zoom",

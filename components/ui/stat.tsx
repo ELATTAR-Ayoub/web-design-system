@@ -83,7 +83,7 @@ export function Stat({
       data-state={state}
       data-disabled={disabled || undefined}
       aria-disabled={disabled || undefined}
-      className={cn("min-w-0", disabled && "opacity-45", className)}
+      className={cn("min-w-0", disabled && "opacity-40", className)}
     >
       <p className="type-label text-muted-foreground">{label}</p>
 

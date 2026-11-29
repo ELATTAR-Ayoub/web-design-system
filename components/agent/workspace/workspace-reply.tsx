@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
@@ -392,7 +392,7 @@ export function WorkspaceUserMessage({ turn, transport, className }: WorkspaceUs
         </Attachments>
       ) : null}
       {files.length ? (
-        <Attachments className="ml-auto w-fit justify-end" variant="inline">
+        <Attachments className="ms-auto w-fit justify-end" variant="inline">
           {files.map((a) => (
             <Attachment className="cursor-default" data={toData(a)} key={a.id}>
               <AttachmentPreview />
@@ -843,13 +843,15 @@ export function WorkspaceReply({
               <AlertTitle>{e.fatal ? "Something went wrong" : "That step didn't finish"}</AlertTitle>
               <AlertDescription>
                 <p>{e.message}</p>
-                {e.fatal && canRetry ? (
-                  <Button className="mt-3" onClick={retry} variant="outline">
-                    <Icon icon={RotateCcwIcon} size="md" tone="inherit" />
+              </AlertDescription>
+              {e.fatal && canRetry ? (
+                <AlertAction>
+                  <Button onClick={retry} size="sm" variant="outline">
+                    <Icon icon={RotateCcwIcon} size="sm" tone="inherit" />
                     Retry
                   </Button>
-                ) : null}
-              </AlertDescription>
+                </AlertAction>
+              ) : null}
             </Alert>
           ))}
           {showError ? (
@@ -858,11 +860,13 @@ export function WorkspaceReply({
               <AlertTitle>Something went wrong</AlertTitle>
               <AlertDescription>
                 <p>{transport.error?.message}</p>
-                <Button className="mt-3" onClick={retry} variant="outline">
-                  <Icon icon={RotateCcwIcon} size="md" tone="inherit" />
+              </AlertDescription>
+              <AlertAction>
+                <Button onClick={retry} size="sm" variant="outline">
+                  <Icon icon={RotateCcwIcon} size="sm" tone="inherit" />
                   Retry
                 </Button>
-              </AlertDescription>
+              </AlertAction>
             </Alert>
           ) : null}
 

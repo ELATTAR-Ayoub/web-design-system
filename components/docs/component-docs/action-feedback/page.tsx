@@ -146,7 +146,7 @@ export const spec: ComponentDocSpec = {
           label: "The host states press smooths",
           body: (
             <StateGrid cols={3}>
-              <StateCell label="rest" note="Hover it: colour at 240ms, the 1px rise at 420ms">
+              <StateCell label="rest" note="On hover: colour at 240ms, the 1px rise at 420ms">
                 <Button>Publish</Button>
               </StateCell>
               <StateCell label="loading" note="Button loading · the spinner takes the icon slot; nothing moves">

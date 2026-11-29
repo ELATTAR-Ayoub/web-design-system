@@ -82,12 +82,12 @@ const panelOverlayClassName =
   "fixed inset-0 isolate z-50 bg-scrim data-open:anim-enter data-closed:anim-exit [--enter-y:0px] [--enter-scale:1]"
 const panelTitleClassName = "type-h4 text-foreground"
 const panelDescriptionClassName =
-  "type-small text-muted-foreground *:[a]:text-action-ink *:[a]:underline *:[a]:underline-offset-[0.2em]"
+  "type-small text-muted-foreground prose-links"
 // A scrolling body between a sheet's or drawer's header and footer.
 const panelBodyClassName = "min-h-0 flex-1 overflow-y-auto p-4"
 const panelCloseClassName =
-  // overflow-visible: Button's overflow-hidden would clip the ::after hit area.
-  "absolute end-3 top-3 overflow-visible rounded-[calc(var(--radius-2xl)-(--spacing(3)))] after:absolute after:-inset-1.5"
+  // 32 + 2 × 6 = the 44 target.
+  "absolute end-3 top-3 rounded-[calc(var(--radius-2xl)-(--spacing(3)))] hit-area [--hit-block:--spacing(1.5)] [--hit-inline:--spacing(1.5)]"
 
 function PanelClose({
   close: Close,

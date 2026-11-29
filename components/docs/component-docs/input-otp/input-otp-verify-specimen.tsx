@@ -12,6 +12,7 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { Spinner } from "@/components/ui/spinner";
+import { Code } from "@/components/ds/kit";
 
 const VALID_CODE = "408291";
 
@@ -38,7 +39,7 @@ export function VerifyCodeSpecimen() {
   return (
     <div className="w-full max-w-sm space-y-4 text-center">
       <p className="type-small text-muted-foreground">
-        Enter the code sent to your email. Try <span className="type-code">408291</span>.
+        Enter the code sent to your email. Try <Code>408291</Code>.
       </p>
       <InputOTP
         key={key}
@@ -49,15 +50,15 @@ export function VerifyCodeSpecimen() {
         aria-invalid={invalid}
       >
         <InputOTPGroup>
-          <InputOTPSlot index={0} aria-invalid={invalid} />
-          <InputOTPSlot index={1} aria-invalid={invalid} />
-          <InputOTPSlot index={2} aria-invalid={invalid} />
+          <InputOTPSlot index={0} />
+          <InputOTPSlot index={1} />
+          <InputOTPSlot index={2} />
         </InputOTPGroup>
         <InputOTPSeparator />
         <InputOTPGroup>
-          <InputOTPSlot index={3} aria-invalid={invalid} />
-          <InputOTPSlot index={4} aria-invalid={invalid} />
-          <InputOTPSlot index={5} aria-invalid={invalid} />
+          <InputOTPSlot index={3} />
+          <InputOTPSlot index={4} />
+          <InputOTPSlot index={5} />
         </InputOTPGroup>
       </InputOTP>
 

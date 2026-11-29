@@ -1,5 +1,3 @@
-"use client";
-
 import { Task, TaskContent, TaskItem, TaskItemFile, TaskTrigger } from "@/components/ai-elements/task";
 import { Button } from "@/components/ui/button";
 import { Panel, StateCell, StateGrid } from "@/components/ds/kit";

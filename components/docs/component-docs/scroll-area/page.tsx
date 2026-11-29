@@ -15,6 +15,21 @@ const PACKS = [
   "Origin Pulse",
 ];
 
+const STATE_ROWS = ["Row 1", "Row 2", "Row 3", "Row 4", "Row 5", "Row 6"];
+
+/** The six short rows each state cell scrolls. */
+function StateRows() {
+  return (
+    <div className="space-y-2 p-2">
+      {STATE_ROWS.map((row) => (
+        <p key={row} className="type-small text-foreground">
+          {row}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 export const spec: ComponentDocSpec = {
   name: "scroll-area",
   sections: [
@@ -23,7 +38,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A styled scroll container with its own drawn rail — used wherever a list is taller than its panel: filter lists, the possible-hits gallery, notification panels.",
+        "A styled scroll container with its own drawn rail, used wherever a list is taller than its panel: filter lists, the possible-hits gallery, notification panels.",
       render: (
         <Panel label="Possible hits" className="max-w-sm">
           <ScrollArea className="h-64" aria-label="Possible hits">
@@ -71,11 +86,11 @@ export function PossibleHits() {
       kind: "showcase",
       id: "examples",
       title: "Examples",
-      description: "Vertical and horizontal ScrollArea, each with an explicit dimension on its scrolling axis. The horizontal rail is a ScrollBar orientation=\"horizontal\" passed as a child — without it Radix keeps the viewport's x-overflow hidden and the rail cannot scroll.",
+      description: "Vertical and horizontal ScrollArea, each with an explicit dimension on its scrolling axis. The horizontal rail is a ScrollBar orientation=\"horizontal\" passed as a child: without it Radix keeps the viewport's x-overflow hidden and the rail cannot scroll.",
       label: "Vertical and horizontal",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
-          <Panel label="Vertical — possible hits">
+          <Panel label="Possible hits">
             <ScrollArea className="h-64" aria-label="Possible hits">
               <div className="flex flex-col gap-1 p-2">
                 {Array.from({ length: 14 }).map((_, i) => (
@@ -92,7 +107,7 @@ export function PossibleHits() {
             </ScrollArea>
           </Panel>
 
-          <Panel label="Horizontal — card set rail">
+          <Panel label="Card set rail">
             <ScrollArea className="w-full" aria-label="Card set rail">
               <div className="flex gap-3 p-4">
                 {PACKS.map((name) => (
@@ -128,7 +143,7 @@ export function PossibleHits() {
       label: "Native scrollbar-thin vs. composed ScrollArea",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
-          <Panel label="Native — scrollbar-thin">
+          <Panel label="Scrollbar-thin">
             <div
               className="scrollbar-thin scrollbar-gutter-stable h-52 overflow-y-scroll rounded-lg bg-muted"
               tabIndex={0}
@@ -147,7 +162,7 @@ export function PossibleHits() {
             </div>
           </Panel>
 
-          <Panel label="Composed — ScrollArea">
+          <Panel label="ScrollArea">
             <ScrollArea className="h-52" aria-label="Vertical ScrollArea example">
               <div className="flex flex-col gap-1 p-2">
                 {Array.from({ length: 12 }).map((_, i) => (
@@ -176,7 +191,7 @@ export function PossibleHits() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "ScrollArea forwards every prop to Radix's ScrollAreaPrimitive.Root beyond the className merge and the viewport tab-stop wiring below.",
       blocks: [
         {
@@ -186,7 +201,7 @@ export function PossibleHits() {
               items={[
                 {
                   k: "aria-label / aria-labelledby",
-                  v: "Read off the root and moved onto the scrollable viewport, along with role=\"group\" and its tabIndex={0}. Always pass one — see Accessibility.",
+                  v: "Read off the root and moved onto the scrollable viewport, along with role=\"group\" and its tabIndex={0}. Always pass one: see Accessibility.",
                 },
                 {
                   k: "...props",
@@ -226,20 +241,17 @@ export function PossibleHits() {
             <StateGrid cols={4}>
               <StateCell label="rest">
                 <ScrollArea className="h-20 w-32" aria-label="Rest state example">
-                  <div className="space-y-2 p-2">
-                    {Array.from({ length: 6 }).map((_, i) => (
-                      <p key={i} className="type-small text-foreground">Row {i + 1}</p>
-                    ))}
-                  </div>
+                  <StateRows />
                 </ScrollArea>
               </StateCell>
-              <StateCell label="focus-visible" note="Tab to it">
+              <StateCell label="hover" note="The thumb darkens under the pointer">
+                <ScrollArea className="h-20 w-32" aria-label="Hover state example">
+                  <StateRows />
+                </ScrollArea>
+              </StateCell>
+              <StateCell label="focus-visible" note="Ring on keyboard focus">
                 <ScrollArea className="h-20 w-32" aria-label="Focus-visible state example">
-                  <div className="space-y-2 p-2">
-                    {Array.from({ length: 6 }).map((_, i) => (
-                      <p key={i} className="type-small text-foreground">Row {i + 1}</p>
-                    ))}
-                  </div>
+                  <StateRows />
                 </ScrollArea>
               </StateCell>
             </StateGrid>
@@ -252,7 +264,7 @@ export function PossibleHits() {
                 <strong>pressed</strong>, <strong>loading</strong>,{" "}
                 <strong>disabled</strong>, <strong>error</strong> and{" "}
                 <strong>success</strong> are N/A: ScrollArea is a passive
-                container, not a control with a value or an outcome of its own —
+                container, not a control with a value or an outcome of its own:
                 those states belong to whatever is placed inside it.
                 An empty message belongs to the content, not to ScrollArea.
               </p>
@@ -266,7 +278,7 @@ export function PossibleHits() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "Radix hides the native rail and does not make its viewport focusable on its own. This component's viewport carries tabIndex={0} and a 2px ring-colour outline inset 2px inside its edge (focus-visible:outline-2 -outline-offset-2) so the region stays reachable and arrow-scrollable from the keyboard — the correction this file's own header comment documents.",
+        "Radix hides the native rail and does not make its viewport focusable on its own. This component's viewport carries tabIndex={0} and a 2px ring-colour outline inset 2px inside its edge (focus-visible:outline-2 -outline-offset-2) so the region stays reachable and arrow-scrollable from the keyboard, the correction this file's own header comment documents.",
       blocks: [
         {
           body: (
@@ -274,15 +286,15 @@ export function PossibleHits() {
               items={[
                 {
                   k: "Role",
-                  v: "role=\"group\" on the viewport, but only when a label is supplied — see below.",
+                  v: "role=\"group\" on the viewport, but only when a label is supplied: see below.",
                 },
                 {
                   k: "Accessible name",
-                  v: "None by default. aria-label or aria-labelledby passed to ScrollArea is read off the root and moved onto the viewport along with its tab stop — a keyboard stop with no name announces as nothing, so always pass one.",
+                  v: "None by default. aria-label or aria-labelledby passed to ScrollArea is read off the root and moved onto the viewport along with its tab stop: a keyboard stop with no name announces as nothing, so always pass one.",
                 },
                 {
                   k: "Focus order",
-                  v: "The viewport carries tabIndex={0}, joining the tab order in document position — a positive tabindex is deliberately avoided so it cannot jump the page's order.",
+                  v: "The viewport carries tabIndex={0}, joining the tab order in document position: a positive tabindex is deliberately avoided so it cannot jump the page's order.",
                 },
                 {
                   k: "Target size",
@@ -317,7 +329,7 @@ export function PossibleHits() {
       id: "responsive",
       title: "Responsive",
       description:
-        "ScrollArea takes exactly the box its host gives it — the reflow question is really \"what decides that box's size\", and this component is not it.",
+        "ScrollArea takes exactly the box its host gives it: the reflow question is really \"what decides that box's size\", and this component is not it.",
       blocks: [
         {
           body: (
@@ -325,11 +337,11 @@ export function PossibleHits() {
               items={[
                 {
                   k: "Sizing",
-                  v: "ScrollArea sets no width or height of its own beyond size-full rounded-[inherit] on the viewport — the caller's own className (a fixed h-64, a flex-1 inside a panel) decides how much room it has at any breakpoint, and content past that box scrolls rather than resizing it.",
+                  v: "ScrollArea sets no width or height of its own beyond size-full rounded-[inherit] on the viewport: the caller's own className (a fixed h-64, a flex-1 inside a panel) decides how much room it has at any breakpoint, and content past that box scrolls rather than resizing it.",
                 },
                 {
                   k: "The scrollbar",
-                  v: "ScrollBar is h-2.5 / w-2.5 regardless of viewport — it does not grow into a wider, easier-to-grab touch target on narrow screens, which is why the viewport itself stays keyboard- and touch-scrollable independent of the drawn thumb (see Keyboard above).",
+                  v: "ScrollBar is h-2.5 / w-2.5 regardless of viewport: it does not grow into a wider, easier-to-grab touch target on narrow screens, which is why the viewport itself stays keyboard- and touch-scrollable independent of the drawn thumb (see Keyboard above).",
                 },
                 {
                   k: "Measured",

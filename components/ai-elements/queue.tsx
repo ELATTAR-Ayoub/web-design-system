@@ -1,5 +1,3 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
@@ -113,11 +111,14 @@ export const QueueItemDescription = ({
 
 export type QueueItemActionsProps = ComponentProps<"div">;
 
+// A line-tall slot (like AlertAction): the 28px buttons centre on the 20px
+// line and overhang into the row's own padding, so the row keeps its height
+// without any negative margin.
 export const QueueItemActions = ({
   className,
   ...props
 }: QueueItemActionsProps) => (
-  <div className={cn("flex gap-1", className)} {...props} />
+  <div className={cn("flex h-(--lh) shrink-0 items-center gap-1", className)} {...props} />
 );
 
 export type QueueItemActionProps = Omit<
@@ -125,7 +126,7 @@ export type QueueItemActionProps = Omit<
   "variant" | "size"
 >;
 
-// Vendored change: `size-auto rounded p-1` overrode the icon-button ladder with a raw size. The action is always visible (a hover-only control cannot be found by touch or by eye, reel 03); it is drawn at icon-xs, pulled back to the line with negative block margin and given a 40px hit area by `after:`.
+// Vendored change: `size-auto rounded p-1` overrode the icon-button ladder with a raw size. The action is always visible (a hover-only control cannot be found by touch or by eye, reel 03); it is drawn at icon-xs inside the line-tall actions slot, and `hit-area` reaches 44px tall (2px either side, so neighbours meet in their gap).
 export const QueueItemAction = ({
   className,
   children,
@@ -133,7 +134,7 @@ export const QueueItemAction = ({
 }: QueueItemActionProps) => (
   <Button
     className={cn(
-      "-my-1 overflow-visible after:absolute after:-inset-1.5",
+      "hit-area overflow-visible [--hit-inline:--spacing(0.5)]",
       className
     )}
     size="icon-xs"
@@ -197,7 +198,7 @@ export const QueueList = ({
   className,
   ...props
 }: QueueListProps) => (
-  <ScrollArea className={cn("mt-2 -mb-1", className)} {...props}>
+  <ScrollArea className={cn("mt-2", className)} {...props}>
     <div className="max-h-40 pr-4">
       <ul>{children}</ul>
     </div>
@@ -225,7 +226,7 @@ export const QueueSectionTrigger = ({
 }: QueueSectionTriggerProps) => (
   <CollapsibleTrigger
     className={cn(
-      "disclosure-row optical optical-md rounded-lg type-nav text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+      "disclosure-row optical optical-md rounded-lg type-nav text-muted-foreground hover:text-foreground",
       className
     )}
     type="button"

@@ -49,7 +49,7 @@ const tabsListVariants = cva(
 )
 
 const tabsTriggerVariants = cva(
-  "relative z-10 optical inline-flex flex-1 items-center justify-center type-nav whitespace-nowrap text-muted-foreground transition-colors duration-normal ease-enter outline-none group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 aria-invalid:text-destructive-ink [&_svg]:pointer-events-none data-active:bg-transparent data-active:text-foreground",
+  "relative z-10 optical inline-flex flex-1 items-center justify-center type-nav whitespace-nowrap text-muted-foreground transition-colors duration-normal ease-enter group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-ring disabled:pointer-events-none disabled:opacity-40 aria-invalid:text-destructive-ink [&_svg]:pointer-events-none data-active:bg-transparent data-active:text-foreground",
   {
     variants: {
       variant: {
@@ -127,7 +127,7 @@ function TabsContent({
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn("flex-1 type-small outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", className)}
+      className={cn("flex-1 type-small focus-ring", className)}
       {...props}
     />
   )

@@ -1,5 +1,3 @@
-"use client";
-
 import { Plan, PlanAction, PlanContent, PlanDescription, PlanFooter, PlanHeader, PlanTitle, PlanTrigger } from "@/components/ai-elements/plan";
 import { Button } from "@/components/ui/button";
 import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
@@ -11,7 +9,7 @@ function Steps() {
     <ol className="flex flex-col gap-2">
       {STEPS.map((step, i) => (
         <li className="flex items-start gap-3" key={step}>
-          <span className="w-5 shrink-0 text-right type-number-sm text-muted-foreground">{i + 1}</span>
+          <span className="w-5 shrink-0 text-end type-number-sm text-muted-foreground">{i + 1}</span>
           <span className="type-body">{step}</span>
         </li>
       ))}

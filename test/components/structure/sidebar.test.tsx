@@ -13,6 +13,7 @@ import {
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
+  SidebarMenuAction,
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -23,6 +24,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
+  SidebarTriggerReserve,
   useSidebar,
 } from "@/components/ui/sidebar";
 import { OVERLAY_AXE_OPTIONS, expectFocusRing } from "../helpers";
@@ -392,6 +394,90 @@ describe("SidebarRail", () => {
     const rail = container.querySelector('[data-slot="sidebar-rail"]')!;
     expect(rail).toHaveAttribute("aria-label", "Toggle Sidebar");
     expect(rail).toHaveAttribute("tabindex", "-1");
+  });
+});
+
+describe("Pinned toggle: sides, reserve and header alignment", () => {
+  it("tells the shell which side the panel is on, so a right sidebar pins the toggle top-end", () => {
+    const { container } = render(
+      <SidebarProvider>
+        <Sidebar side="right">
+          <SidebarContent />
+        </Sidebar>
+        <SidebarTrigger />
+      </SidebarProvider>,
+    );
+    expect(container.querySelector('[data-slot="sidebar"]')).toHaveAttribute("data-sidebar-side", "right");
+    const wrapper = container.querySelector('[data-slot="sidebar-wrapper"]')!;
+    // The pin side is one flag the slot, the toggle and the reserve all read.
+    expect(wrapper.className).toContain("ltr:has-[[data-sidebar-side=right]]:[--sidebar-pin-end:1]");
+    expect(wrapper.className).toContain("[--sidebar-trigger-room-end:");
+    const slot = container.querySelector('[data-slot="sidebar-trigger-slot"]')!;
+    expect(slot.className).toContain("order-[calc(2*var(--sidebar-pin-end)-1)]");
+  });
+
+  it("centres the toggle on the header's optical band instead of a fixed offset", () => {
+    render(shell());
+    const trigger = screen.getByRole("button", { name: "Collapse sidebar" });
+    expect(trigger.className).toContain("var(--sidebar-header-py)-var(--py)");
+    expect(trigger.className).not.toMatch(/(^|\s)top-2(\s|$)/);
+  });
+
+  it("exports a reserve that holds the toggle's footprint in a content header", () => {
+    const { container } = render(
+      <SidebarProvider>
+        <Sidebar>
+          <SidebarContent />
+        </Sidebar>
+        <SidebarTrigger />
+        <SidebarInset>
+          <header className="optical optical-lg flex">
+            <SidebarTriggerReserve />
+            <span>Title</span>
+          </header>
+        </SidebarInset>
+      </SidebarProvider>,
+    );
+    const reserve = container.querySelector('[data-slot="sidebar-trigger-reserve"]')!;
+    expect(reserve).toHaveAttribute("aria-hidden", "true");
+    // Shown only while the toggle would sit over the header, on its side.
+    expect(reserve.className).toContain("[display:var(--sidebar-reserve,none)]");
+    expect(reserve.className).toContain("order-[calc(2*var(--sidebar-pin-end,0)-1)]");
+  });
+});
+
+describe("SidebarMenuAction", () => {
+  const row = (props: React.ComponentProps<typeof SidebarMenuAction>) => (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton>Draft</SidebarMenuButton>
+              <SidebarMenuAction aria-label="Delete draft" {...props} />
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+
+  it("hides a plain action until hover only on hover-capable pointers", () => {
+    render(row({ showOnHover: true }));
+    expect(screen.getByRole("button", { name: "Delete draft" }).className).toContain("pointer-fine:opacity-0");
+  });
+
+  it("never hides a destructive action behind hover (reel 03)", () => {
+    render(row({ showOnHover: true, destructive: true }));
+    const action = screen.getByRole("button", { name: "Delete draft" });
+    expect(action).toHaveAttribute("data-destructive", "true");
+    expect(action.className).not.toMatch(/opacity-0/);
+    expect(action.className).toContain("hover:text-destructive-ink");
+  });
+
+  it("reaches the 44px target with the shared hit area", () => {
+    render(row({}));
+    expect(screen.getByRole("button", { name: "Delete draft" })).toHaveClass("hit-area");
   });
 });
 

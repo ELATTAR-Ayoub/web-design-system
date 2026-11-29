@@ -167,7 +167,7 @@ function ComposerAttachment({
         </Attachment>
       </AttachmentHoverCardTrigger>
       <AttachmentHoverCardContent>
-        <div className="space-y-3">
+        <div className="flex flex-col gap-3">
           {category === "image" && attachment.type === "file" && attachment.url ? (
             <div className="flex max-h-96 w-80 items-center justify-center overflow-hidden rounded-lg bg-muted">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -180,7 +180,7 @@ function ComposerAttachment({
               />
             </div>
           ) : null}
-          <div className="space-y-1 px-0.5">
+          <div className="flex flex-col gap-1">
             <p className="type-nav">{label}</p>
             {attachment.mediaType ? (
               <p className="type-identifier text-muted-foreground">{attachment.mediaType}</p>
@@ -602,7 +602,7 @@ export function WorkspaceComposer({
           <PopoverContent
             align="end"
             aria-label="Effort"
-            className="w-64 p-3.5"
+            className="w-64"
             onCloseAutoFocus={(event) => {
               event.preventDefault();
               textareaRef.current?.focus();
@@ -739,7 +739,7 @@ export function WorkspaceComposer({
               {compact ? null : secondary}
             </PromptInputTools>
 
-            <div className="ml-auto flex shrink-0 items-center gap-1">
+            <div className="ms-auto flex shrink-0 items-center gap-1">
               {compact ? null : meters}
               {dictationControl}
               <ComposerSubmit disabled={disabled} hasText={value.trim().length > 0} onStop={onStop} status={status} />
@@ -814,7 +814,7 @@ export function WorkspaceComposer({
         {compact ? (
           <div className="mt-2 flex items-center gap-1 px-1" data-slot="composer-below">
             {secondary}
-            <div className="ml-auto">{meters}</div>
+            <div className="ms-auto">{meters}</div>
           </div>
         ) : null}
       </div>

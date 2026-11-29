@@ -159,7 +159,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Put content in SheetBody, not directly between the header and footer — SheetBody is min-h-0 flex-1 overflow-y-auto, and dropping raw children between the bands means they will not scroll and can push the footer's actions off the bottom of the screen.",
+        "Put content in SheetBody, not directly between the header and footer: SheetBody is min-h-0 flex-1 overflow-y-auto, and dropping raw children between the bands means they will not scroll and can push the footer's actions off the bottom of the screen.",
       language: "tsx",
       code: `import {
   Sheet,
@@ -199,7 +199,7 @@ export function FilterSheet() {
       id: "variants",
       title: "Variants",
       description:
-        "side controls which edge the sheet slides from — top, right, bottom or left. Left and right cap at sm:max-w-sm; top and bottom span the full width and size to their content.",
+        "side controls which edge the sheet slides from: top, right, bottom or left. Left and right cap at sm:max-w-sm; top and bottom span the full width and size to their content.",
       label: "side",
       render: (
         <Row>
@@ -241,7 +241,7 @@ export function FilterSheet() {
       id: "states",
       title: "States",
       description:
-        "The filter sheet waits on one thing — the count of packs the filters match. While it recounts, the count is a Skeleton of its own line and Apply carries the loading; when nothing matches, the sheet says so and names the filter to loosen; when the count fails, the filters are kept and the retry is the button already under the reader's thumb. Open each.",
+        "The filter sheet waits on one thing: the count of packs the filters match. While it recounts, the count is a Skeleton of its own line and Apply carries the loading; when nothing matches, the sheet says so and names the filter to loosen; when the count fails, the filters are kept and the retry is the button already under the reader's thumb. Each trigger opens one of them.",
       label: "Filter packs: counting · no matches · error",
       render: (
         <StateGrid cols={3}>
@@ -336,7 +336,7 @@ export function FilterSheet() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "Sheet / SheetTrigger / SheetClose",
@@ -345,7 +345,7 @@ export function FilterSheet() {
               items={[
                 {
                   k: "Sheet",
-                  v: "Forwards every prop to Radix DialogPrimitive.Root (Sheet is built on the same Dialog primitive as Dialog itself, not a distinct Radix package) — open, onOpenChange, defaultOpen, modal.",
+                  v: "Forwards every prop to Radix DialogPrimitive.Root (Sheet is built on the same Dialog primitive as Dialog itself, not a distinct Radix package): open, onOpenChange, defaultOpen, modal.",
                 },
                 { k: "SheetTrigger", v: "Radix DialogPrimitive.Trigger. Pass asChild to use an existing element as the trigger." },
                 { k: "SheetClose", v: "Radix DialogPrimitive.Close. asChild lets any element dismiss the sheet on click." },
@@ -361,7 +361,7 @@ export function FilterSheet() {
                 { k: "side", v: "\"top\" · \"right\" · \"bottom\" · \"left\". Default: \"right\"." },
                 {
                   k: "showCloseButton",
-                  v: "boolean. Default: true. The ✕ is a ghost Button size=\"icon-sm\" (a 32px optical square) pinned top-3 end-3 — the inline end, so it moves to the left under RTL — with a radius concentric to the sheet's corner and a widened ::after hit area. false removes it and the header's end reserve with it.",
+                  v: "boolean. Default: true. The ✕ is a ghost Button size=\"icon-sm\" (a 32px optical square) pinned top-3 end-3 (the inline end, so it moves to the left under RTL) with a radius concentric to the sheet's corner and a widened ::after hit area. false removes it and the header's end reserve with it.",
                 },
                 {
                   k: "...props",
@@ -378,11 +378,11 @@ export function FilterSheet() {
               items={[
                 {
                   k: "SheetHeader",
-                  v: "React.ComponentProps<\"div\"> plus icon?: ReactNode. A muted band with no border — the same header Dialog uses: an optical-row at optical-lg, title in type-h4, shrink-0 so it stays put while the body scrolls, and pe-14 reserved at the end for the close button when it is shown. icon is a leading glyph (glyph-lg, 20px) centred on the title's first line and set as far from the edge as from the text, however the title wraps — the Preview's Filters sheet passes one.",
+                  v: "React.ComponentProps<\"div\"> plus icon?: ReactNode. A muted band with no border, the same header Dialog uses: an optical-row at optical-lg, title in type-h4, shrink-0 so it stays put while the body scrolls, and pe-14 reserved at the end for the close button when it is shown. icon is a leading glyph (glyph-lg, 20px) centred on the title's first line and set as far from the edge as from the text, however the title wraps: the Preview's Filters sheet passes one.",
                 },
                 {
                   k: "SheetBody",
-                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto p-4 — the only zone that scrolls. min-h-0 is load-bearing: a flex child's default min-height: auto refuses to shrink below its content, so flex-1 overflow-y-auto alone still grows the column and pushes the footer off-screen.",
+                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto p-4: the only zone that scrolls. min-h-0 is load-bearing: a flex child's default min-height: auto refuses to shrink below its content, so flex-1 overflow-y-auto alone still grows the column and pushes the footer off-screen.",
                 },
                 {
                   k: "SheetFooter",
@@ -397,7 +397,7 @@ export function FilterSheet() {
           body: (
             <Meta
               items={[
-                { k: "SheetTitle", v: "Radix DialogPrimitive.Title. Required for the same reason as DialogTitle — it supplies aria-labelledby, and is needed even when visually redundant with a heading already on the page." },
+                { k: "SheetTitle", v: "Radix DialogPrimitive.Title. Required for the same reason as DialogTitle: it supplies aria-labelledby, and is needed even when visually redundant with a heading already on the page." },
                 { k: "SheetDescription", v: "Radix DialogPrimitive.Description. Supplies aria-describedby when present." },
               ]}
             />
@@ -410,7 +410,7 @@ export function FilterSheet() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "Built on the same Radix DialogPrimitive as Dialog, so it carries the identical modal semantics — a focus trap, restored focus on close, and the trigger/title/description ARIA wiring.",
+        "Built on the same Radix DialogPrimitive as Dialog, so it carries the identical modal semantics: a focus trap, restored focus on close, and the trigger/title/description ARIA wiring.",
       blocks: [
         {
           body: (
@@ -423,7 +423,7 @@ export function FilterSheet() {
                 },
                 {
                   k: "Focus management",
-                  v: "On open, focus moves into the content; it is trapped there while open and returns to the trigger on close — identical to Dialog.",
+                  v: "On open, focus moves into the content; it is trapped there while open and returns to the trigger on close: identical to Dialog.",
                 },
                 {
                   k: "Dismissal",
@@ -467,7 +467,7 @@ export function FilterSheet() {
           body: (
             <Meta
               items={[
-                { k: "Below the sm breakpoint (640px)", v: "data-[side=left/right]:w-3/4 — the sheet takes three quarters of the viewport width, so a sliver of the page stays visible behind it." },
+                { k: "Below the sm breakpoint (640px)", v: "data-[side=left/right]:w-3/4, the sheet takes three quarters of the viewport width, so a sliver of the page stays visible behind it." },
                 { k: "sm and above", v: "Capped at sm:max-w-sm and no longer tied to a fraction of the viewport." },
                 { k: "side=\"top\" / side=\"bottom\"", v: "Always full width (inset-x-0); height is intrinsic to content rather than viewport-relative." },
               ]}

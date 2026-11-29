@@ -1,4 +1,4 @@
-import { BadgeCheck, Bell, CreditCard, LogOut, Plus } from "lucide-react";
+import { BadgeCheck, Bell, CircleAlert, CreditCard, LogOut, Plus, RotateCw } from "lucide-react";
 
 import {
   Code,
@@ -54,7 +54,16 @@ import {
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
+import { cn } from "@/lib/utils";
+
 import { meta } from "./meta";
+
+/** A sidebar part shown in a specimen cell: the cell's full width, square
+ *  cornered so the cell's own tile radius frames it. One spelling for every
+ *  part stage on this page. */
+function CellStage({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <PartStage className={cn("w-full rounded-none", className)}>{children}</PartStage>;
+}
 
 const FirstIcon = NAV[0].icon;
 
@@ -177,7 +186,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A real SidebarProvider > Sidebar > SidebarInset shell — a workspace header, two collapsible groups sharing one menu fixture, a footer pinned by UserMenu, and an inset with its own trigger. Press the trigger, or ⌘B / Ctrl+B, to actually collapse it to an icon rail. Every other specimen on this page reuses FixtureHeader, FixtureMenu, FixtureContent or FixtureFooter rather than redrawing the sidebar.",
+        "A real SidebarProvider > Sidebar > SidebarInset shell: a workspace header, two collapsible groups sharing one menu fixture, a footer pinned by UserMenu, and an inset with its own trigger. The trigger, or ⌘B / Ctrl+B, really collapses it to an icon rail. Every other specimen on this page reuses FixtureHeader, FixtureMenu, FixtureContent or FixtureFooter rather than redrawing the sidebar.",
       flush: true,
       render: (
         <div className="grid lg:grid-cols-[1fr_20rem]">
@@ -195,7 +204,7 @@ export const spec: ComponentDocSpec = {
                 </header>
                 <div className="p-6">
                   <p className="type-small max-w-sm text-muted-foreground">
-                    This is SidebarInset — the &lt;main&gt; region beside the
+                    This is SidebarInset: the &lt;main&gt; region beside the
                     panel. It moves and narrows as the panel collapses.
                   </p>
                 </div>
@@ -269,7 +278,7 @@ export const spec: ComponentDocSpec = {
           <Code>button</Code>, <Code>collapsible</Code>, <Code>input</Code>,{" "}
           <Code>separator</Code>, <Code>sheet</Code>, <Code>skeleton</Code>,{" "}
           <Code>tooltip</Code> and <Code>use-mobile</Code> as registry
-          dependencies. <Code>user-menu</Code> is a separate item — install it
+          dependencies. <Code>user-menu</Code> is a separate item: install it
           too for the footer composition shown above.
         </p>
       ),
@@ -332,21 +341,21 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
       id: "variants",
       title: "Variants",
       description:
-        "Sidebar's own structural variants — side, variant and collapsible — shown on one interactive shell, plus the row's Button variants applied through SidebarMenuButton.",
+        "Sidebar's own structural variants (side, variant and collapsible) shown on one interactive shell, plus the row's Button variants applied through SidebarMenuButton.",
       label: "Shell matrix",
       render: (
         <div className="space-y-6">
           <ShellMatrixDemo />
           <div>
             <p className="type-small mb-3 text-muted-foreground">
-              Menu button variant — every Button variant is available on a
+              Menu button variant: every Button variant is available on a
               row; the default is ghost, not Button&rsquo;s own default, so a
               column of rows is not a wall of accent pills.
             </p>
             <StateGrid cols={4}>
               {BUTTON_VARIANTS.map((variant) => (
                 <StateCell key={variant} label={variant}>
-                  <PartStage className="w-full rounded-none border-0">
+                  <CellStage>
                     <SidebarGroup>
                       <SidebarGroupContent>
                         <SidebarMenu>
@@ -359,7 +368,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                         </SidebarMenu>
                       </SidebarGroupContent>
                     </SidebarGroup>
-                  </PartStage>
+                  </CellStage>
                 </StateCell>
               ))}
             </StateGrid>
@@ -378,13 +387,13 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
       id: "sizes",
       title: "Sizes",
       description:
-        "SidebarMenuButton's three row heights — 24 / 32 / 48 — mapped onto Button's own xs / sm / lg ladder. SidebarMenuAction and SidebarMenuBadge centre themselves against these same three heights.",
+        "SidebarMenuButton's three row heights (24 / 32 / 48) mapped onto Button's own xs / sm / lg ladder. SidebarMenuAction and SidebarMenuBadge centre themselves against these same three heights.",
       label: "Row height",
       render: (
         <StateGrid cols={3}>
           {(["sm", "default", "lg"] as const).map((size) => (
             <StateCell key={size} label={size}>
-              <PartStage className="w-full rounded-none border-0">
+              <CellStage>
                 <SidebarGroup>
                   <SidebarGroupContent>
                     <SidebarMenu>
@@ -397,7 +406,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                     </SidebarMenu>
                   </SidebarGroupContent>
                 </SidebarGroup>
-              </PartStage>
+              </CellStage>
             </StateCell>
           ))}
         </StateGrid>
@@ -415,26 +424,26 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
         <div className="space-y-6">
           <div className="grid gap-4 lg:grid-cols-3">
             <Panel label="Team switcher" note="sidebar-07" flush>
-              <PartStage className="w-full rounded-none border-0"><TeamSwitcherHeader /></PartStage>
+              <CellStage><TeamSwitcherHeader /></CellStage>
             </Panel>
             <Panel label="Version switcher" note="sidebar-01" flush>
-              <PartStage className="w-full rounded-none border-0"><VersionSwitcherHeader /></PartStage>
+              <CellStage><VersionSwitcherHeader /></CellStage>
             </Panel>
             <Panel label="Search form" note="sidebar-05" flush>
-              <PartStage className="w-full rounded-none border-0"><SearchFormHeader /></PartStage>
+              <CellStage><SearchFormHeader /></CellStage>
             </Panel>
           </div>
 
           <div className="grid gap-4 lg:grid-cols-3">
             <Panel label="Labelled group" flush>
-              <PartStage className="w-full rounded-none border-0">
+              <CellStage>
                 <SidebarCollapsibleGroup label="Collection" toggleLabel="Toggle Collection group">
                   <FixtureMenu />
                 </SidebarCollapsibleGroup>
-              </PartStage>
+              </CellStage>
             </Panel>
             <Panel label="Group + action" flush>
-              <PartStage className="w-full rounded-none border-0">
+              <CellStage>
                 <SidebarCollapsibleGroup
                   label="Collection"
                   toggleLabel="Toggle Collection group"
@@ -442,17 +451,17 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                 >
                   <FixtureMenu />
                 </SidebarCollapsibleGroup>
-              </PartStage>
+              </CellStage>
             </Panel>
             <Panel label="Unlabelled group" flush>
-              <PartStage className="w-full rounded-none border-0">
+              <CellStage>
                 <SidebarGroup><SidebarGroupContent><FixtureMenu /></SidebarGroupContent></SidebarGroup>
-              </PartStage>
+              </CellStage>
             </Panel>
           </div>
 
           <Panel label="Row action and menu badge" flush>
-            <PartStage className="w-full rounded-none border-0">
+            <CellStage>
               <SidebarGroup>
                 <SidebarGroupContent>
                   <SidebarMenu>
@@ -467,11 +476,11 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                   </SidebarMenu>
                 </SidebarGroupContent>
               </SidebarGroup>
-            </PartStage>
+            </CellStage>
           </Panel>
 
-          <Panel label="Submenu — nested rows under the shared active row" flush>
-            <PartStage className="w-full rounded-none border-0">
+          <Panel label="Nested rows under the shared active row" flush>
+            <CellStage>
               <SidebarGroup><SidebarGroupContent><SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton isActive><Icon icon={FirstIcon} /><span>All cards</span></SidebarMenuButton>
@@ -482,22 +491,22 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                   </SidebarMenuSub>
                 </SidebarMenuItem>
               </SidebarMenu></SidebarGroupContent></SidebarGroup>
-            </PartStage>
+            </CellStage>
           </Panel>
 
           <div className="grid gap-4 lg:grid-cols-2">
             <Panel label="Footer pinned below empty content" flush>
-              <PartStage className="h-80 w-full rounded-none border-0">
+              <CellStage className="h-80">
                 <FixtureHeader />
                 <SidebarContent />
                 <FixtureFooter />
-              </PartStage>
+              </CellStage>
             </Panel>
             <Panel label="Footer pinned below real content" flush>
-              <PartStage className="h-80 w-full rounded-none border-0">
+              <CellStage className="h-80">
                 <FixtureContent />
                 <FixtureFooter />
-              </PartStage>
+              </CellStage>
             </Panel>
           </div>
 
@@ -652,9 +661,9 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
-        "Every part Sidebar ships. UserMenu and ActiveIndicator are documented on their own pages — Sidebar composes them, it does not own their API.",
+        "Every part Sidebar ships. UserMenu and ActiveIndicator are documented on their own pages: Sidebar composes them, it does not own their API.",
       blocks: [
         {
           label: "SidebarProvider & Sidebar",
@@ -663,7 +672,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
               items={[
                 {
                   k: "SidebarProvider",
-                  v: "defaultOpen (default true), open, onOpenChange — controls desktop expand/collapse. No required props; wrap the whole shell in exactly one. Also mounts its own TooltipProvider (see Accessibility).",
+                  v: "defaultOpen (default true), open, onOpenChange: controls desktop expand/collapse. No required props; wrap the whole shell in exactly one. Also mounts its own TooltipProvider (see Accessibility).",
                 },
                 {
                   k: "Sidebar",
@@ -700,7 +709,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                 { k: "SidebarGroup", v: "Plain div wrapper. No required props." },
                 { k: "SidebarGroupLabel", v: "asChild?: boolean. No required props." },
                 { k: "SidebarGroupAction", v: "A Button rendered as an icon action pinned to a group's top-right corner. Requires an aria-label (it renders icon-only)." },
-                { k: "SidebarCollapsibleGroup", v: "label (ReactNode, required), toggleLabel (string, required — names the disclosure toggle), action?, defaultOpen (default true). Wraps Collapsible + SidebarGroup + SidebarGroupContent." },
+                { k: "SidebarCollapsibleGroup", v: "label (ReactNode, required), toggleLabel (string, required: names the disclosure toggle), action?, defaultOpen (default true). Wraps Collapsible + SidebarGroup + SidebarGroupContent." },
               ]}
             />
           ),
@@ -716,7 +725,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                 { k: "SidebarMenuBadge", v: 'A styled Badge (React.ComponentProps<typeof Badge>), default variant "secondary". No required props.' },
                 { k: "SidebarMenuSkeleton", v: "Loading placeholder row. showIcon? (default false). Its width varies per instance, derived from useId() so server and client agree." },
                 { k: "SidebarMenuSub / SidebarMenuSubItem", v: "Plain ul / li wrappers for nested rows. No required props." },
-                { k: "SidebarMenuSubButton", v: 'asChild? · size ("sm" | "md", default "md") · isActive? · variant?, plus React.ComponentProps<"a">. Stays an <a> — its size branches in TypeScript rather than through a data-[…]: class.' },
+                { k: "SidebarMenuSubButton", v: 'asChild? · size ("sm" | "md", default "md") · isActive? · variant?, plus React.ComponentProps<"a">. Stays an <a>, its size branches in TypeScript rather than through a data-[…]: class.' },
               ]}
             />
           ),
@@ -728,46 +737,46 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
       id: "states",
       title: "States",
       description:
-        "Interaction states apply to SidebarMenuButton, the part a person actually presses. isActive is a value carried by the shared travelling pill, not a per-row paint — see Accessibility.",
+        "Interaction states apply to SidebarMenuButton, the part a person actually presses. isActive is a value carried by the shared travelling pill, not a per-row paint: see Accessibility.",
       blocks: [
         {
           body: (
             <StateGrid cols={4}>
               <StateCell label="rest">
-                <PartStage className="w-full rounded-none border-0">
+                <CellStage>
                   <SidebarGroup><SidebarGroupContent><SidebarMenu><SidebarMenuItem>
                     <SidebarMenuButton><Icon icon={FirstIcon} /><span>All cards</span></SidebarMenuButton>
                   </SidebarMenuItem></SidebarMenu></SidebarGroupContent></SidebarGroup>
-                </PartStage>
+                </CellStage>
               </StateCell>
-              <StateCell label="hover" note="Real hover class">
-                <PartStage className="w-full rounded-none border-0">
+              <StateCell label="hover" note="Accent fill under the pointer">
+                <CellStage>
                   <SidebarGroup><SidebarGroupContent><SidebarMenu><SidebarMenuItem>
                     <SidebarMenuButton className="bg-sidebar-accent text-sidebar-accent-foreground"><Icon icon={FirstIcon} /><span>All cards</span></SidebarMenuButton>
                   </SidebarMenuItem></SidebarMenu></SidebarGroupContent></SidebarGroup>
-                </PartStage>
+                </CellStage>
               </StateCell>
-              <StateCell label="focus-visible" note="Tab to it">
-                <PartStage className="w-full rounded-none border-0">
+              <StateCell label="focus-visible" note="Ring on keyboard focus">
+                <CellStage>
                   <SidebarGroup><SidebarGroupContent><SidebarMenu><SidebarMenuItem>
                     <SidebarMenuButton className="ring-2 ring-sidebar-ring"><Icon icon={FirstIcon} /><span>All cards</span></SidebarMenuButton>
                   </SidebarMenuItem></SidebarMenu></SidebarGroupContent></SidebarGroup>
-                </PartStage>
+                </CellStage>
               </StateCell>
               <StateCell label="active" note="Pill travels here">
-                <PartStage className="w-full rounded-none border-0">
+                <CellStage>
                   <SidebarGroup><SidebarGroupContent><FixtureMenu items={NAV.slice(0, 1)} /></SidebarGroupContent></SidebarGroup>
-                </PartStage>
+                </CellStage>
               </StateCell>
               <StateCell label="disabled">
-                <PartStage className="w-full rounded-none border-0">
+                <CellStage>
                   <SidebarGroup><SidebarGroupContent><SidebarMenu><SidebarMenuItem>
                     <SidebarMenuButton disabled><Icon icon={FirstIcon} /><span>All cards</span></SidebarMenuButton>
                   </SidebarMenuItem></SidebarMenu></SidebarGroupContent></SidebarGroup>
-                </PartStage>
+                </CellStage>
               </StateCell>
               <StateCell label="loading" note="SidebarMenuSkeleton">
-                <PartStage className="w-full rounded-none border-0">
+                <CellStage>
                   <SidebarGroup><SidebarGroupContent><SidebarMenu>
                     {[0, 1, 2].map((i) => (
                       <SidebarMenuItem key={i}>
@@ -775,14 +784,29 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                       </SidebarMenuItem>
                     ))}
                   </SidebarMenu></SidebarGroupContent></SidebarGroup>
-                </PartStage>
+                </CellStage>
+              </StateCell>
+              <StateCell label="error" note="What failed, and the row that retries">
+                <CellStage>
+                  <SidebarGroup><SidebarGroupContent><SidebarMenu>
+                    <SidebarMenuItem>
+                      <p className="optical-mark optical-inline optical-md type-small text-muted-foreground">
+                        <Icon icon={CircleAlert} size="sm" tone="error" />
+                        <span>Couldn&rsquo;t load your collections.</span>
+                      </p>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton><Icon icon={RotateCw} /><span>Try again</span></SidebarMenuButton>
+                    </SidebarMenuItem>
+                  </SidebarMenu></SidebarGroupContent></SidebarGroup>
+                </CellStage>
               </StateCell>
               <StateCell label="empty" note="A group, not a row">
-                <PartStage className="w-full rounded-none border-0">
+                <CellStage>
                   <SidebarGroup><SidebarGroupContent>
                     <p className="type-small text-muted-foreground">No cards yet.</p>
                   </SidebarGroupContent></SidebarGroup>
-                </PartStage>
+                </CellStage>
               </StateCell>
             </StateGrid>
           ),
@@ -791,11 +815,11 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
           body: (
             <Note tone="action" title="Reading the N/A rows">
               <p>
-                <strong>pressed</strong> and <strong>error</strong> are N/A: a
-                nav row navigates rather than submits, so it has no held-down
-                visual distinct from hover and no validation state of its own —
-                a row that fails to do its job is a broken link, not a form
-                field.
+                <strong>pressed</strong> is N/A: a nav row navigates rather
+                than submits, so it has no held-down visual distinct from
+                hover. <strong>error</strong> belongs to a group whose rows
+                are fetched, like loading: it says what failed and offers a
+                row that retries.
               </p>
               <p className="mt-2">
                 <strong>success</strong> is N/A for the same reason
@@ -832,8 +856,8 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
             <Note tone="error" title="The provider is part of the component, not part of the app">
               <p>
                 <Code>SidebarMenuButton tooltip</Code> renders a Radix{" "}
-                <Code>Tooltip</Code>, and Radix throws —{" "}
-                <Code>`Tooltip` must be used within `TooltipProvider`</Code> —
+                <Code>Tooltip</Code>, and Radix throws: {" "}
+                <Code>`Tooltip` must be used within `TooltipProvider`</Code> :
                 on first render with no provider above it. A consumer who
                 installs <Code>sidebar</Code> from the registry and follows
                 the documented composition without an app-level provider got
@@ -849,7 +873,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
             <Note title="An active row says so, and the trigger says which way it goes">
               <p>
                 <Code>isActive</Code> used to write only <Code>data-active</Code>,
-                which reaches CSS and nothing else — the selected row was
+                which reaches CSS and nothing else: the selected row was
                 carried by the travelling pill and a colour, both invisible to
                 a screen reader. Rows and sub-rows now carry{" "}
                 <Code>aria-current=&quot;page&quot;</Code> by default; pass
@@ -858,7 +882,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
               <p className="mt-3">
                 <Code>SidebarTrigger</Code> used to read &ldquo;Toggle
                 Sidebar&rdquo; in both directions, so the glyph alone reported
-                state. Its accessible name is now directional —
+                state. Its accessible name is now directional:
                 &ldquo;Collapse sidebar&rdquo; becomes &ldquo;Expand
                 sidebar&rdquo; when pressed. It deliberately carries no{" "}
                 <Code>aria-expanded</Code>: Button&rsquo;s ghost variant paints{" "}
@@ -879,7 +903,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                 },
                 {
                   k: "SidebarMenuButton isActive",
-                  v: 'Paints nothing itself — the menu\'s one pill travels — and writes aria-current="page".',
+                  v: 'Paints nothing itself (the menu\'s one pill travels) and writes aria-current="page".',
                 },
                 {
                   k: "SidebarTrigger",
@@ -895,7 +919,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                 },
                 {
                   k: "Mobile close focus",
-                  v: "Escape or an outside click closes the off-canvas Sheet and restores focus to whatever opened it (the trigger, or whatever had focus when the keyboard shortcut fired) — Radix's own Dialog.Content restore targets a Dialog.Trigger, which the sidebar's Sheet has none of, so it is remembered and restored explicitly.",
+                  v: "Escape or an outside click closes the off-canvas Sheet and restores focus to whatever opened it (the trigger, or whatever had focus when the keyboard shortcut fired): Radix's own Dialog.Content restore targets a Dialog.Trigger, which the sidebar's Sheet has none of, so it is remembered and restored explicitly.",
                 },
               ]}
             />
@@ -916,7 +940,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
               items={[
                 {
                   k: "⌘B / Ctrl+B",
-                  v: "Toggles the sidebar open or closed from anywhere in the document — SidebarProvider listens on window, not on a focused element.",
+                  v: "Toggles the sidebar open or closed from anywhere in the document: SidebarProvider listens on window, not on a focused element.",
                 },
                 { k: "Tab / Shift+Tab", v: "Moves focus row to row, and to the trigger and rail, in document order. A disabled row is removed from the sequence." },
                 { k: "Enter / Space", v: "Activates the focused row or the trigger, matching a native <button> or <a>." },
@@ -940,7 +964,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
               items={[
                 {
                   k: "Breakpoint",
-                  v: "max-width: 767px, read from useIsMobile() (hooks/use-mobile.ts) — the same 768px step the rest of the system treats as the mobile/tablet boundary.",
+                  v: "max-width: 767px, read from useIsMobile() (hooks/use-mobile.ts), the same 768px step the rest of the system treats as the mobile/tablet boundary.",
                 },
                 {
                   k: "≥ 768px",
@@ -948,11 +972,11 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                 },
                 {
                   k: "< 768px",
-                  v: "Sidebar renders as a Radix Sheet — a modal off-canvas drawer at --width-sidebar-mobile, driven by openMobile / setOpenMobile from useSidebar() instead of open / setOpen.",
+                  v: "Sidebar renders as a Radix Sheet: a modal off-canvas drawer at --width-sidebar-mobile, driven by openMobile / setOpenMobile from useSidebar() instead of open / setOpen.",
                 },
                 {
                   k: "State persistence",
-                  v: "The desktop open/closed state is written to a sidebar_state cookie for 7 days, so the panel returns the way it was left. The mobile drawer's open state is not persisted — it always starts closed.",
+                  v: "The desktop open/closed state is written to a sidebar_state cookie for 7 days, so the panel returns the way it was left. The mobile drawer's open state is not persisted: it always starts closed.",
                 },
               ]}
             />

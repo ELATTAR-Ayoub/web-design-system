@@ -17,7 +17,7 @@ const TONES = [
 export const spec: ComponentDocSpec = {
   name: "progress",
   omitted: {
-    keyboard: "Progress renders a read-only indicator — role=\"progressbar\" via Radix, with no tabindex and nothing to activate — so it carries no keyboard model of its own. It is never in the tab sequence and has no key that does anything.",
+    keyboard: "Progress renders a read-only indicator (role=\"progressbar\" via Radix, with no tabindex and nothing to activate) so it carries no keyboard model of its own. It is never in the tab sequence and has no key that does anything.",
   },
   sections: [
     {
@@ -25,7 +25,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Progress when the total is known — pack supply, XP toward the next rank, a reveal sequence. \"Add 20\" and \"Send to 100\" push the reading forward for real and the fill travels to meet it; tone follows the value itself, turning warning near the ceiling and success on completion. Reach for Spinner instead when the total is not known.",
+        "Progress when the total is known: pack supply, XP toward the next rank, a reveal sequence. \"Add 20\" and \"Send to 100\" push the reading forward for real and the fill travels to meet it; tone follows the value itself, turning warning near the ceiling and success on completion. Reach for Spinner instead when the total is not known.",
       label: "XP toward the next rank",
       render: <ProgressShowcase />,
       source: `const [xp, setXp] = useState(28);
@@ -52,7 +52,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Always pair the bar with the real numbers — '412 / 2,000', not just a filled channel. Omit value entirely for the indeterminate case; Radix then omits aria-valuenow rather than announcing a zero.",
+        "Always pair the bar with the real numbers: '412 / 2,000', not just a filled channel. Omit value entirely for the indeterminate case; Radix then omits aria-valuenow rather than announcing a zero.",
       language: "tsx",
       code: `import { Progress } from "@/components/ui/progress";
 
@@ -73,7 +73,7 @@ export function PackSupply() {
       id: "variants",
       title: "Variants",
       description:
-        "tone is the shape of the reading, not the direction it moved — RULES §1.4: a figure that fell is never destructive. destructive is reserved for a reading outside its safe band, never for a number that merely went down. The default fill is the accent, bg-action-ink; only a state changes the hue. Every fill names the -ink end of its token rather than the raw fill, because a filled channel carries no foreground: the only thing that makes it visible is its contrast with the track.",
+        "tone is the shape of the reading, not the direction it moved, RULES §1.4: a figure that fell is never destructive. destructive is reserved for a reading outside its safe band, never for a number that merely went down. The default fill is the accent, bg-action-ink; only a state changes the hue. Every fill names the -ink end of its token rather than the raw fill, because a filled channel carries no foreground: the only thing that makes it visible is its contrast with the track.",
       label: "Tone",
       render: (
         <div className="max-w-md space-y-8">
@@ -98,8 +98,8 @@ export function PackSupply() {
       id: "examples",
       title: "Examples",
       description:
-        "The indeterminate case — no value, and genuinely no total to report. The fill is positioned with translateX(-(100 - value)%), and a bar with no value used to land at -100%: an empty channel, indistinguishable from 0%. It is a travelling third-width sliver now — visibly busy, and visibly not a reading. Under reduced motion it stops at the start of the channel rather than freezing at a random partial fill, which would have looked like a percentage.",
-      label: "Indeterminate — value omitted",
+        "The indeterminate case: no value, and genuinely no total to report. The fill is positioned with translateX(-(100 - value)%), and a bar with no value used to land at -100%: an empty channel, indistinguishable from 0%. It is a travelling third-width sliver now: visibly busy, and visibly not a reading. Under reduced motion it stops at the start of the channel rather than freezing at a random partial fill, which would have looked like a percentage.",
+      label: "Value omitted",
       render: (
         <div className="max-w-md">
           <div className="mb-2.5 flex items-baseline justify-between">
@@ -114,7 +114,7 @@ export function PackSupply() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Progress and the progressIndicatorVariants config it is built on.",
       blocks: [
         {
@@ -124,15 +124,15 @@ export function PackSupply() {
               items={[
                 {
                   k: "value",
-                  v: "number | undefined. 0–100. Omit it entirely for the indeterminate sliver — passing no value (or null) is Radix's own definition of indeterminate, and it is why the primitive omits aria-valuenow rather than writing a zero.",
+                  v: "number | undefined. 0–100. Omit it entirely for the indeterminate sliver: passing no value (or null) is Radix's own definition of indeterminate, and it is why the primitive omits aria-valuenow rather than writing a zero.",
                 },
                 {
                   k: "tone",
-                  v: '"default" · "value" · "success" · "warning" · "destructive". Default: "default". value is kept as an alias of default. The shape of the reading (progressing, complete, approaching a limit, outside its safe band) — never the direction a number moved.',
+                  v: '"default" · "value" · "success" · "warning" · "destructive". Default: "default". value is kept as an alias of default. The shape of the reading (progressing, complete, approaching a limit, outside its safe band): never the direction a number moved.',
                 },
                 {
                   k: "...props",
-                  v: "Every other prop Radix's ProgressPrimitive.Root accepts (aria-label, className, etc.), forwarded directly. There is no size prop — the track is a fixed 10px (h-2.5) channel, matching the Slider's track exactly.",
+                  v: "Every other prop Radix's ProgressPrimitive.Root accepts (aria-label, className, etc.), forwarded directly. There is no size prop: the track is a fixed 10px (h-2.5) channel, matching the Slider's track exactly.",
                 },
               ]}
             />
@@ -156,7 +156,7 @@ export function PackSupply() {
       id: "states",
       title: "States",
       description:
-        "Progress is not a control — it reports a reading, it is not operated — so the interaction states below are N/A for the same reason Alert's are.",
+        "Progress is not a control (it reports a reading, it is not operated) so the interaction states below are N/A for the same reason Alert's are.",
       blocks: [
         {
           body: (
@@ -182,7 +182,7 @@ export function PackSupply() {
               <Code>destructive</Code> is for a reading{" "}
               <em>outside its safe band</em>, never for one that merely fell.
               A figure moving the wrong way is news, not a fault (RULES
-              §1.4) — it stays on the default tone.
+              §1.4): it stays on the default tone.
             </Note>
           ),
         },
@@ -205,15 +205,15 @@ export function PackSupply() {
                 },
                 {
                   k: "Value announcement",
-                  v: "Passing a numeric value writes aria-valuenow through Radix. Omitting value (the indeterminate case) leaves aria-valuenow unset rather than announcing a false zero — this was previously broken: value was destructured out to compute the fill's transform and never handed back to the primitive, so aria-valuenow was null even on a bar that looked complete.",
+                  v: "Passing a numeric value writes aria-valuenow through Radix. Omitting value (the indeterminate case) leaves aria-valuenow unset rather than announcing a false zero, this was previously broken: value was destructured out to compute the fill's transform and never handed back to the primitive, so aria-valuenow was null even on a bar that looked complete.",
                 },
                 {
                   k: "Accessible name",
-                  v: "No accessible name by default — pass aria-label (as every specimen on this page does) or aria-labelledby. A bar with a colour and no name announces a number with no meaning attached.",
+                  v: "No accessible name by default: pass aria-label (as every specimen on this page does) or aria-labelledby. A bar with a colour and no name announces a number with no meaning attached.",
                 },
                 {
                   k: "Colour is not the only signal",
-                  v: "Always pair the bar with a written readout of the real figures (\"412 / 2,000\"), never the bar alone — the fill communicates nothing to a reader who cannot see its length.",
+                  v: "Always pair the bar with a written readout of the real figures (\"412 / 2,000\"), never the bar alone: the fill communicates nothing to a reader who cannot see its length.",
                 },
               ]}
             />
@@ -226,14 +226,14 @@ export function PackSupply() {
       id: "responsive",
       title: "Responsive",
       description:
-        "The bar is w-full and has no breakpoint — it is exactly as wide as the box its caller gives it, at every width tested.",
+        "The bar is w-full and has no breakpoint: it is exactly as wide as the box its caller gives it, at every width tested.",
       blocks: [
         {
           body: (
             <p className="type-small text-muted-foreground">
               <Code>Progress</Code> sets <Code>h-2.5 w-full</Code> and nothing else about
               its own dimensions, so it stretches to its container at 375, 768, 1440 and
-              1920 alike — measured with no overflow at any of them, none at 200% text
+              1920 alike: measured with no overflow at any of them, none at 200% text
               zoom, and none under RTL. The fill&rsquo;s{" "}
               <Code>transform: translateX(-{"{100 - value}"}%)</Code> is a left-to-right
               calculation, so the track carries <Code>rtl:-scale-x-100</Code>: under an

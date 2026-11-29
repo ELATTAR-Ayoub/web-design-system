@@ -25,6 +25,14 @@ const SEGMENT_SIZE: Record<ToggleGroupSize, string> = {
   lg: "optical-md type-nav",
 }
 
+// Inside a group the variant is the track's, not each segment's: `default` is
+// the muted track with a raised thumb; `outline` is a clear track inside the
+// one hairline, with a muted thumb (for a group set on a muted ground).
+const TRACK_VARIANT = {
+  default: { track: "bg-muted", thumb: "bg-background shadow-sm" },
+  outline: { track: "bg-transparent ring-1 ring-inset ring-border", thumb: "bg-muted" },
+} as const
+
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
     spacing?: number
@@ -54,6 +62,7 @@ function ToggleGroup({
     '[data-slot="toggle-group-item"][data-state="on"]',
   )
   const resolvedSize: ToggleGroupSize = size ?? "default"
+  const look = TRACK_VARIANT[variant ?? "default"]
   const contextValue = React.useMemo(
     () => ({ variant, size, spacing, orientation }),
     [variant, size, spacing, orientation]
@@ -63,13 +72,14 @@ function ToggleGroup({
     <ToggleGroupPrimitive.Root
       ref={containerRef}
       data-slot="toggle-group"
-      data-variant={variant}
+      data-variant={variant ?? "default"}
       data-size={size}
       data-spacing={spacing}
       data-orientation={orientation}
       style={{ "--gap": spacing } as React.CSSProperties}
       className={cn(
-        "group/toggle-group segmented-track relative isolate flex w-fit flex-row items-center gap-[--spacing(var(--gap))] bg-muted data-vertical:flex-col data-vertical:items-stretch",
+        "group/toggle-group segmented-track relative isolate flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-vertical:flex-col data-vertical:items-stretch",
+        look.track,
         SEGMENT_SIZE[resolvedSize],
         className
       )}
@@ -78,7 +88,7 @@ function ToggleGroup({
       <ActiveIndicator
         indicatorRef={indicatorRef}
         arrivalRef={arrivalRef}
-        className="segmented-thumb block size-full bg-background shadow-sm"
+        className={cn("segmented-thumb block size-full", look.thumb)}
       />
       <ToggleGroupContext.Provider value={contextValue}>
         {children}

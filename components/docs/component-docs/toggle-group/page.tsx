@@ -3,7 +3,7 @@ import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
 import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { ToggleGroupSortSpecimen } from "./toggle-group-sort-specimen";
 import { meta } from "./meta";
@@ -12,7 +12,7 @@ export const spec: ComponentDocSpec = {
   name: "toggle-group",
   omitted: {
     responsive:
-      "ToggleGroup lays its items out with a plain flex row (or column, via orientation) and w-fit — there is no overflow-x-auto or wrap built into toggle-group.tsx, so a group with more items than a narrow container can hold simply overflows rather than reflowing. A caller with a long, viewport-sensitive group is responsible for wrapping it in its own scroll container; the component itself has no breakpoint logic.",
+      "ToggleGroup lays its items out with a plain flex row (or column, via orientation) and w-fit: there is no overflow-x-auto or wrap built into toggle-group.tsx, so a group with more items than a narrow container can hold simply overflows rather than reflowing. A caller with a long, viewport-sensitive group is responsible for wrapping it in its own scroll container; the component itself has no breakpoint logic.",
   },
   sections: [
     {
@@ -20,7 +20,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A row of toggles acting as one control — the system segmented control: a muted pill track, pill segments, and a single background thumb that slides to the pressed item rather than each item lighting up its own background. Pick a key and the Stash below actually re-orders.",
+        "A row of toggles acting as one control, the system segmented control: a muted pill track, pill segments, and a single background thumb that slides to the pressed item rather than each item lighting up its own background. Pick a key and the Stash below actually re-orders.",
       label: "Sort the Stash",
       render: <ToggleGroupSortSpecimen />,
       source: `"use client";
@@ -71,7 +71,7 @@ export function StashSort() {
       id: "usage",
       title: "Usage",
       description:
-        "type=\"single\" for a three-or-more mutually exclusive choice. With exactly two states, use IconSwap on a single Button instead — a segmented control for a binary choice wastes space and reads as weaker than it is.",
+        "type=\"single\" for a three-or-more mutually exclusive choice. With exactly two states, use IconSwap on a single Button instead: a segmented control for a binary choice wastes space and reads as weaker than it is.",
       language: "tsx",
       code: `import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
@@ -90,13 +90,21 @@ export function SortGroup() {
       id: "variants",
       title: "Variants",
       description:
-        "orientation (like size and variant) flows down from the group to every item through context — set it once on ToggleGroup rather than on each ToggleGroupItem. A vertical group stacks its segments and aligns their labels to the start. variant is accepted for compatibility with Toggle but draws nothing different inside a group: every segment is a borderless pill and the thumb is the only selection cue.",
-      label: "Orientation",
+        "orientation (like size and variant) flows down from the group to every item through context: set it once on ToggleGroup rather than on each ToggleGroupItem. A vertical group stacks its segments and aligns their labels to the start. variant is the track's look: default is a muted track with a raised thumb; outline is a clear track inside one hairline with a muted thumb, for a group set on a muted ground. Either way every segment is a borderless pill and the thumb is the only selection cue.",
+      label: "Orientation and variant",
       render: (
         <div className="space-y-6">
           <div>
             <p className="type-label mb-3 text-muted-foreground">orientation=&quot;horizontal&quot; (default)</p>
             <ToggleGroup type="single" defaultValue="newest">
+              <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
+              <ToggleGroupItem value="price">Price</ToggleGroupItem>
+              <ToggleGroupItem value="popular">Popular</ToggleGroupItem>
+            </ToggleGroup>
+          </div>
+          <div>
+            <p className="type-label mb-3 text-muted-foreground">variant=&quot;outline&quot;</p>
+            <ToggleGroup type="single" variant="outline" defaultValue="newest">
               <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
               <ToggleGroupItem value="price">Price</ToggleGroupItem>
               <ToggleGroupItem value="popular">Popular</ToggleGroupItem>
@@ -113,6 +121,7 @@ export function SortGroup() {
         </div>
       ),
       source: `<ToggleGroup type="single" defaultValue="newest">…</ToggleGroup>
+<ToggleGroup type="single" variant="outline" defaultValue="newest">…</ToggleGroup>
 <ToggleGroup type="single" orientation="vertical" defaultValue="newest">…</ToggleGroup>`,
     },
     {
@@ -120,7 +129,7 @@ export function SortGroup() {
       id: "sizes",
       title: "Sizes",
       description:
-        "Set once on ToggleGroup and inherited by every item. The same size class goes on the track and on each segment, so track, thumb and segment radii stay concentric at every size. Segment heights: sm 22 (optical-xs on 12/16 text, the badge step, 12px glyphs), default 28 (optical-sm on 14/20), lg 32 (optical-md on 14/20); the track adds its 3px padding around them. sm is for dense toolbars only — it is far under the 44px target floor.",
+        "Set once on ToggleGroup and inherited by every item. The same size class goes on the track and on each segment, so track, thumb and segment radii stay concentric at every size. Segment heights: sm 22 (optical-xs on 12/16 text, the badge step, 12px glyphs), default 28 (optical-sm on 14/20), lg 32 (optical-md on 14/20); the track adds its 3px padding around them. sm is for dense toolbars only: it is far under the 44px target floor.",
       label: "Sizes",
       render: (
         <div className="space-y-4">
@@ -167,7 +176,7 @@ export function SortGroup() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "ToggleGroup and ToggleGroupItem.",
       blocks: [
         {
@@ -177,7 +186,7 @@ export function SortGroup() {
               items={[
                 {
                   k: "type",
-                  v: "\"single\" · \"multiple\", from Radix ToggleGroup.Root. Required — decides one-of vs. many-of selection.",
+                  v: "\"single\" · \"multiple\", from Radix ToggleGroup.Root. Required: decides one-of vs. many-of selection.",
                 },
                 {
                   k: "value / defaultValue",
@@ -189,7 +198,7 @@ export function SortGroup() {
                 },
                 {
                   k: "variant",
-                  v: "\"default\" · \"outline\". Default: \"default\". Flows to every ToggleGroupItem through context, but inside a group both render the same borderless pill segment (the item clears Toggle's outline ring); kept so a Toggle's props can be passed through unchanged.",
+                  v: "\"default\" · \"outline\". Default: \"default\". The track's look, not each segment's: default is a muted track with a raised bg-background thumb; outline is a clear track inside one ring-border hairline with a bg-muted thumb. Segments stay borderless pills in both (the item clears Toggle's outline ring).",
                 },
                 {
                   k: "size",
@@ -197,7 +206,7 @@ export function SortGroup() {
                 },
                 {
                   k: "spacing",
-                  v: "number. Default: 0.5 (2px). Gap between segments inside the track, in the spacing scale's step unit. Every segment stays a full pill at any spacing — there is no joined-seam treatment.",
+                  v: "number. Default: 0.5 (2px). Gap between segments inside the track, in the spacing scale's step unit. Every segment stays a full pill at any spacing: there is no joined-seam treatment.",
                 },
                 {
                   k: "orientation",
@@ -214,7 +223,7 @@ export function SortGroup() {
               items={[
                 {
                   k: "value",
-                  v: "string, from Radix ToggleGroup.Item. Required — identifies this item within the group's value.",
+                  v: "string, from Radix ToggleGroup.Item. Required: identifies this item within the group's value.",
                 },
                 {
                   k: "variant / size",
@@ -222,7 +231,7 @@ export function SortGroup() {
                 },
                 {
                   k: "Box",
-                  v: "optical optical-pill at the group's size; a glyph or Spinner placed as a direct child takes the optical icon slot (see the loading state). Never pass padding, gap, height or rounded-* — pick a size.",
+                  v: "optical optical-pill at the group's size; a glyph or Spinner placed as a direct child takes the optical icon slot (see the loading state). Never pass padding, gap, height or rounded-*: pick a size.",
                 },
                 {
                   k: "...props",
@@ -239,11 +248,29 @@ export function SortGroup() {
       id: "states",
       title: "States",
       description:
-        "Per-item focus, disabled and invalid match Toggle's own States section. Hover and press differ: an idle segment takes a faint bg-background/50 wash on hover (/70 while pressed), and an on segment never fills — the travelling thumb is the selection. The group's other addition is a loading state for a group whose choice triggers a fetch: the chosen segment shows a spinner in its icon slot, the others wait, and the group carries aria-busy.",
+        "Per-item focus, disabled and invalid match Toggle's own States section. Hover and press differ: an idle segment takes a faint bg-background/50 wash on hover (/70 while pressed), and an on segment never fills, the travelling thumb is the selection. The group's other addition is a loading state for a group whose choice triggers a fetch: the chosen segment shows a spinner in its icon slot, the others wait, and the group carries aria-busy.",
       blocks: [
         {
           body: (
             <StateGrid cols={4}>
+              <StateCell label="rest" note="type=&quot;multiple&quot;, nothing on: no thumb">
+                <ToggleGroup type="multiple" aria-label="Rest">
+                  <ToggleGroupItem value="foil">Foil</ToggleGroupItem>
+                  <ToggleGroupItem value="graded">Graded</ToggleGroupItem>
+                </ToggleGroup>
+              </StateCell>
+              <StateCell label="hover and pressed" note="An idle segment takes a faint wash, deeper while held">
+                <ToggleGroup type="single" defaultValue="newest" aria-label="Hover">
+                  <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
+                  <ToggleGroupItem value="price">Price</ToggleGroupItem>
+                </ToggleGroup>
+              </StateCell>
+              <StateCell label="focus-visible" note="Ring on keyboard focus">
+                <ToggleGroup type="single" defaultValue="newest" aria-label="Focus">
+                  <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
+                  <ToggleGroupItem value="price">Price</ToggleGroupItem>
+                </ToggleGroup>
+              </StateCell>
               <StateCell label="selected" note="The thumb sits under the pressed item">
                 <ToggleGroup type="single" defaultValue="newest" aria-label="Selected">
                   <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
@@ -278,12 +305,12 @@ export function SortGroup() {
           body: (
             <Note tone="action" title="The travelling indicator">
               <p>
-                One thumb (<code className="type-code">ActiveIndicator</code> with{" "}
-                <code className="type-code">segmented-thumb</code>) slides between
-                options rather than each option painting its own selected background — the
+                One thumb (<Code>ActiveIndicator</Code> with{" "}
+                <Code>segmented-thumb</Code>) slides between
+                options rather than each option painting its own selected background: the
                 selected item hands its background and Toggle&rsquo;s pressed ring to the
-                indicator (<code className="type-code">data-[state=on]:bg-transparent</code>,{" "}
-                <code className="type-code">ring-0</code>) so the slide reads as one element
+                indicator (<Code>data-[state=on]:bg-transparent</Code>,{" "}
+                <Code>ring-0</Code>) so the slide reads as one element
                 moving, not two states crossfading.
               </p>
             </Note>

@@ -2,7 +2,7 @@ import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
 import { Skeleton } from "@/components/ui/skeleton";
-import { Meta, Note, Panel, Row, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { SkeletonShowcase } from "./skeleton-showcase";
 import { meta } from "./meta";
@@ -11,9 +11,9 @@ export const spec: ComponentDocSpec = {
   name: "skeleton",
   omitted: {
     keyboard:
-      "Skeleton is not focusable and not a control — nothing about it appears in tab order or responds to a key, so there is no keyboard behaviour to document.",
+      "Skeleton is not focusable and not a control: nothing about it appears in tab order or responds to a key, so there is no keyboard behaviour to document.",
     responsive:
-      "Skeleton has no built-in breakpoint behaviour of its own — it is exactly as wide and tall as the classes a caller gives it, at every viewport. Documenting a responsive behaviour here would describe the caller's layout, not this component.",
+      "Skeleton has no built-in breakpoint behaviour of its own: it is exactly as wide and tall as the classes a caller gives it, at every viewport. Documenting a responsive behaviour here would describe the caller's layout, not this component.",
   },
   sections: [
     {
@@ -21,7 +21,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A skeleton must match the footprint of what it replaces. Press Load to watch the swap happen: the same card, same wrapper, same size — one spring on the arriving content, not a layout jump and not two animations layered on top of each other.",
+        "A skeleton must match the footprint of what it replaces. Press Load to watch the swap happen: the same card, same wrapper, same size, one spring on the arriving content, not a layout jump and not two animations layered on top of each other.",
       label: "Load a pack card",
       render: <SkeletonShowcase />,
       source: `const [loaded, setLoaded] = useState(false);
@@ -49,7 +49,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Size it with Tailwind classes to match the real content's geometry. Put aria-busy on the container that is waiting — Skeleton itself is aria-hidden, because a shimmering rectangle has no text to announce.",
+        "Size it with Tailwind classes to match the real content's geometry. Put aria-busy on the container that is waiting: Skeleton itself is aria-hidden, because a shimmering rectangle has no text to announce.",
       language: "tsx",
       code: `import { Skeleton } from "@/components/ui/skeleton";
 
@@ -69,7 +69,7 @@ export function PackCardSkeleton() {
       id: "examples",
       title: "Examples",
       description:
-        "A skeleton is not one reusable block — each component that loads gets a skeleton shaped like itself. The shimmer animation is shared; the geometry is not.",
+        "A skeleton is not one reusable block: each component that loads gets a skeleton shaped like itself. The shimmer animation is shared; the geometry is not.",
       label: "Shaped like their real content",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
@@ -122,16 +122,16 @@ export function PackCardSkeleton() {
       id: "inline",
       title: "Inline placeholders",
       description:
-        "Standing in for words inside a sentence needs as=\"span\" — a <div> inside a <p> is invalid HTML that every guard in this repo passes.",
+        "Standing in for words inside a sentence needs as=\"span\": a <div> inside a <p> is invalid HTML that every guard in this repo passes.",
       label: "as=\"span\", inside running text",
       render: (
         <Row>
           <p className="type-body max-w-prose">
             Standing in for words inside a sentence needs{" "}
-            <code className="type-code">as=&quot;span&quot;</code> — like{" "}
-            <Skeleton as="span" className="h-3.5 w-28 align-middle" /> here —
-            because a <code className="type-code">&lt;div&gt;</code> inside a{" "}
-            <code className="type-code">&lt;p&gt;</code> is invalid HTML that
+            <Code>as=&quot;span&quot;</Code>: like{" "}
+            <Skeleton as="span" className="h-3.5 w-28 align-middle" /> here:
+            because a <Code>&lt;div&gt;</Code> inside a{" "}
+            <Code>&lt;p&gt;</Code> is invalid HTML that
             every guard in this repo passes.
           </p>
         </Row>
@@ -143,7 +143,7 @@ export function PackCardSkeleton() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "Skeleton",
@@ -152,11 +152,11 @@ export function PackCardSkeleton() {
               items={[
                 {
                   k: "as",
-                  v: '"div" | "span". Default: "div". "span" renders inline-block so it keeps document width/height while sitting in text flow — use it for a placeholder standing in for words inside a <p>, a <label>, or a heading.',
+                  v: '"div" | "span". Default: "div". "span" renders inline-block so it keeps document width/height while sitting in text flow: use it for a placeholder standing in for words inside a <p>, a <label>, or a heading.',
                 },
                 {
                   k: "...props",
-                  v: "Every other native element attribute (className, style, etc.), forwarded directly. Size it with Tailwind classes to match the real content's geometry — there is no size prop.",
+                  v: "Every other native element attribute (className, style, etc.), forwarded directly. Size it with Tailwind classes to match the real content's geometry: there is no size prop.",
                 },
               ]}
             />
@@ -169,7 +169,7 @@ export function PackCardSkeleton() {
       id: "states",
       title: "States",
       description:
-        "Skeleton is not a control and has exactly one visual state — the shimmer is always running (or held per reduced-motion, see Accessibility). The interaction states below are N/A for the same reason Alert's are: it reports nothing and is never operated.",
+        "Skeleton is not a control and has exactly one visual state: the shimmer is always running (or held per reduced-motion, see Accessibility). The interaction states below are N/A for the same reason Alert's are: it reports nothing and is never operated.",
       blocks: [
         {
           body: (
@@ -186,7 +186,7 @@ export function PackCardSkeleton() {
         {
           body: (
             <Note tone="error" title="The common mistake">
-              Do not build one <code className="type-code">SkeletonCard</code>{" "}
+              Do not build one <Code>SkeletonCard</Code>{" "}
               and use it everywhere. Each component that loads gets a
               skeleton shaped like <em>itself</em>. The shimmer animation is
               shared; the geometry is not.
@@ -200,7 +200,7 @@ export function PackCardSkeleton() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "Skeleton is always aria-hidden — the waiting state belongs to the container it sits inside, not to the placeholder itself.",
+        "Skeleton is always aria-hidden: the waiting state belongs to the container it sits inside, not to the placeholder itself.",
       blocks: [
         {
           body: (
@@ -208,7 +208,7 @@ export function PackCardSkeleton() {
               items={[
                 {
                   k: "Role",
-                  v: "None. Skeleton always renders aria-hidden=\"true\" (skeleton.tsx) — a shimmering rectangle has no text to announce, and announcing an empty node would be worse than saying nothing.",
+                  v: "None. Skeleton always renders aria-hidden=\"true\" (skeleton.tsx): a shimmering rectangle has no text to announce, and announcing an empty node would be worse than saying nothing.",
                 },
                 {
                   k: "Where the waiting state actually lives",
@@ -216,7 +216,7 @@ export function PackCardSkeleton() {
                 },
                 {
                   k: "Reduced motion",
-                  v: "The shimmer is driven by the shared anim-shimmer utility in styles/motion.css, which the reduced-motion blanket rule slows to a near-zero duration — the placeholder still shows its shape and geometry, it simply stops animating.",
+                  v: "The shimmer is driven by the shared anim-shimmer utility in styles/motion.css, which the reduced-motion blanket rule slows to a near-zero duration: the placeholder still shows its shape and geometry, it simply stops animating.",
                 },
               ]}
             />

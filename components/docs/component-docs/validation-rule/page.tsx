@@ -7,12 +7,12 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "validation-rule",
   omitted: {
-    preview: "There is no component to render — a Zod schema is data passed to useForm's resolver, not a placeable element with a visual specimen of its own.",
+    preview: "There is no component to render: a Zod schema is data passed to useForm's resolver, not a placeable element with a visual specimen of its own.",
     api: "Zod's schema API and React Hook Form's resolver contract are documented by their own packages; this page maps validation rules onto that pattern, not a props table for something this system exports.",
-    states: "A schema has no interaction state — hover, focus, loading and disabled all belong to the field widget in form, not to the rule that validates it.",
+    states: "A schema has no interaction state: hover, focus, loading and disabled all belong to the field widget in form, not to the rule that validates it.",
     accessibility: "The schema itself announces nothing; aria-invalid and aria-describedby are wired by FormField and FieldError in form, documented on that page.",
-    keyboard: "A schema is never focused or reached by Tab — the field it validates carries whatever keyboard contract that field's own component has.",
-    responsive: "A validation rule has no layout and nothing that reflows, zooms or mirrors — it runs the same parse regardless of viewport.",
+    keyboard: "A schema is never focused or reached by Tab: the field it validates carries whatever keyboard contract that field's own component has.",
+    responsive: "A validation rule has no layout and nothing that reflows, zooms or mirrors: it runs the same parse regardless of viewport.",
   },
   sections: [
     {
@@ -25,7 +25,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "The real pattern this project already uses, drawn from app/design-system/components/base/forms/page.tsx — a Zod schema, wired through zodResolver into useForm, consumed by Form + FormField from components/ui/form.tsx.",
+        "The real pattern this project already uses, drawn from app/design-system/components/base/forms/page.tsx: a Zod schema, wired through zodResolver into useForm, consumed by Form + FormField from components/ui/form.tsx.",
       language: "tsx",
       code: `import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -94,7 +94,7 @@ function AccountForm() {
                   k: "Per-field rule",
                   v: (
                     <>
-                      A chained Zod method with its own message —{" "}
+                      A chained Zod method with its own message: {" "}
                       <Code>.min(3, &quot;At least 3 characters.&quot;)</Code>,{" "}
                       <Code>.regex(/.../, &quot;...&quot;)</Code>, <Code>z.email(&quot;...&quot;)</Code>.
                     </>
@@ -106,7 +106,7 @@ function AccountForm() {
                     <>
                       <Code>.refine((values) =&gt; ..., {"{ message }"})</Code> on the
                       object schema, or on a specific field when the boolean-checkbox
-                      case applies — see the &ldquo;refine, not literal(true)&rdquo; note in{" "}
+                      case applies: see the &ldquo;refine, not literal(true)&rdquo; note in{" "}
                       <Code>base/forms/page.tsx</Code> for why a required checkbox uses{" "}
                       <Code>z.boolean().refine(...)</Code> rather than{" "}
                       <Code>z.literal(true)</Code>.
@@ -117,7 +117,7 @@ function AccountForm() {
                   k: "Error surface",
                   v: (
                     <>
-                      Not part of validation at all — that is <Code>form</Code>&rsquo;s
+                      Not part of validation at all: that is <Code>form</Code>&rsquo;s
                       job. <Code>fieldState.error.message</Code> from React Hook Form
                       flows into <Code>FieldError</Code>, which RULES §7 requires
                       alongside <Code>aria-invalid</Code> and <Code>aria-describedby</Code>.
@@ -139,8 +139,8 @@ function AccountForm() {
           body: (
             <p className="type-body text-muted-foreground">
               A <Code>ValidationRule</Code> React component would have to either
-              re-implement what Zod already does — parsing, coercion, composable
-              rules, typed inference via <Code>z.infer&lt;typeof schema&gt;</Code> — or
+              re-implement what Zod already does: parsing, coercion, composable
+              rules, typed inference via <Code>z.infer&lt;typeof schema&gt;</Code>: or
               thinly wrap it for no behavioural gain, purely so a rule had a
               component of its own. Neither is a component this
               system should ship: the first duplicates a well-tested dependency
@@ -153,7 +153,7 @@ function AccountForm() {
           body: (
             <Note tone="action">
               See the <Code>form</Code> page for the accessible plumbing a validated
-              field actually needs at render time — this page is only the rule
+              field actually needs at render time: this page is only the rule
               layer underneath it.
             </Note>
           ),

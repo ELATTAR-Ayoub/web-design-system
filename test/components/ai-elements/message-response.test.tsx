@@ -11,11 +11,12 @@ import { render, screen } from "@testing-library/react";
 import { MessageResponse } from "@/components/ai-elements/message";
 
 describe("MessageResponse — on the system's type", () => {
-  it("is long-form prose, and its plain text elements carry no Streamdown type classes", async () => {
+  it("is long-form prose, and its plain text elements carry no Streamdown type classes", { timeout: 20000 }, async () => {
     const { container } = render(
       <MessageResponse>{"## Pricing\n\nPer **seat**, with `overage` billed.\n\n- one\n- two"}</MessageResponse>,
     );
-    const heading = await screen.findByRole("heading", { name: "Pricing" });
+    // Streamdown and its plugins load in their own chunk on the first reply.
+    const heading = await screen.findByRole("heading", { name: "Pricing" }, { timeout: 15000 });
     expect(heading.closest(".prose")).toHaveClass("streamdown-chrome");
     // `.prose h2` sets the h2 role; a Streamdown `text-2xl font-semibold` would beat it.
     expect(heading.getAttribute("class")).toBeNull();

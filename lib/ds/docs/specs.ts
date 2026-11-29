@@ -142,6 +142,7 @@ const LOADERS: Record<string, () => Promise<SpecModule>> = {
   "toggle": () => import("@/components/docs/component-docs/toggle/page"),
   "toggle-group": () => import("@/components/docs/component-docs/toggle-group/page"),
   "tooltip": () => import("@/components/docs/component-docs/tooltip/page"),
+  "use-copy-to-clipboard": () => import("@/components/docs/component-docs/use-copy-to-clipboard/page"),
   "use-latest": () => import("@/components/docs/component-docs/use-latest/page"),
   "use-mobile": () => import("@/components/docs/component-docs/use-mobile/page"),
   "use-reduced-motion": () => import("@/components/docs/component-docs/use-reduced-motion/page"),

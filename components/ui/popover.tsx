@@ -133,7 +133,7 @@ function PopoverDescription({
     <p
       data-slot="popover-description"
       id={id ?? descriptionId}
-      className={cn("text-muted-foreground", className)}
+      className={cn("text-muted-foreground prose-links", className)}
       {...props}
     />
   )

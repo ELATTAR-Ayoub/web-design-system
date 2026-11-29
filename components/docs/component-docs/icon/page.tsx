@@ -14,7 +14,7 @@ const TONE_NAMES = Object.keys(ICON_TONES) as (keyof typeof ICON_TONES)[];
 export const spec: ComponentDocSpec = {
   name: "icon",
   omitted: {
-    responsive: "Icon's size comes from the fixed size prop ladder (12px through 40px), never a breakpoint or container query — it does not grow, shrink or reflow differently across widths, 200% zoom or RTL; it scales only the way any inline SVG does under the browser's own page zoom.",
+    responsive: "Icon's size comes from the fixed size prop ladder (12px through 40px), never a breakpoint or container query: it does not grow, shrink or reflow differently across widths, 200% zoom or RTL; it scales only the way any inline SVG does under the browser's own page zoom.",
   },
   sections: [
     {
@@ -52,7 +52,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "A Lucide component is never imported and rendered directly on a screen — going through Icon is what guarantees a ladder size, a token tone and an explicit accessibility decision on every instance.",
+        "A Lucide component is never imported and rendered directly on a screen: going through Icon is what guarantees a ladder size, a token tone and an explicit accessibility decision on every instance.",
       language: "tsx",
       code: `import { Bell } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
@@ -102,16 +102,16 @@ import { Icon } from "@/components/ui/icon";
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
-        "Every other SVG attribute (aria-*, id, event handlers, strokeWidth, ...) is forwarded to the underlying Lucide glyph and wins over Icon's defaults — only width, height and ref are not, since Icon owns those; className is merged.",
+        "Every other SVG attribute (aria-*, id, event handlers, strokeWidth...) is forwarded to the underlying Lucide glyph and wins over Icon's defaults, only width, height and ref are not, since Icon owns those; className is merged.",
       blocks: [
         {
           label: "Icon",
           body: (
             <Meta
               items={[
-                { k: "icon", v: "LucideIcon — required. The glyph component, e.g. Package." },
+                { k: "icon", v: "LucideIcon: required. The glyph component, e.g. Package." },
                 {
                   k: "size",
                   v: (
@@ -122,8 +122,8 @@ import { Icon } from "@/components/ui/icon";
                           <Code>{s}</Code>
                           {i < SIZE_NAMES.length - 1 ? ", " : ""}
                         </span>
-                      ))}{" "}
-                      — {ICON_SIZES.xs}px through {ICON_SIZES["3xl"]}px. Icon also sets{" "}
+                      ))}
+                      : {ICON_SIZES.xs}px through {ICON_SIZES["3xl"]}px. Icon also sets{" "}
                       <Code>--icon-size</Code> on the glyph itself, so inside any optical box
                       (a Button, a Badge, a menu row) the inset math uses the glyph&rsquo;s real
                       size and the space beside it equals the space above it.
@@ -169,12 +169,12 @@ import { Icon } from "@/components/ui/icon";
       id: "states",
       title: "States",
       description:
-        "Icon is presentational and synchronous — it has no interaction states of its own. The one thing that varies at runtime is the accessibility branch label selects, shown below.",
+        "Icon is presentational and synchronous: it has no interaction states of its own. The one thing that varies at runtime is the accessibility branch label selects, shown below.",
       blocks: [
         {
           body: (
             <StateGrid cols={2}>
-              <StateCell label="decorative" note="no label — aria-hidden, focusable=false">
+              <StateCell label="decorative" note="no label: aria-hidden, focusable=false">
                 <Icon icon={Sparkle} size="lg" tone="muted" />
               </StateCell>
               <StateCell label="labelled" note="role=&quot;img&quot;, aria-label set">
@@ -186,7 +186,7 @@ import { Icon } from "@/components/ui/icon";
         {
           body: (
             <Note tone="action" title="Why the rest is N/A">
-              An icon has no interaction of its own to hover, focus or press — those
+              An icon has no interaction of its own to hover, focus or press: those
               states belong to whatever control it sits inside (a Button&rsquo;s hover
               fill, a Tab&rsquo;s focus outline). Loading, success, error, disabled and
               empty are states of an operation or a control, and Icon renders neither;
@@ -202,7 +202,7 @@ import { Icon } from "@/components/ui/icon";
       id: "accessibility",
       title: "Accessibility",
       description:
-        "The branch is picked automatically from whether label is set — there is no third option that gets this wrong by omission.",
+        "The branch is picked automatically from whether label is set: there is no third option that gets this wrong by omission.",
       blocks: [
         {
           body: (
@@ -210,15 +210,15 @@ import { Icon } from "@/components/ui/icon";
               items={[
                 {
                   k: "No label",
-                  v: 'aria-hidden="true", focusable="false", no role — hidden from assistive tech, exactly right when adjacent text already carries the meaning.',
+                  v: 'aria-hidden="true", focusable="false", no role: hidden from assistive tech, exactly right when adjacent text already carries the meaning.',
                 },
                 {
                   k: "label set",
-                  v: 'role="img", aria-label={label}, aria-hidden left unset — announced as an image with that name, for an icon-only control.',
+                  v: 'role="img", aria-label={label}, aria-hidden left unset: announced as an image with that name, for an icon-only control.',
                 },
                 {
                   k: "Colour is never the only signal",
-                  v: "A semantic tone (success, warning, error) always pairs with adjacent text or an accessible name — RULES §7 forbids colour as the sole carrier of meaning.",
+                  v: "A semantic tone (success, warning, error) always pairs with adjacent text or an accessible name: RULES §7 forbids colour as the sole carrier of meaning.",
                 },
               ]}
             />
@@ -231,13 +231,13 @@ import { Icon } from "@/components/ui/icon";
       id: "keyboard",
       title: "Keyboard",
       description:
-        "Icon renders focusable=\"false\" unconditionally — even in the labelled, role=\"img\" branch — so it is never part of the tab sequence.",
+        "Icon renders focusable=\"false\" unconditionally (even in the labelled, role=\"img\" branch) so it is never part of the tab sequence.",
       blocks: [
         {
           body: (
             <Note tone="action" title="N/A on Icon">
               <p>
-                An icon is never a tab stop by itself, labelled or not — the
+                An icon is never a tab stop by itself, labelled or not: the
                 interactive target is whatever control it sits inside (a{" "}
                 <Code>Button</Code>, a <Code>Tab</Code>), and that control
                 owns the keyboard behaviour, documented on its own page.

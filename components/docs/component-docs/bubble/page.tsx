@@ -91,7 +91,7 @@ export function Reply() {
                 </Bubble>
               </StateCell>
             ))}
-            <StateCell label="asChild" note="hover — the whole bubble is the control">
+            <StateCell label="asChild" note="hover: the whole bubble is the control">
               <Bubble>
                 <BubbleContent asChild>
                   <button type="button">Open the set</button>
@@ -104,7 +104,7 @@ export function Reply() {
             It used to be four inline <Code>oklch(from …)</Code> values with a{" "}
             <Code>dark:</Code> twin for two of them. A colour that needs a{" "}
             <Code>dark:</Code> variant is a token that has not been written
-            yet — §1, <em>What light mode actually costs</em>, which is
+            yet: §1, <em>What light mode actually costs</em>, which is
             explicit that no component carries a <Code>dark:</Code> variant
             for any of the three things that genuinely change between the
             themes. So the wash is <Code>--bubble-tinted</Code>, declared
@@ -114,7 +114,7 @@ export function Reply() {
             it is on.
           </Note>
 
-          <Note tone="error" title="Two of the seven fail AA — known, and not yet fixed" className="mt-4">
+          <Note tone="error" title="Two of the seven fail AA: known, and not yet fixed" className="mt-4">
             Rasterised into a 1×1 canvas and measured against the surface
             each one actually paints. <Code>default</Code> is 4.39:1 in both
             themes: it is the system&rsquo;s standard <Code>--primary</Code>{" "}
@@ -150,7 +150,7 @@ export function Reply() {
       id: "states",
       title: "States",
       description:
-        "The states a bubble passes through on its way to the other side. Sending and failed are captions under the bubble, not a change to it — the words are what the reader came for. A failed bubble takes the destructive variant and says what to do next. Loading history is a skeleton that takes a bubble's own padding and radius, so the thread lands without a jump.",
+        "The states a bubble passes through on its way to the other side. Sending and failed are captions under the bubble, not a change to it: the words are what the reader came for. A failed bubble takes the destructive variant and says what to do next. Loading history is a skeleton that takes a bubble's own padding and radius, so the thread lands without a jump.",
       label: "Delivery states",
       render: (
         <StateGrid cols={4}>
@@ -232,7 +232,7 @@ export function Reply() {
       id: "examples",
       title: "Examples",
       description:
-        "Alignment inside a run of turns, and the reactions rail — as its own rail, and as reaction data with counts.",
+        "Alignment inside a run of turns, and the reactions rail: as its own rail, and as reaction data with counts.",
       label: "Alignment and reactions",
       render: (
         <div className="space-y-6">
@@ -256,7 +256,7 @@ export function Reply() {
               halo. */}
           <Panel
             label="Reactions"
-            note="side × align — on a card, which is what the ring assumes"
+            note="side × align: on a card, which is what the ring assumes"
             bodyClassName="bg-card"
           >
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
@@ -287,7 +287,7 @@ export function Reply() {
 
           <Panel
             label="Reactions with counts"
-            note="reactions + showCount — not rendered live on this page, see the note below"
+            note="reactions + showCount, not rendered live on this page, see the note below"
             bodyClassName="bg-card"
           >
             <CodeBlock
@@ -307,7 +307,7 @@ export function Reply() {
             <Note tone="action" title="The count is never only on hover" className="mt-6">
               <p>
                 Collapsing the number until hover or focus is a density
-                decision — a rail can hold six of these. It is not where the
+                decision: a rail can hold six of these. It is not where the
                 information lives. Every pill carries{" "}
                 <Code>8 reacted with a heart</Code> in the accessibility tree
                 at rest, so a screen reader and a keyboard user both get the
@@ -316,7 +316,7 @@ export function Reply() {
                 same of animation.
               </p>
               <p className="mt-3">
-                The first pill is <Code>mine</Code> — the reader already
+                The first pill is <Code>mine</Code>: the reader already
                 reacted that way. It carries a border, a fill <em>and</em>{" "}
                 <Code>aria-pressed</Code>, because trap 11 and §7 both rule
                 out a hue as the only carrier of a state.
@@ -325,13 +325,13 @@ export function Reply() {
                 <Code>reactions</Code> is a parameter on the rail that
                 already existed, not a new component. Pass{" "}
                 <Code>children</Code> instead and it stays the bare rail shown
-                in the panel above — that form is what this page renders
+                in the panel above: that form is what this page renders
                 live, because <Code>components/ui/bubble.tsx</Code> is not
                 itself marked <Code>&quot;use client&quot;</Code> even though
                 the <Code>reactions</Code> form attaches an{" "}
                 <Code>onClick</Code> handler internally. A server-rendered
                 documentation page cannot cross that boundary, so this form is
-                shown as code rather than as a live specimen — the same
+                shown as code rather than as a live specimen: the same
                 component, verified against its source, just not executed
                 here.
               </p>
@@ -404,12 +404,12 @@ export function Reply() {
                 that <Code>components/ui</Code>, <Code>components/agent</Code>{" "}
                 and the foundations all travel as-is. The next project may
                 want a support inbox, a comment thread or a two-person chat
-                and no agent at all — and for that project, Bubble is the
+                and no agent at all: and for that project, Bubble is the
                 right starting point.
                 <span className="mt-3 block">
                   Yes, this is one <Code>npx shadcn add</Code> from coming
                   back. That is not a reason to delete it from{" "}
-                  <Code>components/ui</Code> — it is a reason the delete
+                  <Code>components/ui</Code>: it is a reason the delete
                   looks free, which is a different thing. What does not come
                   back is the sweep onto these tokens: a regenerated file
                   arrives on stock shadcn&rsquo;s spacing, type and motion
@@ -420,7 +420,7 @@ export function Reply() {
 
               <DoDont
                 dos={[
-                  "Reach for this when you need a chat surface that is not the agent — a support thread, a comment column, two humans talking.",
+                  "Reach for this when you need a chat surface that is not the agent: a support thread, a comment column, two humans talking.",
                   "Read components/ai-elements/message.tsx before concluding the workspace could just use Bubble. The differences are behavioural, not cosmetic.",
                   "See /design-system/components/ai-message, /design-system/components/message#vs-ai-message and /design-system/components/message-scroller#vs-ai-conversation for the rest of this same question.",
                 ]}
@@ -438,7 +438,7 @@ export function Reply() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Bubble, BubbleContent, BubbleGroup and BubbleReactions.",
       blocks: [
         {
@@ -448,7 +448,7 @@ export function Reply() {
               items={[
                 {
                   k: "variant",
-                  v: "default · secondary · muted · tinted · outline · ghost · destructive, optional, defaults to default. ghost drops the fill, the padding and the radius, and is the only variant allowed the full width — it is how you set a long answer flush in the column.",
+                  v: "default · secondary · muted · tinted · outline · ghost · destructive, optional, defaults to default. ghost drops the fill, the padding and the radius, and is the only variant allowed the full width: it is how you set a long answer flush in the column.",
                 },
                 {
                   k: "align",
@@ -469,7 +469,7 @@ export function Reply() {
               items={[
                 {
                   k: "asChild",
-                  v: "boolean, optional, defaults to false. Renders the single child via Radix Slot instead of a <div> — the mechanism that turns a bubble into a button or a link.",
+                  v: "boolean, optional, defaults to false. Renders the single child via Radix Slot instead of a <div>. The mechanism that turns a bubble into a button or a link.",
                 },
                 {
                   k: "Surface",
@@ -496,7 +496,7 @@ export function Reply() {
               items={[
                 {
                   k: "reactions",
-                  v: "{ emoji: ReactNode; count: number; label: string; mine?: boolean }[], optional. Pass this or children, not both — draws the rail itself with counts.",
+                  v: "{ emoji: ReactNode; count: number; label: string; mine?: boolean }[], optional. Pass this or children, not both: draws the rail itself with counts.",
                 },
                 {
                   k: "side / align",
@@ -504,7 +504,7 @@ export function Reply() {
                 },
                 {
                   k: "showCount",
-                  v: "\"hover\" (default) | \"always\". Only changes when the number is visible — the count is in the accessibility tree either way.",
+                  v: "\"hover\" (default) | \"always\". Only changes when the number is visible: the count is in the accessibility tree either way.",
                 },
                 {
                   k: "onReact",
@@ -529,11 +529,11 @@ export function Reply() {
               items={[
                 {
                   k: "Bubble asChild",
-                  v: "When BubbleContent renders asChild over a real <button> or <a>, that element keeps its native keyboard behavior and gets an explicit focus-visible ring — border-ring plus a 3px ring-ring/50 — rather than the browser default.",
+                  v: "When BubbleContent renders asChild over a real <button> or <a>, that element keeps its native keyboard behavior and gets an explicit focus-visible ring, border-ring plus a 3px ring-ring/50, rather than the browser default.",
                 },
                 {
                   k: "BubbleReactions",
-                  v: "Each reaction is a real <button type=\"button\">. A reaction the reader already gave carries aria-pressed={true} — never mine alone — and the count is always in a visually-hidden sr-only span (\"8 reacted with a heart\"), so a screen reader gets the number without hovering or focusing anything, even though the visible digit is hidden until hover/focus.",
+                  v: "Each reaction is a real <button type=\"button\">. A reaction the reader already gave carries aria-pressed={true}, never mine alone, and the count is always in a visually-hidden sr-only span (\"8 reacted with a heart\"), so a screen reader gets the number without hovering or focusing anything, even though the visible digit is hidden until hover/focus.",
                 },
               ]}
             />
@@ -556,7 +556,7 @@ export function Reply() {
                   k: "Tab / Shift+Tab",
                   v: "Moves focus to and from an asChild control, or a reaction button, in document order.",
                 },
-                { k: "Space / Enter", v: "Activates an asChild button or link, or toggles a reaction — native <button> behaviour in both cases." },
+                { k: "Space / Enter", v: "Activates an asChild button or link, or toggles a reaction: native <button> behaviour in both cases." },
               ]}
             />
           ),
@@ -568,7 +568,7 @@ export function Reply() {
       id: "responsive",
       title: "Responsive",
       description:
-        "A bubble sizes itself off its column rather than the viewport — capped at a percentage of whatever container it sits in, so the same markup reads correctly whether that column is a narrow phone screen or a wide desktop panel.",
+        "A bubble sizes itself off its column rather than the viewport: capped at a percentage of whatever container it sits in, so the same markup reads correctly whether that column is a narrow phone screen or a wide desktop panel.",
       blocks: [
         {
           body: (
@@ -576,15 +576,15 @@ export function Reply() {
               items={[
                 {
                   k: "Width cap",
-                  v: "max-w-[80%] of the column it is placed in (ghost is exempt, as noted in API Reference) — a percentage, not a fixed pixel value, so the ragged edge stays proportionally the same whether the column is 320px or 900px wide.",
+                  v: "max-w-[80%] of the column it is placed in (ghost is exempt, as noted in API reference). A percentage, not a fixed pixel value, so the ragged edge stays proportionally the same whether the column is 320px or 900px wide.",
                 },
                 {
                   k: "Wrapping",
-                  v: "w-fit min-w-0 with wrap-break-word — a bubble grows to fit short content and wraps long content at word boundaries (or mid-word if a single token is wider than the cap) rather than ever forcing its column wider.",
+                  v: "w-fit min-w-0 with wrap-break-word: a bubble grows to fit short content and wraps long content at word boundaries (or mid-word if a single token is wider than the cap) rather than ever forcing its column wider.",
                 },
                 {
                   k: "BubbleReactions",
-                  v: "Absolutely positioned and pulled outside the bubble's own box (side/align), so it needs vertical room around the bubble at every width — see the four side × align specimens under Examples, each of which reads correctly from a narrow to a wide panel.",
+                  v: "Absolutely positioned and pulled outside the bubble's own box (side/align), so it needs vertical room around the bubble at every width: see the four side × align specimens under Examples, each of which reads correctly from a narrow to a wide panel.",
                 },
                 {
                   k: "Measured",

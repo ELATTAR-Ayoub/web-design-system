@@ -15,7 +15,7 @@ export function ViewportReport() {
   const mounted = useSyncExternalStore(NEVER_CHANGES, ON_CLIENT, ON_SERVER);
 
   return (
-    <Panel label="useIsMobile()" note={mounted ? String(isMobile) : "—"}>
+    <Panel label="useIsMobile()" note={mounted ? String(isMobile) : "None"}>
       <div className="flex flex-col gap-3">
         <p
           className={cn(
@@ -30,7 +30,7 @@ export function ViewportReport() {
               : "Desktop viewport"}
         </p>
         <p className="type-small text-muted-foreground">
-          Narrow the window past 768px and this flips without a reload — the hook
+          Narrow the window past 768px and this flips without a reload: the hook
           subscribes to <code className="type-code">matchMedia</code> rather than
           measuring once. Before hydration it reads its server snapshot, which is
           always desktop, so a phone sees one frame of the wrong answer and then

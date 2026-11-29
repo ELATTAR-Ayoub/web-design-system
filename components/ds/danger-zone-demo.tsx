@@ -98,7 +98,7 @@ export function DangerZone({
                 {/* Active text beside a disabled control. The control is exempt
                     from contrast (trap 9); this sentence is not, so it takes
                     `text-muted-foreground` and clears AA in both themes. */}
-                <p className="type-small text-right text-muted-foreground">
+                <p className="type-small text-end text-muted-foreground">
                   {unavailableReason}
                 </p>
               </div>

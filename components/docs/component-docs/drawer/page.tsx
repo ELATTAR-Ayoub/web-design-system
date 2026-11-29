@@ -171,7 +171,7 @@ export function CardActionsDrawer() {
       id: "states",
       title: "States",
       description:
-        "An action in a drawer usually sends a request. While it runs, the pressed button carries the loading and its siblings are held, so a second action cannot race the first; a failure stays in the drawer, above the actions, and says what did not happen. Success closes the drawer and confirms with a toast. Open each.",
+        "An action in a drawer usually sends a request. While it runs, the pressed button carries the loading and its siblings are held, so a second action cannot race the first; a failure stays in the drawer, above the actions, and says what did not happen. Success closes the drawer and confirms with a toast.",
       label: "Card actions: selling · error",
       render: (
         <StateGrid cols={2}>
@@ -225,9 +225,9 @@ const busy = status === "selling";
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
-        "Drawer wraps vaul's Drawer.Root directly rather than a Radix primitive — the only overlay in this family that does. Dragging and the direction-aware slide come from vaul, not from anything this repository wrote.",
+        "Drawer wraps vaul's Drawer.Root directly rather than a Radix primitive: the only overlay in this family that does. Dragging and the direction-aware slide come from vaul, not from anything this repository wrote.",
       blocks: [
         {
           label: "Drawer / DrawerTrigger / DrawerPortal / DrawerClose",
@@ -236,7 +236,7 @@ const busy = status === "selling";
               items={[
                 {
                   k: "Drawer",
-                  v: "Forwards every prop to vaul's DrawerPrimitive.Root — open, onOpenChange, direction (defaults to \"bottom\"), dismissible, snapPoints, and vaul's other drag-tuning props.",
+                  v: "Forwards every prop to vaul's DrawerPrimitive.Root: open, onOpenChange, direction (defaults to \"bottom\"), dismissible, snapPoints, and vaul's other drag-tuning props.",
                 },
                 { k: "DrawerTrigger", v: "vaul DrawerPrimitive.Trigger. Pass asChild to use an existing element as the trigger." },
                 { k: "DrawerClose", v: "vaul DrawerPrimitive.Close. asChild lets any element dismiss the drawer on click." },
@@ -270,7 +270,7 @@ const busy = status === "selling";
                 { k: "DrawerHeader", v: "React.ComponentProps<\"div\"> & { icon?: React.ReactNode }. The shared panel header: an optical-row optical-lg set in the title's type-h4 metrics, so the title clears the side by what it clears the top. icon is an optional leading glyph centred on the title's first line. Text is centred on the bottom/top directions and start-aligned from md up." },
                 {
                   k: "DrawerBody",
-                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto with p-4 — the only scrolling zone, and a real DOM child rather than the content root itself, because vaul reads scroll position on that child to decide whether a drag should dismiss the drawer or scroll its content.",
+                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto with p-4: the only scrolling zone, and a real DOM child rather than the content root itself, because vaul reads scroll position on that child to decide whether a drag should dismiss the drawer or scroll its content.",
                 },
                 { k: "DrawerFooter", v: "React.ComponentProps<\"div\">. An optical-band (the same --py on every side and between buttons) stacked flex-col, mt-auto shrink-0 so it stays pinned to the bottom." },
               ]}
@@ -295,7 +295,7 @@ const busy = status === "selling";
       id: "accessibility",
       title: "Accessibility",
       description:
-        "vaul builds on the same Dialog-primitive accessibility contract Radix Dialog implements — a modal role, a focus trap, and ARIA relationships between trigger, title and description — plus drag-to-dismiss.",
+        "vaul builds on the same Dialog-primitive accessibility contract Radix Dialog implements (a modal role, a focus trap, and ARIA relationships between trigger, title and description) plus drag-to-dismiss.",
       blocks: [
         {
           body: (
@@ -316,7 +316,7 @@ const busy = status === "selling";
                 },
                 {
                   k: "Drag handle",
-                  v: "The small pill at the top of a bottom drawer (hidden on other directions) is decorative — it is not itself a focusable control; drag-to-dismiss is a pointer/touch gesture, with Escape as the keyboard equivalent.",
+                  v: "The small pill at the top of a bottom drawer (hidden on other directions) is decorative: it is not itself a focusable control; drag-to-dismiss is a pointer/touch gesture, with Escape as the keyboard equivalent.",
                 },
               ]}
             />
@@ -335,7 +335,7 @@ const busy = status === "selling";
               items={[
                 { k: "Enter / Space", v: "Activates the trigger, opening the drawer." },
                 { k: "Tab / Shift+Tab", v: "Cycles focus among the drawer's own focusable elements only." },
-                { k: "Escape", v: "Closes the drawer and returns focus to the trigger — the keyboard equivalent of dragging it shut." },
+                { k: "Escape", v: "Closes the drawer and returns focus to the trigger: the keyboard equivalent of dragging it shut." },
               ]}
             />
           ),
@@ -346,13 +346,13 @@ const busy = status === "selling";
       kind: "disclosure",
       id: "responsive",
       title: "Responsive",
-      description: "The bottom direction — the default — is intrinsically mobile-shaped; the other three are styled from the same direction attribute.",
+      description: "The bottom direction (the default) is intrinsically mobile-shaped; the other three are styled from the same direction attribute.",
       blocks: [
         {
           body: (
             <Meta
               items={[
-                { k: "All viewports (bottom direction)", v: "max-h-[80vh], so the drawer never exceeds four fifths of the viewport height regardless of content length — DrawerBody's scroll is what handles the rest." },
+                { k: "All viewports (bottom direction)", v: "max-h-[80vh], so the drawer never exceeds four fifths of the viewport height regardless of content length: DrawerBody's scroll is what handles the rest." },
                 { k: "Left / right directions", v: "data-[vaul-drawer-direction=left/right]:sm:max-w-sm caps width on wider viewports, matching Sheet's own left/right cap." },
               ]}
             />

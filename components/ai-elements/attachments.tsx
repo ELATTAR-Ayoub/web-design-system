@@ -201,7 +201,7 @@ export const Attachment = ({
         className={cn(
           "group relative",
           variant === "grid" &&
-            "size-24 overflow-hidden rounded-xl aria-invalid:ring-[1.5px] aria-invalid:ring-destructive",
+            "invalid-ring size-24 overflow-hidden rounded-xl",
           variant === "inline" && [
             "optical optical-sm glyph-lg flex cursor-pointer select-none items-center",
             // Vendored change: a filled chip, so it reads as a thing in the message box rather than an outline drawn on the box's own surface.
@@ -211,7 +211,8 @@ export const Attachment = ({
           ],
           variant === "list" && [
             "optical optical-lg flex w-full items-center rounded-2xl bg-background type-nav shadow-sm",
-            "transition-transform duration-fast ease-enter hover:-translate-y-0.5",
+            // Hover rises 1px, the only movement the system allows.
+            "transition-transform duration-fast ease-enter hover:-translate-y-px",
             "aria-invalid:bg-destructive/8",
           ],
           className
@@ -318,11 +319,11 @@ export type AttachmentRemoveProps = ComponentProps<typeof Button> & {
 
 // Inline, the remove control is the chip's trailing icon: a 20px glyph box
 // placed by the chip's optical rule (reel 02: the same space on every side as
-// the preview opposite it), its hit area stretched to 40px by a pseudo-element.
+// the preview opposite it), its hit area stretched to 40px by `hit-area`.
 // It is the `link` Button, the one variant with no optical box of its own, so
 // the chip's rule sizes it; only its colour and the hit area are set here.
 const inlineRemoveClass =
-  "cursor-pointer overflow-visible rounded-sm text-muted-foreground no-underline transition-colors duration-fast ease-enter after:absolute after:-inset-2.5 hover:bg-accent hover:text-foreground";
+  "cursor-pointer overflow-visible rounded-sm text-muted-foreground no-underline transition-colors duration-fast ease-enter hit-area [--hit-block:--spacing(2.5)] [--hit-inline:--spacing(2.5)] hover:bg-accent hover:text-foreground";
 
 export const AttachmentRemove = ({
   label = "Remove",

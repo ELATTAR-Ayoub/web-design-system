@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Accordion,
   AccordionContent,
@@ -15,6 +13,11 @@ import type { ComponentProps } from "react";
 import { memo } from "react";
 
 import { CodeBlock } from "./code-block";
+
+// The three body sections (instructions, tools, output) share one stack: a
+// label over its content.
+const SECTION = "flex flex-col gap-2";
+const SECTION_LABEL = "type-label text-muted-foreground";
 
 export type AgentProps = ComponentProps<"div">;
 
@@ -51,8 +54,9 @@ export type AgentContentProps = ComponentProps<"div">;
 
 export const AgentContent = memo(
   ({ className, ...props }: AgentContentProps) => (
-    // Inset by the header's own `--px`, so the body lines up under its glyph.
-    <div className={cn("optical-inline optical-xl flex flex-col gap-5 pb-4.5", className)} {...props} />
+    // Inset by the header's own `--px` on the sides and the bottom, so the body
+    // lines up under its glyph and closes the card by the same space.
+    <div className={cn("optical-inline optical-xl flex flex-col gap-5 pb-(--px)", className)} {...props} />
   )
 );
 
@@ -62,11 +66,13 @@ export type AgentInstructionsProps = ComponentProps<"div"> & {
 
 export const AgentInstructions = memo(
   ({ className, children, ...props }: AgentInstructionsProps) => (
-    <div className={cn("flex flex-col gap-2", className)} {...props}>
-      <span className="type-label text-muted-foreground">Instructions</span>
-      <div className="type-body rounded-lg bg-background px-4 py-3.5 text-muted-foreground">
-        <p>{children}</p>
-      </div>
+    <div className={cn(SECTION, className)} {...props}>
+      <span className={SECTION_LABEL}>Instructions</span>
+      {/* A text band on the optical-xl rhythm of the 16px body: the same
+          space above the words as beside them. */}
+      <p className="optical-inline optical-xl rounded-lg bg-background py-(--py) type-body text-muted-foreground">
+        {children}
+      </p>
     </div>
   )
 );
@@ -74,9 +80,9 @@ export const AgentInstructions = memo(
 export type AgentToolsProps = ComponentProps<typeof Accordion>;
 
 export const AgentTools = memo(({ className, ...props }: AgentToolsProps) => (
-  <div className={cn("flex flex-col gap-2", className)}>
-    <span className="type-label text-muted-foreground">Tools</span>
-    <Accordion className="gap-1.5" {...props} />
+  <div className={cn(SECTION, className)}>
+    <span className={SECTION_LABEL}>Tools</span>
+    <Accordion {...props} />
   </div>
 ));
 
@@ -93,14 +99,15 @@ export const AgentTool = memo(
 
     return (
       <AccordionItem
-        className={cn("rounded-lg border-0 bg-background", className)}
+        className={cn("rounded-lg bg-background", className)}
         value={value}
         {...props}
       >
         <AccordionTrigger className="rounded-lg">
           {tool.description ?? "No description"}
         </AccordionTrigger>
-        <AccordionContent className="px-2 pb-2">
+        {/* The accordion's own inset: the schema lines up under the trigger's text. */}
+        <AccordionContent>
           <CodeBlock code={JSON.stringify(schema, null, 2)} language="json" />
         </AccordionContent>
       </AccordionItem>
@@ -114,8 +121,8 @@ export type AgentOutputProps = ComponentProps<"div"> & {
 
 export const AgentOutput = memo(
   ({ className, schema, ...props }: AgentOutputProps) => (
-    <div className={cn("flex flex-col gap-2", className)} {...props}>
-      <span className="type-label text-muted-foreground">Output Schema</span>
+    <div className={cn(SECTION, className)} {...props}>
+      <span className={SECTION_LABEL}>Output Schema</span>
       <CodeBlock code={schema} language="typescript" />
     </div>
   )

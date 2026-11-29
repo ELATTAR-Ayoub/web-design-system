@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { GeneratedImageSpecimen, GeneratedImageStill } from "./generated-image-specimen";
 import { meta } from "./meta";
@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Pick a stage. The picture is heavily blurred and in grey while it is queued or generating, lightly blurred and still grey while it is refining, and sharp and in colour only when it is done. A pill in the corner names the stage and leaves once the image is done. Error sharpens the picture, keeps it grey and dims it to 40%, turns the pill into an alert, and — when you pass onRetry — offers Retry in the centre.",
+        "Pick a stage. The picture is heavily blurred and in grey while it is queued or generating, lightly blurred and still grey while it is refining, and sharp and in colour only when it is done. A pill in the corner names the stage and leaves once the image is done. Error sharpens the picture, keeps it grey and dims it to 40%, turns the pill into an alert, and (when you pass onRetry) offers Retry in the centre.",
       label: "GeneratedImage",
       render: (
         <Panel label="Generated Image" note="Switch the stage">
@@ -98,7 +98,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/agent/parts/generated-image.tsx.",
       blocks: [
         {
@@ -107,10 +107,10 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "stage", v: "ImageStage — required. \"queued\", \"generating\", \"refining\", \"complete\" or \"error\"." },
-                { k: "onRetry?", v: "() => void — shows a centred Retry button (Button size=\"sm\" variant=\"outline\", with a rotate-ccw icon) at the error stage only. Without it the error shows the alert pill and no button. Retry does not change the stage itself: the caller sets the next stage (the preview above sets generating)." },
-                { k: "children?", v: "React.ReactNode — the img, once there is one. It may arrive at the first stage as a low-quality preview." },
-                { k: "className?", v: "string — on the root." },
+                { k: "stage", v: "ImageStage: required. \"queued\", \"generating\", \"refining\", \"complete\" or \"error\"." },
+                { k: "onRetry?", v: "() => void: shows a centred Retry button (Button size=\"sm\" variant=\"outline\", with a rotate-ccw icon) at the error stage only. Without it the error shows the alert pill and no button. Retry does not change the stage itself: the caller sets the next stage (the preview above sets generating)." },
+                { k: "children?", v: "React.ReactNode: the img, once there is one. It may arrive at the first stage as a low-quality preview." },
+                { k: "className?", v: "string: on the root." },
                 { k: "Elements", v: "The root (data-slot=\"generated-image\", data-stage, role=\"group\", aria-label=\"Generated image\") is a rounded-xl square that clips its content. It holds the image wrapper (data-part=\"image\": blur-xl grayscale while queued or generating, blur-sm grayscale while refining, blur-none grayscale-0 when done, blur-none grayscale opacity-40 on error; transition-[filter] on duration-slow), the stage pill (data-part=\"pill\": an optical optical-xs optical-pill badge, 22px tall on type-label, bg-background, a Spinner as its optical icon except on error, where it is text-destructive-ink with an alert icon; it enters with anim-enter and leaves with anim-exit once done), the centred Retry and a visually hidden role=\"status\" element. With no child the root is bg-muted anim-pulse, except at an error, where it is bg-muted alone." },
               ]}
             />
@@ -145,7 +145,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              A generated image takes time and the reply needs to keep its place while it does. Progress reads from clarity, so a preview can sharpen in front of the reader instead of popping in. The AgentWorkspace reply (<code>components/agent/workspace/workspace-reply.tsx</code>) puts each image tool&rsquo;s output in this frame, from its first stage to the finished picture. It is original to this system and uses only its tokens and motion utilities.
+              A generated image takes time and the reply needs to keep its place while it does. Progress reads from clarity, so a preview can sharpen in front of the reader instead of popping in. The AgentWorkspace reply (<Code>components/agent/workspace/workspace-reply.tsx</Code>) puts each image tool&rsquo;s output in this frame, from its first stage to the finished picture. It is original to this system and uses only its tokens and motion utilities.
             </p>
           ),
         },

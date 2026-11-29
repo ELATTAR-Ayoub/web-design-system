@@ -96,9 +96,12 @@ describe("FileTree", () => {
     const folderRow = screen.getByText("src").closest('[role="treeitem"]') as HTMLElement;
     const chevron = folderRow.querySelector("button") as HTMLElement;
     // The chevron is laid out as the row's trailing optical icon (14px); its
-    // ::after spreads 14px per side, a 42px hit box inside the 44px row.
+    // `hit-area` spreads 14px per side, a 42px hit box inside the 44px row.
     expect(chevron).toHaveAttribute("data-optical-icon");
-    expect(chevron).toHaveClass("after:-inset-3.5");
+    expect(chevron).toHaveClass("hit-area");
+    // The row carries the open state; `disclosure-row` turns the chevron in CSS.
+    expect(folderRow.querySelector('[data-slot="file-tree-row"]')).toHaveAttribute("data-state", "open");
+    expect(chevron.querySelector("[data-disclosure-chevron]")).not.toHaveClass("rotate-180");
     const fileRow = screen.getByText("index.ts").closest('[role="treeitem"]');
     // optical-xl on 14/20 text = 44px, the touch floor.
     expect(fileRow).toHaveClass("optical", "optical-xl");

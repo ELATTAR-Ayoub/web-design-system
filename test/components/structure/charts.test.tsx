@@ -11,7 +11,7 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart";
 import { Icon, ICON_SIZES, ICON_TONES } from "@/components/ui/icon";
-import { IconSwap } from "@/components/ui/icon-swap";
+import { CopyStatusIcon, INK_COPY_TONES, IconSwap } from "@/components/ui/icon-swap";
 import { OVERLAY_AXE_OPTIONS } from "../helpers";
 import { CheckIcon, XIcon } from "lucide-react";
 
@@ -269,5 +269,41 @@ describe("IconSwap", () => {
     for (const s of styled) {
       expect(s.getAttribute("style")).not.toMatch(/transform:/);
     }
+  });
+});
+
+/* ── CopyStatusIcon ────────────────────────────────────────────────────────── */
+
+describe("CopyStatusIcon", () => {
+  const visible = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll("span[aria-hidden='false'] svg"));
+
+  it("shows one glyph per status: copy, check, cross", () => {
+    for (const [status, glyph] of [
+      ["idle", "lucide-copy"],
+      ["copied", "lucide-check"],
+      ["failed", "lucide-x"],
+    ] as const) {
+      const { container, unmount } = render(<CopyStatusIcon status={status} />);
+      const shown = visible(container);
+      expect(shown).toHaveLength(1);
+      expect(shown[0].getAttribute("class")).toContain(glyph);
+      unmount();
+    }
+  });
+
+  it("is one optical icon, its box the glyph's size", () => {
+    const { container } = render(<CopyStatusIcon status="idle" size="xs" />);
+    const root = container.firstElementChild!;
+    expect(root).toHaveAttribute("data-optical-icon");
+    expect(root.className).toContain("glyph-xs");
+  });
+
+  it("tones copied and failed, and takes the ink tones on the ink surface", () => {
+    const light = render(<CopyStatusIcon status="failed" />);
+    expect(visible(light.container)[0].getAttribute("class")).toContain("text-destructive-ink");
+    light.unmount();
+    const ink = render(<CopyStatusIcon status="copied" tones={INK_COPY_TONES} />);
+    expect(visible(ink.container)[0].getAttribute("class")).toContain("text-ink-success");
   });
 });

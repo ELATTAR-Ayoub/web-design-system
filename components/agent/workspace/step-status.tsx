@@ -44,3 +44,9 @@ export function StepStatusMark({ status, decorative = false }: { status: StepSta
 }
 
 export const RECORD_CONFIRMATION = "before:hidden after:hidden [&>[data-slot=alert-stars]]:hidden";
+
+/* The workflow dialog's footprint, shared by the dialog (workflow-dialog.tsx,
+   loaded on demand) and its loading shell (run-inline.tsx), so the shell and
+   the graph open at the same size and nothing jumps when the graph lands. */
+export const WORKFLOW_PANEL = "flex h-3/4 flex-col sm:max-w-5xl";
+export const WORKFLOW_CANVAS = "min-h-0 flex-1 overflow-hidden rounded-xl bg-muted";

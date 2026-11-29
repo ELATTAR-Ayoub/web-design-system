@@ -23,7 +23,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Groups related buttons into one control. Each member keeps its own pill shape and they sit a small gap apart — space, never a fused border, is what makes them read as one unit.",
+        "Groups related buttons into one control. Each member keeps its own pill shape and they sit a small gap apart: space, never a fused border, is what makes them read as one unit.",
       render: (
         <Row>
           <ButtonGroup>
@@ -155,7 +155,7 @@ export function SortBar() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "ButtonGroup, ButtonGroupText, ButtonGroupSeparator and the buttonGroupVariants config.",
       blocks: [
         {
@@ -186,7 +186,7 @@ export function SortBar() {
                 },
                 {
                   k: "asChild",
-                  v: "boolean. Default: false. Renders the single child via Radix Slot instead of a <div> — for a label built from a different element.",
+                  v: "boolean. Default: false. Renders the single child via Radix Slot instead of a <div>. For a label built from a different element.",
                 },
                 {
                   k: "...props",
@@ -203,7 +203,7 @@ export function SortBar() {
               items={[
                 {
                   k: "orientation",
-                  v: "\"horizontal\" · \"vertical\", from the underlying Separator. Default: \"vertical\" — the opposite of ButtonGroup's own default, since a separator inside a horizontal group runs vertically. It draws no line: it is 8px of extra space (self-stretch), because the system makes groups with space, not rules.",
+                  v: "\"horizontal\" · \"vertical\", from the underlying Separator. Default: \"vertical\". The opposite of ButtonGroup's own default, since a separator inside a horizontal group runs vertically. It draws no line: it is 8px of extra space (self-stretch), because the system makes groups with space, not rules.",
                 },
                 {
                   k: "...props",
@@ -230,7 +230,7 @@ export function SortBar() {
       id: "states",
       title: "States",
       description:
-        "ButtonGroup renders no state of its own — every rest, hover, focus, pressed, loading and disabled state belongs to the Button (or other control) placed inside it. See the Button page's States section. The grid shows how those member states read together: one member disabled at a limit, a group waiting on a save, and one member working while its neighbour waits. empty and error are N/A — a group of actions has no content to be missing, and a failed action reports through a toast or the field it changed.",
+        "ButtonGroup renders no state of its own: every rest, hover, focus, pressed, loading and disabled state belongs to the Button (or other control) placed inside it. See the Button page's States section. The grid shows how those member states read together: one member disabled at a limit, a group waiting on a save, and one member working while its neighbour waits. empty and error are N/A. A group of actions has no content to be missing, and a failed action reports through a toast or the field it changed.",
       blocks: [
         {
           body: (
@@ -307,11 +307,11 @@ export function SortBar() {
               items={[
                 {
                   k: "Role",
-                  v: "group (native, via role=\"group\"). Give it an aria-label when the group's purpose is not obvious from the buttons alone — a sort bar reads fine unlabelled, a row of icon-only actions usually does not.",
+                  v: "group (native, via role=\"group\"). Give it an aria-label when the group's purpose is not obvious from the buttons alone: a sort bar reads fine unlabelled, a row of icon-only actions usually does not.",
                 },
                 {
                   k: "Focus order",
-                  v: "Tab order follows document order — the same as the buttons rendered on their own. ButtonGroup adds no roving tabindex or arrow-key handling.",
+                  v: "Tab order follows document order: the same as the buttons rendered on their own. ButtonGroup adds no roving tabindex or arrow-key handling.",
                 },
                 {
                   k: "Target size",
@@ -328,7 +328,7 @@ export function SortBar() {
       id: "keyboard",
       title: "Keyboard",
       description:
-        "No composite widget behaviour is added — each child keeps its own native keyboard contract.",
+        "No composite widget behaviour is added: each child keeps its own native keyboard contract.",
       blocks: [
         {
           body: (
@@ -344,7 +344,7 @@ export function SortBar() {
                 },
                 {
                   k: "Arrow keys",
-                  v: "Not handled. ButtonGroup is a visual grouping, not a Radix composite — use ToggleGroup instead when arrow-key roving between options is the intent.",
+                  v: "Not handled. ButtonGroup is a visual grouping, not a Radix composite: use ToggleGroup instead when arrow-key roving between options is the intent.",
                 },
               ]}
             />
@@ -357,7 +357,7 @@ export function SortBar() {
       id: "responsive",
       title: "Responsive",
       description:
-        "ButtonGroup has no breakpoint classes of its own — orientation is a caller-chosen prop rather than something that switches automatically at a viewport width, and the group's own width is always w-fit.",
+        "ButtonGroup has no breakpoint classes of its own: orientation is a caller-chosen prop rather than something that switches automatically at a viewport width, and the group's own width is always w-fit.",
       blocks: [
         {
           body: (
@@ -369,11 +369,11 @@ export function SortBar() {
                 },
                 {
                   k: "orientation is not responsive",
-                  v: "There is no built-in \"horizontal above this breakpoint, vertical below it\" behaviour — a caller wanting a stepper to stack vertically only on a phone would pass orientation conditionally themselves; ButtonGroup does not do this automatically.",
+                  v: "There is no built-in \"horizontal above this breakpoint, vertical below it\" behaviour: a caller wanting a stepper to stack vertically only on a phone would pass orientation conditionally themselves; ButtonGroup does not do this automatically.",
                 },
                 {
                   k: "Children",
-                  v: "Whatever the group holds (usually Button) keeps its own fixed height and truncation behaviour at every width — see the Button page's own Responsive section for how a label inside the group adapts.",
+                  v: "Whatever the group holds (usually Button) keeps its own fixed height and truncation behaviour at every width: see the Button page's own Responsive section for how a label inside the group adapts.",
                 },
                 {
                   k: "RTL",

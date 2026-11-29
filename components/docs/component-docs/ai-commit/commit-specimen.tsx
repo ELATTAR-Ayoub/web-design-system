@@ -89,7 +89,7 @@ function useTwoDaysAgo() {
 export function CommitPreview() {
   const date = useTwoDaysAgo();
   return (
-    <Panel label="Commit" note="click the header to show the files">
+    <Panel label="Commit" note="the header shows the files">
       <Commit defaultOpen>
         <Header date={date} />
         <Files />

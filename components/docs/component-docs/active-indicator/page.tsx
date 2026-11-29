@@ -30,7 +30,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "The pill behind the active tab is one element that travels to the selected option, rather than each option painting its own background. Switch tabs to see it move and land with a squash.",
+        "The pill behind the active tab is one element that travels to the selected option, rather than each option painting its own background. A new selection moves it, and it lands with a squash.",
       render: (
         <Row>
           <Tabs defaultValue="collection" className="w-full max-w-sm">
@@ -70,7 +70,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "The hook returns three refs. containerRef goes on the group (it must be position: relative — the pill is positioned absolutely from it). indicatorRef and arrivalRef both go on one ActiveIndicator, rendered as the group's first child so it sits behind the options in paint order.",
+        "The hook returns three refs. containerRef goes on the group (it must be position: relative, the pill is positioned absolutely from it). indicatorRef and arrivalRef both go on one ActiveIndicator, rendered as the group's first child so it sits behind the options in paint order.",
       language: "tsx",
       code: `"use client";
 
@@ -109,13 +109,13 @@ function MyToggleGroup({ options }: { options: string[] }) {
       id: "variants",
       title: "Variants",
       description:
-        "The hook takes three parameters that change what it watches, not what it looks like — the pill itself has no variant of its own; its class is passed straight through to ActiveIndicator by the caller (Tabs, ToggleGroup and SidebarMenu each choose their own).",
+        "The hook takes three parameters that change what it watches, not what it looks like: the pill itself has no variant of its own; its class is passed straight through to ActiveIndicator by the caller (Tabs, ToggleGroup and SidebarMenu each choose their own).",
       label: "Selector and attribute",
       render: (
         <div className="space-y-6">
           <div>
             <p className="type-small mb-3 text-muted-foreground">
-              ToggleGroup — Radix writes data-state=&quot;on&quot;, so the
+              ToggleGroup: Radix writes data-state=&quot;on&quot;, so the
               group keeps the default watched attribute and only scopes the
               selector to its own items (
               <Code>{'[data-slot="toggle-group-item"][data-state="on"]'}</Code>).
@@ -128,8 +128,8 @@ function MyToggleGroup({ options }: { options: string[] }) {
           <Note tone="action" title="The parameter the sidebar needs">
             <p>
               <Code>SidebarMenu</Code> calls{" "}
-              <Code>{'useActiveIndicator(\'[data-active="true"]\', undefined, "data-active")'}</Code>{" "}
-              — a custom selector and a custom watched attribute, because a
+              <Code>{'useActiveIndicator(\'[data-active="true"]\', undefined, "data-active")'}</Code>:
+              a custom selector and a custom watched attribute, because a
               sidebar row wrapped in a <Code>CollapsibleTrigger</Code> already
               carries Radix&rsquo;s own <Code>data-state=&quot;open&quot;
               |&quot;closed&quot;</Code> for its disclosure state. Leaving the
@@ -149,7 +149,7 @@ function MyToggleGroup({ options }: { options: string[] }) {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "useActiveIndicator<T>(activeSelector?, arrivalAnimation?, attributeName?)",
@@ -162,11 +162,11 @@ function MyToggleGroup({ options }: { options: string[] }) {
                 },
                 {
                   k: "arrivalAnimation",
-                  v: 'string, default "anim-change". The anim-* utility class replayed on the pill each time it lands on a new element. Must be an @utility defined in styles/motion.css and drive transform only — the element already carries a transform for its travel.',
+                  v: 'string, default "anim-change". The anim-* utility class replayed on the pill each time it lands on a new element. Must be an @utility defined in styles/motion.css and drive transform only: the element already carries a transform for its travel.',
                 },
                 {
                   k: "attributeName",
-                  v: 'string, default "data-state". The attribute whose mutation means "the selection moved" — what the MutationObserver watches.',
+                  v: 'string, default "data-state". The attribute whose mutation means "the selection moved": what the MutationObserver watches.',
                 },
                 {
                   k: "Returns",
@@ -185,8 +185,8 @@ function MyToggleGroup({ options }: { options: string[] }) {
           body: (
             <Meta
               items={[
-                { k: "indicatorRef", v: "RefObject<HTMLSpanElement | null> — required, from the hook." },
-                { k: "arrivalRef", v: "RefObject<HTMLSpanElement | null> — required, from the hook." },
+                { k: "indicatorRef", v: "RefObject<HTMLSpanElement | null>: required, from the hook." },
+                { k: "arrivalRef", v: "RefObject<HTMLSpanElement | null>: required, from the hook." },
                 {
                   k: "className",
                   v: 'string, optional. Defaults to "block size-full rounded-full bg-action-ink" when omitted. Tabs (default variant) and ToggleGroup pass "segmented-thumb block size-full bg-background shadow-sm"; the line tab variant passes a 2px action-ink bar; SidebarMenu passes a rounded-md bg-sidebar-accent row.',
@@ -206,7 +206,7 @@ function MyToggleGroup({ options }: { options: string[] }) {
       id: "states",
       title: "States",
       description:
-        "The pill has no interaction states of its own — it is aria-hidden and never receives pointer or keyboard focus. What changes is which measurement it is currently showing.",
+        "The pill has no interaction states of its own: it is aria-hidden and never receives pointer or keyboard focus. What changes is which measurement it is currently showing.",
       blocks: [
         {
           body: (
@@ -248,7 +248,7 @@ function MyToggleGroup({ options }: { options: string[] }) {
                 <strong>disabled</strong>, <strong>loading</strong>,{" "}
                 <strong>success</strong> and <strong>error</strong> are all
                 N/A: the pill carries <Code>pointer-events-none</Code> and{" "}
-                <Code>aria-hidden</Code> — it is a visual echo of whatever
+                <Code>aria-hidden</Code>: it is a visual echo of whatever
                 option is selected, never a target of its own. Those states
                 belong to the option underneath it (a Tab, a ToggleGroupItem,
                 a SidebarMenuButton), which is documented on that
@@ -270,7 +270,7 @@ function MyToggleGroup({ options }: { options: string[] }) {
               items={[
                 {
                   k: "aria-hidden",
-                  v: "Always set on the outer indicator span. Selection is announced by the underlying primitive (Radix Tabs, ToggleGroup, or the sidebar's own aria-current) — the pill is a sighted-user affordance layered on top of that, not a second source of truth.",
+                  v: "Always set on the outer indicator span. Selection is announced by the underlying primitive (Radix Tabs, ToggleGroup, or the sidebar's own aria-current): the pill is a sighted-user affordance layered on top of that, not a second source of truth.",
                 },
                 {
                   k: "pointer-events-none",
@@ -278,7 +278,7 @@ function MyToggleGroup({ options }: { options: string[] }) {
                 },
                 {
                   k: "Reduced motion",
-                  v: "The arrival class is one of the system's shared anim-* utilities (default anim-change), and every anim-* utility in this system is written to collapse under prefers-reduced-motion — this hook does not special-case it because the utility already does.",
+                  v: "The arrival class is one of the system's shared anim-* utilities (default anim-change), and every anim-* utility in this system is written to collapse under prefers-reduced-motion: this hook does not special-case it because the utility already does.",
                 },
               ]}
             />
@@ -291,7 +291,7 @@ function MyToggleGroup({ options }: { options: string[] }) {
       id: "keyboard",
       title: "Keyboard",
       description:
-        "Not applicable — the pill is never a tab stop, and it has no keyboard behaviour of its own. Every keyboard interaction belongs to the host (Tabs, ToggleGroup, Sidebar) and is documented on that component's page.",
+        "Not applicable: the pill is never a tab stop, and it has no keyboard behaviour of its own. Every keyboard interaction belongs to the host (Tabs, ToggleGroup, Sidebar) and is documented on that component's page.",
       blocks: [
         {
           body: (
@@ -321,23 +321,23 @@ function MyToggleGroup({ options }: { options: string[] }) {
                 },
                 {
                   k: "Why rects, not offsetLeft/offsetTop",
-                  v: "offsetLeft/offsetTop are relative to the nearest POSITIONED ancestor, which stopped being the container once the sidebar wrapped each row in a position: relative <li> (for its own absolutely-positioned action and badge) — every row reported offsetTop: 0 and the pill silently parked at the container's origin, correct-looking only because the active row happened to be first.",
+                  v: "offsetLeft/offsetTop are relative to the nearest POSITIONED ancestor, which stopped being the container once the sidebar wrapped each row in a position: relative <li> (for its own absolutely-positioned action and badge): every row reported offsetTop: 0 and the pill silently parked at the container's origin, correct-looking only because the active row happened to be first.",
                 },
                 {
                   k: "Initial mount",
-                  v: "The pill's transition is set to \"none\" for one frame (removed again on the next requestAnimationFrame), so it appears already in place with no travel on first paint — animating in from the left edge on mount would look like a glitch, not a selection.",
+                  v: "The pill's transition is set to \"none\" for one frame (removed again on the next requestAnimationFrame), so it appears already in place with no travel on first paint: animating in from the left edge on mount would look like a glitch, not a selection.",
                 },
                 {
                   k: "Re-measures on: attribute mutation",
-                  v: "A MutationObserver watches the container (subtree: true, attributeFilter: [attributeName]) for changes to the watched attribute — selection changing anywhere inside the group.",
+                  v: "A MutationObserver watches the container (subtree: true, attributeFilter: [attributeName]) for changes to the watched attribute, selection changing anywhere inside the group.",
                 },
                 {
                   k: "Re-measures on: resize",
-                  v: "A ResizeObserver watches the container itself, so the pill re-measures when the container's box changes size — including an orientation change, since that changes the container's own dimensions.",
+                  v: "A ResizeObserver watches the container itself, so the pill re-measures when the container's box changes size: including an orientation change, since that changes the container's own dimensions.",
                 },
                 {
                   k: "RTL",
-                  v: "No dedicated RTL listener. Position is derived from rect.left minus the container's rect.left, which is a visual (LTR/RTL-agnostic) delta, not a logical-direction calculation — so a dir flip is only picked up if it also triggers a resize or a watched-attribute mutation on the container, not through a dir-change handler of its own.",
+                  v: "No dedicated RTL listener. Position is derived from rect.left minus the container's rect.left, which is a visual (LTR/RTL-agnostic) delta, not a logical-direction calculation: so a dir flip is only picked up if it also triggers a resize or a watched-attribute mutation on the container, not through a dir-change handler of its own.",
                 },
                 {
                   k: "Cleanup",

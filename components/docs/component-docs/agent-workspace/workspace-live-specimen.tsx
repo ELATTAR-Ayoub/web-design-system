@@ -26,13 +26,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/lib/utils";
 
 export const HINTS: Record<ConversationId, string> = {
-  chat: "Press the suggestion under each answer. Edit your message or press Regenerate to flip between versions, and attach an image and a PDF at the end.",
-  tools: "Press the suggestion under each answer. Watch a search, a test run, a terminal, a failing deploy that retries, a crash you Retry, then an image, a document, previews and a sandbox.",
-  planning: "Press the suggested prompt, edit a step, press View as workflow, then Run plan. Verify the low-confidence step, then press Undo changes.",
-  approvals: "Press the suggestion each time. Approve or Reject, enter any 6-digit code except 000000, then approve the fresh plan after it expires or goes stale.",
-  "run-control": "Press the suggested prompt, then Pause and Resume. Send more messages while it runs to fill the queue, Cancel the next run mid-step, then Restore.",
-  recovery: "Press the suggestion each time. Watch the connection drop and return, retry what failed, press Retry on the crash, then hand the run to a person.",
-  "long-session": "Press the suggested prompt until the context ring nears its limit, then press Summarise. Try dictation, About this agent and the voice picker.",
+  chat: "The suggestion under each answer moves the chat on. An edited message or Regenerate flips between versions, and the last step attaches an image and a PDF.",
+  tools: "The suggestion under each answer moves it on: a search, a test run, a terminal, a failing deploy that retries, a crash with Retry, then an image, a document, previews and a sandbox.",
+  planning: "The suggested prompt drafts a plan: steps stay editable, View as workflow draws it, Run plan runs it, the low-confidence step waits for Verify, and Undo changes reverts it.",
+  approvals: "Each suggestion leads to an approval: Approve or Reject, a 6-digit code (any but 000000), then a fresh plan to approve after the first expires or goes stale.",
+  "run-control": "The suggested prompt starts a run that Pause and Resume control. Messages sent while it runs fill the queue, Cancel stops the next run mid-step, and Restore brings it back.",
+  recovery: "Each suggestion leads through a failure: the connection drops and returns, failed work retries, a crash offers Retry, and the run is handed to a person.",
+  "long-session": "Repeating the suggested prompt fills the context ring until Summarise is offered. Dictation, About this agent and the voice picker are here too.",
 };
 
 const MODELS: ModelOption[] = [

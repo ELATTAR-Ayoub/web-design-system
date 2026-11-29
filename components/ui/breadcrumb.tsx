@@ -21,7 +21,9 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
     <ol
       data-slot="breadcrumb-list"
       className={cn(
-        "flex flex-wrap items-center gap-1.5 type-small wrap-break-word text-muted-foreground",
+        // A trail of marks: crumb, chevron, crumb, each one line, a step apart by
+        // the optical gap (`optical-mark`), never a hand gap.
+        "optical-mark flex-wrap type-small wrap-break-word text-muted-foreground",
         className
       )}
       {...props}
@@ -33,14 +35,15 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="breadcrumb-item"
-      className={cn("inline-flex items-center gap-1", className)}
+      className={cn("optical-mark", className)}
       {...props}
     />
   )
 }
 
-// A crumb's glyph and label: a raw svg takes the glyph size.
-const CRUMB = "inline-flex items-center gap-1.5 glyph-sm [&>svg]:size-(--icon-size)"
+// A crumb's glyph and label: `optical-mark` sizes a raw svg from glyph-sm,
+// sets it on the line and keeps the optical gap to the label.
+const CRUMB = "optical-mark glyph-sm"
 
 function BreadcrumbLink({
   asChild,
@@ -54,7 +57,7 @@ function BreadcrumbLink({
   return (
     <Comp
       data-slot="breadcrumb-link"
-      className={cn(CRUMB, "rounded-sm outline-none transition-colors duration-fast ease-enter hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", className)}
+      className={cn(CRUMB, "rounded-sm transition-colors duration-fast ease-enter hover:text-foreground focus-ring", className)}
       {...props}
     />
   )
@@ -83,7 +86,7 @@ function BreadcrumbSeparator({
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn("glyph-sm text-subtle-foreground [&>svg]:size-(--icon-size) rtl:[&>svg]:rotate-180", className)}
+      className={cn("optical-mark glyph-sm text-subtle-foreground rtl:*:[svg]:rotate-180", className)}
       {...props}
     >
       {children ?? (
@@ -102,10 +105,7 @@ function BreadcrumbEllipsis({
       data-slot="breadcrumb-ellipsis"
       role="presentation"
       aria-hidden="true"
-      className={cn(
-        "flex size-5 items-center justify-center",
-        className
-      )}
+      className={cn("optical-mark", className)}
       {...props}
     >
       <Icon icon={MoreHorizontalIcon} />

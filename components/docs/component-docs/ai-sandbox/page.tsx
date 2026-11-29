@@ -24,7 +24,7 @@ export const spec: ComponentDocSpec = {
       notes: (
         <>
           <p className="type-small text-muted-foreground">
-            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry.
+            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry.
           </p>
           <p className="type-small mt-2 text-muted-foreground">
             {"It reuses the status badge from components/ai-elements/tool.tsx for its header, and Collapsible and Tabs from components/ui."}
@@ -61,7 +61,7 @@ export const spec: ComponentDocSpec = {
                 { k: "loading", v: "The header badge shows the tool's pending and running states (input-streaming and input-available), each with its own label and icon from the shared status badge, and the header carries aria-busy while either is showing. The content area is the caller's to fill." },
                 { k: "success", v: "state=\"output-available\" shows the completed badge." },
                 { k: "error", v: "state=\"output-error\" shows the error badge. The card does not render the error text; the caller puts it in the Output tab." },
-                { k: "disabled", v: "N/A: the card is a disclosure with no action to withhold. Collapsible and Tabs would accept disabled through props, but the workspace never uses it." },
+                { k: "disabled", v: "N/A. The card is a disclosure with no action to withhold. Collapsible and Tabs would accept disabled through props, but the workspace never uses it." },
                 { k: "empty", v: "SandboxContent with no children expands to an empty region. The workspace avoids this by always giving the Output tab at least a space of text." },
               ]}
             />
@@ -72,7 +72,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/sandbox.tsx.",
       blocks: [
         {

@@ -36,7 +36,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A pack card the reader can open. \"Open pack\" pulls a real card from the pool — the badge flips from Sealed to Opened, and the body swaps to what landed. A product builds its own richer cards on top of this one rather than forking it, so a token change still reaches them.",
+        "A pack card the reader can open. \"Open pack\" pulls a real card from the pool: the badge flips from Sealed to Opened, and the body swaps to what landed. A product builds its own richer cards on top of this one rather than forking it, so a token change still reaches them.",
       render: <PackCardShowcase />,
       source: `const [pull, setPull] = useState<Pull | null>(null);
 
@@ -85,7 +85,7 @@ function open() {
         <Note tone="action" title="Card is a dependency, not a direct install target">
           The registry resolves <Code>card</Code>, but it is pulled in
           by whatever owns it rather than offered as an install target of its
-          own — it arrives already resolved
+          own: it arrives already resolved
           with the item that needs it, at the right version.
         </Note>
       ),
@@ -94,7 +94,7 @@ function open() {
       kind: "snippet",
       id: "usage",
       title: "Usage",
-      description: "CardTitle asChild renders the title as whatever heading level the page needs — a card is a surface, not a heading level.",
+      description: "CardTitle asChild renders the title as whatever heading level the page needs: a card is a surface, not a heading level.",
       language: "tsx",
       code: `import {
   Card,
@@ -123,7 +123,7 @@ export function CompetitionCard() {
       id: "sizes",
       title: "Sizes",
       description:
-        "The size prop switches the --card-spacing custom property that every region's padding and gap read from — default (20px) or sm (16px). There is no third size and no variant axis; a card is one visual chassis.",
+        "The size prop switches the --card-spacing custom property that every region's padding and gap read from: default (20px) or sm (16px). There is no third size and no variant axis; a card is one visual chassis.",
       label: "size",
       render: (
         <div className="grid gap-4 sm:grid-cols-2">
@@ -158,7 +158,7 @@ export function CompetitionCard() {
       id: "states",
       title: "States",
       description:
-        "Card has no loading prop — what waits is its content, so the content draws the state. The header never waits (it names what is coming); the body does. Loading is each figure as a Skeleton of its own line boxes, so the card holds its height when the numbers land; empty and error say what is true and give the next step, inside the same chassis.",
+        "Card has no loading prop: what waits is its content, so the content draws the state. The header never waits (it names what is coming); the body does. Loading is each figure as a Skeleton of its own line boxes, so the card holds its height when the numbers land; empty and error say what is true and give the next step, inside the same chassis.",
       label: "Your collection: loading · empty · error",
       render: (
         <StateGrid cols={3}>
@@ -255,7 +255,7 @@ export function CompetitionCard() {
       id: "examples",
       title: "Examples",
       description:
-        "A card of figures, laid out with CardContent's own grid rather than a second Stat inside every cell — the figures here are simple key/value pairs, not the full delta-carrying Stat component.",
+        "A card of figures, laid out with CardContent's own grid rather than a second Stat inside every cell: the figures here are simple key/value pairs, not the full delta-carrying Stat component.",
       label: "Card of figures",
       render: (
         <Card className="max-w-md">
@@ -289,7 +289,7 @@ export function CompetitionCard() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Every region forwards its remaining props to a plain <div>, except CardTitle, which can render as any element via asChild.",
       blocks: [
         {
@@ -321,7 +321,7 @@ export function CompetitionCard() {
           body: (
             <p className="type-small text-muted-foreground">
               <Code>asChild</Code>: boolean, default <Code>false</Code>. Card
-              is a surface, not a heading level — which heading (
+              is a surface, not a heading level, which heading (
               <Code>h2</Code> through <Code>h6</Code>, or none at all) depends
               on where the card sits on the page, so <Code>CardTitle</Code>{" "}
               renders a plain <Code>{"<div>"}</Code> unless{" "}
@@ -337,7 +337,7 @@ export function CompetitionCard() {
             <Meta
               items={[
                 { k: "CardDescription", v: "Muted, small text beneath the title (type-small). CardTitle itself is the type-h5 role at both sizes." },
-                { k: "CardAction", v: "Grid-positioned to the header's top-right (col-start-2 row-span-2) — for a badge, a menu trigger, or a close control that sits beside the title rather than below it." },
+                { k: "CardAction", v: "Grid-positioned to the header's top-right (col-start-2 row-span-2), for a badge, a menu trigger, or a close control that sits beside the title rather than below it." },
               ]}
             />
           ),
@@ -353,9 +353,9 @@ export function CompetitionCard() {
           body: (
             <Meta
               items={[
-                { k: "Role", v: "None implicit — every region is a plain <div>. Card contributes no landmark or heading structure on its own." },
-                { k: "Heading outline", v: "CardTitle asChild is what gives a card a real place in the page's heading outline — see API Reference above. A page of cards whose titles are all <div>s has nothing to navigate by." },
-                { k: "Interactive cards", v: "When a card acts as a link or button, wrap it — Card itself never becomes one. The wrapper is then responsible for its own role, focusability and accessible name." },
+                { k: "Role", v: "None implicit: every region is a plain <div>. Card contributes no landmark or heading structure on its own." },
+                { k: "Heading outline", v: "CardTitle asChild is what gives a card a real place in the page's heading outline: see API reference above. A page of cards whose titles are all <div>s has nothing to navigate by." },
+                { k: "Interactive cards", v: "When a card acts as a link or button, wrap it: Card itself never becomes one. The wrapper is then responsible for its own role, focusability and accessible name." },
               ]}
             />
           ),
@@ -385,7 +385,7 @@ export function CompetitionCard() {
       id: "responsive",
       title: "Responsive",
       description:
-        "Card has no breakpoint classes at all — it is a fluid block that stretches to whatever width its container gives it, and the one layout change it makes (a second header column for CardAction) is driven by content, not viewport.",
+        "Card has no breakpoint classes at all: it is a fluid block that stretches to whatever width its container gives it, and the one layout change it makes (a second header column for CardAction) is driven by content, not viewport.",
       blocks: [
         {
           body: (
@@ -393,15 +393,15 @@ export function CompetitionCard() {
               items={[
                 {
                   k: "Width",
-                  v: "No max-width and no w-* class in card.tsx itself — a Card is exactly as wide as its container at every width measured; the Preview specimen's max-w-sm and the figures example's grid-cols-2 are call-site classes, not something Card imposes.",
+                  v: "No max-width and no w-* class in card.tsx itself: a Card is exactly as wide as its container at every width measured; the Preview specimen's max-w-sm and the figures example's grid-cols-2 are call-site classes, not something Card imposes.",
                 },
                 {
                   k: "CardHeader's @container",
-                  v: "@container/card-header is declared on the header, but the grid switch it drives (has-data-[slot=card-action]:grid-cols-[1fr_auto]) fires on the PRESENCE of a CardAction, not on a container-query breakpoint — no @sm:/@md: rule is defined against it in this file, so the container context exists but is not yet load-bearing for a size-based reflow.",
+                  v: "@container/card-header is declared on the header, but the grid switch it drives (has-data-[slot=card-action]:grid-cols-[1fr_auto]) fires on the PRESENCE of a CardAction, not on a container-query breakpoint, no @sm:/@md: rule is defined against it in this file, so the container context exists but is not yet load-bearing for a size-based reflow.",
                 },
                 {
                   k: "200% zoom",
-                  v: "CardTitle and CardDescription both wrap rather than truncate, so doubled text grows the card's height instead of clipping — measured with no overflow.",
+                  v: "CardTitle and CardDescription both wrap rather than truncate, so doubled text grows the card's height instead of clipping, measured with no overflow.",
                 },
                 {
                   k: "Measured",

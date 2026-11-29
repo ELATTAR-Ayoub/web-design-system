@@ -1,5 +1,3 @@
-"use client";
-
 import { Source, Sources, SourcesContent, SourcesTrigger } from "@/components/ai-elements/sources";
 import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
 

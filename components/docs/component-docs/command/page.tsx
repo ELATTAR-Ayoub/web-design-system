@@ -5,21 +5,26 @@ import { Icon } from "@/components/ui/icon";
 import {
   Command,
   CommandEmpty,
+  CommandError,
   CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
+  CommandLoading,
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { CommandPaletteSpecimen } from "./palette-specimen";
 
 import { meta } from "./meta";
+
+/** The frame every state cell draws its palette in. */
+const STATE_COMMAND = "w-56 rounded-lg bg-muted";
 
 export const spec: ComponentDocSpec = {
   name: "command",
@@ -73,7 +78,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "The Ctrl+K wiring for a global palette needs a keydown listener and open/close state — that is a client component's job, not a doc spec's, so it is shown here as code rather than as a live specimen.",
+        "The Ctrl+K wiring for a global palette needs a keydown listener and open/close state: that is a client component's job, not a doc spec's, so it is shown here as code rather than as a live specimen.",
       language: "tsx",
       code: `"use client";
 
@@ -119,7 +124,7 @@ export function GlobalPalette() {
       id: "examples",
       title: "Examples",
       description:
-        "Grouped actions with a separator and right-aligned shortcuts, and the modal palette — CommandDialog is the same list inside a Dialog. It has no trigger of its own, so the caller owns the open state; press the button or ⌘J.",
+        "Grouped actions with a separator and right-aligned shortcuts, and the modal palette: CommandDialog is the same list inside a Dialog. It has no trigger of its own, so the caller owns the open state; press the button or ⌘J.",
       label: "Grouped actions",
       render: (
         <div className="space-y-6">
@@ -177,7 +182,7 @@ export function GlobalPalette() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
         "Command wraps cmdk's <Command>; CommandDialog composes it with this system's own Dialog.",
       blocks: [
@@ -186,7 +191,7 @@ export function GlobalPalette() {
           body: (
             <Meta
               items={[
-                { k: "...props", v: "Every prop cmdk's <Command> accepts — value, onValueChange, filter, shouldFilter, loop, vimBindings, etc. — forwarded directly." },
+                { k: "...props", v: "Every prop cmdk's <Command> accepts: value, onValueChange, filter, shouldFilter, loop, vimBindings, etc., forwarded directly." },
               ]}
             />
           ),
@@ -196,9 +201,9 @@ export function GlobalPalette() {
           body: (
             <Meta
               items={[
-                { k: "title", v: 'string, default "Command Palette". Rendered sr-only via DialogTitle — required for the modal to have an accessible name.' },
+                { k: "title", v: 'string, default "Command Palette". Rendered sr-only via DialogTitle: required for the modal to have an accessible name.' },
                 { k: "description", v: 'string, default "Search for a command to run...". Rendered sr-only via DialogDescription.' },
-                { k: "showCloseButton", v: "boolean, default false — the palette closes on Escape or outside click, not a visible ✕." },
+                { k: "showCloseButton", v: "boolean, default false: the palette closes on Escape or outside click, not a visible ✕." },
                 { k: "open / onOpenChange / defaultOpen", v: "Forwarded to the underlying Dialog. Use open/onOpenChange for the Ctrl+K pattern in Usage." },
               ]}
             />
@@ -213,7 +218,7 @@ export function GlobalPalette() {
                 { k: "CommandList", v: "max-h-72, scrolling; forwards cmdk's own filtering and keyboard navigation." },
                 { k: "CommandGroup", v: "heading (string) captions a set of items." },
                 { k: "CommandItem", v: "onSelect, value, disabled, forwarded from cmdk, plus disabledReason. Shows a check mark automatically when data-checked is set and there is no CommandShortcut. disabledReason explains a disabled row via components/ui/disabled.tsx: an always-on aria-describedby plus a click/tap-reachable popover, without disturbing the row's own keyboard semantics." },
-                { k: "CommandShortcut", v: "Right-aligned metadata — a price, a key combo — inside a CommandItem." },
+                { k: "CommandShortcut", v: "Right-aligned metadata (a price, a key combo) inside a CommandItem." },
                 { k: "CommandSeparator / CommandEmpty", v: "8px of space between groups (no rule); the no-results message, an optical-xl centred row shown automatically when the filtered list is empty." },
               ]}
             />
@@ -229,18 +234,41 @@ export function GlobalPalette() {
         {
           body: (
             <StateGrid cols={3}>
-              <StateCell label="rest">
-                <Command className="w-56 rounded-lg bg-muted">
+              <StateCell label="rest" note="The first row is highlighted, ready for Enter">
+                <Command className={STATE_COMMAND}>
                   <CommandInput placeholder="Search…" aria-label="Rest" />
                   <CommandList>
                     <CommandGroup heading="Packs">
                       <CommandItem>Eclipse Vault</CommandItem>
+                      <CommandItem>Golden Rift</CommandItem>
+                    </CommandGroup>
+                  </CommandList>
+                </Command>
+              </StateCell>
+              <StateCell label="hover and highlighted" note="Pointer and arrow keys move one accent fill">
+                <Command value="Golden Rift" className={STATE_COMMAND}>
+                  <CommandInput placeholder="Search…" aria-label="Highlighted" />
+                  <CommandList>
+                    <CommandGroup heading="Packs">
+                      <CommandItem>Eclipse Vault</CommandItem>
+                      <CommandItem>Golden Rift</CommandItem>
+                    </CommandGroup>
+                  </CommandList>
+                </Command>
+              </StateCell>
+              <StateCell label="selected" note="data-checked: the trailing check in the action ink">
+                <Command className={STATE_COMMAND}>
+                  <CommandInput placeholder="Search…" aria-label="Selected" />
+                  <CommandList>
+                    <CommandGroup heading="Sort by">
+                      <CommandItem data-checked="true">Newest</CommandItem>
+                      <CommandItem>Price</CommandItem>
                     </CommandGroup>
                   </CommandList>
                 </Command>
               </StateCell>
               <StateCell label="disabled item">
-                <Command className="w-56 rounded-lg bg-muted">
+                <Command className={STATE_COMMAND}>
                   <CommandInput placeholder="Search…" aria-label="Disabled item" />
                   <CommandList>
                     <CommandGroup heading="Packs">
@@ -250,13 +278,13 @@ export function GlobalPalette() {
                 </Command>
               </StateCell>
               <StateCell label="disabled reason" note="Row explains itself">
-                <Command className="w-56 rounded-lg bg-muted">
+                <Command className={STATE_COMMAND}>
                   <CommandInput placeholder="Search…" aria-label="Disabled reason" />
                   <CommandList>
                     <CommandGroup heading="Packs">
                       <CommandItem
                         disabled
-                        disabledReason="Sold out — restocks next rotation."
+                        disabledReason="Sold out: restocks next rotation."
                       >
                         Sold out set
                       </CommandItem>
@@ -265,31 +293,31 @@ export function GlobalPalette() {
                 </Command>
               </StateCell>
               <StateCell label="empty" note="No results in the list">
-                <Command className="w-56 rounded-lg bg-muted">
+                <Command className={STATE_COMMAND}>
                   <CommandInput placeholder="Search…" aria-label="Empty" />
                   <CommandList>
                     <CommandEmpty>Nothing matches that.</CommandEmpty>
                   </CommandList>
                 </Command>
               </StateCell>
-              <StateCell label="loading" note="loading · the spinner takes the search glyph's slot">
-                <Command shouldFilter={false} className="w-56 rounded-lg bg-muted">
+              <StateCell label="loading" note="CommandLoading: skeleton rows on the item's own footprint">
+                <Command shouldFilter={false} className={STATE_COMMAND}>
                   <CommandInput defaultValue="eclipse" aria-label="Loading" loading />
-                  <CommandList aria-busy="true">
-                    <CommandEmpty role="status">Searching packs…</CommandEmpty>
+                  <CommandList>
+                    <CommandLoading label="Searching packs" />
                   </CommandList>
                 </Command>
               </StateCell>
-              <StateCell label="error" note="Search failed · next step in the row">
-                <Command shouldFilter={false} className="w-56 rounded-lg bg-muted">
+              <StateCell label="error" note="CommandError: what failed, then the retry">
+                <Command shouldFilter={false} className={STATE_COMMAND}>
                   <CommandInput defaultValue="eclipse" aria-label="Error" />
                   <CommandList>
-                    <CommandEmpty role="alert" className="flex flex-col items-center gap-3">
+                    <CommandError>
                       Search didn&rsquo;t reach the server. Check your connection, then try again.
                       <Button variant="secondary" size="sm">
                         Try again
                       </Button>
-                    </CommandEmpty>
+                    </CommandError>
                   </CommandList>
                 </Command>
               </StateCell>
@@ -302,18 +330,17 @@ export function GlobalPalette() {
               <p>
                 <strong>pressed</strong> is N/A: cmdk highlights the active item
                 via keyboard or hover (data-selected), which is a different signal
-                from a press — there is no separate held-down look to draw.
+                from a press, there is no separate held-down look to draw.
               </p>
               <p className="mt-2">
                 <strong>loading</strong> and <strong>error</strong> belong to a
                 palette backed by a remote search: pass{" "}
-                <code className="type-code">shouldFilter={"{false}"}</code>, set{" "}
-                <code className="type-code">loading</code> on CommandInput and{" "}
-                <code className="type-code">aria-busy</code> on the list while the
-                request is in flight, and put the words or the failure in{" "}
-                <code className="type-code">CommandEmpty</code> — the slot a list
-                with no rows already shows, so loading, no match and failure share
-                one footprint. Client-side filtering is synchronous and never
+                <Code>shouldFilter={"{false}"}</Code>, set{" "}
+                <Code>loading</Code> on CommandInput, and render{" "}
+                <Code>CommandLoading</Code> (skeleton rows, <Code>aria-busy</Code>,
+                a status name) or <Code>CommandError</Code> (the failure and its
+                retry) inside the list while the request is in flight or after it
+                fails, so the panel keeps its footprint. Client-side filtering is synchronous and never
                 needs them. <strong>success</strong> is N/A: a result list is its
                 own success.
               </p>
@@ -333,7 +360,7 @@ export function GlobalPalette() {
           body: (
             <Meta
               items={[
-                { k: "CommandInput accessible name", v: "Give it an aria-label describing what it searches, or wrap it with a visually hidden label — it renders no visible label of its own." },
+                { k: "CommandInput accessible name", v: "Give it an aria-label describing what it searches, or wrap it with a visually hidden label: it renders no visible label of its own." },
                 { k: "CommandDialog name", v: "title and description are rendered sr-only via DialogTitle/DialogDescription, so the modal always announces a name even though nothing is visible in the header." },
                 { k: "Empty announcement", v: "CommandEmpty is a real element the screen reader reaches inside the listbox, so a no-results search is not silent." },
                 { k: "Target size", v: "CommandItem rows are the shared menu row, optical-md: 32 tall at 14/20, inset in a 6px panel padding. Rows sit edge to edge, so the list as a whole is the pointer target; there is no per-row min-height override." },
@@ -349,18 +376,18 @@ export function GlobalPalette() {
       id: "keyboard",
       title: "Keyboard",
       description:
-        "Verified from cmdk's own source rather than assumed — vim-style bindings only fire with vimBindings enabled and a held Ctrl.",
+        "Verified from cmdk's own source rather than assumed: vim-style bindings only fire with vimBindings enabled and a held Ctrl.",
       blocks: [
         {
           body: (
             <Meta
               items={[
                 { k: "ArrowDown / ArrowUp", v: "Moves the highlighted item." },
-                { k: "Ctrl+N / Ctrl+J, Ctrl+P / Ctrl+K", v: "Same as ArrowDown / ArrowUp, when vimBindings is enabled — off by default." },
+                { k: "Ctrl+N / Ctrl+J, Ctrl+P / Ctrl+K", v: "Same as ArrowDown / ArrowUp, when vimBindings is enabled: off by default." },
                 { k: "Home / End", v: "Jumps to the first / last item." },
                 { k: "Enter", v: "Runs the highlighted item's onSelect." },
                 { k: "Typing", v: "Filters the list; the input never loses focus to the list." },
-                { k: "Escape (CommandDialog only)", v: "Closes the palette — handled by the underlying Dialog, not by Command itself; an inline Command has no Escape behaviour of its own." },
+                { k: "Escape (CommandDialog only)", v: "Closes the palette: handled by the underlying Dialog, not by Command itself; an inline Command has no Escape behaviour of its own." },
               ]}
             />
           ),
@@ -380,19 +407,19 @@ export function GlobalPalette() {
               items={[
                 {
                   k: "Inline Command",
-                  v: "CommandList caps at max-h-72 and scrolls with overflow-y-auto — a long filtered list (packs, actions, both grouped in the Examples above) scrolls inside that fixed height rather than growing the page at any width, measured with no document overflow at 375, 768, 1440 and 1920.",
+                  v: "CommandList caps at max-h-72 and scrolls with overflow-y-auto: a long filtered list (packs, actions, both grouped in the Examples above) scrolls inside that fixed height rather than growing the page at any width, measured with no document overflow at 375, 768, 1440 and 1920.",
                 },
                 {
                   k: "CommandDialog",
-                  v: "Positioned top-1/3 rather than dead-centre, so the input sits close to where a keyboard user's attention already is when they press ⌘K; width and edge behaviour below that come from the underlying Dialog (rounded-xl!, full-bleed on narrow viewports) — see the Dialog page for the measured widths.",
+                  v: "Positioned top-1/3 rather than dead-centre, so the input sits close to where a keyboard user's attention already is when they press ⌘K; width and edge behaviour below that come from the underlying Dialog (rounded-xl!, full-bleed on narrow viewports): see the Dialog page for the measured widths.",
                 },
                 {
                   k: "No horizontal scroll",
-                  v: "CommandList sets overflow-x-hidden explicitly — a long CommandShortcut value truncates the row's available space rather than forcing the list to scroll sideways.",
+                  v: "CommandList sets overflow-x-hidden explicitly: a long CommandShortcut value truncates the row's available space rather than forcing the list to scroll sideways.",
                 },
                 {
                   k: "RTL",
-                  v: "CommandShortcut is ml-auto, which resolves to the trailing edge under an RTL DirectionProvider along with the rest of the row — nothing in command.tsx hard-codes a physical left/right.",
+                  v: "CommandShortcut is ml-auto, which resolves to the trailing edge under an RTL DirectionProvider along with the rest of the row, nothing in command.tsx hard-codes a physical left/right.",
                 },
               ]}
             />

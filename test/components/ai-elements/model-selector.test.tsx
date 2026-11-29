@@ -147,7 +147,8 @@ describe("ModelSelector", () => {
         </ModelSelectorContent>
       </ModelSelector>,
     );
-    expect(await screen.findByText("Loading models")).toBeInTheDocument();
+    // CommandLoading is the list itself: a busy listbox named by what it waits on.
+    expect(await screen.findByRole("listbox", { name: "Loading models" })).toHaveAttribute("aria-busy", "true");
     expect(document.querySelectorAll("[data-slot=model-selector-loading] [data-slot=skeleton]").length).toBeGreaterThan(0);
     rerender(
       <ModelSelector open>

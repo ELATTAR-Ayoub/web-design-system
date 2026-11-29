@@ -25,7 +25,7 @@ export function CheckpointShowcase() {
               Before the export change
             </CheckpointTrigger>
           </Checkpoint>
-          <p className="type-body text-muted-foreground">Done — the export button is on the toolbar.</p>
+          <p className="type-body text-muted-foreground">Done: the export button is on the toolbar.</p>
         </div>
       </Panel>
     </TooltipProvider>

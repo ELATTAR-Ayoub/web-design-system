@@ -15,6 +15,12 @@ type Range = "90d" | "30d" | "7d";
 type SeriesKey = keyof typeof DESKTOP_MOBILE_CONFIG;
 
 const REFERENCE_DATE = new Date("2024-06-30");
+
+/* Stable across renders, so toggling a series does not hand Recharts a new
+   margin object or tick formatter to diff. */
+const MARGIN = { left: 12, right: 12 };
+const formatTick = (value: string) =>
+  new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 const RANGE_DAYS: Record<Range, number> = { "90d": 90, "30d": 30, "7d": 7 };
 const SERIES_KEYS = Object.keys(DESKTOP_MOBILE_CONFIG) as SeriesKey[];
 
@@ -75,10 +81,10 @@ export function ChartShowcase() {
       <ChartContainer
         config={DESKTOP_MOBILE_CONFIG}
         aria-label="Desktop and mobile visitors"
-        description="Toggle a series in the legend above to hide it, or switch the range to see fewer days."
+        description="Daily visitors on desktop and mobile. The legend hides a series and the range picker shortens the window."
         className={PLOT}
       >
-        <AreaChart data={data} margin={{ left: 12, right: 12 }}>
+        <AreaChart data={data} margin={MARGIN}>
           <CartesianGrid vertical={false} />
           <XAxis
             dataKey="date"
@@ -86,9 +92,7 @@ export function ChartShowcase() {
             axisLine={false}
             tickMargin={8}
             minTickGap={32}
-            tickFormatter={(value: string) =>
-              new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric" })
-            }
+            tickFormatter={formatTick}
           />
           <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="line" />} {...motion} />
           <Area

@@ -1,5 +1,3 @@
-"use client";
-
 import {
   AudioPlayer,
   AudioPlayerControlBar,
@@ -17,12 +15,15 @@ import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { SAMPLE_AUDIO_SRC } from "./audio-sample";
 
+/** The player sits on a muted ground, as it does in a reply. */
+const PLAYER_GROUND = "w-full rounded-lg bg-muted p-2";
+
 const BROKEN_AUDIO_SRC = "data:audio/mpeg;base64,AA==";
 
 export function AudioPlayerPreview() {
   return (
     <Panel label="AudioPlayer" note="inline one-second tone">
-      <div className="rounded-lg bg-muted p-2">
+      <div className={PLAYER_GROUND}>
         <AudioPlayer>
           <AudioPlayerElement preload="metadata" src={SAMPLE_AUDIO_SRC} />
           <AudioPlayerControlBar>
@@ -45,7 +46,7 @@ export function AudioPlayerStateGrid() {
   return (
     <StateGrid cols={3}>
       <StateCell label="rest" note="paused at 0:00">
-        <div className="w-full rounded-lg bg-muted p-2">
+        <div className={PLAYER_GROUND}>
           <AudioPlayer>
             <AudioPlayerElement preload="metadata" src={SAMPLE_AUDIO_SRC} />
             <AudioPlayerControlBar>
@@ -59,7 +60,7 @@ export function AudioPlayerStateGrid() {
         </div>
       </StateCell>
       <StateCell label="error" note="the source fails · message and Try again">
-        <div className="w-full rounded-lg bg-muted p-2">
+        <div className={PLAYER_GROUND}>
           <AudioPlayer>
             {/* A data URL that is not audio: the element fires error on load. */}
             <AudioPlayerElement preload="metadata" src={BROKEN_AUDIO_SRC} />
@@ -71,7 +72,7 @@ export function AudioPlayerStateGrid() {
         </div>
       </StateCell>
       <StateCell label="minimal" note="play and scrub only">
-        <div className="w-full rounded-lg bg-muted p-2">
+        <div className={PLAYER_GROUND}>
           <AudioPlayer>
             <AudioPlayerElement preload="metadata" src={SAMPLE_AUDIO_SRC} />
             <AudioPlayerControlBar>

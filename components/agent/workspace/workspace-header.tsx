@@ -31,7 +31,9 @@ export type WorkspaceHeaderProps = {
   className?: string;
 };
 
-export function WorkspaceHeader({
+/* Memoised for the same reason as the thread: the composer's keystrokes
+   re-render the workspace, not the header (its settings are memoised). */
+export const WorkspaceHeader = React.memo(function WorkspaceHeader({
   name = "Agent",
   title,
   avatar: Avatar = CubeAvatar,
@@ -102,4 +104,4 @@ export function WorkspaceHeader({
       ) : null}
     </header>
   );
-}
+});

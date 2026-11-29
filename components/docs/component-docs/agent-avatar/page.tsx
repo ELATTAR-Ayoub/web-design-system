@@ -1,5 +1,5 @@
 import { AvatarMatrix, AvatarPlayground } from "./avatar-specimen";
-import { AgentAvatar } from "@/components/agent";
+import { CubeAvatar as AgentAvatar } from "@/components/agent/avatar/cube-avatar";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { Code, Meta, Note, StateCell, StateGrid } from "@/components/ds/kit";
@@ -9,7 +9,7 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "agent-avatar",
   omitted: {
-    keyboard: "AgentAvatar is role=\"img\" and takes no pointer or keyboard input, per the States note above — there is no key it responds to and no place in the tab sequence it occupies.",
+    keyboard: "AgentAvatar is role=\"img\" and takes no pointer or keyboard input, per the States note above: there is no key it responds to and no place in the tab sequence it occupies.",
   },
   sections: [
     {
@@ -50,7 +50,7 @@ function AvatarPlayground() {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Installed with the agent workspace — there is no
+          Installed with the agent workspace: there is no
           avatar-only install.
         </p>
       ),
@@ -60,7 +60,7 @@ function AvatarPlayground() {
       id: "usage",
       title: "Usage",
       description:
-        "AgentAvatar is one implementation of AvatarRenderer. Render it directly wherever a small, stateful face is useful outside the full workspace — the workspace itself takes an avatar prop and defaults to this one.",
+        "AgentAvatar is one implementation of AvatarRenderer. Render it directly wherever a small, stateful face is useful outside the full workspace: the workspace itself takes an avatar prop and defaults to this one.",
       language: "tsx",
       code: `import { AgentAvatar } from "@/components/agent";
 
@@ -73,7 +73,7 @@ export function WorkingIndicator() {
       id: "variants",
       title: "Variants",
       description:
-        "The accent is a prop, so one avatar set serves several products. Any CSS colour works — a token, a hex, a color-mix. The accent's top and right faces are mixed from that one value in oklab, so re-pointing a single line recolours all twenty scenes correctly — three lit faces, not three unrelated colours.",
+        "The accent is a prop, so one avatar set serves several products. Any CSS colour works: a token, a hex, a color-mix. The accent's top and right faces are mixed from that one value in oklab, so re-pointing a single line recolours all twenty scenes correctly: three lit faces, not three unrelated colours.",
       label: "accent",
       render: (
         <StateGrid cols={3}>
@@ -123,7 +123,7 @@ export function WorkingIndicator() {
       id: "examples",
       title: "Examples",
       description:
-        "The face alone, at the size and state a welcome card or an empty state reaches for — present participles with an ellipsis for anything ongoing, bare words for the three resting states, so a glance at the text alone tells a reader whether to wait.",
+        "The face alone, at the size and state a welcome card or an empty state reaches for: present participles with an ellipsis for anything ongoing, bare words for the three resting states, so a glance at the text alone tells a reader whether to wait.",
       label: "AgentAvatar",
       render: <AgentAvatar state="thinking" size="lg" />,
       source: `<AgentAvatar state="thinking" size="lg" />`,
@@ -131,19 +131,19 @@ export function WorkingIndicator() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
-        "AvatarRendererProps, read from components/agent/avatar/types.ts. The workspace never imports a specific avatar — it takes an AvatarRenderer and calls it, which is what makes the face genuinely swappable.",
+        "AvatarRendererProps, read from components/agent/avatar/types.ts. The workspace never imports a specific avatar: it takes an AvatarRenderer and calls it, which is what makes the face genuinely swappable.",
       blocks: [
         {
           label: "AgentAvatar",
           body: (
             <Meta
               items={[
-                { k: "state", v: "AgentState — required. Which of the twenty to draw. See States below." },
-                { k: "size?", v: '"sm" | "md" | "lg" | "xl", default "md" — a renderer may ignore this.' },
-                { k: "accent?", v: 'string, default "var(--agent)" — any CSS colour, passed through to --agent-cube-accent.' },
-                { k: "speed?", v: "number, default 1 — multiplier; every duration in the set divides by it." },
+                { k: "state", v: "AgentState: required. Which of the twenty to draw. See States below." },
+                { k: "size?", v: '"sm" | "md" | "lg" | "xl", default "md": a renderer may ignore this.' },
+                { k: "accent?", v: 'string, default "var(--agent)": any CSS colour, passed through to --agent-cube-accent.' },
+                { k: "speed?", v: "number, default 1: multiplier; every duration in the set divides by it." },
                 { k: "className?", v: "string" },
               ]}
             />
@@ -153,11 +153,11 @@ export function WorkingIndicator() {
           label: "AvatarRenderer",
           body: (
             <p className="type-small max-w-2xl text-muted-foreground">
-              <code className="type-code">type AvatarRenderer = (props: AvatarRendererProps) =&gt; React.ReactNode</code>{" "}
-              — the seam a different face satisfies: a mascot, a video, a Lottie
+              <Code>type AvatarRenderer = (props: AvatarRendererProps) =&gt; React.ReactNode</Code>:
+              the seam a different face satisfies: a mascot, a video, a Lottie
               or a photograph is one module implementing this signature, passed
-              as <code className="type-code">AgentWorkspace</code>&rsquo;s{" "}
-              <code className="type-code">avatar</code> prop. Nothing in the
+              as <Code>AgentWorkspace</Code>&rsquo;s{" "}
+              <Code>avatar</Code> prop. Nothing in the
               state machine, the transcript or the transport moves.
             </p>
           ),
@@ -176,7 +176,7 @@ export function WorkingIndicator() {
           body: (
             <Note tone="action" title="No interaction states">
               <p>
-                AgentAvatar is decorative (<code className="type-code">role=&quot;img&quot;</code>)
+                AgentAvatar is decorative (<Code>role=&quot;img&quot;</Code>)
                 and takes no pointer or keyboard input, so{" "}
                 <strong>hover</strong>, <strong>focus-visible</strong>,{" "}
                 <strong>pressed</strong>, <strong>disabled</strong> and{" "}
@@ -184,9 +184,9 @@ export function WorkingIndicator() {
                 focus or press, and the component always renders one of the
                 twenty states above, never nothing. <strong>loading</strong>{" "}
                 and <strong>success</strong> are likewise N/A on the avatar
-                itself — those facts are what the twenty states already
-                encode (<code className="type-code">thinking</code>,{" "}
-                <code className="type-code">done</code>, and so on), not a
+                itself: those facts are what the twenty states already
+                encode (<Code>thinking</Code>,{" "}
+                <Code>done</Code>, and so on), not a
                 second axis layered on top.
               </p>
             </Note>
@@ -205,7 +205,7 @@ export function WorkingIndicator() {
           body: (
             <Meta
               items={[
-                { k: "Role and name", v: 'role="img" aria-label={AGENT_STATE_LABEL[state]} — the accessible name changes with the state, so a screen reader hears "Thinking" or "Calling tools" rather than silence.' },
+                { k: "Role and name", v: 'role="img" aria-label={AGENT_STATE_LABEL[state]}: the accessible name changes with the state, so a screen reader hears "Thinking" or "Calling tools" rather than silence.' },
               ]}
             />
           ),
@@ -216,13 +216,13 @@ export function WorkingIndicator() {
             <Note tone="action" title="Why the blanket rule is not enough">
               The global reduced-motion rule collapses every animation to
               0.01ms and one iteration, which for most things is a freeze at
-              the final keyframe. But the <code className="type-code">appear</code>{" "}
-              and <code className="type-code">drop</code> scenes deliberately{" "}
-              <em>end</em> at opacity 0 — cubes arrive one by one and then
-              hard-cut back, Game Boy logo style — so the blanket rule would
+              the final keyframe. But the <Code>appear</Code>{" "}
+              and <Code>drop</Code> scenes deliberately{" "}
+              <em>end</em> at opacity 0: cubes arrive one by one and then
+              hard-cut back, Game Boy logo style: so the blanket rule would
               freeze half these scenes to nothing at all. The handoff&rsquo;s
               instruction is to fall back to the static cube layout, so that
-              is stated explicitly in <code className="type-code">components/agent/avatar/avatar.css</code>{" "}
+              is stated explicitly in <Code>components/agent/avatar/avatar.css</Code>{" "}
               rather than inherited: no animation, everything visible, no
               transforms.
             </Note>
@@ -239,7 +239,7 @@ export function WorkingIndicator() {
           body: (
             <p className="type-small text-muted-foreground">
               Sized entirely by the <Code>size</Code> prop&rsquo;s four fixed
-              scales, in pixels — there is no breakpoint-driven layout of its
+              scales, in pixels: there is no breakpoint-driven layout of its
               own for a caller to account for, and the cube scene sizes
               itself within that box rather than being transform-scaled, so
               strokes stay one pixel wide regardless of viewport. A surface
@@ -247,7 +247,7 @@ export function WorkingIndicator() {
               smaller <Code>size</Code>, the same way any other prop-driven
               dimension would. This page measured no overflow at 375, 768,
               1440 or 1920px, no overflow under 200% text-only zoom, and no
-              RTL overflow — the avatar has no directional artwork to mirror.
+              RTL overflow: the avatar has no directional artwork to mirror.
             </p>
           ),
         },

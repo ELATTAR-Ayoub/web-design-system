@@ -515,6 +515,20 @@ describe("Empty", () => {
     expect(screen.getByText("No packs yet")).toBeInTheDocument();
   });
 
+  // The icon well is a set square, not grown from the glyph: a 24px glyph is
+  // taller than the 20px line and stretched the old optical box to 40×44.
+  it("draws the icon well as a square whatever the glyph", () => {
+    const { container } = render(
+      <EmptyMedia variant="icon">
+        <InfoIcon />
+      </EmptyMedia>,
+    );
+    const well = container.querySelector('[data-slot="empty-icon"]')!;
+    expect(well.className).toContain("size-[calc(2*var(--py)+var(--lh))]");
+    expect(well.className).toContain("optical-pill");
+    expect(well.className).not.toMatch(/(?:^|\s)optical(?:\s|$)/);
+  });
+
   // Reading system: space and fill, never lines — and dashed means inferred,
   // which an empty state is not. The empty surface is a muted fill.
   it("is a filled muted surface, not an outlined one", () => {

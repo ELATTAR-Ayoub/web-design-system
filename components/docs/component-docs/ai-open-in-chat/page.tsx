@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { OpenInExamples, OpenInPreview, OpenInStateGrid } from "./open-in-chat-specimen";
@@ -42,7 +42,7 @@ const exampleChat: OpenInTarget = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It is built on the system DropdownMenu, Button and Icon. It ships no chat service and no brand logo: you pass each target.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It is built on the system DropdownMenu, Button and Icon. It ships no chat service and no brand logo: you pass each target.
         </p>
       ),
     },
@@ -126,7 +126,7 @@ const targets: OpenInTarget[] = [
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/open-in-chat.tsx.",
       blocks: [
         {
@@ -220,8 +220,8 @@ const targets: OpenInTarget[] = [
               <p>
                 Sometimes the right next step is another tool. Open in Chat hands a prompt over without copying and pasting. The AgentWorkspace puts
                 it in the action row under a reply in{" "}
-                <code className="type-code">components/agent/workspace/workspace-reply.tsx</code>, with the text of the user message the reply answers as the query, and
-                only when you pass <code className="type-code">openIn</code> targets.
+                <Code>components/agent/workspace/workspace-reply.tsx</Code>, with the text of the user message the reply answers as the query, and
+                only when you pass <Code>openIn</Code> targets.
               </p>
               <p className="mt-3">
                 The file differs from upstream in one way, marked with a &quot;Vendored change:&quot; comment: the built-in providers and their brand icons are removed and

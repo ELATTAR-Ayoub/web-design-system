@@ -1,5 +1,3 @@
-"use client";
-
 import type { UIMessage } from "ai";
 import { MessageSquareIcon } from "lucide-react";
 

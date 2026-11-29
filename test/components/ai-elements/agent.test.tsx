@@ -68,7 +68,7 @@ describe("Agent", () => {
     for (const label of ["Instructions", "Tools", "Output Schema"]) {
       expect(screen.getByText(label).className).toContain("type-label");
     }
-    expect(screen.getByText("Answer with sources.").closest("div")?.className).toContain(
+    expect(screen.getByText("Answer with sources.").className).toContain(
       "type-body",
     );
   });

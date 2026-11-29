@@ -4,45 +4,18 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { docRoute, railEntriesIn } from "@/lib/ds/docs/catalog";
-import { FAMILY_LABEL, FAMILY_LANDING, FAMILY_ORDER } from "@/lib/ds/families";
-import { DOC_SECTIONS, DS_ROOT } from "@/lib/ds/nav";
-import { foundationCopy } from "@/components/ds/foundation-copy";
 import { cn } from "@/lib/utils";
 
 import { NAV_ITEM, NAV_ITEM_CURRENT, NAV_ITEM_REST } from "./nav-item";
+import type { RailGroup } from "./rail-groups";
 
-type RailEntry = { title: string; href: string };
-type RailGroup = { label: string; entries: RailEntry[] };
-
-const RAIL_GROUPS: RailGroup[] = (() => {
-  const groups: RailGroup[] = [{
-    label: "Sections",
-    entries: DOC_SECTIONS.map(({ title, href }) => ({
-      title: foundationCopy(href)?.title ?? title,
-      href,
-    })),
-  }];
-
-  for (const family of FAMILY_ORDER) {
-    const landing = FAMILY_LANDING[family];
-    const entries: RailEntry[] = [
-      ...(landing
-        ? [{ title: landing.title, href: `${DS_ROOT}/components/${landing.slug}` }]
-        : []),
-      ...railEntriesIn(family).map(({ meta, contract }) => ({
-        title: contract.title,
-        href: docRoute(meta.name),
-      })),
-    ];
-    if (!entries.length) continue;
-    groups.push({ label: FAMILY_LABEL[family], entries });
-  }
-
-  return groups;
-})();
-
-export function DocsRailTree({ onNavigate }: { onNavigate?: () => void }) {
+export function DocsRailTree({
+  groups,
+  onNavigate,
+}: {
+  groups: readonly RailGroup[];
+  onNavigate?: () => void;
+}) {
   const pathname = usePathname();
   const railRef = useRef<HTMLElement>(null);
 
@@ -62,7 +35,7 @@ export function DocsRailTree({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav ref={railRef} aria-label="Documentation" className="flex flex-col gap-7 pb-16">
-      {RAIL_GROUPS.map((group) => (
+      {groups.map((group) => (
         <div key={group.label} className="flex flex-col gap-0.5">
           <p className="type-xsmall px-3 pb-2 text-muted-foreground">{group.label}</p>
           {group.entries.map((entry) => {
@@ -87,7 +60,13 @@ export function DocsRailTree({ onNavigate }: { onNavigate?: () => void }) {
 
 /** The views column: sticky under the top bar, scrolling on its own, with no
  *  rule beside it. Space separates it from the reading column. */
-export function DocsRail({ hidden = false }: { hidden?: boolean }) {
+export function DocsRail({
+  groups,
+  hidden = false,
+}: {
+  groups: readonly RailGroup[];
+  hidden?: boolean;
+}) {
   return (
     <aside
       aria-label="Views"
@@ -99,7 +78,7 @@ export function DocsRail({ hidden = false }: { hidden?: boolean }) {
         hidden && "pointer-events-none -translate-x-4 opacity-0",
       )}
     >
-      <DocsRailTree />
+      <DocsRailTree groups={groups} />
     </aside>
   );
 }

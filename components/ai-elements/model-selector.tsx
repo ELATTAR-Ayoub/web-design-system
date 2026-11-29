@@ -2,10 +2,12 @@ import {
   Command,
   CommandDialog,
   CommandEmpty,
+  CommandError,
   CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
+  CommandLoading,
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
@@ -15,8 +17,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -90,41 +90,30 @@ export const ModelSelectorList = ({
   ...props
 }: ModelSelectorListProps) => {
   if (error) {
+    // CommandError takes the list's place (it keeps a hidden listbox mounted).
     return (
-      <CommandList {...props}>
-        <div
-          className="flex flex-col items-center gap-3 py-6 text-center type-small text-muted-foreground"
-          data-slot="model-selector-error"
-          role="alert"
-        >
-          <p className="text-destructive-ink">{error}</p>
-          {onRetry && (
-            <Button onClick={onRetry} size="sm" type="button" variant="secondary">
-              Try again
-            </Button>
-          )}
-        </div>
-      </CommandList>
+      <CommandError data-slot="model-selector-error" onRetry={onRetry}>
+        <p className="text-destructive-ink">{error}</p>
+      </CommandError>
     );
   }
 
   if (loading) {
+    // CommandLoading is the list itself, busy and named by what it waits on.
+    // Model rows lead with the provider logo, so the skeleton holds its slot.
     return (
-      <CommandList aria-busy {...props}>
-        <div className="flex flex-col gap-1 p-2" data-slot="model-selector-loading">
-          <span className="sr-only">Loading models</span>
-          {SKELETON_ROWS.map((row) => (
-            <Skeleton className="min-h-(--size-target-min) rounded-md" key={row} />
-          ))}
-        </div>
-      </CommandList>
+      <CommandLoading
+        data-slot="model-selector-loading"
+        icon
+        label="Loading models"
+        rows={4}
+        {...props}
+      />
     );
   }
 
   return <CommandList {...props}>{children}</CommandList>;
 };
-
-const SKELETON_ROWS = ["a", "b", "c", "d"] as const;
 
 export type ModelSelectorEmptyProps = ComponentProps<typeof CommandEmpty>;
 

@@ -1,4 +1,3 @@
-import { Code } from "@/components/ds/kit";
 import {
   Combobox,
   ComboboxContent,
@@ -11,9 +10,12 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/c
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
+
+/** The focus ring drawn at rest, so the cell shows what keyboard focus looks like. */
+const FOCUS_SHOWN = "outline-2 outline-offset-2 outline-ring";
 
 const SETS = [
   "Eclipse Vault",
@@ -72,7 +74,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "The minimal import and call. ComboboxList also accepts a render function — (item, index) => ReactNode — for large or virtualized lists in an ordinary client component; a spec page cannot use that form (see the note above), so this snippet shows the form a real call site would actually reach for.",
+        "The minimal import and call. ComboboxList also accepts a render function ((item, index) => ReactNode) for large or virtualized lists in an ordinary client component; a spec page cannot use that form (see the note above), so this snippet shows the form a real call site would actually reach for.",
       language: "tsx",
       code: `"use client";
 
@@ -110,7 +112,7 @@ export function SetField() {
       id: "examples",
       title: "Examples",
       description:
-        "Composed with Field for a real form, plus the multi-select chips pattern — shown as a usage pattern rather than a live specimen, since it needs a ref from useComboboxAnchor and hooks are not permitted in a spec module.",
+        "Composed with Field for a real form, plus the multi-select chips pattern: shown as a usage pattern rather than a live specimen, since it needs a ref from useComboboxAnchor and hooks are not permitted in a spec module.",
       label: "Filter by card set",
       render: (
         <div className="space-y-6">
@@ -212,7 +214,7 @@ export function SetField() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
         "Combobox is Base UI's Combobox.Root; every prop below is forwarded straight through beyond the styled parts' className merges.",
       blocks: [
@@ -221,12 +223,12 @@ export function SetField() {
           body: (
             <Meta
               items={[
-                { k: "items", v: "readonly any[] — flat items, or groups. Drives both the list and the default filter." },
+                { k: "items", v: "readonly any[]: flat items, or groups. Drives both the list and the default filter." },
                 { k: "multiple", v: "boolean, default false. Enables the chips pattern above and switches value/defaultValue to an array." },
                 { k: "value / defaultValue / onValueChange", v: "Controlled / uncontrolled selection." },
                 { k: "inputValue / defaultInputValue / onInputValueChange", v: "Controlled / uncontrolled query text." },
                 { k: "disabled / required / readOnly", v: "Native-shaped booleans, forwarded to the hidden form input." },
-                { k: "autoHighlight", v: "false (default) | true | \"always\" — whether the first match is pre-highlighted." },
+                { k: "autoHighlight", v: "false (default) | true | \"always\": whether the first match is pre-highlighted." },
                 { k: "filter", v: "Custom (itemValue, query) => boolean matcher, in place of the default." },
               ]}
             />
@@ -251,7 +253,7 @@ export function SetField() {
               items={[
                 {
                   k: 'aria-label',
-                  v: 'Defaults to "Show options" — its only child is a decorative chevron, so without a name it fails axe\'s button-name rule. Override it for a more specific label where one is available.',
+                  v: 'Defaults to "Show options": its only child is a decorative chevron, so without a name it fails axe\'s button-name rule. Override it for a more specific label where one is available.',
                 },
               ]}
             />
@@ -263,7 +265,7 @@ export function SetField() {
             <Meta
               items={[
                 { k: "side / align / sideOffset / alignOffset", v: "Positioning relative to the input or, in chips mode, to anchor." },
-                { k: "anchor", v: "A ref from useComboboxAnchor(), pointed at ComboboxChips — required for the chips composition so the popup positions against the whole chip row, not the trailing input." },
+                { k: "anchor", v: "A ref from useComboboxAnchor(), pointed at ComboboxChips: required for the chips composition so the popup positions against the whole chip row, not the trailing input." },
               ]}
             />
           ),
@@ -273,9 +275,9 @@ export function SetField() {
           body: (
             <Meta
               items={[
-                { k: "ComboboxItem", v: "value (required), disabled, disabledReason — one option. Renders a check mark when selected. disabledReason explains a disabled row via components/ui/disabled.tsx: an always-on aria-describedby plus a click/tap-reachable popover, without disturbing the row's own roving-focus semantics." },
+                { k: "ComboboxItem", v: "value (required), disabled, disabledReason, one option. Renders a check mark when selected. disabledReason explains a disabled row via components/ui/disabled.tsx: an always-on aria-describedby plus a click/tap-reachable popover, without disturbing the row's own roving-focus semantics." },
                 { k: "ComboboxGroup / ComboboxLabel", v: "Wrap and caption related items, same pattern as Select." },
-                { k: "ComboboxEmpty", v: "Shown automatically when the filtered list has zero items — no manual empty check needed." },
+                { k: "ComboboxEmpty", v: "Shown automatically when the filtered list has zero items: no manual empty check needed." },
                 { k: "ComboboxSeparator", v: "A 1px rule between groups." },
               ]}
             />
@@ -287,7 +289,7 @@ export function SetField() {
             <Meta
               items={[
                 { k: "ComboboxChips", v: "The chip-row container, used with the multiple prop in place of a single ComboboxInput." },
-                { k: "ComboboxChip", v: "showRemove (default true) — one selected value as a removable pill." },
+                { k: "ComboboxChip", v: "showRemove (default true), one selected value as a removable pill." },
                 { k: "ComboboxChipsInput", v: "The trailing text input inside the chip row." },
                 { k: "ComboboxClear", v: "Defaults aria-label to \"Clear selection\"." },
               ]}
@@ -332,9 +334,9 @@ export function SetField() {
                   </ComboboxContent>
                 </Combobox>
               </StateCell>
-              <StateCell label="focus-visible" note="Click or tab into it">
+              <StateCell label="focus-visible" note="Keyboard focus: the 2px ring around the whole field">
                 <Combobox items={SETS}>
-                  <ComboboxInput placeholder="Search card sets" aria-label="Focus" />
+                  <ComboboxInput placeholder="Search card sets" aria-label="Focus" className={FOCUS_SHOWN} />
                   <ComboboxContent>
                     <ComboboxList>
                       {SETS.map((s) => (
@@ -360,7 +362,7 @@ export function SetField() {
                   </ComboboxContent>
                 </Combobox>
               </StateCell>
-              <StateCell label="disabled item" note="Open the list — the row explains itself">
+              <StateCell label="disabled item" note="Open the list: the row explains itself">
                 <Combobox items={SETS}>
                   <ComboboxInput placeholder="Search card sets" aria-label="Disabled item" />
                   <ComboboxContent>
@@ -372,7 +374,7 @@ export function SetField() {
                           disabled={s === "Eclipse Vault"}
                           disabledReason={
                             s === "Eclipse Vault"
-                              ? "Retired — not printed since the last rotation."
+                              ? "Retired, not printed since the last rotation."
                               : undefined
                           }
                         >
@@ -406,7 +408,7 @@ export function SetField() {
                   </ComboboxContent>
                 </Combobox>
               </StateCell>
-              <StateCell label="failed to load" note="Open the list — it says what to do next">
+              <StateCell label="failed to load" note="Open the list: it says what to do next">
                 <Combobox items={[] as string[]}>
                   <ComboboxInput placeholder="Search card sets" aria-label="Failed to load" />
                   <ComboboxContent>
@@ -451,10 +453,10 @@ export function SetField() {
                 held-down look, and choosing an item is its own confirmation.{" "}
                 <strong>loading</strong> and <strong>failed to load</strong> only
                 exist when the options come from a server: the{" "}
-                <code className="type-code">loading</code> prop puts a spinner in
+                <Code>loading</Code> prop puts a spinner in
                 the trigger&rsquo;s slot and marks the group{" "}
-                <code className="type-code">aria-busy</code>, and the message lives
-                in <code className="type-code">ComboboxEmpty</code> — the slot an
+                <Code>aria-busy</Code>, and the message lives
+                in <Code>ComboboxEmpty</Code>: the slot an
                 empty list already shows, so no match, loading and failure share
                 one footprint.
               </p>
@@ -477,8 +479,8 @@ export function SetField() {
                 { k: "Accessible name", v: "Comes from an associated <label htmlFor> (via FieldLabel) or an explicit aria-label on ComboboxInput." },
                 { k: "Icon-only trigger", v: 'ComboboxTrigger and ComboboxClear both default aria-label ("Show options" / "Clear selection") so an icon-only control is never shipped silent.' },
                 { k: "Empty state", v: "ComboboxEmpty is present in the DOM and announced, so a no-results search is not silent to a screen reader." },
-                { k: "Target size", v: "ComboboxItem rows are the shared menu row, optical-md: 32 tall at 14/20, edge to edge in the panel, so the list as a whole is the pointer target. The trigger and the clear button are nested controls inside a 40px field that must sit level with Input, so they keep their 24px box and reclaim 44 × 44 through ::after (RULES §7) — measured with elementFromPoint, not the box." },
-                { k: "Disabled reason", v: "A disabled ComboboxItem takes disabledReason and surfaces it through components/ui/disabled.tsx: the reason is always attached to the row via aria-describedby (read on focus, whether or not the popover opens) and reachable by click or tap through a small info affordance beside the row — the row itself keeps its own keyboard/roving semantics." },
+                { k: "Target size", v: "ComboboxItem rows are the shared menu row, optical-md: 32 tall at 14/20, edge to edge in the panel, so the list as a whole is the pointer target. The trigger and the clear button are nested controls inside a 40px field that must sit level with Input, so they keep their 24px box and reclaim 44 × 44 through :after (RULES §7), measured with elementFromPoint, not the box." },
+                { k: "Disabled reason", v: "A disabled ComboboxItem takes disabledReason and surfaces it through components/ui/disabled.tsx: the reason is always attached to the row via aria-describedby (read on focus, whether or not the popover opens) and reachable by click or tap through a small info affordance beside the row, the row itself keeps its own keyboard/roving semantics." },
               ]}
             />
           ),
@@ -510,7 +512,7 @@ export function SetField() {
       id: "responsive",
       title: "Responsive",
       description:
-        "ComboboxContent is sized off its own anchor and the space around it, not off the viewport — the popup follows the input everywhere it can appear.",
+        "ComboboxContent is sized off its own anchor and the space around it, not off the viewport: the popup follows the input everywhere it can appear.",
       blocks: [
         {
           body: (
@@ -518,15 +520,15 @@ export function SetField() {
               items={[
                 {
                   k: "Width",
-                  v: "w-(--anchor-width) with max-w-(--available-width) — the popup matches the input's (or, in chips mode, the whole chip row's) width, and cannot exceed whatever room is actually left beside it near a screen edge.",
+                  v: "w-(--anchor-width) with max-w-(--available-width): the popup matches the input's (or, in chips mode, the whole chip row's) width, and cannot exceed whatever room is actually left beside it near a screen edge.",
                 },
                 {
                   k: "Internal scroll",
-                  v: "ComboboxList caps at min(18rem, available-height minus the input row) and scrolls with overflow-y-auto — a long filtered list (Card sets, in the Preview above) scrolls inside the popup rather than pushing the page taller, measured with no document overflow at any width.",
+                  v: "ComboboxList caps at min(18rem, available-height minus the input row) and scrolls with overflow-y-auto: a long filtered list (Card sets, in the Preview above) scrolls inside the popup rather than pushing the page taller, measured with no document overflow at any width.",
                 },
                 {
                   k: "Side flip",
-                  v: "The data-[side=*] slide-in classes cover all four sides — Base UI repositions the popup to whichever side of the input has room, which matters most near the top or bottom edge of a short viewport.",
+                  v: "The data-[side=*] slide-in classes cover all four sides: Base UI repositions the popup to whichever side of the input has room, which matters most near the top or bottom edge of a short viewport.",
                 },
                 {
                   k: "Chips wrap",
@@ -534,7 +536,7 @@ export function SetField() {
                 },
                 {
                   k: "RTL",
-                  v: "side/align are resolved relative to reading direction, and the chip row's gap-1 flex layout mirrors with it — nothing in combobox.tsx hard-codes a physical left/right offset.",
+                  v: "side/align are resolved relative to reading direction, and the chip row's gap-1 flex layout mirrors with it, nothing in combobox.tsx hard-codes a physical left/right offset.",
                 },
               ]}
             />

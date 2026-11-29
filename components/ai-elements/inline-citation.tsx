@@ -166,7 +166,12 @@ export const InlineCitationCarouselItem = ({
   ...props
 }: InlineCitationCarouselItemProps) => (
   <CarouselItem
-    className={cn("w-full space-y-2 p-4 pl-8", className)}
+    // A text band on the panel's own optical-xl rhythm; the start padding
+    // adds the carousel's slide gutter (ps-4, taken back by its -ms-4).
+    className={cn(
+      "optical-row optical-xl w-full flex-col gap-y-2 ps-[calc(--spacing(4)+var(--px))]",
+      className
+    )}
     {...props}
   />
 );
@@ -179,8 +184,9 @@ export const InlineCitationCarouselHeader = ({
 }: InlineCitationCarouselHeaderProps) => (
   <div
     className={cn(
-      // Concentric with the 8px icon buttons inside: 14 (xl) − 6 (p-1.5) = 8.
-      "flex items-center justify-between gap-1 rounded-xl bg-muted p-1.5",
+      // An even band (6 on every side and between the buttons), concentric
+      // with the 8px icon buttons inside: 14 (xl) − 6 = 8.
+      "optical-band optical-md flex items-center justify-between rounded-xl bg-muted",
       className
     )}
     {...props}
@@ -337,7 +343,8 @@ export const InlineCitationQuote = ({
 }: InlineCitationQuoteProps) => (
   <blockquote
     className={cn(
-      "rounded-lg bg-muted px-3.5 py-2.5 type-small text-muted-foreground italic",
+      // The optical-lg rhythm without a flex row, so inline children keep flowing.
+      "optical-inline optical-lg rounded-lg bg-muted py-(--py) type-small text-muted-foreground italic",
       className
     )}
     {...props}

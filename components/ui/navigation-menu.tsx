@@ -62,7 +62,7 @@ function NavigationMenuItem({
 
 // An optical-md row (32 at 14/20): the chevron is the trailing optical icon.
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger optical optical-md press inline-flex w-max items-center justify-center rounded-md type-small whitespace-nowrap text-muted-foreground outline-none select-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40 data-[state=open]:bg-accent data-[state=open]:text-foreground"
+  "group/navigation-menu-trigger optical optical-md press inline-flex w-max items-center justify-center rounded-md type-small whitespace-nowrap text-muted-foreground outline-none select-none hover:bg-accent hover:text-foreground focus-ring disabled-dim data-[state=open]:bg-accent data-[state=open]:text-foreground"
 )
 
 function NavigationMenuTrigger({

@@ -15,7 +15,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A real Form: react-hook-form's state plus a Zod schema, bound onto Field through the actual components/ui/form.tsx exports. Submit empty, or with a malformed email, to see FormError; submit a valid handle to see the loading-then-toast round trip. Form itself has no visual shape of its own — everything you see below is Field's presentation, wired by FormControl/FormLabel/FormDescription/FormError.",
+        "A real Form: react-hook-form's state plus a Zod schema, bound onto Field through the actual components/ui/form.tsx exports. Submit empty, or with a malformed email, to see FormError; submit a valid handle to see the loading-then-toast round trip. Form itself has no visual shape of its own: everything you see below is Field's presentation, wired by FormControl/FormLabel/FormDescription/FormError.",
       label: "Account form",
       render: <AccountForm />,
       source: `"use client";
@@ -104,7 +104,7 @@ export function AccountForm() {
       id: "usage",
       title: "Usage",
       description:
-        "The smallest correct unit: one field, wired through FormField, FormControl and FormError. Form contributes no styling — Field owns everything you can see.",
+        "The smallest correct unit: one field, wired through FormField, FormControl and FormError. Form contributes no styling: Field owns everything you can see.",
       language: "tsx",
       code: `import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -159,7 +159,7 @@ export function HandleForm() {
                 re-checks on every keystroke. Validating on the first
                 keystroke tells someone their email is invalid while they are
                 still typing the third character, which is true and useless.
-                Once they have submitted, they have asked to be told — so from
+                Once they have submitted, they have asked to be told, so from
                 that point the feedback is immediate.
               </p>
             </Note>
@@ -170,10 +170,10 @@ export function HandleForm() {
           body: (
             <Meta
               items={[
-                { k: "mode", v: '"onSubmit" — the default, and the right one.' },
+                { k: "mode", v: '"onSubmit": the default, and the right one.' },
                 {
                   k: "reValidateMode",
-                  v: '"onChange" — after the first failed submit only.',
+                  v: '"onChange", after the first failed submit only.',
                 },
                 {
                   k: "resolver",
@@ -181,7 +181,7 @@ export function HandleForm() {
                 },
                 {
                   k: "criteriaMode",
-                  v: '"all" collects every failing rule into error.types instead of only the first — see Field errors below.',
+                  v: '"all" collects every failing rule into error.types instead of only the first: see Field errors below.',
                 },
               ]}
             />
@@ -194,7 +194,7 @@ export function HandleForm() {
       id: "field-errors",
       title: "Field errors",
       description:
-        "One rule fails, you get a sentence. Several fail, you get a list — the same FormError component, deciding on its own from error.types.",
+        "One rule fails, you get a sentence. Several fail, you get a list: the same FormError component, deciding on its own from error.types.",
       blocks: [
         {
           body: (
@@ -217,13 +217,13 @@ export function HandleForm() {
           body: (
             <DoDont
               dos={[
-                "Let FormControl stamp the aria wiring — it works on a Select trigger and a Switch, not only an input.",
+                "Let FormControl stamp the aria wiring: it works on a Select trigger and a Switch, not only an input.",
                 "Write what to do next: “At least 10 characters.” not “Invalid.”",
                 "Keep FormDescription present while the field is valid; it is the only guidance there.",
               ]}
               donts={[
                 "Hand-type id / htmlFor / aria-describedby. It satisfies the rule exactly as often as someone remembers.",
-                "Render an error container that is always mounted and merely empty — a screen reader announces the region.",
+                "Render an error container that is always mounted and merely empty: a screen reader announces the region.",
                 "Paint error text with the raw destructive colour class. Only the -ink variant carries text, and it is a different red per theme.",
               ]}
             />
@@ -236,7 +236,7 @@ export function HandleForm() {
       id: "field-errors-example",
       title: "Multiple errors on one field",
       description:
-        "criteriaMode: \"all\" plus mode: \"onChange\" — type a weak password and every unmet rule is listed at once, not just the first.",
+        "criteriaMode: \"all\" plus mode: \"onChange\", type a weak password and every unmet rule is listed at once, not just the first.",
       language: "tsx",
       code: `const passwordSchema = z.object({
   password: z
@@ -285,7 +285,7 @@ function PasswordForm() {
       id: "submit-states",
       title: "Submit states",
       description:
-        "Every action needs two signals: the control confirms it heard you, the outcome confirms it worked. loading on Button is the first signal — it swaps in a spinner, sets aria-busy and disables the control, so a slow save cannot be double-submitted. A toast (not shown here, since it fires from an onClick this spec module cannot hold) is the second — see the Preview and Field errors snippets above for toast.success in context. This grid renders the real Button with static props only, which is why it can stay live where the rest of this page cannot.",
+        "Every action needs two signals: the control confirms it heard you, the outcome confirms it worked. loading on Button is the first signal: it swaps in a spinner, sets aria-busy and disables the control, so a slow save cannot be double-submitted. A toast (not shown here, since it fires from an onClick this spec module cannot hold) is the second: see the Preview and Field errors snippets above for toast.success in context. This grid renders the real Button with static props only, which is why it can stay live where the rest of this page cannot.",
       label: "Button, at rest and mid-submit",
       render: (
         <StateGrid cols={4}>
@@ -313,7 +313,7 @@ function PasswordForm() {
       id: "server-errors",
       title: "Server errors",
       description:
-        "The field is valid and the submit still failed. This is the state most forms never draw, and the only one your users will actually hit. setError(\"root.serverError\") holds what went wrong with the submission and renders as an Alert — a persistent condition worth explaining, which is exactly what RULES §5 reserves Alert for. setError(\"handle\") holds what is wrong with the field, so the error sits next to the thing you have to change. A form that only does the first makes you hunt; one that only does the second cannot explain a failure that belongs to no field. clearErrors is called first on every submit, or the last failure outlives the attempt that caused it.",
+        "The field is valid and the submit still failed. This is the state most forms never draw, and the only one your users will actually hit. setError(\"root.serverError\") holds what went wrong with the submission and renders as an Alert: a persistent condition worth explaining, which is exactly what RULES §5 reserves Alert for. setError(\"handle\") holds what is wrong with the field, so the error sits next to the thing you have to change. A form that only does the first makes you hunt; one that only does the second cannot explain a failure that belongs to no field. clearErrors is called first on every submit, or the last failure outlives the attempt that caused it.",
       language: "tsx",
       code: `const serverSchema = z.object({ handle: z.string().min(3, "At least 3 characters.") });
 
@@ -383,10 +383,10 @@ function ServerErrorForm() {
             <p className="type-small text-muted-foreground">
               On a failed submit it finds the first field carrying{" "}
               <code>aria-invalid=&quot;true&quot;</code> inside the form,
-              resolves that to something focusable (the field itself, or —
+              resolves that to something focusable (the field itself, or,
               for a compound control whose invalid element is not focusable,
               such as a RadioGroup&apos;s <code>role=&quot;radiogroup&quot;</code>{" "}
-              div or a checkbox group&apos;s shared wrapper — the first
+              div or a checkbox group&apos;s shared wrapper: the first
               focusable descendant), scrolls it into view (centred), and
               focuses it. Reveal itself is not this hook&apos;s job:
               react-hook-form already validates on submit and publishes the
@@ -405,14 +405,14 @@ function ServerErrorForm() {
               A schema lists fields in whatever order made sense to write
               them in, and react-hook-form&apos;s <code>errors</code> object
               is keyed in its resolver&apos;s order (a Zod schema&apos;s key
-              order, if a resolver is in use) — neither necessarily matches
+              order, if a resolver is in use): neither necessarily matches
               the order a reader&apos;s eye travels the page in, and a
               two-column layout is the common case where they diverge
               outright. The one order that always matches what the user sees
               is the rendered DOM, so the first invalid field is found with{" "}
               <code>querySelector(&apos;[aria-invalid=&quot;true&quot;]&apos;)</code>{" "}
-              inside the form — which <code>querySelector</code> always
-              returns in document order — rather than by reading{" "}
+              inside the form, which <code>querySelector</code> always
+              returns in document order: rather than by reading{" "}
               <code>formState.errors</code>.
             </p>
           ),
@@ -424,7 +424,7 @@ function ServerErrorForm() {
               <p>
                 React Hook Form ships its own built-in &quot;focus the first
                 error&quot; behaviour, on by default, and it runs
-                synchronously — before <code>formState.errors</code> is even
+                synchronously, before <code>formState.errors</code> is even
                 published to <code>useFormState</code>&apos;s subscribers,
                 let alone before React has committed{" "}
                 <code>aria-invalid</code>. Left enabled it fires first and
@@ -433,7 +433,7 @@ function ServerErrorForm() {
                 silently race, and registration order would win more often
                 than not simply by going first.{" "}
                 <code>shouldFocusError: false</code> is a public, documented
-                react-hook-form option — not a workaround — and this hook
+                react-hook-form option (not a workaround) and this hook
                 only replaces the one behaviour it turns off. Pass it to{" "}
                 <code>useForm()</code> whenever a form also calls
                 useFormRecovery, or the two focus behaviours compete.
@@ -447,7 +447,7 @@ function ServerErrorForm() {
             <p className="type-small text-muted-foreground">
               The scroll comes from <code>usePrefersReducedMotion</code>{" "}
               rather than a second read of the media query, per that hook&apos;s
-              own contract — this is exactly the JavaScript-driven case (
+              own contract: this is exactly the JavaScript-driven case (
               <code>scrollIntoView</code>&apos;s <code>behavior</code> option)
               that <code>globals.css</code>&apos;s blanket reduced-motion rule
               cannot reach, because a CSS transition or keyframe is not what
@@ -472,11 +472,11 @@ function ServerErrorForm() {
                 },
                 {
                   k: "formRef",
-                  v: "Attach to the <form> element — this is how revealFirstError finds the form's own [aria-invalid=\"true\"] descendant rather than searching the whole document.",
+                  v: "Attach to the <form> element: this is how revealFirstError finds the form's own [aria-invalid=\"true\"] descendant rather than searching the whole document.",
                 },
                 {
                   k: "handleSubmit(onValid, onInvalid?)",
-                  v: "Drop-in replacement for form.handleSubmit. Calls the supplied onInvalid (if any), then schedules revealFirstError with setTimeout(fn, 0) — the query has to wait because FormControl only stamps aria-invalid once formState.errors carries the failure, and react-hook-form calls the invalid handler before it publishes that update to formState's subscribers. A bare timer waits it out without waiting an extra paint the way requestAnimationFrame would.",
+                  v: "Drop-in replacement for form.handleSubmit. Calls the supplied onInvalid (if any), then schedules revealFirstError with setTimeout(fn, 0): the query has to wait because FormControl only stamps aria-invalid once formState.errors carries the failure, and react-hook-form calls the invalid handler before it publishes that update to formState's subscribers. A bare timer waits it out without waiting an extra paint the way requestAnimationFrame would.",
                 },
               ]}
             />
@@ -552,7 +552,7 @@ export function RecoveringForm() {
       id: "composed-fields",
       title: "Composed fields",
       description:
-        "Select, RadioGroup, Textarea, Switch and Checkbox — none of them an <input>, all of them wired the same way. FormControl is a Radix Slot rather than a wrapper element, which is what lets one component carry the wiring for five controls that share no DOM shape. Note where it sits on the Select: around the SelectTrigger, not the Select — the trigger is the focusable thing, so it is the thing that needs the id. A group of radios is a fieldset with a legend, not a label with an htmlFor: <label for> may only point at a labelable element, and a RadioGroup container is a div, so FieldSet + FieldLegend replaces Field + FormLabel there. Controls that are not <input> take onValueChange or onCheckedChange, so they are wired by hand from field rather than spread.",
+        "Select, RadioGroup, Textarea, Switch and Checkbox: none of them an <input>, all of them wired the same way. FormControl is a Radix Slot rather than a wrapper element, which is what lets one component carry the wiring for five controls that share no DOM shape. Note where it sits on the Select: around the SelectTrigger, not the Select, the trigger is the focusable thing, so it is the thing that needs the id. A group of radios is a fieldset with a legend, not a label with an htmlFor: <label for> may only point at a labelable element, and a RadioGroup container is a div, so FieldSet + FieldLegend replaces Field + FormLabel there. Controls that are not <input> take onValueChange or onCheckedChange, so they are wired by hand from field rather than spread.",
       language: "tsx",
       code: `const composedSchema = z.object({
   plan: z.string().min(1, "Pick a plan."),
@@ -658,7 +658,7 @@ function ComposedForm() {
       id: "states",
       title: "States",
       description:
-        "Form itself has no visual state — every state a form goes through is spread across the sections above, keyed on where in the submit lifecycle it happens rather than gathered in one grid, because a field's own validity, the submit button's pending/idle state and a submission that failed on the server are three independent axes that can all be true at once.",
+        "Form itself has no visual state: every state a form goes through is spread across the sections above, keyed on where in the submit lifecycle it happens rather than gathered in one grid, because a field's own validity, the submit button's pending/idle state and a submission that failed on the server are three independent axes that can all be true at once.",
       blocks: [
         {
           body: (
@@ -666,7 +666,7 @@ function ComposedForm() {
               items={[
                 {
                   k: "Untouched",
-                  v: "No aria-invalid, no FormError rendered — the Preview and Composed fields specimens above start here.",
+                  v: "No aria-invalid, no FormError rendered: the Preview and Composed fields specimens above start here.",
                 },
                 {
                   k: "Client-invalid",
@@ -674,15 +674,15 @@ function ComposedForm() {
                 },
                 {
                   k: "Submitting",
-                  v: "isSubmitting drives Button's loading prop — spinner, aria-busy, and the control disabled against a double submit. See Submit states above for the full Idle / Pending / Success / Disabled grid.",
+                  v: "isSubmitting drives Button's loading prop: spinner, aria-busy, and the control disabled against a double submit. See Submit states above for the full Idle / Pending / Success / Disabled grid.",
                 },
                 {
                   k: "Server-rejected",
-                  v: "The field was valid and the submission still failed — setError(\"root.serverError\") renders an Alert, and setError(\"<field>\") can additionally point at the field that needs to change. See Server errors above.",
+                  v: "The field was valid and the submission still failed: setError(\"root.serverError\") renders an Alert, and setError(\"<field>\") can additionally point at the field that needs to change. See Server errors above.",
                 },
                 {
                   k: "Recovering",
-                  v: "On any failed submit, useFormRecovery moves scroll and focus to the first invalid field in DOM order — see useFormRecovery above, which is the one state-adjacent behaviour Form adds beyond react-hook-form's own.",
+                  v: "On any failed submit, useFormRecovery moves scroll and focus to the first invalid field in DOM order: see useFormRecovery above, which is the one state-adjacent behaviour Form adds beyond react-hook-form's own.",
                 },
               ]}
             />
@@ -693,7 +693,7 @@ function ComposedForm() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
         "Form contributes no presentation at all. Every export below renders a Field component (documented on its own page) and adds only ids and aria attributes.",
       blocks: [
@@ -709,7 +709,7 @@ function ComposedForm() {
                 },
                 {
                   k: "FormControl",
-                  v: "A Radix Slot. Stamps id, aria-invalid and aria-describedby onto whatever control it wraps — Input, Select trigger, Switch or Checkbox alike.",
+                  v: "A Radix Slot. Stamps id, aria-invalid and aria-describedby onto whatever control it wraps, Input, Select trigger, Switch or Checkbox alike.",
                 },
                 {
                   k: "FormLabel",
@@ -729,7 +729,7 @@ function ComposedForm() {
                 },
                 {
                   k: "useFormRecovery(form)",
-                  v: "See the useFormRecovery section above — this is the hook the rest of this page exists to document.",
+                  v: "See the useFormRecovery section above: this is the hook the rest of this page exists to document.",
                 },
               ]}
             />
@@ -739,8 +739,7 @@ function ComposedForm() {
           label: "Why there is no FormItem",
           body: (
             <p className="type-small text-muted-foreground">
-              Stock shadcn ships a second generation of these primitives —
-              FormItem, FormLabel, FormDescription, FormMessage — each
+              Stock shadcn ships a second generation of these primitives (FormItem, FormLabel, FormDescription, FormMessage) each
               carrying its own presentation. This system already has that
               presentation in field.tsx, whose FieldError takes react-hook-form&apos;s
               error shape verbatim. So FormLabel here renders FieldLabel and
@@ -749,7 +748,7 @@ function ComposedForm() {
               not that. Hoisting FormField&apos;s useId() into the field
               context also removes stock shadcn&apos;s requirement for a
               FormItem wrapper, and makes the ids unique per field{" "}
-              <em>instance</em> rather than per field name — several
+              <em>instance</em> rather than per field name: several
               independent forms can render on one route without their ids
               colliding.
             </p>
@@ -770,7 +769,7 @@ function ComposedForm() {
               items={[
                 {
                   k: "aria-invalid + aria-describedby",
-                  v: "FormControl sets both automatically from the field's validation state — aria-describedby points at the description while valid, and at description plus error once it is not.",
+                  v: "FormControl sets both automatically from the field's validation state: aria-describedby points at the description while valid, and at description plus error once it is not.",
                 },
                 {
                   k: "FormError → FieldError",
@@ -778,15 +777,15 @@ function ComposedForm() {
                 },
                 {
                   k: "Non-<input> controls",
-                  v: "Select, Switch, Checkbox and RadioGroup are wired the same way through FormControl's Slot — the id lands on the actually-focusable element (e.g. the Select trigger, not the wrapper).",
+                  v: "Select, Switch, Checkbox and RadioGroup are wired the same way through FormControl's Slot: the id lands on the actually-focusable element (e.g. the Select trigger, not the wrapper).",
                 },
                 {
                   k: "RadioGroup grouping",
-                  v: "Uses FieldSet + FieldLegend rather than FieldLabel's htmlFor, because a RadioGroup container is a div with no single labelable target — a fieldset/legend pair is the correct native grouping.",
+                  v: "Uses FieldSet + FieldLegend rather than FieldLabel's htmlFor, because a RadioGroup container is a div with no single labelable target: a fieldset/legend pair is the correct native grouping.",
                 },
                 {
                   k: "Focus recovery on a failed submit",
-                  v: "useFormRecovery moves both scroll position and keyboard focus to the first invalid field, in DOM order, after the errors have painted — see the useFormRecovery section above. Without it, a long form's first error can be scrolled entirely out of view after submit with no signal beyond a change in text a reader may not be looking at.",
+                  v: "useFormRecovery moves both scroll position and keyboard focus to the first invalid field, in DOM order, after the errors have painted: see the useFormRecovery section above. Without it, a long form's first error can be scrolled entirely out of view after submit with no signal beyond a change in text a reader may not be looking at.",
                 },
               ]}
             />
@@ -799,7 +798,7 @@ function ComposedForm() {
       id: "keyboard",
       title: "Keyboard",
       description:
-        "Form itself intercepts no keys — every field's native behaviour (typing, Space, arrow keys) is untouched. The one keyboard-relevant behaviour Form adds is where focus goes after a failed submit.",
+        "Form itself intercepts no keys: every field's native behaviour (typing, Space, arrow keys) is untouched. The one keyboard-relevant behaviour Form adds is where focus goes after a failed submit.",
       blocks: [
         {
           body: (
@@ -815,7 +814,7 @@ function ComposedForm() {
                 },
                 {
                   k: "On a failed submit, with useFormRecovery",
-                  v: "Focus moves to the first invalid field in DOM order automatically — see useFormRecovery above. Without useFormRecovery, react-hook-form's own default focus behaviour applies instead, which picks by field registration order rather than DOM order.",
+                  v: "Focus moves to the first invalid field in DOM order automatically: see useFormRecovery above. Without useFormRecovery, react-hook-form's own default focus behaviour applies instead, which picks by field registration order rather than DOM order.",
                 },
               ]}
             />
@@ -828,7 +827,7 @@ function ComposedForm() {
       id: "responsive",
       title: "Responsive",
       description:
-        "Form contributes no layout of its own — it renders a plain <form>, and every field inside it is Field's presentation (documented on Field's own Responsive section, including orientation=\"responsive\"'s container-query switch). What Form specifically adds is useFormRecovery's scroll, and that has to work everywhere a form can appear.",
+        "Form contributes no layout of its own: it renders a plain <form>, and every field inside it is Field's presentation (documented on Field's own Responsive section, including orientation=\"responsive\"'s container-query switch). What Form specifically adds is useFormRecovery's scroll, and that has to work everywhere a form can appear.",
       blocks: [
         {
           body: (
@@ -836,7 +835,7 @@ function ComposedForm() {
               items={[
                 {
                   k: "scrollIntoView on a failed submit",
-                  v: "useFormRecovery calls the browser's native scrollIntoView on the first invalid field, which works inside any scrollable ancestor — a full-page form, a Dialog's scrollable body, a Sheet — without Form needing to know which container is scrolling.",
+                  v: "useFormRecovery calls the browser's native scrollIntoView on the first invalid field, which works inside any scrollable ancestor (a full-page form, a Dialog's scrollable body, a Sheet) without Form needing to know which container is scrolling.",
                 },
                 {
                   k: "200% zoom",

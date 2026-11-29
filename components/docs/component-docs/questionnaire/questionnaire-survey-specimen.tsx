@@ -27,7 +27,7 @@ const ITEMS = [
 
 const RECOMMENDATION: Record<string, Record<string, string>> = {
   packs: {
-    low: "Try the $5 Starter Packs — low variance, quick opens.",
+    low: "Try the $5 Starter Packs: low variance, quick opens.",
     mid: "The Weekly Drop bundle fits your budget best.",
     high: "The Vault Series is built for exactly this budget.",
   },

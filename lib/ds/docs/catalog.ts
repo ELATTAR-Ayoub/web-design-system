@@ -140,6 +140,7 @@ import { meta as toasterDoc } from "@/components/docs/component-docs/toaster/met
 import { meta as toggleDoc } from "@/components/docs/component-docs/toggle/meta";
 import { meta as toggleGroupDoc } from "@/components/docs/component-docs/toggle-group/meta";
 import { meta as tooltipDoc } from "@/components/docs/component-docs/tooltip/meta";
+import { meta as useCopyToClipboardDoc } from "@/components/docs/component-docs/use-copy-to-clipboard/meta";
 import { meta as useLatestDoc } from "@/components/docs/component-docs/use-latest/meta";
 import { meta as useMobileDoc } from "@/components/docs/component-docs/use-mobile/meta";
 import { meta as useReducedMotionDoc } from "@/components/docs/component-docs/use-reduced-motion/meta";
@@ -287,6 +288,7 @@ export const COMPONENT_DOCS: readonly ComponentDocMeta[] = [
   toggleDoc,
   toggleGroupDoc,
   tooltipDoc,
+  useCopyToClipboardDoc,
   useLatestDoc,
   useMobileDoc,
   useReducedMotionDoc,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Stat, type StatState } from "@/components/ui/stat";
@@ -13,10 +13,15 @@ export function RevenueSimulator() {
   const [packs, setPacks] = useState(412);
   const [state, setState] = useState<StatState>("ready");
   const salesRef = useRef(0);
+  const pending = useRef<number | undefined>(undefined);
+
+  // A sale still in flight when the specimen unmounts must not set state.
+  useEffect(() => () => window.clearTimeout(pending.current), []);
 
   function simulateSale() {
     setState("loading");
-    window.setTimeout(() => {
+    window.clearTimeout(pending.current);
+    pending.current = window.setTimeout(() => {
       const sale = 20 + Math.floor(Math.random() * 180);
       salesRef.current += 1;
       setRevenue((r) => r + sale);

@@ -27,7 +27,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Three real controls over one chart: switch the range, click a series in the legend to hide it, hover the plot for the tooltip. Recharts' own <svg> carries no role and no accessible name — ChartContainer turns it into role=\"img\" the moment it is given aria-label, which is why this scene names and describes itself below.",
+        "Three real controls over one chart: a range picker, a legend that hides a series, and the tooltip over the plot. Recharts' own <svg> carries no role and no accessible name: ChartContainer turns it into role=\"img\" the moment it is given aria-label, which is why this scene names and describes itself below.",
       render: (
         <Panel label="ChartContainer" note="range switch · legend toggle · hover">
           <ChartShowcase />
@@ -181,7 +181,7 @@ const config = {
               <Code>-3</Code> are already declared once in each theme block. A
               fill naming a per-series indirection copied from a shadcn
               example reaches a custom property that exists only inside a
-              runtime-injected <Code>&lt;style&gt;</Code> tag —{" "}
+              runtime-injected <Code>&lt;style&gt;</Code> tag: {" "}
               <Code>check:refs</Code> reports it as undeclared, and is right
               to.
             </p>
@@ -323,7 +323,7 @@ function Activity({ children }: { children: React.ReactNode }) {
         formatter={(value, name) => (
           <div className="flex min-w-32 items-center type-small text-muted-foreground">
             {config[name as keyof typeof config]?.label ?? name}
-            <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-foreground">
+            <div className="type-number-sm ms-auto flex items-baseline gap-0.5 text-foreground">
               {value}
               <span className="type-small text-muted-foreground">kcal</span>
             </div>
@@ -364,14 +364,14 @@ const iconConfig = {
               style={{ backgroundColor: name === "running" ? "var(--color-chart-1)" : "var(--color-chart-2)" }}
             />
             {config[name as keyof typeof config]?.label ?? name}
-            <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-foreground">
+            <div className="type-number-sm ms-auto flex items-baseline gap-0.5 text-foreground">
               {value}
               <span className="type-small text-muted-foreground">kcal</span>
             </div>
             {index === 1 && (
               <div className="mt-1.5 flex basis-full items-center pt-1.5 type-nav text-foreground">
                 Total
-                <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-foreground">
+                <div className="type-number-sm ms-auto flex items-baseline gap-0.5 text-foreground">
                   {item.payload.running + item.payload.swimming}
                   <span className="type-small text-muted-foreground">kcal</span>
                 </div>
@@ -396,8 +396,8 @@ const iconConfig = {
         {
           body: (
             <Note tone="action" title="ChartConfig is what makes a tooltip readable">
-              Without it a tooltip row says the raw data key — <Code>sealed</Code>,
-              say — because that is what is in the data.{" "}
+              Without it a tooltip row says the raw data key: <Code>sealed</Code>,
+              say, because that is what is in the data.{" "}
               <Code>ChartConfig</Code> maps every series key to a{" "}
               <Code>label</Code> and a <Code>color</Code>, and both{" "}
               <Code>ChartTooltipContent</Code> and{" "}
@@ -417,7 +417,7 @@ const iconConfig = {
                 },
                 {
                   k: "ChartTooltipContent indicator",
-                  v: "dot (default) · line · dashed. dashed conventionally marks a projection — do not spend it on a plain second series.",
+                  v: "dot (default) · line · dashed. dashed conventionally marks a projection: do not spend it on a plain second series.",
                 },
                 {
                   k: "hideLabel / hideIndicator",
@@ -429,7 +429,7 @@ const iconConfig = {
                 },
                 {
                   k: "formatter",
-                  v: "Takes (value, name, item, index, payload). Use it for currency and units — a bare number in a tooltip is the most common way a chart is misread.",
+                  v: "Takes (value, name, item, index, payload). Use it for currency and units: a bare number in a tooltip is the most common way a chart is misread.",
                 },
                 {
                   k: "ChartLegend / ChartLegendContent",
@@ -446,14 +446,14 @@ const iconConfig = {
       id: "animation",
       title: "Animation",
       description:
-        "Every other component in this system declares its motion as a class, which check:tokens can read. Recharts takes a duration as a number and an easing as a string, so neither is visible to that guard — this is the one place in the system where the token rule is upheld by reading the stylesheet at runtime rather than by writing a utility.",
+        "Every other component in this system declares its motion as a class, which check:tokens can read. Recharts takes a duration as a number and an easing as a string, so neither is visible to that guard: this is the one place in the system where the token rule is upheld by reading the stylesheet at runtime rather than by writing a utility.",
       blocks: [
         {
           body: (
             <Note tone="action" title="The guard is the enforcement, not the rule">
               <Code>check:tokens</Code> scans classNames and CSS. A bare
               JavaScript number in a JSX prop slips past it completely. That
-              does not make it allowed —{" "}
+              does not make it allowed: {" "}
               <Code>animationDuration=&#123;800&#125;</Code> typed into a
               chart passes every guard in this repository and is still a
               violation. <Code>components/ds/chart-motion.ts</Code> exists to
@@ -481,15 +481,15 @@ const iconConfig = {
               items={[
                 {
                   k: "animationDuration",
-                  v: "Read live from --duration-slow via getComputedStyle, through useSyncExternalStore — not --duration-normal (a control length that reads as a flicker across a 400px plot), not --duration-normal (an overlay entrance, not data) and not --duration-display (light).",
+                  v: "Read live from --duration-slow via getComputedStyle, through useSyncExternalStore, not --duration-normal (a control length that reads as a flicker across a 400px plot), not --duration-normal (an overlay entrance, not data) and not --duration-display (light).",
                 },
                 {
                   k: "animationEasing",
-                  v: 'The keyword "ease-out", not the token\'s own cubic-bezier() value. Recharts\' AnimationTiming type (node_modules/recharts/types/util/types.d.ts) is five keywords only for Area, Line, Pie, Radar, RadialBar and Tooltip; a string read back from getComputedStyle is not assignable to it. Bar alone accepts a wider EasingInput, whose only string form is a template literal that admits no spaces — --ease-enter\'s value has three. So the duration is read from the system and the curve is not; "ease-out" names the token without copying its value, and the two curves visibly differ.',
+                  v: 'The keyword "ease-out", not the token\'s own cubic-bezier() value. Recharts\' AnimationTiming type (node_modules/recharts/types/util/types.d.ts) is five keywords only for Area, Line, Pie, Radar, RadialBar and Tooltip; a string read back from getComputedStyle is not assignable to it. Bar alone accepts a wider EasingInput, whose only string form is a template literal that admits no spaces: --ease-enter\'s value has three. So the duration is read from the system and the curve is not; "ease-out" names the token without copying its value, and the two curves visibly differ.',
                 },
                 {
                   k: "isAnimationActive",
-                  v: "false the instant prefers-reduced-motion is reduce, without a reload — resolved in the hook rather than left to Recharts' own auto default, because passing a boolean (as every shadcn example does) stops Recharts' own reduced-motion handling, and the hook needs the preference anyway to decide whether a duration is worth reading.",
+                  v: "false the instant prefers-reduced-motion is reduce, without a reload, resolved in the hook rather than left to Recharts' own auto default, because passing a boolean (as every shadcn example does) stops Recharts' own reduced-motion handling, and the hook needs the preference anyway to decide whether a duration is worth reading.",
                 },
               ]}
             />
@@ -499,14 +499,14 @@ const iconConfig = {
           body: (
             <Note tone="error" title="What animation hides, measured rather than assumed">
               Recharts animates by interpolating the geometry it draws, so a
-              bar starts at zero height and arrives at its value — for the
+              bar starts at zero height and arrives at its value, for the
               length of the animation the chart shows a number the data does
               not contain. Measured on this family&rsquo;s specimens in a tab
               where <Code>requestAnimationFrame</Code> never fires: with
               animation on, 0 of 84 bar rectangles had a path and every pie was
               empty; with <Code>isAnimationActive: false</Code>, all 84 were
               present at their exact data ratios on the first frame. That
-              second half is the real result — the geometry is complete on the
+              second half is the real result: the geometry is complete on the
               first frame with nothing running. The first half only proves that
               a backgrounded, hidden or throttled tab shows an empty chart for
               as long as its frames stay suspended; it is not evidence that a
@@ -518,12 +518,12 @@ const iconConfig = {
           body: (
             <Note tone="action" title="The tooltip takes the same motion, and its default only looked right">
               Recharts&rsquo; own default for <Code>Tooltip</Code> is{" "}
-              <Code>animationDuration: 400</Code> — exactly what{" "}
+              <Code>animationDuration: 400</Code>, exactly what{" "}
               <Code>--duration-slow</Code> is worth today, which is a
               coincidence rather than a guarantee. Without{" "}
               <Code>{"{...motion}"}</Code> the tooltip would keep animating at
               the right length while reading it out of{" "}
-              <Code>node_modules</Code> instead of the stylesheet — nothing
+              <Code>node_modules</Code> instead of the stylesheet, nothing
               would fail the day the token moved, the tooltip would simply stop
               agreeing with the chart it belongs to.
             </Note>
@@ -536,7 +536,7 @@ const iconConfig = {
               (400) and the easing keyword as server fallbacks. §0 would
               normally forbid restating a token, but{" "}
               <Code>getComputedStyle</Code> does not exist on the server, and
-              without them a chart renders nothing at all until hydration —
+              without them a chart renders nothing at all until hydration,
               worse than a duplicated constant. They are unreachable in a
               browser: the live store getters win the moment there is a{" "}
               <Code>document</Code>.
@@ -553,7 +553,7 @@ const iconConfig = {
               ]}
               donts={[
                 "Don't type animationDuration={800}. It passes every guard in this repository and is still a violation.",
-                "Don't cast the token's cubic-bezier through `as` to satisfy the type — that is a claim about a parser never tested.",
+                "Don't cast the token's cubic-bezier through `as` to satisfy the type: that is a claim about a parser never tested.",
                 "Don't assume the global reduced-motion rule covers a chart. It animates in JavaScript; CSS never sees it.",
               ]}
             />
@@ -564,7 +564,7 @@ const iconConfig = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "ChartContainer",
@@ -573,7 +573,7 @@ const iconConfig = {
               items={[
                 {
                   k: "config",
-                  v: "Required. A ChartConfig — a record mapping each series key to a label and either a color or a light/dark theme pair. Read by ChartTooltipContent and ChartLegendContent.",
+                  v: "Required. A ChartConfig: a record mapping each series key to a label and either a color or a light/dark theme pair. Read by ChartTooltipContent and ChartLegendContent.",
                 },
                 {
                   k: "children",
@@ -581,7 +581,7 @@ const iconConfig = {
                 },
                 {
                   k: "aria-label / aria-labelledby",
-                  v: 'What the chart is. Setting either turns the container into role="img" — an unnamed chart stays a plain, unlabelled <div> on purpose.',
+                  v: 'What the chart is. Setting either turns the container into role="img": an unnamed chart stays a plain, unlabelled <div> on purpose.',
                 },
                 {
                   k: "description",
@@ -610,7 +610,7 @@ const iconConfig = {
                 { k: "ChartLegendContent", v: "See Tooltips & legends above." },
                 {
                   k: "ChartStyle",
-                  v: "Internal. Mints a --color-<seriesKey> custom property per container from a ChartConfig's theme field. Unused by this system's own specimens, which name --color-chart-1 … -5 directly — see Chart tokens.",
+                  v: "Internal. Mints a --color-<seriesKey> custom property per container from a ChartConfig's theme field. Unused by this system's own specimens, which name --color-chart-1 … -5 directly: see Chart tokens.",
                 },
               ]}
             />
@@ -623,15 +623,15 @@ const iconConfig = {
       id: "states",
       title: "States",
       description:
-        "Every chart specimen in this family carries its own Empty · Loading · Error · Ready switch, through ChartStates in components/ds/charts/state.tsx — a shared architecture, not a per-chart reimplementation.",
+        "Every chart specimen in this family carries its own Empty · Loading · Error · Ready switch, through ChartStates in components/ds/charts/state.tsx: a shared architecture, not a per-chart reimplementation.",
       blocks: [
         {
           body: (
             <Note tone="action" title="The skeleton is the chart, with the data taken out">
-              A skeleton is drawn per family shape — a sloped band for Area,
+              A skeleton is drawn per family shape: a sloped band for Area,
               bars for Bar, a polyline for Line, a ring for Pie, a polygon for
               Radar, concentric arcs for Radial, a plot plus a floating frame
-              for Tooltip — at the plot&rsquo;s real footprint, so the box does
+              for Tooltip, at the plot&rsquo;s real footprint, so the box does
               not move when the state changes. Interactive variants that carry
               their own control strip (a range picker, a series toggle) hoist
               that strip out of the swapped slot via the{" "}
@@ -649,7 +649,7 @@ const iconConfig = {
                 { k: "skeleton", v: "area | bar | line | pie | radar | radial | tooltip. Picks the shape drawn during Loading." },
                 {
                   k: "error",
-                  v: "A real seam, not a drawn replica: the toggle puts the panel into failure, and Try again returns it to Ready — the journey a real refetch makes. Renders Alert, not Empty, because a series that failed is a different claim from a series with no rows.",
+                  v: "A real seam, not a drawn replica: the toggle puts the panel into failure, and Try again returns it to Ready, the journey a real refetch makes. Renders Alert, not Empty, because a series that failed is a different claim from a series with no rows.",
                 },
                 {
                   k: "controls",
@@ -662,8 +662,8 @@ const iconConfig = {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              Family coverage — how many variants of each shape carry this
-              switch — is reported on the page that owns that shape:{" "}
+              Family coverage (how many variants of each shape carry this
+              switch) is reported on the page that owns that shape:{" "}
               <Code>chart-cartesian</Code> for Area, Bar and Line,{" "}
               <Code>chart-polar</Code> for Pie, Radar and Radial, and{" "}
               <Code>chart-geometry</Code> for Unit activity and Conversion
@@ -700,7 +700,7 @@ const iconConfig = {
                 picture, which also stops a screen reader reading axis ticks as
                 a run of loose numbers. Pass <Code>description</Code> and the
                 reading is rendered <Code>sr-only</Code> and wired up with{" "}
-                <Code>aria-describedby</Code> — no information may exist only
+                <Code>aria-describedby</Code>: no information may exist only
                 inside a drawing, the same rule that governs animation.
               </p>
               <p className="mt-3">
@@ -730,14 +730,14 @@ const iconConfig = {
                 <Code>.recharts-cartesian-axis-tick-label</Code> group with the
                 class <Code>.recharts-cartesian-axis-tick-value</Code> on the{" "}
                 <Code>&lt;text&gt;</Code>. The old selector matched nothing, so
-                every axis label kept Recharts&rsquo; own default grey — 3.46:1
-                in dark, 5.74:1 in light on <Code>--background</Code> — and the
+                every axis label kept Recharts&rsquo; own default grey: 3.46:1
+                in dark, 5.74:1 in light on <Code>--background</Code>, and the
                 polar ticks kept a different default, 5.04:1 dark and 3.95:1
                 light. Each theme failed AA on one of the two. On{" "}
                 <Code>--muted-foreground</Code> they now measure{" "}
                 <strong>13.46:1 dark and 4.83:1 light</strong>. A third family,
                 the polar radius axis, had no selector at all and would have
-                inherited 1.61:1 in light — the worst figure found — the day
+                inherited 1.61:1 in light (the worst figure found) the day
                 any specimen first showed its radius ticks; it is now covered
                 pre-emptively by the same three-selector fix, targeting the
                 class rather than Recharts&rsquo; literal colour value, so a
@@ -787,13 +787,13 @@ const iconConfig = {
             <DoDont
               dos={[
                 "Give every chart that carries meaning an aria-label saying what it is.",
-                "Add a description with the reading — the trend, the extremes, the totals.",
+                "Add a description with the reading: the trend, the extremes, the totals.",
                 "Keep the exact figures as real text somewhere on the page, not only inside the plot.",
                 "Mark a purely decorative sparkline aria-hidden yourself.",
               ]}
               donts={[
                 "Don't leave a chart unnamed and assume the axis labels carry it; they read as loose numbers.",
-                "Don't put aria-label on a container that has no role — it is a violation, not a name.",
+                "Don't put aria-label on a container that has no role: it is a violation, not a name.",
                 "Don't describe the chart's appearance. Describe what the data does.",
                 "Don't rely on colour alone to separate series; the legend names them.",
               ]}
@@ -807,11 +807,11 @@ const iconConfig = {
       id: "keyboard",
       title: "Keyboard",
       description:
-        "N/A on this page. ChartContainer renders no focusable control of its own — a plot is either a static picture or, once named, an image. Every focusable element in this family belongs to a specimen (a ToggleGroup state switch, an interactive range picker), documented on chart-cartesian and chart-polar where those specimens live.",
+        "N/A on this page. ChartContainer renders no focusable control of its own: a plot is either a static picture or, once named, an image. Every focusable element in this family belongs to a specimen (a ToggleGroup state switch, an interactive range picker), documented on chart-cartesian and chart-polar where those specimens live.",
       blocks: [
         {
           body: (
-            <p className="type-small text-muted-foreground">N/A — see description above.</p>
+            <p className="type-small text-muted-foreground">N/A: see description above.</p>
           ),
         },
       ],
@@ -831,11 +831,11 @@ const iconConfig = {
                 },
                 {
                   k: "initialDimension",
-                  v: "320×200 by default — the server-rendered fallback before ResponsiveContainer can measure the real parent on the client.",
+                  v: "320×200 by default: the server-rendered fallback before ResponsiveContainer can measure the real parent on the client.",
                 },
                 {
                   k: "PLOT",
-                  v: "This system's specimens set a shared footprint (h-64 w-full, from components/ds/charts/data.ts) on every ChartContainer so a chart, its Loading skeleton and its Empty state all occupy the identical box — see States.",
+                  v: "This system's specimens set a shared footprint (h-64 w-full, from components/ds/charts/data.ts) on every ChartContainer so a chart, its Loading skeleton and its Empty state all occupy the identical box: see States.",
                 },
               ]}
             />

@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { ToolExamples, ToolPreview, ToolStateGrid } from "./tool-specimen";
@@ -31,7 +31,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It imports the AI SDK&apos;s <code className="type-code">ToolUIPart</code> and <code className="type-code">DynamicToolUIPart</code> types from <code className="type-code">ai</code>, and renders its parameters and result through <code className="type-code">ai-code-block</code>.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It imports the AI SDK&apos;s <Code>ToolUIPart</Code> and <Code>DynamicToolUIPart</Code> types from <Code>ai</Code>, and renders its parameters and result through <Code>ai-code-block</Code>.
         </p>
       ),
     },
@@ -63,7 +63,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: closed card, wrench, name, badge, chevron. <strong>hover</strong> and <strong>pressed</strong>: the header is a disclosure row (optical-xl, 44 tall) that fills with the accent on hover; the chevron turns half a turn when open. <strong>focus-visible</strong>: the header is a real button with a 2px focus ring. <strong>loading</strong>: <code className="type-code">input-streaming</code> (Pending) and <code className="type-code">input-available</code> (Running); the header is <code className="type-code">aria-busy</code> and the Running badge&rsquo;s status dot pulses. <strong>success</strong>: <code className="type-code">output-available</code> (Completed, success ink). <strong>error</strong>: <code className="type-code">output-error</code> (destructive badge) and the result becomes a destructive Alert, &ldquo;The tool call failed&rdquo;, with <code className="type-code">errorText</code> and the next step; pass <code className="type-code">onRetry</code> and it ends in a Run again button. <strong>disabled</strong>: N/A as a state of its own — Tool forwards <code className="type-code">disabled</code> to the Radix Collapsible, but the workspace never sets it. <strong>empty</strong>: ToolOutput returns <code className="type-code">null</code> with no output and no errorText, and the workspace leaves ToolInput out when a call has no parameters. Approval states (<code className="type-code">approval-requested</code>, <code className="type-code">approval-responded</code>, <code className="type-code">output-denied</code>) use warning, info and warning ink — never red, because a refusal is a decision, not a fault.
+                <strong>rest</strong>: closed card, wrench, name, badge, chevron. <strong>hover</strong> and <strong>pressed</strong>: the header is a disclosure row (optical-xl, 44 tall) that fills with the accent on hover; the chevron turns half a turn when open. <strong>focus-visible</strong>: the header is a real button with a 2px focus ring. <strong>loading</strong>: <Code>input-streaming</Code> (Pending) and <Code>input-available</Code> (Running); the header is <Code>aria-busy</Code> and the Running badge&rsquo;s status dot pulses. <strong>success</strong>: <Code>output-available</Code> (Completed, success ink). <strong>error</strong>: <Code>output-error</Code> (destructive badge) and the result becomes a destructive Alert, &ldquo;The tool call failed&rdquo;, with <Code>errorText</Code> and the next step; pass <Code>onRetry</Code> and it ends in a Run again button. <strong>disabled</strong>: N/A as a state of its own: Tool forwards <Code>disabled</Code> to the Radix Collapsible, but the workspace never sets it. <strong>empty</strong>: ToolOutput returns <Code>null</Code> with no output and no errorText, and the workspace leaves ToolInput out when a call has no parameters. Approval states (<Code>approval-requested</Code>, <Code>approval-responded</Code>, <Code>output-denied</Code>) use warning, info and warning ink: never red, because a refusal is a decision, not a fault.
               </p>
             </Note>
           ),
@@ -81,7 +81,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/tool.tsx.",
       blocks: [
         {
@@ -89,8 +89,8 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "…Collapsible props", v: "open, defaultOpen, onOpenChange, disabled — all Radix Collapsible props pass through." },
-                { k: "className?", v: 'string — merged after "group not-prose mb-4 w-full rounded-2xl bg-muted" (a filled card, no border).' },
+                { k: "…Collapsible props", v: "open, defaultOpen, onOpenChange, disabled: all Radix Collapsible props pass through." },
+                { k: "className?", v: 'string. Merged after "group not-prose mb-4 w-full rounded-2xl bg-muted" (a filled card, no border).' },
               ]}
             />
           ),
@@ -101,10 +101,10 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "type", v: 'ToolUIPart["type"] ("tool-<name>") or "dynamic-tool", required.' },
-                { k: "state", v: 'ToolPart["state"], required — one of input-streaming, input-available, approval-requested, approval-responded, output-available, output-denied, output-error.' },
+                { k: "state", v: 'ToolPart["state"], required. One of input-streaming, input-available, approval-requested, approval-responded, output-available, output-denied, output-error.' },
                 { k: "toolName", v: 'string, required when type is "dynamic-tool", forbidden otherwise.' },
-                { k: "title?", v: "string — replaces the derived name; when set it is drawn in the nav role instead of the identifier role." },
-                { k: "className?", v: "string — on the CollapsibleTrigger. Other trigger props pass through." },
+                { k: "title?", v: "string. Replaces the derived name; when set it is drawn in the nav role instead of the identifier role." },
+                { k: "className?", v: "string. On the CollapsibleTrigger. Other trigger props pass through." },
               ]}
             />
           ),
@@ -118,7 +118,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "input", v: 'ToolPart["input"], required — printed as indented JSON in a json code block under a Parameters label.' },
+                { k: "input", v: 'ToolPart["input"], required. Printed as indented JSON in a json code block under a Parameters label.' },
                 { k: "className?", v: "string, plus any div props." },
               ]}
             />
@@ -129,9 +129,9 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "output", v: 'ToolPart["output"], required — a React element is rendered as is, an object is printed as JSON, a string goes in a json code block, anything else is wrapped in a div.' },
-                { k: "errorText", v: 'ToolPart["errorText"], required — when present the label reads Error and the result is a destructive Alert with the text and the next step.' },
-                { k: "onRetry?", v: "() => void — adds a Run again button (secondary, xs) as the Alert's action, and the next-step line reads \"Run it again, or change the input first.\"" },
+                { k: "output", v: 'ToolPart["output"], required. A React element is rendered as is, an object is printed as JSON, a string goes in a json code block, anything else is wrapped in a div.' },
+                { k: "errorText", v: 'ToolPart["errorText"], required. When present the label reads Error and the result is a destructive Alert with the text and the next step.' },
+                { k: "onRetry?", v: "() => void. Adds a Run again button (secondary, xs) as the Alert's action, and the next-step line reads \"Run it again, or change the input first.\"" },
                 { k: "className?", v: "string, plus any div props." },
               ]}
             />
@@ -160,7 +160,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "Role and name", v: "ToolHeader is a Radix CollapsibleTrigger: a button with aria-expanded and aria-controls. Its accessible name is its content — the tool name followed by the status label, so the state is announced as text, not only as a glyph." },
+                { k: "Role and name", v: "ToolHeader is a Radix CollapsibleTrigger: a button with aria-expanded and aria-controls. Its accessible name is its content: the tool name followed by the status label, so the state is announced as text, not only as a glyph." },
                 { k: "Keyboard", v: "Tab to the header, Enter or Space toggles. Content stays in the tab order only while open." },
                 { k: "Target size", v: "The whole header row is the hit area (p-3 around the content, full width), well over the 40px floor; it is one large control, not an icon-only button." },
                 { k: "Colour", v: "The dot uses the -ink tone of its state, never a raw hue, and only for a signal; the label beside it carries the meaning." },
@@ -179,7 +179,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <Note tone="action">
-              Every tool the agent calls needs one honest record: what was asked, what state it is in, what came back. The AgentWorkspace draws that record with this component in <code className="type-code">components/agent/workspace/workspace-reply.tsx</code> (ToolStepCard) — a dynamic-tool header with the turn&apos;s name, an attempt suffix as the title on a retry, ToolInput for the params and ToolOutput for a result the thread has no specialised view for. Results with a known shape are drawn by their own component instead (terminal, test results, stack trace, file tree, commit; see <code className="type-code">workspace-outputs.tsx</code> and <code className="type-code">tool-output.ts</code>). Vendored changes: the stock status colours became the four state -ink roles, with Responded as info rather than success; the redundant pill radius and text size were dropped because Badge already has them; the hand-rolled enter/exit classes went because CollapsibleContent animates its measured height; the identifier and nav type roles replaced raw sizes.
+              Every tool the agent calls needs one honest record: what was asked, what state it is in, what came back. The AgentWorkspace draws that record with this component in <Code>components/agent/workspace/workspace-reply.tsx</Code> (ToolStepCard): a dynamic-tool header with the turn&apos;s name, an attempt suffix as the title on a retry, ToolInput for the params and ToolOutput for a result the thread has no specialised view for. Results with a known shape are drawn by their own component instead (terminal, test results, stack trace, file tree, commit; see <Code>workspace-outputs.tsx</Code> and <Code>tool-output.ts</Code>). Vendored changes: the stock status colours became the four state -ink roles, with Responded as info rather than success; the redundant pill radius and text size were dropped because Badge already has them; the hand-rolled enter/exit classes went because CollapsibleContent animates its measured height; the identifier and nav type roles replaced raw sizes.
             </Note>
           ),
         },

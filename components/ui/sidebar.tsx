@@ -156,26 +156,46 @@ function SidebarProvider({
           } as React.CSSProperties
         }
         className={cn(
-          "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar",
-          // The pinned toggle's inset from the shell corner: the rail's 8px
-          // icon column, 16 when the sidebar floats or is inset.
-          "[--sidebar-trigger-inset:--spacing(2)] has-data-[variant=floating]:[--sidebar-trigger-inset:--spacing(4)] has-data-[variant=inset]:[--sidebar-trigger-inset:--spacing(4)]",
-          // The room the pinned toggle takes from the content's top-start when
-          // no sidebar is beside it (collapsed off-canvas, or on a phone):
-          // inset + the 32px box + inset. 0 otherwise. Callers pad by it.
-          "[--sidebar-trigger-room:0px] has-[[data-sidebar=trigger][data-pinned]]:has-[[data-slot=sidebar][data-collapsible=offcanvas]]:[--sidebar-trigger-room:calc(2*var(--sidebar-trigger-inset)+--spacing(8))] has-[[data-sidebar=trigger][data-pinned]]:max-md:[--sidebar-trigger-room:calc(2*var(--sidebar-trigger-inset)+--spacing(8))]",
+          "group/sidebar-wrapper flex min-h-svh w-full has-[[data-slot=sidebar][data-variant=inset]]:bg-sidebar",
+          // The pinned toggle's geometry (reel 09), from four inputs:
+          //  --sidebar-gutter          the 8px a floating or inset sidebar keeps from the shell;
+          //  --sidebar-content-gutter  the 8px an inset main keeps from it;
+          //  --sidebar-header-py       the content header's optical size (default lg, 40),
+          //                            which the toggle centres on: set it on the provider
+          //                            when the header band is another optical size;
+          //  --sidebar-pin-end         1 when the toggle sits at the inline end: a right
+          //                            sidebar in LTR, a left one in RTL (it follows the panel).
+          "[--sidebar-gutter:0px] has-[[data-slot=sidebar][data-variant=floating]]:[--sidebar-gutter:--spacing(2)] has-[[data-slot=sidebar][data-variant=inset]]:[--sidebar-gutter:--spacing(2)]",
+          "[--sidebar-content-gutter:0px] has-[[data-slot=sidebar][data-variant=inset]]:[--sidebar-content-gutter:--spacing(2)]",
+          "[--sidebar-header-py:var(--py-lg)]",
+          "[--sidebar-pin-end:0] ltr:has-[[data-sidebar-side=right]]:[--sidebar-pin-end:1] rtl:not-has-[[data-sidebar-side=right]]:[--sidebar-pin-end:1]",
+          // Inline, the toggle lands on the rail's icon column: 8px in, plus
+          // the gutter.
+          "[--sidebar-trigger-inset:calc(var(--sidebar-gutter)+--spacing(2))]",
+          // The room the toggle takes from the content's top corner when no
+          // sidebar is beside it (collapsed off-canvas, or on a phone): inset +
+          // its 32px box + inset, measured from the content's edge; 0 otherwise.
+          // `--sidebar-trigger-room` is the inline-start share (callers pad by
+          // it), `--sidebar-trigger-room-end` the end share.
+          // `SidebarTriggerReserve` does this for a header row.
+          "[--sidebar-trigger-need:0px] [--sidebar-reserve:none]",
+          "has-[[data-sidebar=trigger][data-pinned]]:has-[[data-slot=sidebar][data-collapsible=offcanvas]]:[--sidebar-trigger-need:calc(2*var(--sidebar-trigger-inset)+--spacing(8)-var(--sidebar-content-gutter))] has-[[data-sidebar=trigger][data-pinned]]:has-[[data-slot=sidebar][data-collapsible=offcanvas]]:[--sidebar-reserve:block]",
+          "has-[[data-sidebar=trigger][data-pinned]]:max-md:[--sidebar-trigger-need:calc(2*var(--sidebar-trigger-inset)+--spacing(8)-var(--sidebar-content-gutter))] has-[[data-sidebar=trigger][data-pinned]]:max-md:[--sidebar-reserve:block]",
+          "[--sidebar-trigger-room:calc(var(--sidebar-trigger-need)*(1-var(--sidebar-pin-end)))] [--sidebar-trigger-room-end:calc(var(--sidebar-trigger-need)*var(--sidebar-pin-end))]",
           className
         )}
         {...props}
       >
         {children}
-        {/* The shell's fixed top-start slot (reel 09). Zero-size and sticky,
-            so it holds the toggle at the same screen position in every state,
-            in a full-page shell or an embedded one, without taking space. */}
+        {/* The shell's fixed top corner on the sidebar's side (reel 09).
+            Zero-size and sticky, so it holds the toggle at the same screen
+            position in every state, in a full-page shell or an embedded one,
+            without taking space: first in the row, or last when the toggle
+            pins to the inline end. */}
         <div
           ref={setTriggerSlot}
           data-slot="sidebar-trigger-slot"
-          className="sticky top-0 z-20 order-first size-0 shrink-0 self-start"
+          className="sticky top-0 z-20 order-[calc(2*var(--sidebar-pin-end)-1)] size-0 shrink-0 self-start"
         />
       </div>
       </TooltipProvider>
@@ -206,6 +226,7 @@ function Sidebar({
       <div
         data-slot="sidebar"
         data-side={side}
+        data-sidebar-side={side}
         data-variant={variant}
         data-collapsible="none"
         className={cn(
@@ -221,6 +242,10 @@ function Sidebar({
 
   if (isMobile) {
     return (
+      <>
+      {/* The sheet portals out of the shell, so this tells the shell which
+          side the panel is on (and so where the pinned toggle goes). */}
+      <span hidden data-slot="sidebar-anchor" data-sidebar-side={side} />
       <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
         <SheetContent
           dir={dir}
@@ -253,6 +278,7 @@ function Sidebar({
           <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
       </Sheet>
+      </>
     )
   }
 
@@ -263,6 +289,7 @@ function Sidebar({
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-variant={variant}
       data-side={side}
+      data-sidebar-side={side}
       data-slot="sidebar"
     >
       {/* This is what handles the sidebar gap on desktop */}
@@ -303,12 +330,15 @@ function Sidebar({
 }
 
 /* The toggle. Pinned by default (reel 09): it renders into the shell's fixed
-   top-start slot, so it sits at the same screen position expanded, collapsed
-   and off-canvas, and a second click undoes the first without moving the
-   pointer. It lands on the rail's icon column (8px in, or 16 for a floating or
-   inset sidebar); the sidebar header leaves it room, and the content can pad
-   by `--sidebar-trigger-room` when no sidebar is beside it. `pinned={false}`
-   renders it in place instead, wherever the caller puts it. */
+   top corner on the sidebar's side (top-start for a left sidebar, top-end for
+   a right one), so it sits at the same screen position expanded, collapsed and
+   off-canvas, and a second click undoes the first without moving the pointer.
+   Inline it lands on the rail's icon column (8px in, 16 for a floating or
+   inset sidebar); in the block axis it centres on the content header's
+   optical band (`--sidebar-header-py`, default lg), not on a fixed offset.
+   The sidebar header leaves it room; a content header leaves it room with
+   `<SidebarTriggerReserve />` (or pads by `--sidebar-trigger-room`). Callers
+   never position or size it. `pinned={false}` renders it in place instead. */
 function SidebarTrigger({
   className,
   onClick,
@@ -330,7 +360,11 @@ function SidebarTrigger({
       className={cn(
         // The slot is zero-size, so a percentage max-width would collapse the
         // button to its padding: remove the cap.
-        pinned && "absolute start-(--sidebar-trigger-inset) top-(--sidebar-trigger-inset) max-w-none",
+        // Block: the header band's py less the toggle's own, so the two
+        // centres share a line. Inline: the inset from the slot's side; pinned
+        // to the end, the slot is after the content and the box hangs back.
+        pinned &&
+          "absolute top-[calc(var(--sidebar-content-gutter)+var(--sidebar-header-py)-var(--py))] start-[calc(var(--sidebar-trigger-inset)-var(--sidebar-pin-end)*(2*var(--sidebar-trigger-inset)+2*var(--py)+var(--lh)))] max-w-none",
         className
       )}
       onClick={(event) => {
@@ -340,7 +374,9 @@ function SidebarTrigger({
       {...props}
     >
       {/* IconSwap is itself the button's optical icon, so it stays square. */}
+      {/* A right sidebar's panel glyph faces the other way. */}
       <IconSwap
+        className="group-has-[[data-sidebar-side=right]]/sidebar-wrapper:-scale-x-100"
         active={state}
         icons={{
           expanded: <Icon icon={PanelLeftCloseIcon} />,
@@ -357,6 +393,28 @@ function SidebarTrigger({
   // The slot mounts with the provider; until then (the first client pass)
   // there is nowhere to pin to.
   return triggerSlot ? createPortal(trigger, triggerSlot) : null
+}
+
+/* Holds the pinned toggle's footprint in a content header row, only while the
+   toggle would otherwise sit over that header (the sidebar folded off-canvas,
+   or a phone's sheet), and on the toggle's side, start or end, wherever it is
+   written in the row. Inside an optical header the text then clears the
+   toggle by the header's own gap. */
+function SidebarTriggerReserve({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      aria-hidden
+      data-slot="sidebar-trigger-reserve"
+      className={cn(
+        "shrink-0 self-stretch [display:var(--sidebar-reserve,none)] order-[calc(2*var(--sidebar-pin-end,0)-1)] w-[max(0px,calc(var(--sidebar-trigger-inset)+--spacing(8)-var(--sidebar-content-gutter)-var(--pad)))]",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
 function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
@@ -419,10 +477,11 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
       data-sidebar="header"
       className={cn(
         // The same 8px inset expanded and collapsed, so no icon moves when the
-        // rail folds (reel 09). A pinned trigger above gets its slot back:
-        // 8 + its 32 box + 8, measured inside the sidebar's own surface (a
-        // floating card's 8px margin already sits under the trigger's 16).
-        "flex flex-col gap-2 p-2 group-has-[[data-sidebar=trigger][data-pinned]]/sidebar-wrapper:pt-12",
+        // rail folds (reel 09). A pinned toggle above gets its slot back: down
+        // to its bottom edge (its top + its 32 box: header py + py-md + 1lh)
+        // plus 8, inside the sidebar's own surface (less the gutter a floating
+        // or inset card already keeps).
+        "flex flex-col gap-2 p-2 group-has-[[data-sidebar=trigger][data-pinned]]/sidebar-wrapper:pt-[calc(var(--sidebar-content-gutter)+var(--sidebar-header-py)+var(--py-md)+var(--lh)+--spacing(2)-var(--sidebar-gutter))]",
         className
       )}
       {...props}
@@ -507,7 +566,7 @@ function SidebarGroupLabel({
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        "optical optical-md optical-reserve-end flex shrink-0 items-center rounded-md type-small text-sidebar-foreground outline-none transition-[margin,opacity] duration-normal ease-move group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "optical optical-md optical-reserve-end flex shrink-0 items-center rounded-md type-small text-sidebar-foreground outline-none focus-ring transition-[margin,opacity] duration-normal ease-move group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
         className
       )}
       {...props}
@@ -530,7 +589,7 @@ function SidebarGroupAction({
       className={cn(
         // In the label's trailing slot: 28 in a 32 row is a 2px inset, so the
         // corner is 8 − 2 = 6 (rounded-sm); the group's 8px inset is outside.
-        "absolute end-2.5 top-2.5 rounded-sm group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 md:after:hidden",
+        "absolute end-2.5 top-2.5 rounded-sm group-data-[collapsible=icon]:hidden hit-area md:after:hidden",
         className
       )}
       {...props}
@@ -728,22 +787,34 @@ function SidebarMenuButton({
 function SidebarMenuAction({
   className,
   showOnHover = false,
+  destructive = false,
   ...props
 }: React.ComponentProps<typeof Button> & {
+  /** Fade in on row hover or focus, on hover-capable pointers only. Ignored for a destructive action. */
   showOnHover?: boolean
+  /** Delete, archive, remove: never hidden behind hover (reel 03). Quiet at rest, the destructive ink on hover and focus. */
+  destructive?: boolean
 }) {
+  // Reel 03: a destructive action is never hidden behind hover; it stays
+  // visible at low emphasis instead.
+  const isDestructive = destructive || props.variant === "destructive"
+  const hideAtRest = showOnHover && !isDestructive
+
   return (
     <Button
       data-slot="sidebar-menu-action"
       data-sidebar="menu-action"
+      data-destructive={isDestructive || undefined}
       variant="ghost"
       size="icon-xs"
       className={cn(
         // The row's trailing icon slot: a 28 button in a 32 row sits 2px in
         // from the end and the top, so its corner is 8 − 2 = 6 (rounded-sm).
-        "absolute end-0.5 top-1/2 -translate-y-1/2 rounded-sm group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground after:absolute after:-inset-2 md:after:hidden",
-        showOnHover &&
-          "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0",
+        "absolute end-0.5 top-1/2 -translate-y-1/2 rounded-sm group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground hit-area md:after:hidden",
+        hideAtRest &&
+          "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 pointer-fine:opacity-0",
+        isDestructive &&
+          "text-muted-foreground peer-hover/menu-button:text-muted-foreground hover:text-destructive-ink focus-visible:text-destructive-ink",
         className
       )}
       {...props}
@@ -915,5 +986,6 @@ export {
   SidebarRail,
   SidebarSeparator,
   SidebarTrigger,
+  SidebarTriggerReserve,
   useSidebar,
 }

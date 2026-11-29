@@ -1,6 +1,7 @@
 "use client";
 
-import { AGENT_STATES, AGENT_STATE_LABEL, AgentAvatar, type AgentState } from "@/components/agent";
+import { CubeAvatar as AgentAvatar } from "@/components/agent/avatar/cube-avatar";
+import { AGENT_STATES, AGENT_STATE_LABEL, type AgentState } from "@/components/agent/core/states";
 import { RUN_STATUS_LABEL, type RunStatus, type StepStatus } from "@/components/agent/core/run";
 import type { ConversationSummary } from "@/components/agent/core/conversations";
 import { STEP_STATUS_LABEL, StepStatusMark } from "@/components/agent/workspace/step-status";
@@ -98,22 +99,22 @@ export function WorkspaceAtlas() {
     <div className="flex flex-col">
       <DsSection
         id="atlas-run-status"
-        title="Run statuses"
-        description="All 12 RunStatus values — RUN_STATUS_LABEL beside the StepStatusMark a step wears in the workspace, mapped for display only."
+        title="Every run status maps to one step mark"
+        description="All 12 RunStatus values: RUN_STATUS_LABEL beside the StepStatusMark a step wears in the workspace, mapped for display only."
       >
         <RunStatusAtlas />
       </DsSection>
       <DsSection
         id="atlas-avatar-states"
-        title="Avatar states"
-        description="All 26 AgentState values — AgentAvatar and AGENT_STATE_LABEL."
+        title="The avatar draws all 26 agent states"
+        description="All 26 AgentState values: AgentAvatar and AGENT_STATE_LABEL."
       >
         <AvatarStateAtlas />
       </DsSection>
       <DsSection
         id="atlas-history"
-        title="History states"
-        description="WorkspaceHistory — loading (conversations.loading), empty and grouped — the real panel the workspace puts in its Sidebar."
+        title="History loads, sits empty or groups by age"
+        description="WorkspaceHistory loading (conversations.loading), empty and grouped: the real panel the workspace puts in its Sidebar."
       >
         <HistoryStateAtlas />
       </DsSection>

@@ -77,8 +77,11 @@ describe("Node", () => {
     const header = container.querySelector('[data-slot="card-header"]');
     const footer = container.querySelector('[data-slot="card-footer"]');
     expect(header?.className).not.toContain("border-b");
-    expect(header?.className).toContain("rounded-t-2xl");
     expect(footer?.className).not.toContain("border-t");
-    expect(footer?.className).toContain("rounded-b-2xl");
+    // The bands take the compact card's own spacing; no hand padding (the card clips the corners).
+    expect(container.querySelector('[data-slot="card"]')).toHaveAttribute("data-size", "sm");
+    for (const band of [header, footer]) {
+      expect(band?.className).not.toMatch(/\b(?:px|pt|pb|py)-[\d.]+!?/);
+    }
   });
 });

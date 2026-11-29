@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Panel, Row } from "@/components/ds/kit";
+import { Code, Meta, Panel, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import {
   Avatar,
@@ -8,6 +8,7 @@ import {
   AvatarFallback,
   AvatarGroup,
   AvatarGroupCount,
+  AvatarImage,
 } from "@/components/ui/avatar";
 
 import { InviteAvatarShowcase } from "./avatar-showcase";
@@ -22,7 +23,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Initials are the fallback — never a generic silhouette — shown here with a status badge and a stacking group that grows when the reader presses \"Invite\". AvatarImage's load lifecycle is covered under States.",
+        "Initials are the fallback, never a generic silhouette, shown here with a status badge and a stacking group that grows when the reader presses \"Invite\". AvatarImage's load lifecycle is covered under States.",
       render: <InviteAvatarShowcase />,
       source: `const [invited, setInvited] = useState(["VW", "EM", "TC"]);
 
@@ -71,7 +72,7 @@ export function Collector() {
       id: "sizes",
       title: "Sizes",
       description:
-        "Three sizes via the size prop — default (32px), sm (24px) and lg (40px). AvatarFallback's type scales with it: the base and sm sizes use text-sm, and lg steps up to the shared body role via a group-data selector so a caller never has to restate the size on the fallback separately.",
+        "Three sizes via the size prop: default (32px), sm (24px) and lg (40px). AvatarFallback's type scales with it: the base and sm sizes use text-sm, and lg steps up to the shared body role via a group-data selector so a caller never has to restate the size on the fallback separately.",
       label: "size",
       render: (
         <Row align="end">
@@ -104,7 +105,7 @@ export function Collector() {
       id: "examples",
       title: "Examples",
       description:
-        "A status badge pinned to the corner, a leaderboard ring, and a stacking group with an overflow count — the collector compositions this component actually serves.",
+        "A status badge pinned to the corner, a leaderboard ring, and a stacking group with an overflow count: the collector compositions this component actually serves.",
       label: "Common compositions",
       render: (
         <div className="space-y-6">
@@ -136,7 +137,7 @@ export function Collector() {
             </p>
           </Panel>
 
-          <Panel label="Group — who opened this pack" className="mt-4">
+          <Panel label="Group: who opened this pack" className="mt-4">
             <AvatarGroup>
               {["VW", "EM", "TC", "SW"].map((i) => (
                 <Avatar key={i} size="sm">
@@ -162,7 +163,7 @@ export function Collector() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Radix's Avatar.Root, Avatar.Image and Avatar.Fallback underlie the first three; every other prop is forwarded.",
       blocks: [
         {
@@ -181,7 +182,7 @@ export function Collector() {
           body: (
             <p className="type-small text-muted-foreground">
               Radix <Code>Avatar.Image</Code>. Renders only after the image
-              has loaded — never over a loading or broken image — at which
+              has loaded, never over a loading or broken image, at which
               point <Code>AvatarFallback</Code> stops rendering. Forwards
               every native <Code>{"<img>"}</Code> prop, including{" "}
               <Code>src</Code> and <Code>alt</Code>.
@@ -218,7 +219,7 @@ export function Collector() {
             <Meta
               items={[
                 { k: "AvatarGroup", v: "A flex row with negative spacing (-space-x-2) so avatars overlap, and a ring-2 ring-background forced onto every Avatar child so the overlap reads as stacked circles rather than clipped ones." },
-                { k: "AvatarGroupCount", v: "A pill for the remainder — \"+248\" — as tall as the group's avatars and at least as wide (h-8 min-w-8 by default, 24 or 40 when the group holds sm or lg avatars), growing sideways for a longer count; a glyph inside takes the matching glyph size." },
+                { k: "AvatarGroupCount", v: "A pill for the remainder, \"+248\", as tall as the group's avatars and at least as wide (h-8 min-w-8 by default, 24 or 40 when the group holds sm or lg avatars), growing sideways for a longer count; a glyph inside takes the matching glyph size." },
               ]}
             />
           ),
@@ -230,18 +231,47 @@ export function Collector() {
       id: "states",
       title: "States",
       description:
-        "Avatar is a static display element, not a control — most interaction states are N/A. What it does have is a real two-step image lifecycle: loading/failed shows the fallback, loaded shows the image.",
+        "Avatar is a static display element, not a control: most interaction states are N/A. What it does have is a real two-step image lifecycle: loading/failed shows the fallback, loaded shows the image.",
       blocks: [
+        {
+          body: (
+            <StateGrid cols={4}>
+              <StateCell label="Image loaded" note="AvatarImage replaces the fallback">
+                <Avatar size="lg">
+                  <AvatarImage src="/imgs/sample-photo.jpg" alt="Mara Lind" />
+                  <AvatarFallback>ML</AvatarFallback>
+                </Avatar>
+              </StateCell>
+              <StateCell label="No image" note="initials on the muted disc">
+                <Avatar size="lg">
+                  <AvatarFallback>ML</AvatarFallback>
+                </Avatar>
+              </StateCell>
+              <StateCell label="Image failed" note="a broken src falls back to the initials">
+                <Avatar size="lg">
+                  <AvatarImage src="data:image/png;base64,AA==" alt="Mara Lind" />
+                  <AvatarFallback>ML</AvatarFallback>
+                </Avatar>
+              </StateCell>
+              <StateCell label="With status" note="AvatarBadge on the end corner">
+                <Avatar size="lg">
+                  <AvatarFallback>ML</AvatarFallback>
+                  <AvatarBadge />
+                </Avatar>
+              </StateCell>
+            </StateGrid>
+          ),
+        },
         {
           body: (
             <Meta
               items={[
                 { k: "rest (image loaded)", v: "AvatarImage renders; AvatarFallback is unmounted." },
-                { k: "loading / error (no image, or failed)", v: "AvatarFallback renders — shown live in every specimen on this page, since none pass a resolving src." },
-                { k: "hover / focus-visible / pressed", v: "N/A — Avatar renders no interactive element of its own. A clickable avatar is a caller wrapping it in a button or link, which owns those states itself." },
-                { k: "success", v: "N/A — there is no action to succeed at." },
-                { k: "disabled", v: "N/A — Avatar has no disabled prop." },
-                { k: "empty", v: "N/A — Avatar always renders either the image or the fallback; there is no third, contentless state." },
+                { k: "loading / error (no image, or failed)", v: "AvatarFallback renders until the image loads, and stays when it fails (the cells above)." },
+                { k: "hover / focus-visible / pressed", v: "N/A. Avatar renders no interactive element of its own. A clickable avatar is a caller wrapping it in a button or link, which owns those states itself." },
+                { k: "success", v: "N/A. There is no action to succeed at." },
+                { k: "disabled", v: "N/A. Avatar has no disabled prop." },
+                { k: "empty", v: "N/A. Avatar always renders either the image or the fallback; there is no third, contentless state." },
               ]}
             />
           ),
@@ -257,10 +287,10 @@ export function Collector() {
           body: (
             <Meta
               items={[
-                { k: "Role", v: "None implicit — Avatar renders a plain <span> (via Radix Avatar.Root). It is decorative chrome unless a caller adds semantics." },
-                { k: "AvatarImage alt", v: "Pass alt on AvatarImage as you would any <img> — empty alt=\"\" when the adjacent name already identifies the person, a real description when it does not." },
+                { k: "Role", v: "None implicit: Avatar renders a plain <span> (via Radix Avatar.Root). It is decorative chrome unless a caller adds semantics." },
+                { k: "AvatarImage alt", v: "Pass alt on AvatarImage as you would any <img>. Empty alt=\"\" when the adjacent name already identifies the person, a real description when it does not." },
                 { k: "Fallback timing", v: "Radix's Avatar.Fallback only renders after the image fails or times out (or immediately if there is no AvatarImage), so the initials never flash over a loading image." },
-                { k: "Interactive avatars", v: "Wrapping an Avatar in a link or button (a profile row, a leaderboard entry) makes that wrapper responsible for its own accessible name and focus handling — Avatar contributes no role or label toward it." },
+                { k: "Interactive avatars", v: "Wrapping an Avatar in a link or button (a profile row, a leaderboard entry) makes that wrapper responsible for its own accessible name and focus handling: Avatar contributes no role or label toward it." },
               ]}
             />
           ),
@@ -290,7 +320,7 @@ export function Collector() {
       id: "responsive",
       title: "Responsive",
       description:
-        "Avatar has no breakpoint classes at all — size is a caller-chosen prop (default/sm/lg), fixed in pixels, and does not change on its own as the viewport narrows.",
+        "Avatar has no breakpoint classes at all: size is a caller-chosen prop (default/sm/lg), fixed in pixels, and does not change on its own as the viewport narrows.",
       blocks: [
         {
           body: (
@@ -298,7 +328,7 @@ export function Collector() {
               items={[
                 {
                   k: "Fixed pixel sizes",
-                  v: "size-8 (32px) by default, data-[size=lg]:size-10 (40px), data-[size=sm]:size-6 (24px) — none of these are viewport-keyed; a card that wants a smaller avatar on mobile passes size=\"sm\" explicitly rather than relying on a responsive default.",
+                  v: "size-8 (32px) by default, data-[size=lg]:size-10 (40px), data-[size=sm]:size-6 (24px). None of these are viewport-keyed; a card that wants a smaller avatar on mobile passes size=\"sm\" explicitly rather than relying on a responsive default.",
                 },
                 {
                   k: "AvatarGroup",
@@ -306,11 +336,11 @@ export function Collector() {
                 },
                 {
                   k: "Zoom and RTL",
-                  v: "AvatarFallback's initials are centred text inside a fixed circle, and the group's overlap direction (-space-x-2) follows logical, not physical, spacing — measured with no overflow at 200% text zoom or under RTL.",
+                  v: "AvatarFallback's initials are centred text inside a fixed circle, and the group's overlap direction (-space-x-2) follows logical, not physical, spacing: measured with no overflow at 200% text zoom or under RTL.",
                 },
                 {
                   k: "Measured",
-                  v: "No overflow at 375, 768, 1440 or 1920px — expected for a component with a fixed pixel footprint and no fluid dimension of its own.",
+                  v: "No overflow at 375, 768, 1440 or 1920px: expected for a component with a fixed pixel footprint and no fluid dimension of its own.",
                 },
               ]}
             />

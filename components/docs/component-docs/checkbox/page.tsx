@@ -18,7 +18,7 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "checkbox",
   omitted: {
-    responsive: "A checkbox is a fixed 20px filled box (bg-muted with an inset hairline ring) whose hit area is extended to 44 × 36px via after:-inset-x-3 after:-inset-y-2, regardless of viewport — there is no breakpoint at which it resizes, and no layout of its own to reflow: it takes whatever width Field or the caller's row gives it.",
+    responsive: "A checkbox is a fixed 20px filled box (bg-muted with an inset hairline ring) whose hit area is extended to 44 × 36px via after:-inset-x-3 after:-inset-y-2, regardless of viewport, there is no breakpoint at which it resizes, and no layout of its own to reflow: it takes whatever width Field or the caller's row gives it.",
   },
   sections: [
     {
@@ -26,7 +26,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A checkbox is a control inside a row, not a standalone element — the label is what makes it usable, so the preview shows the two together.",
+        "A checkbox is a control inside a row, not a standalone element: the label is what makes it usable, so the preview shows the two together.",
       render: (
         <div className="w-full max-w-sm space-y-4 rounded-lg bg-muted p-4">
           <Field orientation="horizontal">
@@ -106,7 +106,7 @@ export function TermsField() {
                     <FieldLabel htmlFor={`f-${label}`}>
                       {label}
                     </FieldLabel>
-                    <span className="type-number-sm ml-auto text-muted-foreground">
+                    <span className="type-number-sm ms-auto text-muted-foreground">
                       {count}
                     </span>
                   </Field>
@@ -138,7 +138,7 @@ export function TermsField() {
               ))}
             </div>
             <p className="type-small mt-5 text-muted-foreground">
-              The indeterminate state is what makes a bulk header honest — it says
+              The indeterminate state is what makes a bulk header honest: it says
               &ldquo;some&rdquo; rather than lying with checked or unchecked. Selected rows
               also step to the accent fill, so selection reads without inspecting the box.
             </p>
@@ -160,7 +160,7 @@ export function TermsField() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
         "Checkbox forwards every prop to Radix's CheckboxPrimitive.Root beyond the className merge and the squash-on-toggle ref.",
       blocks: [
@@ -171,7 +171,7 @@ export function TermsField() {
               items={[
                 {
                   k: "checked",
-                  v: "boolean | \"indeterminate\". Controlled. \"indeterminate\" is a real third state, not a style — use it for partial bulk selection.",
+                  v: "boolean | \"indeterminate\". Controlled. \"indeterminate\" is a real third state, not a style: use it for partial bulk selection.",
                 },
                 {
                   k: "defaultChecked",
@@ -183,8 +183,8 @@ export function TermsField() {
                 },
                 { k: "disabled", v: "boolean, native Radix prop." },
                 { k: "required", v: "boolean, native Radix prop." },
-                { k: "name", v: "string — for a bubbled native <input> inside a <form>." },
-                { k: "value", v: "string | number | readonly string[] — the value submitted with name." },
+                { k: "name", v: "string, for a bubbled native <input> inside a <form>." },
+                { k: "value", v: "string | number | readonly string[]: the value submitted with name." },
                 {
                   k: "...props",
                   v: "Every other attribute Radix's underlying <button> accepts (onClick, aria-*, etc.), forwarded directly.",
@@ -200,7 +200,7 @@ export function TermsField() {
       id: "states",
       title: "States",
       description:
-        "checked is a value, not an interaction state — it is shown alongside the interaction states below because both compose on the same control.",
+        "checked is a value, not an interaction state: it is shown alongside the interaction states below because both compose on the same control.",
       blocks: [
         {
           body: (
@@ -214,7 +214,13 @@ export function TermsField() {
               <StateCell label="indeterminate" note="Partial bulk selection">
                 <Checkbox checked="indeterminate" aria-label="Indeterminate" />
               </StateCell>
-              <StateCell label="focus-visible" note="Tab to it">
+              <StateCell label="hover" note="The hairline darkens to the ring colour">
+                <Checkbox className="ring-ring" aria-label="Hover" />
+              </StateCell>
+              <StateCell label="active" note="Pressed: the accent fill">
+                <Checkbox className="bg-accent ring-ring" aria-label="Pressed" />
+              </StateCell>
+              <StateCell label="focus-visible" note="Keyboard focus: the 2px ring, 2px off the box">
                 <Checkbox className="outline-2 outline-offset-2 outline-ring" aria-label="Focus" />
               </StateCell>
               <StateCell label="disabled">
@@ -244,7 +250,7 @@ export function TermsField() {
               </p>
               <p className="mt-2">
                 <strong>loading</strong> and <strong>success</strong> are N/A: toggling
-                is synchronous and has no completion of its own to draw — an
+                is synchronous and has no completion of its own to draw, an
                 async consequence of the toggle (a saved preference, a submitted form)
                 is owned by whatever the change caused, not by the control.
               </p>
@@ -296,7 +302,7 @@ export function TermsField() {
                 },
                 {
                   k: "Accessible name",
-                  v: "None by default — Checkbox renders no visible text. Pair it with FieldLabel via htmlFor (see Usage), or supply aria-label directly for a bare control such as a row-select checkbox.",
+                  v: "None by default: Checkbox renders no visible text. Pair it with FieldLabel via htmlFor (see Usage), or supply aria-label directly for a bare control such as a row-select checkbox.",
                 },
                 {
                   k: "State announcements",

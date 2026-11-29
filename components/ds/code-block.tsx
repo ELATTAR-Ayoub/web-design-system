@@ -1,6 +1,5 @@
 "use client";
 
-import { CheckIcon, CopyIcon, XIcon } from "lucide-react";
 import { toast } from "sonner";
 import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
 import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
@@ -15,8 +14,7 @@ import tsx from "react-syntax-highlighter/dist/esm/languages/prism/tsx";
 import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typescript";
 
 import { Button } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
-import { IconSwap } from "@/components/ui/icon-swap";
+import { CopyStatusIcon, INK_COPY_TONES } from "@/components/ui/icon-swap";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 
@@ -85,8 +83,8 @@ export const STYLED_PRISM_TOKEN_CLASSES = [
   "imports", // the binding an `import … from` names
 ] as const;
 
-/** @deprecated No longer used: the block copies through the system's
- *  `useCopyToClipboard` (navigator.clipboard). Kept so imports keep compiling. */
+/** Writes the code somewhere other than the system clipboard (a test, an
+ *  embedding host). Passed to `useCopyToClipboard` as its `write`. */
 export type CopyFn = (text: string) => Promise<void>;
 
 const copiedToast = () => toast("Copied to clipboard");
@@ -95,9 +93,11 @@ const failedToast = () =>
     description: "Your browser blocked clipboard access. Select the text and copy it instead.",
   });
 
-function CopyButton({ code }: { code: string }) {
-  const { status, copy } = useCopyToClipboard({ timeout: 1600, onCopy: copiedToast, onError: failedToast });
-  const copied = status === "copied";
+const COPY_LABEL = { idle: "Copy code", copied: "Copied", failed: "Copy failed" } as const;
+const COPY_TEXT = { idle: "Copy", copied: "Copied", failed: "Failed" } as const;
+
+function CopyButton({ code, write }: { code: string; write?: CopyFn }) {
+  const { status, copy } = useCopyToClipboard({ timeout: 1600, write, onCopy: copiedToast, onError: failedToast });
 
   return (
     <Button
@@ -105,22 +105,14 @@ function CopyButton({ code }: { code: string }) {
       variant="ghost"
       size="xs"
       onClick={() => void copy(code)}
-      aria-label={copied ? "Copied" : "Copy code"}
+      aria-label={COPY_LABEL[status]}
       // Size is the Button's (xs: 28 tall, optical); the ink colours are the
       // system's quiet ink button.
-      className="ink-icon-button focus-visible:ring-offset-ink"
+      className="ink-icon-button"
     >
-      {/* IconSwap is itself an optical icon: it takes the Button's glyph slot. */}
-      <IconSwap
-        className="glyph-sm"
-        active={status}
-        icons={{
-          idle: <Icon icon={CopyIcon} size="sm" tone="inherit" />,
-          copied: <Icon icon={CheckIcon} size="sm" tone="inherit" />,
-          failed: <Icon icon={XIcon} size="sm" tone="inherit" />,
-        }}
-      />
-      {copied ? "Copied" : "Copy"}
+      {/* An optical icon: it takes the Button's glyph slot. */}
+      <CopyStatusIcon status={status} tones={INK_COPY_TONES} />
+      {COPY_TEXT[status]}
     </Button>
   );
 }
@@ -130,11 +122,12 @@ function CopyButton({ code }: { code: string }) {
 export function CodeBlock({
   code,
   language,
+  copy,
   className,
 }: {
   code: string;
   language?: string;
-  /** @deprecated Ignored; see `CopyFn`. */
+  /** Replaces the clipboard write; see `CopyFn`. */
   copy?: CopyFn;
   className?: string;
 }) {
@@ -152,19 +145,19 @@ export function CodeBlock({
         <SyntaxHighlighter
           language={normalized}
           useInlineStyles={false}
-          className="code-highlight scrollbar-thin type-code m-0 overflow-x-auto p-5 pr-24"
+          className="code-highlight scrollbar-thin type-code m-0 overflow-x-auto p-5 pe-24"
           codeTagProps={{ className: "type-code" }}
         >
           {code}
         </SyntaxHighlighter>
       ) : (
-        <pre className="scrollbar-thin m-0 overflow-x-auto p-5 pr-24">
+        <pre className="scrollbar-thin m-0 overflow-x-auto p-5 pe-24">
           <code className="type-code text-ink-foreground">{code}</code>
         </pre>
       )}
       {/* Inset 6 inside the 14 corner, so the button's 8 corner is concentric. */}
-      <div className="absolute top-1.5 right-1.5">
-        <CopyButton code={code} />
+      <div className="absolute end-1.5 top-1.5">
+        <CopyButton code={code} write={copy} />
       </div>
     </div>
   );

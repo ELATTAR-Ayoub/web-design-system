@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { SourcesExamples, SourcesPreview, SourcesStateGrid } from "./sources-specimen";
@@ -32,7 +32,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It is built on the system Collapsible and Icon.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It is built on the system Collapsible and Icon.
         </p>
       ),
     },
@@ -101,7 +101,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/sources.tsx.",
       blocks: [
         {
@@ -187,12 +187,12 @@ export const spec: ComponentDocSpec = {
               <p>
                 A reply that used the web or the reader&apos;s files has to say where it got things. Sources is the quiet version: one line under the
                 answer, opened on demand. The AgentWorkspace renders it at the end of a reply in{" "}
-                <code className="type-code">components/agent/workspace/workspace-reply.tsx</code>, one Source per cited page, whenever the reply has
+                <Code>components/agent/workspace/workspace-reply.tsx</Code>, one Source per cited page, whenever the reply has
                 any. The same sources also feed the inline citation badges inside the text (see ai-inline-citation).
               </p>
               <p className="mt-3">
-                The vendored changes: the text colour was <code className="type-code">text-primary</code>, the accent&apos;s fill shade, which
-                fails contrast in one theme, so it takes <code className="type-code">text-action-ink</code>; the trigger is the shared disclosure row with a 44px hit area; each Source is a filled optical row; and
+                The vendored changes: the text colour was <Code>text-primary</Code>, the accent&apos;s fill shade, which
+                fails contrast in one theme, so it takes <Code>text-action-ink</Code>; the trigger is the shared disclosure row with a 44px hit area; each Source is a filled optical row; and
                 the hand-rolled enter, exit, slide and fade classes on the content are gone, because the Collapsible already animates from the
                 measured Radix height and the extras were a second, conflicting animation.
               </p>

@@ -3,10 +3,11 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { CopyStatusIcon } from "@/components/ui/icon-swap";
 import { Switch } from "@/components/ui/switch";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
-import { CheckIcon, CircleAlertIcon, CopyIcon, EyeIcon, EyeOffIcon } from "lucide-react";
+import { EyeIcon, EyeOffIcon } from "lucide-react";
 import type { ComponentProps, HTMLAttributes } from "react";
 import {
   Children,
@@ -248,8 +249,6 @@ export const EnvironmentVariable = ({
   );
 };
 
-const COPY_GLYPH = { copied: CheckIcon, error: CircleAlertIcon, idle: CopyIcon } as const;
-const COPY_TONE = { copied: "success", error: "error", idle: "inherit" } as const;
 
 export type EnvironmentVariableCopyButtonProps = ComponentProps<
   typeof Button
@@ -303,7 +302,7 @@ export const EnvironmentVariableCopyButton = ({
       variant="ghost"
       {...props}
     >
-      {children ?? <Icon icon={COPY_GLYPH[state]} size="sm" tone={COPY_TONE[state]} />}
+      {children ?? <CopyStatusIcon status={status} />}
     </Button>
   );
 };

@@ -182,8 +182,11 @@
    One transition for everything clickable. Colour moves at the hover step;
    rising 1px on hover is the only movement. Nothing shrinks on press. */
 @utility press {
+  /* `translate` too: Tailwind 4 moves an element with the translate property,
+     not transform, so a hover rise would jump without it. */
   transition:
     transform var(--duration-normal) var(--ease-enter),
+    translate var(--duration-normal) var(--ease-enter),
     background-color var(--duration-fast) var(--ease-enter),
     border-color var(--duration-fast) var(--ease-enter),
     color var(--duration-fast) var(--ease-enter),
@@ -194,8 +197,11 @@
 
 /* `press` for a control that also changes shape when it changes state. */
 @utility press-grow {
+  /* `translate` too: Tailwind 4 moves an element with the translate property,
+     not transform, so a hover rise would jump without it. */
   transition:
     transform var(--duration-normal) var(--ease-enter),
+    translate var(--duration-normal) var(--ease-enter),
     background-color var(--duration-fast) var(--ease-enter),
     border-color var(--duration-fast) var(--ease-enter),
     color var(--duration-fast) var(--ease-enter),

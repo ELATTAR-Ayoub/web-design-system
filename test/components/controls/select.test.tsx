@@ -20,10 +20,12 @@ import {
 import {
   Command,
   CommandEmpty,
+  CommandError,
   CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
+  CommandLoading,
 } from "@/components/ui/command";
 import { Label } from "@/components/ui/label";
 import { expectFocusRing, expectNoFixedHeight } from "../helpers";
@@ -216,6 +218,20 @@ describe("NativeSelect", () => {
     expect(select.className).not.toMatch(/min-h-/);
   });
 
+  it("puts the chevron in an optical box the size of the reserved slot, with no hand offset", () => {
+    const { container } = render(
+      <NativeSelect aria-label="Country" size="sm">
+        <NativeSelectOption value="uk">United Kingdom</NativeSelectOption>
+      </NativeSelect>,
+    );
+    const select = screen.getByRole("combobox");
+    expect(select).toHaveClass("optical-reserve-end");
+    const chevron = container.querySelector('[data-slot="native-select-icon"]')!;
+    const box = chevron.parentElement!;
+    expect(box).toHaveClass("optical", "group-data-[size=sm]/native-select:optical-md");
+    expect(box.className).not.toMatch(/translate|(^|\s)end-[1-9]|top-1\/2/);
+  });
+
   it("has no axe violations, including with an option group", async () =>{
     const { container } = render(
       <div>
@@ -322,5 +338,53 @@ describe("Command — the searching selector", () => {
     render(palette);
     const option = screen.getByRole("option", { name: "Open Pack" });
     expect(option.closest('[data-slot="disabled"]')).toBeNull();
+  });
+});
+
+describe("Command — loading and error", () => {
+  it("holds the list with item-footprint skeleton rows and says it is busy", () => {
+    const { container } = render(
+      <Command label="Models">
+        <CommandLoading label="Loading models" rows={4} icon />
+      </Command>,
+    );
+    // It is the list, busy and named by what is loading.
+    const list = screen.getByRole("listbox", { name: "Loading models" });
+    expect(list).toHaveAttribute("aria-busy", "true");
+    const rows = container.querySelectorAll('[data-slot="command-loading-row"]');
+    expect(rows).toHaveLength(4);
+    // The item's own box: optical-md, the 32px menu row, icon in the icon slot.
+    expect(rows[0]).toHaveClass("optical", "optical-md", "rounded-md");
+    expect(rows[0].querySelector("[data-optical-icon]")).not.toBeNull();
+  });
+
+  it("says what failed and offers the way forward", async () => {
+    const user = userEvent.setup();
+    const retry = vi.fn();
+    render(
+      <Command label="Models">
+        <CommandError onRetry={retry}>{"Couldn't load models."}</CommandError>
+      </Command>,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Couldn't load models.");
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(retry).toHaveBeenCalledOnce();
+  });
+
+  it("is axe clean while loading and after a failure, with the search field above", async () => {
+    const { container, rerender } = render(
+      <Command label="Models">
+        <CommandInput placeholder="Search models" />
+        <CommandLoading />
+      </Command>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
+    rerender(
+      <Command label="Models">
+        <CommandInput placeholder="Search models" />
+        <CommandError onRetry={() => {}}>{"Couldn't load models."}</CommandError>
+      </Command>,
+    );
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

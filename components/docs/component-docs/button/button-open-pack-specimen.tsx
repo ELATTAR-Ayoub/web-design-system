@@ -29,7 +29,7 @@ export function OpenPackSpecimen() {
     const result = PULLS[Math.floor(Math.random() * PULLS.length)];
     setPull(result);
     setStatus("done");
-    toast.success(`Pulled ${result.name} — ${result.value}`);
+    toast.success(`Pulled ${result.name}: ${result.value}`);
   }
 
   return (
@@ -51,7 +51,7 @@ export function OpenPackSpecimen() {
       </Button>
 
       {pull && status === "done" && (
-        <div className="rounded-xl bg-muted p-5 text-left">
+        <div className="rounded-xl bg-muted p-5 text-start">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="type-h4 text-foreground">{pull.name}</p>
@@ -70,7 +70,7 @@ export function OpenPackSpecimen() {
 
       {!pull && status === "idle" && (
         <p className="type-small text-muted-foreground">
-          Press Open Pack — it loads, then reveals what you pulled.
+          Nothing pulled yet. The pull shows here once the pack opens.
         </p>
       )}
     </div>

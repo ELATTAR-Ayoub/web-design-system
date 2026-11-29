@@ -44,7 +44,7 @@ describe("Message", () => {
     expect(screen.getByText("u")).toHaveClass("type-body");
     expect(screen.getByText("u").className).not.toContain("is-user:dark");
   });
-  it("response and toolbar/actions render with an accessible action name", () => {
+  it("response and toolbar/actions render with an accessible action name", async () => {
     render(
       <MessageToolbar>
         <MessageActions>
@@ -56,16 +56,17 @@ describe("Message", () => {
     const copy = screen.getByRole("button", { name: "Copy" });
     expect(copy).toHaveAttribute("data-size", "icon-sm");
     expect(copy.className).not.toContain("size-target-min");
-    expect(screen.getByTestId("md")).toHaveTextContent("**hi**");
+    // The markdown renderer loads in its own chunk; it lands on the next tick.
+    expect(await screen.findByTestId("md")).toHaveTextContent("**hi**");
   });
-  it("a streaming reply with no text yet shows a busy status; with text it is aria-busy", () => {
+  it("a streaming reply with no text yet shows a busy status; with text it is aria-busy", async () => {
     const { rerender } = render(<MessageResponse isAnimating>{""}</MessageResponse>);
     const pending = screen.getByRole("status");
     expect(pending).toHaveAttribute("aria-busy", "true");
     expect(pending).toHaveTextContent("Writing a reply");
     rerender(<MessageResponse isAnimating>{"Hel"}</MessageResponse>);
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
-    expect(screen.getByTestId("md")).toHaveTextContent("Hel");
+    expect(await screen.findByTestId("md")).toHaveTextContent("Hel");
   });
   it("the branch page is a plain optical label, not an overridden ButtonGroupText", async () => {
     render(

@@ -112,7 +112,9 @@ function Disabled({
                 className={cn(
                   // optical-pill, not rounded-full: the icon-only ghost becomes a circle.
                   "shrink-0 optical-pill text-muted-foreground",
-                  "after:absolute after:-inset-2.5",
+                  // 28 drawn, 44 to press. overflow-visible: the button clips
+                  // by default, which would clip the hit area with it.
+                  "overflow-visible hit-area [--hit-inline:--spacing(2)]",
                   !disabled && "invisible"
                 )}
                 // Keep the press from closing a host listbox.

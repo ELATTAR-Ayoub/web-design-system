@@ -28,6 +28,10 @@ export function PreviewCode({
   stageClassName?: string;
 }) {
   const [view, setView] = useState<View>("preview");
+  // The source is highlighted on first request, not with the page: a long
+  // page carries dozens of specimens, and highlighting every hidden source on
+  // load cost both the HTML and the hydration. Kept once shown.
+  const [codeShown, setCodeShown] = useState(false);
   const headingId = useId();
 
   const hasCode = Boolean(source);
@@ -51,6 +55,7 @@ export function PreviewCode({
               value={view}
               // An empty `next` is the deselect gesture; ignoring it keeps one option selected.
               onValueChange={(next) => {
+                if (next === "code") setCodeShown(true);
                 if (next === "preview" || next === "code") setView(next);
               }}
               aria-label={`${label}: preview or code`}
@@ -76,7 +81,7 @@ export function PreviewCode({
         {children}
       </div>
 
-      {hasCode && (
+      {hasCode && codeShown && (
         <div hidden={view !== "code"}>
           <CodeBlock
             code={source!}

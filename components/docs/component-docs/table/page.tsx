@@ -47,7 +47,7 @@ const columns: ColumnDef<Sale>[] = [
     header: "Price",
     // Money is tabular and right-aligned.
     cell: ({ row }) => (
-      <span className="type-number-sm block text-right text-foreground">
+      <span className="type-number-sm block text-end text-foreground">
         {money.format(row.original.price)}
       </span>
     ),
@@ -67,7 +67,7 @@ export function DataTableDemo({ loading = false }: { loading?: boolean }) {
   const table = useReactTable({
     data: SALES,
     columns,
-    getRowId: (row) => row.id, // stable id — without it, selection is
+    getRowId: (row) => row.id, // stable id, without it, selection is
                                 // keyed by array index and breaks on sort
     state: { sorting, columnFilters, rowSelection },
     onSortingChange: setSorting,
@@ -80,7 +80,7 @@ export function DataTableDemo({ loading = false }: { loading?: boolean }) {
     initialState: { pagination: { pageSize: 4 } },
   });
 
-  // aria-sort lives on TableHead, not on the trigger inside it — the trigger
+  // aria-sort lives on TableHead, not on the trigger inside it: the trigger
   // is a real <button>, so sorting is reachable by keyboard.
   return (
     <TableHead
@@ -103,7 +103,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Transaction history, sortable and selectable. Click \"Amount\" to sort by it, check a row (or \"select all\") and a bulk-action bar appears above the table — every figure stays right-aligned and tabular so the decimal points form a column the eye can scan.",
+        "Transaction history, sortable and selectable. Click \"Amount\" to sort by it, check a row (or \"select all\") and a bulk-action bar appears above the table: every figure stays right-aligned and tabular so the decimal points form a column the eye can scan.",
       render: (
         <Panel label="Transaction history" flush bodyClassName="p-4">
           <TransactionTableShowcase />
@@ -128,10 +128,10 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
       </TableHead>
       <TableHead>Type</TableHead>
       <TableHead>Detail</TableHead>
-      <TableHead className="text-right" aria-sort={sortDir === "asc" ? "ascending" : sortDir === "desc" ? "descending" : "none"}>
+      <TableHead className="text-end" aria-sort={sortDir === "asc" ? "ascending" : sortDir === "desc" ? "descending" : "none"}>
         <Button type="button" variant="ghost" size="xs" onClick={toggleSort}>Amount</Button>
       </TableHead>
-      <TableHead className="text-right">Status</TableHead>
+      <TableHead className="text-end">Status</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
@@ -141,8 +141,8 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
       </TableCell>
       <TableCell>Deposit</TableCell>
       <TableCell className="text-muted-foreground">Card ···· 4242</TableCell>
-      <TableCell className="type-number-base text-right text-foreground">+$250.00</TableCell>
-      <TableCell className="text-right">
+      <TableCell className="type-number-base text-end text-foreground">+$250.00</TableCell>
+      <TableCell className="text-end">
         <Badge variant="success">Completed</Badge>
       </TableCell>
     </TableRow>
@@ -159,7 +159,7 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
       id: "states",
       title: "States",
       description:
-        "Selected first: a selected row is more than the hover fill — it keeps bg-muted, reads in the nav weight and draws a hairline in the action ink around the whole row, so selected never reads as merely hovered. Then the three states every table that fetches its rows will meet. The header stays put in all of them, so the columns never shift when data lands. Loading is skeleton rows that take each cell's own typography, so they are exactly as tall as real rows; empty says what will appear and offers one way in; a failed load says what happened and offers a retry.",
+        "Selected first: a selected row is more than the hover fill, it keeps bg-muted, reads in the nav weight and draws a hairline in the action ink around the whole row, so selected never reads as merely hovered. Then the three states every table that fetches its rows will meet. The header stays put in all of them, so the columns never shift when data lands. Loading is skeleton rows that take each cell's own typography, so they are exactly as tall as real rows; empty says what will appear and offers one way in; a failed load says what happened and offers a retry.",
       label: "Selected, loading, empty, error",
       render: <TableStatesShowcase />,
       source: `// Selected: TanStack-style data-state (or aria-selected) — fill, nav weight and ring come with it.
@@ -174,8 +174,8 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
         <TableCell><Checkbox disabled aria-label="Select row" /></TableCell>
         <TableCell><Skeleton className="h-(--lh) w-28" /></TableCell>
         <TableCell><Skeleton className="h-(--lh) w-36" /></TableCell>
-        <TableCell className="type-number-base"><Skeleton className="ml-auto h-(--lh) w-20" /></TableCell>
-        <TableCell className="text-right">
+        <TableCell className="type-number-base"><Skeleton className="ms-auto h-(--lh) w-20" /></TableCell>
+        <TableCell className="text-end">
           {/* A Badge's optical box with nothing in it */}
           <Skeleton as="span" className="optical optical-xs optical-pill type-label w-20 align-middle" />
         </TableCell>
@@ -235,17 +235,17 @@ import { Badge } from "@/components/ui/badge";
   <TableHeader>
     <TableRow>
       <TableHead>Type</TableHead>
-      <TableHead className="text-right">Amount</TableHead>
-      <TableHead className="text-right">Status</TableHead>
+      <TableHead className="text-end">Amount</TableHead>
+      <TableHead className="text-end">Status</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
     <TableRow>
       <TableCell>Deposit</TableCell>
-      <TableCell className="type-number-base text-right text-foreground">
+      <TableCell className="type-number-base text-end text-foreground">
         +$250.00
       </TableCell>
-      <TableCell className="text-right">
+      <TableCell className="text-end">
         <Badge variant="success">Completed</Badge>
       </TableCell>
     </TableRow>
@@ -274,9 +274,9 @@ import { Badge } from "@/components/ui/badge";
     {
       kind: "disclosure",
       id: "data-table",
-      title: "Data Table",
+      title: "Data table",
       description:
-        "Sorting, filtering, selection and pagination composed over Table. shadcn ships this as a recipe rather than a file, because the interesting part is always the column definitions — and those belong to whatever is being listed. The full pattern lives at components/ds/data-table-demo.tsx and is reproduced here rather than mounted live: it carries its own React state (sorting, filters, row selection), and a documentation spec is plain data rendered by a server component, so this page shows its source and its API instead of a second, stateful copy.",
+        "Sorting, filtering, selection and pagination composed over Table. shadcn ships this as a recipe rather than a file, because the interesting part is always the column definitions: and those belong to whatever is being listed. The full pattern lives at components/ds/data-table-demo.tsx and is reproduced here rather than mounted live: it carries its own React state (sorting, filters, row selection), and a documentation spec is plain data rendered by a server component, so this page shows its source and its API instead of a second, stateful copy.",
       blocks: [
         {
           label: "The pattern",
@@ -290,7 +290,7 @@ import { Badge } from "@/components/ui/badge";
         {
           body: (
             <Note title="TanStack Table is pinned to v8, on purpose">
-              Data Table is the one shadcn entry that is not a file you own —
+              Data Table is the one shadcn entry that is not a file you own:
               it is a recipe driving <Code>@tanstack/react-table</Code>, a
               separate library on its own release schedule. That library has a
               v9 which is a full API rewrite, and under it not one line of
@@ -321,7 +321,7 @@ import { Badge } from "@/components/ui/badge";
               items={[
                 {
                   k: "useReactTable",
-                  v: "The hook. Feed it data, columns and one get*RowModel per feature you want — core, sorted, filtered, paginated.",
+                  v: "The hook. Feed it data, columns and one get*RowModel per feature you want: core, sorted, filtered, paginated.",
                 },
                 {
                   k: "flexRender",
@@ -333,7 +333,7 @@ import { Badge } from "@/components/ui/badge";
                 },
                 {
                   k: "state + on…Change",
-                  v: "Always a pair. A controlled slice handed in without its writer is read once and then ignored — the filter box types fine and never filters.",
+                  v: "Always a pair. A controlled slice handed in without its writer is read once and then ignored: the filter box types fine and never filters.",
                 },
                 {
                   k: "aria-sort",
@@ -341,7 +341,7 @@ import { Badge } from "@/components/ui/badge";
                 },
                 {
                   k: '"use no memo"',
-                  v: "TanStack's own opt-out from the React Compiler — useReactTable() returns methods that read mutable state on the table instance rather than derive from props, which the compiler cannot see and would otherwise memoise into staleness.",
+                  v: "TanStack's own opt-out from the React Compiler: useReactTable() returns methods that read mutable state on the table instance rather than derive from props, which the compiler cannot see and would otherwise memoise into staleness.",
                 },
               ]}
             />
@@ -352,9 +352,9 @@ import { Badge } from "@/components/ui/badge";
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
-        "Every piece forwards its remaining props to the native element it renders. None carry a variant or size axis — Table is plain semantic HTML with fixed styling, and any visual differentiation (right-aligned numeric columns, row selection) is expressed through className or data-state on the call site.",
+        "Every piece forwards its remaining props to the native element it renders. None carry a variant or size axis: Table is plain semantic HTML with fixed styling, and any visual differentiation (right-aligned numeric columns, row selection) is expressed through className or data-state on the call site.",
       blocks: [
         {
           label: "Table",
@@ -375,7 +375,7 @@ import { Badge } from "@/components/ui/badge";
             <Meta
               items={[
                 { k: "TableHeader", v: "<thead>, with no rule under it. The header is set apart by type-label in the muted grey." },
-                { k: "TableBody", v: "<tbody>. No row rules: a hovered, selected or expanded (a cell holding [aria-expanded=true]) row fills its cells bg-muted, rounded-s-lg on the first cell and rounded-e-lg on the last — logical, so RTL rounds the other ends, and the container's own radius since the fill reaches its edge. A selected row also turns its cells' transparent hairlines action-ink, a ring around the whole row that costs no layout." },
+                { k: "TableBody", v: "<tbody>. No row rules: a hovered, selected or expanded (a cell holding [aria-expanded=true]) row fills its cells bg-muted, rounded-s-lg on the first cell and rounded-e-lg on the last, logical, so RTL rounds the other ends, and the container's own radius since the fill reaches its edge. A selected row also turns its cells' transparent hairlines action-ink, a ring around the whole row that costs no layout." },
                 {
                   k: "TableFooter",
                   v: "<tfoot>, exported but not used by the Preview or Data Table specimens above. Its cells fill bg-muted in type-nav, rounded at the row ends, for a totals row.",
@@ -404,11 +404,11 @@ import { Badge } from "@/components/ui/badge";
               items={[
                 {
                   k: "TableHead",
-                  v: "<th>, the same optical box as a cell (14/20, so a heading and its column's values start on one edge), text-start and vertically centred, with the label itself in type-label (12px, uppercase) and the muted grey. Pass className=\"text-right\" on numeric columns, paired with type-number-base on the cell.",
+                  v: "<th>, the same optical box as a cell (14/20, so a heading and its column's values start on one edge), text-start and vertically centred, with the label itself in type-label (12px, uppercase) and the muted grey. Pass className=\"text-end\" on numeric columns, paired with type-number-base on the cell.",
                 },
                 {
                   k: "TableCell",
-                  v: "<td>, top-aligned with whitespace-nowrap: an optical-lg box (40px on one line, the text clearing the side by what it clears the top) with a transparent 1px hairline taken out of its padding by optical-bordered, which is what the selected ring colours. Both TableHead and TableCell drop their end padding when they contain a checkbox ([&:has([role=checkbox])]:pe-0) — pass no padding classes yourself.",
+                  v: "<td>, top-aligned with whitespace-nowrap: an optical-lg box (40px on one line, the text clearing the side by what it clears the top) with a transparent 1px hairline taken out of its padding by optical-bordered, which is what the selected ring colours. Both TableHead and TableCell drop their end padding when they contain a checkbox ([&:has([role=checkbox])]:pe-0), pass no padding classes yourself.",
                 },
               ]}
             />
@@ -419,7 +419,7 @@ import { Badge } from "@/components/ui/badge";
           body: (
             <p className="type-small text-muted-foreground">
               <Code>{"<caption>"}</Code>, muted and set below the table. Say
-              what the table is showing and out of how many — the Preview
+              what the table is showing and out of how many: the Preview
               specimen&rsquo;s &ldquo;Showing the 5 most recent transactions
               of 248&rdquo; is the pattern.
             </p>
@@ -444,7 +444,7 @@ import { Badge } from "@/components/ui/badge";
                 },
                 {
                   k: "Caption",
-                  v: "TableCaption renders a real <caption>, announced as the table's accessible description — say what it shows and out of how many, as text, not only visually.",
+                  v: "TableCaption renders a real <caption>, announced as the table's accessible description: say what it shows and out of how many, as text, not only visually.",
                 },
                 {
                   k: "aria-sort",
@@ -452,7 +452,7 @@ import { Badge } from "@/components/ui/badge";
                 },
                 {
                   k: "data-state=\"selected\"",
-                  v: "Visual only. It gives the row the fill, the nav weight and the action-ink ring but sets no aria-selected — a caller that needs the selection announced must add aria-selected itself (which draws the same look) (the Data Table pattern's checkbox column is what actually carries the selection state to assistive tech).",
+                  v: "Visual only. It gives the row the fill, the nav weight and the action-ink ring but sets no aria-selected: a caller that needs the selection announced must add aria-selected itself (which draws the same look) (the Data Table pattern's checkbox column is what actually carries the selection state to assistive tech).",
                 },
               ]}
             />
@@ -490,8 +490,8 @@ import { Badge } from "@/components/ui/badge";
         {
           body: (
             <p className="type-small text-muted-foreground">
-              Table wraps itself in <Code>{"<div data-slot=\"table-container\" className=\"relative w-full overflow-x-auto rounded-lg\">"}</Code>{" "}
-              — every table scrolls horizontally on its own rather than
+              Table wraps itself in <Code>{"<div data-slot=\"table-container\" className=\"relative w-full overflow-x-auto rounded-lg\">"}</Code>:
+              every table scrolls horizontally on its own rather than
               overflowing the page, with no extra wrapper required at the call
               site.
             </p>

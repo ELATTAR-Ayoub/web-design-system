@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { ChainOfThoughtExamples, ChainOfThoughtPreview, ChainOfThoughtStateGrid } from "./chain-of-thought-specimen";
 import { meta } from "./meta";
@@ -41,7 +41,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It is built on the system Collapsible, Badge and Icon.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It is built on the system Collapsible, Badge and Icon.
         </p>
       ),
     },
@@ -81,11 +81,11 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: closed by default (<code className="type-code">defaultOpen</code> is false). Only the header shows.{" "}
+                <strong>rest</strong>: closed by default (<Code>defaultOpen</Code> is false). Only the header shows.{" "}
                 <strong>open</strong>: the steps unfold with anim-expand and the chevron turns 180 degrees. <strong>loading</strong>: a step with
-                status <code className="type-code">&quot;active&quot;</code> is in full foreground and the others are muted; to show work in
+                status <Code>&quot;active&quot;</Code> is in full foreground and the others are muted; to show work in
                 flight put a Shimmer in the header, as the workspace does. Its glyph pulses (anim-pulse). A pending step is in the subtle ink.{" "}
-                <strong>success</strong>: status <code className="type-code">&quot;complete&quot;</code>, the default, is muted. Nothing here
+                <strong>success</strong>: status <Code>&quot;complete&quot;</Code>, the default, is muted. Nothing here
                 shows a tick; the status only changes the text colour. <strong>hover</strong>: the header&apos;s text goes from muted to full
                 foreground. <strong>focus-visible</strong>: the system-wide 2px ring on the header button; the row takes the disclosure-row hover fill. <strong>pressed</strong>: no separate
                 treatment. <strong>empty</strong>: ChainOfThoughtContent with no children opens to nothing; the workspace never mounts the chain
@@ -120,7 +120,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/chain-of-thought.tsx.",
       blocks: [
         {
@@ -225,13 +225,13 @@ export const spec: ComponentDocSpec = {
               <p>
                 When an agent does several things before it answers, the reader wants the answer first and the working one click away. Chain of
                 Thought is that fold: a header, and steps with a status. In the AgentWorkspace it is how tool steps are shown in{" "}
-                <code className="type-code">components/agent/workspace/workspace-reply.tsx</code>: the header reads &quot;Working…&quot; in a
+                <Code>components/agent/workspace/workspace-reply.tsx</Code>: the header reads &quot;Working…&quot; in a
                 Shimmer while a step is running and &quot;Worked through N steps&quot; afterwards, each reasoning line is a complete step, a search
                 step shows its results as linked badges, and any other tool is a ToolStepCard inside a step&apos;s label. It is controlled there,
                 so it can open itself when a step needs the reader.
               </p>
               <p className="mt-3">
-                The vendored changes: the header gets a 44px hit area through an <code className="type-code">after:</code> pseudo-element; the
+                The vendored changes: the header gets a 44px hit area through an <Code>after:</Code> pseudo-element; the
                 hand-rolled enter and exit classes on the content and the step&apos;s fade and slide are replaced by the system&apos;s own
                 animation (the Collapsible&apos;s, and anim-enter); the search result Badge drops its duplicated padding and the font-normal and
                 text-xs that fought type-label; and the image cap becomes the spacing-scale max-h-88 instead of an arbitrary 22rem.

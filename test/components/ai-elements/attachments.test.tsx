@@ -73,9 +73,9 @@ describe("Attachments", () => {
         expect(remove).toHaveClass("optical", "rounded-md");
       }
       if (variant === "inline") {
-        // a glyph box placed by the chip's optical rule, hit area stretched by ::after
+        // a glyph box placed by the chip's optical rule, hit area stretched by `hit-area`
         expect(remove).toHaveAttribute("data-optical-icon");
-        expect(remove).toHaveClass("after:-inset-2.5");
+        expect(remove).toHaveClass("hit-area");
       }
       unmount();
     }

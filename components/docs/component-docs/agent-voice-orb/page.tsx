@@ -1,7 +1,7 @@
 import { VoiceOrb } from "@/components/agent/parts/voice-orb";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { VoiceOrbSpecimen } from "./voice-orb-specimen";
@@ -33,7 +33,7 @@ const [state, setState] = React.useState<VoiceOrbState>("listening");
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Ships with the agent family; there is no voice-orb-only install. It is used by the AgentWorkspace header. It is plain DOM styled by the <code className="type-code">voice-orb</code> utility in <code className="type-code">styles/utilities.css</code>, which ships with the stylesheet.
+          Ships with the agent family; there is no voice-orb-only install. It is used by the AgentWorkspace header. It is plain DOM styled by the <Code>voice-orb</Code> utility in <Code>styles/utilities.css</Code>, which ships with the stylesheet.
         </p>
       ),
     },
@@ -95,7 +95,7 @@ if (voiceState !== "idle" && shown !== voiceState) setShown(voiceState);
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/agent/parts/voice-orb.tsx.",
       blocks: [
         {
@@ -104,9 +104,9 @@ if (voiceState !== "idle" && shown !== voiceState) setShown(voiceState);
           body: (
             <Meta
               items={[
-                { k: "state?", v: "VoiceOrbState — \"idle\" (default), \"listening\", \"thinking\", \"speaking\" or \"asleep\"." },
-                { k: "className?", v: "string — on the root. Size it here (size-8 by default); the layers fill it." },
-                { k: "...props", v: "React.ComponentProps<\"div\"> — the rest goes to the root element." },
+                { k: "state?", v: "VoiceOrbState: \"idle\" (default), \"listening\", \"thinking\", \"speaking\" or \"asleep\"." },
+                { k: "className?", v: "string: on the root. Size it here (size-8 by default); the layers fill it." },
+                { k: "...props", v: "React.ComponentProps<\"div\">: the rest goes to the root element." },
                 { k: "Elements", v: "The root (data-slot=\"voice-orb\", data-state, role=\"img\", aria-label=\"Voice: <state>\") holds an aria-hidden halo ring and the clipped body; the body holds two reflection layers (flow, flow-alt) and the shine (the highlight). The voice-orb utility sets each state's pace and motion." },
               ]}
             />
@@ -141,7 +141,7 @@ if (voiceState !== "idle" && shown !== voiceState) setShown(voiceState);
         {
           body: (
             <p className="type-small text-muted-foreground">
-              Voice needs a face that shows whether the agent is listening, thinking or talking. The AgentWorkspace header (<code>components/agent/workspace/workspace-header.tsx</code>) mounts it only while voice is active and keeps the last state on screen while it leaves. It is original to this system, built from the system&rsquo;s tokens and motion, and it makes no network request.
+              Voice needs a face that shows whether the agent is listening, thinking or talking. The AgentWorkspace header (<Code>components/agent/workspace/workspace-header.tsx</Code>) mounts it only while voice is active and keeps the last state on screen while it leaves. It is original to this system, built from the system&rsquo;s tokens and motion, and it makes no network request.
             </p>
           ),
         },

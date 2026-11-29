@@ -7,7 +7,9 @@ import { Icon } from "@/components/ui/icon"
 import { Spinner } from "@/components/ui/spinner"
 
 // Pills, no border, no shadow. The primary pill rises 1px and dims slightly on
-// hover; nothing shrinks on press. Focus is a ring offset from the pill.
+// hover and settles back on press; nothing shrinks. A toggle button
+// (`aria-pressed`) holds the hover fill while on. Focus is the ring offset from the pill
+// (`focus-ring`), invalid the destructive ring (`invalid-ring`).
 //
 // Spacing is optical (styles/utilities.css): each size sets one `--py` and the
 // side padding, gap, icon inset and pill radius are derived from it, so a
@@ -16,10 +18,11 @@ import { Spinner } from "@/components/ui/spinner"
 // text size: with nothing but a glyph inside, the box comes out square.
 // The filled primary pill: `default` and its retired alias `premium`.
 const primaryPill =
-  "optical optical-pill bg-action text-action-foreground hover:-translate-y-px hover:brightness-[.92] aria-expanded:brightness-[.92]"
+  "optical optical-pill bg-action text-action-foreground hover:-translate-y-px hover:brightness-[.92] active:translate-y-0 aria-expanded:brightness-[.92]"
 
 const buttonStyles = cva(
-  "group/button relative isolate inline-flex min-w-0 max-w-full shrink-0 items-center justify-center overflow-hidden border-0 whitespace-nowrap outline-none select-none press focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive [&_svg]:pointer-events-none",
+  // A caller's `hit-area` reaches past the box, so it must not be clipped.
+  "group/button relative isolate inline-flex min-w-0 max-w-full shrink-0 items-center justify-center overflow-hidden [&.hit-area]:overflow-visible border-0 whitespace-nowrap outline-none select-none press focus-ring invalid-ring disabled-dim [&_svg]:pointer-events-none",
   {
     variants: {
       variant: {
@@ -27,15 +30,15 @@ const buttonStyles = cva(
         // No look of its own any more: `premium` is the primary pill.
         premium: primaryPill,
         secondary:
-          "optical optical-pill bg-muted text-foreground hover:bg-accent aria-expanded:bg-accent",
+          "optical optical-pill bg-muted text-foreground hover:bg-accent aria-expanded:bg-accent aria-pressed:bg-accent",
         // The quiet `.btn`: 8px corners and the one hairline a control may own.
         outline:
-          "optical optical-bordered rounded-md border border-border bg-transparent text-foreground hover:bg-accent aria-expanded:bg-accent",
+          "optical optical-bordered rounded-md border border-border bg-transparent text-foreground hover:bg-accent aria-expanded:bg-accent aria-pressed:bg-accent",
         // `.icon-btn` and its text sibling: 8px corners, no fill at rest.
         ghost:
-          "optical rounded-md bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground",
+          "optical rounded-md bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground aria-pressed:bg-accent aria-pressed:text-foreground",
         destructive:
-          "optical optical-pill bg-destructive text-destructive-foreground hover:-translate-y-px hover:brightness-[.92]",
+          "optical optical-pill bg-destructive text-destructive-foreground hover:-translate-y-px hover:brightness-[.92] active:translate-y-0",
         link: "bg-transparent text-action-ink underline underline-offset-[0.2em] hover:text-foreground",
       },
       // One `--py` per size. Heights at 14/20 text: xs 28 · sm 32 · default

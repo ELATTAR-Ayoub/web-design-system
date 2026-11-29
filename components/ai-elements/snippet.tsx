@@ -1,7 +1,6 @@
 "use client";
 
-import { Icon } from "@/components/ui/icon";
-import { IconSwap } from "@/components/ui/icon-swap";
+import { CopyStatusIcon } from "@/components/ui/icon-swap";
 import {
   InputGroup,
   InputGroupAddon,
@@ -11,7 +10,6 @@ import {
 } from "@/components/ui/input-group";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
-import { CheckIcon, CopyIcon, XIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import {
   createContext,
@@ -116,15 +114,7 @@ export const SnippetCopyButton = ({
     >
       {children ?? (
         // The swap is itself the button's optical icon, so the button stays square.
-        <IconSwap
-          active={status}
-          className="glyph-sm"
-          icons={{
-            idle: <Icon icon={CopyIcon} size="sm" />,
-            copied: <Icon icon={CheckIcon} size="sm" tone="success" />,
-            failed: <Icon icon={XIcon} size="sm" tone="error" />,
-          }}
-        />
+        <CopyStatusIcon status={status} />
       )}
     </InputGroupButton>
   );

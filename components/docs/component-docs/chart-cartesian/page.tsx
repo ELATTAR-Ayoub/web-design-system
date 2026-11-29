@@ -53,7 +53,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A range switch that changes the data, and the real Recharts tooltip on hover. Press the picker to redraw the plot at 7, 30 or 90 days — the same Select strip every one of this family's Interactive variants below is built on.",
+        "A range switch that changes the data, and the real Recharts tooltip on hover. The picker redraws the plot at 7, 30 or 90 days, through the same Select strip every one of this family's Interactive variants below is built on.",
       render: (
         <ChartStates
           title="Interactive area"
@@ -159,7 +159,7 @@ const config = {
       id: "area",
       title: "Area",
       description:
-        "A line with the region under it filled. Reach for it when the magnitude beneath the curve is part of the story — volume, holdings, cumulative spend — and for a plain trend reach for Line instead.",
+        "A line with the region under it filled. Reach for it when the magnitude beneath the curve is part of the story (volume, holdings, cumulative spend) and for a plain trend reach for Line instead.",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
           <ChartStates title="Default" note="one series, natural curve" skeleton="area">
@@ -174,7 +174,7 @@ const config = {
           <ChartStates title="Stacked" note="shared stackId" skeleton="area">
             <AreaStacked />
           </ChartStates>
-          <ChartStates title="Stacked, expanded" note="stackOffset=expand — shares, not totals" skeleton="area">
+          <ChartStates title="Stacked, expanded" note="stackOffset=expand: shares, not totals" skeleton="area">
             <AreaStackedExpand />
           </ChartStates>
           <ChartStates title="Legend" note="ChartLegendContent" skeleton="area">
@@ -247,7 +247,7 @@ function AreaDefault() {
       id: "bar",
       title: "Bar",
       description:
-        "Comparison across a small number of named things. Four arrangements, one of which is the same chart rotated — a horizontal bar chart is a BarChart with layout=vertical, which reads backwards until you have hit it once.",
+        "Comparison across a small number of named things. Four arrangements, one of which is the same chart rotated: a horizontal bar chart is a BarChart with layout=vertical, which reads backwards until you have hit it once.",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
           <ChartStates title="Default" note="one series" skeleton="bar">
@@ -274,7 +274,7 @@ function AreaDefault() {
           <ChartStates title="Active" note="activeIndex highlights one" skeleton="bar">
             <BarActive />
           </ChartStates>
-          <ChartStates title="Negative" note="values below zero — direction by position, not by red" skeleton="bar">
+          <ChartStates title="Negative" note="values below zero: direction by position, not by red" skeleton="bar">
             <BarNegative />
           </ChartStates>
           <ChartStates title="Interactive" note="series picker, travelling pill" skeleton="bar" controls={BarInteractiveControls}>
@@ -336,7 +336,7 @@ function BarDefault() {
       id: "line",
       title: "Line",
       description:
-        "Trend over an ordered axis, and the default choice for more than two series — three stacked areas fight each other for the same pixels, three lines do not.",
+        "Trend over an ordered axis, and the default choice for more than two series: three stacked areas fight each other for the same pixels, three lines do not.",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
           <ChartStates title="Default" note="dot={false}" skeleton="line">
@@ -421,7 +421,7 @@ function LineDefault() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
         "Props specific to the three cartesian families. ChartContainer, ChartTooltipContent and ChartLegendContent are documented once, on the chart item page.",
       blocks: [
@@ -462,7 +462,7 @@ function LineDefault() {
                   },
                   {
                     k: "XAxis / YAxis type",
-                    v: "number or category. Swapping the layout means swapping these too — the horizontal specimen sets XAxis type=number and YAxis type=category.",
+                    v: "number or category. Swapping the layout means swapping these too: the horizontal specimen sets XAxis type=number and YAxis type=category.",
                   },
                   {
                     k: "stackId",
@@ -470,7 +470,7 @@ function LineDefault() {
                   },
                   {
                     k: "CartesianGrid",
-                    v: "vertical={false} for a vertical bar chart, horizontal={false} for a rotated one — the gridlines you want are the ones crossing the bars, not running along them.",
+                    v: "vertical={false} for a vertical bar chart, horizontal={false} for a rotated one: the gridlines you want are the ones crossing the bars, not running along them.",
                   },
                   {
                     k: "hide",
@@ -480,11 +480,11 @@ function LineDefault() {
               />
               <Note tone="action" title="Why these bars have square corners" className="mt-4">
                 Recharts takes a bar&rsquo;s corner radius as a number of
-                pixels — <Code>radius</Code> is typed <Code>RectRadius</Code>,
+                pixels: <Code>radius</Code> is typed <Code>RectRadius</Code>,
                 a number or four of them, with no string form. Writing{" "}
                 <Code>radius=&#123;6&#125;</Code> restates{" "}
                 <Code>--radius-sm</Code> as a literal, in a prop no guard
-                reads — the same failure the Animation section on the{" "}
+                reads: the same failure the Animation section on the{" "}
                 <Code>chart</Code> page is about. It could be read off the
                 stylesheet exactly as the duration is; that is simply a hook
                 this system does not have yet. Until it exists the bars are
@@ -504,11 +504,11 @@ function LineDefault() {
                 },
                 {
                   k: "activeDot",
-                  v: "The dot the tooltip highlights. Left at Recharts' default here — overriding it means typing a radius in pixels.",
+                  v: "The dot the tooltip highlights. Left at Recharts' default here: overriding it means typing a radius in pixels.",
                 },
                 {
                   k: "stroke",
-                  v: "The series colour. Lines have no fill, so this is the only place the token appears — and it is what the legend swatch and the tooltip indicator both read back.",
+                  v: "The series colour. Lines have no fill, so this is the only place the token appears, and it is what the legend swatch and the tooltip indicator both read back.",
                 },
                 {
                   k: "connectNulls",
@@ -525,7 +525,7 @@ function LineDefault() {
       id: "states",
       title: "States",
       description:
-        "Every specimen above carries its own Empty · Loading · Error · Ready switch through ChartStates — the shared architecture is documented on the chart item page.",
+        "Every specimen above carries its own Empty · Loading · Error · Ready switch through ChartStates: the shared architecture is documented on the chart item page.",
       blocks: [
         {
           body: (
@@ -533,11 +533,11 @@ function LineDefault() {
               items={[
                 {
                   k: "Coverage",
-                  v: "30 variants: Area 10 · Bar 10 · Line 10 — every cartesian chart in shadcn's registry, probed rather than remembered.",
+                  v: "30 variants: Area 10 · Bar 10 · Line 10, every cartesian chart in shadcn's registry, probed rather than remembered.",
                 },
                 {
                   k: "Skeleton shapes",
-                  v: "A sloped band for Area, bar rectangles for Bar, a polyline for Line — each drawn at the plot's real footprint (256px), so choosing a state never moves the panel.",
+                  v: "A sloped band for Area, bar rectangles for Bar, a polyline for Line: each drawn at the plot's real footprint (256px), so choosing a state never moves the panel.",
                 },
               ]}
             />
@@ -552,7 +552,7 @@ function LineDefault() {
       description:
         "N/A as a separate section here. The accessible name and role, the axis-tick contrast findings and the pie-label finding all belong to the shared ChartContainer and are measured and reported once, on the chart item page, so the same figures are never restated three times.",
       blocks: [
-        { body: <p className="type-small text-muted-foreground">N/A — see description above.</p> },
+        { body: <p className="type-small text-muted-foreground">N/A: see description above.</p> },
       ],
     },
     {
@@ -572,11 +572,11 @@ function LineDefault() {
                 },
                 {
                   k: "Interactive range picker",
-                  v: "Area and Line's interactive variants use a native Select — Enter or Space opens it, Arrow keys move the highlighted option, Enter commits, Escape closes without changing the range.",
+                  v: "Area and Line's interactive variants use a native Select: Enter or Space opens it, Arrow keys move the highlighted option, Enter commits, Escape closes without changing the range.",
                 },
                 {
                   k: "Interactive series picker",
-                  v: "Bar's interactive variant uses clickable totals acting as a single-select ToggleGroup — same Arrow-key travel as the state switch.",
+                  v: "Bar's interactive variant uses clickable totals acting as a single-select ToggleGroup: same Arrow-key travel as the state switch.",
                 },
                 {
                   k: "Error state retry",
@@ -595,7 +595,7 @@ function LineDefault() {
       description:
         "N/A as a separate section here. Sizing is governed by the shared ResponsiveContainer and the PLOT footprint constant, both documented once on the chart item page; the cartesian families introduce no responsive behaviour of their own.",
       blocks: [
-        { body: <p className="type-small text-muted-foreground">N/A — see description above.</p> },
+        { body: <p className="type-small text-muted-foreground">N/A: see description above.</p> },
       ],
     },
     {

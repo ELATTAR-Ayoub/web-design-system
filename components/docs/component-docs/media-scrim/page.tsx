@@ -10,7 +10,7 @@ export const spec: ComponentDocSpec = {
   omitted: {
     api: "There is no API: this is one utility class on the element that covers the media, and the ramp's stops are fixed in the utility rather than parameters.",
     states:
-      "A gradient has no interaction or async state of its own — rest is the only state, and hover, focus, loading and disabled all belong to whatever control is composed on top of it.",
+      "A gradient has no interaction or async state of its own: rest is the only state, and hover, focus, loading and disabled all belong to whatever control is composed on top of it.",
     keyboard:
       "The scrim is paint, never a focusable element; keyboard behaviour belongs to the title link or action button placed inside it.",
   },
@@ -20,7 +20,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Effect",
       description:
-        "The same photograph and the same white title. Flip the switch to remove the scrim and watch the caption lose its readable edge — transparent through the upper half, rising to a readable edge only while the class is applied.",
+        "The same photograph and the same white title. Flip the switch to remove the scrim and watch the caption lose its readable edge: transparent through the upper half, rising to a readable edge only while the class is applied.",
       label: "Toggle the scrim",
       appliedAs: "media-scrim",
       render: <ScrimToggleSpecimen />,
@@ -78,11 +78,11 @@ function ScrimToggleSpecimen() {
                 { k: "0%", v: "Transparent. The upper half of the media is untouched." },
                 {
                   k: "58%",
-                  v: "--ink-bg mixed at 20% — a restrained bridge between the transparent field and the readable edge.",
+                  v: "--ink-bg mixed at 20%: a restrained bridge between the transparent field and the readable edge.",
                 },
                 {
                   k: "100%",
-                  v: "--ink-bg mixed at 82% — enough for --ink-fg title copy without becoming an opaque slab.",
+                  v: "--ink-bg mixed at 82%: enough for --ink-fg title copy without becoming an opaque slab.",
                 },
                 {
                   k: "--ink-bg / --ink-fg",
@@ -106,7 +106,7 @@ function ScrimToggleSpecimen() {
                 Ink-foreground copy at the bottom edge sits on the ink at 82%, so its contrast
                 against the darkest part of the ramp is the same on every image. Copy
                 placed in the transparent upper half has whatever contrast the
-                photograph happens to give it — which is why every example on this page
+                photograph happens to give it, which is why every example on this page
                 sets <Code>justify-end</Code> on the covering element and why a title
                 belongs at the bottom.
               </Note>
@@ -137,7 +137,7 @@ function ScrimToggleSpecimen() {
             <p className="type-small text-muted-foreground">
               The ramp is expressed in percentages of the covered element, so it
               scales with the media at every width and every zoom level and needs no
-              breakpoint. Under RTL nothing mirrors — the ramp runs top to bottom,
+              breakpoint. Under RTL nothing mirrors: the ramp runs top to bottom,
               and the composed copy follows the page&rsquo;s own direction. Measured
               on this page at 375, 768, 1440 and 1920 with no overflow, and at 200%
               text zoom with the caption still inside the figure.

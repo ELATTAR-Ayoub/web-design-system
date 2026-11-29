@@ -106,7 +106,7 @@ export function TransactionTableShowcase() {
             <TableHead>Type</TableHead>
             <TableHead>Detail</TableHead>
             <TableHead
-              className="text-right"
+              className="text-end"
               aria-sort={sortDir === "asc" ? "ascending" : sortDir === "desc" ? "descending" : "none"}
             >
               <Button
@@ -124,7 +124,7 @@ export function TransactionTableShowcase() {
                 />
               </Button>
             </TableHead>
-            <TableHead className="text-right">Status</TableHead>
+            <TableHead className="text-end">Status</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -152,11 +152,11 @@ export function TransactionTableShowcase() {
               </TableCell>
               <TableCell className="text-muted-foreground">{r.detail}</TableCell>
               <TableCell
-                className="type-number-base text-right text-foreground"
+                className="type-number-base text-end text-foreground"
               >
                 {money.format(r.amount)}
               </TableCell>
-              <TableCell className="text-right">
+              <TableCell className="text-end">
                 <Badge variant={r.status === "Pending" ? "warning" : "success"}>
                   {r.status}
                 </Badge>

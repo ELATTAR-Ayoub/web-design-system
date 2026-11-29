@@ -6,7 +6,13 @@ import { PencilIcon } from "lucide-react";
 
 import { remVarToPx, useContainerInlineSize } from "@/components/agent/core/use-container-width";
 import type { PlanStep, Run } from "@/components/agent/core/run";
-import { formatDuration, STEP_STATUS_LABEL, StepStatusMark } from "@/components/agent/workspace/step-status";
+import {
+  formatDuration,
+  STEP_STATUS_LABEL,
+  StepStatusMark,
+  WORKFLOW_CANVAS,
+  WORKFLOW_PANEL,
+} from "@/components/agent/workspace/step-status";
 import { Canvas } from "@/components/ai-elements/canvas";
 import { Connection } from "@/components/ai-elements/connection";
 import { Controls } from "@/components/ai-elements/controls";
@@ -177,14 +183,14 @@ function WorkflowGraph({ run, onEditStep }: Pick<WorkflowDialogProps, "run" | "o
 export function WorkflowDialog({ run, open, onOpenChange, onEditStep }: WorkflowDialogProps) {
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
-      <DialogContent className="flex h-3/4 flex-col sm:max-w-5xl">
+      <DialogContent className={WORKFLOW_PANEL}>
         <DialogHeader>
           <DialogTitle>Workflow</DialogTitle>
           <DialogDescription>
             {`${run.plan.length} ${run.plan.length === 1 ? "step" : "steps"}, in the order they run.`}
           </DialogDescription>
         </DialogHeader>
-        <div className="min-h-0 flex-1 overflow-hidden rounded-xl bg-muted">
+        <div className={WORKFLOW_CANVAS}>
           <WorkflowGraph onEditStep={onEditStep} run={run} />
         </div>
       </DialogContent>

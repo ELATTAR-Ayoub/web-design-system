@@ -10,6 +10,7 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "separator",
   omitted: {
+    states: "An empty 8px block is never hovered, focused, pressed or disabled, and it waits on nothing: it has no state to show.",
     responsive: "An empty 8px block has no responsive behaviour of its own: it inherits whatever the layout around it does, and there is nothing about it that reflows, zooms or mirrors differently.",
   },
   sections: [
@@ -18,7 +19,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Space, not a hairline. The reading system draws no rules — groups are made with space — so Separator renders an empty, transparent block: 8px tall across the row (horizontal), or 8px wide and stretched to the row's height (vertical). It does its job both ways it is used: stacking rows apart, and holding inline figures apart.",
+        "Space, not a hairline. The reading system draws no rules (groups are made with space) so Separator renders an empty, transparent block: 8px tall across the row (horizontal), or 8px wide and stretched to the row's height (vertical). It does its job both ways it is used: stacking rows apart, and holding inline figures apart.",
       render: (
         <div className="max-w-md">
           <p className="type-small text-muted-foreground">Available balance</p>
@@ -68,7 +69,7 @@ export function BalanceSplit() {
       id: "examples",
       title: "Examples",
       description:
-        "Every separator in the Preview above is decorative — the layout around it already says where one thing ends. This one is semantic: the two groups would otherwise read as one list to a screen reader, so it opts out of role=\"none\" with decorative={false} — the space is the same, but the boundary is now announced. See Accessibility for when to choose which.",
+        "Every separator in the Preview above is decorative: the layout around it already says where one thing ends. This one is semantic: the two groups would otherwise read as one list to a screen reader, so it opts out of role=\"none\" with decorative={false}, the space is the same, but the boundary is now announced. See Accessibility for when to choose which.",
       label: "Semantic boundary",
       render: (
         <Panel>
@@ -90,14 +91,14 @@ export function BalanceSplit() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "Separator",
           body: (
             <Meta
               items={[
-                { k: "orientation", v: '"horizontal" | "vertical". Default: "horizontal". Horizontal is h-2 w-full; vertical is w-2 self-stretch. Both bg-transparent — no line is drawn in either.' },
+                { k: "orientation", v: '"horizontal" | "vertical". Default: "horizontal". Horizontal is h-2 w-full; vertical is w-2 self-stretch. Both bg-transparent: no line is drawn in either.' },
                 { k: "decorative", v: "boolean. Default: true. true renders role=\"none\" plus aria-hidden and announces nothing; false switches it to role=\"separator\" with aria-orientation. See Accessibility." },
                 { k: "...props", v: "Every other Radix Separator.Root prop, forwarded directly." },
               ]}
@@ -111,7 +112,7 @@ export function BalanceSplit() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "The interesting section for a component that is otherwise empty space — whether it exists in the accessibility tree at all is a real decision, made per instance.",
+        "The interesting section for a component that is otherwise empty space: whether it exists in the accessibility tree at all is a real decision, made per instance.",
       blocks: [
         {
           body: (
@@ -119,7 +120,7 @@ export function BalanceSplit() {
               items={[
                 {
                   k: "decorative (default true)",
-                  v: 'role="none" and aria-hidden: the separator takes space and announces nothing, because the layout on either side already says where one thing ends. This is correct for most uses — every separator in the Preview above is decorative.',
+                  v: 'role="none" and aria-hidden: the separator takes space and announces nothing, because the layout on either side already says where one thing ends. This is correct for most uses: every separator in the Preview above is decorative.',
                 },
                 {
                   k: "decorative={false}",
@@ -146,7 +147,7 @@ export function BalanceSplit() {
             <p className="type-small text-muted-foreground">
               N/A. Even with <Code>decorative={"{false}"}</Code>, a{" "}
               <Code>role=&quot;separator&quot;</Code> is not part of the tab
-              sequence — it is announced when a screen reader reads past it in
+              sequence: it is announced when a screen reader reads past it in
               document order, not reached by <Kbd>Tab</Kbd>.
             </p>
           ),

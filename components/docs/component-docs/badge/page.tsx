@@ -5,6 +5,7 @@ import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
 import { Badge } from "@/components/ui/badge";
 import { Icon } from "@/components/ui/icon";
+import { Spinner } from "@/components/ui/spinner";
 import { Code, Meta, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
@@ -117,11 +118,76 @@ export function StatusChip() {
 <Badge variant="inferred">Inferred</Badge>`,
     },
     {
+      kind: "disclosure",
+      id: "states",
+      title: "States",
+      description:
+        "A badge reports; only a badge rendered as a link through asChild is operated, so hover, focus and press live there.",
+      blocks: [
+        {
+          body: (
+            <StateGrid cols={4}>
+              <StateCell label="Rest" note="grey fill, label role">
+                <Badge>Draft</Badge>
+              </StateCell>
+              <StateCell label="Hover" note="a link badge fills with the accent, text to the foreground">
+                <Badge asChild>
+                  <a href="#states">Open set</a>
+                </Badge>
+              </StateCell>
+              <StateCell label="Focus-visible" note="the system focus ring, 2px off the pill">
+                <Badge variant="outline" asChild>
+                  <a href="#states">Open set</a>
+                </Badge>
+              </StateCell>
+              <StateCell label="Selected" note="action, the one solid badge">
+                <Badge variant="action">Selected</Badge>
+              </StateCell>
+              <StateCell label="Disabled" note="aria-disabled: dimmed, no pointer">
+                <Badge asChild aria-disabled="true">
+                  <a href="#states">Open set</a>
+                </Badge>
+              </StateCell>
+              <StateCell label="Loading" note="a Spinner takes the icon slot">
+                <Badge>
+                  <Spinner />
+                  Syncing
+                </Badge>
+              </StateCell>
+              <StateCell label="Success" note="success hue with the status dot">
+                <Badge variant="success" dot>
+                  Shipped
+                </Badge>
+              </StateCell>
+              <StateCell label="Error" note="destructive hue">
+                <Badge variant="destructive" dot>
+                  Failed
+                </Badge>
+              </StateCell>
+              <StateCell label="Invalid" note="aria-invalid: the destructive ring">
+                <Badge aria-invalid="true">Missing tag</Badge>
+              </StateCell>
+            </StateGrid>
+          ),
+        },
+        {
+          body: (
+            <Meta
+              items={[
+                { k: "pressed", v: "A link badge keeps the accent fill while pressed. Any other badge is not operated." },
+                { k: "empty", v: "N/A. A badge without a label has nothing to say; leave it out." },
+              ]}
+            />
+          ),
+        },
+      ],
+    },
+    {
       kind: "showcase",
       id: "examples",
       title: "Examples",
       description:
-        "A leading or trailing icon, a status dot, the lg size, and asChild for rendering as a link — the only case where Badge's hover and press styling on an [a] child actually applies. The badge is an optical pill (optical-xs on 12/16 text, 22 tall): the icon is a plain direct child, with no data-icon marker or margin, and the box insets it as far from the round end and from the text as it sits from the top, on either side. The radius is the badge's real half-height, and the text end gets back the area the round cap takes. size=\"lg\" is the 28 chip (optical-sm on 14/20 nav text, 14px glyph) for a badge that stands beside a 28 control.",
+        "A leading or trailing icon, a status dot, the lg size, and asChild for rendering as a link: the only case where Badge's hover and press styling on an [a] child actually applies. The badge is an optical pill (optical-xs on 12/16 text, 22 tall): the icon is a plain direct child, with no data-icon marker or margin, and the box insets it as far from the round end and from the text as it sits from the top, on either side. The radius is the badge's real half-height, and the text end gets back the area the round cap takes. size=\"lg\" is the 28 chip (optical-sm on 14/20 nav text, 14px glyph) for a badge that stands beside a 28 control.",
       label: "Icons, dot, size and asChild",
       render: (
         <Row>
@@ -171,7 +237,7 @@ export function StatusChip() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "Badge",
@@ -192,7 +258,7 @@ export function StatusChip() {
                 },
                 {
                   k: "asChild",
-                  v: "boolean. Default: false. Renders the single child via Radix Slot instead of a <span> — used to make a Badge-styled element an <a> or <button>.",
+                  v: "boolean. Default: false. Renders the single child via Radix Slot instead of a <span>. Used to make a Badge-styled element an <a> or <button>.",
                 },
                 {
                   k: "...props",
@@ -230,7 +296,7 @@ export function StatusChip() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "Badge renders a <span> by default — a label with no interaction semantics of its own.",
+        "Badge renders a <span> by default: a label with no interaction semantics of its own.",
       blocks: [
         {
           body: (
@@ -242,15 +308,15 @@ export function StatusChip() {
                 },
                 {
                   k: "Accessible name",
-                  v: "Its text content, read as part of the surrounding content flow — not announced as a distinct landmark or control.",
+                  v: "Its text content, read as part of the surrounding content flow, not announced as a distinct landmark or control.",
                 },
                 {
                   k: "Colour is never the only signal",
-                  v: "success / warning / info / destructive variants carry colour and, in this system's usage (see the Table page's transaction status column), are always paired with a written word (\"Available\", \"Low supply\") rather than colour alone — Badge itself does not enforce this; it is a content requirement on every call site.",
+                  v: "success / warning / info / destructive variants carry colour and, in this system's usage (see the Table page's transaction status column), are always paired with a written word (\"Available\", \"Low supply\") rather than colour alone: Badge itself does not enforce this; it is a content requirement on every call site.",
                 },
                 {
                   k: "asChild",
-                  v: "When wrapping an <a> or <button>, the wrapped element supplies its own role, focusability and keyboard behaviour — Badge only contributes visual styling in that mode.",
+                  v: "When wrapping an <a> or <button>, the wrapped element supplies its own role, focusability and keyboard behaviour: Badge only contributes visual styling in that mode.",
                 },
                 {
                   k: "aria-invalid",
@@ -267,13 +333,13 @@ export function StatusChip() {
       id: "keyboard",
       title: "Keyboard",
       description:
-        "Badge is never independently focusable — keyboard behaviour exists only when asChild wraps a real link or button.",
+        "Badge is never independently focusable: keyboard behaviour exists only when asChild wraps a real link or button.",
       blocks: [
         {
           body: (
             <Meta
               items={[
-                { k: "Plain Badge", v: "No keyboard interaction — a <span> is never in the tab sequence." },
+                { k: "Plain Badge", v: "No keyboard interaction: a <span> is never in the tab sequence." },
                 { k: "asChild over an <a>", v: "Standard link behaviour: Tab moves focus to it, Enter activates it. See the \"View source\" specimen under Examples." },
               ]}
             />
@@ -286,7 +352,7 @@ export function StatusChip() {
       id: "responsive",
       title: "Responsive",
       description:
-        "Badge is an inline-fit chip with no breakpoint classes — its own width is always shrink-to-fit its label, and how a row of them behaves under a narrow viewport is entirely the responsibility of whatever layout the caller puts them in.",
+        "Badge is an inline-fit chip with no breakpoint classes: its own width is always shrink-to-fit its label, and how a row of them behaves under a narrow viewport is entirely the responsibility of whatever layout the caller puts them in.",
       blocks: [
         {
           body: (
@@ -294,19 +360,19 @@ export function StatusChip() {
               items={[
                 {
                   k: "Sizing",
-                  v: "An optical pill: one block padding (optical-xs, 0.25em) and everything else derived — side padding, gap, icon inset, the half-height radius and the round-end compensation — so it is 22 tall on 12/16 text (28 at size lg on 14/20) with or without an icon. inline-flex w-fit shrink-0 whitespace-nowrap: the label never wraps, and a badge sized for its text stays exactly that size from 375px to 1920px.",
+                  v: "An optical pill: one block padding (optical-xs, 0.25em) and everything else derived, side padding, gap, icon inset, the half-height radius and the round-end compensation, so it is 22 tall on 12/16 text (28 at size lg on 14/20) with or without an icon. inline-flex w-fit shrink-0 whitespace-nowrap: the label never wraps, and a badge sized for its text stays exactly that size from 375px to 1920px.",
                 },
                 {
                   k: "In a flex row",
-                  v: "Badge itself doesn't wrap or reflow — a row of badges (as in the Preview and Variants grids above) wraps or overflows only because the parent Row/grid uses flex-wrap, which is a decision made outside Badge.",
+                  v: "Badge itself doesn't wrap or reflow: a row of badges (as in the Preview and Variants grids above) wraps or overflows only because the parent Row/grid uses flex-wrap, which is a decision made outside Badge.",
                 },
                 {
                   k: "200% zoom / RTL",
-                  v: "The padding is in em and the radius in lh, so doubling the text size scales the whole pill rather than clipping it; the icon inset is applied on both inline sides, so a leading or trailing icon lands the same under RTL with no marker — measured with no overflow in either case.",
+                  v: "The padding is in em and the radius in lh, so doubling the text size scales the whole pill rather than clipping it; the icon inset is applied on both inline sides, so a leading or trailing icon lands the same under RTL with no marker: measured with no overflow in either case.",
                 },
                 {
                   k: "Measured",
-                  v: "No overflow at 375, 768, 1440 or 1920px — expected for an inline element with no fixed or viewport-keyed width.",
+                  v: "No overflow at 375, 768, 1440 or 1920px: expected for an inline element with no fixed or viewport-keyed width.",
                 },
               ]}
             />

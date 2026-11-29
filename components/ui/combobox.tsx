@@ -40,10 +40,10 @@ function ComboboxTrigger({
       data-slot="combobox-trigger"
       aria-label={ariaLabel}
       className={cn(
-        "relative",
-        className,
-        // Last so it wins: Button's overflow-hidden would clip the ::after hit area.
-        "overflow-visible after:absolute after:-inset-2.75"
+        // 22 + 2 × 11 = the 44 target. A Button render lifts its own
+        // overflow clip for `hit-area`.
+        "relative hit-area [--hit-block:--spacing(2.75)] [--hit-inline:--spacing(2.75)]",
+        className
       )}
       {...props}
     >
@@ -63,8 +63,8 @@ function ComboboxClear({
       data-slot="combobox-clear"
       aria-label={ariaLabel}
       render={<InputGroupButton variant="ghost" size="icon-xs" />}
-      // Last so it wins: Button's overflow-hidden would clip the ::after hit area.
-      className={cn("relative", className, "overflow-visible after:absolute after:-inset-2.75")}
+      // 22 + 2 × 11 = the 44 target.
+      className={cn("hit-area [--hit-block:--spacing(2.75)] [--hit-inline:--spacing(2.75)]", className)}
       {...props}
     >
       <Icon icon={XIcon} className="pointer-events-none" />
@@ -302,7 +302,7 @@ function ComboboxChip({
         <ComboboxPrimitive.ChipRemove
           data-optical-icon=""
           data-slot="combobox-chip-remove"
-          className="relative flex items-center justify-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-2 [--icon-size:--spacing(3)]"
+          className="relative flex items-center justify-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-ring hit-area [--hit-block:--spacing(4)] [--hit-inline:--spacing(2)] [--icon-size:--spacing(3)]"
         >
           <Icon icon={XIcon} size="xs" className="pointer-events-none" />
         </ComboboxPrimitive.ChipRemove>

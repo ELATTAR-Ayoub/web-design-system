@@ -123,6 +123,12 @@ const hookItems = [
     file: "hooks/use-latest.ts",
   },
   {
+    name: "use-copy-to-clipboard",
+    title: "Use Copy To Clipboard",
+    description: "Hook that copies text and reports idle, copied or failed, so every copy button shows the same three states.",
+    file: "hooks/use-copy-to-clipboard.ts",
+  },
+  {
     name: "use-reduced-motion",
     title: "Use Reduced Motion",
     description: "Hook that reads the user's prefers-reduced-motion setting reactively.",

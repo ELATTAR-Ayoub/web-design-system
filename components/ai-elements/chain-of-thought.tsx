@@ -81,9 +81,8 @@ export const ChainOfThoughtHeader = memo(
       <Collapsible onOpenChange={setIsOpen} open={isOpen}>
         <CollapsibleTrigger
           className={cn(
-            // The quiet disclosure row shared with reasoning and task;
-            // `after:` stretches the ~28px row to a 44px target.
-            "disclosure-row optical optical-sm relative rounded-lg type-small text-muted-foreground outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+            // The quiet disclosure row shared with reasoning and task.
+            "disclosure-row disclosure-row-quiet optical optical-sm rounded-lg type-small",
             className
           )}
           {...props}
@@ -192,7 +191,7 @@ export const ChainOfThoughtContent = memo(
       <Collapsible open={isOpen}>
         {/* Vendored change: dropped the hand-rolled tw-animate enter/exit classes — CollapsibleContent already plays anim-expand/anim-collapse off the measured Radix height. */}
         <CollapsibleContent
-          className={cn("mt-2 text-foreground outline-none", className)}
+          className={cn("mt-2 text-foreground", className)}
           {...props}
         >
           {children}

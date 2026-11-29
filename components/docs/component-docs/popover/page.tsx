@@ -119,7 +119,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Radix gives PopoverContent role=\"dialog\" but no Title/Description primitive of its own to name it with. This component adds PopoverTitle and PopoverDescription to fill that gap — always name a popover, either with PopoverTitle or an explicit aria-label.",
+        "Radix gives PopoverContent role=\"dialog\" but no Title/Description primitive of its own to name it with. This component adds PopoverTitle and PopoverDescription to fill that gap: always name a popover, either with PopoverTitle or an explicit aria-label.",
       language: "tsx",
       code: `import {
   Popover,
@@ -196,7 +196,7 @@ export function OddsExplainer() {
       id: "states",
       title: "States",
       description:
-        "A popover that shows fetched data keeps its header (the reader already knows what they asked for) and lets only the data wait. Loading draws the table as Skeleton rows of the same line boxes; a panel with nothing in it says so in words, not with blank space; a failure says what failed and keeps the retry inside the panel. Open each.",
+        "A popover that shows fetched data keeps its header (the reader already knows what they asked for) and lets only the data wait. Loading draws the table as Skeleton rows of the same line boxes; a panel with nothing in it says so in words, not with blank space; a failure says what failed and keeps the retry inside the panel. Each trigger opens one of them.",
       label: "Odds · notifications: loading · empty · error",
       render: (
         <StateGrid cols={3}>
@@ -281,7 +281,7 @@ export function OddsExplainer() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
         "Built on Radix PopoverPrimitive, plus a naming context this component adds so PopoverTitle/PopoverDescription can claim ids and PopoverContent can point aria-labelledby/aria-describedby at them once they exist.",
       blocks: [
@@ -292,7 +292,7 @@ export function OddsExplainer() {
               items={[
                 {
                   k: "Popover",
-                  v: "Forwards every prop to Radix PopoverPrimitive.Root — open, onOpenChange, defaultOpen, modal — and also owns the naming context described above.",
+                  v: "Forwards every prop to Radix PopoverPrimitive.Root (open, onOpenChange, defaultOpen, modal) and also owns the naming context described above.",
                 },
                 { k: "PopoverTrigger", v: "Radix PopoverPrimitive.Trigger. Pass asChild to use an existing element as the trigger." },
                 { k: "PopoverAnchor", v: "Radix PopoverPrimitive.Anchor. For anchoring the popover to an element other than its trigger." },
@@ -328,7 +328,7 @@ export function OddsExplainer() {
           body: (
             <Meta
               items={[
-                { k: "PopoverHeader", v: "React.ComponentProps<\"div\">. A plain flex-col wrapper for title + description; optional — PopoverTitle works without it." },
+                { k: "PopoverHeader", v: "React.ComponentProps<\"div\">. A plain flex-col wrapper for title + description; optional: PopoverTitle works without it." },
                 { k: "PopoverTitle", v: "React.ComponentProps<\"h2\">. Registers itself with the naming context on mount and unregisters on unmount, claiming the generated id PopoverContent reads for aria-labelledby." },
                 { k: "PopoverDescription", v: "React.ComponentProps<\"p\">. Same registration pattern, for aria-describedby." },
               ]}
@@ -342,7 +342,7 @@ export function OddsExplainer() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "Non-modal: focus is not trapped, and the page behind the popover stays fully operable while it is open — the load-bearing difference from Dialog and Sheet.",
+        "Non-modal: focus is not trapped, and the page behind the popover stays fully operable while it is open, the load-bearing difference from Dialog and Sheet.",
       blocks: [
         {
           body: (
@@ -350,11 +350,11 @@ export function OddsExplainer() {
               items={[
                 {
                   k: "Role",
-                  v: "role=\"dialog\" (Radix default for Popover). Radix supplies no Title/Description primitive of its own — the previous absence of PopoverTitle/PopoverDescription meant every popover in this system was announced as an unnamed \"dialog\" until this wiring existed.",
+                  v: "role=\"dialog\" (Radix default for Popover). Radix supplies no Title/Description primitive of its own: the previous absence of PopoverTitle/PopoverDescription meant every popover in this system was announced as an unnamed \"dialog\" until this wiring existed.",
                 },
                 {
                   k: "Accessible name",
-                  v: "aria-labelledby, pointed at a rendered PopoverTitle's id. A PopoverContent with no PopoverTitle and no explicit aria-label emits neither — an id that names nothing fails the same accessible-name check it exists to pass — so it MUST carry aria-label directly, as in the Quick Sort example above.",
+                  v: "aria-labelledby, pointed at a rendered PopoverTitle's id. A PopoverContent with no PopoverTitle and no explicit aria-label emits neither (an id that names nothing fails the same accessible-name check it exists to pass) so it MUST carry aria-label directly, as in the Quick Sort example above.",
                 },
                 {
                   k: "Focus management",
@@ -380,7 +380,7 @@ export function OddsExplainer() {
             <Meta
               items={[
                 { k: "Enter / Space", v: "Activates the trigger, opening the popover." },
-                { k: "Tab / Shift+Tab", v: "Moves through the popover's focusable content and, unlike a modal overlay, can continue into the rest of the page — nothing traps it." },
+                { k: "Tab / Shift+Tab", v: "Moves through the popover's focusable content and, unlike a modal overlay, can continue into the rest of the page: nothing traps it." },
                 { k: "Escape", v: "Closes the popover and returns focus to the trigger." },
               ]}
             />
@@ -398,16 +398,16 @@ export function OddsExplainer() {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              <Code>w-72</Code> (288px) is a constant — the panel does not shrink at
+              <Code>w-72</Code> (288px) is a constant: the panel does not shrink at
               narrow widths the way a full-screen sheet would. On a 375px viewport that
               is most of the screen, and Radix&rsquo;s own collision avoidance (flip, shift,
               the built-in viewport padding) is what keeps it from being clipped rather
-              than any responsive class in this file — the same mechanism that decides
+              than any responsive class in this file: the same mechanism that decides
               which <Code>data-side</Code> it slides in from. There is no separate mobile
               layout: a design that needs the popover to become a bottom sheet below{" "}
               <Code>sm</Code> has to build that itself: Popover is not it. Measured with
               no overflow at 375, 768, 1440 or 1920, no 200% zoom overflow, and no RTL
-              overflow — align and side both flip correctly under RTL because they come
+              overflow: align and side both flip correctly under RTL because they come
               from Radix&rsquo;s own logical placement logic, not a hardcoded left/right.
             </p>
           ),

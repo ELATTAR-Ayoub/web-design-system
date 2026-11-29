@@ -1,7 +1,7 @@
 import { CanvasPreview, CanvasStateGrid } from "./canvas-specimen";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -33,7 +33,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It needs the <code className="type-code">@xyflow/react</code> package and imports xyflow&apos;s own stylesheet itself; the page needs nothing else.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It needs the <Code>@xyflow/react</Code> package and imports xyflow&apos;s own stylesheet itself; the page needs nothing else.
         </p>
       ),
     },
@@ -42,7 +42,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Canvas is React Flow with this system's defaults, so nodes, edges, nodeTypes and edgeTypes are React Flow's own props. Its children render inside the graph: Controls and Panel go here. Give the parent a definite height — React Flow lays out into it and draws nothing in a zero-height box. A read-only graph, like the workflow dialog, turns off dragging, connecting and the delete key.",
+        "Canvas is React Flow with this system's defaults, so nodes, edges, nodeTypes and edgeTypes are React Flow's own props. Its children render inside the graph: Controls and Panel go here. Give the parent a definite height: React Flow lays out into it and draws nothing in a zero-height box. A read-only graph, like the workflow dialog, turns off dragging, connecting and the delete key.",
       language: "tsx",
       code: `import { Canvas } from "@/components/ai-elements/canvas";
 import { Connection } from "@/components/ai-elements/connection";
@@ -80,11 +80,11 @@ const edgeTypes = { animated: Edge.Animated, temporary: Edge.Temporary };
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: the reading system&apos;s dot grid (1.5px dots every 18px) on the muted fill, with the graph fitted into view (<code className="type-code">fitView</code>).{" "}
-                <strong>hover</strong>, <strong>pressed</strong>: N/A on the surface itself — the controls, handles and nodes inside carry their own.{" "}
+                <strong>rest</strong>: the reading system&apos;s dot grid (1.5px dots every 18px) on the muted fill, with the graph fitted into view (<Code>fitView</Code>).{" "}
+                <strong>hover</strong>, <strong>pressed</strong>: N/A on the surface itself, the controls, handles and nodes inside carry their own.{" "}
                 <strong>focus-visible</strong>: React Flow makes nodes and edges focusable by default, so Tab walks the graph; the surface is not a control and takes no ring.{" "}
-                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A — it draws what it is given synchronously and reports nothing; a caller that is still fetching the graph shows its own skeleton instead of mounting the canvas.{" "}
-                <strong>disabled</strong>: N/A as a prop — a locked graph is made with <code className="type-code">nodesDraggable</code>, <code className="type-code">nodesConnectable</code> and <code className="type-code">deleteKeyCode=&#123;null&#125;</code>, which the workflow dialog does.{" "}
+                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A, it draws what it is given synchronously and reports nothing; a caller that is still fetching the graph shows its own skeleton instead of mounting the canvas.{" "}
+                <strong>disabled</strong>: N/A as a prop, a locked graph is made with <Code>nodesDraggable</Code>, <Code>nodesConnectable</Code> and <Code>deleteKeyCode=&#123;null&#125;</Code>, which the workflow dialog does.{" "}
                 <strong>empty</strong>: no nodes draws the background alone; there is no built-in empty message, so a caller with something to say renders it beside the canvas.
               </p>
             </Note>
@@ -111,7 +111,7 @@ const edgeTypes = { animated: Edge.Animated, temporary: Edge.Temporary };
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/canvas.tsx. Canvas takes every ReactFlowProps prop; those below are the ones it sets or adds.",
       blocks: [
         {
@@ -119,17 +119,17 @@ const edgeTypes = { animated: Edge.Animated, temporary: Edge.Temporary };
           body: (
             <Meta
               items={[
-                { k: "children?", v: "ReactNode — rendered inside the graph after the background. Controls, Panel and other React Flow components go here." },
-                { k: "className?", v: "string — merged after xy-tokens, which Canvas always adds." },
+                { k: "children?", v: "ReactNode: rendered inside the graph after the background. Controls, Panel and other React Flow components go here." },
+                { k: "className?", v: "string: merged after xy-tokens, which Canvas always adds." },
                 { k: "nodes / edges", v: "React Flow's node and edge arrays. Each node needs an id, a position and a type that exists in nodeTypes." },
-                { k: "nodeTypes? / edgeTypes?", v: "Maps from a type name to a component — Node-based components for nodes, Edge.Animated and Edge.Temporary for edges." },
-                { k: "connectionLineComponent?", v: "ConnectionLineComponent — pass Connection to draw the in-progress line on the system's colours." },
+                { k: "nodeTypes? / edgeTypes?", v: "Maps from a type name to a component: Node-based components for nodes, Edge.Animated and Edge.Temporary for edges." },
+                { k: "connectionLineComponent?", v: "ConnectionLineComponent: pass Connection to draw the in-progress line on the system's colours." },
                 { k: "colorMode", v: 'Set by Canvas from the resolved theme: "light" or "dark", or "system" until next-themes has resolved. A caller prop overrides it.' },
                 { k: "deleteKeyCode", v: 'Default ["Backspace", "Delete"]. Pass null to make the graph undeletable.' },
-                { k: "fitView", v: "Default true — the graph is fitted into view on mount." },
-                { k: "panOnDrag", v: "Default false — dragging does not pan." },
-                { k: "panOnScroll", v: "Default true — the wheel and trackpad pan, instead of zooming." },
-                { k: "selectionOnDrag", v: "Default true — dragging on empty space draws a selection box." },
+                { k: "fitView", v: "Default true: the graph is fitted into view on mount." },
+                { k: "panOnDrag", v: "Default false: dragging does not pan." },
+                { k: "panOnScroll", v: "Default true: the wheel and trackpad pan, instead of zooming." },
+                { k: "selectionOnDrag", v: "Default true: dragging on empty space draws a selection box." },
                 { k: "zoomOnDoubleClick", v: "Default false." },
                 { k: "…rest", v: "Everything else in ReactFlowProps is passed through, after the defaults above, so any of them can be overridden." },
               ]}
@@ -168,13 +168,13 @@ const edgeTypes = { animated: Edge.Animated, temporary: Edge.Temporary };
           body: (
             <Note tone="action">
               The AgentWorkspace&apos;s &ldquo;View as workflow&rdquo; dialog
-              (<code className="type-code">components/agent/workspace/workflow-dialog.tsx</code>)
+              (<Code>components/agent/workspace/workflow-dialog.tsx</Code>)
               draws a run&apos;s plan as a graph, and Canvas is its root. Vendored
               changes: <strong>colorMode</strong> is handed the resolved theme,
               because React Flow tags its root with a mode that defaults to
-              &ldquo;light&rdquo; — the same class the system&apos;s theme tokens key
-              off — and the graph turned light inside a dark page.{" "}
-              <strong>xy-tokens</strong> (<code className="type-code">styles/utilities.css</code>)
+              &ldquo;light&rdquo;: the same class the system&apos;s theme tokens key
+              off: and the graph turned light inside a dark page.{" "}
+              <strong>xy-tokens</strong> (<Code>styles/utilities.css</Code>)
               puts xyflow&apos;s hard-coded greys on system roles. The panning
               defaults (scroll pans, drag selects) are upstream&apos;s.
             </Note>

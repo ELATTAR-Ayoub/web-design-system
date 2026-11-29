@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { MessageBranchSpecimen, MessagePreview, MessageStateGrid } from "./message-specimen";
@@ -41,7 +41,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. MessageResponse also needs the Streamdown packages the source imports (streamdown, @streamdown/code, @streamdown/math, @streamdown/mermaid, @streamdown/cjk), and the streamdown-chrome utility in styles/utilities.css.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. MessageResponse also needs the Streamdown packages the source imports (streamdown, @streamdown/code, @streamdown/math, @streamdown/mermaid, @streamdown/cjk), and the streamdown-chrome utility in styles/utilities.css.
         </p>
       ),
     },
@@ -95,15 +95,15 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: a user bubble (a filled rounded-2xl <code className="type-code">bg-muted</code>, no border) or a plain assistant block.{" "}
+                <strong>rest</strong>: a user bubble (a filled rounded-2xl <Code>bg-muted</Code>, no border) or a plain assistant block.{" "}
                 <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: only on the controls. MessageAction and the
                 branch buttons are Button, so they inherit its states; Message and MessageContent are not interactive and have none.{" "}
-                <strong>loading</strong>: a MessageAction takes Button&apos;s <code className="type-code">loading</code> prop (the workspace uses it for &quot;Preparing audio&quot;), and MessageResponse takes{" "}
-                <code className="type-code">isAnimating</code> from Streamdown while text is still arriving and is <code className="type-code">aria-busy</code> until it settles; before
+                <strong>loading</strong>: a MessageAction takes Button&apos;s <Code>loading</Code> prop (the workspace uses it for &quot;Preparing audio&quot;), and MessageResponse takes{" "}
+                <Code>isAnimating</Code> from Streamdown while text is still arriving and is <Code>aria-busy</Code> until it settles; before
                 the first token it shows one &quot;Writing a reply…&quot; status line in a Shimmer, at the first line&apos;s footprint, so the text replaces
                 it without a jump. The memo re-renders on every change to children or isAnimating. <strong>disabled</strong>: MessageBranchPrevious and MessageBranchNext disable when there is one version
                 or none; MessageAction passes disabled to its Button. <strong>empty</strong>: MessageBranchSelector renders{" "}
-                <code className="type-code">null</code> with one version or fewer, so no selector shows for a reply that was never regenerated;
+                <Code>null</Code> with one version or fewer, so no selector shows for a reply that was never regenerated;
                 a Message without children is an empty block. <strong>success</strong>: N/A, nothing in the component reports completion; the
                 caller shows a toast for actions like copy. <strong>error</strong>: N/A for the message itself. Inside MessageResponse a diagram
                 that fails to draw shows a destructive Alert with a retry button, and a link goes through a confirmation dialog.
@@ -139,7 +139,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/message.tsx.",
       blocks: [
         {
@@ -253,16 +253,16 @@ export const spec: ComponentDocSpec = {
                 streaming, code with copy and download, tables, links that ask before leaving, diagrams, and several versions of one answer. AI
                 Elements already solves that, so the system vendors it rather than rebuilding it, and restyles it so the reply speaks the same type,
                 colour and code roles as the rest of the page. The AgentWorkspace uses Message, MessageContent, MessageResponse, MessageActions,
-                MessageBranch and its selector in <code className="type-code">components/agent/workspace/workspace-reply.tsx</code>, one pair per
+                MessageBranch and its selector in <Code>components/agent/workspace/workspace-reply.tsx</Code>, one pair per
                 turn.
               </p>
               <p className="mt-3">
                 The vendored changes, each marked &quot;Vendored change:&quot; in the source: MessageContent drops the dead{" "}
-                <code className="type-code">is-user:dark</code> class (no such variant is registered) and uses type-body; MessageBranch gets min-w-0
+                <Code>is-user:dark</Code> class (no such variant is registered) and uses type-body; MessageBranch gets min-w-0
                 on its grid children so a wide code block cannot push the message past its column; MessageBranchPage is a plain optical label at the branch buttons&apos; size instead of a ButtonGroupText with its fill, padding and border overridden away; a streaming reply with no text yet shows one &quot;Writing a reply…&quot; line and is aria-busy until it settles; MessageResponse is the large one. Streamdown
                 draws markdown with its own Tailwind type classes, which beat .prose, so plain elements are rendered without them and .prose sets
                 them on the type roles. The elements that carry behaviour (links, code blocks, tables) keep Streamdown&apos;s component and are
-                restyled by <code className="type-code">streamdown-chrome</code> in styles/utilities.css. Code is highlighted with the system theme
+                restyled by <Code>streamdown-chrome</Code> in styles/utilities.css. Code is highlighted with the system theme
                 (lib/code-theme.ts), the link check is an AlertDialog and a failed diagram is an Alert with a retry button.
               </p>
             </Note>

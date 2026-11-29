@@ -96,6 +96,32 @@
   --icon-size: 1.5rem;
 }
 
+/* Raw svg children of a container that is not an optical box (an avatar
+   badge, a media well, a key cap) take the container's `--icon-size`. */
+@utility glyph-fit {
+  & > svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex-shrink: 0;
+  }
+}
+
+/* The optical lengths without the box: for an element that lays its own
+   children out but must hand `--py` / `--px` down (a message whose header
+   aligns to its bubble, an empty state's icon well). Size via `optical-*`. */
+@utility optical-vars {
+  --py: var(--py-size, var(--py-md));
+  --px: calc(var(--py) + (var(--lh) - var(--cap)) / 2);
+}
+
+/* Inline code in running text: a muted fill and a small corner, never a
+   border. The type role (`type-code`) is the caller's. */
+@utility inline-code {
+  padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+}
+
 /* A pill: the radius is the real half-height, never 999px, and the text end
    gets back the area the round cap took: r²(1 − π/4) / half-height, which for
    a full pill is r(1 − π/4). */
@@ -184,6 +210,20 @@
   &[aria-expanded="true"] [data-disclosure-chevron] {
     rotate: 180deg;
   }
+}
+
+/* A disclosure row flush in a clipping card: the focus ring is drawn inside. */
+@utility disclosure-row-inset {
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--ring);
+  }
+}
+
+/* The body under a disclosure row inside a card: inset 8px at the sides and
+   bottom, so its own rounded content is concentric with the card. */
+@utility disclosure-body {
+  padding-inline: calc(var(--spacing) * 2);
+  padding-block-end: calc(var(--spacing) * 2);
 }
 
 /* The quiet disclosure: muted text that brightens on hover, no fill, and a
@@ -299,13 +339,42 @@
 
 /* An invalid control: a 1.5px ring in the destructive hue. */
 @utility invalid-ring {
-  &[aria-invalid="true"] {
+  &[aria-invalid="true"],
+  &[data-invalid] {
     box-shadow: 0 0 0 1.5px var(--destructive);
+  }
+}
+
+/* The same two rings, drawn on a container when the control inside it is the
+   one focused or invalid (a field label, an input group, a chip, a choice). */
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility invalid-ring-within {
+  &:has([aria-invalid="true"]) {
+    box-shadow: 0 0 0 1.5px var(--destructive);
+  }
+}
+
+/* An inset focus ring, for a row inside a panel that clips its children. */
+@utility focus-ring-inset {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
   }
 }
 
 /* A small control (checkbox, radio, switch, an inline icon button) reaches the
    44px target floor without drawing any larger. The owner is `relative`. */
+/* A row that already meets 44 inline and only needs the block reach. */
+@utility hit-area-block {
+  --hit-inline: 0px;
+}
+
 @utility hit-area {
   &::after {
     content: "";
@@ -322,6 +391,20 @@
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
+    transition: color var(--duration-fast) var(--ease-enter);
+  }
+  & a:hover {
+    color: var(--foreground);
+  }
+}
+
+/* The one disabled look: no pointer, 40% opacity, for the native attribute
+   and for `aria-disabled` alike. */
+@utility disabled-dim {
+  &:disabled,
+  &[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.4;
   }
 }
 

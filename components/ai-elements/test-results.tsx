@@ -318,7 +318,7 @@ export const TestSuiteName = ({
     <CollapsibleTrigger
       className={cn(
         // The shared disclosure row: status, label, trailing chevron.
-        "disclosure-row optical optical-md rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "disclosure-row optical optical-md rounded-lg",
         className
       )}
       {...props}

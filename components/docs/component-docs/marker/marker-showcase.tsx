@@ -8,7 +8,7 @@ import { Icon } from "@/components/ui/icon";
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
 
 const INITIAL_LOG = [
-  { id: 1, text: "Opened Eclipse Vault — 3 rare cards", time: "09:41" },
+  { id: 1, text: "Opened Eclipse Vault: 3 rare cards", time: "09:41" },
 ];
 
 export function ActivityLogShowcase() {
@@ -24,7 +24,7 @@ export function ActivityLogShowcase() {
         ...prev,
         {
           id: prev.length + 1,
-          text: "Resumed — sold 2 duplicates",
+          text: "Resumed, sold 2 duplicates",
           time: "09:52",
         },
       ]);

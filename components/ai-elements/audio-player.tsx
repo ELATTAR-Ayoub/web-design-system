@@ -204,7 +204,7 @@ const AudioPlayerStatusSlot = () => {
       role="alert"
     >
       Couldn&apos;t load the audio.
-      <Button onClick={retry} size="xs" type="button" variant="ghost">
+      <Button onClick={retry} size="sm" type="button" variant="ghost">
         Try again
       </Button>
     </ButtonGroupText>

@@ -80,9 +80,9 @@ export const ICON_GROUPS: IconGroup[] = [
     title: "Navigation & structure",
     blurb: "Moving around the product. Directional glyphs only ever point the way they move.",
     icons: [
-      { name: "Package", icon: Package, use: "Packs — marketplace nav" },
-      { name: "Radio", icon: Radio, use: "Live Pulls — nav, live state" },
-      { name: "Layers", icon: Layers, use: "Stash — inventory nav" },
+      { name: "Package", icon: Package, use: "Packs: marketplace nav" },
+      { name: "Radio", icon: Radio, use: "Live Pulls: nav, live state" },
+      { name: "Layers", icon: Layers, use: "Stash: inventory nav" },
       { name: "Gift", icon: Gift, use: "Rewards nav" },
       { name: "Trophy", icon: Trophy, use: "Leaderboard nav" },
       { name: "Wallet", icon: Wallet, use: "Wallet nav" },
@@ -108,7 +108,7 @@ export const ICON_GROUPS: IconGroup[] = [
     title: "Actions",
     blurb: "Things the user does. Destructive actions use only Trash2 and Ban.",
     icons: [
-      { name: "PackageOpen", icon: PackageOpen, use: "Open Pack — the primary action" },
+      { name: "PackageOpen", icon: PackageOpen, use: "Open Pack: the primary action" },
       { name: "ShoppingCart", icon: ShoppingCart, use: "Buy, add to cart" },
       { name: "Heart", icon: Heart, use: "Favourite" },
       { name: "Eye", icon: Eye, use: "Inspect card, show password" },
@@ -123,8 +123,8 @@ export const ICON_GROUPS: IconGroup[] = [
       { name: "Download", icon: Download, use: "Withdraw, export" },
       { name: "Upload", icon: Upload, use: "Deposit" },
       { name: "Truck", icon: Truck, use: "Ship card" },
-      { name: "Trash2", icon: Trash2, use: "Delete — destructive only" },
-      { name: "Ban", icon: Ban, use: "Cancel, blocked — destructive only" },
+      { name: "Trash2", icon: Trash2, use: "Delete: destructive only" },
+      { name: "Ban", icon: Ban, use: "Cancel, blocked: destructive only" },
       { name: "X", icon: X, use: "Close, dismiss, clear" },
       { name: "Check", icon: Check, use: "Confirm, selected" },
     ],
@@ -133,7 +133,7 @@ export const ICON_GROUPS: IconGroup[] = [
     id: "domain",
     title: "Collectible domain",
     blurb:
-      "The product's own vocabulary. Note that RARITY is NOT here — the eight tiers use their own drawn marks (circle, diamond, star) in components/pulls/rarity-symbol.tsx, never a Lucide glyph.",
+      "The product's own vocabulary. Rarity is not here: the eight tiers use their own drawn marks (circle, diamond, star) in components/pulls/rarity-symbol.tsx, never a Lucide glyph.",
     icons: [
       { name: "Sparkles", icon: Sparkles, use: "Reveal and reward moments" },
       { name: "Crown", icon: Crown, use: "Leaderboard leader, top hit" },
@@ -156,8 +156,8 @@ export const ICON_GROUPS: IconGroup[] = [
     icons: [
       { name: "CircleDollarSign", icon: CircleDollarSign, use: "Available balance" },
       { name: "CreditCard", icon: CreditCard, use: "Payment method" },
-      { name: "ArrowDownLeft", icon: ArrowDownLeft, use: "Money in — deposit, sale, refund" },
-      { name: "ArrowUpRight", icon: ArrowUpRight, use: "Money out — purchase, withdrawal" },
+      { name: "ArrowDownLeft", icon: ArrowDownLeft, use: "Money in: deposit, sale, refund" },
+      { name: "ArrowUpRight", icon: ArrowUpRight, use: "Money out: purchase, withdrawal" },
       { name: "Hourglass", icon: Hourglass, use: "Pending balance, pending withdrawal" },
       { name: "Clock", icon: Clock, use: "Timestamp, time remaining" },
       { name: "Lock", icon: Lock, use: "Locked reward, security setting" },

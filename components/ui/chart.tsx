@@ -5,6 +5,7 @@ import * as RechartsPrimitive from "recharts"
 import type { TooltipValueType } from "recharts"
 
 import { cn } from "@/lib/utils"
+import { tooltipSurface } from "@/components/ui/tooltip"
 
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
@@ -63,9 +64,12 @@ function ChartContainer({
   const descriptionId = `${chartId}-description`
 
   const named = Boolean(props["aria-label"] ?? props["aria-labelledby"])
+  // Stable while the config is: every tooltip and legend reads it, and the
+  // tooltip re-renders on each pointer move.
+  const contextValue = React.useMemo(() => ({ config }), [config])
 
   return (
-    <ChartContext.Provider value={{ config }}>
+    <ChartContext.Provider value={contextValue}>
       <div
         data-slot="chart"
         data-chart={chartId}
@@ -206,7 +210,8 @@ function ChartTooltipContent({
     <div
       className={cn(
         // The tooltip surface on the optical rhythm (lg at 12/16 text).
-        "optical-row optical-lg grid min-w-48 max-w-72 items-start gap-y-2 rounded-lg bg-ink-surface type-xsmall text-ink-foreground shadow-lg",
+        "optical-row optical-lg grid min-w-48 max-w-72 items-start gap-y-2 type-xsmall",
+        tooltipSurface,
         className
       )}
     >
@@ -220,12 +225,11 @@ function ChartTooltipContent({
             const indicatorColor = color ?? item.payload?.fill ?? item.color
 
             return (
+              // A mark row: a config icon or the dot sits on the first line at
+              // the optical gap; a line or dashed bar stretches the row.
               <div
                 key={index}
-                className={cn(
-                  "flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-ink-muted",
-                  indicator === "dot" && "items-center"
-                )}
+                className="optical-mark w-full flex-wrap [--icon-size:--spacing(2.5)] *:[svg]:text-ink-muted"
               >
                 {formatter && item?.value !== undefined && item.name ? (
                   formatter(item.value, item.name, item, index, item.payload)
@@ -236,12 +240,13 @@ function ChartTooltipContent({
                     ) : (
                       !hideIndicator && (
                         <div
+                          data-optical-icon={indicator === "dot" ? "" : undefined}
                           className={cn(
                             "shrink-0 rounded-sm border-(--color-border) bg-(--color-bg) ring-1 ring-ink-faint",
                             {
-                              "h-2.5 w-2.5 rounded-full": indicator === "dot",
-                              "w-1": indicator === "line",
-                              "w-0 border-[1.5px] border-dashed bg-transparent":
+                              "rounded-full": indicator === "dot",
+                              "w-1 self-stretch": indicator === "line",
+                              "w-0 self-stretch border-[1.5px] border-dashed bg-transparent":
                                 indicator === "dashed",
                               "my-0.5": nestLabel && indicator === "dashed",
                             }
@@ -318,15 +323,18 @@ function ChartLegendContent({
           const itemConfig = getPayloadConfigFromPayload(config, item, key)
 
           return (
+            // A mark and its label: `optical-mark` sizes a config icon from
+            // glyph-xs, centres it or the dot on the line and sets the gap.
             <div
               key={index}
-              className="flex items-center gap-1.5 glyph-xs [&>svg]:size-(--icon-size) [&>svg]:text-muted-foreground"
+              className="optical-mark glyph-xs *:[svg]:text-muted-foreground"
             >
               {itemConfig?.icon && !hideIcon ? (
                 <itemConfig.icon />
               ) : (
                 <div
-                  className="size-2 shrink-0 rounded-full"
+                  data-optical-icon=""
+                  className="rounded-full [--icon-size:--spacing(2)]"
                   style={{
                     backgroundColor: item.color,
                   }}

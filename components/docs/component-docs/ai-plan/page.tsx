@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { PlanExamples, PlanShowcase, PlanStateGrid } from "./plan-specimen";
@@ -41,7 +41,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It composes the system&apos;s own Card, Collapsible and Button, and the Shimmer sibling for the streaming state.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It composes the system&apos;s own Card, Collapsible and Button, and the Shimmer sibling for the streaming state.
         </p>
       ),
     },
@@ -82,14 +82,14 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: open when <code className="type-code">defaultOpen</code> is set, collapsed otherwise; the content
-                folds on <code className="type-code">anim-expand</code>/<code className="type-code">anim-collapse</code>.{" "}
+                <strong>rest</strong>: open when <Code>defaultOpen</Code> is set, collapsed otherwise; the content
+                folds on <Code>anim-expand</Code>/<Code>anim-collapse</Code>.{" "}
                 <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: on the trigger, inherited from Button
-                variant ghost. <strong>loading</strong>: <code className="type-code">isStreaming</code> shimmers the title and description
-                and sets <code className="type-code">aria-busy</code> on the card while the plan is still being drafted. <strong>success</strong>: N/A — a plan is a proposal; whether it ran lives in the
-                run, not in this card. <strong>error</strong>: N/A — the card has no failure of its own; a rejected plan is told by a
-                sibling (the workspace uses a Confirmation) inside PlanContent. <strong>disabled</strong>: N/A — a plan card is never
-                inert; a caller disables its own action buttons. <strong>empty</strong>: N/A — a plan with no steps is a PlanContent with
+                variant ghost. <strong>loading</strong>: <Code>isStreaming</Code> shimmers the title and description
+                and sets <Code>aria-busy</Code> on the card while the plan is still being drafted. <strong>success</strong>: N/A. A plan is a proposal; whether it ran lives in the
+                run, not in this card. <strong>error</strong>: N/A. The card has no failure of its own; a rejected plan is told by a
+                sibling (the workspace uses a Confirmation) inside PlanContent. <strong>disabled</strong>: N/A. A plan card is never
+                inert; a caller disables its own action buttons. <strong>empty</strong>: N/A. A plan with no steps is a PlanContent with
                 nothing in it; the caller decides whether to render the card at all.
               </p>
             </Note>
@@ -118,7 +118,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: `Read from ${SRC}.`,
       blocks: [
         {
@@ -126,9 +126,9 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "isStreaming?", v: "boolean, default false — provided to PlanTitle and PlanDescription through context; they render their text inside Shimmer, and the Card takes aria-busy." },
+                { k: "isStreaming?", v: "boolean, default false. Provided to PlanTitle and PlanDescription through context; they render their text inside Shimmer, and the Card takes aria-busy." },
                 { k: "defaultOpen? / open? / onOpenChange?", v: "Forwarded to Collapsible; the open state of the content." },
-                { k: "className?", v: "string — merged onto the Card after rounded-2xl (the Card is a filled muted surface, no border)." },
+                { k: "className?", v: "string. Merged onto the Card after rounded-2xl (the Card is a filled muted surface, no border)." },
                 { k: "...props", v: 'Collapsible props, spread on the Collapsible; Plan renders Collapsible asChild around a Card with data-slot="plan".' },
               ]}
             />
@@ -143,7 +143,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "children", v: "string, required — not a node, so it can be shimmered." },
+                { k: "children", v: "string, required, not a node, so it can be shimmered." },
                 { k: "...props", v: "CardTitle props minus children." },
               ]}
             />
@@ -154,15 +154,15 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "children", v: "string, required — shimmered while streaming." },
-                { k: "className?", v: "string — text-balance is added." },
+                { k: "children", v: "string, required. Shimmered while streaming." },
+                { k: "className?", v: "string. Text-balance is added." },
                 { k: "...props", v: "CardDescription props minus children." },
               ]}
             />
           ),
         },
-        { label: "PlanAction", body: <Meta items={[{ k: "...props", v: 'CardAction props — the header\'s trailing corner slot. data-slot="plan-action".' }]} /> },
-        { label: "PlanContent", body: <Meta items={[{ k: "...props", v: "CardContent props, rendered through CollapsibleContent asChild — this is the part that folds." }]} /> },
+        { label: "PlanAction", body: <Meta items={[{ k: "...props", v: 'CardAction props: the header\'s trailing corner slot. data-slot="plan-action".' }]} /> },
+        { label: "PlanContent", body: <Meta items={[{ k: "...props", v: "CardContent props, rendered through CollapsibleContent asChild: this is the part that folds." }]} /> },
         { label: "PlanFooter", body: <Meta items={[{ k: "...props", v: "div props, rendered as CardFooter. Sits outside the collapsible content, so it stays visible when the steps are folded." }]} /> },
         {
           label: "PlanTrigger",
@@ -206,7 +206,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action">
               The AgentWorkspace draws a run&apos;s plan inline in the reply, in{" "}
-              <code className="type-code">components/agent/workspace/run-inline.tsx</code>: the goal is the title, the step count and plan
+              <Code>components/agent/workspace/run-inline.tsx</Code>: the goal is the title, the step count and plan
               version the description, a &quot;View as workflow&quot; icon button sits in PlanAction beside the trigger, and the numbered,
               editable steps are the PlanContent. While the agent is still writing the plan, the title and description shimmer. Vendored
               change: the trigger lost its 32px size override so it is a 40px icon target. The Card, Collapsible and Button underneath

@@ -19,13 +19,13 @@ type Turn = { id: string; from: "agent" | "user"; text: string };
 const SCRIPT: Turn[] = [
   { id: "m1", from: "agent", text: "Morning. Three sets on your watchlist moved overnight." },
   { id: "m2", from: "user", text: "Which three?" },
-  { id: "m3", from: "agent", text: "Eclipse Vault, Origin Pulse and Nightfall. Eclipse is the outlier — up 14% on twice the usual volume." },
+  { id: "m3", from: "agent", text: "Eclipse Vault, Origin Pulse and Nightfall. Eclipse is the outlier: up 14% on twice the usual volume." },
   { id: "m4", from: "user", text: "Anything unusual about the volume?" },
   { id: "m5", from: "agent", text: "It is concentrated. Four accounts account for most of it, and all four bought within the same eleven minutes." },
   { id: "m6", from: "user", text: "Show me what I hold in that set." },
   { id: "m7", from: "agent", text: "Six cards, two of them graded. At this morning's mark that is $2,481.00, up $312.00 since Friday." },
   { id: "m8", from: "user", text: "Leave it. What about Nightfall?" },
-  { id: "m9", from: "agent", text: "Flat on price, but the float shrank — nine sealed packs left listed, down from thirty-one." },
+  { id: "m9", from: "agent", text: "Flat on price, but the float shrank: nine sealed packs left listed, down from thirty-one." },
 ];
 
 export function MessageScrollerAddDemo() {

@@ -10,10 +10,11 @@ type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
 }
 
 // The field box (optical-lg, or optical-md when sm) with the chevron in the
-// trailing icon slot. The select cannot hold an svg, so the end keeps one slot
-// free (`optical-reserve-end`, 2·py + 1lh) and the chevron is laid over it,
-// py + (lh − 16)/2 from the end: 10 + 2 = 12 (end-3) at default, 6 + 2 = 8
-// (end-2) at sm.
+// trailing icon slot. The select cannot hold an svg, so its end keeps one slot
+// free (`optical-reserve-end`, 2·py + 1lh) and the chevron sits in a box of
+// that same optical size laid over it: a lone glyph in an `optical` box is the
+// square the reserve left, so the chevron clears the end by what it clears
+// the top, with no hand offset.
 function NativeSelect({
   className,
   size = "default",
@@ -35,12 +36,12 @@ function NativeSelect({
         )}
         {...props}
       />
-      <Icon
-        icon={ChevronDownIcon}
-        className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground select-none group-data-[size=sm]/native-select:end-2 group-has-[select:disabled]/native-select:opacity-40"
+      <span
         aria-hidden="true"
-        data-slot="native-select-icon"
-      />
+        className="optical pointer-events-none absolute inset-y-0 end-0 flex items-center type-small text-muted-foreground select-none group-data-[size=default]/native-select:optical-lg group-data-[size=sm]/native-select:optical-md group-has-[select:disabled]/native-select:opacity-40"
+      >
+        <Icon icon={ChevronDownIcon} data-slot="native-select-icon" />
+      </span>
     </div>
   )
 }

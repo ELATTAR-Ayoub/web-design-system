@@ -68,9 +68,10 @@ function Slider({
             "relative block size-4.5 shrink-0 rounded-full bg-action-ink ring-4 ring-background select-none",
             "transition-[background-color,box-shadow,scale] duration-fast ease-enter",
             "hover:ring-accent active:scale-110",
-            "after:absolute after:-inset-3",
-            "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
-            "disabled:pointer-events-none disabled:opacity-40"
+            // 18 drawn, 44 to press: 13 more on every side.
+            "hit-area [--hit-inline:--spacing(3.25)] [--hit-block:--spacing(3.25)]",
+            // Clear of the 4px background ring round the thumb.
+            "focus-ring focus-visible:outline-offset-4"
           )}
         />
       ))}

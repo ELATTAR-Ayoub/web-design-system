@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { PromptInputSpecimen, SubmitStatuses } from "./prompt-input-specimen";
@@ -76,7 +76,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It sits on the base Input Group, Dropdown Menu, Select, Command, Hover Card and Tooltip, so those ship with it; wrap the page in a <code>TooltipProvider</code> before using <code>PromptInputButton</code>&rsquo;s <code>tooltip</code> prop.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It sits on the base Input Group, Dropdown Menu, Select, Command, Hover Card and Tooltip, so those ship with it; wrap the page in a <Code>TooltipProvider</Code> before using <Code>PromptInputButton</Code>&rsquo;s <Code>tooltip</Code> prop.
         </p>
       ),
     },
@@ -113,9 +113,9 @@ export const spec: ComponentDocSpec = {
         },
         {
           body: (
-            <Note tone="action" title="N/A rows">
+            <Note tone="action" title="Interaction belongs to the Input Group and its buttons">
               <p>
-                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> belong to the Input Group (the box takes the focus ring when the textarea is focused) and to the buttons inside it, not to the form. <strong>success</strong> is the cleared draft after a resolved <code>onSubmit</code>; there is no success visual. <strong>error</strong> is the submit status <code>error</code> (an X icon) and a rejected <code>onSubmit</code>, which keeps the draft; <code>onError</code> reports a rejected file (too many, too large, wrong type). <strong>empty</strong> is the rest state: the placeholder shows and nothing is staged.
+                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> belong to the Input Group (the box takes the focus ring when the textarea is focused) and to the buttons inside it, not to the form. <strong>success</strong> is the cleared draft after a resolved <Code>onSubmit</Code>; there is no success visual. <strong>error</strong> is the submit status <Code>error</Code> (an X icon) and a rejected <Code>onSubmit</Code>, which keeps the draft; <Code>onError</Code> reports a rejected file (too many, too large, wrong type). <strong>empty</strong> is the rest state: the placeholder shows and nothing is staged.
               </p>
             </Note>
           ),
@@ -127,7 +127,7 @@ export const spec: ComponentDocSpec = {
       id: "examples",
       title: "Examples",
       description: "With a draft already in the box and no model select, the minimum shape for a single-model assistant.",
-      label: "PromptInput — pre-filled",
+      label: "PromptInput: pre-filled",
       render: (
         <Panel label="Prompt Input" note="initialInput, no select">
           <PromptInputSpecimen initialInput="Summarise the open invoices" withSelect={false} />
@@ -140,7 +140,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/prompt-input.tsx.",
       blocks: [
         {
@@ -149,12 +149,12 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "onSubmit", v: "(message: { text: string; files: FileUIPart[] }, event) => void | Promise<void> — required. Blob URLs are converted to data URLs first. The form clears after it returns or resolves." },
-                { k: "accept?", v: 'string — the file input\'s accept list, e.g. "image/*". Default: any.' },
-                { k: "multiple?", v: "boolean — allow several files in one pick." },
-                { k: "globalDrop?", v: "boolean — accept files dropped anywhere on the document. Default false." },
-                { k: "syncHiddenInput?", v: "boolean — render a hidden input kept in sync, for native form posts. Default false." },
-                { k: "maxFiles? / maxFileSize?", v: "number — most files, and the size limit in bytes. A breach calls onError instead of staging." },
+                { k: "onSubmit", v: "(message: { text: string; files: FileUIPart[] }, event) => void | Promise<void>. Required. Blob URLs are converted to data URLs first. The form clears after it returns or resolves." },
+                { k: "accept?", v: 'string. The file input\'s accept list, e.g. "image/*". Default: any.' },
+                { k: "multiple?", v: "boolean. Allow several files in one pick." },
+                { k: "globalDrop?", v: "boolean. Accept files dropped anywhere on the document. Default false." },
+                { k: "syncHiddenInput?", v: "boolean. Render a hidden input kept in sync, for native form posts. Default false." },
+                { k: "maxFiles? / maxFileSize?", v: "number. Most files, and the size limit in bytes. A breach calls onError instead of staging." },
                 { k: "onError?", v: '(err: { code: "max_files" | "max_file_size" | "accept"; message: string }) => void' },
                 { k: "…form props", v: "Everything else goes to the form element, except onSubmit and onError." },
               ]}
@@ -167,11 +167,11 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "PromptInputProvider initialInput?", v: 'string — lifts the draft and the staged files out of PromptInput so outside code can reach them. Default "".' },
-                { k: "usePromptInputController()", v: "{ textInput: { value, setInput, clear }, attachments, … } — throws outside a provider." },
-                { k: "useProviderAttachments()", v: "The provider's attachments (files, add, remove, clear, openFileDialog, fileInputRef) — throws outside a provider." },
+                { k: "PromptInputProvider initialInput?", v: 'string. Lifts the draft and the staged files out of PromptInput so outside code can reach them. Default "".' },
+                { k: "usePromptInputController()", v: "{ textInput: { value, setInput, clear }, attachments, … }. Throws outside a provider." },
+                { k: "useProviderAttachments()", v: "The provider's attachments (files, add, remove, clear, openFileDialog, fileInputRef). Throws outside a provider." },
                 { k: "usePromptInputAttachments()", v: "The same attachments API from inside a PromptInput, with or without a provider; add is validated against accept, maxFiles and maxFileSize." },
-                { k: "usePromptInputReferencedSources()", v: "Source documents referenced by this form — throws outside PromptInput." },
+                { k: "usePromptInputReferencedSources()", v: "Source documents referenced by this form: throws outside PromptInput." },
                 { k: "AttachmentsContext / TextInputContext / PromptInputControllerProps / ReferencedSourcesContext", v: "The shapes behind those hooks. LocalReferencedSourcesContext is the provider PromptInput mounts." },
               ]}
             />
@@ -183,7 +183,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "placeholder?", v: 'string — default "What would you like to know?".' },
+                { k: "placeholder?", v: 'string. Default "What would you like to know?".' },
                 { k: "…textarea props", v: 'Forwarded to the input group textarea (name is "message"; it grows with its content between min-h-16 and max-h-48). Inside a provider the value and change handler are controlled for you.' },
                 { k: "Keyboard", v: "Enter submits unless the submit button is disabled or an IME composition is running; Shift+Enter is a newline; Backspace on an empty box removes the last staged file; pasting files stages them." },
               ]}
@@ -196,10 +196,10 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "PromptInputBody", v: "div with display: contents — a grouping wrapper that adds no box of its own." },
+                { k: "PromptInputBody", v: "div with display: contents. A grouping wrapper that adds no box of its own." },
                 { k: "PromptInputHeader", v: "Input group addon on the block-start edge (the top band, so it takes the top padding), above the text; wraps with gap-1. Takes addon props except align." },
                 { k: "PromptInputFooter", v: "Input group addon on the block-end edge with justify-between, tools left and submit right. Takes addon props except align." },
-                { k: "PromptInputTools", v: "div, flex min-w-0 items-center gap-1 — the group of tool buttons." },
+                { k: "PromptInputTools", v: "div, flex min-w-0 items-center gap-1: the group of tool buttons." },
               ]}
             />
           ),
@@ -210,9 +210,9 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "PromptInputButton variant?", v: 'Button variant — default "ghost". Renders the system Button directly at a Button size (no Input Group re-padding), so icon and label keep their optical spacing. type is always "button", so it never submits.' },
+                { k: "PromptInputButton variant?", v: 'Button variant: default "ghost". Renders the system Button directly at a Button size (no Input Group re-padding), so icon and label keep their optical spacing. type is always "button", so it never submits.' },
                 { k: "PromptInputButton size?", v: 'Default "icon-sm" (a 32px square) with a single child, "sm" (32px, optical icon-and-label) when it has several. Pick another Button size here rather than padding it in className.' },
-                { k: "PromptInputButton tooltip?", v: "string | { content: ReactNode; shortcut?: string; side?: Side } — wraps the button in a Tooltip. Needs a TooltipProvider above it." },
+                { k: "PromptInputButton tooltip?", v: "string | { content: ReactNode; shortcut?: string; side?: Side }. Wraps the button in a Tooltip. Needs a TooltipProvider above it." },
                 { k: "PromptInputActionMenu", v: "Dropdown Menu root; takes its props." },
                 { k: "PromptInputActionMenuTrigger", v: "A PromptInputButton as the menu trigger; children default to a plus icon. Give it an aria-label." },
                 { k: "PromptInputActionMenuContent / PromptInputActionMenuItem", v: 'Dropdown Menu content (align="start") and item.' },
@@ -228,9 +228,9 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "status?", v: '"ready" | "submitted" | "streaming" | "error" — the icon: corner-down-left, spinner, stop square, X. While submitted the button carries aria-busy but stays clickable, so it can still stop the reply.' },
-                { k: "onStop?", v: '() => void — while submitted or streaming, a press calls this instead of submitting, and the button becomes type="button".' },
-                { k: "variant? / size?", v: 'Default "default" and "icon-sm": a 32px circle on the primary pill.' },
+                { k: "status?", v: '"ready" | "submitted" | "streaming" | "error". The icon: corner-down-left, spinner, stop square, X. While submitted the button carries aria-busy but stays clickable, so it can still stop the reply.' },
+                { k: "onStop?", v: '() => void. While submitted or streaming, a press calls this instead of submitting, and the button becomes type="button".' },
+                { k: "variant? / size?", v: 'Default "default" and "icon-sm". A 32px circle on the primary pill.' },
                 { k: "children?", v: "Replaces the status icon." },
               ]}
             />
@@ -303,7 +303,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              The message box is where a chat surface starts, and AI Elements ships one that already handles the parts that are easy to get subtly wrong: IME composition, paste-to-attach, drop, validation, blob-to-data URL conversion and clearing only on success. The AgentWorkspace builds its composer from it in <code>components/agent/workspace/workspace-composer.tsx</code>: the + menu (files, sources to tick, skills), attachment chips in the header, the tools row, a mic beside Send, and the submit button. The vendored copy&rsquo;s changes are restyles onto the system&rsquo;s tokens and type roles: the select trigger, tab label and tab item use <code>.type-*</code> roles, and the submit and tool buttons are the system&rsquo;s own Button at its sizes, instead of an Input Group button with its padding overridden. The composer adds what upstream does not have, such as the <code>@</code> and <code>/</code> palettes, on top rather than inside it.
+              The message box is where a chat surface starts, and AI Elements ships one that already handles the parts that are easy to get subtly wrong: IME composition, paste-to-attach, drop, validation, blob-to-data URL conversion and clearing only on success. The AgentWorkspace builds its composer from it in <Code>components/agent/workspace/workspace-composer.tsx</Code>: the + menu (files, sources to tick, skills), attachment chips in the header, the tools row, a mic beside Send, and the submit button. The vendored copy&rsquo;s changes are restyles onto the system&rsquo;s tokens and type roles: the select trigger, tab label and tab item use <Code>.type-*</Code> roles, and the submit and tool buttons are the system&rsquo;s own Button at its sizes, instead of an Input Group button with its padding overridden. The composer adds what upstream does not have, such as the <Code>@</Code> and <Code>/</Code> palettes, on top rather than inside it.
             </p>
           ),
         },

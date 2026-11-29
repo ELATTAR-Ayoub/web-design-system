@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 import { Avatar as AvatarPrimitive } from "radix-ui"
 
@@ -62,10 +60,12 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="avatar-badge"
       className={cn(
-        "absolute end-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-action text-action-foreground ring-2 ring-background select-none",
-        "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
-        "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
-        "group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
+        // An 8px glyph on the default and lg dots; the sm dot is too small
+        // to carry one, so a glyph there is hidden.
+        "absolute end-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-action text-action-foreground ring-2 ring-background select-none [--icon-size:--spacing(2)] *:[svg]:size-(--icon-size)",
+        "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:*:[svg]:hidden",
+        "group-data-[size=default]/avatar:size-2.5",
+        "group-data-[size=lg]/avatar:size-3",
         className
       )}
       {...props}
@@ -94,7 +94,7 @@ function AvatarGroupCount({
     <div
       data-slot="avatar-group-count"
       className={cn(
-        "relative flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-muted px-1.5 glyph-md type-label text-muted-foreground tabular ring-2 ring-background group-has-data-[size=lg]/avatar-group:h-10 group-has-data-[size=lg]/avatar-group:min-w-10 group-has-data-[size=lg]/avatar-group:glyph-lg group-has-data-[size=sm]/avatar-group:h-6 group-has-data-[size=sm]/avatar-group:min-w-6 group-has-data-[size=sm]/avatar-group:px-1 group-has-data-[size=sm]/avatar-group:glyph-xs [&>svg]:size-(--icon-size)",
+        "relative flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-muted px-1.5 glyph-md type-label text-muted-foreground tabular ring-2 ring-background group-has-data-[size=lg]/avatar-group:h-10 group-has-data-[size=lg]/avatar-group:min-w-10 group-has-data-[size=lg]/avatar-group:glyph-lg group-has-data-[size=sm]/avatar-group:h-6 group-has-data-[size=sm]/avatar-group:min-w-6 group-has-data-[size=sm]/avatar-group:px-1 group-has-data-[size=sm]/avatar-group:glyph-xs *:[svg]:size-(--icon-size)",
         className
       )}
       {...props}

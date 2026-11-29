@@ -11,7 +11,7 @@ export const spec: ComponentDocSpec = {
   name: "toaster",
   omitted: {
     sizes:
-      "A toast has no size prop or size ladder — one footprint, sized by its content. Documenting a Sizes section would either invent a prop that doesn't exist or repeat the Variants section under a different heading.",
+      "A toast has no size prop or size ladder: one footprint, sized by its content. Documenting a Sizes section would either invent a prop that doesn't exist or repeat the Variants section under a different heading.",
     responsive:
       "This app's root layout mounts <Toaster position=\"top-center\" /> with no mobileOffset override, so the position is uniform across breakpoints. sonner does expose a mobileOffset prop for a viewport-specific override, but it is not set anywhere in this repository, and documenting a behaviour this project does not configure would be inventing one.",
   },
@@ -21,7 +21,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Transient confirmation of something the user just did. Press a button and a real toast fires — the genuine .cn-toast markup, in the corner sonner actually puts it, gone in four seconds. \"Withdraw\" runs toast.promise, which owns its own type transition: loading first, then success once the (simulated) request settles.",
+        "Transient confirmation of something the user just did. Each button fires a real toast: the genuine .cn-toast markup, in the corner sonner actually puts it, gone in four seconds. \"Withdraw\" runs toast.promise, which owns its own type transition: loading first, then success once the (simulated) request settles.",
       label: "Fire a real toast",
       render: <ToasterShowcase />,
       source: `toast.success("Sold 3 cards for $2,481.00", {
@@ -53,7 +53,7 @@ toast.promise(requestWithdrawal(), {
       id: "usage",
       title: "Usage",
       description:
-        "Mount <Toaster /> once, in the root layout — position and theme are configured there, so no screen can move them. Fire a toast from anywhere else by calling toast(), imported directly from sonner.",
+        "Mount <Toaster /> once, in the root layout: position and theme are configured there, so no screen can move them. Fire a toast from anywhere else by calling toast(), imported directly from sonner.",
       language: "tsx",
       code: `// app/layout.tsx — mounted once
 import { Toaster } from "@/components/ui/toaster";
@@ -83,7 +83,7 @@ function onSell() {
       id: "variants",
       title: "Variants",
       description:
-        "Five types on one surface. Every toast is the same popover fill with shadow-lg and no border, laid out as an optical row at xl — 44px on one line, the 16px glyph centred on the title's first line and set as far from the edge as from the text, however the description wraps. The type shows only on the glyph: green for done, amber for alert, red for harm, and grey for everything else.",
+        "Five types on one surface. Every toast is the same popover fill with shadow-lg and no border, laid out as an optical row at xl: 44px on one line, the 16px glyph centred on the title's first line and set as far from the edge as from the text, however the description wraps. The type shows only on the glyph: green for done, amber for alert, red for harm, and grey for everything else.",
       label: "All five types",
       render: (
         <ToastPreviewStack>
@@ -118,7 +118,7 @@ function onSell() {
       id: "examples",
       title: "Examples",
       description:
-        "The five call shapes that produce the specimens above, plus toast.promise — the one call that owns its own type transition as the promise settles.",
+        "The five call shapes that produce the specimens above, plus toast.promise: the one call that owns its own type transition as the promise settles.",
       label: "Every call shape",
       render: (
         <div className="space-y-4">
@@ -130,9 +130,9 @@ function onSell() {
             />
           </ToastPreviewStack>
           <p className="type-small text-muted-foreground">
-            <code className="type-code">toast.promise</code> shows this loading
+            <Code>toast.promise</Code> shows this loading
             toast immediately, then swaps its type and text for the resolved
-            state — success or error — once the promise settles. It is one
+            state (success or error) once the promise settles. It is one
             toast changing shape, not two toasts.
           </p>
         </div>
@@ -159,9 +159,9 @@ toast.promise(requestWithdrawal(), {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description:
-        "Toaster wraps sonner's own Toaster and forwards every prop; toast() is sonner's own function, re-exported by no one — it is imported straight from the sonner package. Read from components/ui/toaster.tsx and the sonner package's own type declarations.",
+        "Toaster wraps sonner's own Toaster and forwards every prop; toast() is sonner's own function, re-exported by no one: it is imported straight from the sonner package. Read from components/ui/toaster.tsx and the sonner package's own type declarations.",
       blocks: [
         {
           label: "Toaster (components/ui/toaster.tsx)",
@@ -170,15 +170,15 @@ toast.promise(requestWithdrawal(), {
               items={[
                 {
                   k: "theme",
-                  v: "Not exposed as a caller prop in this file — Toaster reads next-themes' resolvedTheme itself and passes the concrete \"light\" or \"dark\" to sonner, so a caller cannot pass \"system\" and get a mismatched sonner palette.",
+                  v: "Not exposed as a caller prop in this file: Toaster reads next-themes' resolvedTheme itself and passes the concrete \"light\" or \"dark\" to sonner, so a caller cannot pass \"system\" and get a mismatched sonner palette.",
                 },
                 {
                   k: "icons",
-                  v: "Not overridable per call site here — set once from TOAST_ICONS (success, info, warning, error, loading), so the live toaster and the ToastPreview specimens on this page cannot drift apart.",
+                  v: "Not overridable per call site here: set once from TOAST_ICONS (success, info, warning, error, loading), so the live toaster and the ToastPreview specimens on this page cannot drift apart.",
                 },
                 {
                   k: "toastOptions.classNames.toast",
-                  v: '"cn-toast", fixed. Every visual rule — the optical row, the glyph inset, the type colours, the action button — lives in the .cn-toast block in styles/utilities.css; the toast takes no padding or gap from a caller.',
+                  v: '"cn-toast", fixed. Every visual rule (the optical row, the glyph inset, the type colours, the action button) lives in the .cn-toast block in styles/utilities.css; the toast takes no padding or gap from a caller.',
                 },
                 {
                   k: "...props (ToasterProps, forwarded to sonner)",
@@ -195,7 +195,7 @@ toast.promise(requestWithdrawal(), {
               items={[
                 {
                   k: "toast(message, data?)",
-                  v: "Default/neutral toast. message: ReactNode. data: ExternalToast — description, action, cancel, duration, icon, id, onDismiss, onAutoClose, and more.",
+                  v: "Default/neutral toast. message: ReactNode. data: ExternalToast, description, action, cancel, duration, icon, id, onDismiss, onAutoClose, and more.",
                 },
                 {
                   k: "toast.success / .info / .warning / .error / .message",
@@ -241,7 +241,7 @@ toast.promise(requestWithdrawal(), {
       id: "states",
       title: "States",
       description:
-        "A toast is not a control, and its five types are meanings rather than interaction states — the same reasoning as Alert's variants.",
+        "A toast is not a control, and its five types are meanings rather than interaction states: the same reasoning as Alert's variants.",
       blocks: [
         {
           body: (
@@ -282,7 +282,7 @@ toast.promise(requestWithdrawal(), {
                 <Code>expand</Code> behaviour) rather than the toast itself
                 changing appearance. <strong>focus-visible</strong> and{" "}
                 <strong>pressed</strong> apply only to the action button a
-                toast can carry — a real <Code>Button</Code>-shaped element,
+                toast can carry: a real <Code>Button</Code>-shaped element,
                 audited on its own page. <strong>disabled</strong> is N/A: a
                 toast is not a control that can be turned off, only dismissed.
               </p>
@@ -301,7 +301,7 @@ toast.promise(requestWithdrawal(), {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "The live-region behaviour is sonner's own and is not reimplemented in this repository — documented here from sonner's own source rather than assumed.",
+        "The live-region behaviour is sonner's own and is not reimplemented in this repository: documented here from sonner's own source rather than assumed.",
       blocks: [
         {
           body: (
@@ -309,7 +309,7 @@ toast.promise(requestWithdrawal(), {
               items={[
                 {
                   k: "Live region",
-                  v: 'The toast list container carries aria-live="polite" and an accessible name from containerAriaLabel (default "Notifications") combined with the active hotkey label — announced at the next pause, not interrupting.',
+                  v: 'The toast list container carries aria-live="polite" and an accessible name from containerAriaLabel (default "Notifications") combined with the active hotkey label: announced at the next pause, not interrupting.',
                 },
                 {
                   k: "Per-toast focus",
@@ -338,7 +338,7 @@ toast.promise(requestWithdrawal(), {
               items={[
                 {
                   k: "Alt+T",
-                  v: "sonner's default hotkey (configurable via the hotkey prop) — moves focus into the toast list.",
+                  v: "sonner's default hotkey (configurable via the hotkey prop): moves focus into the toast list.",
                 },
                 {
                   k: "Tab / Shift+Tab",
@@ -350,7 +350,7 @@ toast.promise(requestWithdrawal(), {
                 },
                 {
                   k: "Enter / Space",
-                  v: "Activates a focused action or close button (native <button> behaviour) — no custom handling.",
+                  v: "Activates a focused action or close button (native <button> behaviour): no custom handling.",
                 },
               ]}
             />

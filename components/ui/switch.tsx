@@ -23,10 +23,11 @@ function Switch({
       className={cn(
         "peer group/switch relative inline-flex shrink-0 items-center rounded-full p-0.5",
         "transition-[background-color,box-shadow] duration-normal ease-enter",
-        "after:absolute after:-inset-x-3 after:-inset-y-2",
+        // 44×24 and 36×20 drawn, at least 44×44 to press.
+        "hit-area [--hit-inline:--spacing(1)] data-[size=default]:[--hit-block:--spacing(2.5)] data-[size=sm]:[--hit-block:--spacing(3)]",
         "data-[size=default]:h-6 data-[size=default]:w-11 data-[size=sm]:h-5 data-[size=sm]:w-9",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-        "aria-invalid:ring-[1.5px] aria-invalid:ring-destructive",
+        "focus-ring",
+        "invalid-ring",
         "data-[state=unchecked]:bg-chart-track",
         "data-[state=checked]:bg-action",
         "enabled:hover:brightness-[.92]",

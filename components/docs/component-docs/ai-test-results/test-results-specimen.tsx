@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Test,
   TestError,
@@ -63,11 +61,12 @@ export function TestResultsPreview() {
   );
 }
 
+const STATUSES = ["passed", "failed", "skipped", "running"] as const;
+
 export function TestResultsStateGrid() {
-  const statuses = ["passed", "failed", "skipped", "running"] as const;
   return (
     <StateGrid cols={4}>
-      {statuses.map((status) => (
+      {STATUSES.map((status) => (
         <StateCell key={status} label={status} note="Test row">
           <div className="w-full">
             <Test duration={status === "running" ? undefined : 14} name="adds line items" status={status} />

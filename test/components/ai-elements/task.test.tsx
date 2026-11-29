@@ -23,4 +23,15 @@ describe("Task", () => {
     await userEvent.setup().click(trigger);
     expect(trigger).toHaveAttribute("data-state", "closed");
   });
+  it("a running task is busy and its title shimmers", () => {
+    render(
+      <Task>
+        <TaskTrigger loading title="Searching" />
+      </Task>,
+    );
+    const trigger = screen.getByRole("button");
+    expect(trigger).toHaveAttribute("aria-busy", "true");
+    expect(trigger).toHaveClass("disclosure-row", "disclosure-row-quiet");
+    expect(screen.getByText("Searching")).toHaveClass("anim-shimmer-text");
+  });
 });

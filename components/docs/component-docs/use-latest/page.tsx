@@ -9,9 +9,9 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "use-latest",
   omitted: {
-    states: "useLatest returns a RefObject, not a rendered element — there is no hover, focus, loading or disabled state for a ref that is never drawn on screen.",
+    states: "useLatest returns a RefObject, not a rendered element: there is no hover, focus, loading or disabled state for a ref that is never drawn on screen.",
     accessibility: "A ref update never reaches the accessibility tree by itself; useLatest has no name, role or announcement because it renders nothing.",
-    keyboard: "Nothing here is focusable or reachable by Tab — the hook produces a value read from a callback, not an interactive target.",
+    keyboard: "Nothing here is focusable or reachable by Tab: the hook produces a value read from a callback, not an interactive target.",
     responsive: "useLatest tracks a value across renders, not a viewport; it behaves identically at every width, zoom level and text-spacing setting because it reads none of them.",
   },
   sections: [
@@ -85,21 +85,21 @@ function useAnalyserLoop(analyser: AnalyserNode | null) {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "useLatest<T>(value: T): RefObject<T>",
           body: (
             <Meta
               items={[
-                { k: "value", v: "T — the value to always be able to read the latest of, typically a prop or a callback." },
+                { k: "value", v: "The value to always be able to read the latest of, typically a prop or a callback." },
                 {
                   k: "returns",
-                  v: "RefObject<T>. ref.current is updated to value inside a useEffect after every render, never during render — so it is one commit behind while a render is in progress.",
+                  v: "RefObject<T>. ref.current is updated to value inside a useEffect after every render, never during render: so it is one commit behind while a render is in progress.",
                 },
                 {
                   k: "when to read it",
-                  v: "From a frame callback, an event handler, or a timer — anything that runs after the commit that set it. Never read ref.current while rendering.",
+                  v: "From a frame callback, an event handler, or a timer: anything that runs after the commit that set it. Never read ref.current while rendering.",
                 },
               ]}
             />

@@ -51,7 +51,10 @@ function TurnCheckpoints({ restores }: { restores: (Restore & { id: string })[] 
   ));
 }
 
-export function WorkspaceThread({
+/* Memoised: the workspace re-renders on every composer keystroke, and the
+   thread (every reply's markdown) must not re-render with it. Its props are
+   stable across keystrokes (onSend and speak are memoised by the caller). */
+export const WorkspaceThread = React.memo(function WorkspaceThread({
   transport,
   busy,
   starters,
@@ -150,4 +153,4 @@ export function WorkspaceThread({
       </Conversation>
     </TooltipProvider>
   );
-}
+});

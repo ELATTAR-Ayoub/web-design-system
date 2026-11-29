@@ -18,6 +18,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
   SidebarTrigger,
+  SidebarTriggerReserve,
   useSidebar,
 } from "@/components/ui/sidebar";
 import { NAV, ShellStage } from "@/components/ds/sidebar-specimens";
@@ -47,21 +48,17 @@ function DemoNav() {
   );
 }
 
-/* The toggle is the sidebar's own pinned one (reel 09): it holds the shell's
-   top-start slot expanded and collapsed, so it is never placed in this header,
-   which moves with the panel. The header only reserves that slot while the
-   toggle would otherwise sit over it: an offcanvas panel folded away, or a
-   panel on the far side. */
-const TOGGLE_RESERVE =
-  "size-8 shrink-0 group-has-[[data-slot=sidebar][data-side=left][data-state=expanded]]/sidebar-wrapper:hidden group-has-[[data-slot=sidebar][data-side=left][data-collapsible=icon]]/sidebar-wrapper:hidden";
-
+/* The toggle is the sidebar's own pinned one (reel 09): wherever it is written
+   it renders into the shell's corner slot, so it never moves with this
+   header. `SidebarTriggerReserve` holds its room, on its side, only while the
+   toggle would sit over the header. */
 function InsetHeader({ label, toggle = true }: { label: string; toggle?: boolean }) {
   return (
     <header className="optical optical-lg type-small flex shrink-0 items-center">
       {toggle ? (
         <>
-          <SidebarTrigger pinned />
-          <span aria-hidden data-slot="sidebar-toggle-reserve" className={TOGGLE_RESERVE} />
+          <SidebarTrigger />
+          <SidebarTriggerReserve />
         </>
       ) : null}
       <span className="type-label text-muted-foreground">{label}</span>
@@ -79,7 +76,7 @@ function Readout() {
   ];
 
   return (
-    <div className="p-6">
+    <div className="flex flex-col items-start gap-4 p-6">
       <dl className="grid max-w-xs grid-cols-2 gap-x-4 gap-y-2">
         {rows.map(([k, v]) => (
           <div key={k} className="contents">
@@ -91,13 +88,12 @@ function Readout() {
       <Button
         variant="outline"
         size="sm"
-        className="mt-4"
         onClick={toggleSidebar}
       >
         <Icon icon={PanelLeft} size="sm" tone="inherit" />
         toggleSidebar()
       </Button>
-      <p className="type-small mt-4 max-w-md text-muted-foreground">
+      <p className="type-small max-w-md text-muted-foreground">
         The trigger, the rail and <Kbd>⌘B</Kbd> all move
         these same four fields, and the result is written to a{" "}
         <code className="type-code">sidebar_state</code> cookie for seven days,

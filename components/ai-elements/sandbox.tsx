@@ -1,5 +1,3 @@
-"use client";
-
 import { Icon } from "@/components/ui/icon";
 import {
   Collapsible,
@@ -49,7 +47,7 @@ export const SandboxHeader = ({
     className={cn(
       // Vendored change: a sandbox is an ink surface in both themes, so its status pill sits on the ink surface like a badge on a figure.
       // The shared disclosure row on ink; the ring is inset because the card clips.
-      "disclosure-row optical optical-xl rounded-xl text-ink-foreground outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:rounded-b-none [&_[data-slot=badge]]:bg-ink-surface [&_[data-slot=badge]]:text-ink-muted",
+      "disclosure-row optical optical-xl rounded-xl text-ink-foreground hover:bg-ink-surface focus-visible:inset-ring-2 focus-visible:inset-ring-ring data-[state=open]:rounded-b-none [&_[data-slot=badge]]:bg-ink-surface [&_[data-slot=badge]]:text-ink-muted",
       className
     )}
     {...props}
@@ -68,7 +66,7 @@ export const SandboxContent = ({
   className,
   ...props
 }: SandboxContentProps) => (
-  <CollapsibleContent className={cn("outline-none", className)} {...props} />
+  <CollapsibleContent className={className} {...props} />
 );
 
 export type SandboxTabsProps = ComponentProps<typeof Tabs>;

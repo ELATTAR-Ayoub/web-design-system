@@ -4,6 +4,7 @@ import * as React from "react"
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { selectionControlStates } from "@/components/ui/checkbox"
 import { useReplayOnStateChange } from "@/components/ui/content-change"
 import { Disabled } from "@/components/ui/disabled"
 
@@ -52,11 +53,7 @@ function RadioGroupItem({
       className={cn(
         "group/radio-group-item peer",
         radioControlClassName,
-        "after:absolute after:-inset-x-3 after:-inset-y-2",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-        "disabled:cursor-not-allowed disabled:opacity-40",
-        "aria-invalid:ring-[1.5px] aria-invalid:ring-destructive",
-        "enabled:hover:ring-ring enabled:active:bg-accent",
+        selectionControlStates,
         "data-[state=checked]:bg-action data-[state=checked]:ring-0 enabled:data-[state=checked]:hover:brightness-[.92]",
         className
       )}

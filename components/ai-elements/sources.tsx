@@ -1,5 +1,3 @@
-"use client";
-
 import {
   Collapsible,
   CollapsibleContent,
@@ -32,10 +30,10 @@ export const SourcesTrigger = ({
   ...props
 }: SourcesTriggerProps) => (
   <CollapsibleTrigger
-    // Vendored change: a line of small text is a ~20px target; `after:` restores 44px without moving the layout.
-    // The quiet disclosure row (as reasoning), sized to its label.
+    // Vendored change: a line of small text is a ~28px row; `hit-area` reaches 8px above and below it
+    // without moving the layout. The shared disclosure row, sized to its label, in the link ink.
     className={cn(
-      "disclosure-row optical optical-sm relative max-w-fit rounded-lg outline-none after:absolute after:inset-x-0 after:-inset-y-2 focus-visible:ring-2 focus-visible:ring-ring",
+      "disclosure-row optical optical-sm hit-area relative max-w-fit rounded-lg [--hit-inline:--spacing(0)]",
       className
     )}
     {...props}
@@ -65,7 +63,7 @@ export const SourcesContent = ({
   ...props
 }: SourcesContentProps) => (
   <CollapsibleContent
-    className={cn("mt-3 flex w-fit flex-col gap-1.5 outline-none", className)}
+    className={cn("mt-3 flex w-fit flex-col gap-1.5", className)}
     {...props}
   />
 );
@@ -76,7 +74,7 @@ export type SourceProps = ComponentProps<"a">;
 export const Source = ({ className, href, title, children, ...props }: SourceProps) => (
   <a
     className={cn(
-      "optical optical-md flex items-center rounded-lg bg-muted transition-colors duration-fast ease-enter outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:bg-accent",
+      "optical optical-md flex items-center rounded-lg bg-muted focus-ring transition-colors duration-fast ease-enter hover:bg-accent active:bg-accent",
       className
     )}
     href={href}

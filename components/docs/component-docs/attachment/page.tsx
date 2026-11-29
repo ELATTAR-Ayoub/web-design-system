@@ -27,7 +27,7 @@ import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { meta } from "./meta";
 
 const ATTACHMENT_STATES = [
-  { state: "idle", label: "idle", note: "the resting fill — nothing in flight" },
+  { state: "idle", label: "idle", note: "the resting fill: nothing in flight" },
   { state: "uploading", label: "uploading", note: "spinner + shimmer" },
   { state: "processing", label: "processing", note: "sent, being read" },
   { state: "error", label: "error", note: "fill tints, the media turns red" },
@@ -42,7 +42,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A file in a conversation, with its remove control — the interactive part most call sites actually use. AttachmentMedia's preview dialog and AttachmentAction's download behaviour are shown under Examples.",
+        "A file in a conversation, with its remove control: the interactive part most call sites actually use. AttachmentMedia's preview dialog and AttachmentAction's download behaviour are shown under Examples.",
       render: (
         <Row>
           <Attachment>
@@ -116,7 +116,7 @@ export function PickedFile() {
       id: "variants",
       title: "Variants",
       description:
-        "orientation is horizontal (a row) or vertical (a tile); AttachmentMedia's own variant is icon or image, and image dims itself until the file is done or idle — what makes an upload look like it is still arriving.",
+        "orientation is horizontal (a row) or vertical (a tile); AttachmentMedia's own variant is icon or image, and image dims itself until the file is done or idle: what makes an upload look like it is still arriving.",
       label: "Media: icon and image",
       render: (
         <Panel note="the image variant dims itself until the state is done">
@@ -278,7 +278,7 @@ export function PickedFile() {
                 viewer and lose whatever they were reading. §5&rsquo;s table
                 calls a dialog the reversible one, and there is nothing here
                 to decide. The close control is a <Code>secondary</Code>{" "}
-                Button, not the stock ghost ✕ — this panel has no header band
+                Button, not the stock ghost ✕: this panel has no header band
                 for the ✕ to sit on, and a ghost control disappears into
                 whatever pixel of the photograph it lands on. The trigger is{" "}
                 <Code>AttachmentTrigger</Code>, the overlay control this
@@ -294,7 +294,7 @@ export function PickedFile() {
                 demands: the glyph rolls to a check through{" "}
                 <Code>IconSwap</Code> so the control confirms it heard you,
                 and a toast reports the outcome. It says <em>Saving</em>,
-                never <em>Saved</em> — a plain <Code>download</Code> anchor
+                never <em>Saved</em>: a plain <Code>download</Code> anchor
                 gives the page no completion event, so claiming the bytes
                 reached the disk would assert a capability this component
                 does not have.
@@ -302,8 +302,8 @@ export function PickedFile() {
               <p className="mt-3">
                 Both were briefly written as new exports and then folded
                 back. §5 grows a base component with a variant or a
-                parameter — that is how <Code>Button</Code>, <Code>Badge</Code>{" "}
-                and <Code>Alert</Code> already work — and a new component for
+                parameter: that is how <Code>Button</Code>, <Code>Badge</Code>{" "}
+                and <Code>Alert</Code> already work: and a new component for
                 one more branch is the wrong direction.
               </p>
             </Note>
@@ -384,8 +384,8 @@ export function PickedFile() {
         },
         {
           body: (
-            <Note tone="action" title="Reading the state model">
-              <Code>idle</Code> looks like <Code>done</Code> — a filled tile with no
+            <Note tone="action" title="Uploading and processing are different states">
+              <Code>idle</Code> looks like <Code>done</Code>: a filled tile with no
               edge; it only differs for the image variant, which is not dimmed.{" "}
               <Code>uploading</Code> and <Code>processing</Code> put the
               title on a shimmer, distinct states because a file mid-upload
@@ -404,7 +404,7 @@ export function PickedFile() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Attachment and its slots.",
       blocks: [
         {
@@ -457,7 +457,7 @@ export function PickedFile() {
               items={[
                 {
                   k: "AttachmentTrigger",
-                  v: "asChild (boolean, optional, defaults to false). An absolutely positioned button covering the whole tile, for when the tile itself opens the file — exists so an action can still sit on top without a button nesting inside a button.",
+                  v: "asChild (boolean, optional, defaults to false). An absolutely positioned button covering the whole tile, for when the tile itself opens the file: exists so an action can still sit on top without a button nesting inside a button.",
                 },
                 {
                   k: "AttachmentGroup",
@@ -508,10 +508,10 @@ export function PickedFile() {
             <Meta
               items={[
                 { k: "Tab / Shift+Tab", v: "Moves focus to AttachmentTrigger, then each AttachmentAction, in document order." },
-                { k: "Space / Enter", v: "Activates a trigger or an action — native <button> behaviour." },
+                { k: "Space / Enter", v: "Activates a trigger or an action: native <button> behaviour." },
                 {
                   k: "Inside the preview dialog",
-                  v: "Radix's Dialog primitive underlies the expanded-media view (AttachmentMedia's src), so Escape closes it and focus is trapped inside while it is open — see the Dialog page for the primitive's own keyboard contract.",
+                  v: "Radix's Dialog primitive underlies the expanded-media view (AttachmentMedia's src), so Escape closes it and focus is trapped inside while it is open: see the Dialog page for the primitive's own keyboard contract.",
                 },
               ]}
             />
@@ -524,7 +524,7 @@ export function PickedFile() {
       id: "responsive",
       title: "Responsive",
       description:
-        "A tile has no breakpoint classes of its own — every size is fixed regardless of viewport. What actually adapts to width is AttachmentGroup, which is a scroll container rather than a wrap-and-reflow grid.",
+        "A tile has no breakpoint classes of its own: every size is fixed regardless of viewport. What actually adapts to width is AttachmentGroup, which is a scroll container rather than a wrap-and-reflow grid.",
       blocks: [
         {
           body: (
@@ -532,23 +532,23 @@ export function PickedFile() {
               items={[
                 {
                   k: "Attachment sizing",
-                  v: "size (default/sm/xs) and orientation are caller-chosen props, not viewport-driven — a tile does not shrink itself at a narrow width; a caller reaching for a smaller footprint on mobile passes size=\"sm\" explicitly, same as at any width.",
+                  v: "size (default/sm/xs) and orientation are caller-chosen props, not viewport-driven: a tile does not shrink itself at a narrow width; a caller reaching for a smaller footprint on mobile passes size=\"sm\" explicitly, same as at any width.",
                 },
                 {
                   k: "AttachmentGroup",
-                  v: "flex min-w-0 gap-3 overflow-x-auto with scroll-fade-x, snap-x snap-mandatory and scrollbar-none — a horizontally scrolling, snapping strip at every width rather than a grid that wraps to more rows on a wide screen. The row overflows sideways by design; nothing about it is expected to fit without scrolling once there are enough files.",
+                  v: "flex min-w-0 gap-3 overflow-x-auto with scroll-fade-x, snap-x snap-mandatory and scrollbar-none: a horizontally scrolling, snapping strip at every width rather than a grid that wraps to more rows on a wide screen. The row overflows sideways by design; nothing about it is expected to fit without scrolling once there are enough files.",
                 },
                 {
                   k: "Titles and descriptions",
-                  v: "AttachmentTitle and AttachmentDescription both truncate (block min-w-0 truncate) rather than wrap, at every size and width — a long filename ellipsises instead of growing the tile's height.",
+                  v: "AttachmentTitle and AttachmentDescription both truncate (block min-w-0 truncate) rather than wrap, at every size and width: a long filename ellipsises instead of growing the tile's height.",
                 },
                 {
                   k: "Preview dialog",
-                  v: "The expanded-media Dialog (AttachmentMedia's src) is max-w-3xl sm:max-w-3xl — capped the same both below and above the sm breakpoint, so it never grows past a readable width on a large monitor.",
+                  v: "The expanded-media Dialog (AttachmentMedia's src) is max-w-3xl sm:max-w-3xl: capped the same both below and above the sm breakpoint, so it never grows past a readable width on a large monitor.",
                 },
                 {
                   k: "RTL / 200% zoom",
-                  v: "Measured with no overflow under RTL or 200% text zoom — the tile's fixed-width media well and truncating text columns hold their footprint in both.",
+                  v: "Measured with no overflow under RTL or 200% text zoom: the tile's fixed-width media well and truncating text columns hold their footprint in both.",
                 },
               ]}
             />

@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 import { QuestionExamples, QuestionShowcase, QuestionStateGrid } from "./question-specimen";
@@ -42,7 +42,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It composes the system&apos;s own Button and Textarea.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It composes the system&apos;s own Button and Textarea.
         </p>
       ),
     },
@@ -88,12 +88,12 @@ export const spec: ComponentDocSpec = {
                 <strong>rest</strong>: nothing chosen, the textarea empty, and Submit disabled until there is a choice or non-blank text.{" "}
                 <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: inherited from Button on options and
                 Submit, and from Textarea on the input. A chosen option switches from the quiet secondary (on bg-background) to the default variant and carries{" "}
-                <code className="type-code">aria-checked</code>. <strong>disabled</strong>: <code className="type-code">disabled</code> on
+                <Code>aria-checked</Code>. <strong>disabled</strong>: <Code>disabled</Code> on
                 Question disables every option, the input and Submit, and the submit handler returns early. <strong>loading</strong>: while
-                an async onSubmit runs the form is <code className="type-code">aria-busy</code> and QuestionSubmit shows Button&rsquo;s{" "}
-                <code className="type-code">loading</code> spinner; a second submit is ignored. <strong>error</strong>: if onSubmit rejects,
+                an async onSubmit runs the form is <Code>aria-busy</Code> and QuestionSubmit shows Button&rsquo;s{" "}
+                <Code>loading</Code> spinner; a second submit is ignored. <strong>error</strong>: if onSubmit rejects,
                 a destructive Alert under the form says &ldquo;Your answer was not sent&rdquo; with the next step, and the answer is kept so
-                Submit retries it. <strong>success</strong>: N/A on the form — the caller swaps in its own sent state (the workspace
+                Submit retries it. <strong>success</strong>: N/A on the form. The caller swaps in its own sent state (the workspace
                 replaces the form with a summary). <strong>empty</strong>: an unanswered form is the rest state; a form
                 with no options is just a text question.
               </p>
@@ -123,7 +123,7 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: `Read from ${SRC}.`,
       blocks: [
         {
@@ -132,7 +132,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "QuestionValue", v: "{ selectedValues: readonly string[]; text: string }." },
-                { k: "QuestionResponse", v: "{ selectedValues: readonly string[]; text?: string } — what onSubmit receives; text is trimmed and absent when blank." },
+                { k: "QuestionResponse", v: "{ selectedValues: readonly string[]; text?: string }. What onSubmit receives; text is trimmed and absent when blank." },
               ]}
             />
           ),
@@ -143,11 +143,11 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "selectionMode?", v: '"single" | "multiple", default "single".' },
-                { k: "defaultValue?", v: "QuestionValue, default empty — the initial answer when uncontrolled." },
-                { k: "value?", v: "QuestionValue — controlled answer." },
-                { k: "onValueChange?", v: "(value: QuestionValue) => void — called on every choice and keystroke, controlled or not." },
-                { k: "onSubmit?", v: "(response: QuestionResponse, event) => void | Promise<void> — not called when disabled, unanswered or already submitting. While a returned promise is pending the form is aria-busy and Submit shows its spinner; a rejection shows the \"Your answer was not sent\" Alert and keeps the answer for a retry." },
-                { k: "disabled?", v: "boolean, default false — disables the whole form." },
+                { k: "defaultValue?", v: "QuestionValue, default empty. The initial answer when uncontrolled." },
+                { k: "value?", v: "QuestionValue: controlled answer." },
+                { k: "onValueChange?", v: "(value: QuestionValue) => void. Called on every choice and keystroke, controlled or not." },
+                { k: "onSubmit?", v: "(response: QuestionResponse, event) => void | Promise<void>, not called when disabled, unanswered or already submitting. While a returned promise is pending the form is aria-busy and Submit shows its spinner; a rejection shows the \"Your answer was not sent\" Alert and keeps the answer for a retry." },
+                { k: "disabled?", v: "boolean, default false. Disables the whole form." },
                 { k: "className?", v: "string" },
                 { k: "...props", v: "form props except defaultValue, onSubmit and value." },
               ]}
@@ -162,10 +162,10 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "value", v: "string, required — the identity returned in selectedValues, and the label when there are no children." },
-                { k: "children?", v: "ReactNode — the visible label." },
-                { k: "variant?", v: 'Button variant — defaults to "default" when chosen and "secondary" on bg-background otherwise.' },
-                { k: "disabled?", v: "boolean — in addition to the form's own disabled." },
+                { k: "value", v: "string, required. The identity returned in selectedValues, and the label when there are no children." },
+                { k: "children?", v: "ReactNode. The visible label." },
+                { k: "variant?", v: 'Button variant: defaults to "default" when chosen and "secondary" on bg-background otherwise.' },
+                { k: "disabled?", v: "boolean. In addition to the form's own disabled." },
                 { k: "...props", v: 'Button props except value. role is "radio" or "checkbox"; type is "button".' },
               ]}
             />
@@ -173,7 +173,7 @@ export const spec: ComponentDocSpec = {
         },
         { label: "QuestionInput", body: <Meta items={[{ k: "...props", v: "Textarea props except value and defaultValue (the value is the form's text). min-h-20; disabled follows the form." }]} /> },
         { label: "QuestionActions", body: <Meta items={[{ k: "...props", v: "div props. Right-aligned row." }]} /> },
-        { label: "QuestionSubmit", body: <Meta items={[{ k: "children?", v: 'ReactNode, default "Submit".' }, { k: "loading?", v: "boolean — defaults to the form's own submitting state, so an async onSubmit shows without wiring." }, { k: "...props", v: "Button props. type=\"submit\"; disabled while the form is disabled or has no choice and no non-blank text." }]} /> },
+        { label: "QuestionSubmit", body: <Meta items={[{ k: "children?", v: 'ReactNode, default "Submit".' }, { k: "loading?", v: "boolean. Defaults to the form's own submitting state, so an async onSubmit shows without wiring." }, { k: "...props", v: "Button props. type=\"submit\"; disabled while the form is disabled or has no choice and no non-blank text." }]} /> },
       ],
     },
     {
@@ -204,7 +204,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action">
               The AgentWorkspace uses Question for the run&apos;s handoff in{" "}
-              <code className="type-code">components/agent/workspace/run-inline.tsx</code>: &quot;Who should take this over?&quot; with the
+              <Code>components/agent/workspace/run-inline.tsx</Code>: &quot;Who should take this over?&quot; with the
               owners as single-choice options, a note field and a &quot;Hand off&quot; submit; once sent, a summary replaces the form. The
               vendored copy has no &quot;Vendored change:&quot; comments in its source: it differs from upstream only in being built on the
               system&apos;s Button and Textarea, so it takes their tokens, sizes and states.

@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
@@ -268,10 +268,12 @@ export const WebPreviewBody = ({
             <AlertTitle>The preview did not load</AlertTitle>
             <AlertDescription>
               {error === true ? "Check the address, then reload." : error}
-              <Button className="mt-2" onClick={handleRetry} size="sm" variant="outline">
+            </AlertDescription>
+            <AlertAction>
+              <Button onClick={handleRetry} variant="outline">
                 Reload
               </Button>
-            </AlertDescription>
+            </AlertAction>
           </Alert>
         </div>
       )}
@@ -304,12 +306,12 @@ export const WebPreviewConsole = ({
       {...props}
     >
       {/* The shared disclosure row, on ink: same radius as the console it fills, square at the seam when open. */}
-      <CollapsibleTrigger className="disclosure-row optical optical-md rounded-lg text-ink-foreground outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:rounded-b-none">
+      <CollapsibleTrigger className="disclosure-row optical optical-md rounded-lg text-ink-foreground hover:bg-ink-surface focus-visible:inset-ring-2 focus-visible:inset-ring-ring data-[state=open]:rounded-b-none">
         <Icon className="text-ink-muted" icon={TerminalIcon} />
         <span className="min-w-0 flex-1 truncate type-nav">Console</span>
         <Icon className="text-ink-muted" data-disclosure-chevron="" icon={ChevronDownIcon} />
       </CollapsibleTrigger>
-      <CollapsibleContent className="optical-inline optical-md pb-3 outline-none">
+      <CollapsibleContent className="optical-inline optical-md pb-3">
         <div className="max-h-48 space-y-1 overflow-y-auto">
           {logs.length === 0 ? (
             <p className="text-ink-muted">No console output</p>

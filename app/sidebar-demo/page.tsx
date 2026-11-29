@@ -40,6 +40,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Kbd } from "@/components/ui/kbd";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 const NAV = [
   { label: "Overview", icon: CircleGauge, count: null },
@@ -59,6 +60,8 @@ const SIDES = ["left", "right"] as const;
 const VARIANTS = ["sidebar", "floating", "inset"] as const;
 const COLLAPSIBLES = ["offcanvas", "icon", "none"] as const;
 
+/** One shell setting: a segmented choice, so the current value reads as
+ *  selected (and is announced as pressed) rather than as a filled button. */
 function ShellSetting<T extends string>({
   label,
   value,
@@ -73,18 +76,21 @@ function ShellSetting<T extends string>({
   return (
     <div className="flex flex-col gap-2">
       <span className="type-small text-muted-foreground">{label}</span>
-      <div className="flex flex-wrap gap-2">
+      <ToggleGroup
+        type="single"
+        value={value}
+        aria-label={label}
+        // An empty value is the deselect gesture; one option stays chosen.
+        onValueChange={(next) => {
+          if (next) onChange(next as T);
+        }}
+      >
         {options.map((option) => (
-          <Button
-            key={option}
-            size="sm"
-            variant={value === option ? "default" : "outline"}
-            onClick={() => onChange(option)}
-          >
+          <ToggleGroupItem key={option} value={option}>
             {option}
-          </Button>
+          </ToggleGroupItem>
         ))}
-      </div>
+      </ToggleGroup>
     </div>
   );
 }
@@ -212,7 +218,7 @@ export default function SidebarDemoPage() {
           <span className="type-small text-muted-foreground">{active}</span>
           <div className="ms-auto flex items-center gap-2">
             <span className="type-small hidden text-muted-foreground sm:inline">
-              Toggle with
+              Shortcut
             </span>
             <Kbd>⌘</Kbd>
             <Kbd>B</Kbd>
@@ -254,24 +260,24 @@ export default function SidebarDemoPage() {
           </section>
 
           <div className="max-w-2xl space-y-4">
-            <h1 className="type-h2 text-foreground">The live sidebar</h1>
-            <p className="type-body">
-              Four things here need a viewport and cannot be shown in a boxed
+            <h1 className="type-h2 text-foreground">What only a full viewport can show</h1>
+            <p className="type-body text-muted-foreground">
+              Four behaviours need a viewport and cannot be shown in a boxed
               specimen.
             </p>
             <ul className="space-y-3">
-              <li className="type-small flex gap-3 text-muted-foreground">
+              <li className="optical-mark type-small text-muted-foreground">
                 <Badge variant="outline">1</Badge>
                 <span>
-                  <strong className="text-foreground">Collapsing.</strong> Hit
-                  the trigger, or press ⌘B. The trigger is pinned: it stays in
-                  the same corner expanded and collapsed, so a second click
-                  undoes the first. In rail mode the panel narrows to the icon
+                  <strong className="text-foreground">Collapsing.</strong> The
+                  trigger and ⌘B fold the panel. The trigger is pinned: it
+                  stays in the same corner expanded and collapsed, so a second
+                  press undoes the first. In rail mode the panel narrows to the icon
                   column and every label is replaced by a tooltip; off-canvas,
                   it leaves entirely.
                 </span>
               </li>
-              <li className="type-small flex gap-3 text-muted-foreground">
+              <li className="optical-mark type-small text-muted-foreground">
                 <Badge variant="outline">2</Badge>
                 <span>
                   <strong className="text-foreground">The rail.</strong> The
@@ -279,20 +285,20 @@ export default function SidebarDemoPage() {
                   along its whole length.
                 </span>
               </li>
-              <li className="type-small flex gap-3 text-muted-foreground">
+              <li className="optical-mark type-small text-muted-foreground">
                 <Badge variant="outline">3</Badge>
                 <span>
                   <strong className="text-foreground">The mobile sheet.</strong>{" "}
-                  Narrow the window past 768px and the panel stops being a
-                  panel: it becomes a Sheet over a scrim, at 18rem.
+                  Under 768px the panel stops being a panel: it becomes a
+                  Sheet over a scrim, at 18rem.
                 </span>
               </li>
-              <li className="type-small flex gap-3 text-muted-foreground">
+              <li className="optical-mark type-small text-muted-foreground">
                 <Badge variant="outline">4</Badge>
                 <span>
                   <strong className="text-foreground">Persistence.</strong> The
                   open state is written to a cookie for seven days, so a reload
-                  keeps it. Toggle it and refresh.
+                  keeps it.
                 </span>
               </li>
             </ul>

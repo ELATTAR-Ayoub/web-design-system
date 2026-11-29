@@ -56,6 +56,26 @@ describe("CodeBlock copy control", () => {
     expect(screen.queryByRole("button", { name: "Copied" })).not.toBeInTheDocument();
   });
 
+  it("a `copy` prop replaces the clipboard write and drives the same states", async () => {
+    const user = setup();
+    const clipboard = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
+    const write = vi.fn().mockResolvedValue(undefined);
+    render(<CodeBlock code="npm i" language="bash" copy={write} />);
+
+    await user.click(screen.getByRole("button", { name: "Copy code" }));
+    expect(write).toHaveBeenCalledWith("npm i");
+    expect(clipboard).not.toHaveBeenCalled();
+    await waitFor(() => expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument());
+  });
+
+  it("a failed write names the failure on the control itself", async () => {
+    const user = setup();
+    render(<CodeBlock code="npm i" copy={() => Promise.reject(new Error("denied"))} />);
+
+    await user.click(screen.getByRole("button", { name: "Copy code" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Copy failed" })).toBeInTheDocument());
+  });
+
   it("also carries the copy control on an unrecognised language, not only a highlighted one", () => {
     render(<CodeBlock code="plain text" />);
     expect(screen.getByRole("button", { name: "Copy code" })).toBeInTheDocument();

@@ -106,7 +106,7 @@ export function QueueShowcase() {
     <Panel label="Queue" note={`${messages.length} queued`}>
       <div className="mx-auto w-full max-w-md">
         {messages.length === 0 ? (
-          <p className="type-small text-muted-foreground">Nothing queued — the workspace renders no Queue at all.</p>
+          <p className="type-small text-muted-foreground">Nothing queued: the workspace renders no Queue at all.</p>
         ) : (
           <Queue>
             <QueueSection>

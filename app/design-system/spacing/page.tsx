@@ -6,9 +6,12 @@ import {
   Meta,
   PageFootNav,
 } from "@/components/ds/kit";
+import { cn } from "@/lib/utils";
 import { SpacingStep } from "@/components/ds/token-swatch";
 
 import { OpticalSpecimen } from "./optical-specimen";
+import { OpticalUtilities } from "./optical-utilities";
+import { DOC_TILE } from "@/components/docs/layout/tile";
 
 const SPACING = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24];
 
@@ -89,6 +92,20 @@ export default function SpacingPage() {
       </DsSection>
 
       <DsSection
+        id="optical-utilities"
+        toc="Optical utilities"
+        title="Every icon-and-label shape has one utility"
+        description={
+          <>
+            The whole optical block of <Code>styles/utilities.css</Code>, each drawn once with the class doing the
+            work. Pick the shape&rsquo;s utility and a size; never re-type the padding it derives.
+          </>
+        }
+      >
+        <OpticalUtilities />
+      </DsSection>
+
+      <DsSection
         id="radius"
         toc="Radius"
         title="Corners soften as the surface grows"
@@ -100,7 +117,7 @@ export default function SpacingPage() {
       >
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {RADII.map((r) => (
-            <div key={r.name} className="flex flex-col items-start gap-3 rounded-xl bg-muted p-5">
+            <div key={r.name} className={cn(DOC_TILE, "items-start")}>
               <i className={`block size-16 bg-background ring-[1.5px] ring-action-ink ring-inset ${r.cls}`} />
               <span className="type-nav text-foreground">
                 {r.name}

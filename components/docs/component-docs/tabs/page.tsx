@@ -10,7 +10,7 @@ export const spec: ComponentDocSpec = {
   name: "tabs",
   omitted: {
     responsive:
-      "TabsList lays out its triggers with flex and w-fit and has no overflow-x-auto built into tabs.tsx — a horizontal list with more triggers than a narrow viewport can hold overflows rather than scrolling or wrapping on its own. Switching to orientation=\"vertical\" is a prop a caller sets deliberately, not a runtime response to width, so it is documented under Variants rather than here.",
+      "TabsList lays out its triggers with flex and w-fit and has no overflow-x-auto built into tabs.tsx: a horizontal list with more triggers than a narrow viewport can hold overflows rather than scrolling or wrapping on its own. Switching to orientation=\"vertical\" is a prop a caller sets deliberately, not a runtime response to width, so it is documented under Variants rather than here.",
   },
   sections: [
     {
@@ -80,7 +80,7 @@ export function PullFeedTabs() {
       id: "variants",
       title: "Variants",
       description:
-        "default is the system segmented control: a bg-muted segmented-track, optical-sm optical-pill triggers (28px), and a segmented-thumb in bg-background that physically slides between them — the thumb's radius is the segment's own half-height and the track adds its padding to it, so the two curves share a centre. line travels as a 2px rule in the action ink under 40px (optical-lg, rounded-md) text triggers instead — for a lighter-weight tab set that should not compete visually with a filled control nearby.",
+        "default is the system segmented control: a bg-muted segmented-track, optical-sm optical-pill triggers (28px), and a segmented-thumb in bg-background that physically slides between them, the thumb's radius is the segment's own half-height and the track adds its padding to it, so the two curves share a centre. line travels as a 2px rule in the action ink under 40px (optical-lg, rounded-md) text triggers instead: for a lighter-weight tab set that should not compete visually with a filled control nearby.",
       label: "default vs. line",
       render: (
         <div className="max-w-md space-y-8">
@@ -132,14 +132,14 @@ export function PullFeedTabs() {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              A group with an active option owns <strong>one pill that travels</strong> —
+              A group with an active option owns <strong>one pill that travels</strong> :
               options never light their own background. Instead of every trigger owning its
               own selected fill and one blinking on while another blinks off, the list
               measures the active trigger&rsquo;s layout box and physically slides a single
               indicator to it, landing with a state-change squash. You see{" "}
               <em>where the selection went</em>, which per-trigger backgrounds cannot show.
               The same <Code>useActiveIndicator</Code> hook backs the sidebar&rsquo;s active
-              row for the identical reason — one definition of the travel and the squash,
+              row for the identical reason: one definition of the travel and the squash,
               reused everywhere a group has exactly one active option.
             </p>
           ),
@@ -151,7 +151,7 @@ export function PullFeedTabs() {
       id: "examples",
       title: "Examples",
       description:
-        "Vertical orientation, and a disabled trigger — arrow navigation skips it and it cannot be activated.",
+        "Vertical orientation, and a disabled trigger: arrow navigation skips it and it cannot be activated.",
       label: "Vertical orientation and a disabled trigger",
       render: (
         <div className="space-y-8">
@@ -201,7 +201,7 @@ export function PullFeedTabs() {
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "Tabs",
@@ -235,7 +235,7 @@ export function PullFeedTabs() {
                 },
                 {
                   k: "...props",
-                  v: "Every Radix TabsPrimitive.List prop, forwarded directly. TabsList also reads its selected trigger via useActiveIndicator internally — no extra wiring needed at the call site.",
+                  v: "Every Radix TabsPrimitive.List prop, forwarded directly. TabsList also reads its selected trigger via useActiveIndicator internally: no extra wiring needed at the call site.",
                 },
               ]}
             />
@@ -256,7 +256,7 @@ export function PullFeedTabs() {
                 },
                 {
                   k: "aria-invalid",
-                  v: "boolean. Turns the trigger's label the destructive ink — for a tab whose panel holds a field that failed validation, so the reader can find it from the strip.",
+                  v: "boolean. Turns the trigger's label the destructive ink: for a tab whose panel holds a field that failed validation, so the reader can find it from the strip.",
                 },
                 {
                   k: "Box",
@@ -304,7 +304,7 @@ export function PullFeedTabs() {
       id: "states",
       title: "States",
       description:
-        "Hover, focus-visible and press are live on the triggers below — interact with them directly. An idle default trigger takes a faint bg-background/50 wash on hover and /70 while pressed (the thumb alone marks the selection); a line trigger takes the accent fill on hover.",
+        "Hover, focus-visible and press are live on the triggers below. An idle default trigger takes a faint bg-background/50 wash on hover and /70 while pressed (the thumb alone marks the selection); a line trigger takes the accent fill on hover.",
       blocks: [
         {
           body: (
@@ -317,7 +317,7 @@ export function PullFeedTabs() {
                   </TabsList>
                 </Tabs>
               </StateCell>
-              <StateCell label="hover" note="Hover the unselected tab">
+              <StateCell label="hover" note="The unselected tab takes a faint wash">
                 <Tabs defaultValue="a">
                   <TabsList>
                     <TabsTrigger value="a">Odds</TabsTrigger>
@@ -325,7 +325,7 @@ export function PullFeedTabs() {
                   </TabsList>
                 </Tabs>
               </StateCell>
-              <StateCell label="focus-visible" note="Tab to a trigger">
+              <StateCell label="focus-visible" note="Ring on keyboard focus">
                 <Tabs defaultValue="a">
                   <TabsList>
                     <TabsTrigger value="a">Odds</TabsTrigger>
@@ -341,7 +341,7 @@ export function PullFeedTabs() {
                   </TabsList>
                 </Tabs>
               </StateCell>
-              <StateCell label="pressed" note="Click and hold a trigger">
+              <StateCell label="pressed" note="A deeper wash while held">
                 <Tabs defaultValue="a">
                   <TabsList>
                     <TabsTrigger value="a">Odds</TabsTrigger>
@@ -349,7 +349,7 @@ export function PullFeedTabs() {
                   </TabsList>
                 </Tabs>
               </StateCell>
-              <StateCell label="invalid" note="aria-invalid — its panel has an error">
+              <StateCell label="invalid" note="aria-invalid: its panel has an error">
                 <Tabs defaultValue="a">
                   <TabsList>
                     <TabsTrigger value="a">Odds</TabsTrigger>
@@ -378,7 +378,7 @@ export function PullFeedTabs() {
               <p>
                 <strong>loading</strong> and <strong>success</strong> are N/A
                 (an error inside a panel is the invalid row above): switching tabs is a synchronous,
-                client-side reveal of already-rendered content — there is no request in
+                client-side reveal of already-rendered content: there is no request in
                 flight for Tabs to represent, and no effect to inject. A tab panel that
                 itself fetches data owns its own loading/error state inside{" "}
                 <Code>TabsContent</Code>; Tabs the control has nothing to show for that.
@@ -420,7 +420,7 @@ export function PullFeedTabs() {
                 },
                 {
                   k: "Activation model",
-                  v: "Automatic by default — moving focus with the arrow keys also selects the tab and swaps the panel. This matches native OS tab-strip behaviour and is what Radix ships without extra configuration.",
+                  v: "Automatic by default: moving focus with the arrow keys also selects the tab and swaps the panel. This matches native OS tab-strip behaviour and is what Radix ships without extra configuration.",
                 },
               ]}
             />

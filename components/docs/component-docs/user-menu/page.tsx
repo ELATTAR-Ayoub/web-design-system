@@ -39,9 +39,9 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "The account row a sidebar footer needs: identity, and a dropdown of actions. Click the row to open it.",
+        "The account row a sidebar footer needs: identity, and a dropdown of actions that the row opens.",
       render: (
-        <PartStage className="w-72 rounded-none border-0">
+        <PartStage className="w-72 rounded-none">
           <SidebarFooter>
             <UserMenu user={USER} items={ITEMS} />
           </SidebarFooter>
@@ -58,7 +58,7 @@ export const spec: ComponentDocSpec = {
       notes: (
         <p className="type-small max-w-2xl text-muted-foreground">
           Pulls in <Code>avatar</Code>, <Code>dropdown-menu</Code> and{" "}
-          <Code>sidebar</Code> as registry dependencies — <Code>UserMenu</Code>{" "}
+          <Code>sidebar</Code> as registry dependencies: <Code>UserMenu</Code>{" "}
           renders <Code>SidebarMenu</Code> / <Code>SidebarMenuItem</Code> and
           calls <Code>useSidebar()</Code>, so it only ever works inside a{" "}
           <Code>SidebarProvider</Code>.
@@ -70,7 +70,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "items has no default — a default list would ship invented product actions (\"Upgrade to Pro\", \"Billing\") into the chassis. Every consumer supplies its own.",
+        "items has no default: a default list would ship invented product actions (\"Upgrade to Pro\", \"Billing\") into the chassis. Every consumer supplies its own.",
       language: "tsx",
       code: `import { BadgeCheck, CreditCard, LogOut } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
@@ -92,19 +92,19 @@ const items: UserMenuItem[] = [
       id: "examples",
       title: "Examples",
       description:
-        "Identity always resolves to something visible — AvatarFallback draws initials from the name whenever no avatar prop is passed, or while one is loading, or after one fails — and the destructive group is optional.",
+        "Identity always resolves to something visible (AvatarFallback draws initials from the name whenever no avatar prop is passed, or while one is loading, or after one fails) and the destructive group is optional.",
       label: "Compositions",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel label="Initials fallback" note="No avatar prop" flush>
-            <PartStage className="w-full rounded-none border-0">
+            <PartStage className="w-full rounded-none">
               <SidebarFooter>
                 <UserMenu user={USER} items={ITEMS} />
               </SidebarFooter>
             </PartStage>
           </Panel>
           <Panel label="No destructive group" flush>
-            <PartStage className="w-full rounded-none border-0">
+            <PartStage className="w-full rounded-none">
               <SidebarFooter>
                 <UserMenu user={USER} items={NO_DESTRUCTIVE_ITEMS} />
               </SidebarFooter>
@@ -114,7 +114,7 @@ const items: UserMenuItem[] = [
       ),
       source: `<div className="grid gap-4 lg:grid-cols-2">
   <Panel label="Initials fallback" note="No avatar prop" flush>
-    <PartStage className="w-full rounded-none border-0">
+    <PartStage className="w-full rounded-none">
       <SidebarFooter>
         <UserMenu
           user={{ name: "Ayoub Elattar", email: "ayoub@eclipsevault.example" }}
@@ -124,7 +124,7 @@ const items: UserMenuItem[] = [
     </PartStage>
   </Panel>
   <Panel label="No destructive group" flush>
-    <PartStage className="w-full rounded-none border-0">
+    <PartStage className="w-full rounded-none">
       <SidebarFooter>
         <UserMenu
           user={{ name: "Ayoub Elattar", email: "ayoub@eclipsevault.example" }}
@@ -140,12 +140,19 @@ const items: UserMenuItem[] = [
       id: "states",
       title: "States",
       description:
-        "UserMenu takes a resolved user, so the two states before it are the caller's to draw — in the same SidebarMenuButton row, at the same size, so the footer does not jump when the session lands. Loading is the identity as a Skeleton (avatar circle, name and email line boxes) on a busy, disabled row. A failed session load is a row that says so and is itself the retry.",
-      label: "Session: loading · error",
+        "Signed in, the row rests in muted ink, takes the accent fill on hover and while its menu is open, and draws the focus ring from the keyboard; the destructive item sits at the end of the menu in the destructive ink. UserMenu takes a resolved user, so the two states before it are the caller's to draw: in the same SidebarMenuButton row, at the same size, so the footer does not jump when the session lands. Loading is the identity as a Skeleton (avatar circle, name and email line boxes) on a busy, disabled row. A failed session load is a row that says so and is itself the retry.",
+      label: "Session: signed in · loading · error",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
+          <Panel label="signed in" note="Hover and open take the accent fill; the ring on keyboard focus" flush>
+            <PartStage className="w-full rounded-none">
+              <SidebarFooter>
+                <UserMenu user={USER} items={ITEMS} />
+              </SidebarFooter>
+            </PartStage>
+          </Panel>
           <Panel label="loading" note="Skeleton at the identity's footprint" flush>
-            <PartStage className="w-full rounded-none border-0">
+            <PartStage className="w-full rounded-none">
               <SidebarFooter>
                 <SidebarMenu>
                   <SidebarMenuItem>
@@ -167,7 +174,7 @@ const items: UserMenuItem[] = [
             </PartStage>
           </Panel>
           <Panel label="error" note="The row is the retry" flush>
-            <PartStage className="w-full rounded-none border-0">
+            <PartStage className="w-full rounded-none">
               <SidebarFooter>
                 <SidebarMenu>
                   <SidebarMenuItem>
@@ -178,7 +185,7 @@ const items: UserMenuItem[] = [
                           Couldn&rsquo;t load your account
                         </span>
                         <span className="type-small truncate text-muted-foreground">
-                          Select to try again
+                          Try again
                         </span>
                       </span>
                       <Icon icon={RotateCw} tone="subtle" />
@@ -219,7 +226,7 @@ if (session.status === "error") {
           <Icon icon={CircleAlert} tone="error" />
           <span className="grid min-w-0 flex-1">
             <span className="type-nav truncate text-foreground">Couldn't load your account</span>
-            <span className="type-small truncate text-muted-foreground">Select to try again</span>
+            <span className="type-small truncate text-muted-foreground">Try again</span>
           </span>
           <Icon icon={RotateCw} tone="subtle" />
         </SidebarMenuButton>
@@ -233,7 +240,7 @@ return <UserMenu user={session.user} items={items} />;`,
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       blocks: [
         {
           label: "UserMenu",
@@ -242,11 +249,11 @@ return <UserMenu user={session.user} items={items} />;`,
               items={[
                 {
                   k: "user",
-                  v: "{ name: string; email: string; avatar?: string } — required. avatar missing or failing to load falls back to initials drawn from name.",
+                  v: "{ name: string; email: string; avatar?: string }, required. avatar missing or failing to load falls back to initials drawn from name.",
                 },
                 {
                   k: "items",
-                  v: "UserMenuItem[] — required, no default. Rendered in two groups: everything not marked destructive, then a separator (space, not a line), then every destructive item.",
+                  v: "UserMenuItem[]: required, no default. Rendered in two groups: everything not marked destructive, then a separator (space, not a line), then every destructive item.",
                 },
               ]}
             />
@@ -257,12 +264,12 @@ return <UserMenu user={session.user} items={items} />;`,
           body: (
             <Meta
               items={[
-                { k: "label", v: "string — required." },
+                { k: "label", v: "string: required." },
                 {
                   k: "icon",
-                  v: 'React.ReactNode — required. A rendered element, e.g. <Icon icon={BadgeCheck} />, not a bare component reference: this module is a client component and the pages that use it are server components, and a bare LucideIcon function cannot cross that boundary.',
+                  v: 'React.ReactNode: required. A rendered element, e.g. <Icon icon={BadgeCheck} />, not a bare component reference: this module is a client component and the pages that use it are server components, and a bare LucideIcon function cannot cross that boundary.',
                 },
-                { k: "onSelect", v: "() => void — optional." },
+                { k: "onSelect", v: "() => void: optional." },
                 {
                   k: "destructive",
                   v: "boolean, default false. Rendered in the destructive tone, in its own group below a separator.",
@@ -288,11 +295,11 @@ return <UserMenu user={session.user} items={items} />;`,
                 },
                 {
                   k: "Menu",
-                  v: "Radix DropdownMenuContent, role=\"menu\" with role=\"menuitem\" rows, managed entirely by Radix — focus trapping, typeahead and outside-click dismissal all come from the primitive.",
+                  v: "Radix DropdownMenuContent, role=\"menu\" with role=\"menuitem\" rows, managed entirely by Radix: focus trapping, typeahead and outside-click dismissal all come from the primitive.",
                 },
                 {
                   k: "Destructive items",
-                  v: "Rendered in DropdownMenuItem's destructive tone and set apart from ordinary actions by their own group after a DropdownMenuSeparator (8px of space, no rule) — position as well as colour. Always visible in the open menu, never revealed on hover.",
+                  v: "Rendered in DropdownMenuItem's destructive tone and set apart from ordinary actions by their own group after a DropdownMenuSeparator (8px of space, no rule): position as well as colour. Always visible in the open menu, never revealed on hover.",
                 },
                 {
                   k: "Identity header",
@@ -308,7 +315,7 @@ return <UserMenu user={session.user} items={items} />;`,
       kind: "disclosure",
       id: "keyboard",
       title: "Keyboard",
-      description: "Entirely Radix DropdownMenu behaviour — nothing here is custom.",
+      description: "Entirely Radix DropdownMenu behaviour: nothing here is custom.",
       blocks: [
         {
           body: (
@@ -330,7 +337,7 @@ return <UserMenu user={session.user} items={items} />;`,
       id: "responsive",
       title: "Responsive",
       description:
-        "The dropdown's placement follows the sidebar's own width, not just a device class — measured against a defect where the menu opened off-screen.",
+        "The dropdown's placement follows the sidebar's own width, not just a device class: measured against a defect where the menu opened off-screen.",
       blocks: [
         {
           body: (
@@ -338,11 +345,11 @@ return <UserMenu user={session.user} items={items} />;`,
               items={[
                 {
                   k: "Mobile (Sheet)",
-                  v: "isMobile from useSidebar() is true; the menu opens below the trigger (side=\"bottom\") — there is no room beside a full-width drawer row.",
+                  v: "isMobile from useSidebar() is true; the menu opens below the trigger (side=\"bottom\"): there is no room beside a full-width drawer row.",
                 },
                 {
                   k: "max-width: 1023px, desktop",
-                  v: 'Also opens "bottom". This is the system\'s own tablet boundary (768/1024 are the only two breakpoints), covered by a dedicated useIsNarrow() media query rather than isMobile: at exactly 768px the sidebar row is as wide as the screen even though isMobile is still false, so side="right" measured 694px wide starting 33px outside the viewport — found by photographing the open menu at 768px and being unable to explain the image.',
+                  v: 'Also opens "bottom". This is the system\'s own tablet boundary (768/1024 are the only two breakpoints), covered by a dedicated useIsNarrow() media query rather than isMobile: at exactly 768px the sidebar row is as wide as the screen even though isMobile is still false, so side="right" measured 694px wide starting 33px outside the viewport, found by photographing the open menu at 768px and being unable to explain the image.',
                 },
                 {
                   k: "≥ 1024px",

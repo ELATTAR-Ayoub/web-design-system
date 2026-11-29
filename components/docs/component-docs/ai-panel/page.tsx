@@ -1,7 +1,7 @@
 import { PanelPreview, PanelStateGrid } from "./panel-specimen";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -33,7 +33,7 @@ import { Panel } from "@/components/ai-elements/panel";
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It needs <code className="type-code">@xyflow/react</code>.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It needs <Code>@xyflow/react</Code>.
         </p>
       ),
     },
@@ -42,7 +42,7 @@ import { Panel } from "@/components/ai-elements/panel";
       id: "usage",
       title: "Usage",
       description:
-        "Panel is a child of Canvas: it sits in the viewport layer above the graph, not in the pannable one, so it does not move or scale with the nodes. position picks the corner. It is a plain container — put text, a small form or buttons inside. It is not the page's own Panel from the docs furniture, and not a drawer.",
+        "Panel is a child of Canvas: it sits in the viewport layer above the graph, not in the pannable one, so it does not move or scale with the nodes. position picks the corner. It is a plain container: put text, a small form or buttons inside. It is not the page's own Panel from the docs furniture, and not a drawer.",
       language: "tsx",
       code: `import { Panel } from "@/components/ai-elements/panel";
 
@@ -63,8 +63,8 @@ import { Panel } from "@/components/ai-elements/panel";
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest</strong>: a filled card on the background surface with a small shadow and no border, a 16px margin from the canvas edge and 4px of padding, content clipped to its rounded corners.{" "}
-                <strong>hover</strong>, <strong>pressed</strong>, <strong>focus-visible</strong>: N/A on the panel itself — it is not a control; anything interactive inside it has its own states.{" "}
-                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A — the panel holds whatever the caller puts in it, including its own status.{" "}
+                <strong>hover</strong>, <strong>pressed</strong>, <strong>focus-visible</strong>: N/A on the panel itself. It is not a control; anything interactive inside it has its own states.{" "}
+                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A. The panel holds whatever the caller puts in it, including its own status.{" "}
                 <strong>disabled</strong>: N/A.{" "}
                 <strong>empty</strong>: a panel with no children still draws a small filled box with a shadow, so do not mount one with nothing in it.
               </p>
@@ -88,7 +88,7 @@ import { Panel } from "@/components/ai-elements/panel";
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: "Read from components/ai-elements/panel.tsx. Panel takes the props of React Flow's Panel.",
       blocks: [
         {
@@ -96,8 +96,8 @@ import { Panel } from "@/components/ai-elements/panel";
           body: (
             <Meta
               items={[
-                { k: "position?", v: 'PanelPosition — "top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right", "center-left" or "center-right". Default "top-left".' },
-                { k: "className?", v: "string — merged after m-4 overflow-hidden rounded-xl bg-background p-1 shadow-sm." },
+                { k: "position?", v: 'PanelPosition: "top-left", "top-center", "top-right", "bottom-left", "bottom-center", "bottom-right", "center-left" or "center-right". Default "top-left".' },
+                { k: "className?", v: "string. Merged after m-4 overflow-hidden rounded-xl bg-background p-1 shadow-sm." },
                 { k: "children?", v: "ReactNode." },
                 { k: "…rest", v: "Any div attribute (HTMLAttributes of HTMLDivElement), passed to React Flow's Panel." },
               ]}
@@ -135,7 +135,7 @@ import { Panel } from "@/components/ai-elements/panel";
         {
           body: (
             <Note tone="action">
-              The workflow dialog (<code className="type-code">components/agent/workspace/workflow-dialog.tsx</code>)
+              The workflow dialog (<Code>components/agent/workspace/workflow-dialog.tsx</Code>)
               uses a top-left Panel to say which goal and plan version the graph shows, so that
               context stays visible however the graph is scrolled. The wrapper only restyles
               xyflow&apos;s Panel as a filled card on system tokens; it has no vendored behaviour

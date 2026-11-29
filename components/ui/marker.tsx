@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 // glyph on the FIRST line, so a wrapping label never drags it to the middle,
 // and sets the optical gap. glyph-* on the marker sizes a raw svg.
 const markerVariants = cva(
-  "group/marker optical-mark relative w-full glyph-md text-left type-small text-muted-foreground [a]:underline [a]:underline-offset-[0.2em] [a]:transition-colors [a]:duration-fast [a]:hover:text-foreground",
+  "group/marker optical-mark relative w-full glyph-md text-start type-small text-muted-foreground [a]:underline [a]:underline-offset-[0.2em] [a]:transition-colors [a]:duration-fast [a]:hover:text-foreground",
   {
     variants: {
       variant: {
@@ -62,7 +62,7 @@ function MarkerContent({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="marker-content"
       className={cn(
-        "min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center *:[a]:underline *:[a]:underline-offset-[0.2em] *:[a]:hover:text-foreground",
+        "min-w-0 wrap-break-word group-data-[variant=separator]/marker:flex-none group-data-[variant=separator]/marker:text-center prose-links [&_a:hover]:text-foreground",
         className
       )}
       {...props}

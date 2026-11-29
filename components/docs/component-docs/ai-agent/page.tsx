@@ -1,6 +1,6 @@
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note } from "@/components/ds/kit";
 
 import { AgentExamples, AgentShowcase, AgentStateGrid } from "./agent-specimen";
 import { meta } from "./meta";
@@ -38,7 +38,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It composes the system&apos;s own Accordion, Badge and Icon, and the CodeBlock sibling (Shiki) for schemas; the <code className="type-code">Tool</code> type comes from the <code className="type-code">ai</code> package.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It composes the system&apos;s own Accordion, Badge and Icon, and the CodeBlock sibling (Shiki) for schemas; the <Code>Tool</Code> type comes from the <Code>ai</Code> package.
         </p>
       ),
     },
@@ -85,8 +85,8 @@ import { Agent, AgentContent, AgentHeader, AgentInstructions, AgentOutput, Agent
                 <strong>rest</strong>: a filled rounded-2xl muted card with no border, name in type-nav, the model as a secondary Badge in type-identifier.{" "}
                 <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: on a tool row only, inherited from the
                 Accordion trigger (the chevron darkens on hover; a focus outline offset from the row); the card itself is not interactive. A tool row opens on{" "}
-                <code className="type-code">anim-expand</code> to show its schema. <strong>loading</strong>, <strong>success</strong> and{" "}
-                <strong>error</strong>: N/A — Agent describes a configuration; it fetches and runs nothing. <strong>disabled</strong>: N/A —
+                <Code>anim-expand</Code> to show its schema. <strong>loading</strong>, <strong>success</strong> and{" "}
+                <strong>error</strong>: N/A, Agent describes a configuration; it fetches and runs nothing. <strong>disabled</strong>: N/A, 
                 there is no action to withhold. <strong>empty</strong>: the parts are optional and independent: no model means no badge,
                 and a caller that has no instructions, tools or output simply omits AgentContent (the workspace does). A tool with no
                 description reads &quot;No description&quot;.
@@ -115,7 +115,7 @@ import { Agent, AgentContent, AgentHeader, AgentInstructions, AgentOutput, Agent
     {
       kind: "disclosure",
       id: "api",
-      title: "API Reference",
+      title: "API reference",
       description: `Read from ${SRC}.`,
       blocks: [
         { label: "Agent", body: <Meta items={[{ k: "...props", v: "div props. Memoised; full width, a filled rounded-2xl bg-muted surface with no border, not-prose." }]} /> },
@@ -124,29 +124,29 @@ import { Agent, AgentContent, AgentHeader, AgentInstructions, AgentOutput, Agent
           body: (
             <Meta
               items={[
-                { k: "name", v: "string, required — type-nav, truncated, beside a muted bot glyph. The header is an optical optical-xl row (44px on one line): the glyph sits as far from the top and the start as it is from the name." },
-                { k: "model?", v: "string — a model id, shown as a secondary Badge in type-identifier." },
+                { k: "name", v: "string, required: type-nav, truncated, beside a muted bot glyph. The header is an optical optical-xl row (44px on one line): the glyph sits as far from the top and the start as it is from the name." },
+                { k: "model?", v: "string: a model id, shown as a secondary Badge in type-identifier." },
                 { k: "...props", v: "div props." },
               ]}
             />
           ),
         },
         { label: "AgentContent", body: <Meta items={[{ k: "...props", v: "div props. optical-inline optical-xl: the header's own inline inset, so the body lines up under the glyph; a 20px gap between parts and a bottom edge, no top edge, so it continues from the header." }]} /> },
-        { label: "AgentInstructions", body: <Meta items={[{ k: "children", v: 'string, required — printed in type-body on a rounded-lg bg-background tile (inside the muted card) under an "Instructions" label.' }, { k: "...props", v: "div props." }]} /> },
+        { label: "AgentInstructions", body: <Meta items={[{ k: "children", v: 'string, required, printed in type-body on a rounded-lg bg-background tile (inside the muted card) under an "Instructions" label.' }, { k: "...props", v: "div props." }]} /> },
         { label: "AgentTools", body: <Meta items={[{ k: "...props", v: 'Accordion props (type, value, defaultValue, onValueChange, collapsible…). Adds a "Tools" label above the Accordion; each row is its own filled tile, with no frame around the list.' }]} /> },
         {
           label: "AgentTool",
           body: (
             <Meta
               items={[
-                { k: "tool", v: "Tool (from ai), required — description is the row title; jsonSchema, else inputSchema, is the body." },
-                { k: "value", v: "string, required — the AccordionItem value." },
+                { k: "tool", v: "Tool (from ai), required: description is the row title; jsonSchema, else inputSchema, is the body." },
+                { k: "value", v: "string, required: the AccordionItem value." },
                 { k: "...props", v: "AccordionItem props. The item is a rounded-lg bg-background tile; the schema CodeBlock sits in its body." },
               ]}
             />
           ),
         },
-        { label: "AgentOutput", body: <Meta items={[{ k: "schema", v: 'string, required — shown as TypeScript in a CodeBlock under an "Output Schema" label.' }, { k: "...props", v: "div props." }]} /> },
+        { label: "AgentOutput", body: <Meta items={[{ k: "schema", v: 'string, required, shown as TypeScript in a CodeBlock under an "Output Schema" label.' }, { k: "...props", v: "div props." }]} /> },
       ],
     },
     {
@@ -177,7 +177,7 @@ import { Agent, AgentContent, AgentHeader, AgentInstructions, AgentOutput, Agent
           body: (
             <Note tone="action">
               The AgentWorkspace shows the connected agent in its settings panel in{" "}
-              <code className="type-code">components/agent/workspace/workspace-settings.tsx</code>: the header with name and model, then
+              <Code>components/agent/workspace/workspace-settings.tsx</Code>: the header with name and model, then
               instructions, an AgentTools accordion built from the transport&apos;s tool list, and the output schema, each only when the
               agent has one. Vendored changes: the model id Badge uses type-identifier (declared after type-label in typeset.css, so it
               wins on the shared properties) because a model id is code people read back; and the tool rows are the system Accordion, whose

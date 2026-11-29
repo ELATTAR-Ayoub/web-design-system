@@ -98,7 +98,7 @@ export default function DesignSystemHome() {
         </IndexGrid>
       </DsSection>
 
-      <DsSection id="rules" toc="Do and don't" title="Do and don't">
+      <DsSection id="rules" toc="Do and don't" title="Takeaway first, colour only for signal">
         <DoDont
           dos={[
             "Lead every section with its takeaway heading.",

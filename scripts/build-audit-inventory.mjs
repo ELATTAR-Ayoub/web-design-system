@@ -100,6 +100,7 @@ const SPECIMEN = [
   ["hooks/use-mobile.ts", "base/sidebar"],
   ["hooks/use-reduced-motion.ts", "motion"],
   ["hooks/use-latest.ts", "—"],
+  ["hooks/use-copy-to-clipboard.ts", "use-copy-to-clipboard"],
 ];
 
 /** Batch membership, from the plan's Step 2 list. Longest prefix wins. */
@@ -177,6 +178,7 @@ const BATCH = [
   ["hooks/use-mobile.ts", 4],
   ["hooks/use-reduced-motion.ts", 4],
   ["hooks/use-latest.ts", 4],
+  ["hooks/use-copy-to-clipboard.ts", 4],
 ];
 
 /** Third-party owners worth naming in the ledger. */

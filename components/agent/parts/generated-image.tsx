@@ -70,7 +70,7 @@ export function GeneratedImage({
           aria-hidden="true"
           data-part="pill"
           className={cn(
-            "type-label optical optical-xs optical-pill glyph-sm absolute bottom-2 start-2 inline-flex items-center bg-background",
+            "type-label optical optical-xs optical-rounded glyph-sm absolute bottom-2 start-2 inline-flex items-center bg-background",
             failed ? "text-destructive-ink" : "text-foreground",
             pill.className,
           )}

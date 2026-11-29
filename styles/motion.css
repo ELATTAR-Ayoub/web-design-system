@@ -178,39 +178,6 @@
   animation-delay: calc(var(--enter-stage, 0) * var(--duration-tick));
 }
 
-/* ── The click feel ──────────────────────────────────────────────────────────
-   One transition for everything clickable. Colour moves at the hover step;
-   rising 1px on hover is the only movement. Nothing shrinks on press. */
-@utility press {
-  /* `translate` too: Tailwind 4 moves an element with the translate property,
-     not transform, so a hover rise would jump without it. */
-  transition:
-    transform var(--duration-normal) var(--ease-enter),
-    translate var(--duration-normal) var(--ease-enter),
-    background-color var(--duration-fast) var(--ease-enter),
-    border-color var(--duration-fast) var(--ease-enter),
-    color var(--duration-fast) var(--ease-enter),
-    box-shadow var(--duration-normal) var(--ease-enter),
-    filter var(--duration-normal) var(--ease-enter),
-    opacity var(--duration-normal) var(--ease-enter);
-}
-
-/* `press` for a control that also changes shape when it changes state. */
-@utility press-grow {
-  /* `translate` too: Tailwind 4 moves an element with the translate property,
-     not transform, so a hover rise would jump without it. */
-  transition:
-    transform var(--duration-normal) var(--ease-enter),
-    translate var(--duration-normal) var(--ease-enter),
-    background-color var(--duration-fast) var(--ease-enter),
-    border-color var(--duration-fast) var(--ease-enter),
-    color var(--duration-fast) var(--ease-enter),
-    box-shadow var(--duration-normal) var(--ease-enter),
-    opacity var(--duration-normal) var(--ease-enter),
-    padding var(--duration-normal) var(--ease-enter),
-    gap var(--duration-normal) var(--ease-enter);
-}
-
 /* The travelling selection thumb: a segmented control, a tab, a table of
    contents indicator. It slides at the data step. */
 @utility toggle-slide {
@@ -293,9 +260,24 @@
   animation: ds-expand var(--duration-slow) var(--ease-enter) backwards;
 }
 
-/* `both` on purpose: it must hold `height: 0` until Radix unmounts it. */
+/* Its own keyframes, not `ds-expand` reversed: Radix keeps closing content
+   mounted only while a NEW animation runs on it, and it tells new from old by
+   the animation name. A reversed `ds-expand` keeps the name, so the panel
+   unmounted on the first frame and the close never played. `both` holds
+   `height: 0` until Radix unmounts it. */
+@keyframes ds-retract {
+  0% {
+    height: var(--unfold-h);
+    opacity: 1;
+  }
+  100% {
+    height: 0;
+    opacity: 0;
+  }
+}
+
 @utility anim-collapse {
-  animation: ds-expand var(--duration-normal) var(--ease-enter) reverse both;
+  animation: ds-retract var(--duration-normal) var(--ease-enter) both;
 }
 
 @keyframes ds-spin {

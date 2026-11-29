@@ -140,11 +140,11 @@ describe("PromptInput", () => {
     expect(screen.getByRole("button", { name: "Tool" }).className).not.toContain("size-target-min");
     for (const name of ["Tool", "Submit"]) {
       const b = screen.getByRole("button", { name });
-      expect(b).toHaveClass("optical", "optical-md");
+      expect(b).toHaveClass("optical", "control-sm");
       expect(b.className).not.toMatch(/\b(?:p|px|py|h|size)-\d/);
     }
     // the submit is the primary pill: its radius is the optical one, not rounded-full
-    expect(screen.getByRole("button", { name: "Submit" })).toHaveClass("optical-pill");
+    expect(screen.getByRole("button", { name: "Submit" })).toHaveClass("optical-rounded");
     expect(screen.getByRole("button", { name: "Submit" })).not.toHaveClass("rounded-full");
     const trigger = screen.getByRole("combobox");
     expect(trigger.className).toContain("type-nav");

@@ -322,8 +322,8 @@ export const QuestionOption = ({
   return (
     <Button
       aria-checked={isSelected}
-      // Vendored change: an unchosen option is a filled pill on the question's muted surface, not an outline; the chosen one is the primary pill.
-      className={cn(!variant && !isSelected && "bg-background hover:bg-accent", className)}
+      // Vendored change: an unchosen option is a filled control on the question's muted surface with the control edge (an option must read as one at 3:1); the chosen one is the primary.
+      className={cn(!variant && !isSelected && "control-edge bg-background hover:bg-accent", className)}
       data-state={isSelected ? "on" : "off"}
       disabled={question.disabled || disabled}
       onClick={handleClick}

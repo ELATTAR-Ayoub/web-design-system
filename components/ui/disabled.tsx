@@ -110,8 +110,8 @@ function Disabled({
                 aria-hidden={!disabled}
                 tabIndex={disabled ? 0 : -1}
                 className={cn(
-                  // optical-pill, not rounded-full: the icon-only ghost becomes a circle.
-                  "shrink-0 optical-pill text-muted-foreground",
+                  // optical-rounded, not rounded-full: the icon-only ghost becomes a circle.
+                  "shrink-0 optical-rounded text-muted-foreground",
                   // 28 drawn, 44 to press. overflow-visible: the button clips
                   // by default, which would clip the hit area with it.
                   "overflow-visible hit-area [--hit-inline:--spacing(2)]",

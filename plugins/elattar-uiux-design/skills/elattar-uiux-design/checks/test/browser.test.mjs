@@ -68,7 +68,7 @@ describe("contrast-rendered", () => {
       assert.equal(x.check, "contrast-rendered");
       assert.equal(x.file, "/bad");
       assert.equal(x.line, 0);
-      assert.match(x.found, /^(light|dark) ".+" \d+\.\d\d:1 \(need [\d.]+\) fg=rgb\(.+\) bg=rgb\(.+\)$/);
+      assert.match(x.found, /^(?:(?:desktop|phone) )?(light|dark) ".+" \d+\.\d\d:1 \(need [\d.]+\) fg=rgb\(.+\) bg=rgb\(.+\)$/);
       assert.match(x.fix, /run\.mjs contrast --fg/);
     }
     const found = f.map((x) => x.found).join("\n");

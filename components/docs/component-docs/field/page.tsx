@@ -181,7 +181,7 @@ export function EmailField() {
               <FieldSeparator>Or</FieldSeparator>
               <Field>
                 <FieldLabel htmlFor="ex-invite">Invite code</FieldLabel>
-                <Input id="ex-invite" placeholder="ECLIPSE-2K4A" className="type-identifier" />
+                <Input id="ex-invite" placeholder="ECLIPSE-2K4A" />
               </Field>
             </div>
           </Panel>

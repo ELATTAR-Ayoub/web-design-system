@@ -21,14 +21,6 @@
       "addCommand": "npx shadcn@latest add http://127.0.0.1:3200/r/accordion.json"
     },
     {
-      "name": "active-indicator",
-      "type": "registry:ui",
-      "title": "Active Indicator",
-      "description": "The `active-indicator` base component (shadcn/Radix chassis, restyled through Elattar Design System tokens).",
-      "endpoint": "active-indicator.json",
-      "addCommand": "npx shadcn@latest add http://127.0.0.1:3200/r/active-indicator.json"
-    },
-    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
@@ -171,14 +163,6 @@
       "description": "The `command` base component (shadcn/Radix chassis, restyled through Elattar Design System tokens).",
       "endpoint": "command.json",
       "addCommand": "npx shadcn@latest add http://127.0.0.1:3200/r/command.json"
-    },
-    {
-      "name": "content-change",
-      "type": "registry:ui",
-      "title": "Content Change",
-      "description": "The `content-change` base component (shadcn/Radix chassis, restyled through Elattar Design System tokens).",
-      "endpoint": "content-change.json",
-      "addCommand": "npx shadcn@latest add http://127.0.0.1:3200/r/content-change.json"
     },
     {
       "name": "context-menu",

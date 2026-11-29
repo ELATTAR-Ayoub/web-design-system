@@ -67,11 +67,11 @@ describe("Attachments", () => {
       expect(remove.className).not.toMatch(/opacity-0|\bp-0\b|-m-/);
       if (variant === "grid") {
         expect(remove).toHaveAttribute("data-size", "icon-xs");
-        expect(remove).toHaveClass("optical", "optical-pill", "absolute", "top-1", "end-1");
+        expect(remove).toHaveClass("optical", "optical-rounded", "absolute", "top-1", "end-1");
       }
       if (variant === "list") {
         expect(remove).toHaveAttribute("data-size", "icon-sm");
-        expect(remove).toHaveClass("optical", "rounded-md");
+        expect(remove).toHaveClass("optical", "optical-rounded");
       }
       if (variant === "inline") {
         // a glyph box placed by the chip's optical rule, hit area stretched by `hit-area`

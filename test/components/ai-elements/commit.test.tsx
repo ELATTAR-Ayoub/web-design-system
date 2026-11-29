@@ -144,7 +144,7 @@ describe("Commit", () => {
     expect(screen.queryByText("0")).not.toBeInTheDocument();
   });
 
-  it("copies the hash and reports success, without a double press animation", async () => {
+  it("copies the hash and reports success, without a press animation", async () => {
     const user = setup();
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
@@ -152,9 +152,8 @@ describe("Commit", () => {
 
     const { container } = render(commitCard(onCopy));
     const copyButton = container.querySelector("button") as HTMLElement;
-    // Button already carries exactly one `press` (RULES §4); the copy action
-    // does not stack a second one on top of it.
-    expect(copyButton.className.match(/\bpress\b/g)).toHaveLength(1);
+    // Nothing moves on a click (RULES §4): no click transition at all.
+    expect(copyButton.className).not.toMatch(/\bpress\b/);
 
     await user.click(copyButton);
     await waitFor(() => expect(onCopy).toHaveBeenCalled());

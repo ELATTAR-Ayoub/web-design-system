@@ -93,6 +93,7 @@
   --text-small: 0.875rem; /* 14 */
   --text-nav: 0.875rem; /* 14 */
   --text-cta: 0.875rem; /* 14 */
+  --text-control: 0.875rem; /* 14 — every control: button, field, select, tab */
   --text-xsmall: 0.75rem; /* 12 */
   --text-label: 0.75rem; /* 12 */
   --text-identifier: 0.75rem; /* 12 */
@@ -115,6 +116,15 @@
   --leading-small: 1.25rem; /* 20 */
   --leading-nav: 1.25rem; /* 20 */
   --leading-cta: 1.25rem; /* 20 */
+  --leading-control: 1.25rem; /* 20 */
+  /* The control heights. A control size is a height and the text that fits
+     it; the block padding is derived, (height − line) / 2. */
+  --height-control-xs: 1.75rem; /* 28 · 12/16 */
+  --height-control-sm: 2rem; /* 32 · 14/20 */
+  --height-control-md: 2.5rem; /* 40 · 14/20 */
+  --height-control-lg: 2.75rem; /* 44 · 16/24 */
+  --height-control-xl: 3rem; /* 48 · 16/24 */
+  --leading-control-lg: 1.5rem; /* 24 */
   --leading-xsmall: 1rem; /* 16 */
   --leading-label: 1rem; /* 16 */
   --leading-identifier: 1rem; /* 16 */
@@ -285,10 +295,9 @@
   --scrim: color-mix(in oklch, var(--ink-bg) 60%, transparent);
 
   /* Hooks an owner overrides on its own element: the ring a changed node
-     breathes in, the ink of a dot grid, a wire's place in a flow, and how far
-     a leaving row slides. */
+     breathes in, a wire's place in a flow, and how far a leaving row
+     slides. */
   --breathe-color: var(--action);
-  --dot-ink: var(--foreground);
   --wire: 0;
   --exit-x: 12px;
   /* `concentric`: the container's radius (its inset defaults to its own
@@ -355,6 +364,11 @@
   --py-md: 0.4286em; /* 14px text → 32 tall: outline button, menu row, nav row */
   --py-lg: 0.7143em; /* 14px text → 40 tall: primary button, input */
   --py-xl: 0.8571em; /* 14px text → 44 tall: the touch floor */
+  --py-2xl: 1em; /* 14px text → 48 tall: a hero action */
+  /* A control's corner as a share of its half-height: 0.5 gives 8 at 32 tall
+     and 10 at 40 — the ladder's md and lg — and every other height follows.
+     1 would be a full pill. */
+  --corner-ratio: 0.5;
   --icon-size: 1rem;
   /* What a quarter-circle corner removes from its square: 1 − π/4. A number,
      not `pi`, so it needs no calc() constant support. `--curve-compensation`
@@ -434,7 +448,10 @@
   --secondary: var(--muted);
   --secondary-foreground: var(--foreground);
   --border: var(--neutral-200);
-  --input: var(--border);
+  /* A form control's edge. A filled field on its own reads only ~1.1:1
+     against the page, so every control that takes input also draws this
+     1px edge (`control-edge`): 3:1 or more on background, card and muted. */
+  --input: var(--neutral-500);
   /* One step darker than the reference (neutral 400 measures 2.59:1 on white,
      under the 3:1 a focus ring needs); neutral 500 is 4.8:1. */
   --ring: var(--neutral-500);
@@ -456,9 +473,12 @@
   --destructive-ink: color-mix(in oklch, var(--destructive) 72%, var(--foreground));
 
   /* Charts use three greys in order of weight, and a track. */
+  /* Every series grey is a graphic that must clear 3:1 on background, card
+     and muted, so the ladder runs 900 → 700 → 500 (the lightest that still
+     passes), dark to light in order of weight. */
   --chart-1: var(--neutral-900);
-  --chart-2: var(--neutral-500);
-  --chart-3: var(--neutral-300);
+  --chart-2: var(--neutral-700);
+  --chart-3: var(--neutral-500);
   --chart-track: var(--neutral-200);
 
   --sidebar: var(--background);
@@ -508,7 +528,10 @@
   --secondary: var(--muted);
   --secondary-foreground: var(--foreground);
   --border: oklch(1 0 0 / 10%);
-  --input: var(--border);
+  /* A form control's edge. A filled field on its own reads only ~1.1:1
+     against the page, so every control that takes input also draws this
+     1px edge (`control-edge`): 3:1 or more on background, card and muted. */
+  --input: var(--neutral-500);
   --ring: var(--neutral-500);
 
   --action: var(--neutral-200);
@@ -527,8 +550,8 @@
   --destructive-ink: color-mix(in oklch, var(--destructive) 72%, var(--foreground));
 
   --chart-1: var(--neutral-50);
-  --chart-2: var(--neutral-400);
-  --chart-3: var(--neutral-600);
+  --chart-2: var(--neutral-300);
+  --chart-3: var(--neutral-500);
   --chart-track: var(--neutral-800);
 
   --sidebar: var(--background);

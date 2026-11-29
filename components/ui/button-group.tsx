@@ -40,9 +40,11 @@ function ButtonGroup({
 // A label pill beside buttons: the same optical box as the button size it
 // sits with, so the text clears its edges by what a button's label does.
 const BUTTON_GROUP_TEXT_SIZE = {
-  xs: "optical-sm",
-  sm: "optical-md",
-  default: "optical-lg",
+  xs: "control-xs",
+  sm: "control-sm",
+  default: "control-md",
+  lg: "control-lg",
+  xl: "control-xl",
 } as const
 
 function ButtonGroupText({
@@ -62,7 +64,7 @@ function ButtonGroupText({
       data-slot="button-group-text"
       data-size={size}
       className={cn(
-        "optical optical-pill flex items-center bg-muted type-nav text-muted-foreground tabular [&_svg]:pointer-events-none",
+        "optical optical-rounded flex items-center bg-muted type-control text-muted-foreground tabular [&_svg]:pointer-events-none",
         BUTTON_GROUP_TEXT_SIZE[size],
         className
       )}

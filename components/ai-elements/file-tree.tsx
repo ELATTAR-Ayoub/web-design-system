@@ -298,7 +298,7 @@ export const FileTreeFolder = ({
                 `hit-area` gives back a 42px target inside the 44px row. */}
             <CollapsibleTrigger
               aria-label={`${isExpanded ? "Collapse" : "Expand"} ${name}`}
-              className="press hit-area relative inline-flex items-center justify-center rounded-sm text-muted-foreground outline-none [--hit-block:--spacing(3.5)] [--hit-inline:--spacing(3.5)] hover:text-foreground"
+              className="hit-area relative inline-flex items-center justify-center rounded-sm text-muted-foreground outline-none [--hit-block:--spacing(3.5)] [--hit-inline:--spacing(3.5)] hover:text-foreground"
               data-optical-icon
               onClick={stopPropagation}
               tabIndex={-1}

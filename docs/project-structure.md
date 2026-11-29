@@ -50,7 +50,6 @@ The base components every screen is built from: buttons, inputs, dialogs, menus,
 | File | What it does |
 | --- | --- |
 | `accordion.tsx` | Stacked sections that expand and collapse one at a time or several at once; `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`. |
-| `active-indicator.tsx` | A sliding highlight that follows whichever item is currently selected inside a row of controls; `useActiveIndicator` measures the active item and `ActiveIndicator` draws the pill. Used by tabs and toggle groups. |
 | `alert-dialog.tsx` | A modal that interrupts to ask for confirmation of a risky action, with Cancel and Action buttons. The buttons show a tooltip when their label is cut off, and Action can show a loading spinner. |
 | `alert.tsx` | An inline message box for default, error, success, warning and info notices, with a title, description and optional action. Error and warning are announced to screen readers as alerts. |
 | `aspect-ratio.tsx` | Keeps its content at a fixed width-to-height ratio, for example a 16:9 image frame. |
@@ -69,7 +68,6 @@ The base components every screen is built from: buttons, inputs, dialogs, menus,
 | `collapsible.tsx` | A single show/hide region with a trigger and animated height. |
 | `combobox.tsx` | A text field with a dropdown list of options to search and pick from, including multi-select chips; built on Base UI. |
 | `command.tsx` | A searchable command palette (cmdk) with groups, items and keyboard shortcuts, also available inside a dialog. |
-| `content-change.tsx` | Replays a short enter animation when a value changes: `ContentChange` for a block keyed to its content, `useReplayOnStateChange` for elements that flip a `data-state` attribute. |
 | `context-menu.tsx` | The menu that opens on right-click or long-press, with items, checkboxes, radio items, submenus and shortcuts. |
 | `dialog.tsx` | A centred modal window with overlay, header, title, description, footer and close button. Toast notifications stay clickable while it is open. |
 | `direction.tsx` | Sets left-to-right or right-to-left reading direction for the components inside it; `DirectionProvider`, `useDirection`. |
@@ -113,10 +111,10 @@ The base components every screen is built from: buttons, inputs, dialogs, menus,
 | `stat.tsx` | A key figure with a label, a value, a change indicator (up, down, flat) and a hint. Handles ready, loading, error and empty states; `Stat`, `StatDeltaMark`. |
 | `switch.tsx` | An on/off toggle switch. |
 | `table.tsx` | Styled table parts: header, body, footer, rows, heads, cells and caption. |
-| `tabs.tsx` | Tabbed navigation as a segmented control with a travelling thumb, or an underlined style with a sliding accent rule. |
+| `tabs.tsx` | Tabbed navigation as a segmented control whose active trigger is raised, or an underlined style with an accent rule under the active trigger. |
 | `textarea.tsx` | The standard multi-line text input. |
 | `toaster.tsx` | The container that shows pop-up notifications (Sonner), following the current light or dark theme and using the system's toast look and icons. |
-| `toggle-group.tsx` | A row of buttons where one or several can be on, sharing a sliding highlight. |
+| `toggle-group.tsx` | A row of buttons where one or several can be on, on one track, the selected one raised. |
 | `toggle.tsx` | A single button that stays pressed or not pressed, in default and outline styles. |
 | `tooltip.tsx` | A small dark label that appears on hover or focus. It also opens on a touch tap and closes when the user taps elsewhere. |
 | `user-menu.tsx` | The account block at the bottom of the sidebar: avatar, name and email that open a menu of actions, with destructive actions such as sign-out set apart. Collapses to just the avatar. |
@@ -138,8 +136,8 @@ The design-system foundation. `app/globals.css` imports these four files in orde
 | File | What it does |
 | --- | --- |
 | `tokens.css` | The single place values are chosen. Owns the Geist and Geist Serif `@font-face` rules; the dark-mode variant; the scales (`@theme static`: font families, tracking, one type size and line height per role, the radius steps 6/8/10/14/18, the two shadows, layout widths and heights, the minimum touch target); the shadcn semantic mapping (`@theme inline`); the shadcn neutral scale and the ink instrument surface; the light and dark themes (background, foreground, card, popover, muted, accent, border, ring, the `action` accent that `primary` and `agent` alias, destructive, success and warning with their `-ink` text forms, three chart greys and a track, sidebar, agent cube, elevation); code-syntax greys; and the base document styles (focus ring, tabular numbers, scrollbars). |
-| `typeset.css` | The type roles and long-form text styles. Owns the twenty-one `.type-*` classes (title, display, headings h1-h5, lead, body, small, nav, cta, xsmall, label, identifier, code, and the five numeric sizes), which set family, size, line height, weight and tracking (and, for `type-label`, uppercase), and the `.prose` flow for articles that reuses the same declarations, with no separators or row rules. |
-| `motion.css` | Everything that involves time. Owns the duration scale (240/420/700/1100ms plus the loop tokens), the two curves (`ease-enter`, `ease-move`) and the bounce-free springs; all seventeen keyframes (enter, exit, change, shimmer, pulse, breathe, grow, open, close, expand, spin, progress, caret, flow, and three for the voice orb); the animation utilities (`anim-*`, `press`, `press-grow`, `toggle-slide`, `swap-roll`, `width-transition`, `move-transition`, `effort-glide`); and the reduced-motion override. |
+| `typeset.css` | The type roles and long-form text styles. Owns the twenty-two `.type-*` classes (title, display, headings h1-h5, lead, body, small, nav, control, cta, xsmall, label, identifier, code, and the five numeric sizes), which set family, size, line height, weight and tracking (and, for `type-label`, uppercase), and the `.prose` flow for articles that reuses the same declarations, with no separators or row rules. |
+| `motion.css` | Everything that involves time. Owns the duration scale (240/420/700/1100ms plus the loop tokens), the two curves (`ease-enter`, `ease-move`) and the bounce-free springs; all eighteen keyframes (enter, exit, change, shimmer, pulse, breathe, grow, open, close, expand, retract, spin, progress, caret, flow, and three for the voice orb); the animation utilities (`anim-*`, `toggle-slide`, `swap-roll`, `width-transition`, `move-transition`, `effort-glide`); and the reduced-motion override. |
 | `utilities.css` | The few functional utilities the reading system keeps: the dot grid and the dashed inferred mark, toast styling, thin scrollbar rails, device safe-area padding, the media scrim, code-highlight and terminal colours, theming for xyflow node-and-edge diagrams (`xy-tokens`), Streamdown markdown chrome, and the voice-orb look. There is no glass, glow, bloom, foil, sheen or texture. |
 
 ## components/agent/
@@ -295,7 +293,7 @@ The building blocks of this documentation site itself: page headers, navigation,
 | `theme-toggle.tsx` | `ThemeToggle` is the three-way Light / System / Dark switch shown in the site header. |
 | `toast-preview.tsx` | `ToastPreview` draws a static copy of a toast notification so docs can show each toast type without firing a real one. |
 | `token-swatch.tsx` | Swatches and readouts that show a design token's live value and measured contrast ratio in the current theme (`TokenSwatch`, `ContrastBadge`, `SpacingStep`). |
-| `typeset-catalog.tsx` | `TypesetCatalog` lists all twenty-one text roles with a live sample, what each is for, and its sizes, weight and font. |
+| `typeset-catalog.tsx` | `TypesetCatalog` lists all twenty-two text roles with a live sample, what each is for, and its sizes, weight and font. |
 
 ## components/ds/charts
 
@@ -407,7 +405,7 @@ The website routes, built with the Next.js App Router: a folder with a `page.tsx
 
 | File | What it does |
 | --- | --- |
-| `page.tsx` | Serves `/design-system/typography` (titled Typeset): Geist and Geist Serif, the twenty-one text roles at real size, prose styling and the rules. |
+| `page.tsx` | Serves `/design-system/typography` (titled Typeset): Geist and Geist Serif, the twenty-two text roles at real size, prose styling and the rules. |
 
 ## app/design-system/spacing
 
@@ -552,7 +550,7 @@ Unit and component tests (Vitest + Testing Library, run with `npm run test:unit`
 | `charts/` | Chart components and their geometry. |
 | `compositions/` | Multi-component patterns (forms, validation). |
 | `docs/` | That every docs page renders and lists what it claims. |
-| `effects/` | Effect utilities (press, surface depth, media scrim, safe area, hover, keyframes). |
+| `effects/` | Effect utilities (safe area, keyframes). |
 | `foundation/` | The design-system contract: token sources, motion names, keyframe registry, telemetry off. |
 | `hooks/` | The shared hooks. |
 | `licence/` | The licence files and the guard that fails the build if third-party material comes back. |

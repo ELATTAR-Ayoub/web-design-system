@@ -86,7 +86,7 @@ export function EmailField() {
           <Field>
             <FieldLabel htmlFor="ex-qty">Quantity</FieldLabel>
             <InputGroup className="max-w-40">
-              <InputGroupInput id="ex-qty" type="number" defaultValue={3} min={1} max={10} className="type-number-base" />
+              <InputGroupInput id="ex-qty" type="number" defaultValue={3} min={1} max={10} />
               <InputGroupAddon align="inline-end">
                 <InputGroupText>packs</InputGroupText>
               </InputGroupAddon>
@@ -96,15 +96,15 @@ export function EmailField() {
             <FieldLabel htmlFor="ex-phone">Phone number</FieldLabel>
             <InputGroup>
               <InputGroupAddon>
-                <InputGroupText className="type-number-sm">+1</InputGroupText>
+                <InputGroupText>+1</InputGroupText>
               </InputGroupAddon>
-              <InputGroupInput id="ex-phone" type="tel" placeholder="555 0134 908" className="type-number-base" />
+              <InputGroupInput id="ex-phone" type="tel" placeholder="555 0134 908" />
             </InputGroup>
           </Field>
           <Field>
             <FieldLabel htmlFor="ex-referral">Referral percentage</FieldLabel>
             <InputGroup className="max-w-40">
-              <InputGroupInput id="ex-referral" type="number" defaultValue={5} className="type-number-base" />
+              <InputGroupInput id="ex-referral" type="number" defaultValue={5} />
               <InputGroupAddon align="inline-end">
                 <Icon icon={Percent} size="sm" tone="subtle" />
               </InputGroupAddon>
@@ -116,7 +116,7 @@ export function EmailField() {
               <InputGroupAddon>
                 <Icon icon={Ticket} size="sm" tone="subtle" />
               </InputGroupAddon>
-              <InputGroupInput id="ex-invite" placeholder="ECLIPSE-2K4A" className="type-identifier" />
+              <InputGroupInput id="ex-invite" placeholder="ECLIPSE-2K4A" />
               <InputGroupAddon align="inline-end">
                 <InputGroupButton variant="ghost">Apply</InputGroupButton>
               </InputGroupAddon>

@@ -3,10 +3,10 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { ChevronDownIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
-import { fieldBoxClassName } from "@/components/ui/input"
+import { CONTROL_SIZE, fieldBoxClassName, type ControlSize } from "@/components/ui/input"
 
 type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
-  size?: "sm" | "default"
+  size?: ControlSize
 }
 
 // The field box (optical-lg, or optical-md when sm) with the chevron in the
@@ -30,7 +30,8 @@ function NativeSelect({
         data-slot="native-select"
         data-size={size}
         className={cn(
-          "optical optical-reserve-end appearance-none select-none data-[size=default]:optical-lg data-[size=sm]:optical-md data-[size=sm]:rounded-md",
+          "optical optical-reserve-end appearance-none select-none",
+          CONTROL_SIZE[size],
           fieldBoxClassName,
           "placeholder:text-muted-foreground"
         )}
@@ -38,7 +39,10 @@ function NativeSelect({
       />
       <span
         aria-hidden="true"
-        className="optical pointer-events-none absolute inset-y-0 end-0 flex items-center type-small text-muted-foreground select-none group-data-[size=default]/native-select:optical-lg group-data-[size=sm]/native-select:optical-md group-has-[select:disabled]/native-select:opacity-40"
+        className={cn(
+          "optical pointer-events-none absolute inset-y-0 end-0 flex items-center type-control text-muted-foreground select-none group-has-[select:disabled]/native-select:dim",
+          CONTROL_SIZE[size]
+        )}
       >
         <Icon icon={ChevronDownIcon} data-slot="native-select-icon" />
       </span>

@@ -47,7 +47,7 @@ export default function DepthPage() {
         description="Each is a token that changes with the theme, deeper on dark."
       >
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="dot-grid flex flex-col gap-4 rounded-xl bg-muted p-6">
+          <div className="flex flex-col gap-4 rounded-xl bg-muted p-6">
             <div className="flex items-center gap-3 rounded-2xl bg-background px-4 py-3.5 shadow-sm">
               <span className="type-label grid size-10 shrink-0 place-items-center rounded-full bg-action text-action-foreground">
                 R4

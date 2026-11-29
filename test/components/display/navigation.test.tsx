@@ -118,24 +118,16 @@ describe("Tabs", () => {
     for (const t of screen.getAllByRole("tab")) expect(t).not.toHaveFocus();
   });
 
-  it("the selection travels: the list owns ONE pill, triggers own no fill", () => {
+  it("the selected trigger is the raised segment: nothing travels", () => {
     const { container } = render(packTabs());
     const list = container.querySelector('[data-slot="tabs-list"]')!;
-    // RULES §4 "Selection travels, it does not blink" — a single indicator,
-    // a sibling of the triggers, not a background that blinks on each one.
-    const pills = list.querySelectorAll(".toggle-slide");
-    expect(pills).toHaveLength(1);
+    // RULES §4 "Selection is marked on the item".
+    expect(list.className).toContain("segmented-track");
+    expect(list.querySelector(".toggle-slide")).toBeNull();
     for (const trigger of screen.getAllByRole("tab")) {
-      expect(trigger.className).toContain("data-active:bg-transparent");
+      expect(trigger.className).toContain("data-[state=active]:bg-background");
+      expect(trigger.className).toContain("data-[state=active]:shadow-sm");
     }
-  });
-
-  it("the default list is the system segmented control", () => {
-    const { container } = render(packTabs());
-    expect(container.querySelector('[data-slot="tabs-list"]')!.className).toContain(
-      "segmented-track",
-    );
-    expect(container.querySelector(".segmented-thumb")).not.toBeNull();
   });
 
   it("carries a focus-visible ring on every trigger", () => {

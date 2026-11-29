@@ -147,9 +147,9 @@ describe("Button", () => {
     );
     const [plain, caps] = [...container.querySelectorAll("button")];
     for (const button of [plain, caps]) expect(button.className).not.toMatch(/(?<![w-])uppercase(?![w-])/);
-    expect(plain).toHaveClass("type-nav");
-    expect(caps).toHaveClass("type-cta");
-    expect(caps).not.toHaveClass("type-nav");
+    // Every button sets the control role, the same text as a field beside it.
+    expect(plain).toHaveClass("type-control");
+    expect(caps).toHaveClass("type-control");
   });
 
   it("truncates a long label through ButtonLabel without widening", () => {

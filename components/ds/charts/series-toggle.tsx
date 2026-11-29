@@ -1,9 +1,5 @@
 "use client";
 
-import {
-  ActiveIndicator,
-  useActiveIndicator,
-} from "@/components/ui/active-indicator";
 import { Item } from "@/components/ui/item";
 import { Stat } from "@/components/ui/stat";
 
@@ -12,15 +8,16 @@ import { Stat } from "@/components/ui/stat";
  * `LineInteractive`): a segmented control whose items are stat tiles. One
  * implementation, so the two pickers cannot drift.
  *
- * Geometry: the strip is the system `segmented-track` and the thumb and tiles
- * take `segmented-thumb`, so the radii stay concentric (track = thumb + track
+ * Geometry: the strip is the system `segmented-track` and the tiles take
+ * `segmented-thumb`, so the radii stay concentric (track = tile + track
  * padding) exactly as in every other segmented control. Each tile is the system
  * `Item` (an optical row): the series swatch is its marker, centred on the
- * first line, as far from the edge as from the text. The thumb is the
- * selection, so the selected tile never takes the hover fill over it.
+ * first line, as far from the edge as from the text. The selected tile is
+ * raised (`bg-background shadow-sm` on the muted strip) and holds that fill
+ * through hover and press.
  */
 const TILE =
-  "press segmented-thumb relative z-10 text-start data-[state=on]:hover:bg-transparent data-[state=on]:active:bg-transparent";
+  "segmented-thumb relative text-start data-[state=on]:bg-background data-[state=on]:shadow-sm data-[state=on]:hover:bg-background data-[state=on]:active:bg-background";
 
 export function SeriesToggle<K extends string>({
   slot,
@@ -32,7 +29,7 @@ export function SeriesToggle<K extends string>({
   swatch,
   groupLabel = "Series",
 }: {
-  /** `data-slot` on each tile; the thumb finds the active one by it. */
+  /** `data-slot` on each tile. */
   slot: string;
   series: readonly K[];
   active: K;
@@ -44,25 +41,12 @@ export function SeriesToggle<K extends string>({
   /** The strip's accessible name: a screen reader hears it before the tiles. */
   groupLabel?: string;
 }) {
-  const { containerRef, indicatorRef, arrivalRef } = useActiveIndicator(
-    `[data-slot="${slot}"][data-state="on"]`,
-    "anim-enter",
-  );
-
   return (
     <div
-      ref={containerRef}
       role="group"
       aria-label={groupLabel}
       className="segmented-track relative mb-5 grid grid-cols-2 gap-1 bg-muted"
     >
-      {/* The selected tile sits on a travelling thumb, the segmented control's:
-          `bg-background shadow-sm` on the muted strip. */}
-      <ActiveIndicator
-        indicatorRef={indicatorRef}
-        arrivalRef={arrivalRef}
-        className="segmented-thumb block size-full bg-background shadow-sm"
-      />
       {series.map((key) => (
         <Item key={key} asChild className={TILE}>
           <button

@@ -52,14 +52,13 @@ describe("Toggle", () => {
   );
 
   it("offers a size that meets the 40px floor for a standalone icon control", () => {
-    // RULES §7: an icon-only control never goes below 40px. `default` is 32 and
-    // belongs in a toolbar; `lg` is the one a lone toggle should use.
-    // Optical lg: min-block 2py + 1lh = 40 at 14/20 text, and an icon-only
-    // optical box comes out square, so lg is 40 by 40.
-    render(<Toggle size="lg" aria-label="Favourite" />);
+    // RULES §7: an icon-only control never goes below 40px. On the shared
+    // control scale `default` is 40 (control-md) and `lg` 44: an icon-only
+    // optical box comes out square, so default is 40 by 40.
+    render(<Toggle aria-label="Favourite" />);
     const cls = screen.getByRole("button").className.split(/\s+/);
     expect(cls).toContain("optical");
-    expect(cls).toContain("optical-lg");
+    expect(cls).toContain("control-md");
   });
 
   it("has no axe violations across off, on and disabled", async () => {
@@ -122,37 +121,38 @@ describe("ToggleGroup", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  // The track and its thumb are the system segmented control, and the size
-  // class sits on the track AND the segments so the radii stay concentric.
-  it("is the segmented control, one optical size on track and segments", () => {
+  // The track is the system segmented control; the size class sits on the
+  // track and the segments inherit it, so the radii stay concentric.
+  it("is the segmented control, sized by its track; segments inherit", () => {
     const { container } = render(group);
     const track = container.querySelector('[data-slot="toggle-group"]')!;
     expect(track.className).toContain("segmented-track");
-    expect(track.className).toContain("optical-sm");
-    expect(container.querySelector(".segmented-thumb")).not.toBeNull();
+    // The track is a 40 control like a default Button; segments take its
+    // height and a concentric corner, never a size of their own.
+    expect(track.className).toContain("control-md");
     for (const item of screen.getAllByRole("radio")) {
-      expect(item.className).toContain("optical-sm");
+      expect(item.className).toContain("rounded-(--seg-r)");
+      expect(item.className).toContain("data-[state=on]:bg-background");
+      expect(item.className).not.toMatch(/(^|\s)optical-(xs|sm|md|lg|xl)(\s|$)/);
     }
   });
 
   // `sm` used to be the default 28 segment with a smaller glyph: a dead size.
   // It is now the 22 step, xs on 12/16 text.
-  it("sm is the 22 step, distinct from default", () => {
-    render(
+  it("sm is the 32 control step, distinct from default", () => {
+    const { container } = render(
       <ToggleGroup type="single" size="sm" defaultValue="a" aria-label="Density">
         <ToggleGroupItem value="a">Compact</ToggleGroupItem>
       </ToggleGroup>,
     );
-    const item = screen.getByRole("radio", { name: "Compact" });
-    expect(item.className).toContain("optical-xs");
-    expect(item.className).toContain("type-xsmall");
-    expect(item.className).not.toContain("optical-sm");
-    expect(item.className).not.toContain("type-nav");
+    const track = container.querySelector('[data-slot="toggle-group"]')!;
+    expect(track.className).toContain("control-sm");
+    expect(track.className).not.toContain("control-md");
   });
 
   // `outline` used to be erased inside a group (every segment drops its own
-  // ring for the thumb). It now belongs to the track: one hairline round a
-  // clear track, a muted thumb.
+  // ring). It now belongs to the track: one hairline round a clear track,
+  // the selected segment muted.
   it("outline draws the hairline on the track, not on each segment", () => {
     const { container } = render(
       <ToggleGroup type="single" variant="outline" defaultValue="a" aria-label="View">
@@ -163,9 +163,9 @@ describe("ToggleGroup", () => {
     const track = container.querySelector('[data-slot="toggle-group"]')!;
     expect(track.className).toContain("ring-border");
     expect(track.className).not.toContain("bg-muted");
-    expect(container.querySelector(".segmented-thumb")!.className).toContain("bg-muted");
     for (const item of screen.getAllByRole("radio")) {
       expect(item.className).toContain("ring-0");
+      expect(item.className).toContain("data-[state=on]:bg-muted");
     }
   });
 });

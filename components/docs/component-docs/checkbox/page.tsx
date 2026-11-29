@@ -246,7 +246,7 @@ export function TermsField() {
                 cell above rather than drawn as cells of their own: hover turns the
                 unchecked box&rsquo;s inset ring to the ring colour (and dims a checked
                 box slightly), and holding it down fills an unchecked box with
-                bg-accent. Toggling then squashes the mark via useReplayOnStateChange.
+                bg-accent.
               </p>
               <p className="mt-2">
                 <strong>loading</strong> and <strong>success</strong> are N/A: toggling

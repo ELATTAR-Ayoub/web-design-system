@@ -13,6 +13,7 @@ import {
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
 import { Spinner } from "@/components/ui/spinner"
+import type { ControlSize } from "@/components/ui/input"
 import {
   menuItemClassName,
   MenuItemIndicator,
@@ -80,8 +81,12 @@ function ComboboxInput({
   showClear = false,
   loading = false,
   loadingLabel = "Loading options",
+  size = "default",
   ...props
-}: ComboboxPrimitive.Input.Props & {
+}: Omit<ComboboxPrimitive.Input.Props, "size"> & {
+  /** The shared control scale: the height, text and corner of a Button or an
+   *  Input of the same size. */
+  size?: ControlSize
   showTrigger?: boolean
   showClear?: boolean
   /** Options are still arriving: a spinner takes the trigger's slot. */
@@ -91,6 +96,7 @@ function ComboboxInput({
 }) {
   return (
     <InputGroup
+      size={size}
       className={cn("w-auto", className)}
       data-loading={loading || undefined}
       aria-busy={loading || undefined}
@@ -279,7 +285,7 @@ function ComboboxChips({
       className={cn(
         // The field box (optical-lg, 40). A chip is 22 on a 20px line, so it
         // gives back 1px above and below and the field keeps its height.
-        "optical optical-lg flex flex-wrap items-center gap-y-1 rounded-lg bg-muted type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter hover:bg-accent focus-ring-within invalid-ring-within *:data-[slot=combobox-chip]:-my-px",
+        "optical control-md optical-rounded flex flex-wrap items-center gap-y-1 control-edge bg-muted type-control text-foreground transition-[background-color,box-shadow] duration-fast ease-enter hover:bg-accent focus-ring-within invalid-ring-within *:data-[slot=combobox-chip]:-my-px",
         className
       )}
       {...props}
@@ -305,7 +311,7 @@ function ComboboxChip({
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "optical optical-xs optical-pill flex w-fit items-center justify-center bg-background type-xsmall whitespace-nowrap text-foreground data-highlighted:ring-[1.5px] data-highlighted:ring-ring disabled-dim",
+        "optical optical-xs optical-rounded flex w-fit items-center justify-center bg-background type-xsmall whitespace-nowrap text-foreground data-highlighted:ring-[1.5px] data-highlighted:ring-ring disabled-dim",
         className
       )}
       {...props}

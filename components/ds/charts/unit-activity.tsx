@@ -16,7 +16,7 @@ const SAMPLE: UnitActivityDay[] = [
 ];
 // A legend item is an optical pill: the swatch is its glyph (12px), as far from
 // the pill's end as from the label.
-const LEGEND_ITEM = "optical optical-xs optical-pill glyph-xs inline-flex items-center";
+const LEGEND_ITEM = "optical optical-xs optical-rounded glyph-xs inline-flex items-center";
 const LEVELS = Array.from({ length: 12 }, (_, index) => 12 - index);
 
 export function UnitActivityChart({ title = "Active users", value = 24_815, comparison = "5.6k fewer in the last 7 days", data = SAMPLE }: { title?: string; value?: number; comparison?: string; data?: UnitActivityDay[] }) {

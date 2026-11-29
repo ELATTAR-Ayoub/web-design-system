@@ -102,13 +102,13 @@ function CopyButton({ code, write }: { code: string; write?: CopyFn }) {
   return (
     <Button
       type="button"
-      variant="ghost"
+      variant="ink"
       size="xs"
       onClick={() => void copy(code)}
       aria-label={COPY_LABEL[status]}
       // Size is the Button's (xs: 28 tall, optical); the ink colours are the
       // system's quiet ink button; the corner is the block's `--inner-r`.
-      className="ink-icon-button rounded-inner"
+      className="rounded-inner"
     >
       {/* An optical icon: it takes the Button's glyph slot. */}
       <CopyStatusIcon status={status} tones={INK_COPY_TONES} />

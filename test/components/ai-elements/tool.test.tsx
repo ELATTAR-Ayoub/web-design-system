@@ -77,7 +77,10 @@ describe("Tool — concentric body (cycle 4)", () => {
         </ToolContent>
       </Tool>,
     );
-    const content = screen.getByTestId("content");
+    // The animating box holds only its height; the classes sit on its body.
+    const content = screen
+      .getByTestId("content")
+      .querySelector('[data-slot="collapsible-content-body"]')!;
     // `disclosure-body` itself sets `--inner-r` (18 − 8); no local copy.
     expect(content).toHaveClass("disclosure-body");
     expect(content.className).not.toContain("--inner-r");

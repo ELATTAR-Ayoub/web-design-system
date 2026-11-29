@@ -346,11 +346,11 @@ export const StackTraceCopyButton = memo(
     return (
       <Button
         aria-label={ariaLabel ?? COPY_LABELS[status]}
-        className={cn("ink-icon-button", className)}
+        className={className}
         data-status={status}
         onClick={copyToClipboard}
         size="icon-sm"
-        variant="ghost"
+        variant="ink"
         {...props}
       >
         {children ?? (

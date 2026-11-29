@@ -225,13 +225,14 @@ Also: gradients must fade to the blend's **identity** — white for multiply,
 black for screen — or the falloff paints grey across the surface. That is a
 dirty bloom, not a dim one.
 
-## 9. Opacity is not contrast-preserving — but disabled is exempt
+## 9. Opacity is not contrast-preserving — so disabled is drawn, not faded
 
-`Button` carries `disabled:opacity-50`, and half of a colour that clears AA does
-not clear AA. It was `opacity-45` when this entry was written, measured at about
-**3.2:1 on light** and **4.4:1 on dark**; the system's shared disabled-opacity
-value is `50` now, which is very slightly lighter and changes nothing about the
-reasoning below.
+`Button` used to carry `disabled:opacity-50`, and half of a colour that clears AA
+does not clear AA (about **3.2:1 on light** and **4.4:1 on dark** at 45%). It now
+carries no opacity at all: `disabled-dim` turns the ink `text-muted-foreground`
+and stops the pointer, and a filled variant adds `disabled-fill` (`bg-muted` with
+the control edge), so a disabled primary reads as a grey control. Do not bring
+an `opacity-*` back to mark disabled.
 
 **That is not a bug, and this entry used to imply it was.** WCAG 2.1 SC 1.4.3
 exempts "text or images of text that are part of an inactive user interface
@@ -241,8 +242,8 @@ strength of a rule that does not apply.
 
 What genuinely matters for a disabled control:
 
-- It must be **distinguishable from its enabled state** — that is what the
-  opacity is for, and it works.
+- It must be **distinguishable from its enabled state** — the grey fill and
+  muted ink do that.
 - The exemption covers the control. It does **not** cover helper text, error
   text or a label sitting *next* to it that is still active.
 - If a control needs to look unavailable but stay readable, it is probably not

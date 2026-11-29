@@ -55,7 +55,7 @@ function Slider({
       >
         <SliderPrimitive.Range
           data-slot="slider-range"
-          className="absolute rounded-full bg-action-ink select-none data-horizontal:h-full data-vertical:w-full"
+          className="absolute rounded-full bg-action-ink select-none data-disabled:bg-muted-foreground data-horizontal:h-full data-vertical:w-full"
         />
       </SliderPrimitive.Track>
       {Array.from({ length: _values.length }, (_, index) => (
@@ -65,7 +65,7 @@ function Slider({
           aria-label={thumbName(index)}
           aria-labelledby={thumbName(index) ? undefined : labelledBy}
           className={cn(
-            "relative block size-4.5 shrink-0 rounded-full bg-action-ink ring-4 ring-background select-none",
+            "relative block size-4.5 shrink-0 rounded-full bg-action-ink ring-4 ring-background select-none data-disabled:bg-muted-foreground",
             "transition-[background-color,box-shadow,scale] duration-fast ease-enter",
             "hover:ring-accent active:scale-110",
             // 18 drawn, 44 to press: 13 more on every side.

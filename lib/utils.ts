@@ -14,6 +14,7 @@ const FONT_SIZES = [
   "body",
   "small",
   "nav",
+  "control",
   "cta",
   "xsmall",
   "label",
@@ -36,16 +37,15 @@ export const twMerge = extendTailwindMerge<"typeset" | "ground" | "mark" | "opti
     classGroups: {
       "font-size": [{ text: [...FONT_SIZES] }],
       typeset: TYPE_ROLES,
-      // Grounds and marks from styles/utilities.css. `shadow-sm` / `shadow-lg`
+      // Marks from styles/utilities.css. `shadow-sm` / `shadow-lg`
       // and `rounded-*` are stock Tailwind names, so the default groups
       // already merge them.
-      ground: ["dot-grid"],
       mark: ["mark-inferred"],
       // Optical spacing: one size per element, the later one wins. A pill is
       // its own group because it sets the radius, so a caller's `rounded-*`
       // replaces it and the rectangle loses the curve compensation with it.
-      "optical-size": ["optical-xs", "optical-sm", "optical-md", "optical-lg", "optical-xl"],
-      "optical-shape": ["optical-pill"],
+      "optical-size": ["optical-xs", "optical-sm", "optical-md", "optical-lg", "optical-xl", "optical-2xl", "control-xs", "control-sm", "control-md", "control-lg", "control-xl"],
+      "optical-shape": ["optical-pill", "optical-rounded"],
       "rounded-inner": ["rounded-inner"],
       // `optical-inline` sets inline padding, so a later p-*/px-* replaces it.
       "optical-inline": ["optical-inline"],

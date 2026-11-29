@@ -53,7 +53,7 @@ describe("Context", () => {
     render(<Example maxTokens={1000} usedTokens={250} />);
     const trigger = screen.getByRole("button", { name: /25% used/ });
     expect(trigger).toHaveTextContent("25%");
-    expect(trigger).toHaveClass("optical", "glyph-lg", "type-nav");
+    expect(trigger).toHaveClass("optical", "glyph-lg", "type-control");
     expect(trigger.querySelector(":scope > svg")).toBeInTheDocument();
     expect(trigger.querySelector("[data-slot=button-label]")?.className).not.toMatch(/\bfont-medium\b/);
   });

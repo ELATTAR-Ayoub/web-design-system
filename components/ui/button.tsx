@@ -6,23 +6,29 @@ import { cn } from "@/lib/utils"
 import { Icon } from "@/components/ui/icon"
 import { Spinner } from "@/components/ui/spinner"
 
-// Pills, no border, no shadow. The primary pill rises 1px and dims slightly on
-// hover and settles back on press; nothing shrinks. A toggle button
-// (`aria-pressed`) holds the hover fill while on. Focus is the ring offset from the pill
-// (`focus-ring`), invalid the destructive ring (`invalid-ring`).
+// One corner, one type and one height per size, shared with every other
+// control (inputs, selects, comboboxes, toggles, tabs): the control corner
+// (`optical-rounded`, half the half-height: 8 at 32, 10 at 40), the control
+// type role (`type-control`, 14/20) and the optical size scale. Placed in a row
+// beside a field of the same size, a button lines up exactly.
+//
+// No border on the filled variants, no shadow. The primary dims slightly on
+// hover; nothing moves or shrinks. A toggle
+// button (`aria-pressed`) holds the hover fill while on. Focus is the ring
+// offset from the box (`focus-ring`), invalid the destructive ring.
 //
 // Spacing is optical (styles/utilities.css): each size sets one `--py` and the
-// side padding, gap, icon inset and pill radius are derived from it, so a
-// label, a label with an icon on either side, and an icon alone all have equal
-// visible space on every side. An icon-only size is the same class as its
-// text size: with nothing but a glyph inside, the box comes out square.
+// side padding, gap, icon inset and corner are derived from it, so a label, a
+// label with an icon on either side, and an icon alone all have equal visible
+// space on every side. An icon-only size is the same class as its text size:
+// with nothing but a glyph inside, the box comes out square.
 // The filled primary pill: `default` and its retired alias `premium`.
 const primaryPill =
-  "optical optical-pill bg-action text-action-foreground hover:-translate-y-px hover:brightness-[.92] active:translate-y-0 aria-expanded:brightness-[.92]"
+  "optical optical-rounded bg-action text-action-foreground hover:brightness-[.92] aria-expanded:brightness-[.92] disabled-fill"
 
 const buttonStyles = cva(
   // A caller's `hit-area` reaches past the box, so it must not be clipped.
-  "group/button relative isolate inline-flex min-w-0 max-w-full shrink-0 items-center justify-center overflow-hidden [&.hit-area]:overflow-visible border-0 whitespace-nowrap outline-none select-none press focus-ring invalid-ring disabled-dim [&_svg]:pointer-events-none",
+  "group/button relative isolate inline-flex min-w-0 max-w-full shrink-0 items-center justify-center overflow-hidden [&.hit-area]:overflow-visible border-0 whitespace-nowrap outline-none select-none focus-ring invalid-ring disabled-dim [&_svg]:pointer-events-none",
   {
     variants: {
       variant: {
@@ -30,39 +36,40 @@ const buttonStyles = cva(
         // No look of its own any more: `premium` is the primary pill.
         premium: primaryPill,
         secondary:
-          "optical optical-pill bg-muted text-foreground hover:bg-accent aria-expanded:bg-accent aria-pressed:bg-accent",
-        // The quiet `.btn`: 8px corners and the one hairline a control may own.
+          "optical optical-rounded bg-muted text-foreground hover:bg-accent aria-expanded:bg-accent aria-pressed:bg-accent",
+        // The quiet `.btn`: the one hairline a button may own.
         outline:
-          "optical optical-bordered rounded-md border border-border bg-transparent text-foreground hover:bg-accent aria-expanded:bg-accent aria-pressed:bg-accent",
-        // `.icon-btn` and its text sibling: 8px corners, no fill at rest.
+          "optical optical-rounded optical-bordered border border-border bg-transparent text-foreground hover:bg-accent aria-expanded:bg-accent aria-pressed:bg-accent",
+        // `.icon-btn` and its text sibling: no fill at rest.
         ghost:
-          "optical rounded-md bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground aria-pressed:bg-accent aria-pressed:text-foreground",
+          "optical optical-rounded bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground aria-pressed:bg-accent aria-pressed:text-foreground",
+        // A quiet glyph button on the ink surface (code, terminal, stack
+        // trace): ink greys in both themes, an ink-raised fill on hover.
+        ink: "optical optical-rounded bg-transparent text-ink-muted hover:bg-ink-raised hover:text-ink-foreground aria-expanded:bg-ink-raised aria-expanded:text-ink-foreground",
         destructive:
-          "optical optical-pill bg-destructive text-destructive-foreground hover:-translate-y-px hover:brightness-[.92] active:translate-y-0",
+          "optical optical-rounded bg-destructive text-destructive-foreground hover:brightness-[.92] disabled-fill",
         link: "bg-transparent text-action-ink underline underline-offset-[0.2em] hover:text-foreground",
       },
-      // One `--py` per size. Heights at 14/20 text: xs 28 · sm 32 · default
-      // 40 · icon-lg 44; lg and xl set 18/28 text and land at 43 and 54.
+      // The shared control scale: a height and the text that fits it,
+      // xs 28 · 12/16, sm 32 · 14/20, default 40 · 14/20, lg 44 · 16/24,
+      // xl 48 · 16/24. An icon size is the square of the text size beside it.
       size: {
-        xs: "optical-sm",
-        sm: "optical-md",
-        default: "optical-lg",
-        lg: "optical-md",
-        xl: "optical-lg",
-        "icon-xs": "optical-sm",
-        "icon-sm": "optical-md",
-        icon: "optical-lg",
-        "icon-lg": "optical-xl",
+        xs: "control-xs",
+        sm: "control-sm",
+        default: "control-md",
+        lg: "control-lg",
+        xl: "control-xl",
+        "icon-xs": "control-xs",
+        "icon-sm": "control-sm",
+        icon: "control-md",
+        "icon-lg": "control-lg",
+        "icon-xl": "control-xl",
       },
       emphasis: {
         none: "",
         caps: "",
       },
     },
-    compoundVariants: [
-      // `.btn` is 32px tall at the default size.
-      { variant: "outline", size: "default", className: "optical-md" },
-    ],
     defaultVariants: {
       variant: "default",
       size: "default",
@@ -73,24 +80,11 @@ const buttonStyles = cva(
 
 type ButtonStyleProps = VariantProps<typeof buttonStyles>
 
-// One role per button: caps takes the CTA role, the large sizes take Large, a
-// filled pill takes the CTA role (14/600, `.btn-primary`), everything else
-// the 14/500 nav role.
-function buttonRole({ variant, size, emphasis }: ButtonStyleProps) {
-  if (emphasis === "caps") return "type-cta"
-  if (size === "lg" || size === "xl") return "type-h5"
-  if (
-    variant == null ||
-    variant === "default" ||
-    variant === "premium" ||
-    variant === "destructive"
-  )
-    return "type-cta"
-  return "type-nav"
-}
-
+// Every button sets the control role: the same 14/20 text as the field or
+// select it sits beside. `emphasis` is kept for callers and no longer changes
+// the type.
 function buttonVariants({ className, ...props }: ButtonStyleProps & { className?: string } = {}) {
-  return cn(buttonStyles(props), buttonRole(props), className)
+  return cn(buttonStyles(props), "type-control", className)
 }
 
 // A glyph child: an `<Icon>`, a raw svg, or anything marked as an optical icon.

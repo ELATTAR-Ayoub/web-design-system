@@ -469,11 +469,10 @@ function SandboxOutput({
             </SandboxTabsList>
             <Button
               aria-label={words[status]}
-              className="ink-icon-button"
               onClick={() => void copy(text)}
               size="icon-sm"
               type="button"
-              variant="ghost"
+              variant="ink"
             >
               <CopyStatusIcon status={status} tones={INK_COPY_TONES} />
             </Button>

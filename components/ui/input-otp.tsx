@@ -71,7 +71,7 @@ function InputOTPSlot({
       data-active={isActive}
       aria-invalid={invalid || undefined}
       className={cn(
-        "relative flex size-10 items-center justify-center rounded-lg bg-muted type-nav text-foreground tabular transition-[background-color,outline-color,box-shadow] duration-fast ease-enter invalid-ring focus-ring-active data-[active=true]:z-10",
+        "relative flex size-10 items-center justify-center rounded-lg control-edge bg-muted type-control text-foreground tabular transition-[background-color,outline-color,box-shadow] duration-fast ease-enter invalid-ring focus-ring-active data-[active=true]:z-10",
         className
       )}
       {...props}

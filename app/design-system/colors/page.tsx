@@ -190,7 +190,7 @@ export default function ColorsPage() {
             <Tile>
               <p className="type-label text-muted-foreground">A fill with its own label</p>
               {/* An optical pill (styles/utilities.css), the primary button's box. */}
-              <span className="optical optical-lg optical-pill type-cta inline-flex w-fit items-center bg-action text-action-foreground">
+              <span className="optical optical-lg optical-rounded type-cta inline-flex w-fit items-center bg-action text-action-foreground">
                 Publish the run
               </span>
               <p className="type-small text-muted-foreground">

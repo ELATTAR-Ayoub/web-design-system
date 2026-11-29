@@ -4,7 +4,6 @@ import * as React from "react"
 import { Switch as SwitchPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import { useReplayOnStateChange } from "@/components/ui/content-change"
 
 function Switch({
   className,
@@ -13,11 +12,9 @@ function Switch({
 }: React.ComponentProps<typeof SwitchPrimitive.Root> & {
   size?: "sm" | "default"
 }) {
-  const ref = useReplayOnStateChange<HTMLButtonElement>()
 
   return (
     <SwitchPrimitive.Root
-      ref={ref}
       data-slot="switch"
       data-size={size}
       className={cn(
@@ -28,10 +25,10 @@ function Switch({
         "data-[size=default]:h-6 data-[size=default]:w-11 data-[size=sm]:h-5 data-[size=sm]:w-9",
         "focus-ring",
         "invalid-ring",
-        "data-[state=unchecked]:bg-chart-track",
+        "control-edge data-[state=checked]:border-transparent data-[state=unchecked]:bg-chart-track",
         "data-[state=checked]:bg-action",
         "enabled:hover:brightness-[.92]",
-        "disabled-dim",
+        "disabled-dim disabled-fill",
         className
       )}
       {...props}
@@ -39,7 +36,7 @@ function Switch({
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(
-          "pointer-events-none block rounded-full bg-background shadow-sm",
+          "pointer-events-none block rounded-full bg-background shadow-sm group-disabled/switch:bg-muted-foreground",
           "transition-transform duration-normal ease-enter",
           "group-data-[size=default]/switch:size-5 group-data-[size=sm]/switch:size-4",
           "data-[state=unchecked]:translate-x-0",

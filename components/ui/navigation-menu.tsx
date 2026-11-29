@@ -62,7 +62,7 @@ function NavigationMenuItem({
 
 // An optical-md row (32 at 14/20): the chevron is the trailing optical icon.
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger optical optical-md press inline-flex w-max items-center justify-center rounded-md type-small whitespace-nowrap text-muted-foreground outline-none select-none hover:bg-accent hover:text-foreground focus-ring disabled-dim data-[state=open]:bg-accent data-[state=open]:text-foreground"
+  "group/navigation-menu-trigger optical optical-md inline-flex w-max items-center justify-center rounded-md type-small whitespace-nowrap text-muted-foreground outline-none select-none hover:bg-accent hover:text-foreground focus-ring disabled-dim data-[state=open]:bg-accent data-[state=open]:text-foreground"
 )
 
 function NavigationMenuTrigger({
@@ -144,7 +144,7 @@ function NavigationMenuLink({
         active ? "type-nav" : "type-small",
         // An optical-md row. Current (reel 10): a tint, the nav weight and,
         // in a panel list, the accent `current-bar` in the panel's 8px inset.
-        "optical optical-md press relative flex items-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-ring-inset data-active:bg-accent data-active:text-foreground in-data-[slot=navigation-menu-content]:rounded-sm in-data-[slot=navigation-menu-content]:data-active:current-bar",
+        "optical optical-md relative flex items-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-ring-inset data-active:bg-accent data-active:text-foreground in-data-[slot=navigation-menu-content]:rounded-sm in-data-[slot=navigation-menu-content]:data-active:current-bar",
         className
       )}
       {...props}

@@ -25,7 +25,6 @@ function title(name) {
 /** One item per distributable file in components/ui, minus foundation-owned files. */
 const UI_COMPONENT_NAMES = [
   "accordion",
-  "active-indicator",
   "alert-dialog",
   "alert",
   "aspect-ratio",
@@ -44,7 +43,6 @@ const UI_COMPONENT_NAMES = [
   "collapsible",
   "combobox",
   "command",
-  "content-change",
   "context-menu",
   "dialog",
   "direction",

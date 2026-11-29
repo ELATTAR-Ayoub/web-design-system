@@ -117,7 +117,7 @@ export function SortBar() {
             <Button variant="outline" size="icon" aria-label="Decrease quantity">
               <Icon icon={Minus} size="sm" tone="inherit" />
             </Button>
-            <ButtonGroupText className="type-number-base">3</ButtonGroupText>
+            <ButtonGroupText>3</ButtonGroupText>
             <Button variant="outline" size="icon" aria-label="Increase quantity">
               <Icon icon={Plus} size="sm" tone="inherit" />
             </Button>
@@ -138,7 +138,7 @@ export function SortBar() {
   <Button variant="outline" size="icon" aria-label="Decrease quantity">
     <Icon icon={Minus} size="sm" tone="inherit" />
   </Button>
-  <ButtonGroupText className="type-number-base">3</ButtonGroupText>
+  <ButtonGroupText>3</ButtonGroupText>
   <Button variant="outline" size="icon" aria-label="Increase quantity">
     <Icon icon={Plus} size="sm" tone="inherit" />
   </Button>
@@ -240,7 +240,7 @@ export function SortBar() {
                   <Button variant="outline" size="icon" aria-label="Decrease quantity">
                     <Icon icon={Minus} size="sm" tone="inherit" />
                   </Button>
-                  <ButtonGroupText className="type-number-base">3</ButtonGroupText>
+                  <ButtonGroupText>3</ButtonGroupText>
                   <Button variant="outline" size="icon" aria-label="Increase quantity">
                     <Icon icon={Plus} size="sm" tone="inherit" />
                   </Button>
@@ -251,7 +251,7 @@ export function SortBar() {
                   <Button variant="outline" size="icon" aria-label="Decrease quantity" disabled>
                     <Icon icon={Minus} size="sm" tone="inherit" />
                   </Button>
-                  <ButtonGroupText className="type-number-base">1</ButtonGroupText>
+                  <ButtonGroupText>1</ButtonGroupText>
                   <Button variant="outline" size="icon" aria-label="Increase quantity">
                     <Icon icon={Plus} size="sm" tone="inherit" />
                   </Button>
@@ -262,7 +262,7 @@ export function SortBar() {
                   <Button variant="outline" size="icon" aria-label="Decrease quantity" disabled>
                     <Icon icon={Minus} size="sm" tone="inherit" />
                   </Button>
-                  <ButtonGroupText className="type-number-base"><Spinner aria-label="Updating quantity" /></ButtonGroupText>
+                  <ButtonGroupText><Spinner aria-label="Updating quantity" /></ButtonGroupText>
                   <Button variant="outline" size="icon" aria-label="Increase quantity" disabled>
                     <Icon icon={Plus} size="sm" tone="inherit" />
                   </Button>

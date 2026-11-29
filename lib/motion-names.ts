@@ -40,11 +40,6 @@ export const MOTION_MERGES: ReadonlyArray<{ before: string; name: string }> = [
   { before: "anim-dot-pop", name: "anim-change" },
   { before: "anim-loading-shimmer", name: "anim-shimmer" },
   { before: "anim-live-pulse", name: "anim-pulse" },
-  { before: "click-spring", name: "press" },
-  { before: "press-spring", name: "press" },
-  { before: "press-key", name: "press" },
-  { before: "btn-spring", name: "press" },
-  { before: "lift", name: "press" },
   { before: "slide-pill", name: "toggle-slide" },
 ];
 
@@ -96,8 +91,6 @@ export const MOTION_UTILITIES: ReadonlyArray<MotionNameEntry> = [
   { name: "anim-grow-x" },
   { name: "anim-caret" },
   { name: "anim-flow" },
-  { name: "press" },
-  { name: "press-grow" },
   { name: "toggle-slide" },
   { name: "width-transition" },
   { name: "move-transition" },
@@ -111,6 +104,7 @@ export const MOTION_KEYFRAMES: ReadonlyArray<MotionNameEntry> = [
   { name: "ds-open" },
   { name: "ds-close" },
   { name: "ds-expand" },
+  { name: "ds-retract" },
   { name: "ds-change" },
   { name: "ds-spin" },
   { name: "ds-shimmer" },

@@ -250,7 +250,7 @@ export function RevenueCard() {
       render: (
         <a
           href="#when-a-stat-navigates"
-          className="group press block rounded-xl text-start focus-ring"
+          className="group block rounded-xl text-start focus-ring"
         >
           <Card className="group-hover:bg-accent transition-colors duration-fast ease-enter">
             <CardContent>
@@ -266,7 +266,7 @@ export function RevenueCard() {
       ),
       source: `<a
   href="/revenue"
-  className="group press block rounded-xl text-start focus-ring"
+  className="group block rounded-xl text-start focus-ring"
 >
   <Card className="group-hover:bg-accent transition-colors duration-fast ease-enter">
     <CardContent>

@@ -174,7 +174,7 @@ describe("design-system navigation", () => {
   it("shows one Sections sequence with the full foundation pages, not the retired primers", () => {
     expect(DOC_SECTIONS.map(({ title }) => title)).toEqual([
       "Components", "Introduction", "Installation", "Theming", "Typeset",
-      "Spacing", "Shadows", "Motion", "Icons", "CLI", "Registry",
+      "Spacing", "Controls", "Shadows", "Motion", "Icons", "CLI", "Registry",
       "Skills", "Changelog",
     ]);
     expect(DOC_SECTIONS.map(({ href }) => href)).not.toContain("/design-system/docs/theming");

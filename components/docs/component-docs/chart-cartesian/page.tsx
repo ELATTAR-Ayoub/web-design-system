@@ -277,7 +277,7 @@ function AreaDefault() {
           <ChartStates title="Negative" note="values below zero: direction by position, not by red" skeleton="bar">
             <BarNegative />
           </ChartStates>
-          <ChartStates title="Interactive" note="series picker, travelling pill" skeleton="bar" controls={BarInteractiveControls}>
+          <ChartStates title="Interactive" note="series picker, raised selection" skeleton="bar" controls={BarInteractiveControls}>
             <BarInteractive />
           </ChartStates>
         </PanelGrid>
@@ -366,7 +366,7 @@ function BarDefault() {
           <ChartStates title="Custom label" note="LabelList with a render function" skeleton="line">
             <LineLabelCustom />
           </ChartStates>
-          <ChartStates title="Interactive" note="series picker, travelling pill" skeleton="line" controls={LineInteractiveControls}>
+          <ChartStates title="Interactive" note="series picker, raised selection" skeleton="line" controls={LineInteractiveControls}>
             <LineInteractive />
           </ChartStates>
         </PanelGrid>

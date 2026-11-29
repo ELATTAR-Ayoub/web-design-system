@@ -4,7 +4,7 @@ export const meta: ComponentDocMeta = {
   name: "switch",
   description:
     "A knob sitting in a socket.",
-  dependencies: ["content-change", "source-foundation"],
+  dependencies: ["source-foundation"],
   exports: ["Switch"],
   sourcePath: "components/ui/switch.tsx",
 };

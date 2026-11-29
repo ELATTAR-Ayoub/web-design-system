@@ -71,7 +71,7 @@ export const spec: ComponentDocSpec = {
             <CarouselContent>
               {PACKS.map(([name, price]) => (
                 <CarouselItem key={name} className="basis-1/2 lg:basis-1/3">
-                  <div className="press rounded-lg bg-muted p-4">
+                  <div className="rounded-lg bg-muted p-4">
                     <AspectRatio
                       ratio={3 / 4}
                       className="mb-4 rounded-lg bg-background"

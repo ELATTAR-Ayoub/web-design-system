@@ -33,10 +33,6 @@ import { PanelLeftCloseIcon, PanelLeftIcon } from "lucide-react"
 
 import { Icon } from "@/components/ui/icon"
 import { IconSwap } from "@/components/ui/icon-swap"
-import {
-  ActiveIndicator,
-  useActiveIndicator,
-} from "@/components/ui/active-indicator"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -704,40 +700,27 @@ function SidebarMenu({
   children,
   ...props
 }: React.ComponentProps<"ul">) {
-  const { containerRef, indicatorRef, arrivalRef } =
-    useActiveIndicator<HTMLUListElement>(
-      '[data-active="true"]',
-      undefined,
-      "data-active",
-    )
-
   return (
     <ul
-      ref={containerRef}
       data-slot="sidebar-menu"
       data-sidebar="menu"
       className={cn("relative flex w-full min-w-0 flex-col gap-1", className)}
       {...props}
     >
-      {/* The current item (reel 10): this travelling tint, the nav weight on
-          the label and the accent `current-bar` on inline-start, in the
-          group's 8px inset. Never beside the scrollbar. */}
-      <ActiveIndicator
-        indicatorRef={indicatorRef}
-        arrivalRef={arrivalRef}
-        className="relative block size-full rounded-md bg-sidebar-accent current-bar"
-      />
       {children}
     </ul>
   )
 }
 
+// The current item (reel 10): the accent tint on the row, the nav weight on
+// the label and the accent `current-bar` on inline-start, in the group's 8px
+// inset. The bar hangs off the item, not the row, so the row's clip keeps it.
 function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="sidebar-menu-item"
       data-sidebar="menu-item"
-      className={cn("group/menu-item relative", className)}
+      className={cn("group/menu-item relative has-[>[data-sidebar=menu-button][data-active=true]]:current-bar", className)}
       {...props}
     />
   )
@@ -794,8 +777,8 @@ function SidebarMenuButton({
           "group-data-[collapsible=icon]:hover:bg-transparent group-data-[collapsible=icon]:active:bg-transparent",
         isActive && variant === "ghost" &&
           // Reaches Button after its variant classes; tailwind-merge keeps the last in a group.
-          // The travelling indicator under the menu is the fill.
-          "text-foreground hover:bg-transparent hover:text-foreground active:bg-transparent",
+          // The current row holds the accent tint through hover and press.
+          "bg-sidebar-accent text-foreground hover:bg-sidebar-accent hover:text-foreground active:bg-sidebar-accent",
         className
       )}
       {...props}

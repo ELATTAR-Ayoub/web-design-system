@@ -60,7 +60,6 @@ function KeyframeTile({
 }
 
 const TRANSITION_TIMELINES = [
-  { className: "press", label: "press", replaces: 5 },
   { className: "toggle-slide", label: "toggle-slide", replaces: 1 },
   { className: "swap-roll", label: "swap-roll", replaces: 0 },
 ] as const
@@ -81,11 +80,8 @@ function TransitionTile({
     window.setTimeout(() => setActive(false), 500)
   }
 
-  // press moves nothing on press: the 1px hover rise is its only travel.
   const style: React.CSSProperties | undefined =
-    className === "press"
-      ? { transform: active ? "translateY(-1px)" : undefined }
-      : className === "toggle-slide"
+    className === "toggle-slide"
       ? { transform: active ? "translateX(1.5rem)" : undefined }
       : className === "swap-roll"
         ? ({ "--swap-offset": active ? 1 : 0 } as React.CSSProperties)

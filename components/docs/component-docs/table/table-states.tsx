@@ -69,7 +69,7 @@ export function TableLoadingState() {
               <Skeleton className="ms-auto h-(--lh) w-20" />
             </TableCell>
             <TableCell className="text-end">
-              <Skeleton as="span" className="optical optical-xs optical-pill type-label w-20 align-middle" />
+              <Skeleton as="span" className="optical optical-xs optical-rounded type-label w-20 align-middle" />
             </TableCell>
           </TableRow>
         ))}

@@ -44,7 +44,7 @@ Geist, the shadcn neutral scale, one accent, three signal hues and an ink instru
 - **Never convey state by colour alone**: pair with a shape, icon or text.
 - **Removed, never to return:** the value ramp, `info`, `chart-4/5`, `action-bright/dark`, `glass-*`, `bloom-*`, `foil-*`, `sheen-*`, `glow-*`, `ramp-chip`, `aurora-*`, starfield, page glow. The `tokens` check's `retired-look` rule fails on any of them.
 
-## Type: 21 roles, two faces, one size each
+## Type: 22 roles, two faces, one size each
 
 Geist sets every word and number; Geist Serif sets the page title only; monospace is for code samples only. The scale does not change with the viewport. A role owns shape (family, size, line height, weight, tracking, and for `type-label` its uppercase); colour and opacity belong to the component. Never hand-roll a size, and never write `uppercase`: use `type-label`.
 
@@ -52,7 +52,7 @@ Geist sets every word and number; Geist Serif sets the page title only; monospac
 |---|---|---|
 | Page title | `title` (48/52, 400, once per page) | Geist Serif |
 | Headings | `display` `h1` `h2` `h3` (the takeaway) `h4` `h5` (Large 18) | Geist |
-| Text | `lead` `body` (16/28) `small` (14/400) `nav` (14/500) `cta` (14/600) `xsmall` (12, the floor) `label` (12/500 uppercase 0.05em) | Geist |
+| Text | `lead` `body` (16/28) `small` (14/400) `nav` (14/500) `control` (14/500, by control size) `cta` (14/600) `xsmall` (12, the floor) `label` (12/500 uppercase 0.05em) | Geist |
 | Ids and code | `identifier` (Geist, tracked, tabular) · `code` (monospace) | |
 | Figures | `number-sm` `number-base` `number-md` `number-lg` `number-xl` | Geist, tabular |
 
@@ -76,10 +76,10 @@ Names and roles only; values live in the token CSS. Continuity rules, `motionPha
 |---|---|---|---|
 | `fast` | hover colour | `ease-enter` | everything that arrives or changes: the one ease-out |
 | `normal` | state change: open, select, toggle | `ease-move` | travel and loops |
-| `slow` | data change, a travelling thumb | | |
+| `slow` | data change, the on-this-page marker | | |
 | `display` | an entrance, the first paint of a figure | | |
 
-`--duration-tick` staggers list rows. No overshoot anywhere: every spring has bounce 0, and `press` is a transition that never shrinks. Only signals loop (live dot, spinner, caret, skeleton, a changed node's ring, flow along a wire). Honour `prefers-reduced-motion`; no information may exist only in an animation; never flash.
+`--duration-tick` staggers list rows. No overshoot anywhere: every spring has bounce 0, and nothing shrinks or rises on press. Only signals loop (live dot, spinner, caret, skeleton, a changed node's ring, flow along a wire). Honour `prefers-reduced-motion`; no information may exist only in an animation; never flash.
 
 ## Product meaning lives outside `ui/`
 

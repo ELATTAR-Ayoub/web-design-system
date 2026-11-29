@@ -210,11 +210,10 @@ describe("NativeSelect", () => {
     );
     const select = screen.getByRole("combobox");
     expectNoFixedHeight(select);
-    // 40 at `default`, 32 at `sm` — the ladder `SelectTrigger` uses, now as
-    // optical sizes (optical-lg / optical-md), not hand-set min-heights.
+    // The shared control scale, the one Button and SelectTrigger use: default
+    // is optical-lg (40), with the control corner, never a hand min-height.
     expect(select.className).toMatch(/(^|\s)optical(\s|$)/);
-    expect(select.className).toMatch(/data-\[size=default\]:optical-lg/);
-    expect(select.className).toMatch(/data-\[size=sm\]:optical-md/);
+    expect(select).toHaveClass("control-md", "optical-rounded");
     expect(select.className).not.toMatch(/min-h-/);
   });
 
@@ -228,7 +227,7 @@ describe("NativeSelect", () => {
     expect(select).toHaveClass("optical-reserve-end");
     const chevron = container.querySelector('[data-slot="native-select-icon"]')!;
     const box = chevron.parentElement!;
-    expect(box).toHaveClass("optical", "group-data-[size=sm]/native-select:optical-md");
+    expect(box).toHaveClass("optical", "control-sm");
     expect(box.className).not.toMatch(/translate|(^|\s)end-[1-9]|top-1\/2/);
   });
 

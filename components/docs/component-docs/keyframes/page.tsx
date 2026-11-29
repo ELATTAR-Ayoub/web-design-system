@@ -19,8 +19,8 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Effect",
       description:
-        "The fourteen names in the vocabulary: the eleven system keyframes, each through its anim-* utility, plus the three transitions. Each played once on mount or on its own state change; press Replay to run it again.",
-      appliedAs: "anim-enter · anim-exit · anim-open · anim-close · anim-expand · anim-change · anim-spin · anim-shimmer · anim-progress-indeterminate · anim-pulse · anim-caret · press · toggle-slide · swap-roll",
+        "The thirteen names in the vocabulary: the eleven system keyframes, each through its anim-* utility, plus the two transitions. Each played once on mount or on its own state change; press Replay to run it again.",
+      appliedAs: "anim-enter · anim-exit · anim-open · anim-close · anim-expand · anim-change · anim-spin · anim-shimmer · anim-progress-indeterminate · anim-pulse · anim-caret · toggle-slide · swap-roll",
       render: <ReplayGridSpecimen />,
       source: `function ReplayTile({ className, label }: { className: string; label: string }) {
   const [run, setRun] = useState(0);
@@ -65,7 +65,7 @@ export const spec: ComponentDocSpec = {
       id: "classes",
       title: "Classes",
       description:
-        "The fourteen names in the vocabulary: eleven system keyframes, each reached through its anim-* utility, plus the three transitions.",
+        "The thirteen names in the vocabulary: eleven system keyframes, each reached through its anim-* utility, plus the two transitions.",
       blocks: [
         {
           label: "Entrance and exit",
@@ -111,10 +111,6 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                {
-                  k: "press",
-                  v: "The click feel: one transition (transform, colour, fill, shadow, filter, opacity on --ease-enter) for everything clickable. Colour moves at the hover step and a 1px rise on hover is the only movement; nothing shrinks on press. Five per-surface click feels merged into this one on 2026-09-22. See the press documentation page.",
-                },
                 { k: "toggle-slide", v: "The travelling selection pill's own transition. Renamed on 2026-09-22." },
                 { k: "swap-roll", v: "Content replacing content in the same slot, via --swap-offset. Unchanged." },
               ]}
@@ -126,7 +122,6 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "press-grow", v: "press, plus padding and gap on the same --ease-enter spring, for a control that changes SHAPE with its state (the Voice Pill growing from a 44px circle into a labelled pill while it listens). One utility, because two transition-owning utilities on one element fight (RULES §4)." },
                 { k: "width-transition", v: "A machine-operated width change on --ease-enter, which does not overshoot: panels collapsing, a progress line filling in." },
                 { k: "move-transition", v: "width-transition's sibling for something that travels: transform, left/right and background-colour on --ease-enter, the sidebar's resize rail following its panel." },
               ]}

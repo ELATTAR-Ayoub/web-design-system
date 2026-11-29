@@ -3,7 +3,7 @@
  * `/design-system/typography` renders; `/design-system/docs/typeset`
  * redirects there rather than keeping a second list.
  *
- * Contract asserted here: the catalog holds exactly the 21 roles in
+ * Contract asserted here: the catalog holds exactly the 22 roles in
  * `lib/ds/platform-contract.ts` TYPOGRAPHY (the reading system: Page title,
  * Display to XSmall, Label, and the interface and figure roles), each once,
  * and renders them in two groups: the page scale in the reading system's
@@ -33,6 +33,7 @@ const PAGE_ORDER = [
 
 const EXTRA_ORDER = [
   "nav",
+  "control",
   "cta",
   "identifier",
   "code",
@@ -46,9 +47,9 @@ const EXTRA_ORDER = [
 const roleOf = (cls: string) => cls.replace(/^type-/, "");
 
 describe("TYPESET_ROLES", () => {
-  it("is exactly the 21 roles of the platform contract, each once", () => {
+  it("is exactly the 22 roles of the platform contract, each once", () => {
     const roles = TYPESET_ROLES.map((r) => roleOf(r.cls));
-    expect(roles).toHaveLength(21);
+    expect(roles).toHaveLength(22);
     expect(new Set(roles).size).toBe(roles.length);
     expect([...roles].sort()).toEqual(TYPOGRAPHY.map((t) => t.role).sort());
   });

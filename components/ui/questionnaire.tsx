@@ -187,7 +187,7 @@ function QuestionnaireChoice({
                         // pointer-events-none on everything inside it. The
                         // circle is the 28 box's own pill; the hit area
                         // reaches 44 on every side.
-                        "pointer-events-auto z-20 optical-pill text-muted-foreground hit-area [--hit-block:--spacing(2)] [--hit-inline:--spacing(2)]",
+                        "pointer-events-auto z-20 optical-rounded text-muted-foreground hit-area [--hit-block:--spacing(2)] [--hit-inline:--spacing(2)]",
                         !disabled && "invisible"
                       )}
                     >

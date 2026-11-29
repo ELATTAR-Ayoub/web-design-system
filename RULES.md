@@ -180,7 +180,7 @@ stylesheet is what a consumer installs, so the faces travel with it; there is
 no `next/font` loader and no runtime font variable. `type-code` uses the
 platform monospace stack (`--font-mono`), and no mono face ships.
 
-**Public typography is exactly twenty-one roles, one size each.** The scale
+**Public typography is exactly twenty-two roles, one size each.** The scale
 does not change with the viewport: a role reads the same on a phone and a
 desktop, and 12px is the floor everywhere.
 
@@ -197,6 +197,7 @@ desktop, and 12px is the floor everywhere.
 | `.type-body` | 16/28 | 400 | normal | Geist | long text, in one column |
 | `.type-small` | 14/20 | 400 | normal | Geist | interface text: descriptions, rows, cells |
 | `.type-nav` | 14/20 | 500 | normal | Geist | navigation, field labels, row titles |
+| `.type-control` | 14/20 (12/16 xs, 16/24 lg and xl) | 500 | normal | Geist | the text of every control: button, field, select, segment, set by its size |
 | `.type-cta` | 14/20 | 600 | normal | Geist | the call to action |
 | `.type-xsmall` | 12/16 | 400 | normal | Geist | source lines, axis ticks, meta — the floor |
 | `.type-label` | 12/16 | 500 | 0.05em, **uppercase** | Geist | badges, table headers, kickers |
@@ -236,7 +237,8 @@ describe. This copy is documentation; those are what keep it honest.
    (`text-xs` → xsmall, `text-sm` → small, `text-base` → body, `text-lg` → h5)
    only so third-party markup lands on the scale.
 
-   **Uppercase belongs to `type-label` and nowhere else.** It carries its own
+   **Uppercase belongs to `type-label` and nowhere else** (and to `initials`,
+   which is the label's case at an avatar's size). It carries its own
    `text-transform` and 0.05em tracking, so a badge, a table header or a kicker
    never needs the `uppercase` class — and `check:rules` rejects that class
    outright. Text that should be uppercase is `type-label`; text that is not a
@@ -276,13 +278,14 @@ made by gaps and filled surfaces: `bg-muted` on the page, `bg-background` on
 `bg-muted`. A `Separator` renders as space. An authored `hr` in `.prose`
 becomes 48px of space.
 
-A line survives in exactly three places, each because it *is* the control:
+A line survives in exactly four places, each because it *is* the control:
 
 | Line | Spelling |
 |---|---|
 | The focus ring | `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring` |
 | The inferred mark | `mark-inferred` (§1.6) |
-| The selection ring | `ring-[1.5px]` — an invalid field, a changed node, a drag-over drop zone, the off state of a checkbox (`ring-1 ring-inset ring-border`) |
+| The control edge | `control-edge` — a 1px `--input` border (neutral 500, 3:1 or better on every surface) round a field, a select, a checkbox, a radio, a switch track: the edge that says "you can type or tick here" |
+| The selection ring | `ring-[1.5px]` — an invalid field (`invalid-ring`), a changed node, a drag-over drop zone |
 
 `ring-[1.5px]` is the one arbitrary ring width `check:tokens` accepts, by its
 exact spelling; any other `ring-[…]` fails `arbitrary-ring`.
@@ -303,8 +306,9 @@ exact spelling; any other `ring-[…]` fails `arbitrary-ring`.
 
   > **Stock shadcn is not on this scale, and it is the most common source of
   > drift.** It ships menus at `p-1` / `px-1.5 py-1` and tabs at `p-[3px]`. Here
-  > a menu is `p-2` with `px-2.5 py-1.75` items, and a segmented control is
-  > `p-0.75 gap-0.5` with `h-7 px-3` items. `p-[3px]` itself fails
+  > a menu is `p-2` with `px-2.5 py-1.75` items, and a segmented control is a
+  > `segmented-track` with a 3px inset whose segments take their height from
+  > the track's control size. `p-[3px]` itself fails
   > `arbitrary-spacing`; the step is `p-0.75`. **Re-run `npx shadcn add` and the
   > stock values come straight back** — diff before you commit.
 - **Typography stacks declare their rhythm.** Valid type classes do not create
@@ -338,14 +342,59 @@ One base (`--radius`, 10px), five steps and full:
 | Step | px | For |
 |---|---:|---|
 | `rounded-sm` | 6 | small parts: a kbd, inline code |
-| `rounded-md` | 8 | icon buttons, menu items, the outline button, a table row's end cells |
-| `rounded-lg` | 10 | inputs, rows, a tile inside a surface, a tooltip |
+| `rounded-md` | 8 | menu items, a table row's end cells |
+| `rounded-lg` | 10 | rows, a tile inside a surface, a tooltip |
 | `rounded-xl` | 14 | surfaces: cards, callouts, popovers, menus, code blocks, accordions |
 | `rounded-2xl` | 18 | figures, dialogs, sheets, nodes, the drop zone |
-| `rounded-full` | — | buttons, badges, segmented controls and their thumbs, avatars, meters |
+| `rounded-full` | — | avatars, meters, a status dot, a switch, an icon-only circle (`optical-pill`) |
 
 `rounded-pill` is gone; full rounding is Tailwind's `rounded-full`. There is no
 3xl or 4xl.
+
+**A control's corner is not on this table: it is derived.** Every button,
+field, select, combobox, toggle, segmented track and badge takes
+`optical-rounded`, whose radius is `--corner-ratio` (0.5) of its real
+half-height: 7 at 28, 8 at 32, 10 at 40, 11 at 44, 12 at 48. A segment inside a
+track is concentric with it (`rounded-(--seg-r)`, the track's corner less its
+3px inset). Never put a `rounded-*` step on a control; pick its size.
+
+### Controls: one size is one height, one text and one corner
+
+Every control takes the same `size` names, and a size is a height plus the text
+that fits it. Placed in a row, a Button, an Input, a Select, a NativeSelect, an
+InputGroup, a Combobox, a Toggle, a ToggleGroup and Tabs of one size line up
+exactly. `/design-system/controls` measures them live and must read *Matched*
+on every row.
+
+| size | class | height | text (`type-control`) | corner |
+|---|---|---:|---|---:|
+| `xs` | `control-xs` | 28 | 12/16 | 7 |
+| `sm` | `control-sm` | 32 | 14/20 | 8 |
+| `default` | `control-md` | 40 | 14/20 | 10 |
+| `lg` | `control-lg` | 44 | 16/24 | 11 |
+| `xl` | `control-xl` | 48 | 16/24 | 12 |
+
+The heights are tokens (`--height-control-*`); the block padding is derived
+from the height and the line, so the height holds whatever the text. Every
+control sets `type-control`, which reads its size's text, so a smaller size
+sets smaller text everywhere at once. Icon sizes (`icon-xs` … `icon-xl`) are
+the square of the size beside them. A segmented control puts the size on its
+track and the segments inherit it. Never set `h-*`, `min-h-*`, `px-*`,
+`rounded-*` or a different `type-*` on a control.
+
+### Icon and label: optical spacing
+
+A shape that holds an icon and a label (a button, a badge, a pill, a tab, a
+menu row, a dialog header) is spaced by `optical`, not by hand. One `--py` per
+size; from it the side padding is `py + (line − cap) / 2`, the icon is inset as
+far from the edge as from the text, the gap equals the side padding, and the
+minimum block size is `2·py + line`, so an icon-only control comes out square.
+`optical-rounded` gives the end back the area its corner takes
+(`r²(1 − π/4) / half-height`); `optical-bordered` and `control-edge` take a
+border out of the padding, so an outlined control is exactly as tall as a
+filled one. Sizes outside the control scale use `optical-xs` … `optical-2xl`
+(a 22px badge is `optical-xs`). Rows use `optical-row`, `optical-slot` and
+`optical-reserve-start` / `-end` for the same geometry inside a larger box.
 
 ### The notch is padding, and only at a screen edge
 
@@ -384,9 +433,8 @@ the starfield and the page glow → nothing. A surface is told apart by its fill
 and by space, not by light, texture or a lit edge. `check:tokens`'
 `retired-look` rule fails the build on any of those names.
 
-The grounds that remain are functional: `dot-grid` (an 18px grid of 1px dots,
-under a node graph or a drop zone) and `media-scrim` (the ink surface fading up
-behind copy laid over a photograph).
+No ground utility remains: a node graph draws its own dots (React Flow's
+`Background`), and copy over a photograph sits on a filled surface beside it.
 
 ---
 
@@ -401,7 +449,7 @@ behind copy laid over a photograph).
 |---|---:|---|
 | `duration-fast` | 240 | a hover colour |
 | `duration-normal` | 420 | a state change: open, select, toggle |
-| `duration-slow` | 700 | a data change: a bar, a count, a panel, a travelling thumb |
+| `duration-slow` | 700 | a data change: a bar, a count, a panel |
 | `duration-display` | 1100 | an entrance: the first paint of a figure |
 | `--duration-tick` | 60 | the stagger between rows in a list |
 
@@ -416,46 +464,27 @@ Loops are functional and have their own tokens: `--duration-spin` 1100,
 
 Tailwind's `ease-in` / `ease-out` / `ease-in-out` are **not** repointed and
 `check:rules` rejects them; there is no `ease-emphasized`, no `ease-spring`.
-`press` and every utility default to `duration-fast` on `ease-enter`
+Every transition utility defaults to `duration-fast` on `ease-enter`
 (`--default-transition-*`).
 
-### The click feel
+### Nothing moves on a click
 
-`press` is one transition and nothing more: colour at 240ms, transform,
-shadow and opacity at 420ms, all on `ease-enter`. **Nothing shrinks on press.**
-Rising 1px on hover (`hover:-translate-y-px`) is the only movement a primary
-control adds, and its hover darkening is `hover:brightness-[.92]`.
+A control answers the pointer with colour only: the hover fill, and on the
+primary `hover:brightness-[.92]`. **Nothing shrinks, rises or glows on press.**
+There is no shared click transition.
 
-`Button` has `press` built in. Everything else clickable — a badge, a row, a
-card, an avatar — wears `press` directly. `press-grow` is `press` for a control
-that also changes padding or gap when it changes state.
+### Selection is marked on the item
 
-### Selection travels, it does not blink
-
-A group of options owns **one thumb** that slides from the old selection to the
-new one: `bg-background shadow-sm rounded-full toggle-slide`, moving at
-`duration-slow` on `ease-enter`. It lands; it does not squash. Options never own
-their own selected background — `useSlidingIndicator` measures the active
-element and moves the thumb. Applies to `ToggleGroup`, `Tabs`, the on-this-page
-indicator, and anything like them you add later.
-
-`Tabs` in `line` variant travels too, as a 2px rule filled `bg-action-ink`
-(§1.3) — pass the bar's classes to `SlidingIndicator`'s `className`.
+The selected option carries its own look; nothing travels between options. In
+a segmented control (`ToggleGroup`, `Tabs` default, the chart series strip) the
+selected segment is raised, `bg-background shadow-sm`, concentric with the
+track (`rounded-(--seg-r)`). `Tabs` in `line` variant draws a 2px `bg-action-ink`
+rule (§1.3) under the active trigger. The current sidebar row takes the
+`bg-sidebar-accent` tint and the accent `current-bar`.
 
 > **Ordering trap:** an override that cancels a variant's own background must
 > come **after** `toggleVariants()` in the `cn()` call. tailwind-merge keeps the
 > last class in a group, so putting it first silently loses.
-
-> **Attribute trap:** `useSlidingIndicator` watches exactly one attribute.
-> Radix writes `data-state`; a sidebar row writes `data-active`. A row wrapped
-> in a `CollapsibleTrigger` carries `data-state="open"`, so watching that would
-> chase disclosure instead of selection. Pass the attribute name instead.
-
-> **Measurement trap:** the thumb positions itself from the active element's
-> rect, not from `offsetLeft` / `offsetTop`, which are relative to the nearest
-> **positioned** ancestor. In the sidebar every row sits inside a
-> `position: relative` list item, reported `offsetTop: 0`, and the thumb parked
-> at the origin — and it looked right, because the active row was the first.
 
 ### One source of truth for motion
 
@@ -526,9 +555,10 @@ keyframes in reverse at `duration-normal`. The chevron rotates 180° at
 
 ### Selection controls are filled, not sunk
 
-Off is a fill with a hairline: a checkbox or radio is `bg-muted ring-1
-ring-inset ring-border`. On is the accent: `bg-action text-action-foreground`.
-A switch track is `bg-chart-track` off and `bg-action` on, with a
+Off is a fill with the control edge: a checkbox or radio is `bg-muted
+control-edge` (hover takes the edge to `border-foreground`). On is the accent:
+`bg-action text-action-foreground`, the edge going transparent. A switch track
+is `bg-chart-track control-edge` off and `bg-action` on, with a
 `bg-background shadow-sm rounded-full` thumb. A slider or meter track is
 `h-2.5 rounded-full bg-muted` (or `bg-chart-track` on a figure); the fill is
 `bg-action-ink` (it brings no foreground, §1.4); the thumb is a `size-4.5`
@@ -555,7 +585,7 @@ control wastes space and reads weaker than it is.
 Tailwind's `transition-*` utilities set `transition-duration` themselves, and
 whether a following `duration-*` beats them depends on generated CSS order — it
 does not, reliably. Anything whose timing matters declares the whole
-`transition` shorthand in a single `@utility`: `press`, `press-grow`,
+`transition` shorthand in a single `@utility`:
 `toggle-slide`, `width-transition`, `move-transition`, `swap-roll`,
 `effort-glide`. Do not hand-assemble `transition-all duration-x ease-y` on an
 element and expect it to hold.
@@ -620,7 +650,7 @@ staggered by `--enter-stage` ticks) · `anim-exit` (its departure) ·
 skeleton at rest) · `anim-progress-indeterminate` · `anim-pulse` (a live dot,
 opacity only) · `anim-breathe` (the accent ring around a changed node;
 `--breathe-color` overrides it) · `anim-flow` (energy along a wire) ·
-`anim-caret` (the OTP caret). Transitions: `press`, `press-grow`,
+`anim-caret` (the OTP caret). Transitions:
 `toggle-slide`, `width-transition`, `move-transition`, `swap-roll`,
 `effort-glide`.
 
@@ -657,19 +687,19 @@ Deliberate departures from stock:
 
 | Component | Change |
 |---|---|
-| `Button` | A flat pill, no border, no shadow: `rounded-full`, size ladder 24/32/40/48/56; default is `bg-action`, secondary `bg-muted`; `outline` is the one 32px bordered button; `premium` is kept as an alias of default; `emphasis="caps"`, `loading` |
-| `Input` / `Textarea` / `InputGroup` | Filled, not outlined: 40px, `rounded-lg`, `bg-muted`, hover `bg-accent`, invalid `ring-[1.5px] ring-destructive` |
+| `Button` | Flat, no shadow, `optical optical-rounded`, on the control scale 28/32/40/44/48 (§3, *Controls*); default is `bg-action`, secondary `bg-muted`, `outline` the one bordered variant (`optical-bordered`), `ghost` no fill at rest, `ink` a quiet glyph button on the ink surface; `premium` is kept as an alias of default; `loading`. `emphasis` is kept for callers and changes nothing |
+| `Input` / `Textarea` / `InputGroup` / `Select` / `NativeSelect` / `Combobox` | Filled with the control edge: `bg-muted control-edge optical-rounded type-control`, the control scale through `size` (default 40), hover `bg-accent`, invalid `invalid-ring`. A field never sets its own text role: a phone number, a code and a referral take `type-control` like any other |
 | `Alert` | A filled callout; `success`, `warning`, `destructive` tone the icon and an 8% tint; `info` is grey |
-| `Badge` | `type-label` pills, 22px; tones `bg-success/14 text-success-ink` and friends; `inferred` is the only dashed one |
+| `Badge` | `optical-rounded`; default a 22px `type-label` badge (`optical-xs`), `lg` the 28 control step (`control-xs type-control`); tones `bg-success/14 text-success-ink` and friends; `inferred` is the only dashed one |
 | `useIsMobile` | Rewritten on `useSyncExternalStore` |
 | `Dialog` / `AlertDialog` / `Sheet` | `rounded-2xl bg-popover shadow-lg`, no border; header and footer bands are `bg-muted` fills; `anim-open` / `-close` |
 | `DialogContent variant="media"` | The same Dialog with a full-bleed `DialogMedia` image lead for announcements, news and promotions |
 | `AlertDialogAction` | Defaults to `variant="destructive"` |
-| `Tabs` / `ToggleGroup` | A segmented control: `bg-muted` track, travelling `bg-background shadow-sm` thumb |
+| `Tabs` / `ToggleGroup` | A segmented control: `bg-muted` track, the selected segment raised `bg-background shadow-sm` |
 | `Progress` | A `bg-muted` track and a `bg-action-ink` fill; `tone` for a reading outside its band (§1.9) |
-| `Avatar` | `rounded-full bg-muted`, `type-label` fallback |
-| `Collapsible` / `Accordion` | A filled `rounded-xl bg-muted` block; height animated via `anim-expand` |
-| Menus, `Select`, `Command` | `rounded-xl bg-popover p-2 shadow-lg`, no border; separators become space |
+| `Avatar` | `rounded-full bg-muted`; the fallback is `initials`, sized with the disc: 12 at sm, 14 at default, 16 at lg |
+| `Collapsible` / `Accordion` | A filled `rounded-xl bg-muted` block; height animated via `anim-expand` and back via `anim-collapse` (`ds-retract`); a caller's classes go on the inner body, never the animating box |
+| Menus, `Select`, `Command` | `rounded-xl bg-popover p-2 shadow-lg`, no border; separators become space. A submenu is portalled, so a transformed parent never clips it |
 | `Table` | No row lines: `type-label` headers, a hover fill, numbers right-aligned |
 | `Tooltip` | Always ink: `bg-ink-surface text-ink-foreground shadow-lg` |
 | `Toaster` | Follows `resolvedTheme`; all styling lives in `.cn-toast` |
@@ -766,10 +796,8 @@ without the other leaves a gap — control only reads as "did that do anything?"
 outcome only leaves the click feeling dead for as long as the request took.
 
 A share button that copies a link: `IconSwap` rolls the glyph to a check, and a
-success toast reports the outcome. **Do not add a second `press`** — `Button`
-already carries it, and two transitions on one element fight over the same
-properties. The interaction utilities in §4 are for surfaces that are *not*
-already a Button.
+success toast reports the outcome. Nothing else moves: a control answers with
+colour only (§4).
 
 **And ship the failure path.** `navigator.clipboard` rejects on insecure origins
 and when permission is denied. A button that silently does nothing is the worst
@@ -796,17 +824,18 @@ Use a **skeleton** when you know the shape of what is coming, a **spinner** when
 you do not, and **progress** only when you can honestly say how far through you
 are.
 
-#### Disabled states are exempt from contrast — but not from being distinct
+#### Disabled is a grey control, exempt from contrast but not from being distinct
 
-`disabled:opacity-40` means 40% of the colour, so a disabled button's label
-measures well under AA. **That is fine.** WCAG 2.1 SC 1.4.3
-exempts text that is part of an inactive user interface component, so a disabled
-control has no contrast requirement at all.
-
-What matters instead: disabled must be clearly **distinguishable from enabled**
-— which is the job the opacity does — and the exemption covers the control only.
-Helper text, error text or a label beside it is still active and still has to
-clear AA. Do not raise the opacity to "fix" a ratio that was never a failure.
+Disabled is drawn, not faded: `disabled-dim` turns the text and glyph
+`text-muted-foreground` and stops the pointer, and a filled control adds
+`disabled-fill` (`bg-muted` with the control edge), so a disabled primary reads
+as a grey control rather than a pale blue one. No `opacity-*`. WCAG 2.1 SC
+1.4.3 exempts text that is part of an inactive user interface component, so a
+disabled control has no contrast requirement; it must still be clearly
+**distinguishable from enabled**, which the change of fill and ink does. The
+exemption covers the control only: helper text, error text or a label beside it
+is still active and still has to clear AA. A parent or peer dims with `dim` /
+`disabled-dim-within`.
 
 #### A delta is a shape before it is a hue
 
@@ -891,13 +920,15 @@ than left in the file.
    (§1.5). Stock renders group labels at 70% opacity, which fails. A group
    label is `type-xsmall text-muted-foreground`.
 4. **Active is fill, colour and role, never a loose weight.** The current
-   page is `bg-accent text-foreground type-nav`; the rest are `type-small`. A
+   page is `bg-sidebar-accent text-foreground type-nav` with the accent
+   `current-bar` on its item; the rest are `type-small`. A
    hand-written `font-medium` beside a role is typography assembled at the call
    site, and `check:tokens` rejects the shape outright.
-5. **The row ladder is 24 / 32 / 48**, and everything inside a row is derived
-   from it: the actions and the badge are 24px squares at offsets
-   `(row − 24) / 2` — 0, 4, 12. Stock's `sm` row is 28px, which is off the
-   8-point scale and forces every offset off it too.
+5. **The row ladder is the control scale: 28 / 32 / 40** (`sm`, `default`,
+   `lg` map to Button `xs`, `sm`, `default`), and everything inside a row is
+   derived from it: an action keeps one slot free at the end
+   (`optical-reserve-end`), a badge two. Collapsed to the rail, every row is
+   the 32 square.
 6. **The three widths are tokens** — `--width-sidebar`, `--width-sidebar-icon`,
    `--width-sidebar-mobile` — not string constants in the component.
 7. **A `.type-*` class cannot be used through a `data-[…]:` variant.** The type
@@ -910,7 +941,7 @@ than left in the file.
    `composed-typography-call` catches it. Sweep it back onto the scale before
    committing.
 9. **Every button in the sidebar is `Button`** — trigger, group action, menu
-   action, menu button, sub-button — so they inherit `press`, the focus
+   action, menu button, sub-button — so they inherit the hover fill, the focus
    ring and the disabled treatment rather than reimplementing a subset of each.
    `SidebarRail` is the deliberate exception: a 16px invisible drag strip with
    no label is not a control, and pill padding plus a focus ring would make a
@@ -1078,7 +1109,7 @@ One system, split across four files, and only these:
 | `styles/tokens.css` | The two faces, the scales (`@theme static`), the shadcn semantic mapping (`@theme inline`), the neutral scale and ink, both theme blocks, `@layer base` |
 | `styles/typeset.css` | Every `.type-*` role and the `.prose` flow |
 | `styles/motion.css` | The duration, easing and spring scale (its own `@theme static`), every `@keyframes`, the motion utilities, the reduced-motion block |
-| `styles/utilities.css` | The few functional utilities left: `dot-grid`, `mark-inferred`, the toast, safe-area padding, `media-scrim`, code and terminal colours, the flow canvas, the reply's markdown, the voice orb |
+| `styles/utilities.css` | The few functional utilities left: `mark-inferred`, the toast, safe-area padding, code and terminal colours, the flow canvas, the reply's markdown, the voice orb |
 
 `app/globals.css` is the entry `components.json` names and nothing else:
 `tailwindcss`, `shadcn/tailwind.css`, the four imports above, and the `@source`
@@ -1163,7 +1194,7 @@ only one of them is about values written by hand.
 - **Hit targets ≥ 44px, with one deliberate exception.** The default `Button`
   is 40px, because it has to sit level with a 40px `Input` and the pair is the
   most common row in the system. Where a control is the *primary* target on a
-  touch surface, use `size="lg"` (48px) rather than shrinking the input to
+  touch surface, use `size="lg"` (44px) or `xl` (48px) rather than shrinking the input to
   match. Icon-only controls never go below 40px, and anything at 32px
   (`size="sm"`) belongs in a toolbar beside other small controls, never alone
   as the main action.

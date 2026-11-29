@@ -1,3 +1,9 @@
+"use client"
+
+// A client module: it reads `floatingPanelClassName` from popover.tsx, a client
+// module, and a server component importing a value from one gets a reference,
+// not the string — the card rendered with no padding, fill or corner.
+
 import * as React from "react"
 import { HoverCard as HoverCardPrimitive } from "radix-ui"
 

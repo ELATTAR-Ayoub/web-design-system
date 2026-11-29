@@ -202,7 +202,7 @@ describe("Badge", () => {
     expect(base).toHaveAttribute("data-size", "default");
     expect(base.className).toContain("optical-xs");
     const large = screen.getByText("Large");
-    expect(large.className).toContain("optical-sm");
+    expect(large.className).toContain("control-xs");
     expect(large.className).not.toContain("optical-xs");
   });
 

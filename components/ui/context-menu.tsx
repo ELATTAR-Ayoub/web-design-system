@@ -142,18 +142,28 @@ function ContextMenuSubTrigger({
 
 function ContextMenuSubContent({
   className,
+  // A panel-padding gap from the parent, and the first row level with the
+  // row that opened it.
+  sideOffset = 6,
+  alignOffset = -6,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.SubContent>) {
   return (
-    <ContextMenuPrimitive.SubContent
-      data-slot="context-menu-sub-content"
-      className={cn(
-        menuPanelClassName,
-        "z-50 min-w-40 origin-(--radix-context-menu-content-transform-origin) overflow-hidden data-open:anim-open data-closed:anim-close",
-        className
-      )}
-      {...props}
-    />
+    // In a portal: rendered inside its parent the submenu was positioned
+    // against the parent's opening transform and clipped by its overflow.
+    <ContextMenuPrimitive.Portal>
+      <ContextMenuPrimitive.SubContent
+          sideOffset={sideOffset}
+          alignOffset={alignOffset}
+        data-slot="context-menu-sub-content"
+        className={cn(
+          menuPanelClassName,
+          "z-50 min-w-40 origin-(--radix-context-menu-content-transform-origin) overflow-hidden data-open:anim-open data-closed:anim-close",
+          className
+        )}
+        {...props}
+      />
+    </ContextMenuPrimitive.Portal>
   )
 }
 

@@ -94,7 +94,7 @@ function BubbleContent({
 const bubbleReactionsVariants = cva(
   // An optical sm pill (28), the reaction buttons' own size: loose emoji get
   // the even inset; a row of buttons fills it edge to edge.
-  "optical optical-sm optical-pill absolute z-10 flex w-fit shrink-0 items-center justify-center bg-background type-small shadow-sm has-[button]:gap-1 has-[button]:p-0",
+  "optical optical-sm optical-rounded absolute z-10 flex w-fit shrink-0 items-center justify-center bg-background type-small shadow-sm has-[button]:gap-1 has-[button]:p-0",
   {
     variants: {
       side: {
@@ -154,7 +154,7 @@ function BubbleReactions({
               onClick={() => onReact?.(r.label)}
               className={cn(
                 // An optical sm pill (28): emoji and count clear the cap evenly.
-                "group/reaction press optical optical-sm optical-pill inline-flex items-center type-small",
+                "group/reaction optical optical-sm optical-rounded inline-flex items-center type-small",
                 "focus-ring disabled-dim",
                 r.mine
                   ? "bg-action text-action-foreground"

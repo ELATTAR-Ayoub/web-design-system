@@ -19,7 +19,7 @@ import { CurveGraph, Replayable, ToggleSlideDemo } from "./motion-demos";
 const DURATIONS = [
   { name: "--duration-fast", cls: "duration-fast", ms: "240", use: "Hover colour: a fill or a text grey changing under the pointer." },
   { name: "--duration-normal", cls: "duration-normal", ms: "420", use: "State: open, select, toggle, a chevron turning." },
-  { name: "--duration-slow", cls: "duration-slow", ms: "700", use: "Data: a bar, a count, a panel, a travelling thumb." },
+  { name: "--duration-slow", cls: "duration-slow", ms: "700", use: "Data: a bar, a count, a panel, the on-this-page marker." },
   { name: "--duration-display", cls: "duration-display", ms: "1100", use: "Entrance: the first paint of a figure, a meter filling." },
 ];
 
@@ -84,7 +84,7 @@ const NAMED: Named[] = [
   },
   {
     name: "toggle-slide",
-    use: "The travelling thumb: a segmented control, a tab, the on-this-page indicator.",
+    use: "The travelling marker: the on-this-page indicator.",
     stage: <ToggleSlideDemo />,
   },
   {
@@ -224,15 +224,13 @@ export default function MotionPage() {
       </DsSection>
 
       <DsSection
-        id="click"
-        toc="The click feel"
-        title="A control rises 1px on hover and never shrinks on press"
-        description="press carries one transition for everything clickable: colour at the hover step, movement at the state step."
+        id="swap"
+        toc="Icon swap"
+        title="Two states share one slot"
+        description="swap-roll moves one glyph out as the next moves in, at the state step; nothing else on a control moves."
       >
         <Meta
           items={[
-            { k: "press", v: "Transform, filter and shadow at 420; background, border and colour at 240. The primary button darkens and rises 1px on hover." },
-            { k: "press-grow", v: "press, plus padding and gap, for a control that changes shape with its state." },
             { k: "swap-roll", v: "Two-state icon swap: the outgoing glyph rolls out as the incoming rolls in." },
           ]}
         />

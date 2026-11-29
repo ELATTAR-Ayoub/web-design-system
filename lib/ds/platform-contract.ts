@@ -26,20 +26,6 @@ export const PLATFORM_CONTRACT: readonly ContractEntry[] = [
     delivery: "react",
   },
   {
-    name: "action-feedback",
-    title: "Action Feedback",
-    family: "effects",
-    ownership: "installable",
-    delivery: "css-native",
-  },
-  {
-    name: "active-indicator",
-    title: "Active Indicator",
-    family: "effects",
-    ownership: "installable",
-    delivery: "react",
-  },
-  {
     name: "agent-avatar",
     title: "Agent Avatar",
     family: "agent",
@@ -439,13 +425,6 @@ export const PLATFORM_CONTRACT: readonly ContractEntry[] = [
     delivery: "react",
   },
   {
-    name: "ambient-pattern",
-    title: "Ambient Pattern",
-    family: "effects",
-    ownership: "installable",
-    delivery: "css-native",
-  },
-  {
     name: "aspect-ratio",
     title: "Aspect Ratio",
     family: "components",
@@ -579,13 +558,6 @@ export const PLATFORM_CONTRACT: readonly ContractEntry[] = [
     delivery: "react",
   },
   {
-    name: "content-change",
-    title: "Content Change",
-    family: "effects",
-    ownership: "installable",
-    delivery: "react",
-  },
-  {
     name: "context-menu",
     title: "Context Menu",
     family: "components",
@@ -635,13 +607,6 @@ export const PLATFORM_CONTRACT: readonly ContractEntry[] = [
     delivery: "react",
   },
   {
-    name: "feedback-surface",
-    title: "Feedback Surface",
-    family: "effects",
-    ownership: "installable",
-    delivery: "css-native",
-  },
-  {
     name: "field",
     title: "Field",
     family: "components",
@@ -654,13 +619,6 @@ export const PLATFORM_CONTRACT: readonly ContractEntry[] = [
     family: "components",
     ownership: "installable",
     delivery: "react",
-  },
-  {
-    name: "hover-builder",
-    title: "Hover Builder",
-    family: "effects",
-    ownership: "installable",
-    delivery: "css-native",
   },
   {
     name: "hover-card",
@@ -740,13 +698,6 @@ export const PLATFORM_CONTRACT: readonly ContractEntry[] = [
     delivery: "react",
   },
   {
-    name: "media-scrim",
-    title: "Media Scrim",
-    family: "effects",
-    ownership: "installable",
-    delivery: "css-native",
-  },
-  {
     name: "menu",
     title: "Menu",
     family: "components",
@@ -801,13 +752,6 @@ export const PLATFORM_CONTRACT: readonly ContractEntry[] = [
     family: "components",
     ownership: "installable",
     delivery: "react",
-  },
-  {
-    name: "press",
-    title: "Press",
-    family: "effects",
-    ownership: "installable",
-    delivery: "css-native",
   },
   {
     name: "progress",
@@ -929,13 +873,6 @@ export const PLATFORM_CONTRACT: readonly ContractEntry[] = [
     delivery: "react",
   },
   {
-    name: "surface",
-    title: "Surface",
-    family: "effects",
-    ownership: "installable",
-    delivery: "css-native",
-  },
-  {
     name: "switch",
     title: "Switch",
     family: "components",
@@ -1049,8 +986,6 @@ export const RENAMES: readonly {
 }[] = [
   { from: "nav-user", to: "user-menu", kind: "item" },
   { from: "NavUser", to: "UserMenu", kind: "export" },
-  { from: "sliding-indicator", to: "active-indicator", kind: "item" },
-  { from: "SlidingIndicator", to: "ActiveIndicator", kind: "export" },
   { from: "sonner", to: "toaster", kind: "item" },
   { from: "radio-group", to: "radio", kind: "item" },
   { from: "foundation", to: "source-foundation", kind: "item" },
@@ -1067,6 +1002,15 @@ export const REMOVED_ITEMS: readonly string[] = [
   "reveal-bloom",
   "premium-surface",
   "background-effect",
+  "action-feedback",
+  "active-indicator",
+  "ambient-pattern",
+  "content-change",
+  "feedback-surface",
+  "hover-builder",
+  "media-scrim",
+  "press",
+  "surface",
 ] as const;
 
 export type TypeStep = { readonly sizePx: number; readonly linePx: number };
@@ -1185,6 +1129,16 @@ export const TYPOGRAPHY: readonly TypeRoleContract[] = [
   },
   {
     role: "nav",
+    phone: { sizePx: 14, linePx: 20 },
+    tablet: { sizePx: 14, linePx: 20 },
+    desktop: { sizePx: 14, linePx: 20 },
+    weight: 500,
+    tracking: "normal",
+    face: "sans",
+    tabularFigures: false,
+  },
+  {
+    role: "control",
     phone: { sizePx: 14, linePx: 20 },
     tablet: { sizePx: 14, linePx: 20 },
     desktop: { sizePx: 14, linePx: 20 },

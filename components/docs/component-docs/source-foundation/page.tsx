@@ -34,7 +34,7 @@ export const spec: ComponentDocSpec = {
                 { k: "tokens.css", v: "Faces, the dark variant, the brand and semantic colour scales, the light and dark theme blocks, the optical spacing constants (--py-xs … --py-xl, one per control size, in em so they scale with the text), and @layer base." },
                 { k: "typeset.css", v: "Every .type-* role and the .prose long-form flow." },
                 { k: "motion.css", v: "The duration and easing scale, every @keyframes block, the motion utilities, and both reduced-motion overrides." },
-                { k: "utilities.css", v: "The optical spacing system every icon-and-label shape is built from (optical and its xs–xl sizes, optical-pill, optical-bordered, optical-row, optical-mark, optical-marker, optical-band, optical-slot, optical-reserve-start/-end, optical-square, glyph-xs–xl, segmented-track/-thumb, disclosure-row, ink-icon-button), then the few functional utilities: dot-grid, mark-inferred, the toast, safe-area padding, media-scrim, code and terminal colours, the voice orb." },
+                { k: "utilities.css", v: "The optical spacing system every icon-and-label shape is built from (optical and its xs–xl sizes, optical-rounded, optical-bordered, optical-row, optical-mark, optical-marker, optical-band, optical-slot, optical-reserve-start/-end, optical-square, glyph-xs–xl, segmented-track/-thumb, disclosure-row, the ink Button variant), then the few functional utilities: mark-inferred, the toast, safe-area padding, code and terminal colours, the voice orb." },
               ]}
             />
           ),

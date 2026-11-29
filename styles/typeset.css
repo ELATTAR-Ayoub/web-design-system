@@ -149,6 +149,20 @@
     letter-spacing: normal;
   }
 
+  /* Control. 14/20 · 500. The one role every control shares — button, input,
+     select, combobox, toggle, tab — so two controls of one size placed in a
+     row have the same text, the same height and the same corner. */
+  .type-control {
+    font-family: var(--font-sans);
+    /* The size comes from the control's size (`control-xs` … `control-xl`):
+       12/16 at xs, 14/20 at sm and md, 16/24 at lg and xl. A segment or an
+       inner field inherits its control's. 14/20 when no size is set. */
+    font-size: var(--control-text, var(--text-control));
+    line-height: var(--control-leading, var(--leading-control));
+    font-weight: 500;
+    letter-spacing: normal;
+  }
+
   /* XSmall. 12/16 · 400. Source lines, axis ticks, meta. The floor. */
   .type-xsmall {
     font-family: var(--font-sans);

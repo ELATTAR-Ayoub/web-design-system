@@ -55,7 +55,7 @@ export function CurveGraph({ token }: { token: string }) {
   );
 }
 
-/** The travelling thumb: it starts on the first segment and moves to the
+/** A travelling marker: it starts on the first segment and moves to the
  *  second one frame after it mounts, so every replay shows the travel. */
 export function ToggleSlideDemo() {
   const [moved, setMoved] = useState(false);

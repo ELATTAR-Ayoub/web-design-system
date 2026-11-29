@@ -1,7 +1,6 @@
 {
   "source-foundation": "npx shadcn@latest add http://127.0.0.1:3200/r/source-foundation.json",
   "accordion": "npx shadcn@latest add http://127.0.0.1:3200/r/accordion.json",
-  "active-indicator": "npx shadcn@latest add http://127.0.0.1:3200/r/active-indicator.json",
   "alert-dialog": "npx shadcn@latest add http://127.0.0.1:3200/r/alert-dialog.json",
   "alert": "npx shadcn@latest add http://127.0.0.1:3200/r/alert.json",
   "aspect-ratio": "npx shadcn@latest add http://127.0.0.1:3200/r/aspect-ratio.json",
@@ -20,7 +19,6 @@
   "collapsible": "npx shadcn@latest add http://127.0.0.1:3200/r/collapsible.json",
   "combobox": "npx shadcn@latest add http://127.0.0.1:3200/r/combobox.json",
   "command": "npx shadcn@latest add http://127.0.0.1:3200/r/command.json",
-  "content-change": "npx shadcn@latest add http://127.0.0.1:3200/r/content-change.json",
   "context-menu": "npx shadcn@latest add http://127.0.0.1:3200/r/context-menu.json",
   "dialog": "npx shadcn@latest add http://127.0.0.1:3200/r/dialog.json",
   "direction": "npx shadcn@latest add http://127.0.0.1:3200/r/direction.json",

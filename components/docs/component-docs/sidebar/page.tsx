@@ -267,7 +267,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small max-w-2xl text-muted-foreground">
-          Pulls in <Code>active-indicator</Code>, <Code>badge</Code>,{" "}
+          Pulls in <Code>badge</Code>,{" "}
           <Code>button</Code>, <Code>collapsible</Code>, <Code>input</Code>,{" "}
           <Code>separator</Code>, <Code>sheet</Code>, <Code>skeleton</Code>,{" "}
           <Code>tooltip</Code> and <Code>use-mobile</Code> as registry
@@ -656,7 +656,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
       id: "api",
       title: "API reference",
       description:
-        "Every part Sidebar ships. UserMenu and ActiveIndicator are documented on their own pages: Sidebar composes them, it does not own their API.",
+        "Every part Sidebar ships. UserMenu is documented on its own page: Sidebar composes it, it does not own its API.",
       blocks: [
         {
           label: "SidebarProvider & Sidebar",
@@ -712,7 +712,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
           body: (
             <Meta
               items={[
-                { k: "SidebarMenu / SidebarMenuItem", v: "Plain ul / li wrappers. SidebarMenu also mounts the travelling active-indicator pill (see Preview and RULES §4)." },
+                { k: "SidebarMenu / SidebarMenuItem", v: "Plain ul / li wrappers. SidebarMenuItem draws the accent current-bar beside its row when that row is active (see Preview and RULES §4)." },
                 { k: "SidebarMenuButton", v: 'isActive? (default false) · variant (any Button variant, default "ghost") · size ("sm" | "default" | "lg", default "default", maps to Button\'s xs/sm/lg) · tooltip?: string | TooltipContent props, plus React.ComponentProps<"button">. isActive writes aria-current="page" unless overridden.' },
                 { k: "SidebarMenuAction", v: "An icon-only Button (icon-xs) pinned to a row's inline end. showOnHover? (default false) hides it until the row is hovered or focused, on hover-capable pointers only. destructive? (default false; also implied by variant=\"destructive\") marks a delete, archive or remove: it is never hidden behind hover (reel 03), whatever showOnHover says, and rests in muted ink, turning to the destructive ink on hover and focus. Requires an aria-label." },
                 { k: "SidebarMenuBadge", v: 'A styled Badge (React.ComponentProps<typeof Badge>), default variant "secondary". No required props.' },
@@ -730,7 +730,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
       id: "states",
       title: "States",
       description:
-        "Interaction states apply to SidebarMenuButton, the part a person actually presses. isActive is a value carried by the shared travelling pill, not a per-row paint: see Accessibility.",
+        "Interaction states apply to SidebarMenuButton, the part a person actually presses. isActive paints the row itself: the bg-sidebar-accent tint, the nav weight and the current-bar. See Accessibility.",
       blocks: [
         {
           body: (
@@ -867,7 +867,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
               <p>
                 <Code>isActive</Code> used to write only <Code>data-active</Code>,
                 which reaches CSS and nothing else: the selected row was
-                carried by the travelling pill and a colour, both invisible to
+                carried by a fill and a colour, both invisible to
                 a screen reader. Rows and sub-rows now carry{" "}
                 <Code>aria-current=&quot;page&quot;</Code> by default; pass
                 your own when a row is not a destination.

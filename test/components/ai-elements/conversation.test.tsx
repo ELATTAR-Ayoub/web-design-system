@@ -54,7 +54,7 @@ describe("Conversation", () => {
     const { rerender } = render(<ConversationScrollButton aria-label="down" />);
     const b = screen.getByRole("button", { name: "down" });
     // A square optical icon button (40), on the secondary pill — no radius override.
-    expect(b).toHaveClass("inset-x-0", "mx-auto", "w-fit", "optical", "optical-lg", "optical-pill");
+    expect(b).toHaveClass("inset-x-0", "mx-auto", "w-fit", "optical", "control-md", "optical-rounded");
     expect(b).not.toHaveClass("rounded-full");
     await userEvent.setup().click(b);
     expect(stick.scrollToBottom).toHaveBeenCalled();

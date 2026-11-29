@@ -190,7 +190,7 @@ const config = {
           <ChartStates title="Stacked" note="two rings, one chart" skeleton="pie">
             <PieStacked />
           </ChartStates>
-          <ChartStates title="Interactive" note="slice picker, travelling pill" skeleton="pie" controls={PieInteractiveControls}>
+          <ChartStates title="Interactive" note="slice picker, raised selection" skeleton="pie" controls={PieInteractiveControls}>
             <PieInteractive />
           </ChartStates>
         </PanelGrid>

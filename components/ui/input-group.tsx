@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { fieldStateClassName, fieldTextClassName } from "@/components/ui/input"
 
-/* The group IS the field box: `optical-lg` (40) or `optical-md` (32, sm), so
+/* The group IS the field box, on the shared control scale with the control
+   corner (its radius is the corner of its own size), so
    the control inside carries no padding and an addon's glyph is the box's
    optical icon: as far from the side and from the text as from the top.
 
@@ -17,12 +18,15 @@ import { fieldStateClassName, fieldTextClassName } from "@/components/ui/input"
    `--slot-py` / `--slot-pad` / `--slot-radius` carry the group's values past
    the button, which has a --py of its own. */
 const inputGroupVariants = cva(
-  "group/input-group optical relative flex w-full min-w-0 items-center rounded-(--slot-radius) bg-muted [--slot-pad:var(--pad)] [--slot-py:var(--py)] has-[[data-slot=input-group-control]:disabled]:opacity-40 has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-ring in-data-[slot=combobox-content]:has-[[data-slot=input-group-control]:focus-visible]:outline-0 invalid-ring-within has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:items-stretch has-[>[data-align=block-start]]:items-stretch has-[>[data-align^=block]]:gap-y-(--py)",
+  "group/input-group optical relative flex w-full min-w-0 items-center rounded-(--slot-radius) control-edge bg-muted type-control [--slot-pad:var(--pad)] [--slot-py:var(--py)] [--slot-radius:calc((var(--py)+var(--lh)/2)*var(--corner-ratio))] has-[[data-slot=input-group-control]:disabled]:dim has-[[data-slot=input-group-control]:focus-visible]:outline-2 has-[[data-slot=input-group-control]:focus-visible]:outline-offset-2 has-[[data-slot=input-group-control]:focus-visible]:outline-ring in-data-[slot=combobox-content]:has-[[data-slot=input-group-control]:focus-visible]:outline-0 invalid-ring-within has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:items-stretch has-[>[data-align=block-start]]:items-stretch has-[>[data-align^=block]]:gap-y-(--py)",
   {
     variants: {
       size: {
-        default: "optical-lg [--slot-radius:var(--radius-lg)]",
-        sm: "optical-md [--slot-radius:var(--radius-md)]",
+        xs: "control-xs",
+        sm: "control-sm",
+        default: "control-md",
+        lg: "control-lg",
+        xl: "control-xl",
       },
     },
     defaultVariants: {
@@ -87,9 +91,11 @@ function InputGroupAddon({
 }
 
 // In an addon: the edge buttons take the icon slot (see the group), and on a
-// block row they sit the same inset from the top or bottom edge.
+// block row they sit the same inset from the top or bottom edge. On an inline
+// row a button gives back its own block padding (`-my-(--py)`), so it takes
+// one line, like the text beside it, and never makes the field taller.
 const inputGroupButtonClassName =
-  "shadow-none in-data-[slot=input-group-addon]:rounded-[calc(var(--slot-radius)-var(--slot-py)+var(--py))] in-data-[slot=input-group-addon]:first:ms-[calc(var(--slot-py)-var(--slot-pad)-var(--py))] in-data-[slot=input-group-addon]:last:me-[calc(var(--slot-py)-var(--slot-pad)-var(--py))] in-data-[align=block-start]:-mt-(--py) in-data-[align=block-end]:-mb-(--py)"
+  "shadow-none in-data-[align=inline-start]:-my-(--py) in-data-[align=inline-end]:-my-(--py) in-data-[slot=input-group-addon]:rounded-[calc(var(--slot-radius)-var(--slot-py)+var(--py))] in-data-[slot=input-group-addon]:first:ms-[calc(var(--slot-py)-var(--slot-pad)-var(--py))] in-data-[slot=input-group-addon]:last:me-[calc(var(--slot-py)-var(--slot-pad)-var(--py))] in-data-[align=block-start]:-mt-(--py) in-data-[align=block-end]:-mb-(--py)"
 
 function InputGroupButton({
   className,
@@ -125,7 +131,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
 
 // The bare control: the group already carries the box, fill, hover and focus.
 const inputGroupControlClassName =
-  "min-w-0 flex-1 border-0 bg-transparent p-0 type-small text-foreground outline-none disabled:cursor-not-allowed"
+  "min-w-0 flex-1 border-0 bg-transparent p-0 type-control text-foreground outline-none disabled:cursor-not-allowed"
 
 function InputGroupInput({
   className,

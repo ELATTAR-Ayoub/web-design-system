@@ -39,7 +39,7 @@ const DARK = block(".dark");
 
 describe("typography: Geist for everything, the serif for the title only", () => {
   const ROLES = [
-    "title", "display", "h1", "h2", "h3", "h4", "h5", "lead", "body", "small", "nav", "cta",
+    "title", "display", "h1", "h2", "h3", "h4", "h5", "lead", "body", "small", "nav", "cta", "control",
     "xsmall", "label", "identifier", "code",
     "number-sm", "number-base", "number-md", "number-lg", "number-xl",
   ];

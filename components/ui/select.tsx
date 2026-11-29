@@ -6,7 +6,7 @@ import { Disabled } from "@/components/ui/disabled"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
 import { Spinner } from "@/components/ui/spinner"
-import { fieldStateClassName } from "@/components/ui/input"
+import { CONTROL_SIZE, fieldStateClassName, type ControlSize } from "@/components/ui/input"
 import {
   menuCheckableItemClassName,
   MenuItemIndicator,
@@ -42,7 +42,8 @@ function SelectValue({
   return <SelectPrimitive.Value data-slot="select-value" {...props} />
 }
 
-// The field box: `optical-lg` (40 at 14/20), `optical-md` (32) when sm. The
+// The field box on the shared control scale (CONTROL_SIZE): the same height,
+// text and corner as a Button or an Input of that size. The
 // chevron is the trailing optical icon, so it clears the end by what it clears
 // the top; a glyph inside the value takes the leading slot the same way.
 function SelectTrigger({
@@ -54,7 +55,7 @@ function SelectTrigger({
   disabledReason,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
-  size?: "sm" | "default"
+  size?: ControlSize
   /** Options are still arriving: the chevron becomes a spinner and the field is busy. */
   loading?: boolean
   disabledReason?: string
@@ -67,7 +68,8 @@ function SelectTrigger({
       aria-busy={loading || undefined}
       disabled={disabled}
       className={cn(
-        "optical flex w-fit max-w-full min-w-0 items-center justify-between border-0 bg-muted type-small text-foreground whitespace-nowrap outline-none select-none focus-ring data-[state=open]:bg-accent disabled-dim data-placeholder:text-muted-foreground data-[size=default]:optical-lg data-[size=default]:rounded-lg data-[size=sm]:optical-md data-[size=sm]:rounded-md *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:truncate [&_svg]:pointer-events-none",
+        "optical optical-rounded flex w-fit max-w-full min-w-0 items-center justify-between control-edge bg-muted type-control text-foreground whitespace-nowrap outline-none select-none focus-ring data-[state=open]:bg-accent disabled-dim data-placeholder:text-muted-foreground *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:truncate [&_svg]:pointer-events-none",
+        CONTROL_SIZE[size],
         // Hover, invalid and success: the field's own states.
         fieldStateClassName,
         className

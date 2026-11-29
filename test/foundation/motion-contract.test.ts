@@ -180,7 +180,7 @@ describe("reduced motion", () => {
   it("finds the keyframes at all", () => {
     // 14 system + 3 for the voice orb. An 18th is a new animation nobody
     // agreed to.
-    expect((MOTION.match(/@keyframes/g) ?? []).length).toBe(17);
+    expect((MOTION.match(/@keyframes/g) ?? []).length).toBe(18);
   });
 
   /**
@@ -197,6 +197,7 @@ describe("reduced motion", () => {
     // or overrides an entry.
     ["ds-exit", { kind: "EXIT", selector: null }], // the row is unmounting
     ["ds-close", { kind: "EXIT", selector: null }], // the overlay is unmounting
+    ["ds-retract", { kind: "EXIT", selector: null }], // the disclosure is unmounting
     ["ds-caret", { kind: "HANDLED", selector: ".anim-caret" }], // held on
     ["ds-flow", { kind: "DECORATIVE", selector: null }], // hidden outright
     ["orb-ripple", { kind: "HANDLED", selector: ".voice-orb" }], // halo held at 0.5

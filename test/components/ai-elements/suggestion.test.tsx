@@ -19,7 +19,7 @@ describe("Suggestion", () => {
   it("is an optical pill at the Button sm size, with no padding override", () => {
     render(<Suggestion suggestion="a" />);
     const b = screen.getByRole("button");
-    expect(b).toHaveClass("optical", "optical-pill", "optical-md");
+    expect(b).toHaveClass("optical", "optical-rounded", "control-sm");
     expect(b).not.toHaveClass("rounded-full");
     expect(b.className).not.toMatch(/(^|\s)(px|py|p|h|min-h)-/);
     expect(b.className).not.toContain("size-target-min");

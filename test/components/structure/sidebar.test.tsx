@@ -582,7 +582,7 @@ describe("Sidebar — axe", () => {
 });
 
 describe("Sidebar — current item bar", () => {
-  it("the menu's travelling tint and a current sub item both carry the shared accent current-bar", () => {
+  it("a current menu item and a current sub item both carry the shared accent current-bar", () => {
     const { container } = render(
       <SidebarProvider>
         <Sidebar>
@@ -603,8 +603,8 @@ describe("Sidebar — current item bar", () => {
         </Sidebar>
       </SidebarProvider>,
     );
-    const menu = container.querySelector('[data-slot="sidebar-menu"]')!;
-    expect(menu.querySelector(".current-bar")).not.toBeNull();
+    const item = container.querySelector('[data-slot="sidebar-menu-item"]')!;
+    expect(item.className).toContain("current-bar");
     const sub = container.querySelector('[data-slot="sidebar-menu-sub-item"]')!;
     expect(sub.className).toContain("has-[>[data-active=true]]:current-bar");
     // No hand-drawn bar in the foreground any more.

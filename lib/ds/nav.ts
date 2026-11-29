@@ -64,6 +64,18 @@ const foundations: DsCategory[] = [
     ],
   },
   {
+    slug: "controls",
+    title: "Controls",
+    blurb:
+      "Every control of one size has one height, one text and one corner, so a button, a field and a select placed in a row line up. Measured live.",
+    contents: [
+      "Side by side",
+      "The scale",
+      "The corner",
+      "Do and don't",
+    ],
+  },
+  {
     slug: "shadows",
     title: "Shadows",
     blurb:

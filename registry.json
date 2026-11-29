@@ -87,21 +87,6 @@
       ]
     },
     {
-      "name": "active-indicator",
-      "type": "registry:ui",
-      "title": "Active Indicator",
-      "description": "The `active-indicator` base component (shadcn/Radix chassis, restyled through Elattar Design System tokens).",
-      "registryDependencies": [
-        "@elattar/source-foundation"
-      ],
-      "files": [
-        {
-          "path": "components/ui/active-indicator.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
@@ -383,7 +368,6 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@elattar/content-change",
         "@elattar/source-foundation"
       ],
       "files": [
@@ -426,7 +410,8 @@
         "@elattar/input-group",
         "@elattar/source-foundation",
         "@elattar/spinner",
-        "@elattar/dropdown-menu"
+        "@elattar/dropdown-menu",
+        "@elattar/input"
       ],
       "files": [
         {
@@ -457,21 +442,6 @@
       "files": [
         {
           "path": "components/ui/command.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "content-change",
-      "type": "registry:ui",
-      "title": "Content Change",
-      "description": "The `content-change` base component (shadcn/Radix chassis, restyled through Elattar Design System tokens).",
-      "registryDependencies": [
-        "@elattar/source-foundation"
-      ],
-      "files": [
-        {
-          "path": "components/ui/content-change.tsx",
           "type": "registry:ui"
         }
       ]
@@ -1003,7 +973,6 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@elattar/content-change",
         "@elattar/disabled",
         "@elattar/source-foundation",
         "@elattar/checkbox"
@@ -1127,7 +1096,6 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@elattar/active-indicator",
         "@elattar/badge",
         "@elattar/button",
         "@elattar/collapsible",
@@ -1225,7 +1193,6 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@elattar/content-change",
         "@elattar/source-foundation"
       ],
       "files": [
@@ -1261,7 +1228,6 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@elattar/active-indicator",
         "@elattar/source-foundation"
       ],
       "files": [
@@ -1317,7 +1283,6 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@elattar/active-indicator",
         "@elattar/source-foundation",
         "@elattar/toggle"
       ],

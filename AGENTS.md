@@ -47,7 +47,8 @@ accent, `action`, re-accented in three lines per theme · only `-ink` carries
 text · space and fill, never lines · two shadows, `shadow-sm` and `shadow-lg` ·
 Geist for everything, Geist Serif for the page title only, no mono outside code
 samples, 12px floor · `type-label` owns uppercase · motion on `ease-enter`,
-nothing overshoots · money out is never red.
+nothing overshoots · money out is never red · controls of one size share one
+height, one text and one corner (`size`, never `h-*`).
 
 **Nothing is hardcoded.** No hex, no `rgba()`, no `text-[13px]`, no
 `tracking-[0.1em]`, no `rounded-[14px]`, no `duration-[220ms]` — anywhere except

@@ -97,6 +97,7 @@ function sampleInPage() {
     return { fg: hasBorder ? rgba(s.borderTopColor) : null, fill, image: bd.image, layers: bd.layers, gradient: bd.gradient };
   };
   const area = (n) => { const r = n.getBoundingClientRect(); return r.width * r.height; };
+  const height = (n) => n.getBoundingClientRect().height;
   const entrySel = "input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=reset]):not([type=range]):not([type=color]):not([type=file]),select,textarea,[contenteditable]:not([contenteditable=false])";
   const seen = new Set();
   for (const el of document.querySelectorAll(entrySel + ",input[type=checkbox],input[type=radio],[role=checkbox],[role=radio],[role=switch]")) {
@@ -128,7 +129,10 @@ function sampleInPage() {
     if (isEntry) {
       let n = el.parentElement;
       for (let i = 0; i < 3 && n && n !== document.body; i++, n = n.parentElement) {
-        if (area(n) <= area(el) * 1.5) alts.push(paint(n));
+        // A field wrapper: about the field's size, the row it shares with an addon (a padding taller),
+        // or a box that draws its own edge round this one field and nothing else (a composer with a toolbar).
+        const ownsEdge = parseFloat(getComputedStyle(n).borderTopWidth) > 0 && [...n.querySelectorAll(entrySel)].filter((f) => visible(f) && !excluded(f)).length === 1;
+        if (area(n) <= area(el) * 1.5 || height(n) - height(el) <= 24 || ownsEdge) alts.push(paint(n));
       }
     }
     out.push({ what: `${tag} boundary`, kind: "ui", opacity: opacityOf(el), alts, ...alts[0] });
@@ -185,6 +189,13 @@ export function judge(samples) {
   return { bad, images, gradients };
 }
 
+/** Phone and desktop: the same thresholds apply to both, but layout differs
+   (a drawer instead of a rail, wrapped rows), so each is painted and sampled. */
+const VIEWPORTS = [
+  { name: "desktop", size: { width: 1440, height: 900 }, mobile: false },
+  { name: "phone", size: { width: 390, height: 844 }, mobile: true },
+];
+
 export async function run(config, options = {}) {
   const routes = routesFor(config, options);
   if (!routes.length) return { skipped: "no routes: pass them (--route /x) or set routes in elattar-ui.config.json" };
@@ -194,8 +205,8 @@ export async function run(config, options = {}) {
       const seen = new Set();
       const perRoute = [];
       let images = 0, gradients = 0;
-      for (const theme of THEMES) {
-        const page = await newPage({ viewport: { width: 1440, height: 900 }, colorScheme: theme, reducedMotion: "reduce" });
+      for (const vp of VIEWPORTS) for (const theme of THEMES) {
+        const page = await newPage({ viewport: vp.size, isMobile: vp.mobile, hasTouch: vp.mobile, colorScheme: theme, reducedMotion: "reduce" });
         try {
           const res = await page.goto(base + route, { waitUntil: "load" });
           const problem = unreachableFinding(CHECK, route, res);
@@ -218,7 +229,7 @@ export async function run(config, options = {}) {
             const key = `${theme}|${b.what}|${b.fg}|${fmt(b.bg)}`;
             if (seen.has(key)) continue;
             seen.add(key);
-            perRoute.push({ theme, b });
+            perRoute.push({ theme: `${vp.name} ${theme}`, b });
           }
         } finally {
           await page.close();

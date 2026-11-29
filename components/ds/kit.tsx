@@ -429,7 +429,7 @@ export function IndexCard({
           {contents.map((c) => (
             <li
               key={c}
-              className="type-xsmall optical optical-xs optical-pill bg-background text-muted-foreground"
+              className="type-xsmall optical optical-xs optical-rounded bg-background text-muted-foreground"
             >
               {c}
             </li>

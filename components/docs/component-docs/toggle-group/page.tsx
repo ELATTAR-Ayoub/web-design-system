@@ -20,7 +20,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A row of toggles acting as one control (the system segmented control): a muted pill track, pill segments, and a single background thumb that slides to the pressed item rather than each item lighting up its own background. Pick a key and the Stash below actually re-orders.",
+        "A row of toggles acting as one control (the system segmented control): a muted track and concentric segments; the selected segment is raised. Pick a key and the Stash below actually re-orders.",
       label: "Sort the Stash",
       render: <ToggleGroupSortSpecimen />,
       source: `"use client";
@@ -90,7 +90,7 @@ export function SortGroup() {
       id: "variants",
       title: "Variants",
       description:
-        "orientation (like size and variant) flows down from the group to every item through context: set it once on ToggleGroup rather than on each ToggleGroupItem. A vertical group stacks its segments and aligns their labels to the start. variant is the track's look: default is a muted track with a raised thumb; outline is a clear track inside one hairline with a muted thumb, for a group set on a muted ground. Either way every segment is a borderless pill and the thumb is the only selection cue.",
+        "orientation (like size and variant) flows down from the group to every item through context: set it once on ToggleGroup rather than on each ToggleGroupItem. A vertical group stacks its segments and aligns their labels to the start. variant is the track's look: default is a muted track with the selected segment raised; outline is a clear track inside one hairline with the selected segment muted, for a group set on a muted ground. Either way every segment is borderless and that fill is the only selection cue.",
       label: "Orientation and variant",
       render: (
         <div className="space-y-6">
@@ -129,7 +129,7 @@ export function SortGroup() {
       id: "sizes",
       title: "Sizes",
       description:
-        "Set once on ToggleGroup and inherited by every item. The same size class goes on the track and on each segment, so track, thumb and segment radii stay concentric at every size. Segment heights: sm 22 (optical-xs on 12/16 text, the badge step, 12px glyphs), default 28 (optical-sm on 14/20), lg 32 (optical-md on 14/20); the track adds its 3px padding around them. sm is for dense toolbars only: it is far under the 44px target floor.",
+        "Set once on ToggleGroup and inherited by every item. The size goes on the track, which is then as tall and as round as any control of that size: sm 32, default 40, lg 44, all on 14/20 or 16/24 control text. Each segment is the track less its 3px inset, so track and segment radii stay concentric at every size. sm is for dense toolbars only: it is under the 44px target floor.",
       label: "Sizes",
       render: (
         <div className="space-y-4">
@@ -198,7 +198,7 @@ export function SortGroup() {
                 },
                 {
                   k: "variant",
-                  v: "\"default\" · \"outline\". Default: \"default\". The track's look, not each segment's: default is a muted track with a raised bg-background thumb; outline is a clear track inside one ring-border hairline with a bg-muted thumb. Segments stay borderless pills in both (the item clears Toggle's outline ring).",
+                  v: "\"default\" · \"outline\". Default: \"default\". The track's look, not each segment's: default is a muted track with the selected segment raised in bg-background; outline is a clear track inside one ring-border hairline with the selected segment in bg-muted. Segments stay borderless pills in both (the item clears Toggle's outline ring).",
                 },
                 {
                   k: "size",
@@ -231,7 +231,7 @@ export function SortGroup() {
                 },
                 {
                   k: "Box",
-                  v: "optical optical-pill at the group's size; a glyph or Spinner placed as a direct child takes the optical icon slot (see the loading state). Never pass padding, gap, height or rounded-*: pick a size.",
+                  v: "optical optical-rounded at the group's size; a glyph or Spinner placed as a direct child takes the optical icon slot (see the loading state). Never pass padding, gap, height or rounded-*: pick a size.",
                 },
                 {
                   k: "...props",
@@ -248,12 +248,12 @@ export function SortGroup() {
       id: "states",
       title: "States",
       description:
-        "Per-item focus, disabled and invalid match Toggle's own States section. Hover and press differ: an idle segment takes a faint bg-background/50 wash on hover (/70 while pressed), and an on segment never fills; the travelling thumb is the selection. The group's other addition is a loading state for a group whose choice triggers a fetch: the chosen segment shows a spinner in its icon slot, the others wait, and the group carries aria-busy.",
+        "Per-item focus, disabled and invalid match Toggle's own States section. Hover and press differ: an idle segment takes a faint bg-background/50 wash on hover (/70 while pressed), and an on segment holds its selected fill. The group's other addition is a loading state for a group whose choice triggers a fetch: the chosen segment shows a spinner in its icon slot, the others wait, and the group carries aria-busy.",
       blocks: [
         {
           body: (
             <StateGrid cols={4}>
-              <StateCell label="rest" note="type=&quot;multiple&quot;, nothing on: no thumb">
+              <StateCell label="rest" note="type=&quot;multiple&quot;, nothing on: no raised segment">
                 <ToggleGroup type="multiple" aria-label="Rest">
                   <ToggleGroupItem value="foil">Foil</ToggleGroupItem>
                   <ToggleGroupItem value="graded">Graded</ToggleGroupItem>
@@ -271,7 +271,7 @@ export function SortGroup() {
                   <ToggleGroupItem value="price">Price</ToggleGroupItem>
                 </ToggleGroup>
               </StateCell>
-              <StateCell label="selected" note="The thumb sits under the pressed item">
+              <StateCell label="selected" note="The pressed item is raised">
                 <ToggleGroup type="single" defaultValue="newest" aria-label="Selected">
                   <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
                   <ToggleGroupItem value="price">Price</ToggleGroupItem>
@@ -303,15 +303,13 @@ export function SortGroup() {
         },
         {
           body: (
-            <Note tone="action" title="The travelling indicator">
+            <Note tone="action" title="The selected segment">
               <p>
-                One thumb (<Code>ActiveIndicator</Code> with{" "}
-                <Code>segmented-thumb</Code>) slides between
-                options rather than each option painting its own selected background: the
-                selected item hands its background and Toggle&rsquo;s pressed ring to the
-                indicator (<Code>data-[state=on]:bg-transparent</Code>,{" "}
-                <Code>ring-0</Code>) so the slide reads as one element
-                moving, not two states crossfading.
+                The selected item carries the track&rsquo;s selected look itself:
+                raised (<Code>bg-background shadow-sm</Code>) on the default track,
+                muted on the outline track. It drops Toggle&rsquo;s pressed ring
+                (<Code>ring-0</Code>), so the segment reads as one raised piece of
+                the control.
               </p>
             </Note>
           ),

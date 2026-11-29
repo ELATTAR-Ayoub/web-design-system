@@ -109,8 +109,9 @@ export type ChainOfThoughtStepProps = ComponentProps<"div"> & {
 // and its glyph pulses (the step that is still working).
 const stepStatusStyles = {
   active: "text-foreground",
-  complete: "text-muted-foreground",
-  pending: "text-subtle-foreground",
+  complete: "text-foreground",
+  // Muted, not the graphics-only subtle grey: pending text must still read.
+  pending: "text-muted-foreground",
 };
 
 // Vendored change: the tw-animate fade/slide-in entrance classes are replaced with the system's shared arrival animation, anim-enter.

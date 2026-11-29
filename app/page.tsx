@@ -50,7 +50,7 @@ export default function Home() {
 
       <SiteHeader
         brand={
-          <Link href="/" className="press shrink-0">
+          <Link href="/" className="shrink-0">
             <Logo />
           </Link>
         }

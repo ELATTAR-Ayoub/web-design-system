@@ -70,7 +70,7 @@ without the other leaves a gap:
 
 | Moment | Signal |
 |---|---|
-| Press | Nothing to add — `Button` already carries `press`. That same utility is for surfaces that are *not* a Button, too. |
+| Press | Nothing to add — a control answers with colour only; nothing moves or shrinks. |
 | Heard | `IconSwap` rolls the share glyph to a check. Every control that alternates between icons swaps through it; a control that changes meaning should show you it changed. |
 | Worked | A success **toast**. Transient confirmation of something just done. |
 | Failed | An error **toast**, plus a fallback — select the link so it can be copied by hand. |

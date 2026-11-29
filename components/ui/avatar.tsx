@@ -15,7 +15,7 @@ function Avatar({
       data-slot="avatar"
       data-size={size}
       className={cn(
-        "group/avatar relative flex size-8 shrink-0 rounded-full select-none data-[size=lg]:size-10 data-[size=sm]:size-6",
+        "group/avatar relative flex size-8 shrink-0 rounded-full select-none [--initials-text:var(--text-small)] data-[size=lg]:size-10 data-[size=lg]:[--initials-text:var(--text-body)] data-[size=sm]:size-6 data-[size=sm]:[--initials-text:var(--text-xsmall)]",
         className
       )}
       {...props}
@@ -47,7 +47,7 @@ function AvatarFallback({
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center rounded-full bg-muted type-label text-muted-foreground",
+        "flex size-full items-center justify-center rounded-full bg-muted initials text-muted-foreground",
         className
       )}
       {...props}
@@ -94,7 +94,7 @@ function AvatarGroupCount({
     <div
       data-slot="avatar-group-count"
       className={cn(
-        "relative flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-muted px-1.5 glyph-md type-label text-muted-foreground tabular ring-2 ring-background group-has-data-[size=lg]/avatar-group:h-10 group-has-data-[size=lg]/avatar-group:min-w-10 group-has-data-[size=lg]/avatar-group:glyph-lg group-has-data-[size=sm]/avatar-group:h-6 group-has-data-[size=sm]/avatar-group:min-w-6 group-has-data-[size=sm]/avatar-group:px-1 group-has-data-[size=sm]/avatar-group:glyph-xs glyph-fit",
+        "relative flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-muted px-1.5 glyph-md initials [--initials-text:var(--text-small)] text-muted-foreground tabular ring-2 ring-background group-has-data-[size=lg]/avatar-group:h-10 group-has-data-[size=lg]/avatar-group:[--initials-text:var(--text-body)] group-has-data-[size=lg]/avatar-group:min-w-10 group-has-data-[size=lg]/avatar-group:glyph-lg group-has-data-[size=sm]/avatar-group:h-6 group-has-data-[size=sm]/avatar-group:[--initials-text:var(--text-xsmall)] group-has-data-[size=sm]/avatar-group:min-w-6 group-has-data-[size=sm]/avatar-group:px-1 group-has-data-[size=sm]/avatar-group:glyph-xs glyph-fit",
         className
       )}
       {...props}

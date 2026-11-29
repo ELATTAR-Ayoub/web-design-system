@@ -308,13 +308,13 @@ const UTILITIES: Utility[] = [
     ),
   },
   {
-    name: "ink-icon-button",
-    note: "A quiet glyph button on the ink surface: code, a terminal, a stack trace.",
+    name: "Button variant=\"ink\"",
+    note: "A quiet glyph button on the ink surface: code, a terminal, a stack trace. A Button variant, not a utility, so its ink greys win over every other variant's colour.",
     example: (
       // Concentric: the button sits 6 in from the 14 corner, so it takes 8.
       <div className="concentric flex items-center gap-3 rounded-(--outer-r) bg-ink p-(--inset) ps-4 [--inset:--spacing(1.5)] [--outer-r:var(--radius-xl)]">
         <span className="type-code text-ink-foreground">npm run build</span>
-        <Button variant="ghost" size="icon-sm" className="ink-icon-button rounded-inner" aria-label="Copy command">
+        <Button variant="ink" size="icon-sm" className="rounded-inner" aria-label="Copy command">
           <Icon icon={CopyIcon} />
         </Button>
       </div>
@@ -418,11 +418,6 @@ const UTILITIES: Utility[] = [
         Ratings come from the <a href="#optical-utilities">scoring rubric</a>, applied per card.
       </p>
     ),
-  },
-  {
-    name: "dot-grid",
-    note: "The ground under a node graph or a drop zone: an 18px grid of held-back dots.",
-    example: <div className="dot-grid h-20 w-full rounded-md" />,
   },
   {
     name: "mark-inferred",

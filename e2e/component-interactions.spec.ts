@@ -1783,7 +1783,7 @@ async function openDisplayState(page: Page, url: string) {
 }
 
 test.describe("display", () => {
-  test("Tabs: the arrows move the selection and the pill travels with it", async ({
+  test("Tabs: the arrows move the selection and the raised segment moves with it", async ({
     page,
   }) => {
     await page.goto("/design-system/components/tabs");
@@ -1801,7 +1801,6 @@ test.describe("display", () => {
       .poll(() => first.evaluate((el) => el === document.activeElement))
       .toBe(true);
 
-    const pillBefore = await list.locator(".toggle-slide").boundingBox();
     expect(await first.getAttribute("aria-selected")).toBe("true");
     const firstLabel = (await first.textContent())?.trim();
 
@@ -1819,12 +1818,12 @@ test.describe("display", () => {
       )
       .not.toBe(firstLabel);
 
-    await settleBox(list.locator(".toggle-slide"), "tabs pill");
-    const pillAfter = await list.locator(".toggle-slide").boundingBox();
-    // It TRAVELLED: one pill, in a different place. Not two backgrounds
-    // blinking â€” RULES Â§4, "Selection travels, it does not blink".
-    expect(await list.locator(".toggle-slide").count()).toBe(1);
-    expect(Math.round(pillAfter!.x)).not.toBe(Math.round(pillBefore!.x));
+    // The selected trigger carries the raised fill itself; the one it left
+    // drops it. RULES §4, "Selection is marked on the item".
+    const bg = (el: Element) => getComputedStyle(el).backgroundColor;
+    const selected = list.locator('[data-slot="tabs-trigger"][aria-selected="true"]').first();
+    await expect.poll(() => selected.evaluate(bg)).not.toBe(await first.evaluate(bg));
+    expect(await list.locator(".toggle-slide").count()).toBe(0);
   });
 
   test("Accordion: Enter toggles it, and the height really animates", async ({

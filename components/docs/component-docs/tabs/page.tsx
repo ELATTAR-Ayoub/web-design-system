@@ -17,7 +17,7 @@ export const spec: ComponentDocSpec = {
       kind: "showcase",
       id: "preview",
       title: "Preview",
-      description: "The default segmented control, switching real content panels: a muted pill track holding 28px pill triggers, with one background thumb that travels to the selected one.",
+      description: "The default segmented control, switching real content panels: a muted track holding concentric triggers, the selected one raised.",
       render: (
         <Tabs defaultValue="live" className="max-w-md">
           <TabsList>
@@ -80,7 +80,7 @@ export function PullFeedTabs() {
       id: "variants",
       title: "Variants",
       description:
-        "default is the system segmented control: a bg-muted segmented-track, optical-sm optical-pill triggers (28px), and a segmented-thumb in bg-background that physically slides between them. The thumb's radius is the segment's own half-height and the track adds its padding to it, so the two curves share a centre. line travels as a 2px rule in the action ink under 40px (optical-lg, rounded-md) text triggers instead: for a lighter-weight tab set that should not compete visually with a filled control nearby.",
+        "default is the system segmented control: a 40 bg-muted segmented-track whose active trigger is raised (bg-background shadow-sm). The segment's corner is the track's less the track's inset, so the two curves share a centre. line draws a 2px rule in the action ink under the active one of its 40 control-corner text triggers instead: for a lighter-weight tab set that should not compete visually with a filled control nearby.",
       label: "default vs. line",
       render: (
         <div className="max-w-md space-y-8">
@@ -119,32 +119,8 @@ export function PullFeedTabs() {
           </Tabs>
         </div>
       ),
-      source: `<TabsList>{/* variant="default" — segmented track, travelling thumb */}</TabsList>
-<TabsList variant="line">{/* 2px travelling rule */}</TabsList>`,
-    },
-    {
-      kind: "disclosure",
-      id: "active-indicator",
-      title: "Why one pill, not per-trigger backgrounds",
-      description:
-        "Tabs and ToggleGroup both use the same ActiveIndicator primitive (components/ui/active-indicator.tsx) rather than each implementing its own selected-state fill.",
-      blocks: [
-        {
-          body: (
-            <p className="type-small text-muted-foreground">
-              A group with an active option owns <strong>one pill that travels</strong> :
-              options never light their own background. Instead of every trigger owning its
-              own selected fill and one blinking on while another blinks off, the list
-              measures the active trigger&rsquo;s layout box and physically slides a single
-              indicator to it, landing with a state-change squash. You see{" "}
-              <em>where the selection went</em>, which per-trigger backgrounds cannot show.
-              The same <Code>useActiveIndicator</Code> hook backs the sidebar&rsquo;s active
-              row for the identical reason: one definition of the travel and the squash,
-              reused everywhere a group has exactly one active option.
-            </p>
-          ),
-        },
-      ],
+      source: `<TabsList>{/* variant="default" — segmented track, raised active segment */}</TabsList>
+<TabsList variant="line">{/* 2px rule under the active trigger */}</TabsList>`,
     },
     {
       kind: "showcase",
@@ -231,11 +207,11 @@ export function PullFeedTabs() {
               items={[
                 {
                   k: "variant",
-                  v: "\"default\" · \"line\". Default: \"default\". Controls both the track's own styling and the shape of the travelling ActiveIndicator it renders as its first child. default: segmented-track (bg-muted, concentric pill radius, 3px padding) with a segmented-thumb in bg-background and shadow-sm. line: no track, a 2px bg-action-ink rule along the bottom (inline end when vertical).",
+                  v: "\"default\" · \"line\". Default: \"default\". Controls the track and how the active trigger is marked. default: segmented-track (bg-muted, the control corner, 3px inset) with the active trigger raised in bg-background and shadow-sm. line: no track, a 2px bg-action-ink rule along the bottom (inline end when vertical).",
                 },
                 {
                   k: "...props",
-                  v: "Every Radix TabsPrimitive.List prop, forwarded directly. TabsList also reads its selected trigger via useActiveIndicator internally: no extra wiring needed at the call site.",
+                  v: "Every Radix TabsPrimitive.List prop, forwarded directly.",
                 },
               ]}
             />
@@ -260,7 +236,7 @@ export function PullFeedTabs() {
                 },
                 {
                   k: "Box",
-                  v: "An optical box sized by the list's variant: optical-sm optical-pill (28px) in default, optical-lg rounded-md (40px) in line. A glyph placed as a direct child gets the optical inset. Pass no padding, gap or height in className.",
+                  v: "An optical box sized by the list's variant: optical-sm optical-rounded (28px) in default, optical-lg rounded-md (40px) in line. A glyph placed as a direct child gets the optical inset. Pass no padding, gap or height in className.",
                 },
                 {
                   k: "...props",
@@ -304,7 +280,7 @@ export function PullFeedTabs() {
       id: "states",
       title: "States",
       description:
-        "Hover, focus-visible and press are live on the triggers below. An idle default trigger takes a faint bg-background/50 wash on hover and /70 while pressed (the thumb alone marks the selection); a line trigger takes the accent fill on hover.",
+        "Hover, focus-visible and press are live on the triggers below. An idle default trigger takes a faint bg-background/50 wash on hover and /70 while pressed (the raised segment marks the selection); a line trigger takes the accent fill on hover.",
       blocks: [
         {
           body: (

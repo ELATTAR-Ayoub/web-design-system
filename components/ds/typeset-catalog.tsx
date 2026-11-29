@@ -30,6 +30,7 @@ export const TYPESET_ROLES: TypesetRole[] = [
   { name: "Label", cls: "type-label", spec: ["12/16 · 500", "Upper · 0.05em"], sample: "Value stream · V05", tone: "muted", group: "page" },
 
   { name: "Nav", cls: "type-nav", spec: ["14/20 · 500"], sample: "Blocker details", group: "extra" },
+  { name: "Control", cls: "type-control", spec: ["14/20 · 500", "12/16 xs · 16/24 lg, xl"], sample: "Save changes", group: "extra" },
   { name: "CTA", cls: "type-cta", spec: ["14/20 · 600"], sample: "Run the pipeline", group: "extra" },
   { name: "Identifier", cls: "type-identifier", spec: ["12/16 · 500", "0.04em · tabular"], sample: "W14 · V05 · R4", group: "extra" },
   { name: "Code", cls: "type-code", spec: ["12/20 · 400"], face: "Monospace (code samples only)", sample: "bg-action text-action-foreground", group: "extra" },

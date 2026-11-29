@@ -197,7 +197,6 @@ export function PasswordField() {
                 defaultValue={3}
                 min={1}
                 max={10}
-                className="type-number-base"
               />
               <InputGroupAddon align="inline-end">
                 <InputGroupText>packs</InputGroupText>
@@ -211,14 +210,13 @@ export function PasswordField() {
             <FieldLabel htmlFor="ex-phone">Phone number</FieldLabel>
             <InputGroup>
               <InputGroupAddon>
-                <InputGroupText className="type-number-sm">+1</InputGroupText>
+                <InputGroupText>+1</InputGroupText>
               </InputGroupAddon>
               <InputGroupInput
                 id="ex-phone"
                 type="tel"
                 placeholder="555 0134 908"
                 autoComplete="tel"
-                className="type-number-base"
               />
             </InputGroup>
             <FieldDescription>
@@ -235,7 +233,6 @@ export function PasswordField() {
               <InputGroupInput
                 id="ex-invite"
                 placeholder="ECLIPSE-2K4A"
-                className="type-identifier"
               />
               <InputGroupAddon align="inline-end">
                 <InputGroupButton variant="ghost">Apply</InputGroupButton>
@@ -249,7 +246,6 @@ export function PasswordField() {
                 id="ex-referral"
                 type="number"
                 defaultValue={5}
-                className="type-number-base"
               />
               <InputGroupAddon align="inline-end">
                 <Icon icon={Percent} size="sm" tone="subtle" />

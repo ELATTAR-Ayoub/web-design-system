@@ -2,8 +2,6 @@ import { PLATFORM_CONTRACT, type ContractEntry, type DocFamily } from "@/lib/ds/
 import type { ComponentDocMeta } from "@/lib/ds/docs/types";
 
 import { meta as accordionDoc } from "@/components/docs/component-docs/accordion/meta";
-import { meta as actionFeedbackDoc } from "@/components/docs/component-docs/action-feedback/meta";
-import { meta as activeIndicatorDoc } from "@/components/docs/component-docs/active-indicator/meta";
 import { meta as agentAvatarDoc } from "@/components/docs/component-docs/agent-avatar/meta";
 import { meta as agentCoreDoc } from "@/components/docs/component-docs/agent-core/meta";
 import { meta as agentWorkspaceDoc } from "@/components/docs/component-docs/agent-workspace/meta";
@@ -61,7 +59,6 @@ import { meta as agentVoiceOrbDoc } from "@/components/docs/component-docs/agent
 import { meta as agentSparkFieldDoc } from "@/components/docs/component-docs/agent-spark-field/meta";
 import { meta as alertDoc } from "@/components/docs/component-docs/alert/meta";
 import { meta as alertDialogDoc } from "@/components/docs/component-docs/alert-dialog/meta";
-import { meta as ambientPatternDoc } from "@/components/docs/component-docs/ambient-pattern/meta";
 import { meta as aspectRatioDoc } from "@/components/docs/component-docs/aspect-ratio/meta";
 import { meta as attachmentDoc } from "@/components/docs/component-docs/attachment/meta";
 import { meta as avatarDoc } from "@/components/docs/component-docs/avatar/meta";
@@ -81,7 +78,6 @@ import { meta as checkboxDoc } from "@/components/docs/component-docs/checkbox/m
 import { meta as collapsibleDoc } from "@/components/docs/component-docs/collapsible/meta";
 import { meta as comboboxDoc } from "@/components/docs/component-docs/combobox/meta";
 import { meta as commandDoc } from "@/components/docs/component-docs/command/meta";
-import { meta as contentChangeDoc } from "@/components/docs/component-docs/content-change/meta";
 import { meta as contextMenuDoc } from "@/components/docs/component-docs/context-menu/meta";
 import { meta as dialogDoc } from "@/components/docs/component-docs/dialog/meta";
 import { meta as directionDoc } from "@/components/docs/component-docs/direction/meta";
@@ -89,10 +85,8 @@ import { meta as disabledDoc } from "@/components/docs/component-docs/disabled/m
 import { meta as drawerDoc } from "@/components/docs/component-docs/drawer/meta";
 import { meta as dropdownMenuDoc } from "@/components/docs/component-docs/dropdown-menu/meta";
 import { meta as emptyDoc } from "@/components/docs/component-docs/empty/meta";
-import { meta as feedbackSurfaceDoc } from "@/components/docs/component-docs/feedback-surface/meta";
 import { meta as fieldDoc } from "@/components/docs/component-docs/field/meta";
 import { meta as formDoc } from "@/components/docs/component-docs/form/meta";
-import { meta as hoverBuilderDoc } from "@/components/docs/component-docs/hover-builder/meta";
 import { meta as hoverCardDoc } from "@/components/docs/component-docs/hover-card/meta";
 import { meta as iconDoc } from "@/components/docs/component-docs/icon/meta";
 import { meta as iconSwapDoc } from "@/components/docs/component-docs/icon-swap/meta";
@@ -104,7 +98,6 @@ import { meta as kbdDoc } from "@/components/docs/component-docs/kbd/meta";
 import { meta as keyframesDoc } from "@/components/docs/component-docs/keyframes/meta";
 import { meta as labelDoc } from "@/components/docs/component-docs/label/meta";
 import { meta as markerDoc } from "@/components/docs/component-docs/marker/meta";
-import { meta as mediaScrimDoc } from "@/components/docs/component-docs/media-scrim/meta";
 import { meta as menuDoc } from "@/components/docs/component-docs/menu/meta";
 import { meta as menubarDoc } from "@/components/docs/component-docs/menubar/meta";
 import { meta as messageDoc } from "@/components/docs/component-docs/message/meta";
@@ -113,7 +106,6 @@ import { meta as nativeSelectDoc } from "@/components/docs/component-docs/native
 import { meta as navigationMenuDoc } from "@/components/docs/component-docs/navigation-menu/meta";
 import { meta as paginationDoc } from "@/components/docs/component-docs/pagination/meta";
 import { meta as popoverDoc } from "@/components/docs/component-docs/popover/meta";
-import { meta as pressDoc } from "@/components/docs/component-docs/press/meta";
 import { meta as progressDoc } from "@/components/docs/component-docs/progress/meta";
 import { meta as proseDoc } from "@/components/docs/component-docs/prose/meta";
 import { meta as questionnaireDoc } from "@/components/docs/component-docs/questionnaire/meta";
@@ -131,7 +123,6 @@ import { meta as sliderDoc } from "@/components/docs/component-docs/slider/meta"
 import { meta as sourceFoundationDoc } from "@/components/docs/component-docs/source-foundation/meta";
 import { meta as spinnerDoc } from "@/components/docs/component-docs/spinner/meta";
 import { meta as statDoc } from "@/components/docs/component-docs/stat/meta";
-import { meta as surfaceDoc } from "@/components/docs/component-docs/surface/meta";
 import { meta as switchDoc } from "@/components/docs/component-docs/switch/meta";
 import { meta as tableDoc } from "@/components/docs/component-docs/table/meta";
 import { meta as tabsDoc } from "@/components/docs/component-docs/tabs/meta";
@@ -150,8 +141,6 @@ import { meta as voiceDoc } from "@/components/docs/component-docs/voice/meta";
 
 export const COMPONENT_DOCS: readonly ComponentDocMeta[] = [
   accordionDoc,
-  actionFeedbackDoc,
-  activeIndicatorDoc,
   agentAvatarDoc,
   agentCoreDoc,
   agentWorkspaceDoc,
@@ -209,7 +198,6 @@ export const COMPONENT_DOCS: readonly ComponentDocMeta[] = [
   agentVoiceOrbDoc,
   alertDoc,
   alertDialogDoc,
-  ambientPatternDoc,
   aspectRatioDoc,
   attachmentDoc,
   avatarDoc,
@@ -229,7 +217,6 @@ export const COMPONENT_DOCS: readonly ComponentDocMeta[] = [
   collapsibleDoc,
   comboboxDoc,
   commandDoc,
-  contentChangeDoc,
   contextMenuDoc,
   dialogDoc,
   directionDoc,
@@ -237,10 +224,8 @@ export const COMPONENT_DOCS: readonly ComponentDocMeta[] = [
   drawerDoc,
   dropdownMenuDoc,
   emptyDoc,
-  feedbackSurfaceDoc,
   fieldDoc,
   formDoc,
-  hoverBuilderDoc,
   hoverCardDoc,
   iconDoc,
   iconSwapDoc,
@@ -252,7 +237,6 @@ export const COMPONENT_DOCS: readonly ComponentDocMeta[] = [
   keyframesDoc,
   labelDoc,
   markerDoc,
-  mediaScrimDoc,
   menuDoc,
   menubarDoc,
   messageDoc,
@@ -261,7 +245,6 @@ export const COMPONENT_DOCS: readonly ComponentDocMeta[] = [
   navigationMenuDoc,
   paginationDoc,
   popoverDoc,
-  pressDoc,
   progressDoc,
   proseDoc,
   questionnaireDoc,
@@ -279,7 +262,6 @@ export const COMPONENT_DOCS: readonly ComponentDocMeta[] = [
   sourceFoundationDoc,
   spinnerDoc,
   statDoc,
-  surfaceDoc,
   switchDoc,
   tableDoc,
   tabsDoc,

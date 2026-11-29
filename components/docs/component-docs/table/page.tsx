@@ -177,7 +177,7 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
         <TableCell className="type-number-base"><Skeleton className="ms-auto h-(--lh) w-20" /></TableCell>
         <TableCell className="text-end">
           {/* A Badge's optical box with nothing in it */}
-          <Skeleton as="span" className="optical optical-xs optical-pill type-label w-20 align-middle" />
+          <Skeleton as="span" className="optical optical-xs optical-rounded type-label w-20 align-middle" />
         </TableCell>
       </TableRow>
     ))}

@@ -13,6 +13,10 @@ export const FOUNDATION_COPY: Record<string, { title: string; blurb: string }> =
     title: "Spacing and layout",
     blurb: "A 4px base, the radius steps and the app shell: 240, 704, 240.",
   },
+  controls: {
+    title: "Controls",
+    blurb: "One height, one text and one corner per size, for every control.",
+  },
   shadows: {
     title: "Depth",
     blurb: "Space and fill make the groups. Two shadows and the ink surface.",

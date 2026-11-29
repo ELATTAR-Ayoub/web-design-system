@@ -64,7 +64,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: an ink card in both themes: header band, output, copy. <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong> and <strong>disabled</strong>: inherited from the ghost icon Buttons (copy and clear), recoloured for ink by <Code>ink-icon-button</Code>; the output area itself has no hover or press. <strong>loading</strong>: <Code>isStreaming</Code> adds a blinking caret after the last line (<Code>anim-caret</Code>, the same blink as the OTP caret), sets <Code>aria-busy</Code> on the content and lets TerminalStatus render: a spinner and &quot;Running&quot; unless you pass children; without it TerminalStatus returns null. <strong>success</strong>: the copy button swaps to a check in the ink success colour, named Copied, for <Code>timeout</Code> ms (default 2000). <strong>error</strong>: a failed command is not a component state: the exit code and error text arrive as red ANSI in the output, which <Code>terminal-colors</Code> maps to the destructive ink; a failed clipboard write swaps the copy glyph to an X named &quot;Copy failed, try again&quot; and calls <Code>onError</Code>. <strong>empty</strong>: an empty output string, not streaming, prints a faint &quot;No output yet&quot; line; the clear button only exists while <Code>onClear</Code> is set, and it asks before clearing.
+                <strong>rest</strong>: an ink card in both themes: header band, output, copy. <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong> and <strong>disabled</strong>: inherited from the ghost icon Buttons (copy and clear), recoloured for ink by <Code>ink Button variant</Code>; the output area itself has no hover or press. <strong>loading</strong>: <Code>isStreaming</Code> adds a blinking caret after the last line (<Code>anim-caret</Code>, the same blink as the OTP caret), sets <Code>aria-busy</Code> on the content and lets TerminalStatus render: a spinner and &quot;Running&quot; unless you pass children; without it TerminalStatus returns null. <strong>success</strong>: the copy button swaps to a check in the ink success colour, named Copied, for <Code>timeout</Code> ms (default 2000). <strong>error</strong>: a failed command is not a component state: the exit code and error text arrive as red ANSI in the output, which <Code>terminal-colors</Code> maps to the destructive ink; a failed clipboard write swaps the copy glyph to an X named &quot;Copy failed, try again&quot; and calls <Code>onError</Code>. <strong>empty</strong>: an empty output string, not streaming, prints a faint &quot;No output yet&quot; line; the clear button only exists while <Code>onClear</Code> is set, and it asks before clearing.
               </p>
             </Note>
           ),
@@ -143,7 +143,7 @@ export const spec: ComponentDocSpec = {
                 { k: "onError?", v: "(error: Error) => void. No Clipboard API, or the write was refused." },
                 { k: "timeout?", v: "number, default 2000. How long the check stays." },
                 { k: "aria-label?", v: 'string. Default "Copy output", "Copied" after a copy, "Copy failed, try again" after a failure.' },
-                { k: "…Button props", v: 'Rendered as a ghost icon-sm Button with ink-icon-button colours; children replace the glyph swap.' },
+                { k: "…Button props", v: 'Rendered as an ink icon-sm Button; children replace the glyph swap.' },
               ]}
             />
           ),
@@ -154,7 +154,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "aria-label?", v: 'string. Default "Clear terminal".' },
-                { k: "…Button props", v: "A ghost icon-sm Button with ink-icon-button colours. Returns null unless Terminal has an onClear. Its click opens a confirmation (\"Clear the terminal?\") and onClear runs only on Clear, because the output cannot be brought back." },
+                { k: "…Button props", v: "An ink icon-sm Button. Returns null unless Terminal has an onClear. Its click opens a confirmation (\"Clear the terminal?\") and onClear runs only on Clear, because the output cannot be brought back." },
               ]}
             />
           ),
@@ -202,7 +202,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <Note tone="action">
-              Commands print ANSI, and rendering it as text shows escape garbage while rendering it with inline colours breaks one theme. The AgentWorkspace draws a command tool&apos;s result with this component: <Code>ToolOutputView</Code> in <Code>components/agent/workspace/workspace-outputs.tsx</Code> builds the string from the command (a prompt line that ANSI marks cyan and the theme draws in the muted grey), the output and a red exit code, and sets <Code>isStreaming</Code> while the tool runs; <Code>tool-output.ts</Code> validates the <Code>terminal</Code> shape first. Vendored changes: output renders through the system&apos;s own <Code>TerminalText</Code>, whose classes <Code>terminal-colors</Code> maps onto the -ink roles; the streaming cursor plays the system&apos;s caret blink instead of a vendored pulse that bypassed the motion scale; the card is an ink surface in both themes; the icon buttons are system Buttons with ink-icon-button colours and the shared copy hook, so a failed copy shows on the button; clearing asks first; TerminalStatus says Running with a spinner by default; the type roles replaced raw sizes.
+              Commands print ANSI, and rendering it as text shows escape garbage while rendering it with inline colours breaks one theme. The AgentWorkspace draws a command tool&apos;s result with this component: <Code>ToolOutputView</Code> in <Code>components/agent/workspace/workspace-outputs.tsx</Code> builds the string from the command (a prompt line that ANSI marks cyan and the theme draws in the muted grey), the output and a red exit code, and sets <Code>isStreaming</Code> while the tool runs; <Code>tool-output.ts</Code> validates the <Code>terminal</Code> shape first. Vendored changes: output renders through the system&apos;s own <Code>TerminalText</Code>, whose classes <Code>terminal-colors</Code> maps onto the -ink roles; the streaming cursor plays the system&apos;s caret blink instead of a vendored pulse that bypassed the motion scale; the card is an ink surface in both themes; the icon buttons are system Buttons with ink Button variant colours and the shared copy hook, so a failed copy shows on the button; clearing asks first; TerminalStatus says Running with a spinner by default; the type roles replaced raw sizes.
             </Note>
           ),
         },

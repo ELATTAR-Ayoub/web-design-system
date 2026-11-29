@@ -37,7 +37,10 @@ export function DocsShell({
 
   if (FULL_SCREEN.has(pathname)) return <main id="main">{children}</main>;
 
-  const wide = pathname.startsWith(`${DS_ROOT}/components`);
+  // Component pages and the controls comparison need room for a row of
+  // specimens; every other page keeps the reading column.
+  const wide =
+    pathname.startsWith(`${DS_ROOT}/components`) || pathname === `${DS_ROOT}/controls`;
 
   return (
     <div className="flex min-h-dvh flex-col">

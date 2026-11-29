@@ -26,7 +26,7 @@ const RADII = [
   { name: "lg", px: "10", cls: "rounded-lg", use: "Rows, inputs, tiles inside a surface" },
   { name: "xl", px: "14", cls: "rounded-xl", use: "Surfaces, callouts, code, the pager" },
   { name: "2xl", px: "18", cls: "rounded-2xl", use: "Figures, dialogs, nodes" },
-  { name: "full", px: "", cls: "rounded-full", use: "A disc: an avatar, a dot. A padded pill takes optical-pill, its real half-height" },
+  { name: "full", px: "", cls: "rounded-full", use: "A disc: an avatar, a dot. A padded pill takes optical-rounded, its real half-height" },
 ];
 
 export default function SpacingPage() {

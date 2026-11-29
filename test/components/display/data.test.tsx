@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { PackageIcon } from "lucide-react";
@@ -42,10 +42,7 @@ import {
   TableLoading,
   TableRow,
 } from "@/components/ui/table";
-import {
-  ActiveIndicator,
-  useActiveIndicator,
-} from "@/components/ui/active-indicator";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { OVERLAY_AXE_OPTIONS, expectNoFixedHeight } from "../helpers";
 
 const setup = () => userEvent.setup({ pointerEventsCheck: 0 });
@@ -527,62 +524,21 @@ describe("Carousel", () => {
   });
 });
 
-/* ── ActiveIndicator ───────────────────────────────────────────────────────── */
+/* ── Selection on the item ─────────────────────────────────────────────────── */
 
-function Group() {
-  const { containerRef, indicatorRef, arrivalRef } = useActiveIndicator();
-  return (
-    <div ref={containerRef} className="relative">
-      <ActiveIndicator indicatorRef={indicatorRef} arrivalRef={arrivalRef} />
-      <button type="button" data-state="on">
-        One
-      </button>
-      <button type="button" data-state="off">
-        Two
-      </button>
-    </div>
-  );
-}
-
-describe("ActiveIndicator", () => {
-  it("is one pill, hidden from assistive tech — the selection is on the option", () => {
-    const { container } = render(<Group />);
-    const pills = container.querySelectorAll(".toggle-slide");
-    expect(pills).toHaveLength(1);
-    expect(pills[0]).toHaveAttribute("aria-hidden");
-  });
-
-  it("lands on the selected option rather than parking at the origin", async () => {
-    const { container } = render(<Group />);
-    // jsdom reports every rect as 0×0, so the measurement itself cannot be
-    // checked here — it is measured live in the Playwright suite. What IS
-    // checkable is that the effect ran and made the pill visible, i.e. it found
-    // an active option through `data-state`.
-    await waitFor(() =>
-      expect(
-        (container.querySelector(".toggle-slide") as HTMLElement).style.opacity,
-      ).toBe("1"),
+describe("segmented selection", () => {
+  it("marks the selected segment itself: no travelling pill", () => {
+    const { container } = render(
+      <ToggleGroup type="single" defaultValue="one" aria-label="Pick">
+        <ToggleGroupItem value="one">One</ToggleGroupItem>
+        <ToggleGroupItem value="two">Two</ToggleGroupItem>
+      </ToggleGroup>,
     );
-  });
-
-  it("hides itself when nothing is selected", async () => {
-    function Empty() {
-      const { containerRef, indicatorRef, arrivalRef } = useActiveIndicator();
-      return (
-        <div ref={containerRef}>
-          <ActiveIndicator indicatorRef={indicatorRef} arrivalRef={arrivalRef} />
-          <button type="button" data-state="off">
-            One
-          </button>
-        </div>
-      );
-    }
-    const { container } = render(<Empty />);
-    await waitFor(() =>
-      expect(
-        (container.querySelector(".toggle-slide") as HTMLElement).style.opacity,
-      ).toBe("0"),
-    );
+    expect(container.querySelector(".toggle-slide")).toBeNull();
+    const [one] = container.querySelectorAll("[data-slot=toggle-group-item]");
+    expect(one).toHaveAttribute("data-state", "on");
+    expect(one.className).toContain("data-[state=on]:bg-background");
+    expect(one.className).toContain("data-[state=on]:shadow-sm");
   });
 });
 

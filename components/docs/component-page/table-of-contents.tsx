@@ -73,7 +73,7 @@ export function AnchorStrip({
                 href={`#${entry.id}`}
                 aria-current={current ? "location" : undefined}
                 className={cn(
-                  "optical optical-md optical-pill relative flex items-center whitespace-nowrap transition-colors duration-fast ease-enter",
+                  "optical optical-md optical-rounded relative flex items-center whitespace-nowrap transition-colors duration-fast ease-enter",
                   current
                     ? TOP_NAV_ITEM_CURRENT
                     : "type-small bg-muted text-muted-foreground hover:bg-accent hover:text-foreground active:bg-accent",

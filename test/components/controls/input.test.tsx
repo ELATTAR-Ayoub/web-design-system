@@ -241,7 +241,7 @@ describe("InputGroup — what dims it", () => {
     );
     const group = container.querySelector("[data-slot=input-group]")!;
     // A disabled Send in an empty prompt box faded the whole box (has-disabled).
-    expect(group.className).not.toMatch(/(^|\s)has-disabled:opacity-40(\s|$)/);
-    expect(group.className).toContain("has-[[data-slot=input-group-control]:disabled]:opacity-40");
+    expect(group.className).not.toMatch(/(^|\s)has-disabled:dim(\s|$)/);
+    expect(group.className).toContain("has-[[data-slot=input-group-control]:disabled]:dim");
   });
 });

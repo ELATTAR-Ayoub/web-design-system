@@ -40,13 +40,13 @@ describe("FileTree", () => {
     expect(screen.queryByText("index.ts")).not.toBeInTheDocument();
   });
 
-  it("expands a folder when its chevron is clicked, and the chevron wears press", async () => {
+  it("expands a folder when its chevron is clicked, and the chevron moves nothing on click", async () => {
     const user = setup();
     render(tree({}));
 
     const folderRow = screen.getByText("src").closest('[role="treeitem"]') as HTMLElement;
     const chevronButton = folderRow.querySelector("button") as HTMLElement;
-    expect(chevronButton.className).toMatch(/\bpress\b/);
+    expect(chevronButton.className).not.toMatch(/\bpress\b/);
 
     await user.click(chevronButton);
     expect(screen.getByText("index.ts")).toBeInTheDocument();

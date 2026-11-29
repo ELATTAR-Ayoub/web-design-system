@@ -26,7 +26,7 @@ it, when only the composition or meaning changes.
 
 The same className override (a forced height, size, radius or padding) on one component three or more times means the agent is fighting the system: use an existing variant, or ask before adding one (a component-owned value, SKILL step 4). `rules` reports it as `override-cluster`.
 
-Sizes come from the component's size variants (Button: sm 32, default 40, lg 48); never force one size on all controls (`global-override`).
+Sizes come from the component's `size` prop, one scale for every control: `xs` 28 · 12/16, `sm` 32 · 14/20, `default` 40 · 14/20, `lg` 44 · 16/24, `xl` 48 · 16/24 (Button, Input, Select, NativeSelect, InputGroup, Combobox; Toggle, ToggleGroup and Tabs where they offer the size). Controls placed in one row take the same size. Never force a height, padding, radius or text role on a control (`global-override`).
 
 Do not register a new `ui/` module in a barrel unless the project already has
 one. Add it to the project's navigation or specimen list if it keeps one. Teach
@@ -110,9 +110,9 @@ Every base component Elattar's system ships. A project may have installed only
 some: list its `components/ui/` first, and add a missing one with the project's
 shadcn registry rather than hand-rolling it.
 
-accordion, active-indicator, alert, alert-dialog, aspect-ratio, attachment,
+accordion, alert, alert-dialog, aspect-ratio, attachment,
 avatar, badge, breadcrumb, bubble, button, button-group, calendar, card,
-carousel, chart, checkbox, collapsible, combobox, command, content-change,
+carousel, chart, checkbox, collapsible, combobox, command,
 context-menu, dialog, direction, disabled, drawer, dropdown-menu, empty,
 field, form, hover-card, input, input-group, input-otp, item, kbd, label,
 marker, menubar, message, message-scroller, native-select, navigation-menu,

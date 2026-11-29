@@ -60,6 +60,13 @@ function pageFiles(dir, base = "") {
   return out;
 }
 
+/** A page whose body is a bare `redirect()` / `permanentRedirect()` call and no markup. */
+function redirectOnly(file) {
+  let src;
+  try { src = readFileSync(file, "utf8"); } catch { return false; }
+  return /\b(permanentRedirect|redirect)\(/.test(src) && !/</.test(src.replace(/^import.*$/gm, ""));
+}
+
 /** Next app router page.* files -> URLs. Dynamic and parallel-slot routes are not visitable and are skipped. */
 function appRoutes(root) {
   for (const app of ["app", "src/app"]) {
@@ -69,6 +76,8 @@ function appRoutes(root) {
       if (!/^page\.(tsx|jsx|ts|js|mdx)$/.test(name)) continue;
       const segs = seg.split("/").filter(Boolean).filter((s) => !/^\(.*\)$/.test(s));
       if (segs.some((s) => /^[[@]/.test(s))) continue;
+      // A page that only redirects renders nothing of its own: its target is measured as its own route.
+      if (redirectOnly(join(root, app, seg, name))) continue;
       urls.push("/" + segs.join("/"));
     }
     return [...new Set(urls)].sort();

@@ -51,7 +51,7 @@ describe("Confirmation", () => {
     const b = screen.getByRole("button", { name: "Approve" });
     // Button's optical sm size (32px): one size class, no hand height.
     expect(b).toHaveAttribute("data-size", "sm");
-    expect(b).toHaveClass("optical", "optical-md");
+    expect(b).toHaveClass("optical", "control-sm");
     expect(b.className).not.toContain("size-target-min");
     await userEvent.setup().click(b);
     expect(onClick).toHaveBeenCalled();

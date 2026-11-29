@@ -1,3 +1,8 @@
+"use client"
+
+// A client module: `TOAST_ICONS` lives in toaster.tsx, a client module, and a
+// server component importing a value from one gets a reference, not the icons.
+
 import { Button } from "@/components/ui/button"
 import { Icon } from "@/components/ui/icon"
 import { TOAST_ICONS, type ToastType } from "@/components/ui/toaster"

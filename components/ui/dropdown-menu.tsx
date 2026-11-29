@@ -337,18 +337,28 @@ function DropdownMenuSubTrigger({
 
 function DropdownMenuSubContent({
   className,
+  // A panel-padding gap from the parent, and the first row level with the
+  // row that opened it.
+  sideOffset = 6,
+  alignOffset = -6,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
   return (
-    <DropdownMenuPrimitive.SubContent
-      data-slot="dropdown-menu-sub-content"
-      className={cn(
-        menuPanelClassName,
-        "z-50 min-w-24 origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden data-open:anim-open data-closed:anim-close",
-        className
-      )}
-      {...props}
-    />
+    // In a portal: rendered inside its parent the submenu was positioned
+    // against the parent's opening transform and clipped by its overflow.
+    <DropdownMenuPrimitive.Portal>
+      <DropdownMenuPrimitive.SubContent
+          sideOffset={sideOffset}
+          alignOffset={alignOffset}
+        data-slot="dropdown-menu-sub-content"
+        className={cn(
+          menuPanelClassName,
+          "z-50 min-w-24 origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden data-open:anim-open data-closed:anim-close",
+          className
+        )}
+        {...props}
+      />
+    </DropdownMenuPrimitive.Portal>
   )
 }
 

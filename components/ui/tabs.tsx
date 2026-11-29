@@ -5,10 +5,6 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Tabs as TabsPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import {
-  ActiveIndicator,
-  useActiveIndicator,
-} from "@/components/ui/active-indicator"
 
 function Tabs({
   className,
@@ -28,17 +24,17 @@ function Tabs({
   )
 }
 
-// `default` is the system segmented control (`segmented-track` /
-// `segmented-thumb`): a pill track of optical sm (28) pill triggers with
-// concentric radii. `line` is text over a travelling rule: optical lg (40)
-// rectangles.
+// `default` is the system segmented control (`segmented-track`): a 40 track,
+// as tall and as round as a default Button or Input, with the triggers inside
+// it concentric; the active trigger is the raised segment. `line` is text over
+// a rule under the active trigger: 40 tall control-corner boxes.
 const tabsListVariants = cva(
-  "group/tabs-list relative inline-flex w-fit items-center justify-center type-nav text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col group-data-vertical/tabs:items-stretch",
+  "group/tabs-list relative inline-flex w-fit items-center justify-center type-control text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col group-data-vertical/tabs:items-stretch",
   {
     variants: {
       variant: {
         default:
-          "segmented-track isolate gap-0.5 bg-muted group-data-vertical/tabs:w-full",
+          "segmented-track control-md isolate gap-0.5 bg-muted group-data-vertical/tabs:w-full",
         line: "gap-1 rounded-none bg-transparent",
       },
     },
@@ -49,14 +45,16 @@ const tabsListVariants = cva(
 )
 
 const tabsTriggerVariants = cva(
-  "relative z-10 optical inline-flex flex-1 items-center justify-center type-nav whitespace-nowrap text-muted-foreground transition-colors duration-normal ease-enter group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-ring disabled-dim aria-invalid:text-destructive-ink [&_svg]:pointer-events-none data-active:bg-transparent data-active:text-foreground",
+  "relative z-10 optical inline-flex flex-1 items-center justify-center type-control whitespace-nowrap text-muted-foreground transition-colors duration-normal ease-enter group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-ring disabled-dim aria-invalid:text-destructive-ink [&_svg]:pointer-events-none data-active:text-foreground",
   {
     variants: {
       variant: {
-        // An idle pill gets a faint wash on hover; the thumb is the selection.
+        // An idle segment gets a faint wash on hover; the raised segment is
+        // the selection.
         default:
-          "optical-sm optical-pill data-[state=inactive]:hover:bg-background/50 data-[state=inactive]:active:bg-background/70",
-        line: "optical-lg rounded-md data-[state=inactive]:hover:bg-accent",
+          "rounded-(--seg-r) data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=inactive]:hover:bg-background/50 data-[state=inactive]:active:bg-background/70",
+        // The rule sits on the edge the list reads along.
+        line: "control-md optical-rounded data-[state=inactive]:hover:bg-accent after:pointer-events-none after:absolute after:rounded-full data-[state=active]:after:bg-action-ink group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:end-0 group-data-vertical/tabs:after:w-0.5",
       },
     },
     defaultVariants: {
@@ -76,28 +74,15 @@ function TabsList({
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.List> &
   VariantProps<typeof tabsListVariants>) {
-  const { containerRef, indicatorRef, arrivalRef } = useActiveIndicator(
-    '[data-slot="tabs-trigger"][data-state="active"]',
-  )
   const resolved: TabsVariant = variant ?? "default"
 
   return (
     <TabsPrimitive.List
-      ref={containerRef}
       data-slot="tabs-list"
       data-variant={resolved}
       className={cn(tabsListVariants({ variant: resolved }), className)}
       {...props}
     >
-      <ActiveIndicator
-        indicatorRef={indicatorRef}
-        arrivalRef={arrivalRef}
-        className={
-          resolved === "line"
-            ? "absolute rounded-full bg-action-ink group-data-horizontal/tabs:inset-x-0 group-data-horizontal/tabs:bottom-0 group-data-horizontal/tabs:h-0.5 group-data-vertical/tabs:inset-y-0 group-data-vertical/tabs:end-0 group-data-vertical/tabs:w-0.5"
-            : "segmented-thumb block size-full bg-background shadow-sm"
-        }
-      />
       <TabsVariantContext.Provider value={resolved}>
         {children}
       </TabsVariantContext.Provider>

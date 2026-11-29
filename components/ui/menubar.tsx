@@ -269,18 +269,28 @@ function MenubarSubTrigger({
 
 function MenubarSubContent({
   className,
+  // A panel-padding gap from the parent, and the first row level with the
+  // row that opened it.
+  sideOffset = 6,
+  alignOffset = -6,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.SubContent>) {
   return (
-    <MenubarPrimitive.SubContent
-      data-slot="menubar-sub-content"
-      className={cn(
-        menuPanelClassName,
-        "z-50 max-h-(--radix-menubar-content-available-height) min-w-40 origin-(--radix-menubar-content-transform-origin) overflow-x-hidden overflow-y-auto data-open:anim-open data-closed:anim-close",
-        className
-      )}
-      {...props}
-    />
+    // In a portal: rendered inside its parent the submenu was positioned
+    // against the parent's opening transform and clipped by its overflow.
+    <MenubarPrimitive.Portal>
+      <MenubarPrimitive.SubContent
+          sideOffset={sideOffset}
+          alignOffset={alignOffset}
+        data-slot="menubar-sub-content"
+        className={cn(
+          menuPanelClassName,
+          "z-50 max-h-(--radix-menubar-content-available-height) min-w-40 origin-(--radix-menubar-content-transform-origin) overflow-x-hidden overflow-y-auto data-open:anim-open data-closed:anim-close",
+          className
+        )}
+        {...props}
+      />
+    </MenubarPrimitive.Portal>
   )
 }
 

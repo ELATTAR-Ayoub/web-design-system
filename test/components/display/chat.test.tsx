@@ -431,7 +431,8 @@ describe("Avatar", () => {
     // fallback is what is on screen — which is the case worth asserting.
     const fallback = screen.getByText("AE");
     // The reading system sets initials in the 12/500 label role (`.avatar`).
-    expect(fallback.className).toContain("type-label");
+    // Initials follow the disc (12 / 14 / 16), on the label's case and tracking.
+    expect(fallback.className).toContain("initials");
     expect(fallback.className).not.toMatch(/text-\[\d/);
   });
 

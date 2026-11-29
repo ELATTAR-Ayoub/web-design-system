@@ -28,7 +28,7 @@
 @utility optical {
   /* `--py` comes from a size utility; md when none is set. Not declared here,
      so the size class never races this one in the cascade. */
-  --py: var(--py-size, var(--py-md));
+  --py: var(--py-size, var(--seg-py, var(--py-md)));
   --px: calc(var(--py) + (var(--lh) - var(--cap)) / 2);
   --pad: calc(var(--px) + var(--curve-pad, 0px));
   /* A border is part of the geometry: it is taken out of the padding so a
@@ -47,6 +47,54 @@
     flex-shrink: 0;
     margin-inline: calc(var(--py) - var(--pad) + (var(--lh) - var(--icon-size)) / 2);
   }
+}
+
+/* ── Control sizes ──────────────────────────────────────────────────────────
+   The one size scale every control shares (Button, Input, Select, Combobox,
+   InputGroup, Toggle, ToggleGroup, Tabs): a fixed height and the text that
+   fits it, read by `type-control`. The block padding is derived from the
+   height, so the height holds whatever the text: xs 28 · 12/16, sm 32 · 14/20,
+   md 40 · 14/20, lg 44 · 16/24, xl 48 · 16/24. Pair with `optical`. */
+@utility control-xs {
+  --control-text: var(--text-xsmall);
+  --control-leading: var(--leading-xsmall);
+  --py-size: calc((var(--height-control-xs) - var(--leading-xsmall)) / 2);
+}
+
+@utility control-sm {
+  --control-text: var(--text-control);
+  --control-leading: var(--leading-control);
+  --py-size: calc((var(--height-control-sm) - var(--leading-control)) / 2);
+}
+
+@utility control-md {
+  --control-text: var(--text-control);
+  --control-leading: var(--leading-control);
+  --py-size: calc((var(--height-control-md) - var(--leading-control)) / 2);
+}
+
+@utility control-lg {
+  --control-text: var(--text-body);
+  --control-leading: var(--leading-control-lg);
+  --py-size: calc((var(--height-control-lg) - var(--leading-control-lg)) / 2);
+}
+
+@utility control-xl {
+  --control-text: var(--text-body);
+  --control-leading: var(--leading-control-lg);
+  --py-size: calc((var(--height-control-xl) - var(--leading-control-lg)) / 2);
+}
+
+/* Initials in an avatar disc: the label's case and tracking at a size that
+   follows the disc. The avatar sets `--initials-text` per size (12 at 24,
+   14 at 32, 16 at 40); 12 is the floor. */
+@utility initials {
+  font-family: var(--font-sans);
+  font-size: var(--initials-text, var(--text-label));
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
 }
 
 /* For a control that draws a hairline border. */
@@ -72,6 +120,10 @@
 
 @utility optical-xl {
   --py-size: var(--py-xl);
+}
+
+@utility optical-2xl {
+  --py-size: var(--py-2xl);
 }
 
 /* The glyph size a container gives its raw svg children, on the Icon scale
@@ -161,6 +213,19 @@
   border-radius: var(--inner-r, var(--radius-xl));
 }
 
+/* The control corner (reel 02 on a rounded rectangle): the radius is a share
+   of the real half-height, `--corner-ratio` (0.5), so every control of one
+   size has one corner — 8 at 32 tall, 10 at 40 — and the text end gets back
+   what that corner takes: r²(1 − π/4) / half-height, about 1px here. */
+@utility optical-rounded {
+  --pill: calc(var(--py) + var(--lh) / 2);
+  --curve-pad: calc(
+    var(--pill) * var(--corner-ratio) * var(--corner-ratio) * var(--curve-loss) *
+      var(--curve-compensation)
+  );
+  border-radius: calc(var(--pill) * var(--corner-ratio));
+}
+
 /* A pill: the radius is the real half-height, never 999px, and the text end
    gets back the area the round cap took: r²(1 − π/4) / half-height, which for
    a full pill is r(1 − π/4). */
@@ -240,7 +305,7 @@
   }
   &:disabled {
     pointer-events: none;
-    opacity: 0.4;
+    color: var(--muted-foreground);
   }
   & [data-disclosure-chevron] {
     transition: rotate var(--duration-normal) var(--ease-enter);
@@ -285,17 +350,6 @@
   }
 }
 
-/* A quiet glyph button on the ink surface (code, terminal, stack trace). */
-@utility ink-icon-button {
-  color: var(--ink-muted);
-
-  &:hover,
-  &[aria-expanded="true"] {
-    background-color: var(--ink-raised);
-    color: var(--ink-fg);
-  }
-}
-
 /* A control whose glyph is drawn somewhere the optical box cannot see (a
    shadow root, a canvas): force the square the optical math would give. */
 @utility optical-square {
@@ -304,20 +358,25 @@
   justify-content: center;
 }
 
-/* A segmented control: a pill track of optical pills with one travelling
-   thumb. The radii are concentric: the thumb takes the segment's own pill
-   radius and the track adds its padding to it, so the curves share a centre.
-   The segment size is the track's `optical-*` size (default sm, 28 tall). */
+/* A segmented control (tabs, a toggle group, a series toggle): a track that
+   is exactly as tall and as round as any other control of its size, with the
+   segments inside it. The track takes a size (`optical-sm|md|lg|xl`, default
+   lg, 40); each segment is `optical` and inherits `--seg-py`, the track's own
+   padding less the track's inset, so track = segment + 2 × inset. The thumb
+   and the segments are concentric with the track (track corner − inset). */
 @utility segmented-track {
-  --seg-py: var(--py-size, var(--py-sm));
-  --track-pad: calc(var(--spacing) * 0.75);
-  padding: var(--track-pad);
-  border-radius: calc(var(--seg-py) + var(--lh) / 2 + var(--track-pad));
+  --track-py: var(--py-size, var(--py-lg));
+  --seg-pad: calc(var(--spacing) * 0.75);
+  --seg-py: calc(var(--track-py) - var(--seg-pad));
+  --seg-r: calc((var(--track-py) + var(--lh) / 2) * var(--corner-ratio) - var(--seg-pad));
+  padding: var(--seg-pad);
+  border-radius: calc((var(--track-py) + var(--lh) / 2) * var(--corner-ratio));
 }
 
 @utility segmented-thumb {
-  border-radius: calc(var(--seg-py, var(--py-sm)) + var(--lh) / 2);
+  border-radius: var(--seg-r);
 }
+
 
 /* An icon slot inside a larger box (a select trigger's value, a menu row's
    content): the glyph gets the optical inset without the slot owning the
@@ -393,6 +452,16 @@
   }
 }
 
+/* The visible edge of a control that takes input (a field, a select, an
+   unchecked box, an off switch): a 1px border in `--input`, which clears the
+   3:1 non-text minimum on every surface in both themes. A real border, not a
+   shadow, so it survives forced-colours mode; it is taken out of an optical
+   box's padding, so the control stays exactly as tall. */
+@utility control-edge {
+  border: 1px solid var(--input);
+  --optical-border: 1px;
+}
+
 /* An invalid control: a 1.5px ring in the destructive hue. */
 @utility invalid-ring {
   &[aria-invalid="true"],
@@ -419,7 +488,7 @@
 /* A container dims when a control inside it is disabled (an OTP group). */
 @utility disabled-dim-within {
   &:has(:disabled) {
-    opacity: 0.4;
+    color: var(--muted-foreground);
   }
 }
 
@@ -470,16 +539,31 @@
   }
 }
 
-/* The one disabled look: no pointer, 40% opacity, for the native attribute
-   and for `aria-disabled` alike. */
+/* The one disabled look, for `:disabled`, `aria-disabled` and Radix's
+   `data-disabled` alike (cmdk writes data-disabled="false" on enabled rows, so
+   "false" is not disabled). Not a fade: a 40% fade drops even muted text to
+   ~2.7:1. The text and glyphs turn the muted grey instead, 7:1 or more on
+   every surface, and the control stops answering the pointer. A filled
+   control also drops to the muted fill (see `disabled-fill`). */
 @utility disabled-dim {
-  /* cmdk writes data-disabled="false" on enabled rows, so "false" is not
-     disabled. */
   &:disabled,
   &[aria-disabled="true"],
   &[data-disabled]:not([data-disabled="false"]) {
     pointer-events: none;
-    opacity: 0.4;
+    color: var(--muted-foreground);
+  }
+}
+
+/* For a control with a fill of its own (a primary or destructive pill, a
+   checked box, an on switch): disabled, the fill steps down to the muted one
+   so the grey label still reads on it. */
+@utility disabled-fill {
+  &:disabled,
+  &[aria-disabled="true"],
+  &[data-disabled]:not([data-disabled="false"]) {
+    background-color: var(--muted);
+    border-color: var(--input);
+    filter: none;
   }
 }
 
@@ -487,20 +571,7 @@
    `group-data-[disabled=true]:dim`, `peer-disabled:dim`. */
 @utility dim {
   pointer-events: none;
-  opacity: 0.4;
-}
-
-/* ── Dot grid ─────────────────────────────────────────────────────────────────
-   The ground under a node graph or a drop zone. An 18px grid of 1px dots in
-   the foreground, held back. On an ink figure the owner sets `--dot-ink`. */
-@utility dot-grid {
-  background-image: radial-gradient(
-    circle,
-    color-mix(in oklch, var(--dot-ink, var(--foreground)) 16%, transparent) 1px,
-    transparent 1.5px
-  );
-  background-size: 18px 18px;
-  background-position: 9px 9px;
+  color: var(--muted-foreground);
 }
 
 /* ── Dashed mark ──────────────────────────────────────────────────────────────
@@ -657,18 +728,6 @@
   padding-left: env(safe-area-inset-left, 0px);
 }
 
-/* ── Media scrim ──────────────────────────────────────────────────────────────
-   Text laid over an image: the ink surface fading up from the bottom edge. */
-@utility media-scrim {
-  background-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    color-mix(in oklch, var(--ink-bg) 20%, transparent) 58%,
-    color-mix(in oklch, var(--ink-bg) 82%, transparent) 100%
-  );
-  color: var(--ink-fg);
-}
-
 /* ── Code highlighting ────────────────────────────────────────────────────────
    Prism tokens on the code roles. Greys only, on the ink surface. */
 @utility code-highlight {
@@ -747,6 +806,18 @@
   --xy-controls-button-color-hover: var(--color-foreground);
   --xy-controls-button-border-color: transparent;
   --xy-resize-background-color: var(--color-action);
+}
+
+/* React Flow paints its attribution a fixed 10px #999 (2.6:1 on muted, under
+   the 12px floor). Its stylesheet is unlayered, so an override inside
+   `@utility xy-tokens` (the utilities layer) always loses: this one is
+   unlayered too, like the toast's. */
+.xy-tokens .react-flow__attribution.react-flow__attribution {
+  font-size: var(--text-xsmall);
+  line-height: var(--leading-xsmall);
+}
+.xy-tokens .react-flow__attribution.react-flow__attribution a {
+  color: var(--color-muted-foreground);
 }
 
 /* ── terminal-colors — a command's colours on our tokens ─────────────────────
@@ -837,12 +908,15 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }
-  & [data-streamdown="code-block-header"] {
+  /* The header sits on the reply's own surface above the ink body, so it
+     takes the page's muted grey (the ink grey reads 2.6:1 on white). */
+  & [data-streamdown="code-block-header"],
+  & [data-streamdown="code-block-header"] * {
     font-family: var(--font-sans);
     font-size: var(--text-xsmall);
     line-height: var(--leading-xsmall);
     font-weight: 400;
-    color: var(--ink-muted);
+    color: var(--color-muted-foreground);
   }
   & [data-streamdown="code-block-body"],
   & [data-streamdown="code-block-body"] :is(pre, code) {

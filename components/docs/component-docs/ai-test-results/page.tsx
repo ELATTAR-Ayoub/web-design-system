@@ -141,7 +141,7 @@ export const spec: ComponentDocSpec = {
                 { k: "TestSuite …Collapsible props", v: "open, defaultOpen, onOpenChange pass through. The suite is a rounded-lg well on the background surface." },
                 { k: "TestSuiteName", v: "CollapsibleTrigger props; the shared disclosure row, disclosure-row optical optical-md (32px), rounded-lg: status glyph, the name (children replace the name) and a trailing chevron." },
                 { k: "TestSuiteStats", v: "passed?, failed?, skipped? (default 0). Counts coloured by status ink, hidden at zero; children replace them." },
-                { k: "TestSuiteContent", v: "CollapsibleContent props; px-2 pb-2, its children in a column with a 2px gap (no dividers)." },
+                { k: "TestSuiteContent", v: "CollapsibleContent props; disclosure-body (8px in at the sides and bottom, a 10px corner for what it holds), its children in a column with a 2px gap (no dividers)." },
               ]}
             />
           ),

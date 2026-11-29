@@ -90,6 +90,8 @@ export function ActiveIndicator({
     <span
       ref={indicatorRef}
       aria-hidden
+      // Physical top-left: the transform is measured from the container's
+      // physical left edge (getBoundingClientRect), in either direction.
       className="pointer-events-none absolute top-0 left-0 w-0 opacity-0 toggle-slide"
     >
       <span

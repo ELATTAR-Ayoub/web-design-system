@@ -180,7 +180,7 @@ export function FilterSheet() {
       <SheetTrigger asChild>
         <Button variant="outline">Filters</Button>
       </SheetTrigger>
-      <SheetContent side="right">
+      <SheetContent side="end">
         <SheetHeader>
           <SheetTitle>Filter packs</SheetTitle>
           <SheetDescription>184 packs match your current filters.</SheetDescription>
@@ -199,11 +199,11 @@ export function FilterSheet() {
       id: "variants",
       title: "Variants",
       description:
-        "side controls which edge the sheet slides from: top, right, bottom or left. Left and right cap at sm:max-w-sm; top and bottom span the full width and size to their content.",
+        "side controls which edge the sheet slides from: top, bottom, or the logical start and end, which follow the writing direction (start is the left edge in English and the right edge under RTL). The physical left and right are kept for an edge that must not mirror. Side sheets cap at sm:max-w-sm; top and bottom span the full width and size to their content.",
       label: "side",
       render: (
         <Row>
-          {(["top", "right", "bottom", "left"] as const).map((side) => {
+          {(["top", "end", "bottom", "start"] as const).map((side) => {
             const name = side.charAt(0).toUpperCase() + side.slice(1);
             return (
             <Sheet key={side}>
@@ -231,8 +231,8 @@ export function FilterSheet() {
           })}
         </Row>
       ),
-      source: `<SheetContent side="left">…</SheetContent>
-<SheetContent side="right">…</SheetContent>
+      source: `<SheetContent side="start">…</SheetContent>
+<SheetContent side="end">…</SheetContent>
 <SheetContent side="top">…</SheetContent>
 <SheetContent side="bottom">…</SheetContent>`,
     },
@@ -358,7 +358,7 @@ export function FilterSheet() {
           body: (
             <Meta
               items={[
-                { k: "side", v: "\"top\" · \"right\" · \"bottom\" · \"left\". Default: \"right\"." },
+                { k: "side", v: "\"top\" · \"bottom\" · \"start\" · \"end\" · \"left\" · \"right\". Default: \"right\". start and end are logical (start-0 / end-0, rounded on the inner edge) and mirror under RTL; prefer them to left and right, which stay physical." },
                 {
                   k: "showCloseButton",
                   v: "boolean. Default: true. The ✕ is a ghost Button size=\"icon-sm\" (a 32px optical square) pinned top-3 end-3 (the inline end, so it moves to the left under RTL) with a radius concentric to the sheet's corner and a widened ::after hit area. false removes it and the header's end reserve with it.",
@@ -382,7 +382,7 @@ export function FilterSheet() {
                 },
                 {
                   k: "SheetBody",
-                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto p-4: the only zone that scrolls. min-h-0 is load-bearing: a flex child's default min-height: auto refuses to shrink below its content, so flex-1 overflow-y-auto alone still grows the column and pushes the footer off-screen.",
+                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto p-(--px): the only zone that scrolls, inset by the header title's optical --px (set on the panel with optical-vars optical-lg at the h4 size), so body text and the title share one edge. min-h-0 is load-bearing: a flex child's default min-height: auto refuses to shrink below its content, so flex-1 overflow-y-auto alone still grows the column and pushes the footer off-screen.",
                 },
                 {
                   k: "SheetFooter",
@@ -467,7 +467,7 @@ export function FilterSheet() {
           body: (
             <Meta
               items={[
-                { k: "Below the sm breakpoint (640px)", v: "data-[side=left/right]:w-3/4: the sheet takes three quarters of the viewport width, so a sliver of the page stays visible behind it." },
+                { k: "Below the sm breakpoint (640px)", v: "A side sheet (start, end, left or right) is w-3/4: it takes three quarters of the viewport width, so a sliver of the page stays visible behind it." },
                 { k: "sm and above", v: "Capped at sm:max-w-sm and no longer tied to a fraction of the viewport." },
                 { k: "side=\"top\" / side=\"bottom\"", v: "Always full width (inset-x-0); height is intrinsic to content rather than viewport-relative." },
               ]}

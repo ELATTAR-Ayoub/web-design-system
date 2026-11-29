@@ -107,8 +107,8 @@ function CopyButton({ code, write }: { code: string; write?: CopyFn }) {
       onClick={() => void copy(code)}
       aria-label={COPY_LABEL[status]}
       // Size is the Button's (xs: 28 tall, optical); the ink colours are the
-      // system's quiet ink button.
-      className="ink-icon-button"
+      // system's quiet ink button; the corner is the block's `--inner-r`.
+      className="ink-icon-button rounded-inner"
     >
       {/* An optical icon: it takes the Button's glyph slot. */}
       <CopyStatusIcon status={status} tones={INK_COPY_TONES} />
@@ -118,7 +118,12 @@ function CopyButton({ code, write }: { code: string; write?: CopyFn }) {
 }
 
 /** A code sample: an ink instrument in both themes, greys only, the copy
- *  button floating at its top right. No border, no header rule. */
+ *  button floating at its top right. No border, no header rule.
+ *
+ *  The block is `concentric`: its corner is `--outer-r` (xl by default) and
+ *  the copy button sits `--inset` (6) inside it, so the button's corner is
+ *  outer − 6. A caller that rounds the block differently restates the radius
+ *  (PreviewCode: `[--outer-r:var(--radius-md)]`) and the button follows. */
 export function CodeBlock({
   code,
   language,
@@ -136,7 +141,10 @@ export function CodeBlock({
   return (
     <div
       data-language={normalized}
-      className={cn("group relative min-w-0 rounded-xl bg-ink text-ink-foreground", className)}
+      className={cn(
+        "concentric relative min-w-0 rounded-(--outer-r) bg-ink text-ink-foreground [--inset:--spacing(1.5)] [--outer-r:var(--radius-xl)]",
+        className,
+      )}
     >
       {normalized ? (
         /* `useInlineStyles={false}`: a token carries only its Prism class, so
@@ -155,7 +163,8 @@ export function CodeBlock({
           <code className="type-code text-ink-foreground">{code}</code>
         </pre>
       )}
-      {/* Inset 6 inside the 14 corner, so the button's 8 corner is concentric. */}
+      {/* 6 from the block's corner, the `--inset` stated on the root (which
+          does not inherit, so the offset is written again here). */}
       <div className="absolute end-1.5 top-1.5">
         <CopyButton code={code} write={copy} />
       </div>

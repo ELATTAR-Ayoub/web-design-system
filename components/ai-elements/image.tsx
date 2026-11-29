@@ -39,7 +39,7 @@ export const Image = ({
         data-slot="image-loading"
         role="status"
       >
-        <Skeleton className="size-full rounded-[var(--inner-r,var(--radius-xl))]" />
+        <Skeleton className="size-full rounded-inner" />
         <span className="sr-only">Generating image</span>
       </div>
     );
@@ -72,7 +72,7 @@ export const Image = ({
     <img
       {...props}
       alt={props.alt}
-      className={cn("h-auto max-w-full overflow-hidden rounded-[var(--inner-r,var(--radius-xl))]", props.className)}
+      className={cn("h-auto max-w-full overflow-hidden rounded-inner", props.className)}
       data-slot="image"
       src={`data:${mediaType};base64,${base64}`}
     />

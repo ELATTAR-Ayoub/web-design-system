@@ -285,7 +285,6 @@ The building blocks of this documentation site itself: page headers, navigation,
 | `danger-zone-demo.tsx` | `DangerZone` is a worked example of a destructive "delete" area with a confirmation dialog and idle, deleting, deleted, failed, loading and unavailable states. |
 | `data-table-demo.tsx` | `DataTableDemo` is a sample sales table with sorting, search, row selection, paging, a loading skeleton and an empty state. |
 | `ds-breadcrumb.tsx` | `DsBreadcrumb` shows "Design System / current page" above the content of each docs page, looked up from the navigation tree. |
-| `ds-nav.tsx` | `DsSidebar` and `DsMobileNav` draw the docs navigation tree, as a side rail on desktop and as a slide-out menu on phones. |
 | `icon-swap-demo.tsx` | Four small interactive examples of `IconSwap` (grid/list, play/pause, favourite, mute) for the icon-swap doc page. |
 | `kit.tsx` | The shared layout pieces for docs pages: page header, section, panel, state grid, do/don't pair, note, index cards, footer navigation and `CommandBlock` (an install command with a copy button). |
 | `logo.tsx` | `LogoMark` and `Logo` draw the "ELATTAR.DS" mark and wordmark used in site headers. |

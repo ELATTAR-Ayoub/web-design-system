@@ -48,7 +48,7 @@ function InputGroup({
 }
 
 const inputGroupAddonVariants = cva(
-  "optical-slot cursor-text type-nav text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-40",
+  "optical-slot cursor-text type-nav text-muted-foreground select-none group-data-[disabled=true]/input-group:dim",
   {
     variants: {
       align: {

@@ -158,7 +158,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex-1 area that scrolls on overflow: a bg-background tile inset 8px from the card on three sides (m-2 mt-0), rounded-lg so it stays concentric with the card's rounded-2xl, with p-4.5 inside. Pass className=\"p-0\" when the content brings its own padding (the workspace does, for its CodeBlock)." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex-1 area that scrolls on overflow: a bg-background tile inset 8px from the card on three sides (m-2 mt-0), rounded-lg so it stays concentric with the card's rounded-2xl (18 − 8 = 10), padded on the optical lg rhythm (optical-inline optical-lg, py-(--py)), and handing its own nested surfaces --inner-r at md. Pass className=\"p-0\" when the content brings its own padding (the workspace does, for its CodeBlock)." },
               ]}
             />
           ),

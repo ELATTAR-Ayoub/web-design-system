@@ -1,6 +1,6 @@
 import { BadgeCheck, Bell, CircleAlert, CreditCard, LogOut, Plus, RotateCw } from "lucide-react";
 
-import { Code, Meta, Note, Panel, PanelGrid, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, FORCED, Meta, Note, Panel, PanelGrid, StateCell, StateGrid } from "@/components/ds/kit";
 import {
   RailInsetDemo,
   ShellMatrixDemo,
@@ -714,10 +714,10 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
               items={[
                 { k: "SidebarMenu / SidebarMenuItem", v: "Plain ul / li wrappers. SidebarMenu also mounts the travelling active-indicator pill (see Preview and RULES §4)." },
                 { k: "SidebarMenuButton", v: 'isActive? (default false) · variant (any Button variant, default "ghost") · size ("sm" | "default" | "lg", default "default", maps to Button\'s xs/sm/lg) · tooltip?: string | TooltipContent props, plus React.ComponentProps<"button">. isActive writes aria-current="page" unless overridden.' },
-                { k: "SidebarMenuAction", v: "An icon-only Button pinned to a row's right edge. showOnHover? (default false) hides it until the row is hovered or focused. Requires an aria-label." },
+                { k: "SidebarMenuAction", v: "An icon-only Button (icon-xs) pinned to a row's inline end. showOnHover? (default false) hides it until the row is hovered or focused, on hover-capable pointers only. destructive? (default false; also implied by variant=\"destructive\") marks a delete, archive or remove: it is never hidden behind hover (reel 03), whatever showOnHover says, and rests in muted ink, turning to the destructive ink on hover and focus. Requires an aria-label." },
                 { k: "SidebarMenuBadge", v: 'A styled Badge (React.ComponentProps<typeof Badge>), default variant "secondary". No required props.' },
                 { k: "SidebarMenuSkeleton", v: "Loading placeholder row. showIcon? (default false). Its width varies per instance, derived from useId() so server and client agree." },
-                { k: "SidebarMenuSub / SidebarMenuSubItem", v: "Plain ul / li wrappers for nested rows. No required props." },
+                { k: "SidebarMenuSub / SidebarMenuSubItem", v: "ul / li wrappers for nested rows. No required props. A SubItem whose button is active draws the accent current-bar beside it." },
                 { k: "SidebarMenuSubButton", v: 'asChild? · size ("sm" | "md", default "md") · isActive? · variant?, plus React.ComponentProps<"a">. Stays an <a>; its size branches in TypeScript rather than through a data-[…]: class.' },
               ]}
             />
@@ -749,10 +749,10 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                   </SidebarMenuItem></SidebarMenu></SidebarGroupContent></SidebarGroup>
                 </CellStage>
               </StateCell>
-              <StateCell label="focus-visible" note="Ring on keyboard focus">
+              <StateCell label="focus-visible" note="The 2px ring on keyboard focus, 2px off the row">
                 <CellStage>
                   <SidebarGroup><SidebarGroupContent><SidebarMenu><SidebarMenuItem>
-                    <SidebarMenuButton className="ring-2 ring-sidebar-ring"><Icon icon={FirstIcon} /><span>All cards</span></SidebarMenuButton>
+                    <SidebarMenuButton className={FORCED.focus}><Icon icon={FirstIcon} /><span>All cards</span></SidebarMenuButton>
                   </SidebarMenuItem></SidebarMenu></SidebarGroupContent></SidebarGroup>
                 </CellStage>
               </StateCell>
@@ -896,7 +896,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                 },
                 {
                   k: "SidebarMenuButton isActive",
-                  v: 'Paints nothing itself (the menu\'s one pill travels) and writes aria-current="page".',
+                  v: 'Paints nothing itself: the menu\'s one pill travels to it, carrying the accent current-bar on its inline-start (reel 10), and the row takes the nav weight. It writes aria-current="page".',
                 },
                 {
                   k: "SidebarTrigger",
@@ -933,9 +933,9 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
               items={[
                 {
                   k: "⌘B / Ctrl+B",
-                  v: "Toggles the sidebar open or closed from anywhere in the document: SidebarProvider listens on window, not on a focused element.",
+                  v: "Toggles the sidebar open or closed from anywhere in the document: SidebarProvider listens on window, not on a focused element. Ignored while focus is in a text field (an input, a textarea, a select or contenteditable), so ⌘B / Ctrl+B still means bold there, and when another handler already took the key.",
                 },
-                { k: "Tab / Shift+Tab", v: "Moves focus row to row, and to the trigger and rail, in document order. A disabled row is removed from the sequence." },
+                { k: "Tab / Shift+Tab", v: "Moves focus row to row, and to the trigger and rail, in document order. A disabled row is removed from the sequence. A desktop off-canvas panel that is folded away is inert: none of its rows can be reached or are announced, and focus that was inside it moves to the trigger as it closes." },
                 { k: "Enter / Space", v: "Activates the focused row or the trigger, matching a native <button> or <a>." },
                 { k: "Escape", v: "On the mobile off-canvas Sheet, closes the drawer and returns focus to whatever opened it." },
               ]}

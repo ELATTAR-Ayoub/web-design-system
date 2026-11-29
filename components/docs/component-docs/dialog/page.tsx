@@ -372,7 +372,7 @@ export function ConfirmDialog() {
               items={[
                 {
                   k: "variant",
-                  v: "\"default\" · \"media\". Default: \"default\". default is rounded-2xl bg-popover with p-5 and gap-4, no border. \"media\" removes the content padding and gap (and widens the cap to sm:max-w-md) so DialogMedia bleeds to the edge, and turns the header and footer bands transparent and square.",
+                  v: "\"default\" · \"media\". Default: \"default\". default is rounded-2xl bg-popover with gap-4, no border, padded by p-(--px): the header title's own optical inset (the panel sets the h4 metrics with optical-vars optical-lg, about 21px), so body text and the title share one edge. \"media\" removes the content padding and gap (and widens the cap to sm:max-w-md) so DialogMedia bleeds to the edge, and turns the header and footer bands transparent and square.",
                 },
                 {
                   k: "showCloseButton",
@@ -381,6 +381,23 @@ export function ConfirmDialog() {
                 {
                   k: "...props",
                   v: "Every Radix DialogPrimitive.Content prop (onOpenAutoFocus, onEscapeKeyDown, onPointerDownOutside, forceMount, etc.), forwarded directly.",
+                },
+              ]}
+            />
+          ),
+        },
+        {
+          label: "Shared panel pieces",
+          body: (
+            <Meta
+              items={[
+                {
+                  k: "PanelText",
+                  v: "A display: contents wrapper in type-small. DialogContent and AlertDialogContent put their children in it: the panel sets the title's h4 metrics (optical-vars optical-lg) so its --px resolves to the header text inset, and PanelText sets everything inside back on 14/20 without adding a box to the panel's own layout.",
+                },
+                {
+                  k: "panel*ClassName, PanelClose, PanelHeaderBody, keepOpenForToasts",
+                  v: "The classes and parts Dialog, AlertDialog, Sheet and Drawer share (header, body, footer, title, description, overlay, the close button), exported from dialog.tsx so the four panels stay one design. Use them in a new panel; never copy the strings.",
                 },
               ]}
             />

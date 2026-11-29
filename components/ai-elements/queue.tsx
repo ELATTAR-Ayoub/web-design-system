@@ -199,7 +199,7 @@ export const QueueList = ({
   ...props
 }: QueueListProps) => (
   <ScrollArea className={cn("mt-2", className)} {...props}>
-    <div className="max-h-40 pr-4">
+    <div className="max-h-40 pe-4">
       <ul>{children}</ul>
     </div>
   </ScrollArea>

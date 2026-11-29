@@ -21,6 +21,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import { usePrefersReducedMotion } from "@/hooks/use-reduced-motion"
+import { cn } from "@/lib/utils"
 
 const Form = FormProvider
 
@@ -91,13 +92,15 @@ function FormLabel({
   className,
   ...props
 }: React.ComponentProps<typeof FieldLabel>) {
-  const { formItemId } = useFormField()
+  const { error, formItemId } = useFormField()
 
   return (
     <FieldLabel
       data-slot="form-label"
+      data-error={!!error}
       htmlFor={formItemId}
-      className={className}
+      // Invalid: the label reads in the destructive ink with its message.
+      className={cn("data-[error=true]:text-destructive-ink", className)}
       {...props}
     />
   )

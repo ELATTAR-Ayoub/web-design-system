@@ -21,13 +21,14 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Icon } from "@/components/ui/icon";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
   TableCell,
+  TableEmpty,
   TableHead,
   TableHeader,
+  TableLoading,
   TableRow,
 } from "@/components/ui/table";
 
@@ -55,8 +56,6 @@ const money = new Intl.NumberFormat("en-US", {
   currency: "USD",
   maximumFractionDigits: 0,
 });
-
-const SKELETON_ROWS = ["a", "b", "c", "d"];
 
 const columns: ColumnDef<Sale>[] = [
   {
@@ -215,39 +214,29 @@ export function DataTableDemo({ loading = false }: { loading?: boolean }) {
             ))}
           </TableHeader>
 
-          <TableBody>
+          <TableBody loading={loading}>
             {loading ? (
-              SKELETON_ROWS.map((key) => (
-                <TableRow key={key}>
-                  {columns.map((c, i) => (
-                    <TableCell key={c.id ?? `col-${i}`}>
-                      <Skeleton className="h-4 w-full" />
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
+              <TableLoading rows={4} columns={columns.length} label="Loading sales" />
             ) : rows.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={columns.length} className="h-48">
-                  <Empty>
-                    <EmptyHeader>
-                      <EmptyTitle>No cards match &ldquo;{query}&rdquo;</EmptyTitle>
-                      <EmptyDescription>
-                        Try a shorter search, or clear the filter to see all eight.
-                      </EmptyDescription>
-                    </EmptyHeader>
-                    <EmptyContent>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => table.getColumn("card")?.setFilterValue("")}
-                      >
-                        Clear filter
-                      </Button>
-                    </EmptyContent>
-                  </Empty>
-                </TableCell>
-              </TableRow>
+              <TableEmpty colSpan={columns.length}>
+                <Empty>
+                  <EmptyHeader>
+                    <EmptyTitle>No cards match &ldquo;{query}&rdquo;</EmptyTitle>
+                    <EmptyDescription>
+                      Try a shorter search, or clear the filter to see all eight.
+                    </EmptyDescription>
+                  </EmptyHeader>
+                  <EmptyContent>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => table.getColumn("card")?.setFilterValue("")}
+                    >
+                      Clear filter
+                    </Button>
+                  </EmptyContent>
+                </Empty>
+              </TableEmpty>
             ) : (
               rows.map((row) => (
                 <TableRow

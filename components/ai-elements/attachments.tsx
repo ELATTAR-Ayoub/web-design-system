@@ -206,15 +206,18 @@ export const Attachment = ({
           variant === "inline" && [
             "optical optical-sm glyph-lg flex cursor-pointer select-none items-center",
             // Vendored change: a filled chip, so it reads as a thing in the message box rather than an outline drawn on the box's own surface.
-            "rounded-md bg-muted text-foreground",
+            // Its 8px corner hands the icons `--py` in from it the concentric
+            // 8 − py (`concentric`, read with `rounded-inner`).
+            "concentric rounded-(--outer-r) bg-muted text-foreground [--outer-r:var(--radius-md)]",
             "type-nav transition-colors duration-fast ease-enter",
             "hover:bg-accent aria-invalid:bg-destructive/8 aria-invalid:text-destructive-ink",
           ],
           variant === "list" && [
             // An even band (`--py` on every side and between): the 40px
             // thumbnail is taller than a line, so it sits 10 from the top, the
-            // side and the text alike, and its corner is concentric (below).
-            "optical-band optical-lg flex w-full items-center rounded-2xl bg-background type-nav shadow-sm",
+            // side and the text alike, and its corner is concentric: 18 − py
+            // (`concentric`, read with `rounded-inner`).
+            "concentric optical-band optical-lg flex w-full items-center rounded-(--outer-r) bg-background type-nav shadow-sm [--outer-r:var(--radius-2xl)]",
             // Hover rises 1px, the only movement the system allows.
             "transition-transform duration-fast ease-enter hover:-translate-y-px",
             "aria-invalid:bg-destructive/8",
@@ -275,10 +278,10 @@ export const AttachmentPreview = ({
         "flex shrink-0 items-center justify-center overflow-hidden",
         variant === "grid" && "size-full bg-muted",
         // Inline, the preview is the chip's icon, sized by the chip's
-        // `glyph-lg` and `--py` in from its 8px corner: 8 − py.
-        variant === "inline" && "rounded-[calc(var(--radius-md)-var(--py))] bg-background",
-        // Concentric inside the list card: its 18px corner less the band's py.
-        variant === "list" && "size-10 rounded-[calc(var(--radius-2xl)-var(--py))] bg-muted",
+        // `glyph-lg`; in the list it is the card's 40px thumbnail. Either way
+        // its corner is the one the item hands down.
+        variant === "inline" && "rounded-inner bg-background",
+        variant === "list" && "size-10 rounded-inner bg-muted",
         className
       )}
       data-optical-icon={variant === "inline" ? "" : undefined}
@@ -326,9 +329,10 @@ export type AttachmentRemoveProps = ComponentProps<typeof Button> & {
 // placed by the chip's optical rule (reel 02: the same space on every side as
 // the preview opposite it), its hit area stretched to 40px by `hit-area`.
 // It is the `link` Button, the one variant with no optical box of its own, so
-// the chip's rule sizes it; only its colour and the hit area are set here.
+// the chip's rule sizes it; only its colour, its corner (the chip's
+// concentric one) and the hit area are set here.
 const inlineRemoveClass =
-  "cursor-pointer overflow-visible rounded-[calc(var(--radius-md)-var(--py))] text-muted-foreground no-underline transition-colors duration-fast ease-enter hit-area [--hit-block:--spacing(2.5)] [--hit-inline:--spacing(2.5)] hover:bg-accent hover:text-foreground";
+  "cursor-pointer overflow-visible rounded-inner text-muted-foreground no-underline transition-colors duration-fast ease-enter hit-area [--hit-block:--spacing(2.5)] [--hit-inline:--spacing(2.5)] hover:bg-accent hover:text-foreground";
 
 // After a removal the control that was focused is gone, so focus would fall to
 // the page. It moves to the next attachment's remove control (or the previous
@@ -468,8 +472,9 @@ export const AttachmentHoverCardContent = ({
   <HoverCardContent
     align={align}
     // A media preview: 8 in from the panel's own 14px corner, so what it
-    // shows (an Image, a CodeBlock) takes 14 − 8 = 6 through `--inner-r`.
-    className={cn("w-auto p-2 [--inner-r:calc(var(--radius-xl)-var(--spacing)*2)]", className)}
+    // shows (an Image, a CodeBlock) takes 14 − 8 = 6 (`concentric`, read with
+    // `rounded-inner`).
+    className={cn("concentric w-auto p-2 [--inset:--spacing(2)] [--outer-r:var(--radius-xl)]", className)}
     {...props}
   />
 );

@@ -36,9 +36,12 @@ const TEAMS = [
 
 const VERSIONS = ["1.4.0-beta", "1.3.2", "1.2.9"];
 
+/** The team mark. The row's corner is md (8) and the row's inset is wider
+ *  than that, so the two corners share no curve: the tile takes the ladder
+ *  step below the row's, sm. */
 function Tile() {
   return (
-    <span className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
+    <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-sidebar-primary text-sidebar-primary-foreground">
       <Icon icon={GalleryVerticalEnd} />
     </span>
   );

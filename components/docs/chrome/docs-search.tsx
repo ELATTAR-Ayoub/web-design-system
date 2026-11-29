@@ -29,21 +29,12 @@ export function DocsSearch({ className }: { className?: string }) {
   // Mounted on first open and kept, so the palette's own close motion runs.
   const [mounted, setMounted] = useState(false);
   const openRef = useRef(open);
-  // Where focus was when the palette opened. The palette has no DialogTrigger
-  // (it opens from a shortcut as often as from the button), and Radix returns
-  // focus to the trigger alone, so without this it fell to <body> on close.
-  const returnRef = useRef<HTMLElement | null>(null);
   const router = useRouter();
 
+  // No focus bookkeeping here: the palette has no DialogTrigger (the shortcut
+  // opens it as often as the button), and CommandDialog itself returns focus
+  // to whatever was focused before it opened.
   const setPaletteOpen = useCallback((next: boolean) => {
-    if (next && !openRef.current) {
-      returnRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    }
-    if (!next && openRef.current) {
-      const target = returnRef.current;
-      // A task later: after Radix's own close handling, so nothing moves it again.
-      setTimeout(() => target?.isConnected && target.focus(), 0);
-    }
     openRef.current = next;
     if (next) setMounted(true);
     setOpen(next);

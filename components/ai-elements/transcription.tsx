@@ -115,7 +115,7 @@ export const TranscriptionSegment = ({
     // Vendored change: each word is the `link` Button — the one variant with no optical box — because a word in running text is not a control box: it takes no padding, height or radius of its own (as a ghost Button it needed eight overrides to undo them). `[font:inherit]` keeps the transcript's body role.
     <Button
       className={cn(
-        "inline rounded-sm text-left [font:inherit] whitespace-normal no-underline select-text transition-colors duration-fast ease-enter",
+        "inline rounded-sm text-start [font:inherit] whitespace-normal no-underline select-text transition-colors duration-fast ease-enter",
         isActive && "text-action-ink",
         // Vendored change: every grey is readable — read words are the foreground, words still to come are the muted grey (upstream faded them to 60%).
         isPast && "text-foreground",
@@ -123,6 +123,8 @@ export const TranscriptionSegment = ({
         onSeek ? "cursor-pointer hover:text-foreground" : "cursor-default",
         className
       )}
+      // The word being spoken is the current one for a screen reader too.
+      aria-current={isActive || undefined}
       data-active={isActive}
       data-index={index}
       data-slot="transcription-segment"

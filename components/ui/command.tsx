@@ -63,19 +63,52 @@ function Command({
   )
 }
 
+type CommandOwnProps = Pick<
+  React.ComponentProps<typeof CommandPrimitive>,
+  | "filter"
+  | "shouldFilter"
+  | "loop"
+  | "value"
+  | "defaultValue"
+  | "onValueChange"
+  | "label"
+  | "vimBindings"
+  | "disablePointerSelection"
+>
+
+/* A palette has no trigger in the page (a shortcut opens it), and Radix hands
+   focus back to a trigger only, so on close it would fall to <body>. It
+   remembers what had focus when it opened and returns there, unless the
+   caller's `onCloseAutoFocus` prevents the default and decides itself. The
+   Command props (`filter`, `shouldFilter`, `value`…) reach the palette. */
 function CommandDialog({
   title = "Command Palette",
   description = "Search for a command to run...",
   children,
   className,
   showCloseButton = false,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
+  filter,
+  shouldFilter,
+  loop,
+  value,
+  defaultValue,
+  onValueChange,
+  label,
+  vimBindings,
+  disablePointerSelection,
   ...props
-}: React.ComponentProps<typeof Dialog> & {
-  title?: string
-  description?: string
-  className?: string
-  showCloseButton?: boolean
-}) {
+}: React.ComponentProps<typeof Dialog> &
+  CommandOwnProps &
+  Pick<React.ComponentProps<typeof DialogContent>, "onOpenAutoFocus" | "onCloseAutoFocus"> & {
+    title?: string
+    description?: string
+    className?: string
+    showCloseButton?: boolean
+  }) {
+  const openerRef = React.useRef<HTMLElement | null>(null)
+
   return (
     <Dialog {...props}>
       <DialogContent
@@ -84,6 +117,22 @@ function CommandDialog({
           className
         )}
         showCloseButton={showCloseButton}
+        onOpenAutoFocus={(event) => {
+          // Still the element focused before the palette: the focus scope
+          // moves focus only after this event.
+          const active = document.activeElement
+          openerRef.current = active instanceof HTMLElement && active !== document.body ? active : null
+          onOpenAutoFocus?.(event)
+        }}
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event)
+          if (event.defaultPrevented) return
+          const opener = openerRef.current
+          openerRef.current = null
+          if (!opener?.isConnected) return
+          event.preventDefault()
+          opener.focus()
+        }}
       >
         {/* Inside the content, so the dialog is named by it and nothing
             renders into the page while the palette is closed. */}
@@ -92,7 +141,20 @@ function CommandDialog({
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         {/* In the 2xl dialog the inset is 10, so rows stay 18 − 10 = 8. */}
-        <Command className="rounded-2xl p-2.5">{children}</Command>
+        <Command
+          className="rounded-2xl p-2.5"
+          filter={filter}
+          shouldFilter={shouldFilter}
+          loop={loop}
+          value={value}
+          defaultValue={defaultValue}
+          onValueChange={onValueChange}
+          label={label}
+          vimBindings={vimBindings}
+          disablePointerSelection={disablePointerSelection}
+        >
+          {children}
+        </Command>
       </DialogContent>
     </Dialog>
   )
@@ -319,8 +381,10 @@ function CommandItem({
       disabled={disabled}
       className={cn(
         menuRowClassName,
-        // cmdk writes data-selected / data-disabled as "true" | "false".
-        "group/command-item data-[selected=true]:bg-accent data-[selected=true]:text-foreground data-[selected=true]:*:[svg]:text-foreground disabled-dim",
+        // cmdk writes data-selected / data-disabled as "true" | "false" on
+        // every row, so the dim keys on "true" (a bare `disabled-dim` would
+        // match `[data-disabled="false"]` and dim every row).
+        "group/command-item data-[selected=true]:bg-accent data-[selected=true]:text-foreground data-[selected=true]:*:[svg]:text-foreground data-[disabled=true]:disabled-dim",
         className
       )}
       {...props}

@@ -155,13 +155,13 @@ export type ContextContentProps = ComponentProps<typeof HoverCardContent>;
 
 // The card's 8px padding holds three bands whose text is inset optically
 // (`optical-md` at the small role); the footer's fill is concentric with the
-// card: 14px corners less the 8px padding.
+// card: 14px corners less the 8px padding (`concentric` → `rounded-inner`).
 export const ContextContent = ({
   className,
   ...props
 }: ContextContentProps) => (
   <HoverCardContent
-    className={cn("flex min-w-60 flex-col gap-1 overflow-hidden p-2", className)}
+    className={cn("concentric flex min-w-60 flex-col gap-1 overflow-hidden p-2 [--inset:--spacing(2)] [--outer-r:var(--radius-xl)]", className)}
     {...props}
   />
 );
@@ -233,7 +233,7 @@ export const ContextContentFooter = ({
     <div
       className={cn(
         bandClass,
-        "flex items-center justify-between rounded-sm bg-muted",
+        "flex items-center justify-between rounded-inner bg-muted",
         className
       )}
       {...props}
@@ -267,7 +267,7 @@ const UsageRow = ({
     <span className="text-muted-foreground">{label}</span>
     <span className="tabular-nums">
       {compactFormat.format(tokens)}
-      <span className="ml-2 text-muted-foreground">• {costText}</span>
+      <span className="ms-2 text-muted-foreground">• {costText}</span>
     </span>
   </div>
 );

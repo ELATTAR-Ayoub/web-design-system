@@ -938,15 +938,25 @@ export const PromptInputTextarea = ({
         form?.requestSubmit();
       }
 
+      // Vendored change: Backspace on an empty field asks before it removes
+      // the last attachment, exactly as that attachment's remove button does:
+      // it presses the button, so the keyboard and the pointer share one
+      // confirm (and one focus rule after it). Upstream removed it silently,
+      // and a staged file is not one keystroke from gone (reel 03). With no
+      // remove button on screen there is nothing to ask about, so nothing
+      // happens.
       if (
         e.key === "Backspace" &&
         e.currentTarget.value === "" &&
         attachments.files.length > 0
       ) {
-        e.preventDefault();
-        const lastAttachment = attachments.files.at(-1);
-        if (lastAttachment) {
-          attachments.remove(lastAttachment.id);
+        const removeButtons = e.currentTarget.form?.querySelectorAll<HTMLElement>(
+          '[data-slot="attachment-remove"]'
+        );
+        const last = removeButtons?.[removeButtons.length - 1];
+        if (last) {
+          e.preventDefault();
+          last.click();
         }
       }
     },
@@ -1033,13 +1043,20 @@ export type PromptInputFooterProps = Omit<
   "align"
 >;
 
+// The toolbar band sits where the input group puts a button in an addon: the
+// group's py − the button's py (10 − 6 = 4 at the 32px `sm` buttons) from the
+// bottom edge and from both sides, so a corner button's curve shares the
+// field's centre. Its buttons take the matching corner (`TOOLBAR_CORNER`).
 export const PromptInputFooter = ({
   className,
   ...props
 }: PromptInputFooterProps) => (
   <InputGroupAddon
     align="block-end"
-    className={cn("justify-between gap-1", className)}
+    className={cn(
+      "-mx-[calc(var(--pad)-var(--py)+var(--py-md))] -mb-(--py-md) justify-between gap-1",
+      className
+    )}
     {...props}
   />
 );
@@ -1068,10 +1085,17 @@ export type PromptInputButtonProps = ComponentProps<typeof InputGroupButton> & {
   tooltip?: PromptInputButtonTooltip;
 };
 
-// Vendored change: renders the Button itself at a Button size. The
-// InputGroupButton wrapper re-padded the optical box (`h-6 px-1.5`,
-// `size-8 p-0`), so an icon and a label no longer had equal space around them.
-// The size names are the same, so callers' `size` still works.
+// In an addon, a toolbar control's corner is the input group's formula: the
+// field's radius less the gap between them, slot radius − (slot py − own py),
+// so a button in the field's corner is concentric with it (18 − 4 = 14 at the
+// default 2xl field). Outside an addon it keeps its own corner.
+const TOOLBAR_CORNER =
+  "in-data-[slot=input-group-addon]:rounded-[calc(var(--slot-radius)-var(--slot-py)+var(--py))]";
+
+// Vendored change: renders the Button itself at a Button size, with the input
+// group's corner (above) but not InputGroupButton's first/last edge margins:
+// the footer band is placed instead, so tools nested in their own groups
+// (a dictation slot, an options row) line up too. Callers' `size` still works.
 export const PromptInputButton = ({
   variant = "ghost",
   className,
@@ -1084,7 +1108,7 @@ export const PromptInputButton = ({
 
   const button = (
     <Button
-      className={className}
+      className={cn(TOOLBAR_CORNER, className)}
       size={newSize}
       type="button"
       variant={variant}
@@ -1158,8 +1182,8 @@ export type PromptInputSubmitProps = ComponentProps<typeof InputGroupButton> & {
   onStop?: () => void;
 };
 
-// Vendored change: a Button at `icon-sm` (a 32px circle on the primary pill),
-// not InputGroupButton plus a `rounded-full` override. While the request is
+// Vendored change: a Button at `icon-sm` (32px, the primary fill) with the
+// toolbar corner, not InputGroupButton plus a `rounded-full` override. While the request is
 // out it is busy (`aria-busy`, a spinner where the glyph was) but stays
 // clickable, so it can still stop the reply.
 export const PromptInputSubmit = ({
@@ -1202,7 +1226,7 @@ export const PromptInputSubmit = ({
       // "Stop" only when the click really stops: without `onStop` the button
       // still submits, so it must not promise otherwise.
       aria-label={isGenerating && onStop ? "Stop" : "Submit"}
-      className={className}
+      className={cn(TOOLBAR_CORNER, className)}
       data-status={status}
       onClick={handleClick}
       size={size}
@@ -1226,7 +1250,8 @@ export type PromptInputSelectTriggerProps = ComponentProps<
 >;
 
 // The quiet trigger: no fill at rest and the toolbar's 32px (`sm`) height, so
-// it lines up with the toolbar buttons. Only colour is restyled here.
+// it lines up with the toolbar buttons. Only colour is restyled here: it sits
+// mid-toolbar, never in the field's corner, so it keeps its own 8px corner.
 export const PromptInputSelectTrigger = ({
   className,
   size = "sm",

@@ -185,7 +185,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "placeholder?", v: 'string. Default "What would you like to know?".' },
                 { k: "…textarea props", v: 'Forwarded to the input group textarea (name is "message"; it grows with its content between min-h-16 and max-h-48). Inside a provider the value and change handler are controlled for you.' },
-                { k: "Keyboard", v: "Enter submits unless the submit button is disabled or an IME composition is running; Shift+Enter is a newline; Backspace on an empty box removes the last staged file; pasting files stages them." },
+                { k: "Keyboard", v: "Enter submits unless the submit button is disabled or an IME composition is running; Shift+Enter is a newline; Backspace on an empty box asks to remove the last staged file, through the same remove-confirm dialog as its remove button (Cancel keeps it); pasting files stages them." },
               ]}
             />
           ),
@@ -286,7 +286,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "Roles and names", v: 'The wrapper is a form. The textarea has no label of its own: pass aria-label="Message" (the specimen does). The hidden file input is labelled "Upload files". The submit button is named "Submit", or "Stop" while submitted or streaming, so its name always matches what it does.' },
                 { k: "Icon-only buttons", v: "PromptInputButton and the + trigger are icon-only: give each an aria-label. A tooltip is a visual hint and does not name the button." },
-                { k: "Keyboard", v: "Tab reaches the textarea, each tool, then submit. Enter submits (not during IME composition), Shift+Enter breaks the line, Backspace on an empty box removes the last staged file. The + menu and select use the Dropdown Menu and Select keyboard models: arrows, Enter, Escape." },
+                { k: "Keyboard", v: "Tab reaches the textarea, each tool, then submit. Enter submits (not during IME composition), Shift+Enter breaks the line, Backspace on an empty box asks to remove the last staged file, in the same remove-confirm dialog as the remove button (Cancel keeps the file). The + menu and select use the Dropdown Menu and Select keyboard models: arrows, Enter, Escape." },
                 { k: "Target sizes", v: "The tools row uses icon-sm (32px) buttons: that size is allowed here because they sit together in one toolbar beside other small controls. A standalone control outside such a row must be 40px or more." },
                 { k: "Motion", v: "The spinner is the only motion, from the Spinner component, and reduced motion collapses it with the rest of the system's animation." },
               ]}

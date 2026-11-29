@@ -665,6 +665,8 @@ export function WorkspaceComposer({
         // `--composer-r`: the field's corner. Standalone it is 18 (2xl); nested
         // in a rounded frame it is the frame's inner radius (`--inner-r`, set
         // by the frame as its corner less the inset), so it stays concentric.
+        // AgentWorkspace's frame sets none on purpose: its 16 inset is about
+        // its 18 corner, and the field keeps 18 (decided; see agent-workspace).
         className={cn(
           "@container/composer flex w-full flex-col [--composer-r:var(--inner-r,var(--radius-2xl))]",
           className,
@@ -685,81 +687,81 @@ export function WorkspaceComposer({
         <Popover onOpenChange={(open) => (open ? undefined : closePalette())} open={palette !== null}>
           <PopoverAnchor asChild>
             <div>
-        <PromptInput
-          // The field's corner is `--composer-r`. Its buttons take theirs from
-          // `--slot-radius` (field corner − inset), so the slot radius must be
-          // the same value, or every button is drawn for the input group's
-          // default 10 corner.
-          className="[&_[data-slot=input-group]]:isolate [&_[data-slot=input-group]]:rounded-(--composer-r) [&_[data-slot=input-group]]:[--slot-radius:var(--composer-r)]"
-          globalDrop
-          multiple
-          maxFileSize={MAX_FILE_BYTES}
-          onError={(error) => toast.error(error.message)}
-          onSubmit={handleSubmit}
-        >
-          <SparkField active={sparking} ref={sparks} />
-          <PromptInputHeader>
-            <ComposerAttachments />
-            {showSources && chosen.length > 0 ? (
-              <Attachments aria-label="Sources" variant="inline">
-                {chosen.map((source) => (
-                  <Attachment data={sourceChip(source)} key={source.id} onRemove={() => removeSource(source.id)}>
-                    <AttachmentPreview />
-                    <AttachmentInfo />
-                    <AttachmentRemove label={`Remove ${source.label}`} />
-                  </Attachment>
-                ))}
-              </Attachments>
-            ) : null}
-            {listening && segments.length > 0 ? (
-              <Transcription
-                aria-live="polite"
-                className="w-full"
-                currentTime={segments.length - 0.5}
-                segments={segments}
+              <PromptInput
+                // The field's corner is `--composer-r`. Its buttons take theirs from
+                // `--slot-radius` (field corner − inset), so the slot radius must be
+                // the same value, or every button is drawn for the input group's
+                // default 10 corner.
+                className="[&_[data-slot=input-group]]:isolate [&_[data-slot=input-group]]:rounded-(--composer-r) [&_[data-slot=input-group]]:[--slot-radius:var(--composer-r)]"
+                globalDrop
+                multiple
+                maxFileSize={MAX_FILE_BYTES}
+                onError={(error) => toast.error(error.message)}
+                onSubmit={handleSubmit}
               >
-                {(segment, index) => (
-                  <TranscriptionSegment
-                    key={`${segment.startSecond}-${segment.endSecond}`}
-                    index={index}
-                    segment={segment}
+                <SparkField active={sparking} ref={sparks} />
+                <PromptInputHeader>
+                  <ComposerAttachments />
+                  {showSources && chosen.length > 0 ? (
+                    <Attachments aria-label="Sources" variant="inline">
+                      {chosen.map((source) => (
+                        <Attachment data={sourceChip(source)} key={source.id} onRemove={() => removeSource(source.id)}>
+                          <AttachmentPreview />
+                          <AttachmentInfo />
+                          <AttachmentRemove label={`Remove ${source.label}`} />
+                        </Attachment>
+                      ))}
+                    </Attachments>
+                  ) : null}
+                  {listening && segments.length > 0 ? (
+                    <Transcription
+                      aria-live="polite"
+                      className="w-full"
+                      currentTime={segments.length - 0.5}
+                      segments={segments}
+                    >
+                      {(segment, index) => (
+                        <TranscriptionSegment
+                          key={`${segment.startSecond}-${segment.endSecond}`}
+                          index={index}
+                          segment={segment}
+                        />
+                      )}
+                    </Transcription>
+                  ) : null}
+                  {transcribing ? (
+                    <Shimmer as="p" className="type-small text-muted-foreground">
+                      Transcribing…
+                    </Shimmer>
+                  ) : null}
+                </PromptInputHeader>
+
+                <PromptInputBody>
+                  <PromptInputTextarea
+                    aria-label="Message"
+                    disabled={disabled}
+                    onBlur={() => setFocused(false)}
+                    onChange={handleTextChange}
+                    onFocus={() => setFocused(true)}
+                    ref={textareaRef}
+                    placeholder={disabled && disabledReason ? disabledReason : "Message the agent…"}
+                    value={value}
                   />
-                )}
-              </Transcription>
-            ) : null}
-            {transcribing ? (
-              <Shimmer as="p" className="type-small text-muted-foreground">
-                Transcribing…
-              </Shimmer>
-            ) : null}
-          </PromptInputHeader>
+                </PromptInputBody>
 
-          <PromptInputBody>
-            <PromptInputTextarea
-              aria-label="Message"
-              disabled={disabled}
-              onBlur={() => setFocused(false)}
-              onChange={handleTextChange}
-              onFocus={() => setFocused(true)}
-              ref={textareaRef}
-              placeholder={disabled && disabledReason ? disabledReason : "Message the agent…"}
-              value={value}
-            />
-          </PromptInputBody>
+                <PromptInputFooter>
+                  <PromptInputTools className="min-w-0 flex-1 flex-wrap gap-y-1">
+                    {plusMenu}
+                    {compact ? null : secondary}
+                  </PromptInputTools>
 
-          <PromptInputFooter>
-            <PromptInputTools className="min-w-0 flex-1 flex-wrap gap-y-1">
-              {plusMenu}
-              {compact ? null : secondary}
-            </PromptInputTools>
-
-            <div className="ms-auto flex shrink-0 items-center gap-1">
-              {compact ? null : meters}
-              {dictationControl}
-              <ComposerSubmit disabled={disabled} hasText={value.trim().length > 0} onStop={onStop} status={status} />
-            </div>
-          </PromptInputFooter>
-        </PromptInput>
+                  <div className="ms-auto flex shrink-0 items-center gap-1">
+                    {compact ? null : meters}
+                    {dictationControl}
+                    <ComposerSubmit disabled={disabled} hasText={value.trim().length > 0} onStop={onStop} status={status} />
+                  </div>
+                </PromptInputFooter>
+              </PromptInput>
             </div>
           </PopoverAnchor>
           <PopoverContent

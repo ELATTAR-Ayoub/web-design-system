@@ -7,11 +7,13 @@ import { cn } from "@/lib/utils"
 import {
   PanelClose,
   PanelHeaderBody,
+  PanelText,
   keepOpenForToasts,
   panelBodyClassName,
   panelDescriptionClassName,
   panelFooterClassName,
   panelHeaderClassName,
+  panelInsetClassName,
   panelOverlayClassName,
   panelTitleClassName,
 } from "@/components/ui/dialog"
@@ -54,12 +56,24 @@ function SheetOverlay({
 
 /* The close sits at the top-end corner, which is the panel's rounded corner
    only on some sides: a bottom sheet, and the side sheet whose inner edge is
-   the inline end (left in LTR, right in RTL). There it keeps the panel's
-   concentric radius (2xl − its 12 inset); where that corner is the screen's
-   square edge (a top sheet, the other side sheet) there is no curve to follow,
-   so it takes the ghost button's own corner. */
+   the inline end (`start`; `left` in LTR, `right` in RTL). There it keeps the
+   panel's concentric radius (2xl − its 12 inset); where that corner is the
+   screen's square edge (a top sheet, the other side sheet) there is no curve
+   to follow, so it takes the ghost button's own corner. */
 const sheetCloseClassName =
-  "group-data-[side=top]/sheet-content:rounded-md ltr:group-data-[side=right]/sheet-content:rounded-md rtl:group-data-[side=left]/sheet-content:rounded-md"
+  "group-data-[side=top]/sheet-content:rounded-md group-data-[side=end]/sheet-content:rounded-md ltr:group-data-[side=right]/sheet-content:rounded-md rtl:group-data-[side=left]/sheet-content:rounded-md"
+
+/* Where the panel sits. `start` / `end` follow the writing direction (the
+   inline edges); `left` / `right` are physical. sheet.css slides each in from
+   its own edge. */
+const sheetSideClassName = {
+  top: "inset-x-0 top-0 h-auto rounded-b-2xl",
+  bottom: "inset-x-0 bottom-0 h-auto rounded-t-2xl",
+  left: "inset-y-0 left-0 h-full w-3/4 rounded-r-2xl sm:max-w-sm",
+  right: "inset-y-0 right-0 h-full w-3/4 rounded-l-2xl sm:max-w-sm",
+  start: "inset-y-0 start-0 h-full w-3/4 rounded-e-2xl sm:max-w-sm",
+  end: "inset-y-0 end-0 h-full w-3/4 rounded-s-2xl sm:max-w-sm",
+} as const
 
 function SheetContent({
   className,
@@ -69,7 +83,7 @@ function SheetContent({
   onInteractOutside,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
-  side?: "top" | "right" | "bottom" | "left"
+  side?: keyof typeof sheetSideClassName
   showCloseButton?: boolean
 }) {
   return (
@@ -82,13 +96,17 @@ function SheetContent({
         data-side={side}
         data-close-button={showCloseButton || undefined}
         className={cn(
-          "group/sheet-content fixed z-50 flex flex-col gap-4 overflow-hidden bg-popover type-small text-popover-foreground shadow-lg outline-none data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:rounded-t-2xl data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:rounded-r-2xl data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:rounded-l-2xl data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:rounded-b-2xl data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm",
+          // A body (`SheetBody`) brings its own `--px` inset on every side,
+          // so the bands' gap goes; without one, loose children keep it.
+          "group/sheet-content fixed z-50 flex flex-col gap-4 overflow-hidden bg-popover text-popover-foreground shadow-lg outline-none has-data-[slot=sheet-body]:gap-0",
+          panelInsetClassName,
+          sheetSideClassName[side],
           className
         )}
         {...props}
         onInteractOutside={keepOpenForToasts(onInteractOutside)}
       >
-        {children}
+        <PanelText>{children}</PanelText>
         {showCloseButton && (
           <PanelClose
             close={SheetPrimitive.Close}

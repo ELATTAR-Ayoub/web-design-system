@@ -164,7 +164,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "variant?", v: '"grid" | "inline" | "list": default "grid". Grid and inline wrap with gap-2 (grid also right-aligns with ml-auto w-fit); list stacks in a column.' },
+                { k: "variant?", v: '"grid" | "inline" | "list": default "grid". Grid and inline wrap with gap-2 (grid also sits at the inline end with ms-auto w-fit); list stacks in a column.' },
                 { k: "…div props", v: "Forwarded to the container." },
               ]}
             />

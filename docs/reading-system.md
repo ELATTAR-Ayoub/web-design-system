@@ -223,5 +223,5 @@ Shared code (use, never re-implement):
 - The formula is the guide's: inner = outer − inset − border, used while the
   inner surface sits in the container's corner (inset < outer). When the inset
   is as wide as the outer radius or wider, the two corners no longer share a
-  curve: do NOT use `concentric` (it would square the surface); the inner
-  surface takes its own ladder radius, one step below the container's.
+  curve and the inner surface takes one ladder step below the container's.
+  `concentric` does both automatically, so use it in either case.

@@ -139,13 +139,14 @@ export const ArtifactContent = ({
   className,
   ...props
 }: ArtifactContentProps) => (
-  // Concentric: the card is 18 and this sits 8 in, so it is 18 − 8 = 10.
+  // Concentric: the card is 18 and this sits 8 in, so it is 18 − 8 = 10,
+  // which is `rounded-lg` by construction (2xl is the base radius + 8).
   // Inside, the header's optical-lg rhythm (10 above, 15 beside): text clears
   // this well's edge as the title clears the card's. That inset is as wide as
   // the well's corner, so a nested code block takes the next step down (md).
   <div
     className={cn(
-      "optical-inline optical-lg m-2 mt-0 flex-1 overflow-auto rounded-[calc(var(--radius-2xl)-var(--spacing)*2)] bg-background py-(--py) [--inner-r:var(--radius-md)]",
+      "optical-inline optical-lg m-2 mt-0 flex-1 overflow-auto rounded-lg bg-background py-(--py) [--inner-r:var(--radius-md)]",
       className
     )}
     {...props}

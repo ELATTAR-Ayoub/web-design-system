@@ -87,7 +87,7 @@ function SiteHeader({
                 ours to widen. A logical-side drawer is a real gap, but closing
                 it belongs in `ui/sheet.tsx` where every consumer gets it, not
                 in a cast here. */}
-            <SheetContent side="left" className="w-(--width-sidebar-mobile)">
+            <SheetContent side="start" className="w-(--width-sidebar-mobile)">
               <SheetHeader>
                 <SheetTitle>{menuLabel}</SheetTitle>
               </SheetHeader>

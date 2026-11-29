@@ -197,12 +197,12 @@ export function FavouriteToggle() {
                   <Icon icon={Heart} size="sm" tone="inherit" />
                 </Toggle>
               </StateCell>
-              <StateCell label="hover" note="Accent fill, foreground ink">
+              <StateCell label="hover" note="Accent fill, foreground ink" forced="hover">
                 <Toggle aria-label="Favourite, hover">
                   <Icon icon={Heart} size="sm" tone="inherit" />
                 </Toggle>
               </StateCell>
-              <StateCell label="focus-visible" note="Ring on keyboard focus">
+              <StateCell label="focus-visible" note="Keyboard focus: the 2px ring, 2px off the toggle" forced="focus">
                 <Toggle aria-label="Favourite">
                   <Icon icon={Heart} size="sm" tone="inherit" />
                 </Toggle>

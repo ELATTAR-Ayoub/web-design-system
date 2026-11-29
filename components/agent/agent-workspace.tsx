@@ -241,6 +241,11 @@ export function AgentWorkspace({
         className="min-h-0 flex-1"
       />
 
+      {/* Composer corner, decided: the field keeps its own 18 (2xl) and is not
+          made concentric with the frame. Its 16 inset is nearly the frame's
+          18 radius, so the formula would square the field (18 − 16 = 2), and
+          the two corners only meet in the narrow band of widths where the
+          field reaches the frame's sides (below `--width-prose` + 32). */}
       <div className="px-4 pb-4">
         <WorkspaceComposer
           className="mx-auto w-full max-w-(--width-prose)"

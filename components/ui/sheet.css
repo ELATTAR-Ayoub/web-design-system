@@ -12,6 +12,10 @@
 [data-sheet][data-side="right"] { --sheet-from: 100% 0; }
 [data-sheet][data-side="top"] { --sheet-from: 0 -100%; }
 [data-sheet][data-side="bottom"] { --sheet-from: 0 100%; }
+[data-sheet][data-side="start"] { --sheet-from: -100% 0; }
+[data-sheet][data-side="end"] { --sheet-from: 100% 0; }
+[data-sheet][data-side="start"]:dir(rtl) { --sheet-from: 100% 0; }
+[data-sheet][data-side="end"]:dir(rtl) { --sheet-from: -100% 0; }
 
 [data-sheet][data-state="open"] {
   animation: sheet-slide-in var(--duration-normal) var(--ease-enter) both;

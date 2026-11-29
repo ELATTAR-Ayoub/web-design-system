@@ -126,6 +126,19 @@ export default function SpacingPage() {
             </Tile>
           ))}
         </div>
+        <Meta
+          className="mt-5"
+          items={[
+            {
+              k: "Nested: outer − inset",
+              v: "A rounded surface inside another takes the outer radius minus the space between them (and a border): a tile 8 in from an 18 card is 10. The container sets it with concentric (--outer-r, --inset) and the inner surface reads it with rounded-inner.",
+            },
+            {
+              k: "Inset as wide as the corner",
+              v: "When the inset is the outer radius or more, the two corners no longer share a curve: skip concentric, which would square the surface, and take the ladder step below the container's (a tile 20 in from a 14 card is lg, 10).",
+            },
+          ]}
+        />
       </DsSection>
 
       <DsSection

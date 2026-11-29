@@ -2,7 +2,7 @@ import { Flame, Gavel, Layers, TrendingUp } from "lucide-react";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, FORCED, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { Icon } from "@/components/ui/icon";
 import {
@@ -274,7 +274,7 @@ export function TopNav() {
                 <NavigationMenu viewport={false}>
                   <NavigationMenuList>
                     <NavigationMenuItem>
-                      <NavigationMenuTrigger>Packs</NavigationMenuTrigger>
+                      <NavigationMenuTrigger className={FORCED.focus}>Packs</NavigationMenuTrigger>
                       <NavigationMenuContent>
                         <ul className="grid w-60 gap-1">
                           <li>
@@ -358,7 +358,7 @@ export function TopNav() {
               items={[
                 {
                   k: "active",
-                  v: 'boolean. Marks the current destination: accent fill, the nav weight instead of small and, inside a panel, a 2px bar on inline-start with a gap each side (reel 10). Radix writes data-active="" (an empty string, not the literal "true"), so style it with the data-active: Tailwind variant; data-[active=true] matches nothing.',
+                  v: 'boolean. Marks the current destination: accent fill, the nav weight instead of small and, inside a panel, the accent current-bar (3px, action ink) on inline-start, --bar-gap (5px) clear of the fill (reel 10). Radix writes data-active="" (an empty string, not the literal "true"), so style it with the data-active: Tailwind variant; data-[active=true] matches nothing.',
                 },
                 { k: "Box", v: "An optical-md row (32px at 14/20): a leading Icon placed as a direct child gets the optical inset, so callers pass no padding or gap. rounded-md in the top row, rounded-sm inside a panel (the panel's 14px corner minus its 8px inset)." },
                 { k: "asChild", v: "boolean. Renders the single child via Radix Slot: the usual way to pair it with next/link's Link or a plain <a>." },

@@ -137,7 +137,7 @@ export const EnvironmentVariablesContent = ({
 }: EnvironmentVariablesContentProps) => (
   <div className={cn("disclosure-body flex flex-col gap-1", className)} {...props}>
     {Children.count(children) === 0 ? (
-      <p className="optical-row optical-md rounded-lg bg-background type-small text-muted-foreground">
+      <p className="optical-row optical-md rounded-inner bg-background type-small text-muted-foreground">
         No environment variables set.
       </p>
     ) : (
@@ -230,10 +230,11 @@ export const EnvironmentVariable = ({
   return (
     <EnvironmentVariableContext.Provider value={envVarContextValue}>
       <div
-        // 8px in from the 18px card: 10px corners. A single-line row, so
-        // one optical box (md) spaces name, value and copy button.
+        // 8px in from the 18px card: the 10px corner `disclosure-body` hands
+        // down (`rounded-inner`). A single-line row, so one optical box (md)
+        // spaces name, value and copy button.
         className={cn(
-          "optical optical-md flex items-center justify-between rounded-lg bg-background",
+          "optical optical-md flex items-center justify-between rounded-inner bg-background",
           className
         )}
         {...props}

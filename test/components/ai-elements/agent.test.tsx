@@ -79,8 +79,10 @@ describe("Agent", () => {
     // The accordion owns its row (48 tall): no height or padding override,
     // only the radius concentric with the 10px item.
     expect(trigger.className).not.toContain("min-h-(--size-target-min)");
-    // Concentric with the card body that hands down `--inner-r` (18 − 8 = 10).
-    expect(trigger).toHaveClass("rounded-[var(--inner-r,var(--radius-lg))]");
+    // Concentric with the card body: `disclosure-body` hands down `--inner-r`
+    // (18 − 8 = 10) and the trigger reads it.
+    expect(trigger).toHaveClass("rounded-inner");
+    expect(trigger.closest(".disclosure-body")).not.toBeNull();
     await userEvent.setup({ pointerEventsCheck: 0 }).click(trigger);
     expect(await screen.findByText(/"properties"/)).toBeInTheDocument();
     expect(document.querySelector('pre[data-language="json"]')).not.toBeNull();

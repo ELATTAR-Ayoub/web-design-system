@@ -464,7 +464,7 @@ export const VoiceSelectorName = ({
   ...props
 }: VoiceSelectorNameProps) => (
   <span
-    className={cn("type-nav flex-1 truncate text-left", className)}
+    className={cn("type-nav flex-1 truncate text-start", className)}
     {...props}
   />
 );

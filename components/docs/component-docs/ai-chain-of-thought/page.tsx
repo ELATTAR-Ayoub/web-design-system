@@ -155,7 +155,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "…CollapsibleContent props", v: 'Base class: "mt-2 text-foreground outline-none". Opens with anim-expand and closes with anim-collapse.' },
+                { k: "…CollapsibleContent props", v: 'Base class: "mt-2 text-foreground". Opens with anim-expand and closes with anim-collapse.' },
               ]}
             />
           ),

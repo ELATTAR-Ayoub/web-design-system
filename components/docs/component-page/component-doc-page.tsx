@@ -47,9 +47,9 @@ export function ComponentDocPage({ spec }: { spec: ComponentDocSpec }) {
 
       {/* Sorted into the canonical order (`lib/ds/docs/section-order.ts`),
           whatever order the page declared. The Preview is a plain section;
-          every other section is a `<details>`, open by default for the
-          chapters a reader wants first, closed for the reference material.
-          See `doc-section.tsx` for why it is native. */}
+          every other section is a disclosure under its heading, open by
+          default for the chapters a reader wants first, closed for the
+          reference material. See `doc-section.tsx`. */}
       {orderSections(spec.sections).map((section) =>
         section.id === "preview" ? (
           <DsSection

@@ -177,7 +177,7 @@ export function OddsThreshold() {
                   thumbLabels={["Range start", "Range end"]}
                 />
               </StateCell>
-              <StateCell label="focus-visible" note="Ring on the focused thumb">
+              <StateCell label="focus-visible" note="Live: Tab to the thumb for the 2px ring">
                 <Slider defaultValue={[40]} className="w-32" aria-label="Focus" />
               </StateCell>
               <StateCell label="disabled">
@@ -223,7 +223,7 @@ export function OddsThreshold() {
                 },
                 {
                   k: "Target size",
-                  v: "The thumb is drawn at 18px (size-4.5) inside a 4px background ring, and after:-inset-3 widens its hit area to 42px: 2px short of the 44px floor (--size-target-min). A slider owns its own row, so the widened target cannot collide with a neighbouring control the way a stacked checkbox row's would.",
+                  v: "The thumb is drawn at 18px (size-4.5) inside a 4px background ring, and hit-area reaches 13px past it on every side, a 44px target (--size-target-min). A slider owns its own row, so the widened target cannot collide with a neighbouring control the way a stacked checkbox row's would.",
                 },
               ]}
             />

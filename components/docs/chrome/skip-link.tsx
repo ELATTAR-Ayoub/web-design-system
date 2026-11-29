@@ -24,7 +24,7 @@ function SkipLink({
       {/* The pill is the inner box: `sr-only` / `not-sr-only` reset the
           anchor's padding, so the optical padding cannot live on it. The
           focus ring follows the pill's real radius. */}
-      <span className="optical optical-md optical-pill type-nav flex bg-card text-foreground shadow-lg in-focus-visible:outline-2 in-focus-visible:outline-offset-2 in-focus-visible:outline-ring">
+      <span className="optical optical-md optical-pill type-nav flex bg-card text-foreground shadow-lg in-focus-visible:outline-2 in-focus-visible:outline-solid in-focus-visible:outline-offset-2 in-focus-visible:outline-ring">
         {children}
       </span>
     </a>

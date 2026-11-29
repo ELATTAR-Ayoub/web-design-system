@@ -104,12 +104,15 @@ const EQUATIONS = [
   { k: "Pill end", v: "end = px + r(1 − π/4), r = py + lh / 2. The round cap takes that much area from the text end." },
 ];
 
+// One specimen panel: a filled 14px surface padded 20.
+const PANEL = "flex min-w-0 flex-col rounded-xl bg-muted p-5";
+
 /** Broken → measured → fixed, then every shape at three sizes. */
 export function OpticalSpecimen() {
   return (
     <div className="flex flex-col gap-6">
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="flex flex-col gap-4 rounded-xl bg-muted p-5">
+        <div className={cn(PANEL, "gap-4")}>
           <p className="type-label text-muted-foreground">Broken · hand padding</p>
           <Measured>
             {/* What the reels start from: px-4 py-2, gap-2, a 999px radius. */}
@@ -122,7 +125,7 @@ export function OpticalSpecimen() {
             The icon sits 16 from the side and 10 from the top, off the cap&rsquo;s centre, and the text end looks cramped.
           </p>
         </div>
-        <div className="flex flex-col gap-4 rounded-xl bg-muted p-5">
+        <div className={cn(PANEL, "gap-4")}>
           <p className="type-label text-muted-foreground">Fixed · optical</p>
           <Measured>
             <Button>
@@ -145,12 +148,13 @@ export function OpticalSpecimen() {
         ))}
       </dl>
 
-      {/* Open columns, not filled panels: a callout nested 20px inside a
-          14px panel corner could only be concentric at radius 0, so the
-          alerts sit on the page ground with their own corner. */}
-      <div className="grid gap-x-6 gap-y-10 lg:grid-cols-3">
+      {/* A filled panel per size. The callout sits 20 inside the panel's
+          14 corner, past the curve, so it takes the ladder step below the
+          panel's (lg, through `--inner-r`), never square; on the muted panel
+          it is the background surface. */}
+      <div className="grid gap-3 lg:grid-cols-3">
         {SIZES.map((size) => (
-          <div key={size.label} className="flex min-w-0 flex-col gap-5">
+          <div key={size.label} className={cn(PANEL, "gap-5 [--inner-r:var(--radius-lg)]")}>
             <p className="type-label text-muted-foreground">{size.label}</p>
             <Measured>
               <Button size={size.button}>
@@ -176,7 +180,7 @@ export function OpticalSpecimen() {
               </Badge>
             </Measured>
             <Measured className="items-stretch">
-              <Alert size={size.alert}>
+              <Alert size={size.alert} className="bg-background">
                 <Icon icon={InfoIcon} size="md" />
                 <AlertTitle>Drops open at noon</AlertTitle>
                 <AlertDescription>The bell sits on the title&rsquo;s first line, however far this wraps.</AlertDescription>

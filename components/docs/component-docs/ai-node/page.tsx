@@ -80,7 +80,7 @@ const nodeTypes = {
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest</strong>: a filled rounded-2xl card on the page colour with a small shadow, no border and no rules; header, body and footer are spaced, not divided.{" "}
-                <strong>hover</strong>: the card rises 2px (<Code>hover:-translate-y-0.5</Code>) on the fast step. <strong>pressed</strong>: N/A: the node is not a control.{" "}
+                <strong>hover</strong>: the card rises 1px (<Code>hover:-translate-y-px</Code>) on the fast step. <strong>pressed</strong>: N/A: the node is not a control.{" "}
                 <strong>selected</strong>: when React Flow marks the wrapper <Code>.selected</Code> (a click in the workflow dialog), the card takes a 2px ring in the ring colour.{" "}
                 <strong>focus-visible</strong>: the focusable element is React Flow&apos;s node wrapper (tabIndex 0); while it has keyboard focus the card draws the same 2px ring. The controls inside keep their own rings.{" "}
                 <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A in the node; a step&apos;s status is content, written by the caller into the footer, with a status mark and a word, never a colour alone.{" "}
@@ -104,16 +104,16 @@ const nodeTypes = {
             <Meta
               items={[
                 { k: "handles", v: "{ target: boolean; source: boolean }, required: target draws a left-hand Handle (type target), source a right-hand one (type source)." },
-                { k: "className?", v: "string: merged after node-container relative w-sm gap-0 rounded-2xl border-0 bg-background p-0 shadow-sm ring-0, a 2px hover rise, and a 2px ring while the wrapper is .selected or keyboard-focused. Pass a width here." },
+                { k: "className?", v: "string: merged after node-container relative w-sm bg-background shadow-sm on the compact Card (size defaults to sm), with the card radius set to 2xl (--card-r) so its bands and nested surfaces follow it; a 1px hover rise, and a 2px ring while the wrapper is .selected or keyboard-focused. Pass a width here." },
                 { k: "children?", v: "ReactNode: the parts below, in order." },
-                { k: "…rest", v: "The props of Card (size?: default or sm, and any div attribute)." },
+                { k: "…rest", v: "The props of Card (size?: default or sm, default sm here, and any div attribute)." },
               ]}
             />
           ),
         },
         {
           label: "NodeHeader",
-          body: <Meta items={[{ k: "className?", v: "string: merged after gap-0.5 rounded-t-2xl px-4! pt-3.5! pb-2!" }, { k: "…rest", v: "The props of CardHeader." }]} />,
+          body: <Meta items={[{ k: "…rest", v: "The props of CardHeader, passed through unchanged: the compact card's own header band, no padding of its own." }]} />,
         },
         {
           label: "NodeTitle",
@@ -129,11 +129,11 @@ const nodeTypes = {
         },
         {
           label: "NodeContent",
-          body: <Meta items={[{ k: "className?", v: "string: merged after px-4 py-2." }, { k: "…rest", v: "The props of CardContent." }]} />,
+          body: <Meta items={[{ k: "…rest", v: "The props of CardContent, passed through unchanged: the card's inline padding." }]} />,
         },
         {
           label: "NodeFooter",
-          body: <Meta items={[{ k: "className?", v: "string: merged after rounded-b-2xl px-4! pt-2! pb-3.5! type-xsmall text-muted-foreground" }, { k: "…rest", v: "The props of CardFooter." }]} />,
+          body: <Meta items={[{ k: "className?", v: "string: merged after type-xsmall text-muted-foreground on the card's own footer band." }, { k: "…rest", v: "The props of CardFooter." }]} />,
         },
         {
           label: "Exported types",
@@ -156,7 +156,7 @@ const nodeTypes = {
                 { k: "Handles", v: "Handles are pointer targets with no keyboard path, and are small by xyflow's design. A graph that has to be edited should not rely on dragging between them alone; the workflow dialog sets connectable false and offers an Edit step button on the node toolbar instead." },
                 { k: "Target size", v: "A button inside a node follows the usual rule: a 32px Button sm only beside other small controls, as in the node toolbar; a lone icon button is 40px or more." },
                 { k: "Colour and status", v: "Text sits on the page-colour card with foreground and muted-foreground roles; the selected and focus ring is the ring colour. Never signal a step's status by colour alone: pair the footer's mark with a word." },
-                { k: "Motion", v: "The 2px hover rise and the ring are transitions on the fast step, which the blanket reduced-motion rule collapses. React Flow moves the wrapper when it is dragged or the view changes." },
+                { k: "Motion", v: "The 1px hover rise and the ring are transitions on the fast step, which the blanket reduced-motion rule collapses. React Flow moves the wrapper when it is dragged or the view changes." },
               ]}
             />
           ),

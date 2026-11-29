@@ -580,3 +580,34 @@ describe("Sidebar — axe", () => {
     expect(await axe(container, OVERLAY_AXE_OPTIONS)).toHaveNoViolations();
   });
 });
+
+describe("Sidebar — current item bar", () => {
+  it("the menu's travelling tint and a current sub item both carry the shared accent current-bar", () => {
+    const { container } = render(
+      <SidebarProvider>
+        <Sidebar>
+          <SidebarContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive>Home</SidebarMenuButton>
+                <SidebarMenuSub>
+                  <SidebarMenuSubItem>
+                    <SidebarMenuSubButton href="#a" isActive>
+                      A
+                    </SidebarMenuSubButton>
+                  </SidebarMenuSubItem>
+                </SidebarMenuSub>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarContent>
+        </Sidebar>
+      </SidebarProvider>,
+    );
+    const menu = container.querySelector('[data-slot="sidebar-menu"]')!;
+    expect(menu.querySelector(".current-bar")).not.toBeNull();
+    const sub = container.querySelector('[data-slot="sidebar-menu-sub-item"]')!;
+    expect(sub.className).toContain("has-[>[data-active=true]]:current-bar");
+    // No hand-drawn bar in the foreground any more.
+    expect(container.innerHTML).not.toContain("bg-foreground");
+  });
+});

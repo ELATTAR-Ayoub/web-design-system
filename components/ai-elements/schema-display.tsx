@@ -72,9 +72,10 @@ const methodVariants: Record<
 const disclosureRow =
   "disclosure-row optical optical-md";
 
-// The white well a section's rows sit in: 8px in from the 18px card, so 10px
-// (`rounded-lg`); rows 4px in from that on every side take 6px (`rounded-sm`).
-const sectionWell = "flex flex-col rounded-lg bg-background p-1";
+// The white well a section's rows sit in: 8px in from the 18px card, so the
+// 10px `disclosure-body` hands down (`rounded-inner`); rows 4px in from that
+// on every side take 6px (`rounded-sm`).
+const sectionWell = "flex flex-col rounded-inner bg-background p-1";
 
 export type SchemaDisplayHeaderProps = HTMLAttributes<HTMLDivElement>;
 
@@ -227,7 +228,7 @@ const SchemaSection = ({
 
   return (
     <Collapsible className={className} defaultOpen {...props}>
-      <CollapsibleTrigger className={cn(disclosureRow, "rounded-lg")}>
+      <CollapsibleTrigger className={cn(disclosureRow, "rounded-inner")}>
         <Icon icon={icon} tone="muted" />
         <span className="type-nav min-w-0 flex-1 truncate">{label}</span>
         {count !== undefined && <Badge variant="outline">{count}</Badge>}

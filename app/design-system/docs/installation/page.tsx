@@ -1,12 +1,12 @@
 import {
   Code,
-  CommandBlock,
   DsPageHeader,
   DsSection,
   Meta,
   Note,
   PageFootNav,
 } from "@/components/ds/kit";
+import { CommandBlock } from "@/components/ds/code-block";
 import { commandFor } from "@/lib/ds/registry";
 
 export default function InstallationPage() {

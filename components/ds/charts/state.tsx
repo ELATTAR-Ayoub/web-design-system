@@ -52,7 +52,9 @@ export function ChartStates({
       {state === "loading" ? (
         <ChartSkeleton kind={skeleton} />
       ) : state === "error" ? (
-        <div className={cn(PLOT, "grid place-items-center")}>
+        // The alert reads `rounded-inner`; like the empty state below it sits
+        // deeper in the tile than the tile's 8 corner, so it takes sm.
+        <div className={cn(PLOT, "grid place-items-center [--inner-r:var(--radius-sm)]")}>
           <Alert variant="destructive" className="max-w-100">
             <Icon icon={TriangleAlertIcon} tone="inherit" />
             <AlertTitle>This series did not load</AlertTitle>
@@ -72,10 +74,10 @@ export function ChartStates({
           </Alert>
         </div>
       ) : state === "empty" ? (
-        // The plot's footprint, filled. Square: it sits 16 or more inside the
-        // tile's 8 corner, and a nested corner is the outer less the inset
-        // (8 − 16 < 0), never a radius picked by eye.
-        <Empty className={cn(PLOT, "rounded-none bg-muted")}>
+        // The plot's footprint, filled. It sits 16 or more inside the tile's
+        // 8 corner, wider than the corner itself, so the two share no curve:
+        // it takes the ladder step below the tile's, sm (never square).
+        <Empty className={cn(PLOT, "rounded-sm bg-muted")}>
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <Icon icon={ChartLineIcon} size="md" tone="inherit" />

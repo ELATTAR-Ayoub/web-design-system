@@ -68,7 +68,7 @@ describe("CodeBlock", () => {
     const { container } = render(<CodeBlock code={sample} language="tsx" />);
     const root = container.firstElementChild as HTMLElement;
     // 14 (xl) on its own; nested, the card hands down `--inner-r`.
-    expect(root).toHaveClass("rounded-[var(--inner-r,var(--radius-xl))]", "bg-ink", "text-ink-foreground");
+    expect(root).toHaveClass("rounded-inner", "bg-ink", "text-ink-foreground");
     expect(root).not.toHaveClass("border");
   });
 });

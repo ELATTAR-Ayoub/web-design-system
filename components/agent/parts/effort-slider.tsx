@@ -42,6 +42,11 @@ const STEP_BY_KEY: Record<string, number> = {
   ArrowDown: -1,
 };
 
+/** The track runs from the inline start, so in a right-to-left page the
+ *  horizontal arrows swap (ArrowLeft moves toward the end). Read at event
+ *  time, never in render. */
+const isRtl = (el: Element) => getComputedStyle(el).direction === "rtl";
+
 export function EffortSlider({ efforts, value, onValueChange, onEscape, disabled = false, className }: EffortSliderProps) {
   const last = efforts.length - 1;
   const index = Math.max(0, efforts.indexOf(value));
@@ -55,14 +60,16 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, disabled
 
   const followPointer = (event: React.PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
-    select(indexFromOffset(event.clientX - rect.left, rect.width, efforts.length));
+    const fromStart = isRtl(event.currentTarget) ? rect.right - event.clientX : event.clientX - rect.left;
+    select(indexFromOffset(fromStart, rect.width, efforts.length));
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const step = STEP_BY_KEY[event.key];
     if (step) {
       event.preventDefault();
-      select(index + step);
+      const flip = event.key.startsWith("ArrowL") || event.key.startsWith("ArrowR");
+      select(index + (flip && isRtl(event.currentTarget) ? -step : step));
     } else if (event.key === "Home") {
       event.preventDefault();
       select(0);
@@ -90,7 +97,7 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, disabled
       data-slot="effort-slider"
       data-max={maxed ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
-      className={cn(disabled && "opacity-40", className)}
+      className={cn("disabled-dim", className)}
     >
       <div className="type-small flex items-center gap-2">
         <span className="text-muted-foreground">Effort</span>
@@ -130,7 +137,7 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, disabled
         <span
           data-slot="effort-fill"
           className={cn(
-            "effort-glide absolute inset-y-0 left-0 my-auto h-2.5 rounded-full",
+            "effort-glide absolute inset-y-0 start-0 my-auto h-2.5 rounded-full",
             maxed ? "bg-agent" : "bg-action-ink",
           )}
           style={{ width: fillWidth(index, efforts.length) }}
@@ -139,17 +146,17 @@ export function EffortSlider({ efforts, value, onValueChange, onEscape, disabled
           <i
             key={label}
             data-slot="effort-notch"
-            className="bg-subtle-foreground absolute inset-y-0 my-auto -ml-0.5 size-1 rounded-full"
-            style={{ left: notchLeft(i, efforts.length) }}
+            className="bg-subtle-foreground absolute inset-y-0 my-auto -ms-0.5 size-1 rounded-full"
+            style={{ insetInlineStart: notchLeft(i, efforts.length) }}
           />
         ))}
         <span
           data-slot="effort-thumb"
           className={cn(
-            "effort-glide absolute inset-y-0 my-auto -ml-2.25 size-4.5 rounded-full ring-4 ring-background",
+            "effort-glide absolute inset-y-0 my-auto -ms-2.25 size-4.5 rounded-full ring-4 ring-background",
             maxed ? "bg-agent" : "bg-action-ink",
           )}
-          style={{ left: notchLeft(index, efforts.length) }}
+          style={{ insetInlineStart: notchLeft(index, efforts.length) }}
         />
       </div>
     </div>

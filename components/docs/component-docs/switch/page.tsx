@@ -179,7 +179,7 @@ export function BetaToggle() {
               <StateCell label="on">
                 <Switch defaultChecked aria-label="On" />
               </StateCell>
-              <StateCell label="hover" note="The track dims 8% under the pointer">
+              <StateCell label="hover" note="Live: the track dims 8% under the pointer">
                 <Switch defaultChecked aria-label="Hover" />
               </StateCell>
               <StateCell label="focus-visible" note="Ring on keyboard focus" forced="focus">
@@ -235,7 +235,7 @@ export function BetaToggle() {
                 },
                 {
                   k: "Target size",
-                  v: "The default track is 44×24, and a negative-inset ::after (after:-inset-x-3 after:-inset-y-2) widens the hit area to 68×40: wide enough, but 4px short of --size-target-min (44px) vertically; inside a Field row the FieldLabel (htmlFor) is a second, full-row target. size=\"sm\" (36×20, hit area 60×36) is for dense settings rows only, matching the xs/sm Button guidance in RULES §7: never the only control on a screen.",
+                  v: "The default track is 44×24, and hit-area (4px past it inline, 10px above and below) makes the target 52×44, meeting --size-target-min (44px); inside a Field row the FieldLabel (htmlFor) is a second, full-row target. size=\"sm\" (36×20, hit area 44×44) is for dense settings rows only, matching the xs/sm Button guidance in RULES §7: never the only control on a screen.",
                 },
               ]}
             />

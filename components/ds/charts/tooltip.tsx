@@ -17,7 +17,7 @@ import { PLOT, SPORT_CONFIG, SPORT_DAYS } from "./data";
 import { ChartFigure } from "./source";
 
 /** A tooltip row's value: right-aligned number with its unit on the baseline. */
-const TOOLTIP_VALUE = "type-number-sm ml-auto flex items-baseline gap-0.5 text-ink-foreground";
+const TOOLTIP_VALUE = "type-number-sm ms-auto flex items-baseline gap-0.5 text-ink-foreground";
 
 const TOOLTIP_BAR_RADIUS_TOKEN = "--radius-md";
 const SSR_TOOLTIP_BAR_RADIUS = 8;

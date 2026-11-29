@@ -2,7 +2,7 @@ import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, FORCED, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -317,7 +317,7 @@ export function PullFeedTabs() {
                   </TabsList>
                 </Tabs>
               </StateCell>
-              <StateCell label="hover" note="The unselected tab takes a faint wash">
+              <StateCell label="hover" note="Live: point at History for its faint wash">
                 <Tabs defaultValue="a">
                   <TabsList>
                     <TabsTrigger value="a">Odds</TabsTrigger>
@@ -328,7 +328,7 @@ export function PullFeedTabs() {
               <StateCell label="focus-visible" note="Ring on keyboard focus">
                 <Tabs defaultValue="a">
                   <TabsList>
-                    <TabsTrigger value="a">Odds</TabsTrigger>
+                    <TabsTrigger value="a" className={FORCED.focus}>Odds</TabsTrigger>
                     <TabsTrigger value="b">History</TabsTrigger>
                   </TabsList>
                 </Tabs>
@@ -341,7 +341,7 @@ export function PullFeedTabs() {
                   </TabsList>
                 </Tabs>
               </StateCell>
-              <StateCell label="pressed" note="A deeper wash while held">
+              <StateCell label="pressed" note="Live: hold History for a deeper wash">
                 <Tabs defaultValue="a">
                   <TabsList>
                     <TabsTrigger value="a">Odds</TabsTrigger>

@@ -2,7 +2,7 @@ import { CircleAlert } from "lucide-react";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note, Panel, PanelGrid, Row, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, FORCED, Meta, Note, Panel, PanelGrid, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -222,7 +222,7 @@ export function PackGridPagination({ page }: { page: number }) {
               <Pagination>
                 <PaginationContent>
                   <PaginationItem>
-                    <PaginationLink href="#states">2</PaginationLink>
+                    <PaginationLink href="#states" className={FORCED.hover}>2</PaginationLink>
                   </PaginationItem>
                 </PaginationContent>
               </Pagination>
@@ -231,7 +231,7 @@ export function PackGridPagination({ page }: { page: number }) {
               <Pagination>
                 <PaginationContent>
                   <PaginationItem>
-                    <PaginationLink href="#states">2</PaginationLink>
+                    <PaginationLink href="#states" className={FORCED.focus}>2</PaginationLink>
                   </PaginationItem>
                 </PaginationContent>
               </Pagination>

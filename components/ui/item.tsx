@@ -52,6 +52,10 @@ function ItemSeparator({
 // however far the description wraps. Larger media, the content and the actions
 // centre on the row instead. One size class sets every space:
 // xl (default) · lg (sm) · md (xs).
+//
+// The row hands its media `--inner-r`. At xs (6 inside a 10 corner) that is
+// the formula, `concentric`; at default and sm the inset (12, 10) reaches the
+// corner, so the media takes the ladder step below the row's: md.
 const itemVariants = cva(
   "group/item optical-row flex-wrap rounded-(--item-r) [--item-r:var(--radius-lg)] type-small transition-colors duration-fast ease-enter focus-ring disabled-dim aria-busy:cursor-progress invalid-ring aria-[current=page]:bg-muted aria-selected:bg-muted [a]:hover:bg-accent [a]:active:bg-accent [button]:cursor-pointer [button]:hover:bg-accent [button]:active:bg-accent",
   {
@@ -63,10 +67,10 @@ const itemVariants = cva(
         muted: "bg-muted",
       },
       size: {
-        default: "optical-xl",
-        sm: "optical-lg",
+        default: "optical-xl [--inner-r:var(--radius-md)]",
+        sm: "optical-lg [--inner-r:var(--radius-md)]",
         // Inside a menu the menu row owns the padding.
-        xs: "optical-md in-data-[slot=dropdown-menu-content]:p-0",
+        xs: "optical-md concentric [--outer-r:var(--item-r)] in-data-[slot=dropdown-menu-content]:p-0",
       },
     },
     defaultVariants: {
@@ -106,10 +110,9 @@ const itemMediaVariants = cva(
         // The marker: `--icon-size` (glyph-* on the media) sizes the slot and
         // the glyph inside it.
         icon: "glyph-md text-muted-foreground *:[svg]:size-full",
-        // Concentric with the row: the row's radius minus its `--py` inset,
-        // clamped at 0 (square once the inset passes the corner).
+        // The radius the row hands down (see the row's sizes).
         image:
-          "self-center group-has-data-[slot=item-description]/item:self-start size-10 overflow-hidden rounded-[max(0px,calc(var(--item-r)-var(--py)))] group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover",
+          "self-center group-has-data-[slot=item-description]/item:self-start size-10 overflow-hidden rounded-inner group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover",
       },
     },
     defaultVariants: {

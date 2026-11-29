@@ -30,7 +30,9 @@ describe("Panel", () => {
     expect(button).toBeInTheDocument();
     const panelRoot = button.closest(".react-flow__panel");
     expect(panelRoot?.className).toContain("bg-background");
-    expect(panelRoot?.className).toContain("rounded-xl");
+    // Concentric with the canvas's 2xl corner at an 8px inset (18 − 8 = 10),
+    // and it hands its own children 10 − 4 (`concentric`).
+    expect(panelRoot).toHaveClass("concentric", "m-2!", "rounded-(--outer-r)", "[--outer-r:var(--radius-lg)]", "[--inset:var(--spacing)]");
   });
 
   it("respects the position prop React Flow uses for placement", () => {

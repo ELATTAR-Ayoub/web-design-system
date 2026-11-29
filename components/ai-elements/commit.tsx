@@ -293,9 +293,10 @@ export const CommitFiles = ({
   children,
   ...props
 }: CommitFilesProps) => (
-  // 8px in from the 18px card: 18 − 8 = 10. The rows sit 4 in from that,
+  // 8px in from the 18px card: 18 − 8 = 10, which `disclosure-body` hands
+  // down (`rounded-inner`). The rows sit 4 in from that,
   // so their hover fill takes 10 − 4 = 6 (`rounded-sm`).
-  <div className={cn("flex flex-col gap-0.5 rounded-[calc(var(--radius-2xl)-var(--spacing)*2)] bg-background p-1", className)} {...props}>
+  <div className={cn("flex flex-col gap-0.5 rounded-inner bg-background p-1", className)} {...props}>
     {Children.count(children) === 0 ? (
       <p className="optical-row optical-sm type-small text-muted-foreground">
         No file changes in this commit.

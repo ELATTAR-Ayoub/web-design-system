@@ -29,7 +29,7 @@ function InputOTP({
       <OTPInput
         data-slot="input-otp"
         containerClassName={cn(
-          "cn-input-otp flex items-center has-disabled:opacity-40",
+          "cn-input-otp flex items-center disabled-dim-within",
           containerClassName
         )}
         spellCheck={false}
@@ -71,7 +71,7 @@ function InputOTPSlot({
       data-active={isActive}
       aria-invalid={invalid || undefined}
       className={cn(
-        "relative flex size-10 items-center justify-center rounded-lg bg-muted type-nav text-foreground tabular transition-[background-color,outline-color,box-shadow] duration-fast ease-enter invalid-ring data-[active=true]:z-10 data-[active=true]:outline-2 data-[active=true]:outline-offset-2 data-[active=true]:outline-ring",
+        "relative flex size-10 items-center justify-center rounded-lg bg-muted type-nav text-foreground tabular transition-[background-color,outline-color,box-shadow] duration-fast ease-enter invalid-ring focus-ring-active data-[active=true]:z-10",
         className
       )}
       {...props}

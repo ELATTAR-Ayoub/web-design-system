@@ -51,7 +51,7 @@ export const spec: ComponentDocSpec = {
 
 <CodeBlock code={output.code} language="tsx" showLineNumbers>
   {/* Corner placement is layout; the button keeps its own icon-sm size. */}
-  <CodeBlockCopyButton className="absolute top-2 right-2" onCopy={() => toast.success("Copied")} />
+  <CodeBlockCopyButton className="absolute top-2 end-2" onCopy={() => toast.success("Copied")} />
 </CodeBlock>`,
     },
     {
@@ -152,6 +152,7 @@ export const spec: ComponentDocSpec = {
                 { k: "onCopy?", v: "() => void." },
                 { k: "onError?", v: "(error: Error) => void: no Clipboard API or the write failed." },
                 { k: "timeout?", v: "number, default 2000." },
+                { k: "write?", v: "(text: string) => Promise<void>. Where the text goes instead of the system clipboard (an embedding host, a specimen showing copied and failed); a rejection is the failed state. Passed to useCopyToClipboard." },
                 { k: "aria-label?", v: 'string, default "Copy code", then "Copied" after a copy or "Copy failed, try again" after a failure. data-status carries idle, copied or failed.' },
                 { k: "…Button props", v: "A ghost Button size=\"icon-sm\" (a 32px square) with ink-icon-button colours; children replace the glyph. Copies the code passed to the enclosing CodeBlock through useCopyToClipboard; the glyph is an IconSwap, itself the button's optical icon." },
               ]}

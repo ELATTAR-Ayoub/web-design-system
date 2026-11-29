@@ -473,7 +473,7 @@ export function Reply() {
                 },
                 {
                   k: "Surface",
-                  v: "12px / 8px padding, rounded-xl, text-sm. No required props.",
+                  v: "An optical-lg text box on 14/20 type-small (the words clear the side by what they clear the top), rounded-xl through --outer-r, and concentric: a surface nested in it reads rounded-inner (14 − 10 = 4). No required props.",
                 },
               ]}
             />
@@ -529,7 +529,7 @@ export function Reply() {
               items={[
                 {
                   k: "Bubble asChild",
-                  v: "When BubbleContent renders asChild over a real <button> or <a>, that element keeps its native keyboard behavior and gets an explicit focus-visible ring (border-ring plus a 3px ring-ring/50) rather than the browser default.",
+                  v: "When BubbleContent renders asChild over a real <button> or <a>, that element keeps its native keyboard behavior and gets the system focus ring (focus-ring: 2px in the ring colour, 2px off the bubble) rather than the browser default.",
                 },
                 {
                   k: "BubbleReactions",

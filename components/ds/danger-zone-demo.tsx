@@ -66,8 +66,9 @@ export function DangerZone({
       aria-labelledby={headingId}
       className="overflow-hidden rounded-xl bg-muted"
     >
-      {/* One size (xl at 14px) sets the band and the body's side inset, so the
-          shield, the heading and the row below share one left edge rhythm. */}
+      {/* One size (xl at 14px) sets the band and the body's inset, so the
+          shield, the heading and the row below share one start edge, and the
+          body clears its top and bottom by that same `--px`. */}
       <div className="optical optical-xl type-small flex items-center bg-destructive/8">
         <Icon icon={ShieldAlert} size="sm" tone="error" />
         <h3 id={headingId} className="type-label text-destructive-ink">
@@ -75,7 +76,7 @@ export function DangerZone({
         </h3>
       </div>
 
-      <div className="optical-inline optical-xl type-small flex flex-wrap items-center justify-between gap-4 py-4">
+      <div className="optical-inline optical-xl type-small flex flex-wrap items-center justify-between gap-4 py-(--px)">
         {loading ? (
           <DangerZoneRowSkeleton />
         ) : status === "deleted" ? (
@@ -132,7 +133,10 @@ export function DangerZone({
       </div>
 
       {status === "failed" && failure && (
-        <div className="anim-enter optical-inline optical-xl type-small pb-5">
+        // The alert reads `rounded-inner`. It sits `--px` (wider than the
+        // section's 14 corner) in from the edge, so the corners share no
+        // curve: it takes the ladder step below xl, lg.
+        <div className="anim-enter optical-inline optical-xl type-small pb-(--px) [--inner-r:var(--radius-lg)]">
           <Alert variant="destructive">
             <Icon icon={TriangleAlert} tone="error" />
             <AlertTitle>Account not deleted</AlertTitle>

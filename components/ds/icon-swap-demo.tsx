@@ -10,7 +10,9 @@ import { IconSwap } from "@/components/ui/icon-swap";
 const DEMO = "flex flex-col items-center gap-3";
 
 // IconSwap is itself an optical icon: inside a Button it takes the glyph
-// slot and the Button's own icon size, so the button stays square.
+// slot and the Button's own icon size, so the button stays square. A toggle
+// (`aria-pressed`) keeps one name and lets the pressed state speak; only the
+// play button, which is not a toggle, renames itself.
 export function ViewSwitchDemo() {
   const [view, setView] = useState<"grid" | "list">("grid");
   return (
@@ -18,7 +20,7 @@ export function ViewSwitchDemo() {
       <Button
         variant="outline"
         size="icon"
-        aria-label={view === "grid" ? "Switch to list view" : "Switch to grid view"}
+        aria-label="List view"
         aria-pressed={view === "list"}
         onClick={() => setView((v) => (v === "grid" ? "list" : "grid"))}
       >
@@ -65,7 +67,7 @@ export function FavouriteDemo() {
       <Button
         variant="secondary"
         size="icon"
-        aria-label={on ? "Remove from favourites" : "Add to favourites"}
+        aria-label="Favourite"
         aria-pressed={on}
         onClick={() => setOn((v) => !v)}
       >
@@ -89,7 +91,7 @@ export function MuteDemo() {
       <Button
         variant="ghost"
         size="icon"
-        aria-label={muted ? "Unmute" : "Mute"}
+        aria-label="Mute"
         aria-pressed={muted}
         onClick={() => setMuted((m) => !m)}
       >

@@ -225,7 +225,7 @@ export function VerificationCodeField() {
             <Meta
               items={[
                 { k: "index", v: "number, required. Which OTPInputContext slot (char, hasFakeCaret, isActive) this box renders." },
-                { k: "Box", v: "Fixed: a size-10 (40px) filled box, rounded-lg bg-muted, no border, type-nav tabular digits. The active slot (data-active, the caret position) takes the 2px ring outline offset 2px; aria-invalid on the slot draws the 1.5px destructive ring." },
+                { k: "Box", v: "Fixed: a size-10 (40px) filled box, rounded-lg bg-muted, no border, type-nav tabular digits. The active slot (data-active, the caret position) takes the 2px ring outline offset 2px through focus-ring-active, since real focus sits on the hidden input; aria-invalid on the slot draws the 1.5px destructive ring (invalid-ring). A disabled control dims the whole group to 40% through disabled-dim-within on the container." },
                 { k: "className", v: "Merged onto the slot root." },
                 { k: "...props", v: "Every other <div> attribute, forwarded directly." },
               ]}
@@ -264,7 +264,7 @@ export function VerificationCodeField() {
               <StateCell label="error" note="aria-invalid on the control; every slot wears the ring">
                 <Slots defaultValue="4082" aria-invalid aria-label="Error" />
               </StateCell>
-              <StateCell label="disabled" note="40% opacity on the container">
+              <StateCell label="disabled" note="40% on the container: disabled-dim-within">
                 <Slots defaultValue="4082" disabled aria-label="Disabled" />
               </StateCell>
               <StateCell label="loading" note="Held while the code is checked">

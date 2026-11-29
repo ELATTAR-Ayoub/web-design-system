@@ -83,10 +83,12 @@ export function PreviewCode({
 
       {hasCode && codeShown && (
         <div hidden={view !== "code"}>
+          {/* Concentric like the stage: the block's corner is md (8), and its
+              copy button, 6 inside it, follows at 8 − 6 = 2. */}
           <CodeBlock
             code={source!}
             language={language}
-            className="max-h-(--height-doc-code) overflow-auto rounded-md scrollbar-thin"
+            className="max-h-(--height-doc-code) overflow-auto scrollbar-thin [--outer-r:var(--radius-md)]"
           />
         </div>
       )}

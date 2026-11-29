@@ -120,7 +120,7 @@ export function DocsHeader({
 
       <Sheet open={drawer} onOpenChange={setDrawer}>
         <SheetContent
-          side="left"
+          side="start"
           className="w-(--width-sidebar-mobile)"
           // No SheetTrigger (the button also toggles the wide column), and Radix
           // returns focus to a trigger only, so it fell to <body> on close.

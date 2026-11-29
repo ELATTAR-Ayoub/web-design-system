@@ -270,7 +270,7 @@ const busy = status === "selling";
                 { k: "DrawerHeader", v: "React.ComponentProps<\"div\"> & { icon?: React.ReactNode }. The shared panel header: an optical-row optical-lg set in the title's type-h4 metrics, so the title clears the side by what it clears the top. icon is an optional leading glyph centred on the title's first line. Text is centred on the bottom/top directions and start-aligned from md up." },
                 {
                   k: "DrawerBody",
-                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto with p-4: the only scrolling zone, and a real DOM child rather than the content root itself, because vaul reads scroll position on that child to decide whether a drag should dismiss the drawer or scroll its content.",
+                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto with p-(--px), the header title's optical inset, so body text and the title share one edge: the only scrolling zone, and a real DOM child rather than the content root itself, because vaul reads scroll position on that child to decide whether a drag should dismiss the drawer or scroll its content.",
                 },
                 { k: "DrawerFooter", v: "React.ComponentProps<\"div\">. An optical-band (the same --py on every side and between buttons) stacked flex-col, mt-auto shrink-0 so it stays pinned to the bottom." },
               ]}

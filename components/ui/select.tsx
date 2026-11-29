@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 import { Select as SelectPrimitive } from "radix-ui"
 
@@ -101,6 +99,7 @@ function SelectContent({
   children,
   position = "item-aligned",
   align = "center",
+  sideOffset = 4,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
@@ -111,12 +110,12 @@ function SelectContent({
         className={cn(
           menuSurfaceClassName,
           "relative z-50 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none data-open:anim-open data-closed:anim-close",
-          position === "popper" &&
-            "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
           className
         )}
         position={position}
         align={align}
+        // The popper's gap from the trigger (item-aligned ignores it).
+        sideOffset={sideOffset}
         {...props}
       >
         <SelectScrollUpButton />

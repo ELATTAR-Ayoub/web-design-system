@@ -17,6 +17,8 @@ const deleteKeyCode = ["Backspace", "Delete"];
 
 const subscribeNever = () => () => {};
 
+// The canvas is flush in its frame, whose corner is 2xl (18): Panel and
+// Controls sit 8 in from it and take the concentric 10.
 export const Canvas = ({ children, className, ...props }: CanvasProps) => {
   // Vendored change: React Flow tags its root with its colour mode, and the default is "light" — the same class our theme tokens key off, so the graph turned light inside a dark page.
   const { resolvedTheme } = useTheme();

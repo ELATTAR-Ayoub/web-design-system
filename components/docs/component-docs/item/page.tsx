@@ -2,7 +2,7 @@ import { ArrowUpRight, CircleAlert } from "lucide-react";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, FORCED, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -237,7 +237,7 @@ export function PaymentMethodRow() {
           body: (
             <Meta
               items={[
-                { k: "variant", v: '"default" | "icon" | "image". Default: "default". icon is the optical marker of the row: glyph-md (16px) sets --icon-size, the glyph fills it, and the media carries data-optical-icon so the optical-row centres it on the first line of the title, as far from the edge as from the text, however far the description wraps (glyph-* on the media resizes it); image sizes the media box itself (size-10, stepping down with the parent Item\'s size) and clips a child <img> to cover it.' },
+                { k: "variant", v: '"default" | "icon" | "image". Default: "default". icon is the optical marker of the row: glyph-md (16px) sets --icon-size, the glyph fills it, and the media carries data-optical-icon so the optical-row centres it on the first line of the title, as far from the edge as from the text, however far the description wraps (glyph-* on the media resizes it); image sizes the media box itself (size-10, stepping down with the parent Item\'s size) and clips a child <img> to cover it, at the radius the row hands down (rounded-inner): md (8) at default and sm, where the row inset reaches its 10px corner and the media takes the ladder step below it; 10 − 6 = 4 at xs, where the corners still share a curve.' },
               ]}
             />
           ),
@@ -296,7 +296,7 @@ export function PaymentMethodRow() {
                 </Item>
               </StateCell>
               <StateCell label="hover" note="asChild over a button or link: the accent fill">
-                <Item variant="outline" asChild className="w-full">
+                <Item variant="outline" asChild className={`w-full ${FORCED.hover}`}>
                   <button type="button">
                     <ItemContent>
                       <ItemTitle>Row title</ItemTitle>
@@ -305,7 +305,7 @@ export function PaymentMethodRow() {
                 </Item>
               </StateCell>
               <StateCell label="focus-visible" note="asChild: the focus ring on keyboard focus">
-                <Item variant="outline" asChild className="w-full">
+                <Item variant="outline" asChild className={`w-full ${FORCED.focus}`}>
                   <button type="button">
                     <ItemContent>
                       <ItemTitle>Row title</ItemTitle>

@@ -72,9 +72,18 @@ function keepOpenForToasts(
    top. It is also the concentric step: a panel corner of radius-2xl (18)
    minus 10 is radius-md (8), the outline button's corner.
 
+   Body: the header's text inset, so body text and the title share one edge.
+   The panel sets the title's metrics (20/28) with `optical-vars optical-lg`,
+   so its registered `--px` resolves exactly as the header's does (21.4), and
+   `PanelText` (display: contents, so the panel's own layout still sees each
+   child) sets everything inside back on 14/20. A dialog pads by `--px` and
+   its bands bleed by it; a sheet's or drawer's body pads by it.
+
    Close: inset `--spacing(3)` from the corner with radius 2xl − that inset, so
    its hover fill is concentric with the panel; its 32px box centres on the
    header title's first line (14.3 + 28/2 ≈ 12 + 32/2). */
+const panelInsetClassName =
+  "optical-vars optical-lg [font-size:var(--text-h4)] [line-height:var(--leading-h4)]"
 const panelHeaderClassName = "optical-row optical-lg glyph-lg shrink-0 type-h4"
 const panelHeaderTextClassName = "flex min-w-0 flex-1 flex-col gap-1 type-small"
 const panelFooterClassName = "optical-band flex shrink-0 type-small"
@@ -83,8 +92,9 @@ const panelOverlayClassName =
 const panelTitleClassName = "type-h4 text-foreground"
 const panelDescriptionClassName =
   "type-small text-muted-foreground prose-links"
-// A scrolling body between a sheet's or drawer's header and footer.
-const panelBodyClassName = "min-h-0 flex-1 overflow-y-auto p-4"
+// A scrolling body between a sheet's or drawer's header and footer, inset by
+// the header's `--px` on every side.
+const panelBodyClassName = "min-h-0 flex-1 overflow-y-auto p-(--px)"
 const panelCloseClassName =
   // 32 + 2 × 6 = the 44 target.
   "absolute end-3 top-3 rounded-[calc(var(--radius-2xl)-(--spacing(3)))] hit-area [--hit-block:--spacing(1.5)] [--hit-inline:--spacing(1.5)]"
@@ -105,6 +115,15 @@ function PanelClose({
         <span className="sr-only">Close</span>
       </Button>
     </Close>
+  )
+}
+
+// Everything a panel holds, back on the panel's 14/20 (see Body above).
+function PanelText({ children }: { children?: React.ReactNode }) {
+  return (
+    <div data-slot="panel-text" className="contents type-small">
+      {children}
+    </div>
   )
 }
 
@@ -144,14 +163,15 @@ function DialogContent({
         data-close-button={showCloseButton || undefined}
         data-variant={variant}
         className={cn(
-          "group/dialog-content fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl bg-popover p-5 type-small text-popover-foreground shadow-lg outline-none sm:max-w-sm data-open:anim-open data-closed:anim-close",
+          "group/dialog-content fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl bg-popover p-(--px) text-popover-foreground shadow-lg outline-none sm:max-w-sm data-open:anim-open data-closed:anim-close",
+          panelInsetClassName,
           variant === "media" && "gap-0 overflow-hidden p-0 sm:max-w-md",
           className
         )}
         {...props}
         onInteractOutside={keepOpenForToasts(onInteractOutside)}
       >
-        {children}
+        <PanelText>{children}</PanelText>
         {showCloseButton && (
           <PanelClose
             close={DialogPrimitive.Close}
@@ -190,7 +210,7 @@ function DialogHeader({
         panelHeaderClassName,
         // Bleeds to the panel edge; the 56px end reserve is the close button's
         // inset + box + the same inset again.
-        "-mx-5 -mt-5 rounded-t-2xl bg-muted group-data-[close-button]/dialog-content:pe-14",
+        "-mx-(--px) -mt-(--px) rounded-t-2xl bg-muted group-data-[close-button]/dialog-content:pe-14",
         "group-data-[variant=media]/dialog-content:mx-0 group-data-[variant=media]/dialog-content:mt-0 group-data-[variant=media]/dialog-content:rounded-none group-data-[variant=media]/dialog-content:bg-transparent group-data-[variant=media]/dialog-content:pb-0",
         className
       )}
@@ -214,7 +234,7 @@ function DialogFooter({
       data-slot="dialog-footer"
       className={cn(
         panelFooterClassName,
-        "-mx-5 -mb-5 flex-col-reverse rounded-b-2xl bg-muted sm:flex-row sm:justify-end",
+        "-mx-(--px) -mb-(--px) flex-col-reverse rounded-b-2xl bg-muted sm:flex-row sm:justify-end",
         "group-data-[variant=media]/dialog-content:mx-0 group-data-[variant=media]/dialog-content:mb-0 group-data-[variant=media]/dialog-content:rounded-none group-data-[variant=media]/dialog-content:bg-transparent",
         className
       )}
@@ -259,11 +279,13 @@ function DialogDescription({
 export {
   PanelClose,
   PanelHeaderBody,
+  PanelText,
   keepOpenForToasts,
   panelBodyClassName,
   panelDescriptionClassName,
   panelFooterClassName,
   panelHeaderClassName,
+  panelInsetClassName,
   panelOverlayClassName,
   panelTitleClassName,
 }

@@ -1,12 +1,12 @@
 import {
   Code,
-  CommandBlock,
   DsPageHeader,
   DsSection,
   Meta,
   Note,
   PageFootNav,
 } from "@/components/ds/kit";
+import { CommandBlock } from "@/components/ds/code-block";
 import { commandFor, readRegistryIndex } from "@/lib/ds/registry";
 import { findCategory } from "@/lib/ds/nav";
 

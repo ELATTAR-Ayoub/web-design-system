@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 
@@ -29,9 +27,9 @@ const menuSurfaceClassName =
 const menuPanelClassName = cn(menuSurfaceClassName, "p-1.5")
 
 // The row without its state selectors: cmdk writes every data attribute as
-// "true" | "false", so a bare `data-disabled:` would match every row there.
-// Disabled is `disabled-dim`, which keys on `aria-disabled="true"`: Radix,
-// Base UI and cmdk all set it on a disabled row, and only then.
+// "true" | "false", so `disabled-dim` (which keys on a bare `[data-disabled]`,
+// as Radix and Base UI write it) would dim every cmdk row. The menus add it in
+// `menuItemClassName`; CommandItem dims on `data-[disabled=true]` instead.
 const menuRowClassName =
   "group/menu-row optical optical-md relative flex w-full cursor-default items-center rounded-md type-small text-muted-foreground outline-hidden transition-colors duration-fast ease-enter select-none [&_svg]:pointer-events-none"
 

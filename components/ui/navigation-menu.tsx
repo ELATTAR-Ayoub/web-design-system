@@ -95,8 +95,9 @@ function NavigationMenuContent({
       data-slot="navigation-menu-content"
       className={cn(
         // 8 inset: a link's corner is 14 − 8 = 6 (rounded-sm), and the
-        // current link's bar has 3px of room on each side of it.
-        "top-0 left-0 w-full p-2",
+        // current link's 3px bar (`--bar-gap`, 5 out) clears the panel edge
+        // by 3 and the link's fill by 2.
+        "top-0 start-0 w-full p-2",
         "data-[motion^=from-]:anim-enter data-[motion^=to-]:anim-exit [--enter-y:0px] [--enter-scale:1]",
         "group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-2 group-data-[viewport=false]/navigation-menu:overflow-hidden group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-lg",
         "group-data-[viewport=false]/navigation-menu:data-[state=open]:anim-open group-data-[viewport=false]/navigation-menu:data-[state=closed]:anim-close",
@@ -114,8 +115,9 @@ function NavigationMenuViewport({
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Viewport>) {
   return (
-    // Below lg, centre on the screen; the viewport has no collision handling.
-    <div className="absolute top-full left-0 isolate z-50 flex justify-center max-lg:left-1/2 max-lg:w-screen max-lg:-translate-x-1/2">
+    // At the menu's start; below lg, centred on the screen (the viewport has no
+    // collision handling).
+    <div className="absolute top-full start-0 isolate z-50 flex justify-center max-lg:start-1/2 max-lg:w-screen max-lg:-translate-x-1/2 max-lg:rtl:translate-x-1/2">
       <NavigationMenuPrimitive.Viewport
         data-slot="navigation-menu-viewport"
         className={cn(
@@ -141,8 +143,8 @@ function NavigationMenuLink({
         // The current link reads in the nav weight, the rest in small.
         active ? "type-nav" : "type-small",
         // An optical-md row. Current (reel 10): a tint, the nav weight and,
-        // in a panel list, a bar on inline-start with a gap on both sides.
-        "optical optical-md press relative flex items-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-ring-inset data-active:bg-accent data-active:text-foreground in-data-[slot=navigation-menu-content]:rounded-sm in-data-[slot=navigation-menu-content]:data-active:before:absolute in-data-[slot=navigation-menu-content]:data-active:before:inset-y-1/4 in-data-[slot=navigation-menu-content]:data-active:before:-start-1.25 in-data-[slot=navigation-menu-content]:data-active:before:w-0.5 in-data-[slot=navigation-menu-content]:data-active:before:rounded-full in-data-[slot=navigation-menu-content]:data-active:before:bg-foreground",
+        // in a panel list, the accent `current-bar` in the panel's 8px inset.
+        "optical optical-md press relative flex items-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-ring-inset data-active:bg-accent data-active:text-foreground in-data-[slot=navigation-menu-content]:rounded-sm in-data-[slot=navigation-menu-content]:data-active:current-bar",
         className
       )}
       {...props}

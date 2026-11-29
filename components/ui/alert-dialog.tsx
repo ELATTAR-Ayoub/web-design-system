@@ -7,9 +7,11 @@ import { cn } from "@/lib/utils"
 import { Button, ButtonLabel } from "@/components/ui/button"
 import {
   PanelHeaderBody,
+  PanelText,
   panelDescriptionClassName,
   panelFooterClassName,
   panelHeaderClassName,
+  panelInsetClassName,
   panelOverlayClassName,
   panelTitleClassName,
 } from "@/components/ui/dialog"
@@ -104,6 +106,7 @@ function AlertDialogOverlay({
 function AlertDialogContent({
   className,
   size = "default",
+  children,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content> & {
   size?: "default" | "sm"
@@ -115,11 +118,14 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl bg-popover p-5 text-popover-foreground shadow-lg outline-none max-w-xs data-[size=default]:sm:max-w-sm data-open:anim-open data-closed:anim-close",
+          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl bg-popover p-(--px) text-popover-foreground shadow-lg outline-none max-w-xs data-[size=default]:sm:max-w-sm data-open:anim-open data-closed:anim-close",
+          panelInsetClassName,
           className
         )}
         {...props}
-      />
+      >
+        <PanelText>{children}</PanelText>
+      </AlertDialogPrimitive.Content>
     </AlertDialogPortal>
   )
 }
@@ -144,7 +150,7 @@ function AlertDialogHeader({
         panelHeaderClassName,
         // Bleeds to the panel's top and sides so the band's optical padding is
         // the text inset; the bottom is the panel's gap.
-        "-mx-5 -mt-5 pb-0",
+        "-mx-(--px) -mt-(--px) pb-0",
         "group-data-[size=sm]/alert-dialog-content:flex-col group-data-[size=sm]/alert-dialog-content:items-center group-data-[size=sm]/alert-dialog-content:gap-y-3 group-data-[size=sm]/alert-dialog-content:text-center",
         className
       )}
@@ -164,7 +170,7 @@ function AlertDialogFooter({
       data-slot="alert-dialog-footer"
       className={cn(
         panelFooterClassName,
-        "-mx-5 -mb-5 min-w-0 flex-col-reverse rounded-b-2xl bg-muted group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end [&>[data-slot=tooltip]]:min-w-0",
+        "-mx-(--px) -mb-(--px) min-w-0 flex-col-reverse rounded-b-2xl bg-muted group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end [&>[data-slot=tooltip]]:min-w-0",
         className
       )}
       {...props}
@@ -289,6 +295,7 @@ function AlertDialogConfirm({
   action = "Delete",
   cancel = "Cancel",
   onConfirm,
+  onCloseAutoFocus,
   children,
   ...props
 }: Omit<React.ComponentProps<typeof AlertDialogPrimitive.Root>, "children"> & {
@@ -297,12 +304,15 @@ function AlertDialogConfirm({
   action?: React.ReactNode
   cancel?: React.ReactNode
   onConfirm: () => void
+  /** Where focus goes on close. Without a trigger (a row's delete that
+      unmounts the row), call `preventDefault()` and focus the next thing. */
+  onCloseAutoFocus?: React.ComponentProps<typeof AlertDialogPrimitive.Content>["onCloseAutoFocus"]
   children?: React.ReactNode
 }) {
   return (
     <AlertDialog {...props}>
       {children ? <AlertDialogTrigger asChild>{children}</AlertDialogTrigger> : null}
-      <AlertDialogContent>
+      <AlertDialogContent onCloseAutoFocus={onCloseAutoFocus}>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           {description ? <AlertDialogDescription>{description}</AlertDialogDescription> : null}

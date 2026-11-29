@@ -189,7 +189,7 @@ export const StackTrace = memo(
         <div
           className={cn(
             // Vendored change: a stack trace is an ink surface in both themes.
-            "type-code not-prose w-full overflow-hidden rounded-[var(--inner-r,var(--radius-xl))] bg-ink text-ink-foreground",
+            "type-code not-prose w-full overflow-hidden rounded-inner bg-ink text-ink-foreground",
             className
           )}
           {...props}
@@ -215,7 +215,7 @@ export const StackTraceHeader = memo(
             className={cn(
               // The shared disclosure row on the ink surface: one optical size,
               // the warning glyph leading and the chevron trailing.
-              "disclosure-row optical optical-md disclosure-row-inset cursor-pointer rounded-[var(--inner-r,var(--radius-xl))] hover:bg-ink-surface",
+              "disclosure-row optical optical-md disclosure-row-inset cursor-pointer rounded-inner hover:bg-ink-surface",
               className
             )}
             onKeyDown={(event) => {
@@ -320,6 +320,9 @@ export type StackTraceCopyButtonProps = ComponentProps<typeof Button> & {
   onCopy?: () => void;
   onError?: (error: Error) => void;
   timeout?: number;
+  /** Where the text goes instead of the system clipboard (an embedding host,
+   * a docs specimen showing copied / failed). Defaults to the clipboard. */
+  write?: (text: string) => Promise<void>;
 };
 
 export const StackTraceCopyButton = memo(
@@ -327,6 +330,7 @@ export const StackTraceCopyButton = memo(
     onCopy,
     onError,
     timeout = 2000,
+    write,
     className,
     children,
     "aria-label": ariaLabel,
@@ -336,7 +340,7 @@ export const StackTraceCopyButton = memo(
 
     // Vendored change: a failed copy shows on the button as well as through
     // `onError`, then returns to idle.
-    const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+    const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError, write });
     const copyToClipboard = useCallback(() => copy(raw), [copy, raw]);
 
     return (
@@ -393,6 +397,9 @@ export const StackTraceContent = memo(
     return (
       <Collapsible open={isOpen}>
         {/* Vendored change: dropped the vendored fade-on-open/fade-on-close utility pair from the third-party enter/exit animation library — those bypass the motion scale (the foreign-animation guard) and fade the panel in place. */}
+        {/* 8 in from the trace's own corner (whatever `--inner-r` gave it), so
+            that corner less 8. Not `concentric`: the root already reads
+            `--inner-r` for its own radius, and redefining it there would loop. */}
         <CollapsibleContent
           className={cn("mx-2 mb-2 overflow-auto rounded-[calc(var(--inner-r,var(--radius-xl))-var(--spacing)*2)] bg-ink-surface", className)}
           style={{ maxHeight }}

@@ -172,7 +172,7 @@ export function AdminSplitView() {
                   k: "hover",
                   v: "The hairline darkens from bg-border to bg-subtle-foreground (hover:bg-subtle-foreground, eased over --duration-fast), and the library sets the resize cursor on the separator.",
                 },
-                { k: "focus-visible", v: "Tab to the handle: a 2px ring-colour outline offset 2px from the separator (focus-visible:outline-2 outline-offset-2 outline-ring)." },
+                { k: "focus-visible", v: "Tab to the handle: a 2px ring-colour outline offset 2px from the separator (the focus-ring utility)." },
                 { k: "pressed / dragging", v: "While the library marks the separator active (data-separator=\"active\"), the hairline turns the accent, bg-action-ink, and the neighbouring panels resize live." },
                 {
                   k: "loading / success / error / empty",

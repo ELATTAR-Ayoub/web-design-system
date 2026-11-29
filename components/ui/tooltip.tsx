@@ -137,8 +137,9 @@ function TooltipContent({
         className={cn(
           // An optical row (md, 32 for one line): an icon or a key cap sits on the
           // first line with even space round it, however far the words wrap. A
-          // key cap's corner is the tooltip's minus that `--py` (concentric).
-          "z-50 optical-row optical-md inline-flex w-fit max-w-72 origin-(--radix-tooltip-content-transform-origin) type-small **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-[calc(var(--radius-lg)-var(--py))] data-[state=delayed-open]:anim-open data-open:anim-open data-closed:anim-close",
+          // key cap's corner is the tooltip's minus that `--py` (`concentric`,
+          // 10 − 6 = 4).
+          "z-50 optical-row optical-md concentric [--outer-r:var(--radius-lg)] inline-flex w-fit max-w-72 origin-(--radix-tooltip-content-transform-origin) type-small **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-inner data-[state=delayed-open]:anim-open data-open:anim-open data-closed:anim-close",
           tooltipSurface,
           className
         )}

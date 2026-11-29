@@ -106,7 +106,7 @@ export const spec: ComponentDocSpec = {
       blocks: [
         {
           body: (
-            <ul className="type-body list-disc space-y-2 pl-5 text-muted-foreground">
+            <ul className="type-body list-disc space-y-2 ps-5 text-muted-foreground">
               <li>
                 <strong>Tiled, not anchored.</strong> The grid repeats across
                 the whole host, so a larger graph simply shows more of it.
@@ -150,7 +150,7 @@ export const spec: ComponentDocSpec = {
       blocks: [
         {
           body: (
-            <ul className="type-body list-disc space-y-2 pl-5 text-muted-foreground">
+            <ul className="type-body list-disc space-y-2 ps-5 text-muted-foreground">
               <li>
                 Purely decorative. A background image is not announced and
                 carries no information.

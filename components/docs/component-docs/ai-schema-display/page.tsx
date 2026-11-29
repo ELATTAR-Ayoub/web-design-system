@@ -137,7 +137,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "SchemaDisplayContent: flex flex-col gap-1 px-2 pb-2, sections separated by a gap, not a rule. SchemaDisplayBody: the same column without the inset." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "SchemaDisplayContent: disclosure-body flex flex-col gap-1 (8px in at the sides and bottom, a 10px corner for what it holds), sections separated by a gap, not a rule. SchemaDisplayBody: the same column without the inset." },
               ]}
             />
           ),

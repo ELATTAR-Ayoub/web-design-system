@@ -483,6 +483,8 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   return (
     <main
       data-slot="sidebar-inset"
+      // Physical margins, like the panel: `side` is a physical side, not a
+      // writing-direction one.
       className={cn(
         "relative flex w-full min-w-0 flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-2xl md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className
@@ -578,7 +580,7 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-sidebar="group"
       className={cn(
         // 8px: the rail's icon column in both states, and room for the
-        // current item's bar (3 gap + 2 bar + 3 gap) outside its fill.
+        // current item's bar outside its fill (3 edge + 3 bar + 2 gap).
         "relative flex w-full min-w-0 flex-col p-2",
         className
       )}
@@ -718,15 +720,13 @@ function SidebarMenu({
       {...props}
     >
       {/* The current item (reel 10): this travelling tint, the nav weight on
-          the label and a bar on inline-start with a 3px gap from the fill and
-          from the group edge. Never beside the scrollbar. */}
+          the label and the accent `current-bar` on inline-start, in the
+          group's 8px inset. Never beside the scrollbar. */}
       <ActiveIndicator
         indicatorRef={indicatorRef}
         arrivalRef={arrivalRef}
-        className="relative block size-full rounded-md bg-sidebar-accent"
-      >
-        <span className="absolute inset-y-1/4 -start-1.25 w-0.5 rounded-full bg-foreground" />
-      </ActiveIndicator>
+        className="relative block size-full rounded-md bg-sidebar-accent current-bar"
+      />
       {children}
     </ul>
   )
@@ -949,8 +949,8 @@ function SidebarMenuSubItem({
       data-slot="sidebar-menu-sub-item"
       data-sidebar="menu-sub-item"
       className={cn(
-        // The current sub item's bar, in the list's 8px start padding.
-        "group/menu-sub-item relative has-[>[data-active=true]]:before:absolute has-[>[data-active=true]]:before:inset-y-1/4 has-[>[data-active=true]]:before:-start-1.25 has-[>[data-active=true]]:before:w-0.5 has-[>[data-active=true]]:before:rounded-full has-[>[data-active=true]]:before:bg-foreground",
+        // The current sub item's accent bar, in the list's 8px start padding.
+        "group/menu-sub-item relative has-[>[data-active=true]]:current-bar",
         className
       )}
       {...props}

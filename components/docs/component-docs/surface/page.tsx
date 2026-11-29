@@ -95,7 +95,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "bg-muted", v: "The group fill: a card, a callout, an accordion, a list row, a code-free preview. Paired with rounded-xl and p-5 (or p-4.5)." },
+                { k: "bg-muted", v: "The group fill: a card, a callout, an accordion, a list row, a code-free preview. Paired with rounded-xl and p-5." },
                 { k: "bg-background", v: "A tile, input or row sitting inside a muted group, at rounded-lg. The step back to the page colour is what separates it." },
                 { k: "bg-accent", v: "The hover fill of anything that can be chosen, and the current item in a list or nav." },
                 { k: "bg-popover", v: "Menus, popovers, dialogs and sheets. The only surfaces that take shadow-lg." },

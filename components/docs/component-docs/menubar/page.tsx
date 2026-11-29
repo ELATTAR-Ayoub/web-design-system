@@ -2,7 +2,7 @@ import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { CircleAlert, RotateCw } from "lucide-react";
 
-import { Code, Meta, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, FORCED, Meta, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 import { Icon } from "@/components/ui/icon";
 import {
   Menubar,
@@ -132,7 +132,7 @@ export function AdminMenubar() {
           <StateCell label="hover and open" note="Accent fill with foreground ink">
             <Menubar>
               <MenubarMenu>
-                <MenubarTrigger>File</MenubarTrigger>
+                <MenubarTrigger className={FORCED.focus}>File</MenubarTrigger>
                 <MenubarContent>
                   <MenubarItem>New pack</MenubarItem>
                 </MenubarContent>

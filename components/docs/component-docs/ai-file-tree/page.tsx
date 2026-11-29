@@ -156,7 +156,7 @@ const [expanded, setExpanded] = useState(new Set(["src"]));
                 { k: "Roles", v: 'The root is role="tree" (aria-busy while loading); every folder wrapper and file row is role="treeitem" with aria-selected; a folder carries aria-expanded and wraps its children in role="group", so a screen reader announces the level and the open or closed state.' },
                 { k: "Accessible names", v: "A file row's name is its text; a folder row is named by its folder name (aria-label), not by everything inside it. The chevron is named “Expand <name>” / “Collapse <name>”. The chevron is tabIndex -1: the row owns the keys." },
                 { k: "Keyboard", v: "Every treeitem is focusable (tabIndex 0). Up / Down / Home / End move between visible rows; Right opens a folder or steps into its first child; Left closes it or steps out to the parent; Enter and Space select the focused row." },
-                { k: "Target size", v: "Every row is an optical-xl box, 44px on one line. The chevron keeps a 14px glyph on the icon axis and gets back a 42px hit area through an after: pseudo-element (after:-inset-3.5), with no margin tricks." },
+                { k: "Target size", v: "Every row is an optical-xl box, 44px on one line. The chevron keeps a 14px glyph on the icon axis and gets back a 42px hit area through hit-area (14px past the glyph on every side), with no margin tricks." },
                 { k: "Motion and reduced motion", v: "The chevron rotation uses a transition and a folder's children use the shared expand/collapse height animation; the blanket prefers-reduced-motion rule collapses both." },
               ]}
             />

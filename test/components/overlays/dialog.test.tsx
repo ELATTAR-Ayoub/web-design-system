@@ -1,3 +1,4 @@
+import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -27,6 +28,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { CommandDialog, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { OVERLAY_AXE_OPTIONS, expectNoFixedHeight } from "../helpers";
 
 /*
@@ -508,5 +511,134 @@ describe("AlertDialogConfirm", () => {
     );
     expect(await screen.findByRole("alertdialog", { name: "Remove it?" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Remove" }).getAttribute("class")).toMatch(/destructive/);
+  });
+
+  it("forwards onCloseAutoFocus, so a trigger-less confirm can place focus", async () => {
+    const user = setup();
+    const onCloseAutoFocus = vi.fn((event: Event) => event.preventDefault());
+    function Harness() {
+      const [open, setOpen] = React.useState(true);
+      return (
+        <TooltipProvider>
+          <AlertDialogConfirm
+            onCloseAutoFocus={onCloseAutoFocus}
+            onConfirm={() => {}}
+            onOpenChange={setOpen}
+            open={open}
+            title="Remove it?"
+          />
+        </TooltipProvider>
+      );
+    }
+    render(<Harness />);
+    await user.click(await screen.findByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(onCloseAutoFocus).toHaveBeenCalledTimes(1));
+  });
+});
+
+describe("Panel body inset", () => {
+  it("a dialog pads by the header's --px and resets its children to 14/20", async () => {
+    render(
+      <Dialog open>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Title</DialogTitle>
+          </DialogHeader>
+          <p>Body</p>
+        </DialogContent>
+      </Dialog>,
+    );
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog.className).toContain("p-(--px)");
+    expect(dialog.className).toContain("optical-vars");
+    expect(dialog.className).not.toMatch(/\bp-5\b/);
+    const text = dialog.querySelector('[data-slot="panel-text"]');
+    expect(text?.className).toContain("contents");
+    expect(text?.className).toContain("type-small");
+    expect(dialog.querySelector('[data-slot="dialog-header"]')?.className).toContain("-mx-(--px)");
+  });
+
+  it("a sheet body takes the same --px inset", async () => {
+    render(
+      <Sheet open>
+        <SheetContent side="start">
+          <SheetHeader>
+            <SheetTitle>Title</SheetTitle>
+          </SheetHeader>
+          <SheetBody>Body</SheetBody>
+        </SheetContent>
+      </Sheet>,
+    );
+    const sheet = await screen.findByRole("dialog");
+    expect(sheet.getAttribute("data-side")).toBe("start");
+    expect(sheet.className).toContain("start-0");
+    expect(sheet.querySelector('[data-slot="sheet-body"]')?.className).toContain("p-(--px)");
+  });
+});
+
+describe("CommandDialog", () => {
+  it("returns focus to what was focused before it opened, with no trigger", async () => {
+    const user = setup();
+    function Harness() {
+      const [open, setOpen] = React.useState(false);
+      return (
+        <>
+          <Button onClick={() => setOpen(true)}>Search</Button>
+          <CommandDialog onOpenChange={setOpen} open={open}>
+            <CommandInput placeholder="Type" />
+            <CommandList>
+              <CommandItem>One</CommandItem>
+            </CommandList>
+          </CommandDialog>
+        </>
+      );
+    }
+    render(<Harness />);
+    const opener = screen.getByRole("button", { name: "Search" });
+    await user.click(opener);
+    await screen.findByRole("dialog");
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(opener).toHaveFocus();
+  });
+
+  it("dims only a disabled row: cmdk writes data-disabled=\"false\" on every enabled one", async () => {
+    render(
+      <CommandDialog open>
+        <CommandList>
+          <CommandItem>One</CommandItem>
+          <CommandItem disabled>Two</CommandItem>
+        </CommandList>
+      </CommandDialog>,
+    );
+    const [one, two] = await screen.findAllByRole("option");
+    expect(one).toHaveAttribute("data-disabled", "false");
+    for (const row of [one, two]) {
+      expect(row.className).toContain("data-[disabled=true]:disabled-dim");
+      expect(row.className.split(" ")).not.toContain("disabled-dim");
+    }
+    expect(two).toHaveAttribute("data-disabled", "true");
+  });
+
+  it("lets the caller's onCloseAutoFocus decide, and forwards filter", async () => {
+    const user = setup();
+    const filter = vi.fn(() => 1);
+    const onCloseAutoFocus = vi.fn((event: Event) => event.preventDefault());
+    function Harness() {
+      const [open, setOpen] = React.useState(true);
+      return (
+        <CommandDialog filter={filter} onCloseAutoFocus={onCloseAutoFocus} onOpenChange={setOpen} open={open}>
+          <CommandInput placeholder="Type" />
+          <CommandList>
+            <CommandItem>One</CommandItem>
+          </CommandList>
+        </CommandDialog>
+      );
+    }
+    render(<Harness />);
+    await user.type(await screen.findByPlaceholderText("Type"), "o");
+    expect(filter).toHaveBeenCalled();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(onCloseAutoFocus).toHaveBeenCalledTimes(1));
   });
 });

@@ -5,16 +5,7 @@ import { AlertCircleIcon, ArchiveIcon, MoreHorizontalIcon, PlusIcon, RotateCcwIc
 import { toast } from "sonner";
 
 import type { ConversationSummary } from "@/components/agent/core/conversations";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { AlertDialogConfirm } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -35,7 +26,6 @@ import {
   SidebarMenuItem,
   SidebarMenuSkeleton,
 } from "@/components/ui/sidebar";
-import { TooltipProvider } from "@/components/ui/tooltip";
 
 export type WorkspaceHistoryProps = {
   items: ConversationSummary[];
@@ -190,7 +180,7 @@ export const WorkspaceHistory = React.memo(function WorkspaceHistory({
           // An optical row in the group's inset: the mark on the first line,
           // the retry under the words.
           <SidebarGroup>
-            <div role="alert" className="optical-row optical-md type-small rounded-md text-muted-foreground">
+            <div role="alert" className="optical-row optical-md type-small text-muted-foreground">
               <Icon icon={AlertCircleIcon} size="sm" tone="error" aria-hidden />
               <div className="flex min-w-0 flex-col items-start gap-2">
                 <p>{error}</p>
@@ -262,22 +252,17 @@ export const WorkspaceHistory = React.memo(function WorkspaceHistory({
           ))
         )}
       </SidebarContent>
-      {/* AlertDialogConfirm's parts, so the dialog can hand focus back
-          (`onCloseAutoFocus`) instead of dropping it on the page. */}
-      <AlertDialog open={pendingDelete !== null} onOpenChange={(open) => !open && setPendingDelete(null)}>
-        <AlertDialogContent onCloseAutoFocus={restoreAfterDialog}>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete this conversation?</AlertDialogTitle>
-            {pendingDelete?.title ? <AlertDialogDescription>{pendingDelete.title}</AlertDialogDescription> : null}
-          </AlertDialogHeader>
-          <TooltipProvider>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={() => pendingDelete && remove(pendingDelete)}>Delete</AlertDialogAction>
-            </AlertDialogFooter>
-          </TooltipProvider>
-        </AlertDialogContent>
-      </AlertDialog>
+      {/* The dialog hands focus back itself (`onCloseAutoFocus`): to the next
+          conversation after a delete, to the row's actions after a cancel. */}
+      <AlertDialogConfirm
+        open={pendingDelete !== null}
+        onOpenChange={(open) => !open && setPendingDelete(null)}
+        onCloseAutoFocus={restoreAfterDialog}
+        title="Delete this conversation?"
+        description={pendingDelete?.title || undefined}
+        action="Delete"
+        onConfirm={() => pendingDelete && remove(pendingDelete)}
+      />
     </>
   );
 });

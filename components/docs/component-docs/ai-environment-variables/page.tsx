@@ -181,6 +181,7 @@ export const spec: ComponentDocSpec = {
                 { k: "timeout?", v: "number, default 2000. How long the check or alert glyph stays." },
                 { k: "onCopy?", v: "() => void." },
                 { k: "onError?", v: "(error: Error) => void. Called when the Clipboard API is missing or rejects." },
+                { k: "write?", v: "(text: string) => Promise<void>. Where the text goes instead of the system clipboard (an embedding host, a specimen showing copied and failed); a rejection is the failed state. Passed to useCopyToClipboard." },
                 { k: "children?", v: "ReactNode. Replaces the glyph." },
               ]}
             />

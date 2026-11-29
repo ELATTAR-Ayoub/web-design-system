@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 import { Menubar as MenubarPrimitive } from "radix-ui"
 
@@ -277,10 +275,10 @@ function MenubarSubContent({
     <MenubarPrimitive.SubContent
       data-slot="menubar-sub-content"
       className={cn(
-          menuPanelClassName,
-          "z-50 max-h-(--radix-menubar-content-available-height) min-w-40 origin-(--radix-menubar-content-transform-origin) overflow-x-hidden overflow-y-auto data-open:anim-open data-closed:anim-close",
-          className
-        )}
+        menuPanelClassName,
+        "z-50 max-h-(--radix-menubar-content-available-height) min-w-40 origin-(--radix-menubar-content-transform-origin) overflow-x-hidden overflow-y-auto data-open:anim-open data-closed:anim-close",
+        className
+      )}
       {...props}
     />
   )

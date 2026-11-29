@@ -60,6 +60,25 @@ describe("EffortSlider", () => {
     expect(onValueChange).toHaveBeenLastCalledWith("Low");
   });
 
+  it("runs from the inline start in a right-to-left page", () => {
+    const onValueChange = vi.fn();
+    render(
+      <div dir="rtl" style={{ direction: "rtl" }}>
+        <EffortSlider efforts={LEVELS} value="Medium" onValueChange={onValueChange} />
+      </div>,
+    );
+    const slider = screen.getByRole("slider", { name: "Effort" });
+    fireEvent.keyDown(slider, { key: "ArrowLeft" });
+    expect(onValueChange).toHaveBeenLastCalledWith("High");
+    fireEvent.keyDown(slider, { key: "ArrowUp" });
+    expect(onValueChange).toHaveBeenLastCalledWith("High");
+    slider.getBoundingClientRect = () => ({ left: 0, right: 200, width: 200 }) as DOMRect;
+    fireEvent.pointerDown(slider, { clientX: 0, button: 0, pointerId: 1 });
+    expect(onValueChange).toHaveBeenLastCalledWith("Max");
+    const thumb = slider.querySelector("[data-slot=effort-thumb]") as HTMLElement;
+    expect(thumb.style.insetInlineStart).toContain("calc(");
+  });
+
   it("follows a drag only while the primary button is held", () => {
     const { slider, onValueChange } = setup("Low");
     slider.getBoundingClientRect = () => ({ left: 0, width: 200 }) as DOMRect;

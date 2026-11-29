@@ -49,7 +49,6 @@ function Checkbox({
         "group/checkbox peer",
         checkboxControlClassName,
         selectionControlStates,
-        "group-has-disabled/field:opacity-40",
         "data-[state=checked]:bg-action data-[state=checked]:text-action-foreground data-[state=checked]:ring-0 enabled:data-[state=checked]:hover:brightness-[.92]",
         "data-[state=indeterminate]:bg-action data-[state=indeterminate]:text-action-foreground data-[state=indeterminate]:ring-0 enabled:data-[state=indeterminate]:hover:brightness-[.92]",
         className

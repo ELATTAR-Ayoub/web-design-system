@@ -148,12 +148,12 @@ export function CountryField() {
                   <NativeSelectOption value="us">United States</NativeSelectOption>
                 </NativeSelect>
               </StateCell>
-              <StateCell label="hover" note="The field fills with the accent">
+              <StateCell label="hover" note="Live: the field fills with the accent under the pointer">
                 <NativeSelect aria-label="Hover" defaultValue="us">
                   <NativeSelectOption value="us">United States</NativeSelectOption>
                 </NativeSelect>
               </StateCell>
-              <StateCell label="focus-visible" note="Ring on keyboard focus">
+              <StateCell label="focus-visible" note="Live: Tab to it for the 2px ring">
                 <NativeSelect aria-label="Focus" defaultValue="us">
                   <NativeSelectOption value="us">United States</NativeSelectOption>
                 </NativeSelect>

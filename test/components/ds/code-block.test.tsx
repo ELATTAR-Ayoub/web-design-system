@@ -130,3 +130,22 @@ describe("CodeBlock: theme-aware highlighting", () => {
     }
   });
 });
+
+describe("CodeBlock corner", () => {
+  it("is concentric: the copy button takes the block's --inner-r", () => {
+    const { container } = render(<CodeBlock code="npm i" language="bash" />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.className).toContain("concentric");
+    expect(root.className).toContain("[--outer-r:var(--radius-xl)]");
+    expect(container.querySelector("button")?.className).toContain("rounded-inner");
+  });
+
+  it("lets a caller restate the outer radius", () => {
+    const { container } = render(
+      <CodeBlock code="npm i" className="rounded-md [--outer-r:var(--radius-md)]" />,
+    );
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.className).toContain("[--outer-r:var(--radius-md)]");
+    expect(root.className).not.toContain("[--outer-r:var(--radius-xl)]");
+  });
+});

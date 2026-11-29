@@ -146,7 +146,15 @@
      --outer-r   the container's radius (default its `--radius-xl`)
      --inset     the space to the child (default the container's `--py`)   */
 @utility concentric {
-  --inner-r: max(0px, calc(var(--outer-r) - var(--inset, var(--py))));
+  /* While the child sits in the corner (fit > 0) it is the formula. Once the
+     inset reaches the corner (fit <= 0) the corners no longer share a curve
+     and the child takes one ladder step below the container (outer − 4px),
+     never square. The clamp switches between the two without a branch. */
+  --fit: calc(var(--outer-r) - var(--inset, var(--py)));
+  --inner-r: calc(
+    max(0px, var(--fit)) +
+      clamp(0px, (1px - var(--fit)) * 999, var(--outer-r) - var(--spacing))
+  );
 }
 
 @utility rounded-inner {
@@ -369,6 +377,22 @@
   }
 }
 
+/* The focus ring drawn unconditionally, for a specimen that shows the focus
+   state at rest. */
+@utility focus-ring-shown {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* A focusable wrapper whose ring belongs on a child row (a tree item whose
+   row is `[data-focus-target]`). */
+@utility focus-ring-child {
+  &:focus-visible > [data-focus-target] {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
 /* An invalid control: a 1.5px ring in the destructive hue. */
 @utility invalid-ring {
   &[aria-invalid="true"],
@@ -449,12 +473,21 @@
 /* The one disabled look: no pointer, 40% opacity, for the native attribute
    and for `aria-disabled` alike. */
 @utility disabled-dim {
+  /* cmdk writes data-disabled="false" on enabled rows, so "false" is not
+     disabled. */
   &:disabled,
   &[aria-disabled="true"],
-  &[data-disabled] {
+  &[data-disabled]:not([data-disabled="false"]) {
     pointer-events: none;
     opacity: 0.4;
   }
+}
+
+/* The disabled look on its own, for a dim triggered from a parent or a peer:
+   `group-data-[disabled=true]:dim`, `peer-disabled:dim`. */
+@utility dim {
+  pointer-events: none;
+  opacity: 0.4;
 }
 
 /* ── Dot grid ─────────────────────────────────────────────────────────────────

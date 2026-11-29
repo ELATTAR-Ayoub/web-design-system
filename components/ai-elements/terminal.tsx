@@ -118,12 +118,16 @@ export type TerminalCopyButtonProps = ComponentProps<typeof Button> & {
   onCopy?: () => void;
   onError?: (error: Error) => void;
   timeout?: number;
+  /** Where the text goes instead of the system clipboard (an embedding host,
+   * a docs specimen showing copied / failed). Defaults to the clipboard. */
+  write?: (text: string) => Promise<void>;
 };
 
 export const TerminalCopyButton = ({
   onCopy,
   onError,
   timeout = 2000,
+  write,
   children,
   className,
   "aria-label": ariaLabel,
@@ -133,7 +137,7 @@ export const TerminalCopyButton = ({
 
   // Vendored change: a failed copy shows on the button as well as through
   // `onError`, then returns to idle.
-  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError, write });
   const copyToClipboard = useCallback(() => copy(output), [copy, output]);
 
   return (
@@ -220,7 +224,7 @@ export const TerminalContent = ({
           {/* Vendored change: output renders through our own TerminalText (lib/terminal-text.tsx) as term-* classes, not an ANSI package with inline colours. */}
           <TerminalText>{output}</TerminalText>
           {isStreaming && (
-            <span className="anim-caret ml-0.5 inline-block h-4 w-2 bg-ink-foreground" />
+            <span className="anim-caret ms-0.5 inline-block h-4 w-2 bg-ink-foreground" />
           )}
         </pre>
         ))}
@@ -254,7 +258,7 @@ export const Terminal = ({
       <div
         className={cn(
           // Vendored change: a terminal is an ink surface in both themes.
-          "flex flex-col overflow-hidden rounded-[var(--inner-r,var(--radius-xl))] bg-ink text-ink-foreground",
+          "flex flex-col overflow-hidden rounded-inner bg-ink text-ink-foreground",
           className
         )}
         {...props}

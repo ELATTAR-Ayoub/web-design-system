@@ -194,6 +194,9 @@ function handOffFocus(from: HTMLElement, stillCanScroll: boolean, to: string) {
     ?.focus()
 }
 
+// The arrows centre on the cross axis by auto margins between both insets,
+// sized to fit (an absolute box between two insets would stretch), so the
+// press translate never fights a centring transform.
 function CarouselPrevious({
   className,
   variant = "secondary",
@@ -210,8 +213,8 @@ function CarouselPrevious({
       className={cn(
         "absolute touch-manipulation",
         orientation === "horizontal"
-          ? "inset-y-0 -start-12 my-auto rtl:rotate-180"
-          : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
+          ? "inset-y-0 -start-12 my-auto h-fit rtl:rotate-180"
+          : "inset-x-0 -top-12 mx-auto w-fit rotate-90",
         className
       )}
       disabled={!canScrollPrev}
@@ -243,8 +246,8 @@ function CarouselNext({
       className={cn(
         "absolute touch-manipulation",
         orientation === "horizontal"
-          ? "inset-y-0 -end-12 my-auto rtl:rotate-180"
-          : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
+          ? "inset-y-0 -end-12 my-auto h-fit rtl:rotate-180"
+          : "inset-x-0 -bottom-12 mx-auto w-fit rotate-90",
         className
       )}
       disabled={!canScrollNext}

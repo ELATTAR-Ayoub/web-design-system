@@ -147,10 +147,10 @@ export function ShippingNoteField() {
               <StateCell label="rest" note="Empty: the placeholder says what goes here">
                 <Textarea placeholder="Shipping note" aria-label="Rest" />
               </StateCell>
-              <StateCell label="hover" note="The field fills with the accent">
+              <StateCell label="hover" note="The field fills with the accent" forced="hover">
                 <Textarea placeholder="Shipping note" aria-label="Hover" />
               </StateCell>
-              <StateCell label="focus-visible" note="Ring on keyboard focus">
+              <StateCell label="focus-visible" note="Keyboard focus: the 2px ring, 2px off the field" forced="focus">
                 <Textarea placeholder="Shipping note" aria-label="Focus" />
               </StateCell>
               <StateCell label="filled">

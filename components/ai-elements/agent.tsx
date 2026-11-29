@@ -55,9 +55,10 @@ export type AgentContentProps = ComponentProps<"div">;
 export const AgentContent = memo(
   ({ className, ...props }: AgentContentProps) => (
     // The card body every ai-elements card shares: 8 in at the sides and the
-    // bottom, so the bands it nests take 18 − 8 = 10 (`--inner-r`). The
+    // bottom, so the bands it nests take 18 − 8 = 10 (`disclosure-body` hands
+    // it down as `--inner-r`; they read it with `rounded-inner`). The
     // section labels carry the text inset instead.
-    <div className={cn("disclosure-body flex flex-col gap-5 [--inner-r:calc(var(--radius-2xl)-var(--spacing)*2)]", className)} {...props} />
+    <div className={cn("disclosure-body flex flex-col gap-5", className)} {...props} />
   )
 );
 
@@ -71,7 +72,7 @@ export const AgentInstructions = memo(
       <span className={SECTION_LABEL}>Instructions</span>
       {/* A text band on the optical-xl rhythm of the 16px body: the same
           space above the words as beside them. */}
-      <p className="optical-inline optical-xl rounded-[var(--inner-r,var(--radius-lg))] bg-background py-(--py) type-body text-muted-foreground">
+      <p className="optical-inline optical-xl rounded-inner bg-background py-(--py) type-body text-muted-foreground">
         {children}
       </p>
     </div>
@@ -100,11 +101,11 @@ export const AgentTool = memo(
 
     return (
       <AccordionItem
-        className={cn("rounded-[var(--inner-r,var(--radius-lg))] bg-background", className)}
+        className={cn("rounded-inner bg-background", className)}
         value={value}
         {...props}
       >
-        <AccordionTrigger className="rounded-[var(--inner-r,var(--radius-lg))]">
+        <AccordionTrigger className="rounded-inner">
           {tool.description ?? "No description"}
         </AccordionTrigger>
         {/* The accordion's own inset: the schema lines up under the trigger's

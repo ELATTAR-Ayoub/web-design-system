@@ -18,7 +18,7 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "checkbox",
   omitted: {
-    responsive: "A checkbox is a fixed 20px filled box (bg-muted with an inset hairline ring) whose hit area is extended to 44 × 36px via after:-inset-x-3 after:-inset-y-2, regardless of viewport: there is no breakpoint at which it resizes, and no layout of its own to reflow: it takes whatever width Field or the caller's row gives it.",
+    responsive: "A checkbox is a fixed 20px filled box (bg-muted with an inset hairline ring) whose hit area is extended to 44 × 44px by hit-area (12px past the box on every side), regardless of viewport: there is no breakpoint at which it resizes, and no layout of its own to reflow: it takes whatever width Field or the caller's row gives it.",
   },
   sections: [
     {
@@ -314,7 +314,7 @@ export function TermsField() {
                 },
                 {
                   k: "Target size",
-                  v: "Drawn at 20px, but the hit area is extended with after:-inset-x-3 after:-inset-y-2 to 44px wide by 36px tall without changing the visual box; in a Field row the label is a second, larger target for the same control.",
+                  v: "Drawn at 20px, but hit-area extends the target 12px past the box on every side, to 44 × 44px, without changing the visual box; in a Field row the label is a second, larger target for the same control.",
                 },
               ]}
             />

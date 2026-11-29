@@ -133,9 +133,9 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "title?", v: 'string, default "No messages yet". type-nav.' },
                 { k: "description?", v: 'string, default "Start a conversation to see messages here". type-small, muted. Pass "" to drop it.' },
-                { k: "icon?", v: "ReactNode, shown above the title on a 52px muted disc in the muted colour. Ignored when children is set." },
+                { k: "icon?", v: "ReactNode, shown above the title in EmptyMedia variant icon: a 40px disc (optical-lg pill), here on the muted fill, in the muted colour. Ignored when children is set." },
                 { k: "children?", v: "ReactNode. Replaces the whole default layout; the workspace puts its heading and starter suggestions here." },
-                { k: "…div props", v: "Base class: flex size-full flex-col items-center justify-center gap-3 p-8 text-center." },
+                { k: "…div props", v: "The system Empty, size-full on a transparent ground (the log is already the page background), so its layout and padding are Empty's own, not re-set here." },
               ]}
             />
           ),
@@ -207,7 +207,7 @@ export const spec: ComponentDocSpec = {
               </p>
               <p className="mt-3">
                 The vendored changes: the scroll and download buttons dropped the arbitrary centring (<Code>left-[50%]
-                translate-x-[-50%]</Code> became <Code>left-1/2 -translate-x-1/2</Code>) and the redundant{" "}
+                translate-x-[-50%]</Code> became <Code>inset-x-0 mx-auto w-fit</Code>, the same place in either writing direction and no transform to fight the press motion) and the redundant{" "}
                 <Code>rounded-full</Code> and dark-mode background overrides, since Button&apos;s variants already
                 carry their radius and themed colours; both carry a default accessible name; and the download button disables itself on an empty
                 thread. The empty state uses type-nav and type-small, and the icons go through the system

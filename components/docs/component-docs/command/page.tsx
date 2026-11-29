@@ -205,6 +205,8 @@ export function GlobalPalette() {
                 { k: "description", v: 'string, default "Search for a command to run...". Rendered sr-only via DialogDescription.' },
                 { k: "showCloseButton", v: "boolean, default false: the palette closes on Escape or outside click, not a visible ✕." },
                 { k: "open / onOpenChange / defaultOpen", v: "Forwarded to the underlying Dialog. Use open/onOpenChange for the Ctrl+K pattern in Usage." },
+                { k: "onCloseAutoFocus / onOpenAutoFocus", v: "Forwarded to the DialogContent. By default, closing returns focus to whatever was focused before the palette opened (a palette opened by a shortcut has no trigger for Radix to return to); a caller's onCloseAutoFocus that calls event.preventDefault() decides instead." },
+                { k: "filter / shouldFilter / loop / value / onValueChange …", v: "Every cmdk Command prop, forwarded to the palette's Command. The docs search passes a filter that ranks title matches above description matches." },
               ]}
             />
           ),
@@ -387,7 +389,7 @@ export function GlobalPalette() {
                 { k: "Home / End", v: "Jumps to the first / last item." },
                 { k: "Enter", v: "Runs the highlighted item's onSelect." },
                 { k: "Typing", v: "Filters the list; the input never loses focus to the list." },
-                { k: "Escape (CommandDialog only)", v: "Closes the palette: handled by the underlying Dialog, not by Command itself; an inline Command has no Escape behaviour of its own." },
+                { k: "Escape (CommandDialog only)", v: "Closes the palette: handled by the underlying Dialog, not by Command itself; an inline Command has no Escape behaviour of its own. Focus goes back to the element that was focused before it opened." },
               ]}
             />
           ),
@@ -419,7 +421,7 @@ export function GlobalPalette() {
                 },
                 {
                   k: "RTL",
-                  v: "CommandShortcut is ml-auto, which resolves to the trailing edge under an RTL DirectionProvider along with the rest of the row; nothing in command.tsx hard-codes a physical left/right.",
+                  v: "CommandShortcut is ms-auto (a logical margin), so it sits at the trailing edge under an RTL DirectionProvider along with the rest of the row; nothing in command.tsx hard-codes a physical left/right.",
                 },
               ]}
             />

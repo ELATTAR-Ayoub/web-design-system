@@ -11,7 +11,7 @@ import {
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { FORCED, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { BuyerSurveySpecimen } from "./questionnaire-survey-specimen";
 import { meta } from "./meta";
@@ -337,7 +337,7 @@ export function BuyerSurvey() {
                   <QuestionnaireItem name="s-hover">
                     <QuestionnaireTitle>Pick one</QuestionnaireTitle>
                     <QuestionnaireChoices>
-                      <QuestionnaireChoice value="a">Option A</QuestionnaireChoice>
+                      <QuestionnaireChoice value="a" className={FORCED.hover}>Option A</QuestionnaireChoice>
                       <QuestionnaireChoice value="b">Option B</QuestionnaireChoice>
                     </QuestionnaireChoices>
                   </QuestionnaireItem>
@@ -348,7 +348,7 @@ export function BuyerSurvey() {
                   <QuestionnaireItem name="s-focus">
                     <QuestionnaireTitle>Pick one</QuestionnaireTitle>
                     <QuestionnaireChoices>
-                      <QuestionnaireChoice value="a">Option A</QuestionnaireChoice>
+                      <QuestionnaireChoice value="a" className={FORCED.focus}>Option A</QuestionnaireChoice>
                       <QuestionnaireChoice value="b">Option B</QuestionnaireChoice>
                     </QuestionnaireChoices>
                   </QuestionnaireItem>

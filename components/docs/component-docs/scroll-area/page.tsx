@@ -249,7 +249,7 @@ export function PossibleHits() {
                   <StateRows />
                 </ScrollArea>
               </StateCell>
-              <StateCell label="focus-visible" note="Ring on keyboard focus">
+              <StateCell label="focus-visible" note="Live: Tab into it for the inset ring">
                 <ScrollArea className="h-20 w-32" aria-label="Focus-visible state example">
                   <StateRows />
                 </ScrollArea>

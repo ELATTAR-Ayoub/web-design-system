@@ -292,7 +292,7 @@ export function RevenueCard() {
                 { k: "hint", v: 'string. The trailing comparison, e.g. "vs last month". Replaced by message in the error and empty states.' },
                 { k: "state", v: '"ready" | "loading" | "error" | "empty". Default: "ready".' },
                 { k: "message", v: "string. What failed, or why there is nothing yet: shown in place of hint when state is \"error\" or \"empty\"." },
-                { k: "disabled", v: "boolean. Default: false. Applies opacity-45 and sets aria-disabled / data-disabled." },
+                { k: "disabled", v: "boolean. Default: false. Applies disabled-dim (40%) and sets aria-disabled / data-disabled." },
                 { k: "className", v: "Merged onto the root." },
               ]}
             />
@@ -393,7 +393,7 @@ export function RevenueCard() {
               items={[
                 { k: "Direction", v: "StatDeltaMark carries the direction three ways before colour: the glyph's shape (up/down/flat), the sign written onto the number, and a visually-hidden word (sr-only \"Up,\" / \"Down,\" / \"No change,\") for assistive tech." },
                 { k: "Blank states", v: "In error and empty, the figure renders an em dash marked aria-hidden, paired with a visually hidden \"No value\": so assistive tech never reads a bare dash as the number." },
-                { k: "disabled", v: "Sets both aria-disabled and data-disabled; opacity-45 is the only visual change, and is contrast-exempt per WCAG 2.1 SC 1.4.3: disabled content only has to read as unavailable." },
+                { k: "disabled", v: "Sets both aria-disabled and data-disabled; the 40% disabled-dim is the only visual change, and is contrast-exempt per WCAG 2.1 SC 1.4.3: disabled content only has to read as unavailable." },
                 { k: "Role", v: "Stat renders plain <div> and <p> elements. It carries no landmark or live-region role, so a loading→ready transition is not announced on its own; compose one where that matters." },
               ]}
             />

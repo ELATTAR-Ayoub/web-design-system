@@ -123,7 +123,7 @@ function QuestionnaireChoice({
         // indicator centred on the label's first line with the same space on
         // every side, the label free to wrap.
         "group/questionnaire-choice optical-row optical-xl relative cursor-pointer rounded-lg bg-muted text-start type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter select-none hover:bg-accent focus-ring-within invalid-ring data-checked:ring-[1.5px] data-checked:ring-action-ink",
-        "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-40",
+        "disabled-dim",
         className
       )}
       render={(renderProps, state) => (
@@ -172,27 +172,28 @@ function QuestionnaireChoice({
                     button centres in it and overflows it evenly, so it sits on
                     the first line without a negative margin. */}
                 <span data-slot="questionnaire-choice-reason" className="ms-auto flex h-(--lh) shrink-0 items-center">
-                <PopoverTrigger asChild>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon-xs"
-                    disabled={!disabled}
-                    aria-hidden={!disabled}
-                    tabIndex={disabled ? 0 : -1}
-                    // Keep the click from toggling the choice.
-                    onClick={(event) => event.stopPropagation()}
-                    className={cn(
-                      // pointer-events-auto: the disabled choice sets pointer-events-none on everything inside it.
-                      // The circle is the 28 box's own pill; the hit area
-                      // reaches 44 on every side.
-                      "pointer-events-auto z-20 optical-pill text-muted-foreground hit-area [--hit-block:--spacing(2)] [--hit-inline:--spacing(2)]",
-                      !disabled && "invisible"
-                    )}
-                  >
-                    <Icon icon={Info} size="sm" label="Why is this disabled" />
-                  </Button>
-                </PopoverTrigger>
+                  <PopoverTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-xs"
+                      disabled={!disabled}
+                      aria-hidden={!disabled}
+                      tabIndex={disabled ? 0 : -1}
+                      // Keep the click from toggling the choice.
+                      onClick={(event) => event.stopPropagation()}
+                      className={cn(
+                        // pointer-events-auto: the disabled choice sets
+                        // pointer-events-none on everything inside it. The
+                        // circle is the 28 box's own pill; the hit area
+                        // reaches 44 on every side.
+                        "pointer-events-auto z-20 optical-pill text-muted-foreground hit-area [--hit-block:--spacing(2)] [--hit-inline:--spacing(2)]",
+                        !disabled && "invisible"
+                      )}
+                    >
+                      <Icon icon={Info} size="sm" label="Why is this disabled" />
+                    </Button>
+                  </PopoverTrigger>
                 </span>
                 <PopoverContent className="w-64" aria-label="Why this is disabled">
                   <p className="type-small text-popover-foreground">

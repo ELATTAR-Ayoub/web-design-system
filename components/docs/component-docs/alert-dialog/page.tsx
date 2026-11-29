@@ -445,6 +445,10 @@ export function CloseAccount() {
                   v: "\"default\" · \"sm\". Default: \"default\". Both cap at max-w-xs below sm; default grows to sm:max-w-sm, sm stays at max-w-xs and grids its footer into two columns instead of a row.",
                 },
                 {
+                  k: "Panel inset",
+                  v: "rounded-2xl bg-popover padded by p-(--px), the header title's own optical inset (the panel sets the h4 metrics with optical-vars optical-lg), so any body text shares the title's edge; the header and footer bands bleed back out by the same --px.",
+                },
+                {
                   k: "...props",
                   v: "Every Radix AlertDialogPrimitive.Content prop except onPointerDownOutside and onInteractOutside, which the primitive itself overrides to preventDefault: see Accessibility.",
                 },
@@ -553,6 +557,7 @@ export function CloseAccount() {
                   k: "children",
                   v: "The trigger, made the AlertDialogTrigger with asChild. Leave it out and drive open / onOpenChange instead: the way to confirm from a menu item, which closes its menu before the dialog opens.",
                 },
+                { k: "onCloseAutoFocus", v: "(event) => void. Optional. Passed to the content: where focus goes when the dialog closes. Radix returns it to the trigger; a confirmation driven by open / onOpenChange (no trigger, or a trigger that is gone after the delete) calls event.preventDefault() and focuses the next sensible element itself." },
                 { k: "...props", v: "Every AlertDialog root prop: open, defaultOpen, onOpenChange." },
               ]}
             />

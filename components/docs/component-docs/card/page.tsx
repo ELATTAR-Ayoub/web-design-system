@@ -299,6 +299,7 @@ export function CompetitionCard() {
               items={[
                 { k: "size", v: '"default" | "sm". Default: "default". Drives the shared --card-spacing custom property (20px, or 16px at sm) every child region reads its padding and gap from.' },
                 { k: "Surface", v: "A filled muted surface, rounded-xl, no border and no shadow: space and fill, never lines. A leading or trailing img is clipped to the card's corners." },
+                { k: "Nested radius", v: "The card hands what sits in its padding (a code block, a well, a header or footer fill) --inner-r, read with rounded-inner: card corner minus the inset while the inset is inside the corner (an 18px card padded 16 gives 2); once the inset reaches the corner the curves no longer meet, so the nested surface takes the ladder step below the card's (xl to lg, 2xl to xl), never square. At the default 14px corner and 20px padding that is lg." },
                 { k: "...props", v: "Every native <div> attribute, forwarded directly." },
               ]}
             />

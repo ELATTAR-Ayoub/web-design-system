@@ -20,6 +20,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
 } from "react";
 import type {
   BundledLanguage,
@@ -78,8 +79,8 @@ const LINE_NUMBER_CLASSES = cn(
   "before:inline-block",
   "before:[counter-increment:line]",
   "before:w-8",
-  "before:mr-4",
-  "before:text-right",
+  "before:me-4",
+  "before:text-end",
   "before:text-ink-faint",
   "before:select-none"
 );
@@ -300,8 +301,9 @@ export const CodeBlockContainer = ({
   <div
     className={cn(
       // Its own corner is 14 (xl); nested in a card it takes the card's
-      // concentric radius, which the card hands down as `--inner-r`.
-      "group relative w-full overflow-hidden rounded-[var(--inner-r,var(--radius-xl))] bg-ink text-ink-foreground",
+      // concentric radius, which the card hands down as `--inner-r`
+      // (`rounded-inner`).
+      "group relative w-full overflow-hidden rounded-inner bg-ink text-ink-foreground",
       className
     )}
     data-language={language}
@@ -366,6 +368,8 @@ export const CodeBlockActions = ({
   </div>
 );
 
+const subscribeNever = () => () => {};
+
 export const CodeBlockContent = ({
   code,
   language,
@@ -377,10 +381,16 @@ export const CodeBlockContent = ({
 }) => {
   const rawTokens = useMemo(() => createRawTokens(code), [code]);
 
-  // Vendored change: highlighting is skipped on the server so both first renders start raw (no hydration mismatch).
+  // Vendored change: the server and the hydrating render both paint the raw
+  // text, and colour comes after (a cached highlight on the very next render,
+  // otherwise when the highlighter lands). `typeof window` in render was not
+  // enough: a client whose cache already held the block hydrated it coloured
+  // over the server's plain markup. Mounted after hydration (a client-side
+  // navigation) the store reads true at once, so a cached block never flashes.
+  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
   const syncTokens = useMemo(
-    () => (typeof window === "undefined" ? null : highlightCode(code, language)) ?? rawTokens,
-    [code, language, rawTokens]
+    () => (hydrated ? highlightCode(code, language) : null) ?? rawTokens,
+    [hydrated, code, language, rawTokens]
   );
 
   const [asyncTokens, setAsyncTokens] = useState<TokenizedCode | null>(null);

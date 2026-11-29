@@ -17,7 +17,7 @@ import {
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, FORCED, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -313,7 +313,7 @@ export function SortSelect() {
               </StateCell>
               <StateCell label="focus-visible" note="Ring on keyboard focus">
                 <Select defaultValue="a">
-                  <SelectTrigger className="w-40" aria-label="Focus">
+                  <SelectTrigger className={`w-40 ${FORCED.focus}`} aria-label="Focus">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

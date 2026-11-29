@@ -3,10 +3,14 @@ import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
-// One radius and one inset. `--inner-r` is the concentric radius for a surface
-// nested in the card's padding (a code block, a well, a header fill): the
-// card's corner minus its inset, clamped at 0. Flush children (a leading or
-// trailing image) take the card's own `--card-r`.
+// One radius and one inset. `--inner-r` is the radius the card hands a surface
+// nested in its padding (a code block, a well, a header or footer fill): the
+// guide's formula, card corner minus inset, while the inset is inside the
+// corner (an 18px card padded 16 gives 2); once the inset reaches the corner
+// the curves no longer meet, so the surface takes the ladder step below the
+// card's instead (xl → lg, 2xl → xl), never square. `--card-fit` is the
+// formula; the clamp term adds the step back only when it is 0 or less. Flush
+// children (a leading or trailing image) take the card's own `--card-r`.
 function Card({
   className,
   size = "default",
@@ -17,7 +21,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--card-r) bg-muted py-(--card-spacing) type-small text-foreground [--card-r:var(--radius-xl)] [--card-spacing:--spacing(5)] [--inner-r:max(0px,calc(var(--card-r)-var(--card-spacing)))] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-(--card-r) *:[img:last-child]:rounded-b-(--card-r)",
+        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--card-r) bg-muted py-(--card-spacing) type-small text-foreground [--card-r:var(--radius-xl)] [--card-spacing:--spacing(5)] [--card-fit:calc(var(--card-r)-var(--card-spacing))] [--inner-r:calc(max(0px,var(--card-fit))+clamp(0px,(1px-var(--card-fit))*999,var(--card-r)-var(--spacing)))] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-(--card-r) *:[img:last-child]:rounded-b-(--card-r)",
         className
       )}
       {...props}

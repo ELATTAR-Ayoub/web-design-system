@@ -2,13 +2,13 @@ import Link from "next/link";
 
 import {
   Code,
-  CommandBlock,
   DsPageHeader,
   DsSection,
   Meta,
   Note,
   PageFootNav,
 } from "@/components/ds/kit";
+import { CommandBlock } from "@/components/ds/code-block";
 import { findCategory } from "@/lib/ds/nav";
 import { commandFor } from "@/lib/ds/registry";
 

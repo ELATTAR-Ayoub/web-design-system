@@ -78,8 +78,10 @@ describe("Tool — concentric body (cycle 4)", () => {
       </Tool>,
     );
     const content = screen.getByTestId("content");
-    expect(content).toHaveClass("disclosure-body", "[--inner-r:calc(var(--radius-2xl)-var(--spacing)*2)]");
+    // `disclosure-body` itself sets `--inner-r` (18 − 8); no local copy.
+    expect(content).toHaveClass("disclosure-body");
+    expect(content.className).not.toContain("--inner-r");
     expect(content.className).not.toMatch(/\bpx-2\b|\bpb-2\b/);
-    expect(screen.getByRole("alert")).toHaveClass("rounded-[var(--inner-r,var(--radius-xl))]");
+    expect(screen.getByRole("alert")).toHaveClass("rounded-inner");
   });
 });

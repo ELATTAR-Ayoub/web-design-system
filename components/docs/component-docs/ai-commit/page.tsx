@@ -122,7 +122,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "Commit", v: "Collapsible props (open, defaultOpen, onOpenChange); className is merged onto a filled rounded-2xl bg-muted card with no border." },
                 { k: "CommitHeader", v: "CollapsibleTrigger props; rendered as a div (asChild, role=\"button\", tabIndex 0, Enter and Space toggle) that is the shared disclosure-row at optical-lg (40px on one line), rounded-2xl to match the card it is flush with, with a trailing chevron that turns when open." },
-                { k: "CommitContent", v: "CollapsibleContent props; 8px in from the card on three sides (px-2 pb-2), no rule; opens with the shared height animation." },
+                { k: "CommitContent", v: "CollapsibleContent props; 8px in from the card on three sides (disclosure-body, which also hands its contents the 18 − 8 = 10 corner), no rule; opens with the shared height animation." },
               ]}
             />
           ),
@@ -152,6 +152,7 @@ export const spec: ComponentDocSpec = {
                 { k: "CommitActions", v: 'div props; role="group", and it stops click and key events so pressing a button does not toggle the commit.' },
                 { k: "CommitCopyButton hash", v: "string, required: what is copied." },
                 { k: "onCopy?, onError?, timeout?", v: "() => void, (error: Error) => void, number (default 2000)." },
+                { k: "write?", v: "(text: string) => Promise<void>. Where the text goes instead of the system clipboard (an embedding host, a specimen showing copied and failed); a rejection is the failed state. Passed to useCopyToClipboard." },
                 { k: "…Button props", v: "A ghost Button size=\"icon\" (a 40px square), data-state idle, copied or error; children replace the glyph. It names itself from its state (\"Copy commit hash\", \"Commit hash copied\", \"Copy failed. Try again\"); a caller's aria-label replaces all three, so leave it off unless you need different words." },
               ]}
             />

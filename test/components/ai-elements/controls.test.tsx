@@ -27,7 +27,8 @@ describe("Controls", () => {
     const root = container.querySelector(".react-flow__controls");
     expect(root).toBeInTheDocument();
     expect(root?.className).toContain("bg-background");
-    expect(root?.className).toContain("rounded-xl");
+    // Same corner geometry as Panel: 10 at the canvas corner, buttons 10 − 4.
+    expect(root).toHaveClass("concentric", "m-2!", "rounded-(--outer-r)", "[--outer-r:var(--radius-lg)]", "[&>button]:rounded-inner", "[&>button]:focus-ring");
     expect(root?.className).toContain("shadow-sm!");
     // zoom-in, zoom-out, fit-view are always rendered by default.
     expect(container.querySelectorAll(".react-flow__controls-button").length).toBeGreaterThanOrEqual(3);

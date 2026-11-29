@@ -164,7 +164,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "InlineCitationCarousel", v: "Carousel props. Holds the embla API for its children. Base class: w-full." },
                 { k: "InlineCitationCarouselContent", v: "CarouselContent props." },
-                { k: "InlineCitationCarouselItem", v: 'CarouselItem props. Base class: "w-full space-y-2 p-4 pl-8".' },
+                { k: "InlineCitationCarouselItem", v: 'CarouselItem props. Base class: "optical-row optical-xl w-full flex-col gap-y-2", its start padding the optical --px plus the 16px slide gutter of the carousel (taken back by -ms-4 on its content).' },
                 { k: "InlineCitationCarouselHeader", v: 'div props. A filled bar: "flex items-center justify-between gap-1 rounded-xl bg-muted p-1.5", concentric with the 8px icon buttons inside (14 − 6 = 8).' },
                 { k: "InlineCitationCarouselIndex", v: 'div props. type-number-sm, muted, inset by optical-inline optical-md so it lines up with the buttons\' optical box. Reads "{current}/{count}" unless children is given.' },
                 { k: "InlineCitationCarouselPrev / Next", v: 'Button props, size icon-sm (a 32px square), variant ghost, aria-label "Previous source" / "Next source". They scroll the carousel and disable themselves at the ends (read from the embla API); they do not wrap, because embla\'s own loop setting decides.' },
@@ -182,7 +182,7 @@ export const spec: ComponentDocSpec = {
                 { k: "InlineCitationSource.url?", v: "string. type-identifier, muted, truncated." },
                 { k: "InlineCitationSource.description?", v: "string. type-small, muted, clamped to three lines." },
                 { k: "InlineCitationSource.children?", v: "ReactNode, shown after the description." },
-                { k: "InlineCitationQuote", v: 'blockquote props. A filled rounded-lg bg-muted quote, px-3.5 py-2.5, type-small, italic, muted. No rule.' },
+                { k: "InlineCitationQuote", v: 'blockquote props. A filled rounded-lg bg-muted quote padded on the optical lg rhythm (optical-inline optical-lg, py-(--py)), type-small, italic, muted. No rule.' },
               ]}
             />
           ),

@@ -713,7 +713,7 @@ function ComposedForm() {
                 },
                 {
                   k: "FormLabel",
-                  v: "FieldLabel bound to the current field's id via htmlFor. Zero added styling.",
+                  v: "FieldLabel bound to the current field's id via htmlFor. While the field has an error it carries data-error=\"true\" and reads in the destructive ink, beside its FormError message; otherwise no added styling.",
                 },
                 {
                   k: "FormDescription",

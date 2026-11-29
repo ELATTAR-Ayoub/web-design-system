@@ -294,7 +294,7 @@ export function PlanChoice() {
                 },
                 {
                   k: "Target size",
-                  v: "Drawn at 20px with the same after:-inset-x-3 after:-inset-y-2 hit-area extension as Checkbox, reaching --size-target-min (44px). Composed inside a card layout (see Examples), the whole card becomes the effective target.",
+                  v: "Drawn at 20px with the same hit-area as Checkbox, 12px past the circle on every side, reaching --size-target-min (44px) both ways. Composed inside a card layout (see Examples), the whole card becomes the effective target.",
                 },
               ]}
             />
@@ -341,7 +341,7 @@ export function PlanChoice() {
                 },
                 {
                   k: "Touch target",
-                  v: "Each RadioGroupItem is a 20px visual circle, but its real hit area is the ::after pseudo-element's -inset-x-3 -inset-y-2, which expands it to size-target-min territory without inflating the drawn control, so the target stays reachable at any width or density.",
+                  v: "Each RadioGroupItem is a 20px visual circle, but hit-area reaches 12px past it on every side, a 44 × 44px target (--size-target-min), without inflating the drawn control, so the target stays reachable at any width or density.",
                 },
                 {
                   k: "Measured",

@@ -111,7 +111,7 @@ export const spec: ComponentDocSpec = {
         },
         {
           label: "ToolContent",
-          body: <Meta items={[{ k: "…CollapsibleContent props", v: "Plus className; adds space-y-4 px-2 pb-2, so the inner blocks are concentric with the card. Height animates with the shared expand/collapse motion." }]} />,
+          body: <Meta items={[{ k: "…CollapsibleContent props", v: "Plus className; adds disclosure-body space-y-4: 8px in at the sides and bottom, and --inner-r (18 − 8 = 10) for the inner blocks, so they are concentric with the card. Height animates with the shared expand/collapse motion." }]} />,
         },
         {
           label: "ToolInput",

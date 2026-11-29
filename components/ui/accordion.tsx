@@ -71,11 +71,12 @@ function AccordionContent({
       className="overflow-hidden type-small [--unfold-h:var(--radix-accordion-content-height)] data-open:anim-expand data-closed:anim-collapse"
       {...props}
     >
-      {/* The trigger's inline inset (same size, same 14/20 metrics), so the
-          answer starts under the question's first letter. */}
+      {/* The trigger's inline inset and its block step (same size, same
+          14/20 metrics), so the answer starts under the question's first
+          letter and ends as far from the edge. */}
       <div
         className={cn(
-          "optical-inline optical-xl pb-(--py-xl) text-muted-foreground prose-links [&_p:not(:last-child)]:mb-4",
+          "optical-inline optical-xl pb-(--py) text-muted-foreground prose-links [&_p:not(:last-child)]:mb-4",
           className
         )}
       >

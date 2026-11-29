@@ -76,7 +76,7 @@ function LandingHero({
           <div className="flex flex-col items-start gap-4 lg:items-end">
             {description && (
               <p
-                className="type-lead anim-intro-rise max-w-lg text-balance lg:text-right text-muted-foreground"
+                className="type-lead anim-intro-rise max-w-lg text-balance text-muted-foreground lg:text-end"
                 style={
                   { "--intro-stage": INTRO.description } as React.CSSProperties
                 }

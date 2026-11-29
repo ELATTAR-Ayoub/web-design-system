@@ -11,8 +11,11 @@ import {
 
 import { FORCED, StateCell, StateGrid } from "@/components/ds/kit";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { Label } from "@/components/ui/label";
 
 import { DisclosureDemo } from "./disclosure-demo";
 
@@ -97,6 +100,25 @@ const UTILITIES: Utility[] = [
           // Anything sized from --icon-size follows the container's glyph-*.
           <span key={glyph} className={`${glyph} block size-(--icon-size) rounded-sm bg-action-ink`} />
         ))}
+      </div>
+    ),
+  },
+  {
+    name: "glyph-fit",
+    note: "Sizes an svg child from --icon-size where there is no optical box: an avatar badge, a well.",
+    example: (
+      <span className="glyph-fit glyph-lg grid size-10 place-items-center rounded-lg bg-muted text-muted-foreground">
+        <Icon icon={BellIcon} />
+      </span>
+    ),
+  },
+  {
+    name: "optical-vars",
+    note: "The optical lengths without the box: a parent hands --px down, so a caption lines up with the bubble text.",
+    example: (
+      <div className="optical-vars optical-md flex flex-col gap-1">
+        <span className="type-xsmall px-(--px) text-muted-foreground">Agent · 09:41</span>
+        <span className={`${BOX} optical-md type-small`}>Three packs ranked.</span>
       </div>
     ),
   },
@@ -213,6 +235,28 @@ const UTILITIES: Utility[] = [
     ),
   },
   {
+    name: "concentric · rounded-inner",
+    note: "The container sets --inner-r from --outer-r − --inset; the nested surface reads it. Only while inset < outer.",
+    example: (
+      <div className="concentric w-48 rounded-(--outer-r) bg-muted p-(--inset) [--inset:--spacing(2)] [--outer-r:var(--radius-2xl)]">
+        <div className="rounded-inner type-small bg-background p-3 text-foreground">18 − 8 = 10</div>
+      </div>
+    ),
+  },
+  {
+    name: "current-bar",
+    note: "The current item's accent bar, --bar-gap outside the fill on the inline-start side.",
+    example: (
+      <ul className="type-small flex w-40 flex-col ps-3">
+        <li className="optical optical-md rounded-md text-muted-foreground">Overview</li>
+        <li aria-current="true" className="current-bar optical optical-md relative rounded-md bg-accent type-nav text-foreground">
+          Spacing
+        </li>
+        <li className="optical optical-md rounded-md text-muted-foreground">Motion</li>
+      </ul>
+    ),
+  },
+  {
     name: "disclosure-row",
     note: "A collapsible header: hover fill, focus ring, the trailing chevron turns when open.",
     example: (
@@ -231,13 +275,46 @@ const UTILITIES: Utility[] = [
     ),
   },
   {
+    name: "disclosure-row-inset",
+    note: "A flush row in a panel that clips: the focus ring drawn inside the row. Drawn at rest here.",
+    example: (
+      <div className="w-56 overflow-hidden rounded-xl bg-muted">
+        <span className="disclosure-row-inset optical optical-md type-small flex justify-between inset-ring-2 inset-ring-ring text-foreground">
+          Tool call: search
+          <Icon icon={ChevronDownIcon} />
+        </span>
+      </div>
+    ),
+  },
+  {
+    name: "disclosure-body",
+    note: "The body under a disclosure row in a card: 8 in at the sides and bottom, and --inner-r for what it holds.",
+    example: (
+      <div className="w-56 rounded-2xl bg-muted">
+        <p className="optical optical-md type-small text-foreground">Tool call: search</p>
+        <div className="disclosure-body">
+          <p className="rounded-inner type-small bg-background p-3 text-muted-foreground">Three results.</p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    name: "inline-code",
+    note: "Code in running text: a faint foreground tint and a small corner, never a border.",
+    example: (
+      <p className="type-small max-w-56 text-muted-foreground">
+        Run <code className="inline-code type-code text-foreground">npm run build</code> before you publish.
+      </p>
+    ),
+  },
+  {
     name: "ink-icon-button",
     note: "A quiet glyph button on the ink surface: code, a terminal, a stack trace.",
     example: (
-      // Concentric: the 8 button in the 14 corner, 6 in (14 − 6 = 8).
-      <div className="flex items-center gap-3 rounded-xl bg-ink p-1.5 ps-4">
+      // Concentric: the button sits 6 in from the 14 corner, so it takes 8.
+      <div className="concentric flex items-center gap-3 rounded-(--outer-r) bg-ink p-(--inset) ps-4 [--inset:--spacing(1.5)] [--outer-r:var(--radius-xl)]">
         <span className="type-code text-ink-foreground">npm run build</span>
-        <Button variant="ghost" size="icon-sm" className="ink-icon-button" aria-label="Copy command">
+        <Button variant="ghost" size="icon-sm" className="ink-icon-button rounded-inner" aria-label="Copy command">
           <Icon icon={CopyIcon} />
         </Button>
       </div>
@@ -254,10 +331,69 @@ const UTILITIES: Utility[] = [
   },
   {
     name: "invalid-ring",
-    note: "An invalid control: a 1.5px ring in the destructive hue, from aria-invalid. Input carries it.",
+    note: "An invalid control: a 1.5px ring in the destructive hue, from aria-invalid or data-invalid. Input carries it.",
     example: (
       // Input carries invalid-ring itself, as every form control does.
       <Input aria-label="Card code" aria-invalid="true" readOnly defaultValue="ZZ-0000" className="w-40" />
+    ),
+  },
+  {
+    name: "focus-ring-within",
+    note: "The focus ring on a container whose control has keyboard focus: a chip, a field label. Drawn at rest here.",
+    example: (
+      <Label className={`${BOX} optical-md type-small focus-ring-within ${FORCED.focus}`}>
+        <Checkbox defaultChecked />
+        Ranked only
+      </Label>
+    ),
+  },
+  {
+    name: "invalid-ring-within",
+    note: "The invalid ring on a container whose control is aria-invalid: an input group, a choice.",
+    example: (
+      <span className={`${BOX} optical-md type-small invalid-ring-within`}>
+        {/* Any descendant with aria-invalid lights the container. */}
+        <span role="textbox" aria-readonly="true" aria-label="Card code" aria-invalid="true">
+          ZZ-0000
+        </span>
+      </span>
+    ),
+  },
+  {
+    name: "focus-ring-active",
+    note: "The ring for focus that lives elsewhere: an OTP slot over a hidden input, from data-active.",
+    example: (
+      <div className="flex gap-2">
+        <span className="type-small grid size-10 place-items-center rounded-lg bg-muted text-foreground">4</span>
+        <span data-active="true" className="focus-ring-active grid size-10 place-items-center rounded-lg bg-muted" />
+      </div>
+    ),
+  },
+  {
+    name: "focus-ring-inset",
+    note: "The ring drawn inside the edge, for a region that clips: a scroll viewport. Drawn at rest here.",
+    example: (
+      <div className="focus-ring-inset type-small h-16 w-48 rounded-lg bg-muted p-3 text-muted-foreground outline-2 outline-solid -outline-offset-2 outline-ring">
+        A scrollable region
+      </div>
+    ),
+  },
+  {
+    name: "disabled-dim · disabled-dim-within",
+    note: "40% and no pointer on :disabled, aria-disabled or data-disabled; -within dims a group around one.",
+    example: (
+      <div className="flex items-center gap-2">
+        {/* Button carries disabled-dim itself; InputOTP's group carries -within. */}
+        <Button size="sm" variant="secondary" disabled>
+          Publish
+        </Button>
+        <InputOTP maxLength={2} disabled defaultValue="42" aria-label="Code">
+          <InputOTPGroup>
+            <InputOTPSlot index={0} />
+            <InputOTPSlot index={1} />
+          </InputOTPGroup>
+        </InputOTP>
+      </div>
     ),
   },
   {
@@ -265,6 +401,13 @@ const UTILITIES: Utility[] = [
     note: "A small control reaches the 44px target without drawing larger. Dashed: the target.",
     example: (
       <span className="hit-area relative block size-4 rounded-sm bg-action after:rounded-md after:outline-1 after:outline-muted-foreground after:outline-dashed" />
+    ),
+  },
+  {
+    name: "hit-area-block",
+    note: "A row that already meets 44 across: hit-area reaches only above and below. Dashed: the target.",
+    example: (
+      <span className="hit-area hit-area-block relative block h-4 w-40 rounded-sm bg-action after:rounded-md after:outline-1 after:outline-muted-foreground after:outline-dashed" />
     ),
   },
   {

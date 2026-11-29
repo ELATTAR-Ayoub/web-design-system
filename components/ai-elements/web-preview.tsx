@@ -85,8 +85,9 @@ export const WebPreview = ({
       <div
         className={cn(
           // 8 in from the 18px card: the bar's controls, the frame and the
-          // console all take 18 − 8 = 10 (`--inner-r`).
-          "flex size-full flex-col gap-2 rounded-2xl bg-muted p-2 [--inner-r:calc(var(--radius-2xl)-var(--spacing)*2)]",
+          // console all take 18 − 8 = 10 (`concentric` hands it down as
+          // `--inner-r`; they read it with `rounded-inner`).
+          "concentric flex size-full flex-col gap-2 rounded-(--outer-r) bg-muted p-2 [--inset:--spacing(2)] [--outer-r:var(--radius-2xl)]",
           className
         )}
         {...props}
@@ -135,7 +136,7 @@ export const WebPreviewNavigationButton = ({
           disabled={disabled}
           onClick={onClick}
           // At the card's 8px inset, so concentric with it (10), like the URL field.
-          className={cn("rounded-[var(--inner-r,var(--radius-md))]", className)}
+          className={cn("rounded-inner", className)}
           size="icon-sm"
           variant="ghost"
           {...props}
@@ -185,7 +186,7 @@ export const WebPreviewUrl = ({
 
   return (
     <Input
-      className="flex-1 rounded-[var(--inner-r,var(--radius-lg))] bg-background"
+      className="flex-1 rounded-inner bg-background"
       onChange={onChange ?? handleChange}
       onKeyDown={handleKeyDown}
       placeholder="Enter URL..."
@@ -241,7 +242,7 @@ export const WebPreviewBody = ({
   return (
     <div
       aria-busy={waiting || undefined}
-      className="relative flex-1 overflow-hidden rounded-[var(--inner-r,var(--radius-lg))] bg-background"
+      className="relative flex-1 overflow-hidden rounded-inner bg-background"
       data-state={state}
     >
       <iframe
@@ -308,13 +309,13 @@ export const WebPreviewConsole = ({
   return (
     <Collapsible
       className={cn(// Vendored change: the console is an ink surface in both themes.
-        "overflow-hidden rounded-[var(--inner-r,var(--radius-lg))] bg-ink text-ink-foreground type-code", className)}
+        "overflow-hidden rounded-inner bg-ink text-ink-foreground type-code", className)}
       onOpenChange={setConsoleOpen}
       open={consoleOpen}
       {...props}
     >
       {/* The shared disclosure row, on ink: same radius as the console it fills, square at the seam when open. */}
-      <CollapsibleTrigger className="disclosure-row disclosure-row-inset optical optical-md rounded-[var(--inner-r,var(--radius-lg))] text-ink-foreground hover:bg-ink-surface data-[state=open]:rounded-b-none">
+      <CollapsibleTrigger className="disclosure-row disclosure-row-inset optical optical-md rounded-inner text-ink-foreground hover:bg-ink-surface data-[state=open]:rounded-b-none">
         <Icon className="text-ink-muted" icon={TerminalIcon} />
         <span className="min-w-0 flex-1 truncate type-nav">Console</span>
         <Icon className="text-ink-muted" data-disclosure-chevron="" icon={ChevronDownIcon} />

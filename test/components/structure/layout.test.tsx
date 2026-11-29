@@ -477,9 +477,14 @@ describe("Resizable", () => {
   it("the hit area is widened via the --size-target-min token, not a hardcoded step", () => {
     render(split({ "aria-label": "Resize the card list" }));
     const handle = screen.getByRole("separator");
-    expect(handle.className).toContain("after:w-(--size-target-min)");
+    // The shared `hit-area`, reaching (44 − 1) / 2 past the 1px line on
+    // each side: across a vertical handle, above and below a horizontal one.
+    expect(handle.className).toContain("hit-area");
     expect(handle.className).toContain(
-      "aria-[orientation=horizontal]:after:h-(--size-target-min)",
+      "[--hit-inline:calc((var(--size-target-min)-1px)/2)]",
+    );
+    expect(handle.className).toContain(
+      "aria-[orientation=horizontal]:[--hit-block:calc((var(--size-target-min)-1px)/2)]",
     );
     expect(handle.className).not.toMatch(/after:w-1\b/);
     expect(handle.className).not.toMatch(/after:h-1\b/);

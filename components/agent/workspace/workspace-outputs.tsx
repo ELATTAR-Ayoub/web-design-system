@@ -415,15 +415,19 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
 
     case "jsx-preview":
       return (
-        // Concentric: an 18 card with an 8 inset, so the error alert nested
-        // in it is 10 (rounded-lg); the rendered JSX keeps a 16 inset.
+        // `concentric`: an 18 card with an 8 inset hands its nested error
+        // alert (which reads `rounded-inner`) 18 − 8 = 10; the rendered JSX
+        // keeps a 16 inset.
         <JSXPreview
-          className={className ?? "flex flex-col gap-2 rounded-2xl bg-muted p-2"}
+          className={
+            className ??
+            "concentric flex flex-col gap-2 rounded-2xl bg-muted p-2 [--inset:--spacing(2)] [--outer-r:var(--radius-2xl)]"
+          }
           isStreaming={running}
           jsx={output.jsx}
         >
           <JSXPreviewContent className="p-2" />
-          <JSXPreviewError className="rounded-lg" />
+          <JSXPreviewError />
         </JSXPreview>
       );
 

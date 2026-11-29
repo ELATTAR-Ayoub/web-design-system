@@ -21,6 +21,7 @@ import {
   SidebarTriggerReserve,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { Code } from "@/components/ds/kit";
 import { NAV, ShellStage } from "@/components/ds/sidebar-specimens";
 
 function DemoNav() {
@@ -96,7 +97,7 @@ function Readout() {
       <p className="type-small max-w-md text-muted-foreground">
         The trigger, the rail and <Kbd>⌘B</Kbd> all move
         these same four fields, and the result is written to a{" "}
-        <code className="type-code">sidebar_state</code> cookie for seven days,
+        <Code>sidebar_state</Code> cookie for seven days,
         so the panel comes back the way you left it.
       </p>
     </div>
@@ -130,14 +131,14 @@ export function RailInsetDemo() {
         <div className="p-6">
           <p className="type-small max-w-md text-muted-foreground">
             The strip down the panel&rsquo;s edge is{" "}
-            <code className="type-code">SidebarRail</code>: 16px wide, drawing
+            <Code>SidebarRail</Code>: 16px wide, drawing
             a 2px hairline on hover. Click anywhere on it.
           </p>
           <p className="type-small mt-3 max-w-md text-muted-foreground">
-            This column is <code className="type-code">SidebarInset</code>, and
+            This column is <Code>SidebarInset</Code>, and
             it moves because it carries the peer selectors watching the
-            panel&rsquo;s <code className="type-code">data-state</code>. A bare{" "}
-            <code className="type-code">div</code> here would sit still and let
+            panel&rsquo;s <Code>data-state</Code>. A bare{" "}
+            <Code>div</Code> here would sit still and let
             the panel slide across it.
           </p>
         </div>

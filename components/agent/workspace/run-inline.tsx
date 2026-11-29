@@ -78,23 +78,13 @@ import {
 } from "@/components/ai-elements/question";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Task, TaskContent, TaskItem, TaskTrigger } from "@/components/ai-elements/task";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { AlertDialogConfirm } from "@/components/ui/alert-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 export type RunInlineProps = {
@@ -160,8 +150,10 @@ function PlanStepRow({
   const editRef = useReturnFocus(editing);
 
   return (
+    // The number and the title stand `--py-sm` (14px text, 28 box) above their
+    // first line, so that line centres on the 28 Edit button beside it.
     <li className="flex items-start gap-3">
-      <span className="w-5 shrink-0 py-1 text-end type-number-sm text-muted-foreground">{index + 1}</span>
+      <span className="w-5 shrink-0 py-(--py-sm) text-end type-number-sm text-muted-foreground">{index + 1}</span>
       {editing ? (
         <form
           className="flex min-w-0 flex-1 items-center gap-2"
@@ -186,7 +178,7 @@ function PlanStepRow({
         </form>
       ) : (
         <>
-          <div className="min-w-0 flex-1 py-1">
+          <div className="min-w-0 flex-1 type-small py-(--py-sm)">
             <p className="type-small">{step.title}</p>
             {step.detail && <p className="type-small text-muted-foreground">{step.detail}</p>}
           </div>
@@ -806,20 +798,15 @@ export function RunQueue({ transport, run, className }: RunInlineProps) {
         </QueueSectionContent>
       </QueueSection>
       {transport.dequeue && (
-        <AlertDialog open={removing !== null} onOpenChange={(open) => !open && setRemoving(null)}>
-          <AlertDialogContent onCloseAutoFocus={restoreFocus}>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Remove this message from the queue?</AlertDialogTitle>
-              <AlertDialogDescription>It will not be sent.</AlertDialogDescription>
-            </AlertDialogHeader>
-            <TooltipProvider>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={confirmRemove}>Remove</AlertDialogAction>
-              </AlertDialogFooter>
-            </TooltipProvider>
-          </AlertDialogContent>
-        </AlertDialog>
+        <AlertDialogConfirm
+          open={removing !== null}
+          onOpenChange={(open) => !open && setRemoving(null)}
+          onCloseAutoFocus={restoreFocus}
+          title="Remove this message from the queue?"
+          description="It will not be sent."
+          action="Remove"
+          onConfirm={confirmRemove}
+        />
       )}
     </Queue>
   );

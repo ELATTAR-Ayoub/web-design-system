@@ -168,7 +168,12 @@ export const TestResults = ({
     <TestResultsContext.Provider value={contextValue}>
       <div
         aria-busy={loading || undefined}
-        className={cn("flex flex-col gap-2 rounded-2xl bg-muted p-2", className)}
+        // 8 in from its 18px corner: suites take 18 − 8 = 10 (`concentric`,
+        // read with `rounded-inner`).
+        className={cn(
+          "concentric flex flex-col gap-2 rounded-(--outer-r) bg-muted p-2 [--inset:--spacing(2)] [--outer-r:var(--radius-2xl)]",
+          className
+        )}
         {...props}
       >
         {children ?? fallback}
@@ -223,7 +228,7 @@ export const TestResultsProgress = ({
 export type TestResultsContentProps = HTMLAttributes<HTMLDivElement>;
 
 // The card already pads by 8px, so suites sit 8px in and take the concentric
-// radius: 18 − 8 = 10 (`rounded-lg`).
+// radius the card hands down: 18 − 8 = 10 (`rounded-inner`).
 export const TestResultsContent = ({
   className,
   children,
@@ -298,7 +303,7 @@ export const TestSuite = ({
 
   return (
     <TestSuiteContext.Provider value={contextValue}>
-      <Collapsible className={cn("rounded-lg bg-background", className)} {...props}>
+      <Collapsible className={cn("rounded-inner bg-background", className)} {...props}>
         {children}
       </Collapsible>
     </TestSuiteContext.Provider>
@@ -318,7 +323,7 @@ export const TestSuiteName = ({
     <CollapsibleTrigger
       className={cn(
         // The shared disclosure row: status, label, trailing chevron.
-        "disclosure-row optical optical-md rounded-lg",
+        "disclosure-row optical optical-md rounded-inner",
         className
       )}
       {...props}
@@ -345,7 +350,7 @@ export const TestSuiteStats = ({
   ...props
 }: TestSuiteStatsProps) => (
   <div
-    className={cn("type-small ml-auto flex items-center gap-2", className)}
+    className={cn("type-small ms-auto flex items-center gap-2", className)}
     {...props}
   >
     {children ?? (
@@ -414,7 +419,7 @@ export const TestDuration = ({
 
   return (
     <span
-      className={cn("type-small ml-auto text-muted-foreground", className)}
+      className={cn("type-small ms-auto text-muted-foreground", className)}
       {...props}
     >
       {children ?? `${duration}ms`}
@@ -488,7 +493,8 @@ export const TestError = ({
   ...props
 }: TestErrorProps) => (
   <div
-    className={cn("optical-row optical-md mt-2 basis-full flex-col rounded-md bg-destructive/8", className)}
+    // Its 8px corner hands the stack `--py` in from it 8 − py (`concentric`).
+    className={cn("concentric optical-row optical-md mt-2 basis-full flex-col rounded-(--outer-r) bg-destructive/8 [--outer-r:var(--radius-md)]", className)}
     {...props}
   >
     {children}
@@ -514,7 +520,7 @@ export const TestErrorStack = ({
   children,
   ...props
 }: TestErrorStackProps) => (
-  <pre className={cn("mt-2 overflow-auto rounded-[calc(var(--radius-md)-var(--py))] bg-ink p-4 type-code text-ink-foreground", className)} {...props}>
+  <pre className={cn("mt-2 overflow-auto rounded-inner bg-ink p-4 type-code text-ink-foreground", className)} {...props}>
     {children}
   </pre>
 );

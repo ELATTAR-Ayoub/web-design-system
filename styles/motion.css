@@ -402,7 +402,7 @@
 @utility effort-glide {
   transition:
     width var(--duration-normal) var(--ease-enter),
-    left var(--duration-normal) var(--ease-enter),
+    inset-inline-start var(--duration-normal) var(--ease-enter),
     background-color var(--duration-normal) var(--ease-enter);
 }
 

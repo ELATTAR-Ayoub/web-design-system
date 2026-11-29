@@ -82,8 +82,8 @@ function BubbleContent({
       className={cn(
         // An optical text box (lg on 14/20): the words clear the side by
         // what they clear the top, so a one-line bubble reads evenly padded.
-        // `--inner-r` is the concentric radius for a surface nested in it.
-        "optical optical-lg w-fit max-w-full min-w-0 overflow-hidden rounded-xl [--inner-r:max(0px,calc(var(--radius-xl)-var(--py)))] type-small wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-start [button,a]:transition-colors [button,a]:duration-fast [button,a]:ease-enter [button,a]:focus-ring",
+        // `concentric`: a surface nested in it takes 14 − its 10 inset = 4.
+        "optical optical-lg concentric w-fit max-w-full min-w-0 overflow-hidden rounded-(--outer-r) [--outer-r:var(--radius-xl)] type-small wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-start [button,a]:transition-colors [button,a]:duration-fast [button,a]:ease-enter [button,a]:focus-ring",
         className
       )}
       {...props}

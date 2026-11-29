@@ -123,8 +123,7 @@ function MessageScrollerButton({
     >
       {children ?? (
         <>
-          <Icon icon={ArrowDownIcon}
-          />
+          <Icon icon={ArrowDownIcon} />
           <span className="sr-only">
             {direction === "end" ? "Scroll to end" : "Scroll to start"}
           </span>

@@ -94,13 +94,15 @@ export const ConversationScrollButton = ({
     [scrollToBottom]
   );
 
-  // Vendored change: `left-[50%] translate-x-[-50%]` is the same centring as the token utility `left-1/2 -translate-x-1/2` already used elsewhere in this repo, just spelled as an arbitrary value.
+  // Vendored change: centred by `inset-x-0 mx-auto w-fit` instead of upstream's
+  // `left-[50%] translate-x-[-50%]`: the same place in either writing
+  // direction, and no transform to fight the button's own press motion.
   return (
     !isAtBottom && (
       <Button
         // Vendored change: an icon-only button needs a name; a caller's own aria-label (spread after) still wins.
         aria-label="Scroll to the latest message"
-        className={cn("absolute bottom-4 left-1/2 -translate-x-1/2 bg-popover shadow-lg hover:bg-accent", className)}
+        className={cn("absolute inset-x-0 bottom-4 mx-auto w-fit bg-popover shadow-lg hover:bg-accent", className)}
         onClick={handleScrollToBottom}
         size="icon"
         type="button"

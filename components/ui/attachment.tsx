@@ -21,16 +21,17 @@ import { IconSwap } from "@/components/ui/icon-swap"
 
 // An optical box: one `--py` per size. Text alone gets the optical inset
 // (py above, px beside, px between). With a media well the chip pads the well
-// by `--py` on every side, so the well's radius is the chip's minus `--py` and
-// the two curves share a centre at every size.
+// by `--py` on every side, so the well takes the chip's radius minus `--py`
+// (`concentric`, 14 − 10 · 14 − 6 · 10 − 4) and the two curves share a centre
+// at every size.
 const attachmentVariants = cva(
-  "group/attachment optical relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-(--att-r) bg-muted [--att-r:var(--radius-xl)] type-small text-foreground transition-colors duration-fast ease-enter focus-ring-within has-[>a,>button]:hover:bg-accent has-data-[slot=attachment-media]:p-(--py) data-[state=error]:bg-destructive/8",
+  "group/attachment optical relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap concentric rounded-(--outer-r) bg-muted [--outer-r:var(--radius-xl)] type-small text-foreground transition-colors duration-fast ease-enter focus-ring-within has-[>a,>button]:hover:bg-accent has-data-[slot=attachment-media]:p-(--py) data-[state=error]:bg-destructive/8",
   {
     variants: {
       size: {
         default: "optical-lg",
         sm: "optical-md",
-        xs: "optical-sm [--att-r:var(--radius-lg)]",
+        xs: "optical-sm [--outer-r:var(--radius-lg)]",
       },
       orientation: {
         horizontal: "min-w-40 items-center",
@@ -64,7 +65,7 @@ function Attachment({
 }
 
 const attachmentMediaVariants = cva(
-  "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-[calc(var(--att-r)-var(--py))] bg-background glyph-md text-muted-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:glyph-xl group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:glyph-sm group-data-[state=error]/attachment:text-destructive-ink glyph-fit [&_svg]:pointer-events-none",
+  "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-inner bg-background glyph-md text-muted-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:glyph-xl group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:glyph-sm group-data-[state=error]/attachment:text-destructive-ink glyph-fit [&_svg]:pointer-events-none",
   {
     variants: {
       variant: {
@@ -205,10 +206,13 @@ function AttachmentActions({
     <div
       data-slot="attachment-actions"
       className={cn(
-        // Stacked, the actions sit over the well's corner, `--py` in from its edge:
-        // their corners are the well's radius minus that inset, clamped at 0
-        // (concentric, never a curve that overruns the well's).
-        "relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-[calc(2*var(--py))] group-data-[orientation=vertical]/attachment:end-[calc(2*var(--py))] group-data-[orientation=vertical]/attachment:gap-1 group-data-[orientation=vertical]/attachment:*:rounded-[max(0px,calc(var(--att-r)-2*var(--py)))]",
+        // Stacked, the actions sit over the well's corner, `--py` in from its
+        // edge: their corners are the well's radius (`--inner-r`) minus that
+        // inset (sm 8 − 6, xs 6 − 4). At the default size the inset (10)
+        // passes the well's corner (4), so they take the ladder's first step,
+        // sm, never square. `--action-r` resolves here, on the chip's `--py`,
+        // not on each button's own.
+        "relative z-20 flex shrink-0 items-center [--action-r:calc(var(--inner-r)-var(--py))] group-data-[size=default]/attachment:[--action-r:var(--radius-sm)] group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-[calc(2*var(--py))] group-data-[orientation=vertical]/attachment:end-[calc(2*var(--py))] group-data-[orientation=vertical]/attachment:gap-1 group-data-[orientation=vertical]/attachment:*:rounded-(--action-r)",
         className
       )}
       {...props}

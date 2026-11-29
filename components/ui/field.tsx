@@ -1,6 +1,3 @@
-"use client"
-
-import { useMemo } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -105,7 +102,7 @@ function FieldLabel({
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 group-data-[disabled=true]/field:opacity-40 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:bg-muted has-[>[data-slot=field]]:transition-[background-color,box-shadow] has-[>[data-slot=field]]:duration-fast has-[>[data-slot=field]]:hover:bg-accent has-data-checked:ring-[1.5px] has-data-checked:ring-action-ink focus-ring-within invalid-ring-within",
+        "group/field-label peer/field-label flex w-fit gap-2 group-data-[disabled=true]/field:dim has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:bg-muted has-[>[data-slot=field]]:transition-[background-color,box-shadow] has-[>[data-slot=field]]:duration-fast has-[>[data-slot=field]]:hover:bg-accent has-data-checked:ring-[1.5px] has-data-checked:ring-action-ink focus-ring-within invalid-ring-within",
         // A choice card's padding is the field box's (optical-lg), so its text
         // clears the side by what it clears the top, like an input's.
         "*:data-[slot=field]:optical *:data-[slot=field]:optical-lg",
@@ -122,7 +119,7 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="field-label"
       className={cn(
-        "flex w-fit items-center gap-2 type-nav group-data-[disabled=true]/field:opacity-40",
+        "flex w-fit items-center gap-2 type-nav group-data-[disabled=true]/field:dim",
         className
       )}
       {...props}
@@ -174,6 +171,29 @@ function FieldSeparator({
   )
 }
 
+function fieldErrorContent(
+  children: React.ReactNode,
+  errors: Array<{ message?: string } | undefined> | undefined
+): React.ReactNode {
+  if (children) return children
+  if (!errors?.length) return null
+
+  const uniqueErrors = [
+    ...new Map(errors.map((error) => [error?.message, error])).values(),
+  ]
+
+  if (uniqueErrors.length === 1) return uniqueErrors[0]?.message
+
+  return (
+    <ul className="ms-4 flex list-disc flex-col gap-1">
+      {uniqueErrors.map(
+        (error, index) =>
+          error?.message && <li key={index}>{error.message}</li>
+      )}
+    </ul>
+  )
+}
+
 function FieldError({
   className,
   children,
@@ -182,32 +202,9 @@ function FieldError({
 }: React.ComponentProps<"div"> & {
   errors?: Array<{ message?: string } | undefined>
 }) {
-  const content = useMemo(() => {
-    if (children) {
-      return children
-    }
-
-    if (!errors?.length) {
-      return null
-    }
-
-    const uniqueErrors = [
-      ...new Map(errors.map((error) => [error?.message, error])).values(),
-    ]
-
-    if (uniqueErrors?.length == 1) {
-      return uniqueErrors[0]?.message
-    }
-
-    return (
-      <ul className="ms-4 flex list-disc flex-col gap-1">
-        {uniqueErrors.map(
-          (error, index) =>
-            error?.message && <li key={index}>{error.message}</li>
-        )}
-      </ul>
-    )
-  }, [children, errors])
+  // A plain function of the props: cheap enough to run each render, and it
+  // keeps the file free of hooks (and of "use client").
+  const content = fieldErrorContent(children, errors)
 
   if (!content) {
     return null

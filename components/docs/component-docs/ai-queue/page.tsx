@@ -234,7 +234,7 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
           ),
         },
         { label: "QueueItemActions", body: <Meta items={[{ k: "...props", v: "div props. A flex gap row for the action buttons." }]} /> },
-        { label: "QueueItemAction", body: <Meta items={[{ k: "...props", v: "Button props except variant and size (fixed: ghost, icon-xs, a 28px square). Always visible; pulled back to the line with -my-1, with an after:-inset-1.5 hit area that brings the target to 40px." }]} /> },
+        { label: "QueueItemAction", body: <Meta items={[{ k: "...props", v: "Button props except variant and size (fixed: ghost, icon-xs, a 28px square). Always visible (reel 03). Drawn in the line-tall actions slot, so the row does not grow, and hit-area takes the target to 44px tall, 2px past it inline so neighbours meet in their gap." }]} /> },
         { label: "QueueItemAttachment", body: <Meta items={[{ k: "...props", v: "div props. A wrapping row for the files and images of a message." }]} /> },
         { label: "QueueItemImage", body: <Meta items={[{ k: "...props", v: 'img props. 32px thumbnail; alt defaults to "" (decorative). Pass alt when the image carries meaning.' }]} /> },
         { label: "QueueItemFile", body: <Meta items={[{ k: "children", v: "The file name; truncated at 80px beside a paperclip glyph, in an optical optical-xs chip on the background surface." }, { k: "...props", v: "span props." }]} /> },
@@ -252,7 +252,7 @@ function DockedQueue({ queued }: { queued: QueueMessage[] }) {
                 { k: "Roles and names", v: "Items are real li elements in a ul. The section trigger is a button named by its label (for example \"3 Queued\") with aria-expanded from Radix. A QueueItemAction has only a glyph, so it must be given an aria-label; there is no default." },
                 { k: "Keyboard", v: "Tab reaches the section trigger and each enabled action; Enter or Space activates. Disabled actions are skipped." },
                 { k: "Visible actions", v: "Actions are always shown, including Remove, so keyboard, touch and sighted users all find the same controls; no opacity reveal is needed." },
-                { k: "Target size", v: "Each action is a 28px icon-xs Button whose after: pseudo-element extends the hit area to 40px, pulled back with -my-1 so the row does not grow: the nested-control pattern from RULES." },
+                { k: "Target size", v: "Each action is a 28px icon-xs Button in the line-tall actions slot, so the row does not grow; hit-area extends its target to 44px tall: the nested-control pattern from RULES." },
                 { k: "Motion", v: "Section content folds on anim-expand/anim-collapse; the chevron turn and the row fill use a transition. Both fall under the prefers-reduced-motion rule." },
               ]}
             />

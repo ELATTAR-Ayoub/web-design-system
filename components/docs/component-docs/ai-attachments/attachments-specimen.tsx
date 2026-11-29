@@ -54,7 +54,7 @@ export function AttachmentsSpecimen({
   }
 
   return (
-    <Attachments className={variant === "grid" ? "ml-0" : undefined} variant={variant}>
+    <Attachments className={variant === "grid" ? "ms-0" : undefined} variant={variant}>
       {shown.map((item) => (
         <Attachment
           data={item}

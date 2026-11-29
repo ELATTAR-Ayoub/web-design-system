@@ -225,7 +225,7 @@ import { Button } from "@/components/ui/button";
                 },
                 {
                   k: "Touch target",
-                  v: "The info trigger is an icon-xs Button with after:-inset-2.5 extending its hit area, so it reaches a comfortable tap size on a phone without growing the visible glyph.",
+                  v: "The info trigger is an icon-xs Button (28px) whose hit-area reaches 8px past it on every side, a 44px target, on a phone without growing the visible glyph.",
                 },
                 {
                   k: "RTL",

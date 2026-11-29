@@ -160,7 +160,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "…div props", v: HTML_PROPS + " Type is type-body. A user message gets the filled rounded-2xl bg-muted bubble (px-4.5 py-3, no border), pushed to the end; an assistant message has no fill." },
+                { k: "…div props", v: HTML_PROPS + " Type is type-body. A user message gets the filled rounded-2xl bg-muted bubble (optical-inline optical-lg with py-(--py), no border), pushed to the end; an assistant message has no fill." },
               ]}
             />
           ),

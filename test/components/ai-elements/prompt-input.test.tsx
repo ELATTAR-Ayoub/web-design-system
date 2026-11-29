@@ -10,10 +10,17 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import {
+  Attachment,
+  AttachmentInfo,
+  AttachmentRemove,
+  Attachments,
+} from "@/components/ai-elements/attachments";
+import {
   PromptInput,
   PromptInputBody,
   PromptInputButton,
   PromptInputFooter,
+  PromptInputHeader,
   PromptInputSelect,
   PromptInputSelectTrigger,
   PromptInputSubmit,
@@ -23,6 +30,7 @@ import {
   PromptInputTabsList,
   PromptInputTextarea,
   PromptInputTools,
+  usePromptInputAttachments,
 } from "@/components/ai-elements/prompt-input";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -174,5 +182,93 @@ describe("PromptInput", () => {
     expect(screen.getByText("readme.md")).toHaveClass("optical", "optical-sm");
     expect(screen.getByText("Files")).toHaveClass("optical-inline", "optical-sm");
     expect(screen.getByText("readme.md").className).not.toMatch(/\b(?:px|py|gap)-/);
+  });
+});
+
+function Staged() {
+  const attachments = usePromptInputAttachments();
+  if (attachments.files.length === 0) return null;
+  return (
+    <PromptInputHeader>
+      <Attachments variant="inline">
+        {attachments.files.map((file) => (
+          <Attachment data={file} key={file.id} onRemove={() => attachments.remove(file.id)}>
+            <AttachmentInfo />
+            <AttachmentRemove />
+          </Attachment>
+        ))}
+      </Attachments>
+    </PromptInputHeader>
+  );
+}
+
+describe("PromptInput — Backspace asks like the remove button (cycle 5)", () => {
+  it("Backspace on an empty field opens the same confirm, and only Remove removes", async () => {
+    const user = setup();
+    const { container } = render(
+      <PromptInput onSubmit={() => undefined}>
+        <Staged />
+        <PromptInputBody>
+          <PromptInputTextarea aria-label="Message" />
+        </PromptInputBody>
+      </PromptInput>,
+    );
+    const input = container.querySelector<HTMLInputElement>('input[type="file"]')!;
+    await user.upload(input, new File(["x"], "notes.txt", { type: "text/plain" }));
+    expect(await screen.findByRole("button", { name: "Remove notes.txt" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("textbox", { name: "Message" }));
+    await user.keyboard("{Backspace}");
+    const dialog = await screen.findByRole("alertdialog", { name: "Remove this attachment?" });
+    expect(dialog).toBeInTheDocument();
+
+    // Cancel keeps the file: nothing is gone on a single keystroke.
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.getByRole("button", { name: "Remove notes.txt" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("textbox", { name: "Message" }));
+    await user.keyboard("{Backspace}");
+    await user.click(await screen.findByRole("button", { name: "Remove" }));
+    expect(screen.queryByRole("button", { name: "Remove notes.txt" })).toBeNull();
+  });
+
+  it("Backspace in a field with text edits the text and asks nothing", async () => {
+    const user = setup();
+    const { container } = render(
+      <PromptInput onSubmit={() => undefined}>
+        <Staged />
+        <PromptInputBody>
+          <PromptInputTextarea aria-label="Message" />
+        </PromptInputBody>
+      </PromptInput>,
+    );
+    const input = container.querySelector<HTMLInputElement>('input[type="file"]')!;
+    await user.upload(input, new File(["x"], "notes.txt", { type: "text/plain" }));
+    await user.type(screen.getByRole("textbox", { name: "Message" }), "ab{Backspace}");
+    expect(screen.getByRole("textbox", { name: "Message" })).toHaveValue("a");
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+  });
+});
+
+describe("PromptInput — toolbar corner (cycle 5)", () => {
+  it("tool buttons and submit take the input group's corner formula; the footer band sits at the formula's inset", () => {
+    render(
+      <PromptInput onSubmit={() => undefined}>
+        <PromptInputBody>
+          <PromptInputTextarea />
+        </PromptInputBody>
+        <PromptInputFooter data-testid="footer">
+          <PromptInputTools>
+            <PromptInputButton aria-label="Add">+</PromptInputButton>
+          </PromptInputTools>
+          <PromptInputSubmit status="ready" />
+        </PromptInputFooter>
+      </PromptInput>,
+    );
+    const corner = "in-data-[slot=input-group-addon]:rounded-[calc(var(--slot-radius)-var(--slot-py)+var(--py))]";
+    expect(screen.getByRole("button", { name: "Add" })).toHaveClass(corner);
+    expect(screen.getByRole("button", { name: "Submit" })).toHaveClass(corner);
+    expect(screen.getByTestId("footer")).toHaveClass("-mx-[calc(var(--pad)-var(--py)+var(--py-md))]", "-mb-(--py-md)");
+    expect(document.querySelector("[data-slot=input-group]")).toHaveClass("[--slot-radius:var(--radius-2xl)]");
   });
 });

@@ -3,7 +3,7 @@ import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
 import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, FORCED, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { ToggleGroupSortSpecimen } from "./toggle-group-sort-specimen";
 import { meta } from "./meta";
@@ -261,7 +261,7 @@ export function SortGroup() {
               </StateCell>
               <StateCell label="hover and pressed" note="An idle segment takes a faint wash, deeper while held">
                 <ToggleGroup type="single" defaultValue="newest" aria-label="Hover">
-                  <ToggleGroupItem value="newest">Newest</ToggleGroupItem>
+                  <ToggleGroupItem value="newest" className={FORCED.focus}>Newest</ToggleGroupItem>
                   <ToggleGroupItem value="price">Price</ToggleGroupItem>
                 </ToggleGroup>
               </StateCell>

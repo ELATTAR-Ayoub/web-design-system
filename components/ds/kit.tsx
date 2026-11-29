@@ -3,8 +3,6 @@ import { ArrowLeft, ArrowRight, Check, Info, TriangleAlert, X } from "lucide-rea
 
 import { Icon } from "@/components/ui/icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { LazyCommandBlock } from "@/components/ds/command-block-lazy";
-
 import { cn } from "@/lib/utils";
 import { siblings, type DsGroup } from "@/lib/ds/nav";
 
@@ -571,7 +569,3 @@ export function MenuStateTarget({
     </div>
   );
 }
-
-/** @deprecated Import `CommandBlock` from `@/components/ds/code-block`. Kept
- *  for older pages; it loads the highlighter on demand. */
-export const CommandBlock = LazyCommandBlock;

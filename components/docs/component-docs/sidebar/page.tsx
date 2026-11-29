@@ -1,13 +1,6 @@
 import { BadgeCheck, Bell, CircleAlert, CreditCard, LogOut, Plus, RotateCw } from "lucide-react";
 
-import {
-  Code,
-  Meta,
-  Note,
-  Panel,
-  StateCell,
-  StateGrid,
-} from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, PanelGrid, StateCell, StateGrid } from "@/components/ds/kit";
 import {
   RailInsetDemo,
   ShellMatrixDemo,
@@ -494,7 +487,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
             </CellStage>
           </Panel>
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <PanelGrid>
             <Panel label="Footer pinned below empty content" flush>
               <CellStage className="h-80">
                 <FixtureHeader />
@@ -508,7 +501,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                 <FixtureFooter />
               </CellStage>
             </Panel>
-          </div>
+          </PanelGrid>
 
           <Panel label="Rail and inset, in a bounded shell" flush>
             <RailInsetDemo />
@@ -725,7 +718,7 @@ export function AppShell({ title, children }: { title: React.ReactNode; children
                 { k: "SidebarMenuBadge", v: 'A styled Badge (React.ComponentProps<typeof Badge>), default variant "secondary". No required props.' },
                 { k: "SidebarMenuSkeleton", v: "Loading placeholder row. showIcon? (default false). Its width varies per instance, derived from useId() so server and client agree." },
                 { k: "SidebarMenuSub / SidebarMenuSubItem", v: "Plain ul / li wrappers for nested rows. No required props." },
-                { k: "SidebarMenuSubButton", v: 'asChild? · size ("sm" | "md", default "md") · isActive? · variant?, plus React.ComponentProps<"a">. Stays an <a>, its size branches in TypeScript rather than through a data-[…]: class.' },
+                { k: "SidebarMenuSubButton", v: 'asChild? · size ("sm" | "md", default "md") · isActive? · variant?, plus React.ComponentProps<"a">. Stays an <a>; its size branches in TypeScript rather than through a data-[…]: class.' },
               ]}
             />
           ),

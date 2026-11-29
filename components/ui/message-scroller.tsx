@@ -43,7 +43,9 @@ function MessageScrollerViewport({
     <MessageScrollerPrimitive.Viewport
       data-slot="message-scroller-viewport"
       className={cn(
-        "size-full min-h-0 min-w-0 scroll-fade-b scrollbar-thin scrollbar-gutter-stable overflow-y-auto overscroll-contain contain-content data-autoscrolling:scrollbar-thumb-transparent data-autoscrolling:scrollbar-track-transparent",
+        // A focusable region (the arrow keys scroll it): an inset ring, since
+        // the scroller clips anything drawn outside.
+        "size-full min-h-0 min-w-0 focus-ring-inset scroll-fade-b scrollbar-thin scrollbar-gutter-stable overflow-y-auto overscroll-contain contain-content data-autoscrolling:scrollbar-thumb-transparent data-autoscrolling:scrollbar-track-transparent",
         className
       )}
       {...props}
@@ -89,6 +91,7 @@ function MessageScrollerButton({
   render,
   variant = "secondary",
   size = "icon-sm",
+  onClick,
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Button> &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
@@ -105,6 +108,18 @@ function MessageScrollerButton({
       )}
       render={render ?? <Button variant={variant} size={size} />}
       {...props}
+      onClick={(event) => {
+        onClick?.(event)
+        if (event.defaultPrevented) return
+        // The button blurs and goes inert once the edge is reached; hand focus
+        // to the scrolled region, not to the page body.
+        const scroller = event.currentTarget.closest("[data-slot=message-scroller]")
+        if (scroller?.contains(document.activeElement)) {
+          scroller
+            .querySelector<HTMLElement>("[data-slot=message-scroller-viewport]")
+            ?.focus({ preventScroll: true })
+        }
+      }}
     >
       {children ?? (
         <>

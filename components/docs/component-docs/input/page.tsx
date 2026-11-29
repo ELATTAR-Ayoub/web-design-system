@@ -18,9 +18,6 @@ import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/k
 
 import { meta } from "./meta";
 
-/** The focus ring drawn at rest, so the cell shows what keyboard focus looks like. */
-const FOCUS_SHOWN = "outline-2 outline-offset-2 outline-ring";
-
 export const spec: ComponentDocSpec = {
   name: "input",
   sections: [
@@ -309,7 +306,7 @@ export function PasswordField() {
                 },
                 {
                   k: "...props",
-                  v: "Every other native <input> attribute (value, onChange, placeholder, readOnly, min/max, autoComplete, aria-*, etc.), forwarded directly, Input adds no props of its own. A field that waits on a lookup is shown loading through InputGroup: aria-busy on the group and a Spinner in an InputGroupAddon (see States).",
+                  v: "Every other native <input> attribute (value, onChange, placeholder, readOnly, min/max, autoComplete, aria-*, etc.), forwarded directly; Input adds no props of its own. A field that waits on a lookup is shown loading through InputGroup: aria-busy on the group and a Spinner in an InputGroupAddon (see States).",
                 },
               ]}
             />
@@ -330,11 +327,11 @@ export function PasswordField() {
               <StateCell label="rest">
                 <Input placeholder="Search packs" aria-label="Rest" />
               </StateCell>
-              <StateCell label="hover" note="The muted fill steps up to the accent">
-                <Input placeholder="Search packs" aria-label="Hover" className="bg-accent" />
+              <StateCell label="hover" note="The muted fill steps up to the accent" forced="hover">
+                <Input placeholder="Search packs" aria-label="Hover" />
               </StateCell>
-              <StateCell label="focus-visible" note="Keyboard focus: the 2px ring, 2px off the field">
-                <Input placeholder="Search packs" aria-label="Focus" className={FOCUS_SHOWN} />
+              <StateCell label="focus-visible" note="Keyboard focus: the 2px ring, 2px off the field" forced="focus">
+                <Input placeholder="Search packs" aria-label="Focus" />
               </StateCell>
               <StateCell label="filled">
                 <Input defaultValue="Eclipse Vault" aria-label="Filled" />
@@ -364,7 +361,7 @@ export function PasswordField() {
             <Note tone="action" title="States the input does not own">
               <p>
                 <strong>pressed</strong> is N/A: a text field has no momentary press,
-                then release gesture the way a Button does, clicking it produces
+                then release gesture the way a Button does; clicking it produces
                 focus, which is already its own row.
               </p>
               <p className="mt-2">
@@ -464,7 +461,7 @@ export function PasswordField() {
       id: "responsive",
       title: "Responsive",
       description:
-        "w-full min-w-0, 40 tall from optical-lg and no max-height: Input is fluid by construction, so it never overflows or needs a breakpoint of its own, the width it takes comes entirely from whatever Field, FieldGroup or InputGroup wraps it.",
+        "w-full min-w-0, 40 tall from optical-lg and no max-height: Input is fluid by construction, so it never overflows or needs a breakpoint of its own: the width it takes comes entirely from whatever Field, FieldGroup or InputGroup wraps it.",
       blocks: [
         {
           body: (
@@ -484,7 +481,7 @@ export function PasswordField() {
                 },
                 {
                   k: "RTL",
-                  v: "Caret, text alignment and selection follow dir automatically, Input sets no text-align or padding side explicitly, so nothing needs to be mirrored by hand.",
+                  v: "Caret, text alignment and selection follow dir automatically; Input sets no text-align or padding side explicitly, so nothing needs to be mirrored by hand.",
                 },
               ]}
             />

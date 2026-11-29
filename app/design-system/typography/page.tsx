@@ -6,10 +6,10 @@ import {
   DsSection,
   Meta,
   PageFootNav,
+  Tile,
 } from "@/components/ds/kit";
 import { TypesetCatalog } from "@/components/ds/typeset-catalog";
 import { Prose } from "@/components/ui/prose";
-import { DOC_TILE } from "@/components/docs/layout/tile";
 
 export default function TypographyPage() {
   return (
@@ -33,20 +33,20 @@ export default function TypographyPage() {
         description="Both are self-hosted by the @font-face rules in styles/tokens.css, so a consumer that installs the stylesheet gets them with no font loader."
       >
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className={DOC_TILE}>
+          <Tile>
             <p className="type-label text-muted-foreground">Geist</p>
             <p className="type-display text-foreground">Aa 0123</p>
             <p className="type-small text-muted-foreground">
               Every heading, label, number and caption. <Code>--font-sans</Code>
             </p>
-          </div>
-          <div className={DOC_TILE}>
+          </Tile>
+          <Tile>
             <p className="type-label text-muted-foreground">Geist Serif</p>
             <p className="type-title text-foreground">Aa</p>
             <p className="type-small text-muted-foreground">
               The page title at the top of a page, and nothing else. <Code>--font-serif</Code>
             </p>
-          </div>
+          </Tile>
         </div>
       </DsSection>
 
@@ -75,7 +75,8 @@ export default function TypographyPage() {
         description="A markdown renderer has no call site for a class, so .prose styles the elements with the same declaration blocks as the roles. Space between paragraphs is 20; no rule, no border."
       >
         <div className="rounded-xl bg-muted p-1.5">
-          <div className="rounded-lg bg-background p-6 sm:p-8">
+          {/* 14 − 6 = 8: the sheet is concentric with its frame. */}
+          <div className="rounded-md bg-background p-6 sm:p-8">
             <Prose>
               <h3>What the score is made of</h3>
               <p>

@@ -42,7 +42,7 @@ const exampleChat: OpenInTarget = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It is built on the system DropdownMenu, Button and Icon. It ships no chat service and no brand logo: you pass each target.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It is built on the system DropdownMenu, Button and Icon. It ships no chat service and no brand logo: you pass each target.
         </p>
       ),
     },

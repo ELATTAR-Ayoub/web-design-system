@@ -80,7 +80,7 @@ export function PullFeedTabs() {
       id: "variants",
       title: "Variants",
       description:
-        "default is the system segmented control: a bg-muted segmented-track, optical-sm optical-pill triggers (28px), and a segmented-thumb in bg-background that physically slides between them, the thumb's radius is the segment's own half-height and the track adds its padding to it, so the two curves share a centre. line travels as a 2px rule in the action ink under 40px (optical-lg, rounded-md) text triggers instead: for a lighter-weight tab set that should not compete visually with a filled control nearby.",
+        "default is the system segmented control: a bg-muted segmented-track, optical-sm optical-pill triggers (28px), and a segmented-thumb in bg-background that physically slides between them. The thumb's radius is the segment's own half-height and the track adds its padding to it, so the two curves share a centre. line travels as a 2px rule in the action ink under 40px (optical-lg, rounded-md) text triggers instead: for a lighter-weight tab set that should not compete visually with a filled control nearby.",
       label: "default vs. line",
       render: (
         <div className="max-w-md space-y-8">

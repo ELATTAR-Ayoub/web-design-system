@@ -334,7 +334,8 @@ describe("Stat", () => {
     );
     const root = container.querySelector('[data-slot="stat"]')!;
     expect(root).toHaveAttribute("aria-disabled", "true");
-    expect(root.className).toContain("opacity-40");
+    // The one disabled look (`disabled-dim`) keys off that same attribute.
+    expect(root.className).toContain("disabled-dim");
   });
 
   it("is axe clean in every state", async () => {

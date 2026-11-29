@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Panel } from "@/components/ds/kit";
+import { Panel, PanelGrid } from "@/components/ds/kit";
 import { useLatest } from "@/hooks/use-latest";
 
 export function StaleClosureSpecimen() {
@@ -35,7 +35,7 @@ export function StaleClosureSpecimen() {
         />
       </Field>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <PanelGrid>
         <Panel label="Closed over directly" note="stale">
           <p className="type-identifier min-h-6 text-muted-foreground">
             {stale || "None"}
@@ -50,7 +50,7 @@ export function StaleClosureSpecimen() {
             The same loop, never rebuilt, seeing the committed value.
           </p>
         </Panel>
-      </div>
+      </PanelGrid>
     </div>
   );
 }

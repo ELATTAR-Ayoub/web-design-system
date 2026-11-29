@@ -170,7 +170,7 @@ export function RequestingWithdrawal() {
               <p className="mt-2">
                 Delivering those attributes was still not enough. A live
                 region announces its <em>contents</em>, not its accessible
-                name: so a <Code>role=&quot;status&quot;</Code> element with
+                name, so a <Code>role=&quot;status&quot;</Code> element with
                 only an <Code>aria-label</Code> on it is a named,{" "}
                 <em>empty</em> region, and a screen reader has nothing to
                 read when it mounts. The role now sits on a{" "}

@@ -67,7 +67,7 @@ export function DataTableDemo({ loading = false }: { loading?: boolean }) {
   const table = useReactTable({
     data: SALES,
     columns,
-    getRowId: (row) => row.id, // stable id, without it, selection is
+    getRowId: (row) => row.id, // stable id; without it, selection is
                                 // keyed by array index and breaks on sort
     state: { sorting, columnFilters, rowSelection },
     onSortingChange: setSorting,
@@ -159,7 +159,7 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
       id: "states",
       title: "States",
       description:
-        "Selected first: a selected row is more than the hover fill, it keeps bg-muted, reads in the nav weight and draws a hairline in the action ink around the whole row, so selected never reads as merely hovered. Then the three states every table that fetches its rows will meet. The header stays put in all of them, so the columns never shift when data lands. Loading is skeleton rows that take each cell's own typography, so they are exactly as tall as real rows; empty says what will appear and offers one way in; a failed load says what happened and offers a retry.",
+        "Selected first: a selected row is more than the hover fill: it keeps bg-muted, reads in the nav weight and draws a hairline in the action ink around the whole row, so selected never reads as merely hovered. Then the three states every table that fetches its rows will meet. The header stays put in all of them, so the columns never shift when data lands. Loading is skeleton rows that take each cell's own typography, so they are exactly as tall as real rows; empty says what will appear and offers one way in; a failed load says what happened and offers a retry.",
       label: "Selected, loading, empty, error",
       render: <TableStatesShowcase />,
       source: `// Selected: TanStack-style data-state (or aria-selected) — fill, nav weight and ring come with it.
@@ -276,7 +276,7 @@ import { Badge } from "@/components/ui/badge";
       id: "data-table",
       title: "Data table",
       description:
-        "Sorting, filtering, selection and pagination composed over Table. shadcn ships this as a recipe rather than a file, because the interesting part is always the column definitions: and those belong to whatever is being listed. The full pattern lives at components/ds/data-table-demo.tsx and is reproduced here rather than mounted live: it carries its own React state (sorting, filters, row selection), and a documentation spec is plain data rendered by a server component, so this page shows its source and its API instead of a second, stateful copy.",
+        "Sorting, filtering, selection and pagination composed over Table. shadcn ships this as a recipe rather than a file, because the interesting part is always the column definitions, and those belong to whatever is being listed. The full pattern lives at components/ds/data-table-demo.tsx and is reproduced here rather than mounted live: it carries its own React state (sorting, filters, row selection), and a documentation spec is plain data rendered by a server component, so this page shows its source and its API instead of a second, stateful copy.",
       blocks: [
         {
           label: "The pattern",

@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Info, TriangleAlert, X } from "lucide-rea
 
 import { Icon } from "@/components/ui/icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { CodeBlock, type CopyFn } from "@/components/ds/code-block";
+import { LazyCommandBlock } from "@/components/ds/command-block-lazy";
 
 import { cn } from "@/lib/utils";
 import { siblings, type DsGroup } from "@/lib/ds/nav";
@@ -14,12 +14,19 @@ import { siblings, type DsGroup } from "@/lib/ds/nav";
 
    Nested fills are concentric: a tile inside a `rounded-xl` (14) surface with
    `p-1.5` (6) takes 14 − 6 = 8, `rounded-md`. Icon-and-text pieces sit on the
-   optical utilities (styles/utilities.css), never hand padding. */
+   optical utilities (styles/utilities.css), never hand padding.
+
+   Light by design: nothing here imports the syntax highlighter. Code samples
+   (`CodeBlock`, `CommandBlock`) live in `@/components/ds/code-block`. */
 
 /** The inset a tile keeps inside a specimen surface, and the radius that keeps
  *  the two corners concentric (outer `rounded-xl` − `p-1.5` = `rounded-md`). */
 const SURFACE = "rounded-xl bg-muted p-1.5";
 const TILE = "rounded-md bg-background";
+
+/** A filled card that sits on the page, concentric with nothing: an index
+ *  card, a do/don't list, a foundation tile. One padding for all of them. */
+const CARD = "rounded-xl bg-muted p-5";
 
 /** A card link's arrow leans the way it goes on hover and on keyboard focus. */
 const ARROW_ON =
@@ -197,20 +204,58 @@ export function StateGrid({
   );
 }
 
+/** A state drawn at rest, for a specimen that cannot be hovered, focused or
+ *  pressed on the page. `focus` is the system ring (`focus-ring`: 2px solid
+ *  ring, 2px out); `outline-solid` is part of it, because a control's own
+ *  `outline-none` would otherwise blank the outline style. `hover` is the
+ *  accent fill and foreground ink every quiet control takes (ghost, outline,
+ *  secondary, menu row, field, chip); `active` is the same fill held, since
+ *  nothing shrinks on press. Use a string on an element that is not the
+ *  cell's direct child. */
+export const FORCED = {
+  hover: "bg-accent text-foreground",
+  focus: "outline-2 outline-solid outline-offset-2 outline-ring",
+  active: "bg-accent text-foreground",
+} as const;
+
+export type ForcedState = keyof typeof FORCED;
+
+/** `FORCED`, applied by a cell to its specimen (the tile's direct children). */
+const FORCED_CHILD: Record<ForcedState, string> = {
+  hover: "*:bg-accent *:text-foreground",
+  focus: "*:outline-2 *:outline-solid *:outline-offset-2 *:outline-ring",
+  active: "*:bg-accent *:text-foreground",
+};
+
 export function StateCell({
   label,
   note,
   children,
   className,
+  forced,
+  flush = false,
 }: {
   label: string;
   note?: string;
   children: React.ReactNode;
   className?: string;
+  /** Draw this state on the specimen at rest (see `FORCED`). */
+  forced?: ForcedState;
+  /** No inset in the tile: the specimen is itself the surface (a right-click
+   *  target, a canvas) and takes the tile's corner (`rounded-[inherit]`). */
+  flush?: boolean;
 }) {
   return (
     <div className={cn("flex flex-col gap-3 pb-4", SURFACE, className)}>
-      <div className={cn("flex min-h-20 items-center justify-center p-4", TILE)}>
+      <div
+        data-forced={forced}
+        className={cn(
+          "flex min-h-20 items-center justify-center",
+          TILE,
+          flush ? "" : "p-4",
+          forced && FORCED_CHILD[forced],
+        )}
+      >
         {children}
       </div>
       <div className="flex flex-col gap-1 px-2 text-center">
@@ -235,7 +280,9 @@ export function Meta({
       {items.map(({ k, v }) => (
         <div
           key={k}
-          className="grid gap-1 rounded-lg bg-muted px-4.5 py-3.5 @sm/meta:grid-cols-[minmax(0,13rem)_1fr] @sm/meta:gap-4"
+          // One optical band (xl on 14px text): the inset beside the name
+          // reads as the space above it.
+          className="optical optical-xl type-small grid gap-1 rounded-lg bg-muted @sm/meta:grid-cols-[minmax(0,13rem)_1fr] @sm/meta:gap-4"
         >
           <dt className="type-nav wrap-anywhere text-foreground">{k}</dt>
           <dd className="type-small wrap-break-word text-muted-foreground">{v}</dd>
@@ -253,7 +300,7 @@ export function Abbr({ title, children }: { title: string; children: React.React
         <abbr
           tabIndex={0}
           aria-label={title}
-          className="cursor-help rounded-sm underline decoration-muted-foreground decoration-dotted underline-offset-4"
+          className="cursor-help rounded-sm underline decoration-muted-foreground decoration-dotted underline-offset-4 focus-ring"
         >
           {children}
         </abbr>
@@ -263,11 +310,13 @@ export function Abbr({ title, children }: { title: string; children: React.React
   );
 }
 
-/** Inline code. A held-back fill that reads on the page and on a muted tile. */
+/** Inline code on the system's `inline-code` box. The fill is held back to a
+ *  6% foreground tint (not `--muted`) because kit code sits on muted rows
+ *  (Meta, Note, DoDont) as often as on the page. */
 export function Code({ children }: { children: React.ReactNode }) {
   return (
     // wrap-anywhere keeps long file paths inside narrow screens.
-    <code className="type-code rounded-sm bg-foreground/6 px-1.5 py-0.5 wrap-anywhere text-foreground">
+    <code className="inline-code type-code bg-foreground/6 wrap-anywhere text-foreground">
       {children}
     </code>
   );
@@ -280,7 +329,7 @@ function DoDontList({ title, items, icon, tone }: {
   tone: "success" | "error";
 }) {
   return (
-    <div className="flex flex-col gap-2.5 rounded-xl bg-muted p-4.5">
+    <div className={cn("flex flex-col gap-2.5", CARD)}>
       <p className="type-nav text-foreground">{title}</p>
       <ul className="flex flex-col gap-1.5">
         {items.map((d) => (
@@ -365,7 +414,7 @@ export function IndexCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col gap-2 rounded-xl bg-muted p-5 transition-colors duration-fast ease-enter hover:bg-accent focus-ring"
+      className={cn(CARD, "group flex flex-col gap-2 transition-colors duration-fast ease-enter hover:bg-accent focus-ring")}
     >
       <div className="optical-mark type-h5 justify-between">
         <h3 className="text-foreground">{title}</h3>
@@ -459,14 +508,70 @@ export function PageFootNav({
   return <Pager prev={prev} next={next} />;
 }
 
-export function CommandBlock({
-  command,
+/** Specimens side by side: one column until the container has room for two
+ *  (`@2xl`), three for `cols={3}` from `@4xl`. */
+export function PanelGrid({
+  children,
+  cols = 2,
   className,
-  copy,
 }: {
-  command: string;
+  children: React.ReactNode;
+  cols?: 2 | 3;
   className?: string;
-  copy?: CopyFn;
 }) {
-  return <CodeBlock code={command} language="bash" copy={copy} className={className} />;
+  return (
+    // The wrapper is the container: a grid cannot query its own width.
+    <div className="@container">
+      <div
+        className={cn(
+          "grid gap-4 @2xl:grid-cols-2",
+          cols === 3 && "@4xl:grid-cols-3",
+          className,
+        )}
+      >
+        {children}
+      </div>
+    </div>
+  );
 }
+
+/** A foundation page's filled tile (a swatch group, a curve, a type sample, a
+ *  radius): a card on the page, its parts stacked. Replaces `DOC_TILE`. */
+export function Tile({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return <div className={cn(CARD, "flex flex-col gap-3", className)}>{children}</div>;
+}
+
+/** The thing a context-menu specimen is opened on. It fills its tile (use it
+ *  in a `flush` StateCell or Panel) and takes the tile's corner, so it is
+ *  concentric by construction. Focusable: the context-menu key or
+ *  Shift+F10 opens the menu from the keyboard. Pass it as the child of
+ *  `ContextMenuTrigger asChild`. */
+export function MenuStateTarget({
+  children = "Right-click",
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      tabIndex={0}
+      aria-keyshortcuts="Shift+F10"
+      {...props}
+      className={cn(
+        "flex min-h-20 w-full cursor-context-menu items-center justify-center rounded-[inherit] type-small text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent data-[state=open]:bg-accent focus-ring-inset",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** @deprecated Import `CommandBlock` from `@/components/ds/code-block`. Kept
+ *  for older pages; it loads the highlighter on demand. */
+export const CommandBlock = LazyCommandBlock;

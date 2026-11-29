@@ -109,16 +109,29 @@ function SidebarProvider({
     return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open)
   }, [isMobile, setOpen, setOpenMobile])
 
-  // Adds a keyboard shortcut to toggle the sidebar.
+  // Cmd/Ctrl+B toggles the sidebar, except where the keys already mean
+  // something: in a text field or a rich editor (bold), on a held key, with
+  // another modifier, or when a handler nearer the target took the event.
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (
-        event.key === SIDEBAR_KEYBOARD_SHORTCUT &&
-        (event.metaKey || event.ctrlKey)
-      ) {
-        event.preventDefault()
-        toggleSidebar()
-      }
+        event.defaultPrevented ||
+        event.repeat ||
+        event.altKey ||
+        event.shiftKey ||
+        !(event.metaKey || event.ctrlKey) ||
+        event.key.toLowerCase() !== SIDEBAR_KEYBOARD_SHORTCUT
+      )
+        return
+      const target = event.target
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          target.closest("input, textarea, select, [contenteditable]:not([contenteditable=false])"))
+      )
+        return
+      event.preventDefault()
+      toggleSidebar()
     }
 
     window.addEventListener("keydown", handleKeyDown)
@@ -186,17 +199,19 @@ function SidebarProvider({
         )}
         {...props}
       >
-        {children}
         {/* The shell's fixed top corner on the sidebar's side (reel 09).
             Zero-size and sticky, so it holds the toggle at the same screen
             position in every state, in a full-page shell or an embedded one,
-            without taking space: first in the row, or last when the toggle
-            pins to the inline end. */}
+            without taking space: first in the row, or last (`order`) when the
+            toggle pins to the inline end. First in the DOM either way, so the
+            toggle is the first stop in the tab order, not the last one after
+            every link in the sidebar and the page. */}
         <div
           ref={setTriggerSlot}
           data-slot="sidebar-trigger-slot"
           className="sticky top-0 z-20 order-[calc(2*var(--sidebar-pin-end)-1)] size-0 shrink-0 self-start"
         />
+        {children}
       </div>
       </TooltipProvider>
     </SidebarContext.Provider>
@@ -220,6 +235,21 @@ function Sidebar({
 
   // The sheet has no Dialog.Trigger, so remember the opener to restore focus.
   const openerRef = React.useRef<HTMLElement | null>(null)
+
+  // Folded off-canvas, the panel is off screen but still in the DOM: take it
+  // out of the tab order and the accessibility tree, and if focus was inside
+  // when it folded (Cmd/Ctrl+B from a menu row), hand it to the toggle rather
+  // than leave it on something nobody can see.
+  const containerRef = React.useRef<HTMLDivElement>(null)
+  const offscreen = !isMobile && collapsible === "offcanvas" && state === "collapsed"
+  React.useLayoutEffect(() => {
+    const container = containerRef.current
+    if (!offscreen || !container?.contains(document.activeElement)) return
+    container
+      .closest("[data-slot=sidebar-wrapper]")
+      ?.querySelector<HTMLElement>("[data-sidebar=trigger]")
+      ?.focus()
+  }, [offscreen])
 
   if (collapsible === "none") {
     return (
@@ -252,8 +282,9 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          // ! beats SheetContent's side width; tailwind-merge keeps both.
-          className="w-(--sidebar-width)! bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+          // ! beats SheetContent's side width; tailwind-merge keeps both. The
+          // open corners are the floating card's (row radius + row inset).
+          className="w-(--sidebar-width)! bg-sidebar p-0 text-sidebar-foreground data-[side=left]:rounded-r-[calc(var(--radius-md)+--spacing(2))] data-[side=right]:rounded-l-[calc(var(--radius-md)+--spacing(2))] [&>button]:hidden"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
@@ -305,8 +336,10 @@ function Sidebar({
         )}
       />
       <div
+        ref={containerRef}
         data-slot="sidebar-container"
         data-side={side}
+        inert={offscreen || undefined}
         className={cn(
           "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-normal ease-move data-[side=left]:left-0 data-[side=left]:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)] data-[side=right]:right-0 data-[side=right]:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)] md:flex",
           // Adjust the padding for floating and inset variants.
@@ -320,7 +353,10 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-2xl"
+          // Concentric with its rows: a row (rounded-md, 8) sits 8 in from the
+          // card's edge (the header's and groups' p-2), so the card's corner
+          // is 8 + 8 = 16, not the panel 2xl (18 would want 10px rows).
+          className="flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-[calc(var(--radius-md)+--spacing(2))]"
         >
           {children}
         </div>
@@ -357,6 +393,7 @@ function SidebarTrigger({
       data-pinned={pinned || undefined}
       variant="ghost"
       size="icon-sm"
+      aria-keyshortcuts="Control+B Meta+B"
       className={cn(
         // The slot is zero-size, so a percentage max-width would collapse the
         // button to its padding: remove the cap.
@@ -648,7 +685,6 @@ function SidebarCollapsibleGroup({
                 className="h-px w-full rounded-full bg-sidebar-border transition-[height] duration-normal ease-enter group-data-[state=closed]/disclosure:h-1"
                 aria-hidden
               />
-              <span className="sr-only">{toggleLabel}</span>
             </Button>
           </CollapsibleTrigger>
           {action}

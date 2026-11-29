@@ -820,6 +820,11 @@ describe("WorkspaceUserMessage", () => {
     await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(editMessage).not.toHaveBeenCalled();
     expect(screen.getByText("What changed?")).toBeInTheDocument();
+    // Focus goes back to Edit, not to the page.
+    expect(screen.getByRole("button", { name: "Edit message" })).toHaveFocus();
+    await userEvent.click(screen.getByRole("button", { name: "Edit message" }));
+    await userEvent.keyboard("{Escape}");
+    expect(screen.getByRole("button", { name: "Edit message" })).toHaveFocus();
     unmount();
 
     render(<WorkspaceUserMessage transport={makeTransport()} turn={user} />);

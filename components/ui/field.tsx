@@ -105,7 +105,7 @@ function FieldLabel({
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 group-data-[disabled=true]/field:opacity-40 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:bg-muted has-[>[data-slot=field]]:transition-[background-color,box-shadow] has-[>[data-slot=field]]:duration-fast has-[>[data-slot=field]]:hover:bg-accent has-data-checked:ring-[1.5px] has-data-checked:ring-action-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-aria-invalid:ring-[1.5px] has-aria-invalid:ring-destructive",
+        "group/field-label peer/field-label flex w-fit gap-2 group-data-[disabled=true]/field:opacity-40 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:bg-muted has-[>[data-slot=field]]:transition-[background-color,box-shadow] has-[>[data-slot=field]]:duration-fast has-[>[data-slot=field]]:hover:bg-accent has-data-checked:ring-[1.5px] has-data-checked:ring-action-ink focus-ring-within invalid-ring-within",
         // A choice card's padding is the field box's (optical-lg), so its text
         // clears the side by what it clears the top, like an input's.
         "*:data-[slot=field]:optical *:data-[slot=field]:optical-lg",

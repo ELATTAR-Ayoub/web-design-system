@@ -5,7 +5,16 @@ import { AlertCircleIcon, ArchiveIcon, MoreHorizontalIcon, PlusIcon, RotateCcwIc
 import { toast } from "sonner";
 
 import type { ConversationSummary } from "@/components/agent/core/conversations";
-import { AlertDialogConfirm } from "@/components/ui/alert-dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -26,6 +35,7 @@ import {
   SidebarMenuItem,
   SidebarMenuSkeleton,
 } from "@/components/ui/sidebar";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 export type WorkspaceHistoryProps = {
   items: ConversationSummary[];
@@ -66,6 +76,10 @@ export function historyBucket(updatedAt: string, now: number): HistoryBucket {
   return "Older";
 }
 
+/** Where keyboard focus lands once a menu or the delete dialog closes: a
+ *  conversation row, a row's actions button, or New chat. */
+type FocusTarget = { kind: "row" | "actions"; id: string } | { kind: "new" };
+
 export function groupHistory(items: ConversationSummary[], now: number) {
   const sorted = [...items].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   return BUCKETS.map((label) => ({
@@ -93,7 +107,51 @@ export const WorkspaceHistory = React.memo(function WorkspaceHistory({
   const groups = React.useMemo(() => groupHistory(items, groupedAt), [items, groupedAt]);
   const [pendingDelete, setPendingDelete] = React.useState<ConversationSummary | null>(null);
 
+  /* Focus never falls to the page: after Archive or Delete it moves to the
+     next conversation (the previous one at the end, New chat when none is
+     left); after a cancelled delete it returns to that row's actions. */
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const newRef = React.useRef<HTMLButtonElement>(null);
+  const returnTo = React.useRef<FocusTarget | null>(null);
+
+  const neighbour = (id: string): FocusTarget => {
+    const order = groups.flatMap((g) => g.items.map((i) => i.id));
+    const at = order.indexOf(id);
+    const next = order[at + 1] ?? order[at - 1];
+    return next ? { kind: "row", id: next } : { kind: "new" };
+  };
+
+  const restoreFocus = (event: Event) => {
+    const target = returnTo.current;
+    if (!target) return;
+    returnTo.current = null;
+    event.preventDefault();
+    const key = target.kind === "row" ? "conversationId" : target.kind === "actions" ? "conversationActions" : null;
+    const found =
+      key && "id" in target
+        ? Array.from(
+            listRef.current?.querySelectorAll<HTMLElement>("[data-conversation-id],[data-conversation-actions]") ?? [],
+          ).find((el) => el.dataset[key] === target.id)
+        : undefined;
+    (found ?? newRef.current ?? listRef.current)?.focus();
+  };
+
+  /* The dialog opened from a menu item that is gone by the time it closes, so
+     a cancel would drop focus too: send it back to the row's actions. */
+  const deleting = React.useRef<string | null>(null);
+  const restoreAfterDialog = (event: Event) => {
+    if (!returnTo.current && deleting.current) returnTo.current = { kind: "actions", id: deleting.current };
+    deleting.current = null;
+    restoreFocus(event);
+  };
+
+  const askDelete = (item: ConversationSummary) => {
+    deleting.current = item.id;
+    setPendingDelete(item);
+  };
+
   const remove = (item: ConversationSummary) => {
+    returnTo.current = neighbour(item.id);
     onDelete?.(item.id);
     toast("Conversation deleted", {
       description: item.title,
@@ -102,6 +160,7 @@ export const WorkspaceHistory = React.memo(function WorkspaceHistory({
   };
 
   const archive = (item: ConversationSummary) => {
+    returnTo.current = neighbour(item.id);
     onArchive?.(item.id);
     toast("Conversation archived", { description: item.title });
   };
@@ -110,13 +169,13 @@ export const WorkspaceHistory = React.memo(function WorkspaceHistory({
     <>
       <SidebarHeader>
         {onNew ? (
-          <Button variant="outline" className="w-full justify-start" onClick={onNew}>
+          <Button ref={newRef} variant="outline" className="w-full justify-start" onClick={onNew}>
             <Icon icon={PlusIcon} size="sm" tone="inherit" aria-hidden />
             New chat
           </Button>
         ) : null}
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent ref={listRef} tabIndex={-1} className="outline-none">
         {loading ? (
           <SidebarGroup aria-busy="true" aria-label="Loading conversations">
             <SidebarMenu>
@@ -158,19 +217,28 @@ export const WorkspaceHistory = React.memo(function WorkspaceHistory({
                 <SidebarMenu>
                   {group.items.map((item) => (
                     <SidebarMenuItem key={item.id}>
-                      <SidebarMenuButton isActive={item.id === activeId} onClick={() => onOpen(item.id)}>
+                      <SidebarMenuButton
+                        data-conversation-id={item.id}
+                        isActive={item.id === activeId}
+                        onClick={() => onOpen(item.id)}
+                      >
                         <span>{item.title}</span>
                       </SidebarMenuButton>
                       {onArchive || onDelete ? (
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            {/* Always visible, at low emphasis: Archive and
-                                Delete are never hidden behind hover (reel 03). */}
-                            <SidebarMenuAction className="text-muted-foreground" aria-label={`Actions for ${item.title}`}>
+                            {/* `destructive`: the menu holds Archive and Delete,
+                                so it is always visible at low emphasis, never
+                                behind hover (reel 03). */}
+                            <SidebarMenuAction
+                              destructive
+                              data-conversation-actions={item.id}
+                              aria-label={`Actions for ${item.title}`}
+                            >
                               <Icon icon={MoreHorizontalIcon} size="sm" tone="inherit" aria-hidden />
                             </SidebarMenuAction>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
+                          <DropdownMenuContent align="end" onCloseAutoFocus={restoreFocus}>
                             {onArchive ? (
                               <DropdownMenuItem onSelect={() => archive(item)}>
                                 <Icon icon={ArchiveIcon} size="sm" tone="inherit" aria-hidden />
@@ -178,7 +246,7 @@ export const WorkspaceHistory = React.memo(function WorkspaceHistory({
                               </DropdownMenuItem>
                             ) : null}
                             {onDelete ? (
-                              <DropdownMenuItem variant="destructive" onSelect={() => setPendingDelete(item)}>
+                              <DropdownMenuItem variant="destructive" onSelect={() => askDelete(item)}>
                                 <Icon icon={Trash2Icon} size="sm" tone="inherit" aria-hidden />
                                 Delete
                               </DropdownMenuItem>
@@ -194,13 +262,22 @@ export const WorkspaceHistory = React.memo(function WorkspaceHistory({
           ))
         )}
       </SidebarContent>
-      <AlertDialogConfirm
-        description={pendingDelete?.title}
-        onConfirm={() => pendingDelete && remove(pendingDelete)}
-        onOpenChange={(open) => !open && setPendingDelete(null)}
-        open={pendingDelete !== null}
-        title="Delete this conversation?"
-      />
+      {/* AlertDialogConfirm's parts, so the dialog can hand focus back
+          (`onCloseAutoFocus`) instead of dropping it on the page. */}
+      <AlertDialog open={pendingDelete !== null} onOpenChange={(open) => !open && setPendingDelete(null)}>
+        <AlertDialogContent onCloseAutoFocus={restoreAfterDialog}>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this conversation?</AlertDialogTitle>
+            {pendingDelete?.title ? <AlertDialogDescription>{pendingDelete.title}</AlertDialogDescription> : null}
+          </AlertDialogHeader>
+          <TooltipProvider>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction onClick={() => pendingDelete && remove(pendingDelete)}>Delete</AlertDialogAction>
+            </AlertDialogFooter>
+          </TooltipProvider>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 });

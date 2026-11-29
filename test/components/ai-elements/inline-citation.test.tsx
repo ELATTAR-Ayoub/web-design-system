@@ -70,8 +70,8 @@ describe("InlineCitation", () => {
         </InlineCitationCardBody>
       </InlineCitationCard>,
     );
-    const prev = screen.getByRole("button", { name: "Previous" });
-    const next = screen.getByRole("button", { name: "Next" });
+    const prev = screen.getByRole("button", { name: "Previous source" });
+    const next = screen.getByRole("button", { name: "Next source" });
     expect(prev).toHaveAttribute("data-slot", "button");
     expect(prev).toHaveAttribute("data-size", "icon-sm");
     expect(prev.className).not.toContain("size-target-min");

@@ -60,7 +60,6 @@ function PaginationLink({
         // (the hover fill is the same grey).
         isActive &&
           "bg-muted type-nav text-foreground ring-1 ring-inset ring-border hover:bg-muted",
-        disabled && "pointer-events-none opacity-40",
         className
       )}
     >
@@ -124,8 +123,9 @@ function PaginationEllipsis({
   ...props
 }: React.ComponentProps<"span">) {
   return (
+    // The glyph hides itself; "More pages" stays readable (it was hidden
+    // along with it).
     <span
-      aria-hidden
       data-slot="pagination-ellipsis"
       className={cn(
         // The same optical lg square as a page link: the row keeps one rhythm.

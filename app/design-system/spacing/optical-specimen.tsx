@@ -145,9 +145,12 @@ export function OpticalSpecimen() {
         ))}
       </dl>
 
-      <div className="grid gap-3 lg:grid-cols-3">
+      {/* Open columns, not filled panels: a callout nested 20px inside a
+          14px panel corner could only be concentric at radius 0, so the
+          alerts sit on the page ground with their own corner. */}
+      <div className="grid gap-x-6 gap-y-10 lg:grid-cols-3">
         {SIZES.map((size) => (
-          <div key={size.label} className="flex min-w-0 flex-col gap-5 rounded-xl bg-muted p-5">
+          <div key={size.label} className="flex min-w-0 flex-col gap-5">
             <p className="type-label text-muted-foreground">{size.label}</p>
             <Measured>
               <Button size={size.button}>

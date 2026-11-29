@@ -1,6 +1,6 @@
 import { BadgeCheck, Bell, CircleAlert, CreditCard, LogOut, RotateCw } from "lucide-react";
 
-import { Code, Meta, Panel } from "@/components/ds/kit";
+import { Code, Meta, Panel, PanelGrid } from "@/components/ds/kit";
 import { PartStage } from "@/components/ds/sidebar-specimens";
 import { Icon } from "@/components/ui/icon";
 import {
@@ -95,7 +95,7 @@ const items: UserMenuItem[] = [
         "Identity always resolves to something visible (AvatarFallback draws initials from the name whenever no avatar prop is passed, or while one is loading, or after one fails) and the destructive group is optional.",
       label: "Compositions",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <Panel label="Initials fallback" note="No avatar prop" flush>
             <PartStage className="w-full rounded-none">
               <SidebarFooter>
@@ -110,7 +110,7 @@ const items: UserMenuItem[] = [
               </SidebarFooter>
             </PartStage>
           </Panel>
-        </div>
+        </PanelGrid>
       ),
       source: `<div className="grid gap-4 lg:grid-cols-2">
   <Panel label="Initials fallback" note="No avatar prop" flush>
@@ -143,7 +143,7 @@ const items: UserMenuItem[] = [
         "Signed in, the row rests in muted ink, takes the accent fill on hover and while its menu is open, and draws the focus ring from the keyboard; the destructive item sits at the end of the menu in the destructive ink. UserMenu takes a resolved user, so the two states before it are the caller's to draw: in the same SidebarMenuButton row, at the same size, so the footer does not jump when the session lands. Loading is the identity as a Skeleton (avatar circle, name and email line boxes) on a busy, disabled row. A failed session load is a row that says so and is itself the retry.",
       label: "Session: signed in · loading · error",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <Panel label="signed in" note="Hover and open take the accent fill; the ring on keyboard focus" flush>
             <PartStage className="w-full rounded-none">
               <SidebarFooter>
@@ -195,7 +195,7 @@ const items: UserMenuItem[] = [
               </SidebarFooter>
             </PartStage>
           </Panel>
-        </div>
+        </PanelGrid>
       ),
       source: `if (session.status === "loading") {
   return (
@@ -249,7 +249,7 @@ return <UserMenu user={session.user} items={items} />;`,
               items={[
                 {
                   k: "user",
-                  v: "{ name: string; email: string; avatar?: string }, required. avatar missing or failing to load falls back to initials drawn from name.",
+                  v: "{ name: string; email: string; avatar?: string }, required. An avatar missing or failing to load falls back to initials drawn from name.",
                 },
                 {
                   k: "items",

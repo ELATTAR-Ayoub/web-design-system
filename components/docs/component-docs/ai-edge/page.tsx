@@ -31,7 +31,7 @@ const edges = [
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It needs <Code>@xyflow/react</Code>.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It needs <Code>@xyflow/react</Code>.
         </p>
       ),
     },
@@ -67,9 +67,9 @@ const type = step.status === "running" ? "animated" : step.status === "skipped" 
                 <strong>rest</strong>: the default type, a 2px bezier in the foreground held back to 22% (xy-tokens).{" "}
                 <strong>loading</strong>: <Code>Edge.Animated</Code>: a bezier plus a dot in the action-ink colour that rides the path every two seconds, for work that is in flight.{" "}
                 <strong>pending / alternate</strong>: <Code>Edge.Temporary</Code>: a 2px dashed (5, 5) stroke in the subtle ink, for a path that is not taken or not confirmed.{" "}
-                <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong>: N/A in the edge components, React Flow makes an edge focusable and selectable through its wrapper and draws the selected stroke (action ink, via xy-tokens); the edges here add nothing to it.{" "}
-                <strong>success</strong>, <strong>error</strong>: N/A, an edge says nothing about the outcome of its target; the node footer does, in words.{" "}
-                <strong>disabled</strong>: N/A, a fixed edge is made with <Code>deletable</Code> and <Code>reconnectable</Code> false on the edge object.{" "}
+                <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong>: N/A in the edge components; React Flow makes an edge focusable and selectable through its wrapper and draws the selected stroke (action ink, via xy-tokens); the edges here add nothing to it.{" "}
+                <strong>success</strong>, <strong>error</strong>: N/A: an edge says nothing about the outcome of its target; the node footer does, in words.{" "}
+                <strong>disabled</strong>: N/A: a fixed edge is made with <Code>deletable</Code> and <Code>reconnectable</Code> false on the edge object.{" "}
                 <strong>empty</strong>: Animated draws nothing until both of its nodes exist in the store; before that it returns null.
               </p>
             </Note>
@@ -104,7 +104,7 @@ const type = step.status === "running" ? "animated" : step.status === "skipped" 
               items={[
                 { k: "id", v: "string, from EdgeProps: the BaseEdge id." },
                 { k: "sourceX / sourceY / targetX / targetY", v: "number, from EdgeProps: the endpoints of the path." },
-                { k: "sourcePosition / targetPosition", v: "Position, from EdgeProps: which side of each node the path leaves and enters." },
+                { k: "sourcePosition / targetPosition", v: "Position, from EdgeProps. Which side of each node the path leaves and enters." },
                 { k: "style?", v: "CSSProperties, from EdgeProps: merged LAST, so it can override the default stroke and dash array." },
                 { k: "Path", v: "getSimpleBezierPath; class stroke-2 stroke-subtle-foreground; inline stroke var(--color-subtle-foreground), strokeWidth 2 and strokeDasharray 5, 5." },
               ]}

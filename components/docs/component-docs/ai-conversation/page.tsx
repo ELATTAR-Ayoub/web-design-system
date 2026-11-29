@@ -40,7 +40,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It also needs the use-stick-to-bottom package the source imports.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It also needs the use-stick-to-bottom package the source imports.
         </p>
       ),
     },
@@ -86,11 +86,11 @@ export const spec: ComponentDocSpec = {
                 optional icon, or your own children). <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: only on
                 the two buttons, which are system Buttons (the scroll button a secondary pill lifted on the popover surface, the download a
                 ghost icon button) and inherit their states. <strong>ConversationScrollButton</strong> shows only when
-                the log is not at the bottom, which is its one visibility rule. <strong>loading</strong>: N/A, a log has no loading state of its own;
-                the reply being streamed is the message&apos;s. <strong>success</strong> and <strong>error</strong>: N/A, nothing here reports a
+                the log is not at the bottom, which is its one visibility rule. <strong>loading</strong>: N/A: a log has no loading state of its own;
+                the reply being streamed is the message&apos;s. <strong>success</strong> and <strong>error</strong>: N/A: nothing here reports a
                 result; the download button saves a file and gives no confirmation, so a caller that wants one shows a toast.{" "}
-                <strong>disabled</strong>: ConversationDownload disables itself while <Code>messages</Code> is empty: there
-                is nothing to download yet: and keeps its place at 40% opacity; the scroll button accepts Button&apos;s disabled prop but has no
+                <strong>disabled</strong>: ConversationDownload disables itself while <Code>messages</Code> is empty (there
+                is nothing to download yet) and keeps its place at 40% opacity; the scroll button accepts Button&apos;s disabled prop but has no
                 reason to use it.
               </p>
             </Note>

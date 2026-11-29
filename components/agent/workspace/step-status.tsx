@@ -47,6 +47,12 @@ export const RECORD_CONFIRMATION = "before:hidden after:hidden [&>[data-slot=ale
 
 /* The workflow dialog's footprint, shared by the dialog (workflow-dialog.tsx,
    loaded on demand) and its loading shell (run-inline.tsx), so the shell and
-   the graph open at the same size and nothing jumps when the graph lands. */
+   the graph open at the same size and nothing jumps when the graph lands.
+
+   Concentric: the dialog is 18 with a 20 inset, more than its corner, so an
+   inset canvas could not be concentric at any radius (18 − 20 < 0). The
+   canvas is a body band instead, the way the dialog's header and footer
+   bands are: it bleeds to the sides and the bottom (inset 0) and takes the
+   dialog's own bottom corners (rounded-b-2xl). */
 export const WORKFLOW_PANEL = "flex h-3/4 flex-col sm:max-w-5xl";
-export const WORKFLOW_CANVAS = "min-h-0 flex-1 overflow-hidden rounded-xl bg-muted";
+export const WORKFLOW_CANVAS = "-mx-5 -mb-5 min-h-0 flex-1 overflow-hidden rounded-b-2xl bg-muted";

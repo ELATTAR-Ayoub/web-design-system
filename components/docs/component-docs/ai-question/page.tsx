@@ -146,7 +146,7 @@ export const spec: ComponentDocSpec = {
                 { k: "defaultValue?", v: "QuestionValue, default empty. The initial answer when uncontrolled." },
                 { k: "value?", v: "QuestionValue: controlled answer." },
                 { k: "onValueChange?", v: "(value: QuestionValue) => void. Called on every choice and keystroke, controlled or not." },
-                { k: "onSubmit?", v: "(response: QuestionResponse, event) => void | Promise<void>, not called when disabled, unanswered or already submitting. While a returned promise is pending the form is aria-busy and Submit shows its spinner; a rejection shows the \"Your answer was not sent\" Alert and keeps the answer for a retry." },
+                { k: "onSubmit?", v: "(response: QuestionResponse, event) => void | Promise<void>. Not called when disabled, unanswered or already submitting. While a returned promise is pending the form is aria-busy and Submit shows its spinner; a rejection shows the \"Your answer was not sent\" Alert and keeps the answer for a retry." },
                 { k: "disabled?", v: "boolean, default false. Disables the whole form." },
                 { k: "className?", v: "string" },
                 { k: "...props", v: "form props except defaultValue, onSubmit and value." },

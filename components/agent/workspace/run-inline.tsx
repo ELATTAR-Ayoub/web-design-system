@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import {
   ArrowDownIcon,
   ArrowUpIcon,
@@ -22,6 +22,7 @@ import {
 import { toast } from "sonner";
 
 import { compensationOrder, RUN_STATUS_LABEL } from "@/components/agent/core/run";
+import { useReturnFocus } from "@/components/agent/core/use-return-focus";
 import type { ActivityEntry, Effect, PlanStep, Run, RunStatus } from "@/components/agent/core/run";
 import type { AgentTransport } from "@/components/agent/core/types";
 import { queueMessages } from "@/components/agent/workspace/reply-model";
@@ -77,13 +78,23 @@ import {
 } from "@/components/ai-elements/question";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Task, TaskContent, TaskItem, TaskTrigger } from "@/components/ai-elements/task";
-import { AlertDialogConfirm } from "@/components/ui/alert-dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 export type RunInlineProps = {
@@ -128,11 +139,79 @@ export function planNotice(timeline: ActivityEntry[] | undefined): { kind: "expi
   return null;
 }
 
+/** One step of a proposed plan, editable in place. Save, Cancel or Escape
+ *  returns focus to the step's Edit button. */
+function PlanStepRow({
+  step,
+  index,
+  editing,
+  onEdit,
+  onSave,
+  onCancel,
+}: {
+  step: PlanStep;
+  index: number;
+  editing: boolean;
+  onEdit: () => void;
+  onSave: (draft: string) => void;
+  onCancel: () => void;
+}) {
+  const [draft, setDraft] = useState(step.title);
+  const editRef = useReturnFocus(editing);
+
+  return (
+    <li className="flex items-start gap-3">
+      <span className="w-5 shrink-0 py-1 text-end type-number-sm text-muted-foreground">{index + 1}</span>
+      {editing ? (
+        <form
+          className="flex min-w-0 flex-1 items-center gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            onSave(draft);
+          }}
+        >
+          <Input
+            aria-label={`Title of step ${index + 1}`}
+            autoFocus
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && onCancel()}
+            value={draft}
+          />
+          <Button size="sm" type="submit">
+            Save
+          </Button>
+          <Button onClick={onCancel} size="sm" type="button" variant="ghost">
+            Cancel
+          </Button>
+        </form>
+      ) : (
+        <>
+          <div className="min-w-0 flex-1 py-1">
+            <p className="type-small">{step.title}</p>
+            {step.detail && <p className="type-small text-muted-foreground">{step.detail}</p>}
+          </div>
+          <Button
+            aria-label={`Edit step ${index + 1}`}
+            onClick={() => {
+              setDraft(step.title);
+              onEdit();
+            }}
+            ref={editRef}
+            size="icon-xs"
+            variant="ghost"
+          >
+            <Icon icon={PencilIcon} size="sm" tone="inherit" />
+          </Button>
+        </>
+      )}
+    </li>
+  );
+}
+
 function ProposedPlan({ transport, run, className }: RunInlineProps) {
   // Local until the plan runs; reset by keying on the version.
   const [edits, setEdits] = useState<Record<string, string>>({});
   const [editing, setEditing] = useState<string | null>(null);
-  const [draft, setDraft] = useState("");
   const [workflowOpen, setWorkflowOpen] = useState(false);
   // Mounted from the first open on, so the dialog keeps its exit animation.
   const [workflowMounted, setWorkflowMounted] = useState(false);
@@ -148,7 +227,7 @@ function ProposedPlan({ transport, run, className }: RunInlineProps) {
     setEdits((prev) => ({ ...prev, [id]: title }));
     toast.success("Step updated. Run the plan to use it.");
   };
-  const save = (id: string) => {
+  const save = (id: string, draft: string) => {
     const title = draft.trim();
     if (title && title !== run.plan.find((s) => s.id === id)?.title) setTitle(id, title);
     setEditing(null);
@@ -202,50 +281,15 @@ function ProposedPlan({ transport, run, className }: RunInlineProps) {
           )}
           <ol className="flex flex-col gap-2">
             {plan.map((step, i) => (
-              <li className="flex items-start gap-3" key={step.id}>
-                <span className="w-5 shrink-0 py-1 text-end type-number-sm text-muted-foreground">{i + 1}</span>
-                {editing === step.id ? (
-                  <form
-                    className="flex min-w-0 flex-1 items-center gap-2"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      save(step.id);
-                    }}
-                  >
-                    <Input
-                      aria-label={`Title of step ${i + 1}`}
-                      autoFocus
-                      onChange={(e) => setDraft(e.target.value)}
-                      onKeyDown={(e) => e.key === "Escape" && setEditing(null)}
-                      value={draft}
-                    />
-                    <Button size="sm" type="submit">
-                      Save
-                    </Button>
-                    <Button onClick={() => setEditing(null)} size="sm" type="button" variant="ghost">
-                      Cancel
-                    </Button>
-                  </form>
-                ) : (
-                  <>
-                    <div className="min-w-0 flex-1 py-1">
-                      <p className="type-small">{step.title}</p>
-                      {step.detail && <p className="type-small text-muted-foreground">{step.detail}</p>}
-                    </div>
-                    <Button
-                      aria-label={`Edit step ${i + 1}`}
-                      onClick={() => {
-                        setDraft(step.title);
-                        setEditing(step.id);
-                      }}
-                      size="icon-xs"
-                      variant="ghost"
-                    >
-                      <Icon icon={PencilIcon} size="sm" tone="inherit" />
-                    </Button>
-                  </>
-                )}
-              </li>
+              <PlanStepRow
+                editing={editing === step.id}
+                index={i}
+                key={step.id}
+                onCancel={() => setEditing(null)}
+                onEdit={() => setEditing(step.id)}
+                onSave={(draft) => save(step.id, draft)}
+                step={step}
+              />
             ))}
           </ol>
           {!streaming && canApprove && (
@@ -641,98 +685,141 @@ export function RunInline({ transport, run, className }: RunInlineProps) {
 
 export function RunQueue({ transport, run, className }: RunInlineProps) {
   const queued = transport.capabilities.queue ? queueMessages(run.queue) : [];
+  // One confirm for the whole queue (not one dialog per row), and it knows
+  // where focus goes once the row it removed is gone.
+  const [removing, setRemoving] = useState<string | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const opener = useRef<string | null>(null);
+  const focusNext = useRef<string | null>(null);
   if (queued.length === 0) return null;
 
   const ids = queued.map((m) => m.id);
   const move = (index: number, by: -1 | 1) => {
+    const to = index + by;
+    if (to < 0 || to >= ids.length) return;
     const next = [...ids];
-    [next[index], next[index + by]] = [next[index + by], next[index]];
+    [next[index], next[to]] = [next[to], next[index]];
     transport.reorderQueue?.(next);
   };
+  const confirmRemove = () => {
+    if (!removing) return;
+    const at = ids.indexOf(removing);
+    focusNext.current = ids[at + 1] ?? ids[at - 1] ?? null;
+    transport.dequeue?.(removing);
+    toast.success("Removed from the queue");
+  };
+  /* After a remove: the next message's Remove (the previous one at the end),
+     or the message field once the queue is empty. After a cancel: the Remove
+     that opened the dialog. */
+  const restoreFocus = (event: Event) => {
+    event.preventDefault();
+    const list = listRef.current;
+    const want = focusNext.current ?? opener.current;
+    focusNext.current = null;
+    opener.current = null;
+    const target = Array.from(list?.querySelectorAll<HTMLElement>("[data-queue-remove]") ?? []).find(
+      (el) => el.dataset.queueRemove === want,
+    );
+    const field = list?.closest<HTMLElement>("[data-slot=workspace-composer]")?.querySelector<HTMLElement>("textarea");
+    (target ?? field)?.focus();
+  };
   // Reordering, sending and removing change the queue: QueueItemAction is
-  // always visible, never hover-only (reel 03).
+  // always visible, never hover-only (reel 03). An edge move is
+  // `aria-disabled`, not `disabled`, so focus stays on it after the item
+  // reaches the top or the bottom.
 
   return (
-    <Queue className={cn("max-h-40 w-full overflow-y-auto border-0", className)}>
-      {queued.length > 0 && (
-        <QueueSection>
-          <QueueSectionTrigger>
-            <QueueSectionLabel count={queued.length} label="Queued" />
-          </QueueSectionTrigger>
-          <QueueSectionContent>
-            <ul>
-              {queued.map((message, i) => {
-                const text = message.parts.find((p) => p.type === "text")?.text ?? "";
-                const files = message.parts.filter((p) => p.type === "file");
-                return (
-                  <QueueItem key={message.id}>
-                    <div className="flex items-center gap-2">
-                      <QueueItemIndicator />
-                      <QueueItemContent>{text}</QueueItemContent>
-                      <QueueItemActions>
-                        {transport.reorderQueue && (
-                          <>
-                            <QueueItemAction
-                              aria-label="Move up"
-                              disabled={i === 0}
-                              onClick={() => move(i, -1)}
-                            >
-                              <Icon icon={ArrowUpIcon} size="xs" tone="inherit" />
-                            </QueueItemAction>
-                            <QueueItemAction
-                              aria-label="Move down"
-                              disabled={i === queued.length - 1}
-                              onClick={() => move(i, 1)}
-                            >
-                              <Icon icon={ArrowDownIcon} size="xs" tone="inherit" />
-                            </QueueItemAction>
-                          </>
-                        )}
-                        {transport.sendQueuedNow && (
+    <Queue className={cn("max-h-40 w-full overflow-y-auto", className)}>
+      <QueueSection>
+        <QueueSectionTrigger>
+          <QueueSectionLabel count={queued.length} label="Queued" />
+        </QueueSectionTrigger>
+        <QueueSectionContent>
+          <ul ref={listRef}>
+            {queued.map((message, i) => {
+              const text = message.parts.find((p) => p.type === "text")?.text ?? "";
+              const files = message.parts.filter((p) => p.type === "file");
+              return (
+                <QueueItem key={message.id}>
+                  <div className="flex items-center gap-2">
+                    <QueueItemIndicator />
+                    <QueueItemContent>{text}</QueueItemContent>
+                    <QueueItemActions>
+                      {transport.reorderQueue && (
+                        <>
                           <QueueItemAction
-                            aria-label="Send now"
-                            onClick={() => {
-                              transport.sendQueuedNow?.(message.id);
-                              toast.success("Sent now");
-                            }}
+                            aria-disabled={i === 0 || undefined}
+                            aria-label="Move up"
+                            onClick={() => move(i, -1)}
                           >
-                            <Icon icon={SendHorizontalIcon} size="xs" tone="inherit" />
+                            <Icon icon={ArrowUpIcon} size="xs" tone="inherit" />
                           </QueueItemAction>
-                        )}
-                        {transport.dequeue && (
-                          <AlertDialogConfirm
-                            action="Remove"
-                            description="It will not be sent."
-                            onConfirm={() => {
-                              transport.dequeue?.(message.id);
-                              toast.success("Removed from the queue");
-                            }}
-                            title="Remove this message from the queue?"
+                          <QueueItemAction
+                            aria-disabled={i === queued.length - 1 || undefined}
+                            aria-label="Move down"
+                            onClick={() => move(i, 1)}
                           >
-                            <QueueItemAction aria-label="Remove from queue">
-                              <Icon icon={Trash2Icon} size="xs" tone="inherit" />
-                            </QueueItemAction>
-                          </AlertDialogConfirm>
-                        )}
-                      </QueueItemActions>
-                    </div>
-                    {files.length > 0 && (
-                      <QueueItemAttachment>
-                        {files.map((f, n) =>
-                          f.mediaType?.startsWith("image/") && f.url ? (
-                            <QueueItemImage alt={f.filename ?? "Attached image"} key={n} src={f.url} />
-                          ) : (
-                            <QueueItemFile key={n}>{f.filename ?? "Attachment"}</QueueItemFile>
-                          ),
-                        )}
-                      </QueueItemAttachment>
-                    )}
-                  </QueueItem>
-                );
-              })}
-            </ul>
-          </QueueSectionContent>
-        </QueueSection>
+                            <Icon icon={ArrowDownIcon} size="xs" tone="inherit" />
+                          </QueueItemAction>
+                        </>
+                      )}
+                      {transport.sendQueuedNow && (
+                        <QueueItemAction
+                          aria-label="Send now"
+                          onClick={() => {
+                            transport.sendQueuedNow?.(message.id);
+                            toast.success("Sent now");
+                          }}
+                        >
+                          <Icon icon={SendHorizontalIcon} size="xs" tone="inherit" />
+                        </QueueItemAction>
+                      )}
+                      {transport.dequeue && (
+                        <QueueItemAction
+                          aria-label="Remove from queue"
+                          data-queue-remove={message.id}
+                          onClick={() => {
+                            opener.current = message.id;
+                            setRemoving(message.id);
+                          }}
+                        >
+                          <Icon icon={Trash2Icon} size="xs" tone="inherit" />
+                        </QueueItemAction>
+                      )}
+                    </QueueItemActions>
+                  </div>
+                  {files.length > 0 && (
+                    <QueueItemAttachment>
+                      {files.map((f, n) =>
+                        f.mediaType?.startsWith("image/") && f.url ? (
+                          <QueueItemImage alt={f.filename ?? "Attached image"} key={n} src={f.url} />
+                        ) : (
+                          <QueueItemFile key={n}>{f.filename ?? "Attachment"}</QueueItemFile>
+                        ),
+                      )}
+                    </QueueItemAttachment>
+                  )}
+                </QueueItem>
+              );
+            })}
+          </ul>
+        </QueueSectionContent>
+      </QueueSection>
+      {transport.dequeue && (
+        <AlertDialog open={removing !== null} onOpenChange={(open) => !open && setRemoving(null)}>
+          <AlertDialogContent onCloseAutoFocus={restoreFocus}>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Remove this message from the queue?</AlertDialogTitle>
+              <AlertDialogDescription>It will not be sent.</AlertDialogDescription>
+            </AlertDialogHeader>
+            <TooltipProvider>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={confirmRemove}>Remove</AlertDialogAction>
+              </AlertDialogFooter>
+            </TooltipProvider>
+          </AlertDialogContent>
+        </AlertDialog>
       )}
     </Queue>
   );

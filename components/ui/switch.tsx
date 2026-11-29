@@ -31,7 +31,7 @@ function Switch({
         "data-[state=unchecked]:bg-chart-track",
         "data-[state=checked]:bg-action",
         "enabled:hover:brightness-[.92]",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-40",
+        "disabled-dim",
         className
       )}
       {...props}

@@ -13,7 +13,7 @@ const fieldStateClassName =
 const fieldBoxClassName = cn(
   "w-full min-w-0 rounded-lg border-0 bg-muted type-small text-foreground",
   fieldStateClassName,
-  "focus-ring disabled:cursor-not-allowed disabled:opacity-40"
+  "focus-ring disabled-dim"
 )
 
 // What the text inside a field looks like, with or without the box.

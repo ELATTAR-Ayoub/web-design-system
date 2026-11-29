@@ -8,7 +8,7 @@ import { ChartStates } from "@/components/ds/charts/state";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note, PanelGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -22,7 +22,7 @@ export const spec: ComponentDocSpec = {
       description:
         "Four real charts, each with the geometry left visible rather than tucked behind a smooth line: nice-tick axis labels driven by tickCount, an explicit numeric domain, a monotone curve, and a polar plot built from PolarGrid and PolarAngleAxis. Every panel's legend and tooltip are the real ChartLegend/ChartTooltip, wired.",
       render: (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <PanelGrid>
           <ChartStates title="Nice ticks" note="YAxis tickCount=3: both axes labelled" skeleton="area">
             <AreaAxes />
           </ChartStates>
@@ -35,7 +35,7 @@ export const spec: ComponentDocSpec = {
           <ChartStates title="Polar grid" note="PolarGrid + PolarAngleAxis, legend wired" skeleton="radar">
             <RadarLegend />
           </ChartStates>
-        </div>
+        </PanelGrid>
       ),
       source: `import { AreaAxes } from "@/components/ds/charts/area";
 import { LineMultiple } from "@/components/ds/charts/line";
@@ -224,14 +224,14 @@ const config = {
       description:
         "Two documentation specimens from components/ds/charts, kept here beside the chart maths, not because they are this capability. Neither imports recharts, neither takes a scale, a tickCount or a domain: UnitActivityChart lights up twelve fixed rows by comparing a level constant to the datum, and ConversionFunnelChart sizes flexGrow/flexBasis strip segments directly from a percentage. They draw geometry by hand because no scale function fits a twelve-row activity grid or a proportional funnel strip: the opposite of the recharts maths documented above, and not shipped as chart-geometry's own capability.",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <ChartStates title="Unit activity" note="hand-drawn: no scale function" skeleton="bar">
             <UnitActivityChart />
           </ChartStates>
           <ChartStates title="Conversion funnel" note="hand-drawn: no scale function" skeleton="bar">
             <ConversionFunnelChart />
           </ChartStates>
-        </div>
+        </PanelGrid>
       ),
       source: `import { UnitActivityChart } from "@/components/ds/charts/unit-activity";
 import { ConversionFunnelChart } from "@/components/ds/charts/conversion-funnel";

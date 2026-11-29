@@ -41,7 +41,7 @@ import { ChartStates } from "@/components/ds/charts/state";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note, PanelGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -161,7 +161,7 @@ const config = {
       description:
         "A line with the region under it filled. Reach for it when the magnitude beneath the curve is part of the story (volume, holdings, cumulative spend) and for a plain trend reach for Line instead.",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <ChartStates title="Default" note="one series, natural curve" skeleton="area">
             <AreaDefault />
           </ChartStates>
@@ -192,7 +192,7 @@ const config = {
           <ChartStates title="Interactive" note="range picker, above the plot" skeleton="area" controls={AreaInteractiveControls}>
             <AreaInteractive />
           </ChartStates>
-        </div>
+        </PanelGrid>
       ),
       source: `// Ten Area compositions on the shared ChartContainer contract. Each is a
 // zero-prop function that owns its own data and config — this system's
@@ -249,7 +249,7 @@ function AreaDefault() {
       description:
         "Comparison across a small number of named things. Four arrangements, one of which is the same chart rotated: a horizontal bar chart is a BarChart with layout=vertical, which reads backwards until you have hit it once.",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <ChartStates title="Default" note="one series" skeleton="bar">
             <BarDefault />
           </ChartStates>
@@ -280,7 +280,7 @@ function AreaDefault() {
           <ChartStates title="Interactive" note="series picker, travelling pill" skeleton="bar" controls={BarInteractiveControls}>
             <BarInteractive />
           </ChartStates>
-        </div>
+        </PanelGrid>
       ),
       source: `// Ten Bar compositions on the shared ChartContainer contract, each a
 // zero-prop demo exported from components/ds/charts/bar.tsx:
@@ -338,7 +338,7 @@ function BarDefault() {
       description:
         "Trend over an ordered axis, and the default choice for more than two series: three stacked areas fight each other for the same pixels, three lines do not.",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <ChartStates title="Default" note="dot={false}" skeleton="line">
             <LineDefault />
           </ChartStates>
@@ -369,7 +369,7 @@ function BarDefault() {
           <ChartStates title="Interactive" note="series picker, travelling pill" skeleton="line" controls={LineInteractiveControls}>
             <LineInteractive />
           </ChartStates>
-        </div>
+        </PanelGrid>
       ),
       source: `// Ten Line compositions on the shared ChartContainer contract, each a
 // zero-prop demo exported from components/ds/charts/line.tsx:

@@ -56,7 +56,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It sits on the base Dialog and Command, so those ship with it. <Code>ModelSelectorLogo</Code> draws a local monogram and makes no network request; pass <Code>src</Code> to show your own approved logo.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It sits on the base Dialog and Command, so those ship with it. <Code>ModelSelectorLogo</Code> draws a local monogram and makes no network request; pass <Code>src</Code> to show your own approved logo.
         </p>
       ),
     },
@@ -157,7 +157,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "title?", v: 'ReactNode, the dialog\'s accessible name, rendered screen-reader-only. Default "Model Selector".' },
+                { k: "title?", v: 'ReactNode, the dialog\'s accessible name, rendered screen-reader-only. Default "Choose a model".' },
                 { k: "showCloseButton?", v: "boolean: default false. A search dialog has no corner close: it would sit on the search field. Escape and a press outside close it." },
                 { k: "…DialogContent props", v: "Forwarded. The content has no padding, no border and no outline (the Command inside carries the surface), and wraps its children in a Command." },
               ]}

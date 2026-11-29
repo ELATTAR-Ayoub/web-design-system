@@ -259,7 +259,7 @@ export const InlineCitationCarouselPrev = ({
   // Vendored change: the raw `<button>` had no hit target at all beyond its 16px icon — replaced with `Button` so it has a real interactive target.
   return (
     <Button
-      aria-label="Previous"
+      aria-label="Previous source"
       className={cn("shrink-0", className)}
       disabled={!canPrev}
       onClick={handleClick}
@@ -292,7 +292,7 @@ export const InlineCitationCarouselNext = ({
   // Vendored change: same as InlineCitationCarouselPrev — a real Button target instead of a bare icon-sized `<button>`.
   return (
     <Button
-      aria-label="Next"
+      aria-label="Next source"
       className={cn("shrink-0", className)}
       disabled={!canNext}
       onClick={handleClick}

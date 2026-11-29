@@ -371,7 +371,7 @@ export const TestSuiteContent = ({
   children,
   ...props
 }: TestSuiteContentProps) => (
-  <CollapsibleContent className={cn("px-2 pb-2", className)} {...props}>
+  <CollapsibleContent className={cn("disclosure-body", className)} {...props}>
     <div className="flex flex-col gap-0.5">{children}</div>
   </CollapsibleContent>
 );
@@ -464,7 +464,7 @@ export const Test = ({
   return (
     <TestContext.Provider value={contextValue}>
       <div
-        className={cn("optical-row optical-sm flex-wrap rounded-sm type-small", className)}
+        className={cn("optical-row optical-sm flex-wrap type-small", className)}
         data-state={status}
         {...props}
       >
@@ -514,7 +514,7 @@ export const TestErrorStack = ({
   children,
   ...props
 }: TestErrorStackProps) => (
-  <pre className={cn("mt-2 overflow-auto rounded-lg bg-ink p-4 type-code text-ink-foreground", className)} {...props}>
+  <pre className={cn("mt-2 overflow-auto rounded-[calc(var(--radius-md)-var(--py))] bg-ink p-4 type-code text-ink-foreground", className)} {...props}>
     {children}
   </pre>
 );

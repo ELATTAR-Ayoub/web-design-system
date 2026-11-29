@@ -303,11 +303,11 @@
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
-    text-decoration-color: var(--subtle-foreground);
-    transition: text-decoration-color var(--duration-fast) var(--ease-enter);
+    transition: color var(--duration-fast) var(--ease-enter);
   }
+  /* The same hover as `prose-links`: the text steps to the foreground. */
   :where(.prose) a:hover {
-    text-decoration-color: currentColor;
+    color: var(--foreground);
   }
   :where(.prose) strong {
     font-weight: var(--font-weight-semibold);
@@ -329,7 +329,7 @@
     font-size: 0.875em;
     background: var(--muted);
     border-radius: var(--radius-sm);
-    padding: 0.1em 0.35em;
+    padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);
   }
   /* A code block is an ink instrument in both themes. */
   :where(.prose) pre {

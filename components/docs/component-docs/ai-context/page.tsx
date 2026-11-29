@@ -42,7 +42,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It composes the system&apos;s own HoverCard, Button and Progress, and prices usage with the <Code>tokenlens</Code> package (a runtime dependency); the <Code>LanguageModelUsage</Code> type comes from <Code>ai</Code>.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It composes the system&apos;s own HoverCard, Button and Progress, and prices usage with the <Code>tokenlens</Code> package (a runtime dependency); the <Code>LanguageModelUsage</Code> type comes from <Code>ai</Code>.
         </p>
       ),
     },
@@ -96,7 +96,7 @@ function ContextMeter({ usage, usedTokens, maxTokens, modelId }: {
                 <Code>closeDelay</Code> are 0). <strong>pressed</strong>: inherited from Button; pressing does
                 nothing of its own. <strong>empty</strong>: zero used tokens reads 0% with an empty ring and bar; rows with a zero count
                 are not drawn. <strong>disabled</strong>, <strong>loading</strong>, <strong>success</strong> and{" "}
-                <strong>error</strong>: N/A, a read-only meter: it has no action to disable, no fetch to wait on, and no outcome to
+                <strong>error</strong>: N/A for a read-only meter: it has no action to disable, no fetch to wait on, and no outcome to
                 report; a caller that has no usage yet does not render it (the workspace renders it only when usage exists). The ring and
                 bar do not change colour near the limit; the figure is the signal.
               </p>

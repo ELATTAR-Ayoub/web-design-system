@@ -264,30 +264,48 @@ export type MicSelectorListProps = Omit<
   "children"
 > & {
   children: (devices: MediaDeviceInfo[]) => ReactNode;
+  /** Force the loading rows (the device lookup's own state is used when unset). */
+  loading?: boolean;
+  /** Force the failure: `true` shows the default copy, a node replaces it. */
+  error?: ReactNode;
+  /** The failure's way out; defaults to asking the browser again. */
+  onRetry?: () => void;
 };
 
 // Vendored change: the list shows the device lookup's own states. While the
 // browser lists devices (and asks for permission) the rows are skeletons of
-// the same height; when it fails, the reason and a way to try again.
+// the same height; when it fails, the reason and a way to try again. The
+// `loading` / `error` / `onRetry` props override the lookup, as on the model
+// and voice lists, so a host (or a docs specimen) can show either state.
 export const MicSelectorList = ({
   children,
+  loading: loadingProp,
+  error: errorProp,
+  onRetry,
   ...props
 }: MicSelectorListProps) => {
-  const { data, error, loading, retry } = useContext(MicSelectorContext);
+  const context = useContext(MicSelectorContext);
+  const { data } = context;
+  const loading = loadingProp ?? (context.loading && data.length === 0);
+  const error = errorProp ?? context.error;
 
   if (error) {
     // CommandError takes the list's place (it keeps a hidden listbox mounted).
     return (
-      <CommandError data-slot="mic-selector-error" onRetry={retry}>
-        <p>
-          <span className="text-destructive-ink">Couldn&apos;t list microphones.</span>{" "}
-          Allow microphone access in the browser, then try again.
-        </p>
+      <CommandError data-slot="mic-selector-error" onRetry={onRetry ?? context.retry}>
+        {errorProp === undefined || errorProp === true ? (
+          <p>
+            <span className="text-destructive-ink">Couldn&apos;t list microphones.</span>{" "}
+            Allow microphone access in the browser, then try again.
+          </p>
+        ) : (
+          <p className="text-destructive-ink">{error}</p>
+        )}
       </CommandError>
     );
   }
 
-  if (loading && data.length === 0) {
+  if (loading) {
     // CommandLoading is the list itself, busy and named by what it waits on.
     return (
       <CommandLoading data-slot="mic-selector-loading" label="Looking for microphones" {...props} />

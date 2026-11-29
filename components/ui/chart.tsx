@@ -248,7 +248,6 @@ function ChartTooltipContent({
                               "w-1 self-stretch": indicator === "line",
                               "w-0 self-stretch border-[1.5px] border-dashed bg-transparent":
                                 indicator === "dashed",
-                              "my-0.5": nestLabel && indicator === "dashed",
                             }
                           )}
                           style={

@@ -84,7 +84,9 @@ export const WebPreview = ({
     <WebPreviewContext.Provider value={contextValue}>
       <div
         className={cn(
-          "flex size-full flex-col gap-2 rounded-2xl bg-muted p-2",
+          // 8 in from the 18px card: the bar's controls, the frame and the
+          // console all take 18 − 8 = 10 (`--inner-r`).
+          "flex size-full flex-col gap-2 rounded-2xl bg-muted p-2 [--inner-r:calc(var(--radius-2xl)-var(--spacing)*2)]",
           className
         )}
         {...props}
@@ -116,6 +118,7 @@ export type WebPreviewNavigationButtonProps = ComponentProps<typeof Button> & {
 
 /** Vendored change: the upstream `h-8 w-8 p-0` override is the real `icon-sm` size: an optical 32px square. */
 export const WebPreviewNavigationButton = ({
+  className,
   onClick,
   disabled,
   tooltip,
@@ -126,8 +129,13 @@ export const WebPreviewNavigationButton = ({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button
+          // An icon-only control is named by its tooltip; a text label names
+          // itself (a caller's own `aria-label` still wins, below).
+          aria-label={typeof children === "string" ? undefined : tooltip}
           disabled={disabled}
           onClick={onClick}
+          // At the card's 8px inset, so concentric with it (10), like the URL field.
+          className={cn("rounded-[var(--inner-r,var(--radius-md))]", className)}
           size="icon-sm"
           variant="ghost"
           {...props}
@@ -177,7 +185,7 @@ export const WebPreviewUrl = ({
 
   return (
     <Input
-      className="flex-1 bg-background"
+      className="flex-1 rounded-[var(--inner-r,var(--radius-lg))] bg-background"
       onChange={onChange ?? handleChange}
       onKeyDown={handleKeyDown}
       placeholder="Enter URL..."
@@ -233,7 +241,7 @@ export const WebPreviewBody = ({
   return (
     <div
       aria-busy={waiting || undefined}
-      className="relative flex-1 overflow-hidden rounded-lg bg-background"
+      className="relative flex-1 overflow-hidden rounded-[var(--inner-r,var(--radius-lg))] bg-background"
       data-state={state}
     >
       <iframe
@@ -300,18 +308,18 @@ export const WebPreviewConsole = ({
   return (
     <Collapsible
       className={cn(// Vendored change: the console is an ink surface in both themes.
-        "overflow-hidden rounded-lg bg-ink text-ink-foreground type-code", className)}
+        "overflow-hidden rounded-[var(--inner-r,var(--radius-lg))] bg-ink text-ink-foreground type-code", className)}
       onOpenChange={setConsoleOpen}
       open={consoleOpen}
       {...props}
     >
       {/* The shared disclosure row, on ink: same radius as the console it fills, square at the seam when open. */}
-      <CollapsibleTrigger className="disclosure-row optical optical-md rounded-lg text-ink-foreground hover:bg-ink-surface focus-visible:inset-ring-2 focus-visible:inset-ring-ring data-[state=open]:rounded-b-none">
+      <CollapsibleTrigger className="disclosure-row disclosure-row-inset optical optical-md rounded-[var(--inner-r,var(--radius-lg))] text-ink-foreground hover:bg-ink-surface data-[state=open]:rounded-b-none">
         <Icon className="text-ink-muted" icon={TerminalIcon} />
         <span className="min-w-0 flex-1 truncate type-nav">Console</span>
         <Icon className="text-ink-muted" data-disclosure-chevron="" icon={ChevronDownIcon} />
       </CollapsibleTrigger>
-      <CollapsibleContent className="optical-inline optical-md pb-3">
+      <CollapsibleContent className="optical-inline optical-md pb-(--px)">
         <div className="max-h-48 space-y-1 overflow-y-auto">
           {logs.length === 0 ? (
             <p className="text-ink-muted">No console output</p>

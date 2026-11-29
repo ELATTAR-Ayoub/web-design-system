@@ -360,7 +360,7 @@ export function StatusChip() {
               items={[
                 {
                   k: "Sizing",
-                  v: "An optical pill: one block padding (optical-xs, 0.25em) and everything else derived, side padding, gap, icon inset, the half-height radius and the round-end compensation, so it is 22 tall on 12/16 text (28 at size lg on 14/20) with or without an icon. inline-flex w-fit shrink-0 whitespace-nowrap: the label never wraps, and a badge sized for its text stays exactly that size from 375px to 1920px.",
+                  v: "An optical pill: one block padding (optical-xs, 0.25em) and everything else derived (side padding, gap, icon inset, the half-height radius and the round-end compensation), so it is 22 tall on 12/16 text (28 at size lg on 14/20) with or without an icon. inline-flex w-fit shrink-0 whitespace-nowrap: the label never wraps, and a badge sized for its text stays exactly that size from 375px to 1920px.",
                 },
                 {
                   k: "In a flex row",

@@ -95,7 +95,7 @@ function useAnalyserLoop(analyser: AnalyserNode | null) {
                 { k: "value", v: "The value to always be able to read the latest of, typically a prop or a callback." },
                 {
                   k: "returns",
-                  v: "RefObject<T>. ref.current is updated to value inside a useEffect after every render, never during render: so it is one commit behind while a render is in progress.",
+                  v: "RefObject<T>. ref.current is updated to value inside a useEffect after every render, never during render, so it is one commit behind while a render is in progress.",
                 },
                 {
                   k: "when to read it",

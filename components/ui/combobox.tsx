@@ -79,12 +79,15 @@ function ComboboxInput({
   showTrigger = true,
   showClear = false,
   loading = false,
+  loadingLabel = "Loading options",
   ...props
 }: ComboboxPrimitive.Input.Props & {
   showTrigger?: boolean
   showClear?: boolean
   /** Options are still arriving: a spinner takes the trigger's slot. */
   loading?: boolean
+  /** What a screen reader hears while `loading` (default "Loading options"). */
+  loadingLabel?: string
 }) {
   return (
     <InputGroup
@@ -112,6 +115,11 @@ function ComboboxInput({
         )}
         {showClear && <ComboboxClear disabled={disabled} />}
       </InputGroupAddon>
+      {/* Always mounted, so the change is announced: the spinner itself is
+          silent and aria-busy on a group is not read. */}
+      <span role="status" className="sr-only">
+        {loading ? loadingLabel : null}
+      </span>
       {children}
     </InputGroup>
   )
@@ -236,8 +244,10 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
       data-slot="combobox-empty"
       className={cn(
         // A row-sized message on the panel's inset: an empty list keeps the
-        // footprint of one row.
-        "optical optical-md m-1.5 hidden justify-center text-center type-small text-muted-foreground group-data-empty/combobox-content:flex",
+        // footprint of one row. It is a live region, so it stays mounted and
+        // in the accessibility tree (never display:none); Base UI renders its
+        // children only when the list is empty, and until then it is sr-only.
+        "optical optical-md m-1.5 flex justify-center text-center type-small text-muted-foreground empty:sr-only",
         className
       )}
       {...props}
@@ -269,7 +279,7 @@ function ComboboxChips({
       className={cn(
         // The field box (optical-lg, 40). A chip is 22 on a 20px line, so it
         // gives back 1px above and below and the field keeps its height.
-        "optical optical-lg flex flex-wrap items-center gap-y-1 rounded-lg bg-muted type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter hover:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-aria-invalid:ring-[1.5px] has-aria-invalid:ring-destructive *:data-[slot=combobox-chip]:-my-px",
+        "optical optical-lg flex flex-wrap items-center gap-y-1 rounded-lg bg-muted type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter hover:bg-accent focus-ring-within invalid-ring-within *:data-[slot=combobox-chip]:-my-px",
         className
       )}
       {...props}
@@ -284,15 +294,18 @@ function ComboboxChip({
   className,
   children,
   showRemove = true,
+  removeLabel,
   ...props
 }: ComboboxPrimitive.Chip.Props & {
   showRemove?: boolean
+  /** The remove control's name. Default "Remove <chip text>" for a text chip, else "Remove". */
+  removeLabel?: string
 }) {
   return (
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
       className={cn(
-        "optical optical-xs optical-pill flex w-fit items-center justify-center bg-background type-xsmall whitespace-nowrap text-foreground data-highlighted:ring-[1.5px] data-highlighted:ring-ring has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-40",
+        "optical optical-xs optical-pill flex w-fit items-center justify-center bg-background type-xsmall whitespace-nowrap text-foreground data-highlighted:ring-[1.5px] data-highlighted:ring-ring disabled-dim",
         className
       )}
       {...props}
@@ -302,6 +315,9 @@ function ComboboxChip({
         <ComboboxPrimitive.ChipRemove
           data-optical-icon=""
           data-slot="combobox-chip-remove"
+          aria-label={
+            removeLabel ?? (typeof children === "string" ? `Remove ${children}` : "Remove")
+          }
           className="relative flex items-center justify-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-ring hit-area [--hit-block:--spacing(4)] [--hit-inline:--spacing(2)] [--icon-size:--spacing(3)]"
         >
           <Icon icon={XIcon} size="xs" className="pointer-events-none" />

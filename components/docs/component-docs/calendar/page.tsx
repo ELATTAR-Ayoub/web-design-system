@@ -9,7 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, PanelGrid, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { AcquiredDateFilterSpecimen } from "./calendar-filter-specimen";
 import { CALENDAR_SURFACE } from "./surface";
@@ -52,7 +52,7 @@ export function AcquiredDateFilterSpecimen() {
 
   return (
     <div>
-      <Calendar mode="single" selected={date} onSelect={setDate} className="rounded-lg bg-muted p-3" />
+      <Calendar mode="single" selected={date} onSelect={setDate} />
       <p>{date ? \`Acquired \${format(date, "d MMM yyyy")}\` : "All acquisitions"}</p>
       <ul>
         {filtered.map((c) => (
@@ -108,7 +108,7 @@ export function AcquiredDateFilter() {
                 { k: 'mode="range"', v: "A DateRange ({ from, to }), with every day between marked. Shown live under Date Range." },
                 {
                   k: 'mode="multiple"',
-                  v: "A Date[]. Not shown as a live specimen on this page, a third full grid render adds axe and render cost without demonstrating anything single and range have not already covered, but it is real and installed: pass an array to selected and Date[] to onSelect.",
+                  v: "A Date[]. Not shown as a live specimen on this page (a third full grid render adds axe and render cost without demonstrating anything single and range have not already covered), but it is real and installed: pass an array to selected and Date[] to onSelect.",
                 },
               ]}
             />
@@ -124,7 +124,7 @@ export function AcquiredDateFilter() {
         "The same Calendar in range mode: a start, an end, and every day between them marked. Used for the Wallet's statement period and any \"between these dates\" filter.",
       label: "Range",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <Panel label="Range" note={RANGE_LABEL}>
             <Calendar
               mode="range"
@@ -145,7 +145,7 @@ export function AcquiredDateFilter() {
             to every guard here. Adding a string to <Code>contents</Code> is a
             commitment, not a label.
           </Note>
-        </div>
+        </PanelGrid>
       ),
       source: `<Calendar
   mode="range"
@@ -163,7 +163,7 @@ export function AcquiredDateFilter() {
         "A Calendar inside a Popover, behind a trigger that shows the current value. The most common date control there is, and the one shadcn documents as a recipe rather than a file.",
       label: "Trigger and popover",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <Panel label="Picked">
             <FieldGroup className="max-w-xs">
               <Field>
@@ -229,7 +229,7 @@ export function AcquiredDateFilter() {
               ]}
             />
           </div>
-        </div>
+        </PanelGrid>
       ),
       source: `<Popover>
   <PopoverTrigger asChild>

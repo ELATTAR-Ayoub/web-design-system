@@ -6,6 +6,7 @@ import {
   Meta,
   Note,
   PageFootNav,
+  Tile,
 } from "@/components/ds/kit";
 import { Badge } from "@/components/ui/badge";
 import { CodeBlock } from "@/components/ds/code-block";
@@ -18,7 +19,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { DOC_TILE } from "@/components/docs/layout/tile";
 
 type TokenRow = { token: string; light: string; dark: string; use: string };
 
@@ -187,7 +187,7 @@ export default function ColorsPage() {
         <div className="flex flex-col gap-5">
           <TokenTable rows={ACCENT} />
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className={DOC_TILE}>
+            <Tile>
               <p className="type-label text-muted-foreground">A fill with its own label</p>
               {/* An optical pill (styles/utilities.css), the primary button's box. */}
               <span className="optical optical-lg optical-pill type-cta inline-flex w-fit items-center bg-action text-action-foreground">
@@ -196,8 +196,8 @@ export default function ColorsPage() {
               <p className="type-small text-muted-foreground">
                 <Code>bg-action</Code> with <Code>text-action-foreground</Code>.
               </p>
-            </div>
-            <div className={DOC_TILE}>
+            </Tile>
+            <Tile>
               <p className="type-label text-muted-foreground">A bare mark</p>
               <span className="block h-2.5 w-full overflow-hidden rounded-full bg-background">
                 <span className="anim-grow-x block h-full w-3/5 rounded-full bg-action-ink" />
@@ -205,7 +205,7 @@ export default function ColorsPage() {
               <p className="type-small text-muted-foreground">
                 <Code>bg-action-ink</Code>: a meter fill, a dot, a rule. It brings no label, so it must read on the surface.
               </p>
-            </div>
+            </Tile>
           </div>
           <Note title="Never the foreground for an accent">
             A mark that names <Code>bg-foreground</Code> or <Code>bg-primary</Code> stays grey when the theme re-accents. Name <Code>action</Code> and the theme decides.
@@ -230,12 +230,12 @@ export default function ColorsPage() {
               { name: "Warning", fill: "bg-warning", variant: "warning", badge: "Held", ink: "--warning-ink · 62%" },
               { name: "Destructive", fill: "bg-destructive", variant: "destructive", badge: "Stopped at budget", ink: "--destructive-ink · 72%" },
             ] as const).map((state) => (
-              <div key={state.name} className={DOC_TILE}>
+              <Tile key={state.name}>
                 <span className={`block h-10 rounded-lg ${state.fill}`} />
                 <p className="type-nav text-foreground">{state.name}</p>
                 <Badge variant={state.variant}>{state.badge}</Badge>
                 <p className="type-xsmall text-muted-foreground">{state.ink}</p>
-              </div>
+              </Tile>
             ))}
           </div>
           <TokenTable rows={STATES} />
@@ -274,7 +274,7 @@ export default function ColorsPage() {
         description="The series that matters is the darkest on light and the lightest on dark. A hue enters a chart only to mark harm or something better."
       >
         <div className="flex flex-col gap-5">
-          <div className={DOC_TILE}>
+          <Tile>
             <div className="flex h-8 gap-0.75 overflow-hidden rounded-md bg-chart-track">
               <span className="anim-grow-x block bg-chart-1" style={{ width: "35%" }} />
               <span className="anim-grow-x block bg-chart-2 [--enter-stage:2]" style={{ width: "35%" }} />
@@ -293,7 +293,7 @@ export default function ColorsPage() {
                 </span>
               ))}
             </div>
-          </div>
+          </Tile>
           <TokenTable rows={CHARTS} />
         </div>
       </DsSection>

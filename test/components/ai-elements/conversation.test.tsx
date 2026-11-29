@@ -71,3 +71,18 @@ describe("Conversation", () => {
     expect(URL.createObjectURL).toHaveBeenCalled();
   });
 });
+
+describe("ConversationScrollButton — focus (cycle 4)", () => {
+  it("hands focus to the log when the focused button is used", async () => {
+    stick.atBottom = false;
+    render(
+      <div data-testid="log" role="log" tabIndex={-1}>
+        <ConversationScrollButton />
+      </div>,
+    );
+    const b = screen.getByRole("button", { name: "Scroll to the latest message" });
+    b.focus();
+    await userEvent.setup().keyboard("{Enter}");
+    expect(screen.getByTestId("log")).toHaveFocus();
+  });
+});

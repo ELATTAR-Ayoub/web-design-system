@@ -38,7 +38,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It is built on the system&apos;s Alert and Button, and takes its state type from the AI SDK&apos;s <Code>ToolUIPart</Code>.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It is built on the system&apos;s Alert and Button, and takes its state type from the AI SDK&apos;s <Code>ToolUIPart</Code>.
         </p>
       ),
     },
@@ -72,7 +72,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: the request text with Decline and Approve. <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong> and <strong>disabled</strong>: inherited from Button, ConfirmationAction renders a real <Code>Button</Code>, so fill, ring and press feel are not redrawn; disabling is the caller&apos;s <Code>disabled</Code> prop. <strong>loading</strong>: while the answer is being sent, pass <Code>loading</Code> to the pressed ConfirmationAction: Button puts its spinner in the icon slot, keeps its width and blocks a second press. While the tool is <Code>input-streaming</Code> or <Code>input-available</Code> the component renders nothing. <strong>success</strong>: the Accepted child, shown once approved, on the success callout (a faint success tint) unless the caller picks a variant. <strong>error</strong>: N/A as a failure, a decline is a recorded answer shown by the Rejected child, in the neutral muted callout. <strong>empty</strong>: no <Code>approval</Code> prop renders <Code>null</Code>, so a tool that needs no approval leaves no empty alert behind.
+                <strong>rest</strong>: the request text with Decline and Approve. <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong> and <strong>disabled</strong>: inherited from Button: ConfirmationAction renders a real <Code>Button</Code>, so fill, ring and press feel are not redrawn; disabling is the caller&apos;s <Code>disabled</Code> prop. <strong>loading</strong>: while the answer is being sent, pass <Code>loading</Code> to the pressed ConfirmationAction: Button puts its spinner in the icon slot, keeps its width and blocks a second press. While the tool is <Code>input-streaming</Code> or <Code>input-available</Code> the component renders nothing. <strong>success</strong>: the Accepted child, shown once approved, on the success callout (a faint success tint) unless the caller picks a variant. <strong>error</strong>: N/A as a failure; a decline is a recorded answer shown by the Rejected child, in the neutral muted callout. <strong>empty</strong>: no <Code>approval</Code> prop renders <Code>null</Code>, so a tool that needs no approval leaves no empty alert behind.
               </p>
             </Note>
           ),

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Command as CommandPrimitive } from "cmdk"
+import { Command as CommandPrimitive, useCommandState } from "cmdk"
 
 import { cn } from "@/lib/utils"
 import {
@@ -98,13 +98,42 @@ function CommandDialog({
   )
 }
 
+function defaultResultsLabel(count: number) {
+  if (count === 0) return "No results"
+  return count === 1 ? "1 result" : `${count} results`
+}
+
+// What a search found, said once the typing settles into a new count. The
+// input is a combobox whose active option is read as it moves, but an empty
+// result moves nothing, so without this "no results" is never heard. Always
+// mounted (a live region must be), silent while the query is empty or the
+// list is loading.
+function CommandResultsStatus({
+  label,
+  silent,
+}: {
+  label: (count: number) => string
+  silent: boolean
+}) {
+  const search = useCommandState((state) => state.search)
+  const count = useCommandState((state) => state.filtered.count)
+  return (
+    <span role="status" data-slot="command-status" className="sr-only">
+      {search && !silent ? label(count) : null}
+    </span>
+  )
+}
+
 function CommandInput({
   className,
   loading = false,
+  resultsLabel = defaultResultsLabel,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input> & {
   /** Results are still arriving: a spinner takes the search glyph's slot. */
   loading?: boolean
+  /** What a screen reader hears for a result count (default "No results" / "1 result" / "n results"). */
+  resultsLabel?: (count: number) => string
 }) {
   return (
     <div data-slot="command-input-wrapper" className="pb-1.5">
@@ -114,7 +143,7 @@ function CommandInput({
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
-            "w-full min-w-0 flex-1 bg-transparent type-small outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-40",
+            "w-full min-w-0 flex-1 bg-transparent type-small outline-none placeholder:text-muted-foreground disabled-dim",
             className
           )}
           {...props}
@@ -127,6 +156,7 @@ function CommandInput({
           )}
         </InputGroupAddon>
       </InputGroup>
+      <CommandResultsStatus label={resultsLabel} silent={loading} />
     </div>
   )
 }
@@ -290,7 +320,7 @@ function CommandItem({
       className={cn(
         menuRowClassName,
         // cmdk writes data-selected / data-disabled as "true" | "false".
-        "group/command-item data-[selected=true]:bg-accent data-[selected=true]:text-foreground data-[selected=true]:*:[svg]:text-foreground data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-40",
+        "group/command-item data-[selected=true]:bg-accent data-[selected=true]:text-foreground data-[selected=true]:*:[svg]:text-foreground disabled-dim",
         className
       )}
       {...props}

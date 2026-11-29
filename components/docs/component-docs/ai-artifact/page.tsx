@@ -24,7 +24,7 @@ export const spec: ComponentDocSpec = {
       notes: (
         <>
           <p className="type-small text-muted-foreground">
-            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry.
+            Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry.
           </p>
           <p className="type-small mt-2 text-muted-foreground">
             {"It sits on Button, Icon and Tooltip from components/ui; nothing else is needed."}

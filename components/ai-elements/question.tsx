@@ -5,6 +5,7 @@ import type {
   ComponentProps,
   FormEvent,
   HTMLAttributes,
+  KeyboardEvent,
   MouseEvent,
   ReactNode,
 } from "react";
@@ -19,6 +20,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useId,
   useMemo,
   useState,
 } from "react";
@@ -37,6 +39,8 @@ type SelectionMode = "multiple" | "single";
 
 interface QuestionContextValue {
   disabled: boolean;
+  /** The prompt's id: the options group is named by it. */
+  promptId: string;
   submitting: boolean;
   selectedValues: readonly string[];
   selectionMode: SelectionMode;
@@ -106,6 +110,7 @@ export const Question = ({
   const [internalValue, setInternalValue] = useState(defaultValue);
   const [submitting, setSubmitting] = useState(false);
   const [failed, setFailed] = useState(false);
+  const promptId = useId();
   const value = controlledValue ?? internalValue;
 
   const setValue = useCallback(
@@ -140,6 +145,7 @@ export const Question = ({
   const contextValue = useMemo(
     () => ({
       disabled,
+      promptId,
       submitting,
       selectedValues: value.selectedValues,
       selectionMode,
@@ -147,7 +153,7 @@ export const Question = ({
       text: value.text,
       toggleValue,
     }),
-    [disabled, selectionMode, setText, submitting, toggleValue, value]
+    [disabled, promptId, selectionMode, setText, submitting, toggleValue, value]
   );
 
   const handleSubmit = useCallback(
@@ -208,9 +214,10 @@ export type QuestionPromptProps = HTMLAttributes<HTMLParagraphElement>;
 export const QuestionPrompt = ({
   className,
   ...props
-}: QuestionPromptProps) => (
-  <p className={cn("type-nav", className)} {...props} />
-);
+}: QuestionPromptProps) => {
+  const { promptId } = useQuestion();
+  return <p className={cn("type-nav", className)} id={promptId} {...props} />;
+};
 
 export type QuestionDescriptionProps = HTMLAttributes<HTMLParagraphElement>;
 
@@ -225,13 +232,60 @@ export type QuestionOptionsProps = HTMLAttributes<HTMLDivElement>;
 
 export const QuestionOptions = ({
   className,
+  onKeyDown,
   ...props
 }: QuestionOptionsProps) => {
-  const { selectionMode } = useQuestion();
+  const { promptId, selectionMode } = useQuestion();
+
+  // Vendored change: a single choice is a real radio group. Tab reaches the
+  // chosen option (every option while none is chosen); the arrow keys, Home
+  // and End move to another option and choose it. Several choices stay a group
+  // of checkboxes, each its own tab stop, toggled with Space.
+  const handleKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLDivElement>) => {
+      onKeyDown?.(event);
+      if (event.defaultPrevented || selectionMode !== "single") {
+        return;
+      }
+      const step =
+        event.key === "ArrowRight" || event.key === "ArrowDown"
+          ? 1
+          : event.key === "ArrowLeft" || event.key === "ArrowUp"
+            ? -1
+            : 0;
+      const edge = event.key === "Home" ? "first" : event.key === "End" ? "last" : null;
+      if (!(step || edge)) {
+        return;
+      }
+      const radios = [
+        ...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]:not(:disabled)'),
+      ];
+      if (radios.length === 0) {
+        return;
+      }
+      event.preventDefault();
+      const current = radios.indexOf(document.activeElement as HTMLButtonElement);
+      const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+      const delta = rtl && (event.key === "ArrowRight" || event.key === "ArrowLeft") ? -step : step;
+      const next =
+        edge === "first"
+          ? radios[0]
+          : edge === "last"
+            ? radios.at(-1)
+            : radios[(current + delta + radios.length) % radios.length];
+      next?.focus();
+      if (next?.getAttribute("aria-checked") !== "true") {
+        next?.click();
+      }
+    },
+    [onKeyDown, selectionMode]
+  );
 
   return (
     <div
+      aria-labelledby={props["aria-label"] ? undefined : promptId}
       className={cn("flex flex-wrap gap-2", className)}
+      onKeyDown={handleKeyDown}
       role={selectionMode === "single" ? "radiogroup" : "group"}
       {...props}
     />
@@ -274,6 +328,11 @@ export const QuestionOption = ({
       disabled={question.disabled || disabled}
       onClick={handleClick}
       role={role}
+      // One tab stop for a radio group: the chosen option, or every option
+      // while none is chosen.
+      tabIndex={
+        role === "radio" && question.selectedValues.length > 0 && !isSelected ? -1 : undefined
+      }
       type="button"
       variant={variant ?? (isSelected ? "default" : "secondary")}
       {...props}

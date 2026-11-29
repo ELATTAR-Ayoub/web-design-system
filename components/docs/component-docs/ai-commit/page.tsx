@@ -55,7 +55,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry.
         </p>
       ),
     },
@@ -94,7 +94,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: a filled rounded-2xl muted card with no border; the header is avatar, message, hash and age, the copy button and a trailing chevron. <strong>hover</strong>: the header takes the disclosure-row hover fill, and a file row takes the accent fill. <strong>focus-visible</strong>: the header (role=&quot;button&quot;, tabIndex 0) and the copy button each take the 2px focus ring. <strong>open</strong>: the chevron turns and the files unfold on the shared height animation. <strong>pressed</strong>: the copy Button carries the shared press feel. <strong>loading</strong>: N/A, a commit is complete data. <strong>success</strong>: the copy button swaps its glyph to a check in the success tone and its name to &quot;Commit hash copied&quot; for <Code>timeout</Code> ms (default 2000). <strong>error</strong>: a failed or unavailable clipboard swaps the glyph to an alert in the error tone, names the button &quot;Copy failed. Try again&quot; and calls <Code>onError</Code>; file status is not an error state: a deleted file is error-toned text, an added file success, modified warning and renamed muted (A, M, D, R). <strong>disabled</strong>: N/A, nothing on a commit is disabled; copy accepts <Code>disabled</Code> as any Button does. <strong>empty</strong>: with no files, the file list says &quot;No file changes in this commit.&quot;; a zero addition or deletion count renders nothing.
+                <strong>rest</strong>: a filled rounded-2xl muted card with no border; the header is avatar, message, hash and age, the copy button and a trailing chevron. <strong>hover</strong>: the header takes the disclosure-row hover fill, and a file row takes the accent fill. <strong>focus-visible</strong>: the header (role=&quot;button&quot;, tabIndex 0) and the copy button each take the 2px focus ring. <strong>open</strong>: the chevron turns and the files unfold on the shared height animation. <strong>pressed</strong>: the copy Button carries the shared press feel. <strong>loading</strong>: N/A: a commit is complete data. <strong>success</strong>: the copy button swaps its glyph to a check in the success tone and its name to &quot;Commit hash copied&quot; for <Code>timeout</Code> ms (default 2000). <strong>error</strong>: a failed or unavailable clipboard swaps the glyph to an alert in the error tone, names the button &quot;Copy failed. Try again&quot; and calls <Code>onError</Code>; file status is not an error state: a deleted file is error-toned text, an added file success, modified warning and renamed muted (A, M, D, R). <strong>disabled</strong>: N/A: nothing on a commit is disabled; copy accepts <Code>disabled</Code> as any Button does. <strong>empty</strong>: with no files, the file list says &quot;No file changes in this commit.&quot;; a zero addition or deletion count renders nothing.
               </p>
             </Note>
           ),

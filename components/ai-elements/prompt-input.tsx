@@ -866,7 +866,7 @@ export const PromptInput = ({
         ref={formRef}
         {...props}
       >
-        <InputGroup className="overflow-hidden rounded-2xl in-data-dragging:outline-2 in-data-dragging:outline-offset-2 in-data-dragging:outline-dashed in-data-dragging:outline-ring">
+        <InputGroup className="overflow-hidden [--slot-radius:var(--radius-2xl)] in-data-dragging:outline-2 in-data-dragging:outline-offset-2 in-data-dragging:outline-dashed in-data-dragging:outline-ring">
           {children}
         </InputGroup>
       </form>
@@ -1199,7 +1199,9 @@ export const PromptInputSubmit = ({
   return (
     <Button
       aria-busy={status === "submitted" || undefined}
-      aria-label={isGenerating ? "Stop" : "Submit"}
+      // "Stop" only when the click really stops: without `onStop` the button
+      // still submits, so it must not promise otherwise.
+      aria-label={isGenerating && onStop ? "Stop" : "Submit"}
       className={className}
       data-status={status}
       onClick={handleClick}

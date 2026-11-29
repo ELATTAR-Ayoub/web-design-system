@@ -73,3 +73,28 @@ describe("Question", () => {
     expect(screen.getByRole("button", { name: "Submit" })).not.toHaveAttribute("aria-busy");
   });
 });
+
+describe("Question — keyboard and names (cycle 4)", () => {
+  it("the options group is named by the prompt", () => {
+    render(tree());
+    expect(screen.getByRole("radiogroup", { name: "Pick" })).toBeInTheDocument();
+  });
+
+  it("single choice: one tab stop once chosen, arrows move and choose", async () => {
+    const user = userEvent.setup();
+    render(tree());
+    const a = screen.getByRole("radio", { name: "A" });
+    const b = screen.getByRole("radio", { name: "B" });
+    await user.click(a);
+    expect(a).toHaveAttribute("aria-checked", "true");
+    expect(b).toHaveAttribute("tabindex", "-1");
+    a.focus();
+    await user.keyboard("{ArrowRight}");
+    expect(b).toHaveFocus();
+    expect(b).toHaveAttribute("aria-checked", "true");
+    expect(a).toHaveAttribute("aria-checked", "false");
+    await user.keyboard("{Home}");
+    expect(a).toHaveFocus();
+    expect(a).toHaveAttribute("aria-checked", "true");
+  });
+});

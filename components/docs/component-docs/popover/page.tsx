@@ -342,7 +342,7 @@ export function OddsExplainer() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "Non-modal: focus is not trapped, and the page behind the popover stays fully operable while it is open, the load-bearing difference from Dialog and Sheet.",
+        "Non-modal: focus is not trapped, and the page behind the popover stays fully operable while it is open: the load-bearing difference from Dialog and Sheet.",
       blocks: [
         {
           body: (

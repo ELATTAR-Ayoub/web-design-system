@@ -119,7 +119,38 @@
 @utility inline-code {
   padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);
   border-radius: var(--radius-sm);
-  background: var(--muted);
+  /* A tint of the foreground rather than `--muted`, so it still reads on a
+     muted row. */
+  background: color-mix(in oklch, var(--foreground) 6%, transparent);
+}
+
+/* The current-item bar (reel 10): a short accent bar on the inline-start
+   side, clear of both the container edge and the item fill. The owner is
+   `relative`; `--bar-gap` moves it (default 5px outside the item). */
+@utility current-bar {
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 25%;
+    inset-inline-start: calc(-1 * var(--bar-gap));
+    width: calc(var(--spacing) * 0.75);
+    border-radius: calc(infinity * 1px);
+    background: var(--action-ink);
+  }
+}
+
+/* ── Concentric radii ────────────────────────────────────────────────────────
+   A rounded surface inside another takes the outer radius minus the space
+   between them, never below zero. The container states its own radius and
+   inset with `concentric`; any child takes the result with `rounded-inner`.
+     --outer-r   the container's radius (default its `--radius-xl`)
+     --inset     the space to the child (default the container's `--py`)   */
+@utility concentric {
+  --inner-r: max(0px, calc(var(--outer-r) - var(--inset, var(--py))));
+}
+
+@utility rounded-inner {
+  border-radius: var(--inner-r, var(--radius-xl));
 }
 
 /* A pill: the radius is the real half-height, never 999px, and the text end
@@ -222,6 +253,7 @@
 /* The body under a disclosure row inside a card: inset 8px at the sides and
    bottom, so its own rounded content is concentric with the card. */
 @utility disclosure-body {
+  --inner-r: calc(var(--radius-2xl) - var(--spacing) * 2);
   padding-inline: calc(var(--spacing) * 2);
   padding-block-end: calc(var(--spacing) * 2);
 }
@@ -360,6 +392,22 @@
   }
 }
 
+/* A container dims when a control inside it is disabled (an OTP group). */
+@utility disabled-dim-within {
+  &:has(:disabled) {
+    opacity: 0.4;
+  }
+}
+
+/* A ring drawn for focus that lives elsewhere (an OTP slot whose real focus
+   is a hidden input): the owner sets `data-active`. */
+@utility focus-ring-active {
+  &[data-active="true"] {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
 /* An inset focus ring, for a row inside a panel that clips its children. */
 @utility focus-ring-inset {
   &:focus-visible {
@@ -402,7 +450,8 @@
    and for `aria-disabled` alike. */
 @utility disabled-dim {
   &:disabled,
-  &[aria-disabled="true"] {
+  &[aria-disabled="true"],
+  &[data-disabled] {
     pointer-events: none;
     opacity: 0.4;
   }

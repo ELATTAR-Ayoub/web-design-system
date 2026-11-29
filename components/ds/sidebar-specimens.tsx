@@ -12,19 +12,26 @@ import {
 import { Sidebar, SidebarProvider } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
+/** One sidebar part on its own. `fill` makes it span its panel tile edge to
+ *  edge and take the tile's corner (`rounded-[inherit]`), so it is concentric
+ *  with the tile instead of drawing a second, larger corner inside it. */
 export function PartStage({
   children,
   className,
+  fill = false,
 }: {
   children: React.ReactNode;
   className?: string;
+  fill?: boolean;
 }) {
   return (
-    <SidebarProvider className="min-h-0 w-auto">
+    // With `fill` the corner is inherited through the provider from the tile.
+    <SidebarProvider className={cn("min-h-0", fill ? "w-full rounded-[inherit]" : "w-auto")}>
       <Sidebar
         collapsible="none"
         className={cn(
-          "overflow-hidden rounded-xl",
+          "overflow-hidden",
+          fill ? "w-full rounded-[inherit]" : "rounded-xl",
           className,
         )}
       >

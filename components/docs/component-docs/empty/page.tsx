@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/empty";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Meta, Note, Panel, Row } from "@/components/ds/kit";
+import { Meta, Note, Panel, PanelGrid, Row } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -115,7 +115,7 @@ export function EmptyStash() {
         "Same component, completely different copy and action: the first is empty because the user is new, the second because their filters are too narrow. Brand-specific empty states belong to the product that needs them, not to the chassis.",
       label: "First-time user vs. narrowed filters",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <Panel label="Empty Stash: first-time user">
             <Empty>
               <EmptyHeader>
@@ -151,7 +151,7 @@ export function EmptyStash() {
               </EmptyContent>
             </Empty>
           </Panel>
-        </div>
+        </PanelGrid>
       ),
       source: `<Empty>
   <EmptyHeader>

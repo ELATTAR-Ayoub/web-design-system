@@ -16,12 +16,22 @@ import {
 } from "@/components/ai-elements/mic-selector";
 import { Icon } from "@/components/ui/icon";
 
-function DeviceList() {
+/** `ready` follows the browser's own device lookup; the other two pin the
+ *  list in that state, so the docs can show it whatever the reader's devices. */
+type ListState = "ready" | "loading" | "error";
+
+const noop = () => {};
+
+function DeviceList({ list = "ready" }: { list?: ListState }) {
   return (
     <>
       <MicSelectorInput />
       <MicSelectorEmpty />
-      <MicSelectorList>
+      <MicSelectorList
+        loading={list === "loading" ? true : undefined}
+        error={list === "error" ? true : undefined}
+        onRetry={list === "error" ? noop : undefined}
+      >
         {(devices) =>
           devices.map((device) => (
             <MicSelectorItem key={device.deviceId} value={device.deviceId}>
@@ -34,7 +44,7 @@ function DeviceList() {
   );
 }
 
-export function MicSelectorSpecimen() {
+export function MicSelectorSpecimen({ list = "ready" }: { list?: ListState }) {
   const [value, setValue] = React.useState<string | undefined>();
   return (
     <MicSelector onValueChange={setValue} value={value}>
@@ -42,7 +52,7 @@ export function MicSelectorSpecimen() {
         <MicSelectorValue />
       </MicSelectorTrigger>
       <MicSelectorContent>
-        <DeviceList />
+        <DeviceList list={list} />
       </MicSelectorContent>
     </MicSelector>
   );

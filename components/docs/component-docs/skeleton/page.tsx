@@ -2,7 +2,7 @@ import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
 import { Skeleton } from "@/components/ui/skeleton";
-import { Code, Meta, Note, Panel, Row, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, PanelGrid, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { SkeletonShowcase } from "./skeleton-showcase";
 import { meta } from "./meta";
@@ -21,7 +21,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A skeleton must match the footprint of what it replaces. Press Load to watch the swap happen: the same card, same wrapper, same size, one spring on the arriving content, not a layout jump and not two animations layered on top of each other.",
+        "A skeleton must match the footprint of what it replaces. Press Load to watch the swap happen: the same card, same wrapper, same size, and one spring on the arriving content, not a layout jump and not two animations layered on top of each other.",
       label: "Load a pack card",
       render: <SkeletonShowcase />,
       source: `const [loaded, setLoaded] = useState(false);
@@ -72,7 +72,7 @@ export function PackCardSkeleton() {
         "A skeleton is not one reusable block: each component that loads gets a skeleton shaped like itself. The shimmer animation is shared; the geometry is not.",
       label: "Shaped like their real content",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <Panel label="Pack card skeleton">
             <div className="rounded-lg bg-muted p-4">
               <Skeleton className="mb-4 h-32 w-full" />
@@ -102,7 +102,7 @@ export function PackCardSkeleton() {
               ))}
             </div>
           </Panel>
-        </div>
+        </PanelGrid>
       ),
       source: `<div className="rounded-lg bg-muted p-4">
   <Skeleton className="mb-4 h-32 w-full" />

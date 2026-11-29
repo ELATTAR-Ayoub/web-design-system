@@ -302,8 +302,8 @@ export function PickedFile() {
               <p className="mt-3">
                 Both were briefly written as new exports and then folded
                 back. §5 grows a base component with a variant or a
-                parameter: that is how <Code>Button</Code>, <Code>Badge</Code>{" "}
-                and <Code>Alert</Code> already work: and a new component for
+                parameter (that is how <Code>Button</Code>, <Code>Badge</Code>{" "}
+                and <Code>Alert</Code> already work), and a new component for
                 one more branch is the wrong direction.
               </p>
             </Note>

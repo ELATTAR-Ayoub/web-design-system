@@ -61,7 +61,7 @@ const [listening, setListening] = React.useState(false);
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "The button changes its icon, variant and name as it moves between idle, listening and transcribing. The cells render the real component.",
+      description: "The button changes its icon, variant and name as it moves between idle, listening, transcribing and a failure. The cells render the real component; the last three are pinned with its state prop.",
       blocks: [
         {
           body: (
@@ -75,14 +75,23 @@ const [listening, setListening] = React.useState(false);
               <StateCell label="compact" note="size icon-sm, for a toolbar">
                 <SpeechInputSpecimen compact />
               </StateCell>
+              <StateCell label="listening" note="stop square, destructive variant, named Stop dictation">
+                <SpeechInputSpecimen state="listening" />
+              </StateCell>
+              <StateCell label="loading" note="transcribing: a spinner, aria-busy, disabled">
+                <SpeechInputSpecimen state="processing" />
+              </StateCell>
+              <StateCell label="error" note="aria-invalid ring, the next step in its name">
+                <SpeechInputSpecimen state="error" />
+              </StateCell>
             </StateGrid>
           ),
         },
         {
           body: (
-            <Note tone="action" title="Listening and errors come only from the browser">
+            <Note tone="action" title="The other states">
               <p>
-                <strong>listening</strong> and <strong>loading</strong> are reached by using the button above: listening swaps the mic for a stop square, switches the Button to its destructive variant and renames it &ldquo;Stop dictation&rdquo;; transcribing (the recorder path while <Code>onAudioRecorded</Code> runs) shows a spinner, names it &ldquo;Transcribing&rdquo;, sets <Code>aria-busy</Code> and disables it. They cannot be forced from outside, so no cell fakes them. <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the Button&rsquo;s own. <strong>success</strong> is the text arriving through <Code>onTranscriptionChange</Code>; the button draws nothing. <strong>error</strong>: a refused microphone, a recognition error or a throwing <Code>onAudioRecorded</Code> stops listening and marks the button <Code>aria-invalid</Code> (the Button&rsquo;s destructive ring), appends the next step to its name and title (for example &ldquo;Start dictation. Microphone unavailable. Allow microphone access, then try again.&rdquo;), sets <Code>data-state=&quot;error&quot;</Code> and calls <Code>onError</Code> with that message; the next press clears it. It is reached only through the browser, so no cell fakes it either. <strong>empty</strong> does not apply.
+                <strong>listening</strong> and <strong>loading</strong> are reached by using the button above: listening swaps the mic for a stop square, switches the Button to its destructive variant and renames it &ldquo;Stop dictation&rdquo;; transcribing (the recorder path while <Code>onAudioRecorded</Code> runs) shows a spinner, names it &ldquo;Transcribing&rdquo;, sets <Code>aria-busy</Code> and disables it. The <Code>state</Code> prop pins either one, which is how the cells above show them. <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the Button&rsquo;s own. <strong>success</strong> is the text arriving through <Code>onTranscriptionChange</Code>; the button draws nothing. <strong>error</strong>: a refused microphone, a recognition error or a throwing <Code>onAudioRecorded</Code> stops listening and marks the button <Code>aria-invalid</Code> (the Button&rsquo;s destructive ring), appends the next step to its name and title (for example &ldquo;Start dictation. Microphone unavailable. Allow microphone access, then try again.&rdquo;), sets <Code>data-state=&quot;error&quot;</Code> and calls <Code>onError</Code> with that message; the next press clears it. <Code>state=&quot;error&quot;</Code> pins it (as a blocked microphone), as in the last cell. <strong>empty</strong> does not apply.
               </p>
             </Note>
           ),
@@ -107,6 +116,7 @@ const [listening, setListening] = React.useState(false);
                 { k: "deviceId?", v: "string. The input device for the recorder path (a MicSelector value). Ignored by the Web Speech path." },
                 { k: "onListeningChange?", v: "(listening: boolean) => void. Called on every start and stop, on both paths, only when the value changes." },
                 { k: "onError?", v: "(message: string) => void. Called with the human message when the microphone is blocked, recognition fails or onAudioRecorded throws. The button also shows the failure itself (aria-invalid, name and title)." },
+                { k: "state?", v: '"idle" | "listening" | "processing" | "error". Shows that state whatever the browser allows (a docs specimen, a host driving its own recorder); "error" alone reads as a blocked microphone. Unset, the button follows its own recognition or recording state.' },
                 { k: "preferMediaRecorder?", v: "boolean. Record even where SpeechRecognition exists. Falls back to the recogniser when recording is unavailable." },
                 { k: "size?", v: 'Button size: default "icon" (40px). Pass "icon-sm" inside a toolbar.' },
                 { k: "variant?", v: 'The variant at rest, default "default". While listening the button is always "destructive", whatever was passed, so the composer\'s ghost microphone still turns red while it records.' },

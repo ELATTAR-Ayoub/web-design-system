@@ -236,7 +236,7 @@ export function HandleForm() {
       id: "field-errors-example",
       title: "Multiple errors on one field",
       description:
-        "criteriaMode: \"all\" plus mode: \"onChange\", type a weak password and every unmet rule is listed at once, not just the first.",
+        "criteriaMode: \"all\" plus mode: \"onChange\": type a weak password and every unmet rule is listed at once, not just the first.",
       language: "tsx",
       code: `const passwordSchema = z.object({
   password: z
@@ -412,7 +412,7 @@ function ServerErrorForm() {
               is the rendered DOM, so the first invalid field is found with{" "}
               <code>querySelector(&apos;[aria-invalid=&quot;true&quot;]&apos;)</code>{" "}
               inside the form, which <code>querySelector</code> always
-              returns in document order: rather than by reading{" "}
+              returns in document order, rather than by reading{" "}
               <code>formState.errors</code>.
             </p>
           ),
@@ -552,7 +552,7 @@ export function RecoveringForm() {
       id: "composed-fields",
       title: "Composed fields",
       description:
-        "Select, RadioGroup, Textarea, Switch and Checkbox: none of them an <input>, all of them wired the same way. FormControl is a Radix Slot rather than a wrapper element, which is what lets one component carry the wiring for five controls that share no DOM shape. Note where it sits on the Select: around the SelectTrigger, not the Select, the trigger is the focusable thing, so it is the thing that needs the id. A group of radios is a fieldset with a legend, not a label with an htmlFor: <label for> may only point at a labelable element, and a RadioGroup container is a div, so FieldSet + FieldLegend replaces Field + FormLabel there. Controls that are not <input> take onValueChange or onCheckedChange, so they are wired by hand from field rather than spread.",
+        "Select, RadioGroup, Textarea, Switch and Checkbox: none of them an <input>, all of them wired the same way. FormControl is a Radix Slot rather than a wrapper element, which is what lets one component carry the wiring for five controls that share no DOM shape. Note where it sits on the Select: around the SelectTrigger, not the Select, because the trigger is the focusable thing, so it is the thing that needs the id. A group of radios is a fieldset with a legend, not a label with an htmlFor: <label for> may only point at a labelable element, and a RadioGroup container is a div, so FieldSet + FieldLegend replaces Field + FormLabel there. Controls that are not <input> take onValueChange or onCheckedChange, so they are wired by hand from field rather than spread.",
       language: "tsx",
       code: `const composedSchema = z.object({
   plan: z.string().min(1, "Pick a plan."),
@@ -709,7 +709,7 @@ function ComposedForm() {
                 },
                 {
                   k: "FormControl",
-                  v: "A Radix Slot. Stamps id, aria-invalid and aria-describedby onto whatever control it wraps, Input, Select trigger, Switch or Checkbox alike.",
+                  v: "A Radix Slot. Stamps id, aria-invalid and aria-describedby onto whatever control it wraps: Input, Select trigger, Switch or Checkbox alike.",
                 },
                 {
                   k: "FormLabel",

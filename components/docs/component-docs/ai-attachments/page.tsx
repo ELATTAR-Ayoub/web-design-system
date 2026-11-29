@@ -48,7 +48,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It uses the base Button, Hover Card and Icon, so those ship with it. Its data type comes from the <Code>ai</Code> package (<Code>FileUIPart</Code>, <Code>SourceDocumentUIPart</Code>).
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It uses the base Button, Hover Card and Icon, so those ship with it. Its data type comes from the <Code>ai</Code> package (<Code>FileUIPart</Code>, <Code>SourceDocumentUIPart</Code>).
         </p>
       ),
     },
@@ -215,7 +215,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "label?", v: 'string, the accessible name, default "Remove". Name the file: "Remove pack-shot.jpg".' },
+                { k: "label?", v: 'string, the accessible name. Default "Remove <filename>" (for example "Remove pack-shot.jpg"), from the label of the attachment itself, so a list of remove buttons never reads as one repeated name.' },
                 { k: "children?", v: "Replaces the X glyph." },
                 { k: "…Button props", v: "Forwarded. Inline, it is the chip's trailing optical icon (a 20px glyph box, hit area stretched to 40px); grid is a secondary icon-xs button in the corner; list is a ghost icon-sm button. Always visible: a destructive control is never hidden behind hover. Renders nothing without an onRemove on the Attachment. Its click does not bubble to the chip." },
                 { k: "Confirmation", v: 'Pressing it opens an AlertDialogConfirm naming the attachment; onRemove runs only from its Remove button.' },

@@ -150,7 +150,7 @@ import { Button } from "@/components/ui/button";
             <Note tone="action" title="Why the DOM never swaps">
               The wrapper, the child, the hidden description node and the reason
               trigger are present in the same order whether <Code>disabled</Code> is
-              true or false, only attributes toggle. A screen reader treats a
+              true or false; only attributes toggle. A screen reader treats a
               replaced subtree as a brand-new element and silently loses the
               user&rsquo;s place; toggling attributes on a stable element keeps that
               place intact.

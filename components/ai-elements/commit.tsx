@@ -236,6 +236,9 @@ export type CommitCopyButtonProps = ComponentProps<typeof Button> & {
   onCopy?: () => void;
   onError?: (error: Error) => void;
   timeout?: number;
+  /** Where the text goes instead of the system clipboard (an embedding host,
+   * a docs specimen showing copied / failed). Defaults to the clipboard. */
+  write?: (text: string) => Promise<void>;
 };
 
 export const CommitCopyButton = ({
@@ -243,6 +246,7 @@ export const CommitCopyButton = ({
   onCopy,
   onError,
   timeout = 2000,
+  write,
   children,
   className,
   ...props
@@ -250,7 +254,7 @@ export const CommitCopyButton = ({
 
   // Vendored change: a failed copy shows on the button as well as through
   // `onError`, then returns to idle.
-  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError, write });
   const state = status === "failed" ? "error" : status;
   const copyToClipboard = useCallback(() => copy(hash), [copy, hash]);
 
@@ -277,7 +281,7 @@ export const CommitContent = ({
   children,
   ...props
 }: CommitContentProps) => (
-  <CollapsibleContent className={cn("px-2 pb-2", className)} {...props}>
+  <CollapsibleContent className={cn("disclosure-body", className)} {...props}>
     {children}
   </CollapsibleContent>
 );
@@ -289,8 +293,9 @@ export const CommitFiles = ({
   children,
   ...props
 }: CommitFilesProps) => (
-  // 8px in from the 18px card: 10px corners; rows 8px in again take 6px.
-  <div className={cn("flex flex-col gap-0.5 rounded-lg bg-background p-2", className)} {...props}>
+  // 8px in from the 18px card: 18 − 8 = 10. The rows sit 4 in from that,
+  // so their hover fill takes 10 − 4 = 6 (`rounded-sm`).
+  <div className={cn("flex flex-col gap-0.5 rounded-[calc(var(--radius-2xl)-var(--spacing)*2)] bg-background p-1", className)} {...props}>
     {Children.count(children) === 0 ? (
       <p className="optical-row optical-sm type-small text-muted-foreground">
         No file changes in this commit.

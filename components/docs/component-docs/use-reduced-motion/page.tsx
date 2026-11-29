@@ -61,7 +61,7 @@ export function ReducedMotionSpecimen() {
       id: "usage",
       title: "Usage",
       description:
-        "The one case CSS cannot reach: motion driven directly from JavaScript, a value written to style on every pointer move, a canvas, a physics loop.",
+        "The one case CSS cannot reach: motion driven directly from JavaScript: a value written to style on every pointer move, a canvas, a physics loop.",
       language: "tsx",
       code: `import { usePrefersReducedMotion } from "@/hooks/use-reduced-motion";
 

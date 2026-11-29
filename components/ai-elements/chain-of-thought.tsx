@@ -209,7 +209,8 @@ export const ChainOfThoughtImage = memo(
   ({ className, children, caption, ...props }: ChainOfThoughtImageProps) => (
     <div className={cn("mt-2 space-y-2", className)} {...props}>
       {/* Vendored change: the original 22rem cap was an arbitrary bracket value; max-h-88 is the same 22rem expressed on the spacing scale. */}
-      <div className="relative flex max-h-88 items-center justify-center overflow-hidden rounded-xl bg-muted p-3">
+      {/* The image sits 12 in from the 14px frame, so it takes 14 − 12 = 2 (`--inner-r`). */}
+      <div className="relative flex max-h-88 items-center justify-center overflow-hidden rounded-xl bg-muted p-3 [--inner-r:calc(var(--radius-xl)-var(--spacing)*3)]">
         {children}
       </div>
       {caption && <p className="type-small text-muted-foreground">{caption}</p>}

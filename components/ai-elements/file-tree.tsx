@@ -61,6 +61,18 @@ const moveInTree = (event: React.KeyboardEvent<HTMLElement>) => {
   rows[Math.max(0, Math.min(rows.length - 1, to))]?.focus();
 };
 
+// One tab stop for the whole tree (the tree pattern): the row that last had
+// focus keeps tabIndex 0 and every other row drops to -1, so Tab leaves the
+// tree and Shift+Tab comes back to where you were. Runs on focus only, never
+// per row per render.
+const roveInTree = (event: React.FocusEvent<HTMLElement>) => {
+  const row = (event.target as HTMLElement).closest<HTMLElement>(ROW);
+  if (!row) return;
+  for (const each of event.currentTarget.querySelectorAll<HTMLElement>(ROW)) {
+    each.tabIndex = each === row ? 0 : -1;
+  }
+};
+
 // One row for files and folders: an optical box at the 44px touch floor
 // (xl on 14/20 text), the glyph first, the name filling, a folder's chevron
 // last. The tree pads by 8px inside its 18px corners, so rows take 10px.
@@ -143,6 +155,7 @@ export const FileTree = ({
           "type-small rounded-2xl bg-muted",
           className
         )}
+        onFocus={roveInTree}
         onKeyDown={moveInTree}
         role="tree"
         {...props}
@@ -226,14 +239,18 @@ export const FileTreeFolder = ({
     (event: React.KeyboardEvent<HTMLDivElement>) => {
       if (event.target !== event.currentTarget) return;
       const row = event.currentTarget;
+      // Right opens (or steps in), left closes (or steps out); mirrored in RTL.
+      const rtl = getComputedStyle(row).direction === "rtl";
+      const inward = rtl ? "ArrowLeft" : "ArrowRight";
+      const outward = rtl ? "ArrowRight" : "ArrowLeft";
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         onSelect?.(path);
-      } else if (event.key === "ArrowRight") {
+      } else if (event.key === inward) {
         event.preventDefault();
         if (!isExpanded) togglePath(path);
         else row.querySelector<HTMLElement>('[role="group"] [role="treeitem"]')?.focus();
-      } else if (event.key === "ArrowLeft") {
+      } else if (event.key === outward) {
         event.preventDefault();
         if (isExpanded) togglePath(path);
         else parentRow(row)?.focus();
@@ -338,7 +355,9 @@ export const FileTreeFile = ({
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         onSelect?.(path);
-      } else if (e.key === "ArrowLeft") {
+      } else if (
+        e.key === (getComputedStyle(e.currentTarget).direction === "rtl" ? "ArrowRight" : "ArrowLeft")
+      ) {
         e.preventDefault();
         parentRow(e.currentTarget)?.focus();
       }

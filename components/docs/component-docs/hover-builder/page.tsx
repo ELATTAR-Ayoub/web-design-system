@@ -23,10 +23,10 @@ function HoverBuilderSpecimen() {
 export const spec: ComponentDocSpec = {
   name: "hover-builder",
   omitted: {
-    api: "hover:*, group/group-hover:* and focus-visible:* are Tailwind's own compiled variants, not a component or exported function, there is no prop, hook or class of this system's own to list beyond the Classes table above.",
+    api: "hover:*, group/group-hover:* and focus-visible:* are Tailwind's own compiled variants, not a component or exported function; there is no prop, hook or class of this system's own to list beyond the Classes table above.",
     states: "The variants ARE the state selector, not a component that has states of its own: the hover, focus-visible and active states they select belong to whatever control wears them, and are documented on that control's own page.",
-    keyboard: "hover: has no keyboard equivalent by definition, which is exactly why every hover-only affordance in this system pairs with a focus-visible: rule reaching the same result by keyboard, see Accessibility above; there is no keys-and-actions table of its own to add.",
-    responsive: "hover:, group-hover: and focus-visible: select an interaction state, not a viewport, they carry no breakpoint or container query, and nothing about them changes across widths, 200% zoom or RTL; a host wearing one reflows exactly as it otherwise would.",
+    keyboard: "hover: has no keyboard equivalent by definition, which is exactly why every hover-only affordance in this system pairs with a focus-visible: rule reaching the same result by keyboard (see Accessibility above); there is no keys-and-actions table of its own to add.",
+    responsive: "hover:, group-hover: and focus-visible: select an interaction state, not a viewport. They carry no breakpoint or container query, and nothing about them changes across widths, 200% zoom or RTL; a host wearing one reflows exactly as it otherwise would.",
   },
   sections: [
     {
@@ -34,7 +34,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Effect",
       description:
-        "hover: for a state on the element itself; group + group-hover: when a child has to react to a hover happening on an ancestor, the arrow above moves because the row is hovered, not because the arrow itself is.",
+        "hover: for a state on the element itself; group + group-hover: when a child has to react to a hover happening on an ancestor: the arrow above moves because the row is hovered, not because the arrow itself is.",
       appliedAs: "hover:* · group-hover:*",
       render: <HoverBuilderSpecimen />,
       source: `<div className="group rounded-xl bg-muted hover:bg-accent">
@@ -76,11 +76,11 @@ export const spec: ComponentDocSpec = {
               items={[
                 {
                   k: "hover:*",
-                  v: "Any utility, conditioned on :hover, hover:bg-accent, hover:text-foreground, hover:-translate-y-px. No JavaScript, no state.",
+                  v: "Any utility, conditioned on :hover: hover:bg-accent, hover:text-foreground, hover:-translate-y-px. No JavaScript, no state.",
                 },
                 {
                   k: "group / group-hover:*",
-                  v: "group on the ancestor that owns the hover, group-hover:* on a descendant that should react to it, the mechanism IndexCard's arrow and the sidebar's hover states both use.",
+                  v: "group on the ancestor that owns the hover, group-hover:* on a descendant that should react to it: the mechanism IndexCard's arrow and the sidebar's hover states both use.",
                 },
                 {
                   k: "focus-visible:*",

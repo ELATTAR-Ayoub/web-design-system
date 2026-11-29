@@ -29,7 +29,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "One turn, laid out. Avatar, header, content, footer: and a single align prop that flips the whole row, so the sender's own messages need no second component.",
+        "One turn, laid out. Avatar, header, content and footer, and a single align prop that flips the whole row, so the sender's own messages need no second component.",
       render: (
         <Panel label="A two-turn exchange" note="align: start, then end">
           <MessageGroup>
@@ -264,7 +264,7 @@ export function TwoTurnExchange() {
               that <Code>components/ui</Code>, <Code>components/agent</Code>{" "}
               and the foundations all travel as-is. The next project may want
               a support inbox, a comment thread or a two-person chat and no
-              agent at all: and for that project, Message is the right
+              agent at all, and for that project, Message is the right
               starting point, because AI Message is bound to the AI SDK&rsquo;s
               message shape and a markdown renderer.
               <span className="mt-3 block">

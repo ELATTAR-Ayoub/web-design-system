@@ -25,6 +25,7 @@ function ResizablePanel({ ...props }: ResizablePrimitive.PanelProps) {
 function ResizableHandle({
   withHandle,
   className,
+  "aria-label": ariaLabel = "Resize",
   ...props
 }: ResizablePrimitive.SeparatorProps & {
   withHandle?: boolean
@@ -32,8 +33,10 @@ function ResizableHandle({
   return (
     <ResizablePrimitive.Separator
       data-slot="resizable-handle"
+      // A focusable separator (the arrow keys move it) needs a name.
+      aria-label={ariaLabel}
       className={cn(
-        "relative flex w-px items-center justify-center bg-border transition-colors duration-fast ease-enter after:absolute after:inset-y-0 after:left-1/2 after:w-(--size-target-min) after:-translate-x-1/2 hover:bg-subtle-foreground focus-ring data-[separator=active]:bg-action-ink aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-(--size-target-min) aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2 [&[aria-orientation=horizontal]>div]:rotate-90",
+        "relative flex w-px items-center justify-center bg-border transition-colors duration-fast ease-enter after:absolute after:inset-y-0 after:left-1/2 after:w-(--size-target-min) after:-translate-x-1/2 hover:bg-subtle-foreground focus-ring disabled-dim data-[separator=active]:bg-action-ink aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-(--size-target-min) aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2 [&[aria-orientation=horizontal]>div]:rotate-90",
         className
       )}
       {...props}

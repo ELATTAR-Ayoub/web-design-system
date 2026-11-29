@@ -48,7 +48,7 @@ export function TypesetCatalog({ group = "page" }: { group?: TypesetRole["group"
           key={role.cls}
           data-testid="typeset-role"
           data-role={role.cls.replace(/^type-/, "")}
-          className="grid items-baseline gap-2 rounded-xl bg-muted px-4.5 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-5"
+          className="grid items-baseline gap-2 rounded-xl bg-muted p-5 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-5"
         >
           <div className="flex flex-col gap-1">
             <b className="type-nav text-foreground">{role.name}</b>

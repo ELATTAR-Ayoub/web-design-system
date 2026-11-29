@@ -130,3 +130,20 @@ describe("EnvironmentVariables", () => {
     expect(screen.getByText("No environment variables set.")).toBeInTheDocument();
   });
 });
+
+describe("EnvironmentVariableCopyButton — write (cycle 4)", () => {
+  it("copies through a caller's write and shows failed when it rejects", async () => {
+    const user = setup();
+    const write = vi.fn().mockRejectedValue(new Error("blocked"));
+    render(
+      <EnvironmentVariable name="API_KEY" value="secret">
+        <EnvironmentVariableCopyButton write={write} />
+      </EnvironmentVariable>
+    );
+    await user.click(screen.getByRole("button"));
+    expect(write).toHaveBeenCalled();
+    await waitFor(() =>
+      expect(screen.getByRole("button")).toHaveAccessibleName("Copying API_KEY failed. Try again")
+    );
+  });
+});

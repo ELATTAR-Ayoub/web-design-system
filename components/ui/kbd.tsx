@@ -9,7 +9,7 @@ function Kbd({ className, ...props }: React.ComponentProps<"kbd">) {
     <kbd
       data-slot="kbd"
       className={cn(
-        "pointer-events-none inline-flex min-h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm bg-muted px-1.5 glyph-xs type-xsmall text-muted-foreground select-none in-data-[slot=tooltip-content]:bg-ink-raised in-data-[slot=tooltip-content]:text-ink-muted [&>svg]:size-(--icon-size)",
+        "pointer-events-none inline-flex min-h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm bg-muted px-1.5 glyph-xs type-xsmall text-muted-foreground select-none in-data-[slot=tooltip-content]:bg-ink-raised in-data-[slot=tooltip-content]:text-ink-muted glyph-fit",
         className
       )}
       {...props}

@@ -72,7 +72,10 @@ export function ChartStates({
           </Alert>
         </div>
       ) : state === "empty" ? (
-        <Empty className={cn(PLOT, "rounded-xl bg-muted")}>
+        // The plot's footprint, filled. Square: it sits 16 or more inside the
+        // tile's 8 corner, and a nested corner is the outer less the inset
+        // (8 − 16 < 0), never a radius picked by eye.
+        <Empty className={cn(PLOT, "rounded-none bg-muted")}>
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <Icon icon={ChartLineIcon} size="md" tone="inherit" />

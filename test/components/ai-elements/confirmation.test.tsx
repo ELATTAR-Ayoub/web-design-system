@@ -80,3 +80,22 @@ describe("Confirmation", () => {
     expect(screen.queryByText("You approved")).not.toBeInTheDocument();
   });
 });
+
+describe("Confirmation — focus after answering (cycle 4)", () => {
+  it("when the focused action goes away, focus moves to the answered request", async () => {
+    const { rerender } = render(
+      <Confirmation approval={{ id: "1" }} state="approval-requested">
+        {body}
+      </Confirmation>,
+    );
+    const approve = screen.getByRole("button", { name: "Approve" });
+    approve.focus();
+    rerender(
+      <Confirmation approval={{ approved: true, id: "1" }} state="approval-responded">
+        {body}
+      </Confirmation>,
+    );
+    await Promise.resolve();
+    expect(screen.getByText("You approved").closest('[data-slot="alert"]')).toHaveFocus();
+  });
+});

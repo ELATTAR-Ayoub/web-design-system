@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
   name: "toggle",
   omitted: {
     responsive:
-      "Every size in toggleVariants (sm/default/lg) is one optical step (optical-sm/md/lg: 28/32/40 at 14/20, icon-only comes out square) with no breakpoint variant baked into toggle.tsx, the same control renders identically at 375px and 1920px. Sizing is a prop choice made in code, not a runtime response to viewport width.",
+      "Every size in toggleVariants (sm/default/lg) is one optical step (optical-sm/md/lg: 28/32/40 at 14/20, icon-only comes out square) with no breakpoint variant baked into toggle.tsx: the same control renders identically at 375px and 1920px. Sizing is a prop choice made in code, not a runtime response to viewport width.",
   },
   sections: [
     {

@@ -52,7 +52,7 @@ export const Plan = ({
   return (
     <PlanContext.Provider value={contextValue}>
       <Collapsible asChild data-slot="plan" {...props}>
-        <Card aria-busy={isStreaming || undefined} className={cn("rounded-2xl", className)}>
+        <Card aria-busy={isStreaming || undefined} className={cn("[--card-r:var(--radius-2xl)]", className)}>
           {children}
         </Card>
       </Collapsible>

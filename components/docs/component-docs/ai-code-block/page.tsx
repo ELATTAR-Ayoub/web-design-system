@@ -36,7 +36,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It highlights with <Code>shiki</Code> through <Code>lib/code-theme.ts</Code>, and its colour aliases are declared in <Code>styles/tokens.css</Code>.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It highlights with <Code>shiki</Code> through <Code>lib/code-theme.ts</Code>, and its colour aliases are declared in <Code>styles/tokens.css</Code>.
         </p>
       ),
     },

@@ -73,7 +73,7 @@ export function PackSupply() {
       id: "variants",
       title: "Variants",
       description:
-        "tone is the shape of the reading, not the direction it moved, RULES §1.4: a figure that fell is never destructive. destructive is reserved for a reading outside its safe band, never for a number that merely went down. The default fill is the accent, bg-action-ink; only a state changes the hue. Every fill names the -ink end of its token rather than the raw fill, because a filled channel carries no foreground: the only thing that makes it visible is its contrast with the track.",
+        "tone is the shape of the reading, not the direction it moved (RULES §1.4): a figure that fell is never destructive. destructive is reserved for a reading outside its safe band, never for a number that merely went down. The default fill is the accent, bg-action-ink; only a state changes the hue. Every fill names the -ink end of its token rather than the raw fill, because a filled channel carries no foreground: the only thing that makes it visible is its contrast with the track.",
       label: "Tone",
       render: (
         <div className="max-w-md space-y-8">
@@ -205,7 +205,7 @@ export function PackSupply() {
                 },
                 {
                   k: "Value announcement",
-                  v: "Passing a numeric value writes aria-valuenow through Radix. Omitting value (the indeterminate case) leaves aria-valuenow unset rather than announcing a false zero, this was previously broken: value was destructured out to compute the fill's transform and never handed back to the primitive, so aria-valuenow was null even on a bar that looked complete.",
+                  v: "Passing a numeric value writes aria-valuenow through Radix. Omitting value (the indeterminate case) leaves aria-valuenow unset rather than announcing a false zero. This was previously broken: value was destructured out to compute the fill's transform and never handed back to the primitive, so aria-valuenow was null even on a bar that looked complete.",
                 },
                 {
                   k: "Accessible name",

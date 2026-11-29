@@ -6,6 +6,13 @@ export const DATA_LABEL = "fill-foreground type-small";
 /** The big SVG total at the centre of a donut. */
 export const CENTER_VALUE = "fill-foreground type-number-xl";
 
+/* A slice or bar label drawn outside the plot: the system badge pill (xs on
+   12px text, 22 tall), on the card colour so it reads over any series. The
+   box is its foreignObject, one pill tall, centred on the anchor point. */
+export const CHART_LABEL_PILL =
+  "optical optical-xs optical-pill inline-flex items-center bg-card type-xsmall whitespace-nowrap text-card-foreground";
+export const CHART_LABEL_BOX = { width: 96, height: 22 };
+
 export const MONTHS_DESKTOP = [
   { month: "January", desktop: 186 },
   { month: "February", desktop: 305 },

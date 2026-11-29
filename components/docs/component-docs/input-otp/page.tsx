@@ -200,7 +200,7 @@ export function VerificationCodeField() {
                 { k: "value", v: "string. Controlled value; pair with onChange for a real flow." },
                 { k: "defaultValue", v: "string. Uncontrolled initial value." },
                 { k: "onChange", v: "(value: string) => void, from the underlying OTPInput." },
-                { k: "onComplete", v: "(value: string) => void, fires once maxLength digits are entered." },
+                { k: "onComplete", v: "(value: string) => void. Fires once maxLength digits are entered." },
                 { k: "containerClassName", v: "Merged onto the outer flex container (data-slot=\"input-otp\")." },
                 { k: "className", v: "Merged onto the input-otp package's hidden native input." },
                 { k: "...props", v: "Every other OTPInput prop from the input-otp package, forwarded directly." },
@@ -368,7 +368,7 @@ export function VerificationCodeField() {
       id: "responsive",
       title: "Responsive",
       description:
-        "Every slot is a fixed size-10 (40px) box laid out in an inline flex row that never wraps, InputOTP does not reflow across widths, it simply stays the width its maxLength dictates.",
+        "Every slot is a fixed size-10 (40px) box laid out in an inline flex row that never wraps. InputOTP does not reflow across widths; it simply stays the width its maxLength dictates.",
       blocks: [
         {
           body: (

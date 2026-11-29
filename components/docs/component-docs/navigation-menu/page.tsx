@@ -344,7 +344,7 @@ export function TopNav() {
               items={[
                 {
                   k: "viewport",
-                  v: "boolean. Default: true, one shared panel that resizes between triggers. false gives each item its own panel, which is right when the panels are very different sizes.",
+                  v: "boolean. Default: true. One shared panel that resizes between triggers. false gives each item its own panel, which is right when the panels are very different sizes.",
                 },
                 { k: "...props", v: "Every Radix NavigationMenuPrimitive.Root prop, forwarded directly." },
               ]}
@@ -358,7 +358,7 @@ export function TopNav() {
               items={[
                 {
                   k: "active",
-                  v: 'boolean. Marks the current destination: accent fill, the nav weight instead of small and, inside a panel, a 2px bar on inline-start with a gap each side (reel 10). Radix writes data-active="" (an empty string, not the literal "true"), so style it with the data-active: Tailwind variant, data-[active=true] matches nothing.',
+                  v: 'boolean. Marks the current destination: accent fill, the nav weight instead of small and, inside a panel, a 2px bar on inline-start with a gap each side (reel 10). Radix writes data-active="" (an empty string, not the literal "true"), so style it with the data-active: Tailwind variant; data-[active=true] matches nothing.',
                 },
                 { k: "Box", v: "An optical-md row (32px at 14/20): a leading Icon placed as a direct child gets the optical inset, so callers pass no padding or gap. rounded-md in the top row, rounded-sm inside a panel (the panel's 14px corner minus its 8px inset)." },
                 { k: "asChild", v: "boolean. Renders the single child via Radix Slot: the usual way to pair it with next/link's Link or a plain <a>." },
@@ -448,8 +448,8 @@ export function TopNav() {
               of that so there is nothing left to clip. Below <Code>lg</Code> the viewport
               wrapper spans the screen and centres on it rather than on the (often narrower,
               off-centre) menu row: without that, a capped panel centred on its row could
-              still start off-screen. The <Code>viewport={false}</Code> branch: each item&rsquo;s
-              own panel: carries the identical cap, since it has no shared viewport to
+              still start off-screen. The <Code>viewport={false}</Code> branch (each item&rsquo;s
+              own panel) carries the identical cap, since it has no shared viewport to
               inherit it from.
             </p>
           ),

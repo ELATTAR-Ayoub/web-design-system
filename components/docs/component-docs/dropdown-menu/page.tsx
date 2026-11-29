@@ -298,7 +298,7 @@ export function AccountMenu() {
                 { k: "checked", v: "boolean, for DropdownMenuCheckboxItem: controlled." },
                 { k: "value", v: "string, for DropdownMenuRadioItem: its value within the enclosing DropdownMenuRadioGroup." },
                 { k: "inset", v: "boolean. Same alignment role as on DropdownMenuItem." },
-                { k: "Indicator", v: "Fixed: a trailing check (text-action-ink) in a slot that is always there, pushed to the inline end, the row keeps its width whether or not it is checked, and a checked row's text turns text-foreground." },
+                { k: "Indicator", v: "Fixed: a trailing check (text-action-ink) in a slot that is always there, pushed to the inline end, so the row keeps its width whether or not it is checked, and a checked row's text turns text-foreground." },
                 { k: "disabledReason", v: "Same reason surface as DropdownMenuItem." },
               ]}
             />

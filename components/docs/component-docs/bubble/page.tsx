@@ -287,7 +287,7 @@ export function Reply() {
 
           <Panel
             label="Reactions with counts"
-            note="reactions + showCount, not rendered live on this page, see the note below"
+            note="reactions + showCount: not rendered live on this page (see the note below)"
             bodyClassName="bg-card"
           >
             <CodeBlock
@@ -404,7 +404,7 @@ export function Reply() {
                 that <Code>components/ui</Code>, <Code>components/agent</Code>{" "}
                 and the foundations all travel as-is. The next project may
                 want a support inbox, a comment thread or a two-person chat
-                and no agent at all: and for that project, Bubble is the
+                and no agent at all, and for that project, Bubble is the
                 right starting point.
                 <span className="mt-3 block">
                   Yes, this is one <Code>npx shadcn add</Code> from coming
@@ -529,7 +529,7 @@ export function Reply() {
               items={[
                 {
                   k: "Bubble asChild",
-                  v: "When BubbleContent renders asChild over a real <button> or <a>, that element keeps its native keyboard behavior and gets an explicit focus-visible ring, border-ring plus a 3px ring-ring/50, rather than the browser default.",
+                  v: "When BubbleContent renders asChild over a real <button> or <a>, that element keeps its native keyboard behavior and gets an explicit focus-visible ring (border-ring plus a 3px ring-ring/50) rather than the browser default.",
                 },
                 {
                   k: "BubbleReactions",

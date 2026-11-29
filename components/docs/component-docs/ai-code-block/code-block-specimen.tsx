@@ -16,6 +16,7 @@ import {
   CodeBlockTitle,
 } from "@/components/ai-elements/code-block";
 import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { WRITE_FAILS, WRITE_SUCCEEDS } from "@/lib/ds/docs/copy-writes";
 
 const TS = `type Plan = { seats: number; tier: "team" | "business" };
 
@@ -67,6 +68,34 @@ export function CodeBlockStateGrid() {
               </CodeBlockTitle>
               <CodeBlockActions>
                 <CodeBlockCopyButton />
+              </CodeBlockActions>
+            </CodeBlockHeader>
+          </CodeBlock>
+        </div>
+      </StateCell>
+      <StateCell label="copied" note="press copy: a check for 2s, named Copied">
+        <div className="w-full">
+          <CodeBlock code={'npm run build'} language="bash">
+            <CodeBlockHeader>
+              <CodeBlockTitle>
+                <CodeBlockFilename>shell</CodeBlockFilename>
+              </CodeBlockTitle>
+              <CodeBlockActions>
+                <CodeBlockCopyButton write={WRITE_SUCCEEDS} />
+              </CodeBlockActions>
+            </CodeBlockHeader>
+          </CodeBlock>
+        </div>
+      </StateCell>
+      <StateCell label="failed" note="press copy: a cross, named Copy failed, try again">
+        <div className="w-full">
+          <CodeBlock code={'npm run build'} language="bash">
+            <CodeBlockHeader>
+              <CodeBlockTitle>
+                <CodeBlockFilename>shell</CodeBlockFilename>
+              </CodeBlockTitle>
+              <CodeBlockActions>
+                <CodeBlockCopyButton write={WRITE_FAILS} />
               </CodeBlockActions>
             </CodeBlockHeader>
           </CodeBlock>

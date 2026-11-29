@@ -65,17 +65,22 @@ function Calendar({
   buttonVariant?: React.ComponentProps<typeof Button>["variant"]
 }) {
 
-  // An icon-only optical md button: a 32px square, the cell size.
+  // An icon-only optical md button: a 32px square, the cell size, cornered
+  // like a cell (the button's own `disabled-dim` covers the inert end).
   const navButton = cn(
     buttonVariants({ variant: buttonVariant, size: "icon-sm" }),
-    "select-none aria-disabled:pointer-events-none aria-disabled:opacity-40"
+    "rounded-(--cell-radius) select-none"
   )
 
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn(
-        "group/calendar bg-background p-2 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        // Concentric: the corner cells and the nav buttons sit `p-2` in from
+        // the calendar's corner, so their radius is its radius minus that.
+        // Flush in a popover the corner is the popover's (xl); in a card it is
+        // the card's own inner radius.
+        "group/calendar rounded-(--calendar-r) bg-background p-2 [--calendar-r:var(--radius-xl)] [--cell-radius:max(0px,calc(var(--calendar-r)-var(--spacing)*2))] [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=card-content]:[--calendar-r:var(--inner-r,var(--radius-xl))] in-data-[slot=popover-content]:bg-transparent",
         String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
         String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
         className
@@ -164,8 +169,10 @@ function Calendar({
           "text-muted-foreground aria-selected:text-muted-foreground",
           DEFAULT_CLASS_NAMES.outside
         ),
+        // The day button dims itself (`disabled-dim`); dimming the cell too
+        // would stack to 16%.
         disabled: cn(
-          "text-muted-foreground opacity-40",
+          "text-muted-foreground",
           DEFAULT_CLASS_NAMES.disabled
         ),
         hidden: cn("invisible", DEFAULT_CLASS_NAMES.hidden),
@@ -213,7 +220,7 @@ function CalendarDayButton({
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        "relative isolate z-10 flex aspect-square w-full min-w-(--cell-size) flex-col items-center justify-center gap-1 rounded-(--cell-radius) border-0 bg-transparent type-small tabular text-foreground transition-colors duration-fast ease-enter select-none hover:bg-accent active:bg-accent focus-ring disabled:pointer-events-none disabled:opacity-40 group-data-[focused=true]/day:z-10 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-e-(--cell-radius) data-[range-end=true]:bg-action data-[range-end=true]:text-action-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-s-(--cell-radius) data-[range-start=true]:bg-action data-[range-start=true]:text-action-foreground data-[selected-single=true]:bg-action data-[selected-single=true]:text-action-foreground [&>span]:text-muted-foreground",
+        "relative isolate z-10 flex aspect-square w-full min-w-(--cell-size) flex-col items-center justify-center gap-1 rounded-(--cell-radius) border-0 bg-transparent type-small tabular text-foreground transition-colors duration-fast ease-enter select-none hover:bg-accent active:bg-accent focus-ring disabled-dim group-data-[focused=true]/day:z-10 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-e-(--cell-radius) data-[range-end=true]:bg-action data-[range-end=true]:text-action-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-s-(--cell-radius) data-[range-start=true]:bg-action data-[range-start=true]:text-action-foreground data-[selected-single=true]:bg-action data-[selected-single=true]:text-action-foreground [&>span]:text-muted-foreground",
         DEFAULT_CLASS_NAMES.day,
         className
       )}

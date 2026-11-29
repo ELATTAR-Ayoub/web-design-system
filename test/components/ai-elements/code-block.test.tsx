@@ -67,7 +67,33 @@ describe("CodeBlock", () => {
   it("is an ink surface on the token scale — no border, the xl radius", () => {
     const { container } = render(<CodeBlock code={sample} language="tsx" />);
     const root = container.firstElementChild as HTMLElement;
-    expect(root).toHaveClass("rounded-xl", "bg-ink", "text-ink-foreground");
+    // 14 (xl) on its own; nested, the card hands down `--inner-r`.
+    expect(root).toHaveClass("rounded-[var(--inner-r,var(--radius-xl))]", "bg-ink", "text-ink-foreground");
     expect(root).not.toHaveClass("border");
+  });
+});
+
+describe("CodeBlockCopyButton — write (cycle 4)", () => {
+  it("copies through a caller's write instead of the clipboard", async () => {
+    const write = vi.fn().mockResolvedValue(undefined);
+    render(
+      <CodeBlock code={sample} language="tsx">
+        <CodeBlockCopyButton write={write} />
+      </CodeBlock>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Copy code" }));
+    await screen.findByRole("button", { name: "Copied" });
+    expect(write).toHaveBeenCalledWith(sample);
+  });
+
+  it("shows failed when the caller's write rejects", async () => {
+    const write = vi.fn().mockRejectedValue(new Error("blocked"));
+    render(
+      <CodeBlock code={sample} language="tsx">
+        <CodeBlockCopyButton write={write} />
+      </CodeBlock>
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Copy code" }));
+    await screen.findByRole("button", { name: "Copy failed, try again" });
   });
 });

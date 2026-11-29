@@ -254,7 +254,7 @@ export const Terminal = ({
       <div
         className={cn(
           // Vendored change: a terminal is an ink surface in both themes.
-          "flex flex-col overflow-hidden rounded-xl bg-ink text-ink-foreground",
+          "flex flex-col overflow-hidden rounded-[var(--inner-r,var(--radius-xl))] bg-ink text-ink-foreground",
           className
         )}
         {...props}

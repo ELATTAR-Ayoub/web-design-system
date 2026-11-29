@@ -27,6 +27,7 @@ import {
   CommitTimestamp,
 } from "@/components/ai-elements/commit";
 import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { WRITE_FAILS, WRITE_SUCCEEDS } from "@/lib/ds/docs/copy-writes";
 
 const HASH = "9fceb02d0ae598e95dc970b74767f19372d61af8";
 const FILES = [
@@ -36,7 +37,16 @@ const FILES = [
   { path: "docs/invoices.md", status: "renamed", additions: 2, deletions: 2 },
 ] as const;
 
-function Header({ date, withCopy = true }: { date: Date; withCopy?: boolean }) {
+function Header({
+  date,
+  withCopy = true,
+  write,
+}: {
+  date: Date;
+  withCopy?: boolean;
+  /** The copy button's clipboard stand-in, to show copied or failed live. */
+  write?: (text: string) => Promise<void>;
+}) {
   return (
     <CommitHeader>
       <CommitAuthor>
@@ -52,7 +62,7 @@ function Header({ date, withCopy = true }: { date: Date; withCopy?: boolean }) {
       </CommitInfo>
       {withCopy ? (
         <CommitActions>
-          <CommitCopyButton hash={HASH} />
+          <CommitCopyButton hash={HASH} write={write} />
         </CommitActions>
       ) : null}
     </CommitHeader>
@@ -112,6 +122,16 @@ export function CommitStateGrid() {
         <Commit className="w-full" defaultOpen>
           <Header date={date} />
           <Files />
+        </Commit>
+      </StateCell>
+      <StateCell label="copied" note="press copy: a check, named Copied">
+        <Commit className="w-full">
+          <Header date={date} write={WRITE_SUCCEEDS} />
+        </Commit>
+      </StateCell>
+      <StateCell label="failed" note="press copy: a cross, named as a failure">
+        <Commit className="w-full">
+          <Header date={date} write={WRITE_FAILS} />
         </Commit>
       </StateCell>
       <StateCell label="no copy action" note="CommitActions omitted">

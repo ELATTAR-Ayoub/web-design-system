@@ -282,9 +282,10 @@ export function AgentWorkspace({
       open={historyOpen}
       onOpenChange={onHistoryOpenChange}
       // The pinned toggle centres on the header band. The band is optical lg,
-      // but its tallest child is the 44px settings button, 12px over the 20px
-      // line on each side: the band's centre sits that much lower.
-      className={cn("[--sidebar-header-py:calc(var(--py-lg)+--spacing(3))]", frame)}
+      // but its tallest child is the 44px settings button (icon-lg, optical
+      // xl), whose own --py stands over the 20px line on each side: the band's
+      // centre sits lower by exactly that, so the two derive, not a hand 12.
+      className={cn("[--sidebar-header-py:calc(var(--py-lg)+var(--py-xl))]", frame)}
       data-slot="agent-workspace"
     >
       {/* absolute h-full overrides the Sidebar's fixed h-svh when embedded. */}

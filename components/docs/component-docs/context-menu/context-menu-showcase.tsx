@@ -29,7 +29,12 @@ export function ContextMenuShowcase() {
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>
-        <div className="grid h-40 max-w-xs cursor-context-menu place-items-center rounded-lg bg-muted">
+        {/* Focusable, so the context-menu key or Shift+F10 opens it from the keyboard. */}
+        <div
+          tabIndex={0}
+          aria-keyshortcuts="Shift+F10"
+          className="grid h-40 max-w-xs cursor-context-menu place-items-center rounded-lg bg-muted focus-ring"
+        >
           <div className="text-center">
             <p className="type-h4 text-foreground">Voidwing Ascendant</p>
             <p className="type-small mt-2 text-muted-foreground">Legendary</p>

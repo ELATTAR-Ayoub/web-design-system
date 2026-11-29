@@ -101,10 +101,10 @@ function BreadcrumbEllipsis({
   ...props
 }: React.ComponentProps<"span">) {
   return (
+    // The glyph hides itself; the words "More" stay readable, so a linear
+    // reading of the trail still hears the gap.
     <span
       data-slot="breadcrumb-ellipsis"
-      role="presentation"
-      aria-hidden="true"
       className={cn("optical-mark", className)}
       {...props}
     >

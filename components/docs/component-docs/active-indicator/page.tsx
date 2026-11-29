@@ -70,7 +70,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "The hook returns three refs. containerRef goes on the group (it must be position: relative, the pill is positioned absolutely from it). indicatorRef and arrivalRef both go on one ActiveIndicator, rendered as the group's first child so it sits behind the options in paint order.",
+        "The hook returns three refs. containerRef goes on the group (it must be position: relative; the pill is positioned absolutely from it). indicatorRef and arrivalRef both go on one ActiveIndicator, rendered as the group's first child so it sits behind the options in paint order.",
       language: "tsx",
       code: `"use client";
 
@@ -329,15 +329,15 @@ function MyToggleGroup({ options }: { options: string[] }) {
                 },
                 {
                   k: "Re-measures on: attribute mutation",
-                  v: "A MutationObserver watches the container (subtree: true, attributeFilter: [attributeName]) for changes to the watched attribute, selection changing anywhere inside the group.",
+                  v: "A MutationObserver watches the container (subtree: true, attributeFilter: [attributeName]) for changes to the watched attribute, which is what selection changing anywhere inside the group writes.",
                 },
                 {
                   k: "Re-measures on: resize",
-                  v: "A ResizeObserver watches the container itself, so the pill re-measures when the container's box changes size: including an orientation change, since that changes the container's own dimensions.",
+                  v: "A ResizeObserver watches the container itself, so the pill re-measures when the container's box changes size, including an orientation change, since that changes the container's own dimensions.",
                 },
                 {
                   k: "RTL",
-                  v: "No dedicated RTL listener. Position is derived from rect.left minus the container's rect.left, which is a visual (LTR/RTL-agnostic) delta, not a logical-direction calculation: so a dir flip is only picked up if it also triggers a resize or a watched-attribute mutation on the container, not through a dir-change handler of its own.",
+                  v: "No dedicated RTL listener. Position is derived from rect.left minus the container's rect.left, which is a visual (LTR/RTL-agnostic) delta, not a logical-direction calculation, so a dir flip is only picked up if it also triggers a resize or a watched-attribute mutation on the container, not through a dir-change handler of its own.",
                 },
                 {
                   k: "Cleanup",

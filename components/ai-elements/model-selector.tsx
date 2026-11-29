@@ -39,7 +39,8 @@ export type ModelSelectorContentProps = ComponentProps<typeof DialogContent> & {
 export const ModelSelectorContent = ({
   className,
   children,
-  title = "Model Selector",
+  // The dialog's accessible name: what it is for, in words.
+  title = "Choose a model",
   // Vendored change: a search dialog has no corner ✕ — it sat on top of the search field.
   showCloseButton = false,
   ...props
@@ -225,7 +226,9 @@ export const ModelSelectorLogo = ({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       {...(props as ComponentProps<"img">)}
-      alt={`${provider} logo`}
+      // Decorative, like the monogram: the row's text already names the
+      // model, so a screen reader hears it once, not "logo" first.
+      alt=""
       className={cn("size-5 shrink-0 rounded-full object-contain", className)}
       data-optical-icon
       data-slot="model-selector-logo"

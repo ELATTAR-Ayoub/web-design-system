@@ -1,6 +1,6 @@
 import { Heart, Share2 } from "lucide-react";
 
-import { Code, Note, Panel, Row } from "@/components/ds/kit";
+import { Code, MenuStateTarget, Note, Panel, Row } from "@/components/ds/kit";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { Button } from "@/components/ui/button";
@@ -52,9 +52,7 @@ function ContextMenuSpecimen() {
   return (
     <ContextMenu>
       <ContextMenuTrigger asChild>
-        <div className="grid h-24 w-full cursor-context-menu place-items-center rounded-xl bg-muted text-center">
-          <span className="type-small text-muted-foreground">Right-click this card</span>
-        </div>
+        <MenuStateTarget className="h-full min-h-24">Right-click this card</MenuStateTarget>
       </ContextMenuTrigger>
       <ContextMenuContent className="w-48">
         <ContextMenuItem>
@@ -116,7 +114,7 @@ export const spec: ComponentDocSpec = {
           <Panel label="DropdownMenu" className="min-w-56 flex-1" bodyClassName="grid place-items-center">
             <DropdownMenuSpecimen />
           </Panel>
-          <Panel label="ContextMenu" className="min-w-56 flex-1">
+          <Panel label="ContextMenu" className="min-w-56 flex-1" flush>
             <ContextMenuSpecimen />
           </Panel>
           <Panel label="Menubar" className="min-w-56 flex-1" bodyClassName="grid place-items-center">

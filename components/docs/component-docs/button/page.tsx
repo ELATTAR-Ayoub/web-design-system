@@ -18,7 +18,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Press Open Pack: it loads with Button's own loading prop, then a pull reveals below it, the same round trip a real action takes, not a lone element in space. Every size and state gets its own static specimen further down the page, see Variants and Sizes below.",
+        "Press Open Pack: it loads with Button's own loading prop, then a pull reveals below it: the same round trip a real action takes, not a lone element in space. Every size and state gets its own static specimen further down the page (see Variants and Sizes).",
       label: "Open a pack",
       render: <OpenPackSpecimen />,
       source: `"use client";

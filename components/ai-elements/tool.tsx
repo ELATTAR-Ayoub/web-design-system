@@ -104,10 +104,12 @@ export const ToolHeader = ({
 export type ToolContentProps = ComponentProps<typeof CollapsibleContent>;
 
 // Vendored change: dropped the hand-rolled tw-animate enter/exit classes — `CollapsibleContent` already plays `anim-expand`/`anim-collapse` off the measured Radix height.
+// The body sits 8 in from the 18px card, so what it nests (code blocks, the
+// error alert, a result) takes 18 − 8 = 10 through `--inner-r`.
 export const ToolContent = ({ className, ...props }: ToolContentProps) => (
   <CollapsibleContent
     className={cn(
-      "space-y-4 px-2 pb-2 text-foreground",
+      "disclosure-body space-y-4 text-foreground [--inner-r:calc(var(--radius-2xl)-var(--spacing)*2)]",
       className
     )}
     {...props}
@@ -159,7 +161,7 @@ export const ToolOutput = ({
         {errorText ? "Error" : "Result"}
       </h4>
       {errorText ? (
-        <Alert variant="destructive">
+        <Alert className="rounded-[var(--inner-r,var(--radius-xl))]" variant="destructive">
           <Icon icon={AlertCircleIcon} />
           <AlertTitle>The tool call failed</AlertTitle>
           <AlertDescription className="text-destructive-ink">
@@ -176,7 +178,7 @@ export const ToolOutput = ({
         </Alert>
       ) : null}
       {output ? (
-        <div className="overflow-x-auto rounded-xl type-small text-foreground [&_table]:w-full">
+        <div className="overflow-x-auto rounded-[var(--inner-r,var(--radius-xl))] type-small text-foreground [&_table]:w-full">
           {Output}
         </div>
       ) : null}

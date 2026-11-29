@@ -41,7 +41,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. MessageResponse also needs the Streamdown packages the source imports (streamdown, @streamdown/code, @streamdown/math, @streamdown/mermaid, @streamdown/cjk), and the streamdown-chrome utility in styles/utilities.css.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. MessageResponse also needs the Streamdown packages the source imports (streamdown, @streamdown/code, @streamdown/math, @streamdown/mermaid, @streamdown/cjk), and the streamdown-chrome utility in styles/utilities.css.
         </p>
       ),
     },
@@ -104,7 +104,7 @@ export const spec: ComponentDocSpec = {
                 it without a jump. The memo re-renders on every change to children or isAnimating. <strong>disabled</strong>: MessageBranchPrevious and MessageBranchNext disable when there is one version
                 or none; MessageAction passes disabled to its Button. <strong>empty</strong>: MessageBranchSelector renders{" "}
                 <Code>null</Code> with one version or fewer, so no selector shows for a reply that was never regenerated;
-                a Message without children is an empty block. <strong>success</strong>: N/A, nothing in the component reports completion; the
+                a Message without children is an empty block. <strong>success</strong>: N/A: nothing in the component reports completion; the
                 caller shows a toast for actions like copy. <strong>error</strong>: N/A for the message itself. Inside MessageResponse a diagram
                 that fails to draw shows a destructive Alert with a retry button, and a link goes through a confirmation dialog.
               </p>

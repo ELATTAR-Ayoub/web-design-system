@@ -322,7 +322,7 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
                 { k: "variant / size", v: "Forwarded straight to the underlying Button. Default variant=\"secondary\", size=\"icon-sm\": a 32px optical square (a circle, as a pill), drawn on bg-background with shadow-lg so it floats over the thread, bg-accent on hover." },
                 {
                   k: "Visibility",
-                  v: "Opacity and a translate off its own edge: the moment that direction has nowhere left to go, rather than unmounting.",
+                  v: "Opacity and a translate off its own edge, the moment that direction has nowhere left to go, rather than unmounting.",
                 },
               ]}
             />
@@ -359,7 +359,7 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
                   v: "data-active=\"false\": faded to 0 opacity and translated off its own edge on --duration-slow, once that direction has no travel left. Not display:none, so it never abruptly disappears under focus.",
                 },
                 { k: "loading / disabled / success / empty (button)", v: "N/A: the button has no async action of its own; scrolling is synchronous." },
-                { k: "empty / loading / failed (thread)", v: "Drawn by the caller inside MessageScrollerContent, at the start edge where older turns would arrive: so the live edge, and the reader's place, never move. Shown below." },
+                { k: "empty / loading / failed (thread)", v: "Drawn by the caller inside MessageScrollerContent, at the start edge where older turns would arrive, so the live edge, and the reader's place, never move. Shown below." },
               ]}
             />
           ),
@@ -486,7 +486,7 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
                 { k: "Space / Enter", v: "Activates the button: native Button behaviour." },
                 {
                   k: "Inside the viewport",
-                  v: "Arrow keys, Page Up/Down, Home and End scroll the region as they would any native overflow-y: auto element, the component adds no custom key handling of its own.",
+                  v: "Arrow keys, Page Up/Down, Home and End scroll the region as they would any native overflow-y: auto element; the component adds no custom key handling of its own.",
                 },
               ]}
             />

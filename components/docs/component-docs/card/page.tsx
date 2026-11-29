@@ -321,7 +321,7 @@ export function CompetitionCard() {
           body: (
             <p className="type-small text-muted-foreground">
               <Code>asChild</Code>: boolean, default <Code>false</Code>. Card
-              is a surface, not a heading level, which heading (
+              is a surface, not a heading level: which heading (
               <Code>h2</Code> through <Code>h6</Code>, or none at all) depends
               on where the card sits on the page, so <Code>CardTitle</Code>{" "}
               renders a plain <Code>{"<div>"}</Code> unless{" "}
@@ -397,11 +397,11 @@ export function CompetitionCard() {
                 },
                 {
                   k: "CardHeader's @container",
-                  v: "@container/card-header is declared on the header, but the grid switch it drives (has-data-[slot=card-action]:grid-cols-[1fr_auto]) fires on the PRESENCE of a CardAction, not on a container-query breakpoint, no @sm:/@md: rule is defined against it in this file, so the container context exists but is not yet load-bearing for a size-based reflow.",
+                  v: "@container/card-header is declared on the header, but the grid switch it drives (has-data-[slot=card-action]:grid-cols-[1fr_auto]) fires on the PRESENCE of a CardAction, not on a container-query breakpoint. No @sm:/@md: rule is defined against it in this file, so the container context exists but is not yet load-bearing for a size-based reflow.",
                 },
                 {
                   k: "200% zoom",
-                  v: "CardTitle and CardDescription both wrap rather than truncate, so doubled text grows the card's height instead of clipping, measured with no overflow.",
+                  v: "CardTitle and CardDescription both wrap rather than truncate, so doubled text grows the card's height instead of clipping (measured with no overflow).",
                 },
                 {
                   k: "Measured",

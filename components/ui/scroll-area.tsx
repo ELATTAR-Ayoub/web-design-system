@@ -26,7 +26,7 @@ function ScrollArea({
         role={label ?? labelledBy ? "group" : undefined}
         aria-label={label}
         aria-labelledby={labelledBy}
-        className="size-full rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="size-full rounded-[inherit] focus-ring-inset"
       >
         {children}
       </ScrollAreaPrimitive.Viewport>

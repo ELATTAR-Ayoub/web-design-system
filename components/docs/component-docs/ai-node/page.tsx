@@ -37,7 +37,7 @@ function StepNode({ data }: NodeProps) {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It is built on the system&apos;s own <Code>Card</Code> and on <Code>@xyflow/react</Code>&apos;s <Code>Handle</Code>.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It is built on the system&apos;s own <Code>Card</Code> and on <Code>@xyflow/react</Code>&apos;s <Code>Handle</Code>.
         </p>
       ),
     },
@@ -80,11 +80,11 @@ const nodeTypes = {
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest</strong>: a filled rounded-2xl card on the page colour with a small shadow, no border and no rules; header, body and footer are spaced, not divided.{" "}
-                <strong>hover</strong>: the card rises 2px (<Code>hover:-translate-y-0.5</Code>) on the fast step. <strong>pressed</strong>: N/A, the node is not a control.{" "}
+                <strong>hover</strong>: the card rises 2px (<Code>hover:-translate-y-0.5</Code>) on the fast step. <strong>pressed</strong>: N/A: the node is not a control.{" "}
                 <strong>selected</strong>: when React Flow marks the wrapper <Code>.selected</Code> (a click in the workflow dialog), the card takes a 2px ring in the ring colour.{" "}
                 <strong>focus-visible</strong>: the focusable element is React Flow&apos;s node wrapper (tabIndex 0); while it has keyboard focus the card draws the same 2px ring. The controls inside keep their own rings.{" "}
-                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A in the node, a step&apos;s status is content, written by the caller into the footer, with a status mark and a word, never a colour alone.{" "}
-                <strong>disabled</strong>: N/A, a locked node is made on the node object (<Code>draggable</Code>, <Code>connectable</Code>, <Code>deletable</Code> false), as the workflow dialog does.{" "}
+                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A in the node; a step&apos;s status is content, written by the caller into the footer, with a status mark and a word, never a colour alone.{" "}
+                <strong>disabled</strong>: N/A: a locked node is made on the node object (<Code>draggable</Code>, <Code>connectable</Code>, <Code>deletable</Code> false), as the workflow dialog does.{" "}
                 <strong>empty</strong>: every part is optional; a body-only node keeps its rounded corners because the radius sits on the card.
               </p>
             </Note>
@@ -151,7 +151,7 @@ const nodeTypes = {
           body: (
             <Meta
               items={[
-                { k: "Roles and names", v: 'React Flow gives the node wrapper role="group" and aria-roledescription="node", and makes it focusable. It has no name unless the node object carries ariaLabel: so set one when the title alone does not say what the node is. NodeTitle is a div by default; pass asChild with an h3 where a heading level helps.' },
+                { k: "Roles and names", v: 'React Flow gives the node wrapper role="group" and aria-roledescription="node", and makes it focusable. It has no name unless the node object carries ariaLabel, so set one when the title alone does not say what the node is. NodeTitle is a div by default; pass asChild with an h3 where a heading level helps.' },
                 { k: "Keyboard", v: "Tab reaches each node; Enter or Space selects it; arrow keys move a draggable node. Controls inside a node (a field, a button) are ordinary tab stops after the wrapper." },
                 { k: "Handles", v: "Handles are pointer targets with no keyboard path, and are small by xyflow's design. A graph that has to be edited should not rely on dragging between them alone; the workflow dialog sets connectable false and offers an Edit step button on the node toolbar instead." },
                 { k: "Target size", v: "A button inside a node follows the usual rule: a 32px Button sm only beside other small controls, as in the node toolbar; a lone icon button is 40px or more." },
@@ -178,7 +178,7 @@ const nodeTypes = {
               handles React Flow needs, so it reads as the same surface as every
               other card. Vendored change: selected and keyboard-focused read on
               the card itself: xyflow marks them on its wrapper (.selected, focus),
-              which upstream left unstyled: and the card is filled on the page
+              which upstream left unstyled; and the card is filled on the page
               colour with no border. The handles&apos; colours come from xy-tokens on
               the Canvas.
             </Note>

@@ -6,7 +6,7 @@
  * calls the right transport method with the right arguments.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { RunInline, RunQueue, planNotice } from "@/components/agent/workspace/run-inline";
@@ -106,6 +106,17 @@ describe("RunInline - proposed", () => {
     const [version, plan] = (transport.approvePlan as ReturnType<typeof vi.fn>).mock.calls[0];
     expect(version).toBe(1);
     expect(plan.map((s: { title: string }) => s.title)).toEqual(["Build", "Deploy to staging", "Announce"]);
+  });
+
+  it("keyboard: Save or Escape hands focus back to the step's Edit button", async () => {
+    render(<RunInline run={makeRun({ status: "proposed" })} transport={makeTransport()} />);
+    await userEvent.click(screen.getByRole("button", { name: "Edit step 2" }));
+    expect(screen.getByRole("textbox", { name: "Title of step 2" })).toHaveFocus();
+    await userEvent.keyboard("{Escape}");
+    expect(screen.getByRole("button", { name: "Edit step 2" })).toHaveFocus();
+    await userEvent.click(screen.getByRole("button", { name: "Edit step 2" }));
+    await userEvent.keyboard("{Enter}");
+    expect(screen.getByRole("button", { name: "Edit step 2" })).toHaveFocus();
   });
 
   it("opens the workflow dialog", async () => {
@@ -420,10 +431,32 @@ describe("RunQueue", () => {
     expect(transport.sendQueuedNow).toHaveBeenCalledWith("q2");
   });
 
-  it("cannot move the first item up or the last item down", () => {
-    render(<RunQueue run={makeRun({ queue })} transport={makeTransport()} />);
-    expect(screen.getAllByRole("button", { name: "Move up" })[0]).toBeDisabled();
-    expect(screen.getAllByRole("button", { name: "Move down" })[1]).toBeDisabled();
+  it("cannot move the first item up or the last item down, and keeps focus on the edge control", async () => {
+    const transport = makeTransport();
+    render(<RunQueue run={makeRun({ queue })} transport={transport} />);
+    // aria-disabled, not disabled: an item moved to the top keeps focus on
+    // its Move up instead of dropping it on the page.
+    const up = screen.getAllByRole("button", { name: "Move up" })[0];
+    const down = screen.getAllByRole("button", { name: "Move down" })[1];
+    expect(up).toHaveAttribute("aria-disabled", "true");
+    expect(down).toHaveAttribute("aria-disabled", "true");
+    up.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(transport.reorderQueue).not.toHaveBeenCalled();
+    expect(up).toHaveFocus();
+  });
+
+  it("after a remove, focus moves to the next message's Remove; a cancel returns it", async () => {
+    const transport = makeTransport();
+    render(<RunQueue run={makeRun({ queue })} transport={transport} />);
+    const [first, second] = screen.getAllByRole("button", { name: "Remove from queue" });
+    await userEvent.click(first);
+    await userEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(first).toHaveFocus());
+    await userEvent.click(first);
+    await userEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Remove" }));
+    expect(transport.dequeue).toHaveBeenCalledWith("q1");
+    await waitFor(() => expect(second).toHaveFocus());
   });
 
   it("is gated on the queue capability and on each method", () => {

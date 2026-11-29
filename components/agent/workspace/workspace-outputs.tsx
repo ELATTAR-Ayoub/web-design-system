@@ -19,7 +19,7 @@ import { bundledLanguages, type BundledLanguage } from "shiki/langs";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
-import { CopyStatusIcon, IconSwap } from "@/components/ui/icon-swap";
+import { CopyStatusIcon, IconSwap, INK_COPY_TONES } from "@/components/ui/icon-swap";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 
 import {
@@ -38,7 +38,7 @@ import {
   Attachments,
   type AttachmentData,
 } from "@/components/ai-elements/attachments";
-import { CodeBlock, CodeBlockCopyButton } from "@/components/ai-elements/code-block";
+import { CodeBlock } from "@/components/ai-elements/code-block";
 import {
   Commit,
   CommitActions,
@@ -357,44 +357,8 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
         />
       );
 
-    case "sandbox": {
-      const language = codeLanguage(output.language);
-      return (
-        <Sandbox className={className}>
-          <SandboxHeader state={state} title={output.title ?? `${output.language} sandbox`} />
-          <SandboxContent>
-            <SandboxTabs defaultValue="output">
-              <SandboxTabsBar>
-                <SandboxTabsList>
-                  <SandboxTabsTrigger value="code">Code</SandboxTabsTrigger>
-                  <SandboxTabsTrigger value="output">Output</SandboxTabsTrigger>
-                </SandboxTabsList>
-              </SandboxTabsBar>
-              <SandboxTabContent value="code">
-                <CodeBlock className="border-0" code={output.code} language={language}>
-                  <CodeBlockCopyButton
-                    className="absolute end-2 top-2"
-                    onCopy={() => toast.success("Code copied")}
-                    onError={copyFailed}
-                    size="icon-sm"
-                  />
-                </CodeBlock>
-              </SandboxTabContent>
-              <SandboxTabContent value="output">
-                <CodeBlock className="border-0" code={output.output || " "} language={codeLanguage("log")}>
-                  <CodeBlockCopyButton
-                    className="absolute end-2 top-2"
-                    onCopy={() => toast.success("Output copied")}
-                    onError={copyFailed}
-                    size="icon-sm"
-                  />
-                </CodeBlock>
-              </SandboxTabContent>
-            </SandboxTabs>
-          </SandboxContent>
-        </Sandbox>
-      );
-    }
+    case "sandbox":
+      return <SandboxOutput className={className} output={output} state={state} />;
 
     case "artifact":
       return (
@@ -418,7 +382,14 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
             </ArtifactActions>
           </ArtifactHeader>
           <ArtifactContent className="p-0">
-            <CodeBlock className="border-none" code={output.content} language={codeLanguage(output.language)} showLineNumbers />
+            {/* Flush in the content well (inset 0), so it takes the well's
+                own corner: concentric by construction. */}
+            <CodeBlock
+              className="rounded-[inherit]"
+              code={output.content}
+              language={codeLanguage(output.language)}
+              showLineNumbers
+            />
           </ArtifactContent>
         </Artifact>
       );
@@ -444,13 +415,15 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
 
     case "jsx-preview":
       return (
+        // Concentric: an 18 card with an 8 inset, so the error alert nested
+        // in it is 10 (rounded-lg); the rendered JSX keeps a 16 inset.
         <JSXPreview
-          className={className ?? "rounded-xl bg-muted p-4"}
+          className={className ?? "flex flex-col gap-2 rounded-2xl bg-muted p-2"}
           isStreaming={running}
           jsx={output.jsx}
         >
-          <JSXPreviewContent />
-          <JSXPreviewError className="mt-2" />
+          <JSXPreviewContent className="p-2" />
+          <JSXPreviewError className="rounded-lg" />
         </JSXPreview>
       );
 
@@ -458,6 +431,59 @@ export function ToolOutputView({ output, running, state, onRetry, className }: T
     case "image":
       return null;
   }
+}
+
+const SANDBOX_COPY = {
+  code: { idle: "Copy code", copied: "Code copied", failed: "Copy failed, try again", toast: "Code copied" },
+  output: { idle: "Copy output", copied: "Output copied", failed: "Copy failed, try again", toast: "Output copied" },
+} as const;
+
+/** A sandbox: code and output tabs, and one copy action in the tab bar for
+ *  the tab on show, so nothing floats over the code. */
+function SandboxOutput({
+  output,
+  state,
+  className,
+}: {
+  output: Extract<ToolOutput, { kind: "sandbox" }>;
+  state: ToolState;
+  className?: string;
+}) {
+  const [tab, setTab] = React.useState<"code" | "output">("output");
+  const words = SANDBOX_COPY[tab];
+  const { status, copy } = useCopyToClipboard({ onCopy: () => toast.success(words.toast), onError: copyFailed });
+  const text = tab === "code" ? output.code : output.output;
+  return (
+    <Sandbox className={className}>
+      <SandboxHeader state={state} title={output.title ?? `${output.language} sandbox`} />
+      <SandboxContent>
+        <SandboxTabs onValueChange={(v) => setTab(v === "code" ? "code" : "output")} value={tab}>
+          <SandboxTabsBar>
+            <SandboxTabsList>
+              <SandboxTabsTrigger value="code">Code</SandboxTabsTrigger>
+              <SandboxTabsTrigger value="output">Output</SandboxTabsTrigger>
+            </SandboxTabsList>
+            <Button
+              aria-label={words[status]}
+              className="ink-icon-button"
+              onClick={() => void copy(text)}
+              size="icon-sm"
+              type="button"
+              variant="ghost"
+            >
+              <CopyStatusIcon status={status} tones={INK_COPY_TONES} />
+            </Button>
+          </SandboxTabsBar>
+          <SandboxTabContent value="code">
+            <CodeBlock code={output.code} language={codeLanguage(output.language)} />
+          </SandboxTabContent>
+          <SandboxTabContent value="output">
+            <CodeBlock code={output.output || " "} language={codeLanguage("log")} />
+          </SandboxTabContent>
+        </SandboxTabs>
+      </SandboxContent>
+    </Sandbox>
+  );
 }
 
 function folderPaths(list: FileNode[], into = new Set<string>()): Set<string> {
@@ -508,7 +534,7 @@ function FileTreeNode({ node }: { node: FileNode }) {
         <Icon icon={FileIcon} size="sm" tone="muted" />
       </FileTreeIcon>
       <FileTreeName>{node.name}</FileTreeName>
-      <span className="optical optical-xs ms-auto inline-flex items-center type-small text-muted-foreground">
+      <span className="optical optical-xs ms-auto inline-flex items-center type-xsmall text-muted-foreground">
         <Icon icon={glyph} size="xs" tone={tone} />
         {label}
       </span>

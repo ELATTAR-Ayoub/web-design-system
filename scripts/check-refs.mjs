@@ -201,6 +201,9 @@ const declaredVars = new Set([
   ...[...allText.matchAll(/\[(--[a-z0-9-]+):/g)].map((m) => m[1]),
   // React style objects: `{ "--skeleton-width": width }`
   ...[...allText.matchAll(/["'](--[a-z0-9-]+)["']\s*:/g)].map((m) => m[1]),
+  // A registered property: `@property --inset { … }`. Registration is the
+  // declaration of intent, and a use site supplies the fallback.
+  ...[...allText.matchAll(/@property\s+(--[a-z0-9-]+)/g)].map((m) => m[1]),
 ]);
 
 /* ── What the code asks for ────────────────────────────────────────────────── */

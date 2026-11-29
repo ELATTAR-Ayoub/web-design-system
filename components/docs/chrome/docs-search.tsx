@@ -29,11 +29,25 @@ export function DocsSearch({ className }: { className?: string }) {
   // Mounted on first open and kept, so the palette's own close motion runs.
   const [mounted, setMounted] = useState(false);
   const openRef = useRef(open);
+  // Where focus was when the palette opened. The palette has no DialogTrigger
+  // (it opens from a shortcut as often as from the button), and Radix returns
+  // focus to the trigger alone, so without this it fell to <body> on close.
+  const returnRef = useRef<HTMLElement | null>(null);
   const router = useRouter();
 
-  useEffect(() => {
-    openRef.current = open;
-  }, [open]);
+  const setPaletteOpen = useCallback((next: boolean) => {
+    if (next && !openRef.current) {
+      returnRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
+    if (!next && openRef.current) {
+      const target = returnRef.current;
+      // A task later: after Radix's own close handling, so nothing moves it again.
+      setTimeout(() => target?.isConnected && target.focus(), 0);
+    }
+    openRef.current = next;
+    if (next) setMounted(true);
+    setOpen(next);
+  }, []);
 
   // Subscribed once: the handler reads the open state through a ref.
   useEffect(() => {
@@ -41,19 +55,18 @@ export function DocsSearch({ className }: { className?: string }) {
       if (event.key !== "k" || !(event.metaKey || event.ctrlKey)) return;
       if (isEditing(document.activeElement) && !openRef.current) return;
       event.preventDefault();
-      setMounted(true);
-      setOpen((previous) => !previous);
+      setPaletteOpen(!openRef.current);
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [setPaletteOpen]);
 
   const go = useCallback(
     (href: string) => {
-      setOpen(false);
+      setPaletteOpen(false);
       router.push(href);
     },
-    [router],
+    [router, setPaletteOpen],
   );
 
   const preload = useCallback(() => void loadDialog(), []);
@@ -63,12 +76,11 @@ export function DocsSearch({ className }: { className?: string }) {
       <Button
         variant="secondary"
         size="sm"
-        onClick={() => {
-          setMounted(true);
-          setOpen(true);
-        }}
+        onClick={() => setPaletteOpen(true)}
         onPointerEnter={preload}
         onFocus={preload}
+        // The shortcut, said the way assistive tech reads it (the visible Kbd is hidden).
+        aria-keyshortcuts="Control+K Meta+K"
         className={cn("text-muted-foreground hover:text-foreground", className)}
       >
         <Icon icon={SearchIcon} size="sm" tone="inherit" />
@@ -84,7 +96,7 @@ export function DocsSearch({ className }: { className?: string }) {
         <span className="sr-only sm:hidden">Search</span>
       </Button>
 
-      {mounted && <DocsSearchDialog open={open} onOpenChange={setOpen} onSelect={go} />}
+      {mounted && <DocsSearchDialog open={open} onOpenChange={setPaletteOpen} onSelect={go} />}
     </>
   );
 }

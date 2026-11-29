@@ -17,7 +17,7 @@ import { CodeBlock } from "./code-block";
 // The three body sections (instructions, tools, output) share one stack: a
 // label over its content.
 const SECTION = "flex flex-col gap-2";
-const SECTION_LABEL = "type-label text-muted-foreground";
+const SECTION_LABEL = "type-label optical-inline optical-sm text-muted-foreground";
 
 export type AgentProps = ComponentProps<"div">;
 
@@ -54,9 +54,10 @@ export type AgentContentProps = ComponentProps<"div">;
 
 export const AgentContent = memo(
   ({ className, ...props }: AgentContentProps) => (
-    // Inset by the header's own `--px` on the sides and the bottom, so the body
-    // lines up under its glyph and closes the card by the same space.
-    <div className={cn("optical-inline optical-xl flex flex-col gap-5 pb-(--px)", className)} {...props} />
+    // The card body every ai-elements card shares: 8 in at the sides and the
+    // bottom, so the bands it nests take 18 − 8 = 10 (`--inner-r`). The
+    // section labels carry the text inset instead.
+    <div className={cn("disclosure-body flex flex-col gap-5 [--inner-r:calc(var(--radius-2xl)-var(--spacing)*2)]", className)} {...props} />
   )
 );
 
@@ -70,7 +71,7 @@ export const AgentInstructions = memo(
       <span className={SECTION_LABEL}>Instructions</span>
       {/* A text band on the optical-xl rhythm of the 16px body: the same
           space above the words as beside them. */}
-      <p className="optical-inline optical-xl rounded-lg bg-background py-(--py) type-body text-muted-foreground">
+      <p className="optical-inline optical-xl rounded-[var(--inner-r,var(--radius-lg))] bg-background py-(--py) type-body text-muted-foreground">
         {children}
       </p>
     </div>
@@ -99,15 +100,17 @@ export const AgentTool = memo(
 
     return (
       <AccordionItem
-        className={cn("rounded-lg bg-background", className)}
+        className={cn("rounded-[var(--inner-r,var(--radius-lg))] bg-background", className)}
         value={value}
         {...props}
       >
-        <AccordionTrigger className="rounded-lg">
+        <AccordionTrigger className="rounded-[var(--inner-r,var(--radius-lg))]">
           {tool.description ?? "No description"}
         </AccordionTrigger>
-        {/* The accordion's own inset: the schema lines up under the trigger's text. */}
-        <AccordionContent>
+        {/* The accordion's own inset: the schema lines up under the trigger's
+            text. That inset (17) is wider than the item's corner (10), so the
+            corners share no centre: the code block takes the next step down. */}
+        <AccordionContent className="[--inner-r:var(--radius-md)]">
           <CodeBlock code={JSON.stringify(schema, null, 2)} language="json" />
         </AccordionContent>
       </AccordionItem>

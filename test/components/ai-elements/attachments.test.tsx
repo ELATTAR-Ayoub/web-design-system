@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -44,7 +45,7 @@ describe("Attachments", () => {
       expect(screen.getByText("application/pdf")).toHaveClass("text-muted-foreground");
     }
     const user = userEvent.setup();
-    await user.click(screen.getByRole("button", { name: "Remove" }));
+    await user.click(screen.getByRole("button", { name: "Remove d.pdf" }));
     expect(onRemove).not.toHaveBeenCalled();
     const confirm = await screen.findByRole("alertdialog", { name: "Remove this attachment?" });
     expect(confirm).toHaveAccessibleDescription("d.pdf");
@@ -61,12 +62,12 @@ describe("Attachments", () => {
           </Attachment>
         </Attachments>,
       );
-      const remove = screen.getByRole("button", { name: "Remove" });
+      const remove = screen.getByRole("button", { name: "Remove d.pdf" });
       // never hidden behind hover, never a padding override
       expect(remove.className).not.toMatch(/opacity-0|\bp-0\b|-m-/);
       if (variant === "grid") {
         expect(remove).toHaveAttribute("data-size", "icon-xs");
-        expect(remove).toHaveClass("optical", "optical-pill", "absolute", "top-1", "right-1");
+        expect(remove).toHaveClass("optical", "optical-pill", "absolute", "top-1", "end-1");
       }
       if (variant === "list") {
         expect(remove).toHaveAttribute("data-size", "icon-sm");
@@ -128,5 +129,35 @@ describe("Attachments", () => {
   it("empty state", () => {
     render(<AttachmentEmpty />);
     expect(screen.getByText("No attachments")).toHaveClass("type-small");
+  });
+});
+
+describe("AttachmentRemove — focus after removing (cycle 4)", () => {
+  function Row() {
+    const [items, setItems] = useState([img, doc]);
+    return (
+      <Attachments variant="inline">
+        {items.map((item) => (
+          <Attachment
+            data={item}
+            key={item.id}
+            onRemove={() => setItems((all) => all.filter((each) => each.id !== item.id))}
+          >
+            <AttachmentPreview />
+            <AttachmentRemove />
+          </Attachment>
+        ))}
+      </Attachments>
+    );
+  }
+
+  it("moves focus to the next attachment's remove control", async () => {
+    const user = userEvent.setup();
+    render(<Row />);
+    await user.click(screen.getByRole("button", { name: "Remove p.png" }));
+    const confirm = await screen.findByRole("alertdialog");
+    await user.click(within(confirm).getByRole("button", { name: "Remove" }));
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    expect(screen.getByRole("button", { name: "Remove d.pdf" })).toHaveFocus();
   });
 });

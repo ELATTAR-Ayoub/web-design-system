@@ -14,7 +14,7 @@ import { ChartStates } from "@/components/ds/charts/state";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, DoDont, Meta, Note, Panel } from "@/components/ds/kit";
+import { Code, DoDont, Meta, Note, Panel, PanelGrid } from "@/components/ds/kit";
 
 import { ChartShowcase } from "./chart-showcase";
 import { meta } from "./meta";
@@ -197,7 +197,7 @@ const config = {
         "ChartTooltip re-exports Recharts' Tooltip unchanged; pass content={<ChartTooltipContent />} or it renders Recharts' stock panel, which is on none of these tokens.",
       label: "ChartTooltipContent",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <ChartStates title="Default" note="ChartTooltipContent, dot indicator" skeleton="tooltip">
             <TooltipDefault />
           </ChartStates>
@@ -225,7 +225,7 @@ const config = {
           <ChartStates title="Advanced" note="formatter with a running total" skeleton="tooltip">
             <TooltipAdvanced />
           </ChartStates>
-        </div>
+        </PanelGrid>
       ),
       source: `import { Bar, BarChart, XAxis } from "recharts";
 import {
@@ -481,7 +481,7 @@ const iconConfig = {
               items={[
                 {
                   k: "animationDuration",
-                  v: "Read live from --duration-slow via getComputedStyle, through useSyncExternalStore, not --duration-normal (a control length that reads as a flicker across a 400px plot), not --duration-normal (an overlay entrance, not data) and not --duration-display (light).",
+                  v: "Read live from --duration-slow via getComputedStyle, through useSyncExternalStore. Not --duration-normal (a control length that reads as a flicker across a 400px plot), not --duration-normal (an overlay entrance, not data) and not --duration-display (light).",
                 },
                 {
                   k: "animationEasing",
@@ -489,7 +489,7 @@ const iconConfig = {
                 },
                 {
                   k: "isAnimationActive",
-                  v: "false the instant prefers-reduced-motion is reduce, without a reload, resolved in the hook rather than left to Recharts' own auto default, because passing a boolean (as every shadcn example does) stops Recharts' own reduced-motion handling, and the hook needs the preference anyway to decide whether a duration is worth reading.",
+                  v: "false the instant prefers-reduced-motion is reduce, without a reload. It is resolved in the hook rather than left to Recharts' own auto default, because passing a boolean (as every shadcn example does) stops Recharts' own reduced-motion handling, and the hook needs the preference anyway to decide whether a duration is worth reading.",
                 },
               ]}
             />
@@ -499,7 +499,7 @@ const iconConfig = {
           body: (
             <Note tone="error" title="What animation hides, measured rather than assumed">
               Recharts animates by interpolating the geometry it draws, so a
-              bar starts at zero height and arrives at its value, for the
+              bar starts at zero height and arrives at its value; for the
               length of the animation the chart shows a number the data does
               not contain. Measured on this family&rsquo;s specimens in a tab
               where <Code>requestAnimationFrame</Code> never fires: with
@@ -649,7 +649,7 @@ const iconConfig = {
                 { k: "skeleton", v: "area | bar | line | pie | radar | radial | tooltip. Picks the shape drawn during Loading." },
                 {
                   k: "error",
-                  v: "A real seam, not a drawn replica: the toggle puts the panel into failure, and Try again returns it to Ready, the journey a real refetch makes. Renders Alert, not Empty, because a series that failed is a different claim from a series with no rows.",
+                  v: "A real seam, not a drawn replica: the toggle puts the panel into failure, and Try again returns it to Ready: the journey a real refetch makes. Renders Alert, not Empty, because a series that failed is a different claim from a series with no rows.",
                 },
                 {
                   k: "controls",

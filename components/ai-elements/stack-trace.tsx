@@ -189,7 +189,7 @@ export const StackTrace = memo(
         <div
           className={cn(
             // Vendored change: a stack trace is an ink surface in both themes.
-            "type-code not-prose w-full overflow-hidden rounded-xl bg-ink text-ink-foreground",
+            "type-code not-prose w-full overflow-hidden rounded-[var(--inner-r,var(--radius-xl))] bg-ink text-ink-foreground",
             className
           )}
           {...props}
@@ -215,7 +215,7 @@ export const StackTraceHeader = memo(
             className={cn(
               // The shared disclosure row on the ink surface: one optical size,
               // the warning glyph leading and the chevron trailing.
-              "disclosure-row optical optical-md cursor-pointer rounded-xl hover:bg-ink-surface focus-visible:inset-ring-2 focus-visible:inset-ring-ring",
+              "disclosure-row optical optical-md disclosure-row-inset cursor-pointer rounded-[var(--inner-r,var(--radius-xl))] hover:bg-ink-surface",
               className
             )}
             onKeyDown={(event) => {
@@ -394,7 +394,7 @@ export const StackTraceContent = memo(
       <Collapsible open={isOpen}>
         {/* Vendored change: dropped the vendored fade-on-open/fade-on-close utility pair from the third-party enter/exit animation library — those bypass the motion scale (the foreign-animation guard) and fade the panel in place. */}
         <CollapsibleContent
-          className={cn("mx-2 mb-2 overflow-auto rounded-lg bg-ink-surface", className)}
+          className={cn("mx-2 mb-2 overflow-auto rounded-[calc(var(--inner-r,var(--radius-xl))-var(--spacing)*2)] bg-ink-surface", className)}
           style={{ maxHeight }}
           {...props}
         >

@@ -2,7 +2,7 @@ import { CircleAlert } from "lucide-react";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note, Panel, Row, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, PanelGrid, Row, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -148,7 +148,7 @@ export function PackGridPagination({ page }: { page: number }) {
       id: "examples",
       title: "Examples",
       description:
-        "On the first page, Previous cannot act: and now it can say so. Load-more is the right pattern for a feed that grows from the top instead of a fixed grid.",
+        "On the first page, Previous cannot act, and now it can say so. Load-more is the right pattern for a feed that grows from the top instead of a fixed grid.",
       label: "A pager end with nowhere to go, and load-more",
       render: (
         <div className="space-y-6">
@@ -255,7 +255,7 @@ export function PackGridPagination({ page }: { page: number }) {
               </Pagination>
             </StateCell>
           </StateGrid>
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <Panel label="loading the next page" note="aria-busy on the page that was pressed">
             <ul className="grid grid-cols-2 gap-2" aria-busy="true">
               {PAGE_THREE.map((name) => (
@@ -298,7 +298,7 @@ export function PackGridPagination({ page }: { page: number }) {
               <span className="type-number-sm text-muted-foreground">12,480 of 12,480 shown</span>
             </Row>
           </Panel>
-        </div>
+        </PanelGrid>
         </div>
       ),
       source: `// loading — the pressed page is current and busy; rows hold their grid

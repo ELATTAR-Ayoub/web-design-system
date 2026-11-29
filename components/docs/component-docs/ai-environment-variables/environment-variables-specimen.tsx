@@ -16,6 +16,7 @@ import {
   EnvironmentVariablesToggle,
 } from "@/components/ai-elements/environment-variables";
 import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { WRITE_FAILS, WRITE_SUCCEEDS } from "@/lib/ds/docs/copy-writes";
 
 const VARIABLES = [
   { name: "DATABASE_URL", required: true, value: "postgres://demo:demo@localhost:5432/app" },
@@ -71,6 +72,26 @@ export function EnvironmentVariablesStateGrid() {
         <EnvironmentVariables className="w-full" defaultShowValues>
           <EnvironmentVariablesContent>
             <EnvironmentVariable name="LOG_LEVEL" value="info" />
+          </EnvironmentVariablesContent>
+        </EnvironmentVariables>
+      </StateCell>
+      <StateCell label="copied" note="press copy: a check, named Copied">
+        <EnvironmentVariables className="w-full">
+          <EnvironmentVariablesContent>
+            <EnvironmentVariable name="LOG_LEVEL" value="info">
+              <EnvironmentVariableName />
+              <EnvironmentVariableCopyButton write={WRITE_SUCCEEDS} />
+            </EnvironmentVariable>
+          </EnvironmentVariablesContent>
+        </EnvironmentVariables>
+      </StateCell>
+      <StateCell label="failed" note="press copy: a cross, named as a failure">
+        <EnvironmentVariables className="w-full">
+          <EnvironmentVariablesContent>
+            <EnvironmentVariable name="LOG_LEVEL" value="info">
+              <EnvironmentVariableName />
+              <EnvironmentVariableCopyButton write={WRITE_FAILS} />
+            </EnvironmentVariable>
           </EnvironmentVariablesContent>
         </EnvironmentVariables>
       </StateCell>

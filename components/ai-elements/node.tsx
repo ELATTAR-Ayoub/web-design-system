@@ -26,7 +26,9 @@ export const Node = ({ handles, className, size = "sm", ...props }: NodeProps) =
     className={cn(
       // Vendored change: selected and keyboard-focused read on the card itself — xyflow marks them on its wrapper (`.selected`, focus), which upstream left unstyled.
       // Hover rises 1px, the only movement the system allows.
-      "node-container relative w-sm rounded-2xl bg-background shadow-sm transition-[translate,box-shadow] duration-fast ease-enter hover:-translate-y-px in-[.selected]:ring-2 in-[.selected]:ring-ring in-focus-visible:ring-2 in-focus-visible:ring-ring",
+      // An 18px card (`--card-r`): the Card itself hands its nested surfaces
+      // `--inner-r` = 18 − its 16px padding.
+      "node-container relative w-sm bg-background [--card-r:var(--radius-2xl)] shadow-sm transition-[translate,box-shadow] duration-fast ease-enter hover:-translate-y-px in-[.selected]:ring-2 in-[.selected]:ring-ring in-focus-visible:ring-2 in-focus-visible:ring-ring",
       className
     )}
     size={size}

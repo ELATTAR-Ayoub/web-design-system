@@ -76,17 +76,22 @@ function Carousel({
     api?.scrollNext()
   }, [api])
 
+  // The arrows of the carousel's own axis move it; a field inside a slide
+  // keeps its arrow keys for its caret.
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === "ArrowLeft") {
+      const target = event.target as HTMLElement
+      if (target.closest("input, textarea, select, [contenteditable='true']")) return
+      const vertical = orientation === "vertical"
+      if (event.key === (vertical ? "ArrowUp" : "ArrowLeft")) {
         event.preventDefault()
         scrollPrev()
-      } else if (event.key === "ArrowRight") {
+      } else if (event.key === (vertical ? "ArrowDown" : "ArrowRight")) {
         event.preventDefault()
         scrollNext()
       }
     },
-    [scrollPrev, scrollNext]
+    [orientation, scrollPrev, scrollNext]
   )
 
   React.useEffect(() => {
@@ -179,13 +184,23 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// An arrow that reaches the end disables itself; if it held focus, focus
+// moves to the other arrow instead of falling to the page.
+function handOffFocus(from: HTMLElement, stillCanScroll: boolean, to: string) {
+  if (stillCanScroll) return
+  from
+    .closest('[data-slot="carousel"]')
+    ?.querySelector<HTMLElement>(`[data-slot="${to}"]`)
+    ?.focus()
+}
+
 function CarouselPrevious({
   className,
   variant = "secondary",
   size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { orientation, scrollPrev, canScrollPrev } = useCarousel()
+  const { api, orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   return (
     <Button
@@ -200,7 +215,10 @@ function CarouselPrevious({
         className
       )}
       disabled={!canScrollPrev}
-      onClick={scrollPrev}
+      onClick={(event) => {
+        scrollPrev()
+        handOffFocus(event.currentTarget, api?.canScrollPrev() ?? true, "carousel-next")
+      }}
       {...props}
     >
       <Icon icon={ChevronLeftIcon} />
@@ -215,7 +233,7 @@ function CarouselNext({
   size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { orientation, scrollNext, canScrollNext } = useCarousel()
+  const { api, orientation, scrollNext, canScrollNext } = useCarousel()
 
   return (
     <Button
@@ -230,7 +248,10 @@ function CarouselNext({
         className
       )}
       disabled={!canScrollNext}
-      onClick={scrollNext}
+      onClick={(event) => {
+        scrollNext()
+        handOffFocus(event.currentTarget, api?.canScrollNext() ?? true, "carousel-previous")
+      }}
       {...props}
     >
       <Icon icon={ChevronRightIcon} />

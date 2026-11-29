@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 // Pressed is two cues, never fill alone: the fill plus an inset hairline,
 // because the hover fill and the pressed fill are the same grey in light.
 const toggleVariants = cva(
-  "group/toggle optical inline-flex items-center justify-center type-nav whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow] duration-fast ease-enter hover:bg-accent hover:text-foreground focus-ring active:bg-accent disabled:pointer-events-none disabled:opacity-40 invalid-ring data-[state=on]:bg-muted data-[state=on]:text-foreground data-[state=on]:ring-1 data-[state=on]:ring-inset data-[state=on]:ring-border [&_svg]:pointer-events-none",
+  "group/toggle optical inline-flex items-center justify-center type-nav whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow] duration-fast ease-enter hover:bg-accent hover:text-foreground focus-ring active:bg-accent disabled-dim invalid-ring data-[state=on]:bg-muted data-[state=on]:text-foreground data-[state=on]:ring-1 data-[state=on]:ring-inset data-[state=on]:ring-border [&_svg]:pointer-events-none",
   {
     variants: {
       variant: {

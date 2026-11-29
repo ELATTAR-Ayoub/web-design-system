@@ -55,7 +55,7 @@ function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="message-content"
       className={cn(
-        "flex w-full min-w-0 flex-col gap-2.5 wrap-break-word [--py:var(--py-lg)] [--px:calc(var(--py)+(var(--lh)-var(--cap))/2)] group-data-[align=end]/message:*:data-slot:self-end",
+        "flex w-full min-w-0 flex-col gap-2.5 wrap-break-word optical-vars optical-lg group-data-[align=end]/message:*:data-slot:self-end",
         className
       )}
       {...props}

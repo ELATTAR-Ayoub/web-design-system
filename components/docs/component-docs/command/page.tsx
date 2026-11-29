@@ -191,7 +191,7 @@ export function GlobalPalette() {
           body: (
             <Meta
               items={[
-                { k: "...props", v: "Every prop cmdk's <Command> accepts: value, onValueChange, filter, shouldFilter, loop, vimBindings, etc., forwarded directly." },
+                { k: "...props", v: "Every prop cmdk's <Command> accepts (value, onValueChange, filter, shouldFilter, loop, vimBindings, etc.), forwarded directly." },
               ]}
             />
           ),
@@ -214,7 +214,7 @@ export function GlobalPalette() {
           body: (
             <Meta
               items={[
-                { k: "CommandInput", v: "Wraps cmdk's Input in this system's InputGroup, with a leading search icon. loading (boolean, default false): results are still arriving, so a Spinner takes the search glyph's slot and the group is aria-busy; nothing moves." },
+                { k: "CommandInput", v: "Wraps cmdk's Input in this system's InputGroup, with a leading search icon. loading (boolean, default false): results are still arriving, so a Spinner takes the search glyph's slot and the group is aria-busy; nothing moves. resultsLabel ((count: number) => string, default \"No results\" / \"1 result\" / \"n results\") is what a polite status announces as the result count changes while typing." },
                 { k: "CommandList", v: "max-h-72, scrolling; forwards cmdk's own filtering and keyboard navigation." },
                 { k: "CommandGroup", v: "heading (string) captions a set of items." },
                 { k: "CommandItem", v: "onSelect, value, disabled, forwarded from cmdk, plus disabledReason. Shows a check mark automatically when data-checked is set and there is no CommandShortcut. disabledReason explains a disabled row via components/ui/disabled.tsx: an always-on aria-describedby plus a click/tap-reachable popover, without disturbing the row's own keyboard semantics." },
@@ -330,7 +330,7 @@ export function GlobalPalette() {
               <p>
                 <strong>pressed</strong> is N/A: cmdk highlights the active item
                 via keyboard or hover (data-selected), which is a different signal
-                from a press, there is no separate held-down look to draw.
+                from a press; there is no separate held-down look to draw.
               </p>
               <p className="mt-2">
                 <strong>loading</strong> and <strong>error</strong> belong to a
@@ -419,7 +419,7 @@ export function GlobalPalette() {
                 },
                 {
                   k: "RTL",
-                  v: "CommandShortcut is ml-auto, which resolves to the trailing edge under an RTL DirectionProvider along with the rest of the row, nothing in command.tsx hard-codes a physical left/right.",
+                  v: "CommandShortcut is ml-auto, which resolves to the trailing edge under an RTL DirectionProvider along with the rest of the row; nothing in command.tsx hard-codes a physical left/right.",
                 },
               ]}
             />

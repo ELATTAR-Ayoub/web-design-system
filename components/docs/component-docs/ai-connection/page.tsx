@@ -27,7 +27,7 @@ import { Connection } from "@/components/ai-elements/connection";
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It needs <Code>@xyflow/react</Code>.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It needs <Code>@xyflow/react</Code>.
         </p>
       ),
     },
@@ -60,11 +60,11 @@ import { Connection } from "@/components/ai-elements/connection";
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: nothing is rendered, React Flow mounts the component only while a drag out of a handle is in progress.{" "}
+                <strong>rest</strong>: nothing is rendered; React Flow mounts the component only while a drag out of a handle is in progress.{" "}
                 <strong>active (dragging)</strong>: a 2px bezier in the action ink whose control points sit half way across, ending in a radius-4 dot (action-ink fill, a 2px stroke in the background colour) at the pointer. The line follows the pointer on every frame; there is no easing.{" "}
-                <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong>: N/A, the line is a drawing, not a control; the handle being dragged from is React Flow&apos;s.{" "}
-                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A, it does not know whether the drop will be accepted; validity is the Canvas&apos;s isValidConnection, and the handle under the pointer reports it.{" "}
-                <strong>disabled</strong>: N/A, a graph that cannot be connected simply never starts a drag.{" "}
+                <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong>: N/A: the line is a drawing, not a control; the handle being dragged from is React Flow&apos;s.{" "}
+                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A: it does not know whether the drop will be accepted; validity is the Canvas&apos;s isValidConnection, and the handle under the pointer reports it.{" "}
+                <strong>disabled</strong>: N/A: a graph that cannot be connected simply never starts a drag.{" "}
                 <strong>empty</strong>: N/A.
               </p>
             </Note>

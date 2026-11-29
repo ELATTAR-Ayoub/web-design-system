@@ -1,5 +1,5 @@
-import { CodeBlock } from "@/components/ds/code-block";
-import { Code, CommandBlock, Meta } from "@/components/ds/kit";
+import { CodeBlock, CommandBlock } from "@/components/ds/code-block";
+import { Code, Meta } from "@/components/ds/kit";
 
 import { PreviewCode } from "./preview-code";
 import { contractEntry, type ContractEntry } from "@/lib/ds/platform-contract";

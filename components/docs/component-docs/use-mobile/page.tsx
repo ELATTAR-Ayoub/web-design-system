@@ -71,7 +71,7 @@ function Toolbar() {
                 },
                 {
                   k: "server snapshot",
-                  v: "false: so SSR renders the desktop layout rather than undefined, and the client never diverges from what the server sent before hydration reconciles.",
+                  v: "false, so SSR renders the desktop layout rather than undefined, and the client never diverges from what the server sent before hydration reconciles.",
                 },
                 {
                   k: "reactivity",

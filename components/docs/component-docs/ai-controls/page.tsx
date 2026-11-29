@@ -28,7 +28,7 @@ import { Controls } from "@/components/ai-elements/controls";
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It needs <Code>@xyflow/react</Code>.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It needs <Code>@xyflow/react</Code>.
         </p>
       ),
     },
@@ -65,8 +65,8 @@ import { Controls } from "@/components/ai-elements/controls";
                 <strong>focus-visible</strong>: the buttons are native, so they take the browser&apos;s focus ring; the wrapper sets none of its own, and its overflow-hidden clips anything that is drawn outside the box.{" "}
                 <strong>pressed</strong>: no press treatment beyond hover, N/A by design; the click acts at once.{" "}
                 <strong>disabled</strong>: React Flow disables zoom in at the maximum zoom and zoom out at the minimum; the disabled button keeps its place and loses its action. Try zooming all the way in on the preview.{" "}
-                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A, each action is synchronous and visible in the graph itself.{" "}
-                <strong>empty</strong>: with showZoom, showFitView and showInteractive all false the container renders with no buttons, leave Controls out instead.
+                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A: each action is synchronous and visible in the graph itself.{" "}
+                <strong>empty</strong>: with showZoom, showFitView and showInteractive all false the container renders with no buttons; leave Controls out instead.
               </p>
             </Note>
           ),

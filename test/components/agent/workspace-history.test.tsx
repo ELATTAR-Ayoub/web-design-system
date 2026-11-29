@@ -1,6 +1,6 @@
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import type { ConversationSummary } from "@/components/agent/core/conversations";
@@ -94,6 +94,42 @@ describe("WorkspaceHistory", () => {
     expect(onDelete).toHaveBeenCalledWith("a");
     await user.click(await screen.findByRole("button", { name: "Undo" }));
     expect(onRestore).toHaveBeenCalledWith(items[0]);
+  });
+
+  it("keyboard: archive moves focus to the next conversation, never to the page", async () => {
+    renderHistory({ onArchive: vi.fn() });
+    const user = setup();
+    await user.click(screen.getByRole("button", { name: "Actions for Today chat" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Archive" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Yesterday chat" })).toHaveFocus());
+  });
+
+  it("keyboard: a cancelled delete returns focus to the row's actions; a confirmed one to the next row", async () => {
+    renderHistory({ onDelete: vi.fn() });
+    const user = setup();
+    const actions = screen.getByRole("button", { name: "Actions for Last week chat" });
+    await user.click(actions);
+    await user.click(await screen.findByRole("menuitem", { name: "Delete" }));
+    await user.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(actions).toHaveFocus());
+    await user.click(actions);
+    await user.click(await screen.findByRole("menuitem", { name: "Delete" }));
+    await user.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Ancient chat" })).toHaveFocus());
+  });
+
+  it("keyboard: deleting the only conversation sends focus to New chat", async () => {
+    renderHistory({ items: [items[0]], onDelete: vi.fn(), onNew: vi.fn() });
+    const user = setup();
+    await user.click(screen.getByRole("button", { name: "Actions for Today chat" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Delete" }));
+    await user.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "New chat" })).toHaveFocus());
+  });
+
+  it("the actions button is the sidebar's destructive action: quiet at rest", () => {
+    renderHistory({ onArchive: vi.fn(), onDelete: vi.fn() });
+    expect(screen.getByRole("button", { name: "Actions for Today chat" })).toHaveAttribute("data-destructive", "true");
   });
 
   it("the actions menu is always visible, never behind hover (reel 03)", () => {

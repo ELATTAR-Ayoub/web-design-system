@@ -33,7 +33,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It needs the <Code>@xyflow/react</Code> package and imports xyflow&apos;s own stylesheet itself; the page needs nothing else.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It needs the <Code>@xyflow/react</Code> package and imports xyflow&apos;s own stylesheet itself; the page needs nothing else.
         </p>
       ),
     },
@@ -81,10 +81,10 @@ const edgeTypes = { animated: Edge.Animated, temporary: Edge.Temporary };
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest</strong>: the reading system&apos;s dot grid (1.5px dots every 18px) on the muted fill, with the graph fitted into view (<Code>fitView</Code>).{" "}
-                <strong>hover</strong>, <strong>pressed</strong>: N/A on the surface itself, the controls, handles and nodes inside carry their own.{" "}
+                <strong>hover</strong>, <strong>pressed</strong>: N/A on the surface itself; the controls, handles and nodes inside carry their own.{" "}
                 <strong>focus-visible</strong>: React Flow makes nodes and edges focusable by default, so Tab walks the graph; the surface is not a control and takes no ring.{" "}
-                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A, it draws what it is given synchronously and reports nothing; a caller that is still fetching the graph shows its own skeleton instead of mounting the canvas.{" "}
-                <strong>disabled</strong>: N/A as a prop, a locked graph is made with <Code>nodesDraggable</Code>, <Code>nodesConnectable</Code> and <Code>deleteKeyCode=&#123;null&#125;</Code>, which the workflow dialog does.{" "}
+                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A: it draws what it is given synchronously and reports nothing; a caller that is still fetching the graph shows its own skeleton instead of mounting the canvas.{" "}
+                <strong>disabled</strong>: N/A as a prop; a locked graph is made with <Code>nodesDraggable</Code>, <Code>nodesConnectable</Code> and <Code>deleteKeyCode=&#123;null&#125;</Code>, which the workflow dialog does.{" "}
                 <strong>empty</strong>: no nodes draws the background alone; there is no built-in empty message, so a caller with something to say renders it beside the canvas.
               </p>
             </Note>
@@ -172,8 +172,8 @@ const edgeTypes = { animated: Edge.Animated, temporary: Edge.Temporary };
               draws a run&apos;s plan as a graph, and Canvas is its root. Vendored
               changes: <strong>colorMode</strong> is handed the resolved theme,
               because React Flow tags its root with a mode that defaults to
-              &ldquo;light&rdquo;: the same class the system&apos;s theme tokens key
-              off: and the graph turned light inside a dark page.{" "}
+              &ldquo;light&rdquo; (the same class the system&apos;s theme tokens key
+              off), and the graph turned light inside a dark page.{" "}
               <strong>xy-tokens</strong> (<Code>styles/utilities.css</Code>)
               puts xyflow&apos;s hard-coded greys on system roles. The panning
               defaults (scroll pans, drag selects) are upstream&apos;s.

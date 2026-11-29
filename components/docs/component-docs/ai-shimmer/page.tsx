@@ -59,10 +59,10 @@ export const spec: ComponentDocSpec = {
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>loading</strong>: the only state it has. A gradient from the muted foreground to the full foreground sweeps across the text
-                (<Code>anim-shimmer-text</Code>), forever, until the caller unmounts it. <strong>rest</strong>: N/A, there is
+                (<Code>anim-shimmer-text</Code>), forever, until the caller unmounts it. <strong>rest</strong>: N/A: there is
                 no still version; to stop it, render ordinary text instead. <strong>hover</strong>, <strong>focus-visible</strong> and{" "}
-                <strong>pressed</strong>: N/A, it is not interactive. <strong>disabled</strong>: N/A for the same reason.{" "}
-                <strong>success</strong> and <strong>error</strong>: N/A, it reports nothing; swap it for the result. <strong>empty</strong>: an
+                <strong>pressed</strong>: N/A: it is not interactive. <strong>disabled</strong>: N/A for the same reason.{" "}
+                <strong>success</strong> and <strong>error</strong>: N/A: it reports nothing; swap it for the result. <strong>empty</strong>: an
                 empty string renders an empty element with no visible text. The text is transparent and painted by the gradient, so empty means
                 nothing visible.
               </p>

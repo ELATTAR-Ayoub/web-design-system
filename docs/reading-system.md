@@ -187,6 +187,9 @@ apply classes, they never re-type the math.
 | `optical-vars` | `--py`/`--px` without the box (size via `optical-*`), for an element that hands them to children. |
 | `inline-code` | Inline code in running text: muted fill, sm corner (pair with `type-code`). |
 | `focus-ring-within` / `invalid-ring-within` / `focus-ring-inset` | Rings drawn on a container for a focused/invalid child; inset ring for rows inside clipping panels. `invalid-ring` also matches `[data-invalid]`. |
+| `concentric` / `rounded-inner` | Container sets `--outer-r` (default xl) and `--inset` (default `--py`); children take `rounded-inner` = max(0, outer − inset). Replaces local `--inner-r` maths. |
+| `disabled-dim-within` / `focus-ring-active` | Dim a container with a disabled child; draw a ring on `[data-active=true]` (fake focus). `disabled-dim` also matches `[data-disabled]`. |
+| `current-bar` | Reel 10 current-item bar: 3px accent bar on inline-start with a gap each side (`--bar-gap`). Owner `relative`. |
 | `optical-inline` | Inline padding only, `px` derived from the size: a header/footer band whose block padding is set elsewhere. |
 
 Rules:
@@ -208,3 +211,17 @@ Shared code (use, never re-implement):
 - Copy buttons: `useCopyToClipboard()` from `hooks/use-copy-to-clipboard.ts` → `{ status: "idle"|"copied"|"failed", copy(text) }`.
 - `--py`, `--px`, `--pad` are registered `<length>`s: they resolve on the optical box and reach children as pixels, so a nested element in a different font size can line up with `px-(--px)`.
 - Icon swap: `IconSwap` is itself an optical icon (`data-optical-icon`); no wrapper.
+
+### Concentric radii — one convention
+
+`--inner-r` is THE variable a container hands its nested surfaces.
+- A container sets it: `concentric` (from `--outer-r` and `--inset`, default its
+  own `--py`), or Card (`--card-r` → `--inner-r`), or `disclosure-body`
+  (2xl − 8), or an explicit `[--inner-r:…]` when the maths is special.
+- A nested surface reads it with `rounded-inner` (fallback xl). Never write
+  `rounded-[var(--inner-r,…)]` by hand.
+- The formula is the guide's: inner = outer − inset − border, used while the
+  inner surface sits in the container's corner (inset < outer). When the inset
+  is as wide as the outer radius or wider, the two corners no longer share a
+  curve: do NOT use `concentric` (it would square the surface); the inner
+  surface takes its own ladder radius, one step below the container's.

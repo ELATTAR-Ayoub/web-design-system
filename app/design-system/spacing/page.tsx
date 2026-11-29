@@ -5,13 +5,12 @@ import {
   DsSection,
   Meta,
   PageFootNav,
+  Tile,
 } from "@/components/ds/kit";
-import { cn } from "@/lib/utils";
 import { SpacingStep } from "@/components/ds/token-swatch";
 
 import { OpticalSpecimen } from "./optical-specimen";
 import { OpticalUtilities } from "./optical-utilities";
-import { DOC_TILE } from "@/components/docs/layout/tile";
 
 const SPACING = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24];
 
@@ -117,14 +116,14 @@ export default function SpacingPage() {
       >
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {RADII.map((r) => (
-            <div key={r.name} className={cn(DOC_TILE, "items-start")}>
+            <Tile key={r.name} className="items-start">
               <i className={`block size-16 bg-background ring-[1.5px] ring-action-ink ring-inset ${r.cls}`} />
               <span className="type-nav text-foreground">
                 {r.name}
                 {r.px && <span className="text-muted-foreground"> · {r.px}</span>}
               </span>
               <span className="type-xsmall text-muted-foreground">{r.use}</span>
-            </div>
+            </Tile>
           ))}
         </div>
       </DsSection>

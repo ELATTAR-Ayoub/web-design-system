@@ -201,8 +201,13 @@ describe("Breadcrumb", () => {
     )) {
       expect(sep).toHaveAttribute("aria-hidden", "true");
     }
-    // The ellipsis still says "More" for anyone reading the list linearly.
-    expect(screen.getByText("More")).toBeInTheDocument();
+    // The ellipsis still says "More" for anyone reading the list linearly:
+    // only its glyph is hidden, never the words.
+    const more = screen.getByText("More");
+    expect(more.closest('[aria-hidden="true"]')).toBeNull();
+    expect(
+      container.querySelector('[data-slot="breadcrumb-ellipsis"] svg'),
+    ).toHaveAttribute("aria-hidden", "true");
   });
 
   it("is axe clean", async () => {
@@ -289,6 +294,12 @@ describe("Pagination", () => {
     expect(prev).not.toHaveAttribute("aria-disabled");
     await user.tab();
     expect(prev).toHaveFocus();
+  });
+
+  it("announces the ellipsis in words while hiding its glyph", () => {
+    render(pages());
+    const more = screen.getByText("More pages");
+    expect(more.closest('[aria-hidden="true"]')).toBeNull();
   });
 
   it("is axe clean, at rest and with both edges disabled", async () => {

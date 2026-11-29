@@ -22,7 +22,7 @@ import {
   XIcon,
 } from "lucide-react";
 import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
-import { createContext, useCallback, useContext, useMemo } from "react";
+import { createContext, useCallback, useContext, useMemo, useRef } from "react";
 
 export type AttachmentData =
   | (FileUIPart & { id: string })
@@ -99,7 +99,7 @@ const renderAttachmentImage = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       alt={filename || "Image"}
-      className="size-full rounded-sm object-cover"
+      className="size-full object-cover"
       height={20}
       src={url}
       width={20}
@@ -152,9 +152,10 @@ export const Attachments = ({
         className={cn(
           "flex items-start",
           variant === "list" ? "flex-col gap-2" : "flex-wrap gap-2",
-          variant === "grid" && "ml-auto w-fit",
+          variant === "grid" && "ms-auto w-fit",
           className
         )}
+        data-slot="attachments"
         {...props}
       >
         {children}
@@ -172,7 +173,7 @@ export type AttachmentProps = HTMLAttributes<HTMLDivElement> & {
   invalid?: boolean;
 };
 
-// Spacing is optical (styles/utilities.css). The inline chip is a 32px control
+// Spacing is optical (styles/utilities.css). The inline chip is a 28px control
 // on the 14/20 nav role whose preview and remove control are its icons (20px
 // boxes, `glyph-lg`), so both ends sit as far from the edge as from the top.
 // The list row is a card row whose thumbnail is concentric with its corners.
@@ -210,7 +211,10 @@ export const Attachment = ({
             "hover:bg-accent aria-invalid:bg-destructive/8 aria-invalid:text-destructive-ink",
           ],
           variant === "list" && [
-            "optical optical-lg flex w-full items-center rounded-2xl bg-background type-nav shadow-sm",
+            // An even band (`--py` on every side and between): the 40px
+            // thumbnail is taller than a line, so it sits 10 from the top, the
+            // side and the text alike, and its corner is concentric (below).
+            "optical-band optical-lg flex w-full items-center rounded-2xl bg-background type-nav shadow-sm",
             // Hover rises 1px, the only movement the system allows.
             "transition-transform duration-fast ease-enter hover:-translate-y-px",
             "aria-invalid:bg-destructive/8",
@@ -270,10 +274,11 @@ export const AttachmentPreview = ({
       className={cn(
         "flex shrink-0 items-center justify-center overflow-hidden",
         variant === "grid" && "size-full bg-muted",
-        // Inline, the preview is the chip's icon, sized by the chip's `glyph-lg`.
-        variant === "inline" && "rounded-sm bg-background",
-        // Concentric inside the list card: its corners less the padding.
-        variant === "list" && "size-10 rounded-md bg-muted",
+        // Inline, the preview is the chip's icon, sized by the chip's
+        // `glyph-lg` and `--py` in from its 8px corner: 8 − py.
+        variant === "inline" && "rounded-[calc(var(--radius-md)-var(--py))] bg-background",
+        // Concentric inside the list card: its 18px corner less the band's py.
+        variant === "list" && "size-10 rounded-[calc(var(--radius-2xl)-var(--py))] bg-muted",
         className
       )}
       data-optical-icon={variant === "inline" ? "" : undefined}
@@ -323,10 +328,32 @@ export type AttachmentRemoveProps = ComponentProps<typeof Button> & {
 // It is the `link` Button, the one variant with no optical box of its own, so
 // the chip's rule sizes it; only its colour and the hit area are set here.
 const inlineRemoveClass =
-  "cursor-pointer overflow-visible rounded-sm text-muted-foreground no-underline transition-colors duration-fast ease-enter hit-area [--hit-block:--spacing(2.5)] [--hit-inline:--spacing(2.5)] hover:bg-accent hover:text-foreground";
+  "cursor-pointer overflow-visible rounded-[calc(var(--radius-md)-var(--py))] text-muted-foreground no-underline transition-colors duration-fast ease-enter hit-area [--hit-block:--spacing(2.5)] [--hit-inline:--spacing(2.5)] hover:bg-accent hover:text-foreground";
+
+// After a removal the control that was focused is gone, so focus would fall to
+// the page. It moves to the next attachment's remove control (or the previous
+// one), and when none is left, to the message field of the form around it.
+const focusAfterRemove = (from: HTMLElement | null) => {
+  const item = from?.closest<HTMLElement>('[data-slot="attachment"]');
+  const list = item?.closest<HTMLElement>('[data-slot="attachments"]');
+  if (!(item && list)) {
+    return;
+  }
+  const items = [...list.querySelectorAll<HTMLElement>('[data-slot="attachment"]')];
+  const index = items.indexOf(item);
+  const neighbour = items[index + 1] ?? items[index - 1];
+  const form = list.closest("form");
+  requestAnimationFrame(() => {
+    const target =
+      (neighbour?.isConnected &&
+        neighbour.querySelector<HTMLElement>('[data-slot="attachment-remove"]')) ||
+      form?.querySelector<HTMLElement>("textarea, [data-slot=input-group-control]");
+    target?.focus();
+  });
+};
 
 export const AttachmentRemove = ({
-  label = "Remove",
+  label,
   className,
   children,
   size,
@@ -337,10 +364,20 @@ export const AttachmentRemove = ({
   ...props
 }: AttachmentRemoveProps) => {
   const { data, onRemove, variant } = useAttachmentContext();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  // Named by what it removes, so a row of remove buttons is not a row of
+  // identical "Remove"s to a screen reader.
+  const name = label ?? `Remove ${getAttachmentLabel(data)}`;
 
   const handleClick = useCallback((e: React.MouseEvent) => {
     e.stopPropagation();
   }, []);
+
+  const handleConfirm = useCallback(() => {
+    const trigger = triggerRef.current;
+    onRemove?.();
+    focusAfterRemove(trigger);
+  }, [onRemove]);
 
   if (!onRemove) {
     return null;
@@ -357,15 +394,16 @@ export const AttachmentRemove = ({
     <AlertDialogConfirm
       action="Remove"
       description={getAttachmentLabel(data)}
-      onConfirm={onRemove}
+      onConfirm={handleConfirm}
       title="Remove this attachment?"
     >
       {variant === "inline" ? (
         <Button
-          aria-label={label}
+          aria-label={name}
           className={cn(inlineRemoveClass, className)}
           data-optical-icon=""
           data-slot="attachment-remove"
+          ref={triggerRef}
           onClick={handleClick}
           type="button"
           variant="link"
@@ -375,13 +413,16 @@ export const AttachmentRemove = ({
         </Button>
       ) : (
         <Button
-          aria-label={label}
+          aria-label={name}
           asChild={asChild}
           className={cn(
-            variant === "grid" && "absolute top-1 right-1 shadow-sm",
+            // A 22px circle 4 in from the tile's 14px corner: its 11px radius
+            // is within a pixel of the concentric 14 − 4 = 10, so it stays a pill.
+            variant === "grid" && "absolute end-1 top-1 shadow-sm",
             className
           )}
           data-slot="attachment-remove"
+          ref={triggerRef}
           emphasis={emphasis}
           loading={loading}
           onClick={handleClick}
@@ -426,7 +467,9 @@ export const AttachmentHoverCardContent = ({
 }: AttachmentHoverCardContentProps) => (
   <HoverCardContent
     align={align}
-    className={cn("w-auto rounded-xl p-2", className)}
+    // A media preview: 8 in from the panel's own 14px corner, so what it
+    // shows (an Image, a CodeBlock) takes 14 − 8 = 6 through `--inner-r`.
+    className={cn("w-auto p-2 [--inner-r:calc(var(--radius-xl)-var(--spacing)*2)]", className)}
     {...props}
   />
 );

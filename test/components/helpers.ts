@@ -18,7 +18,7 @@ export function expectFocusRing(el: Element) {
   // spelled by hand, or the system's `focus-ring` utility (styles/utilities.css).
   if (
     !/focus-visible:(?:ring|outline-(?!0(?:\s|$)|none|hidden))/.test(cls) &&
-    !/(?:^|\s)(?:[\w-]+:)*focus-ring(?:\s|$)/.test(cls)
+    !/(?:^|\s)(?:[\w-]+:)*focus-ring(?:-inset|-within)?(?:\s|$)/.test(cls)
   ) {
     throw new Error(
       `expected a focus-visible ring declaration on <${el.tagName.toLowerCase()}>, got: ${cls}`,

@@ -19,6 +19,10 @@ function InputOTP({
   containerClassName?: string
 }) {
   const invalid = props["aria-invalid"] === true || props["aria-invalid"] === "true"
+  // One hidden input carries the code: with no label wired to it (an id a
+  // <label> points at, or an aria name) it still says what it is.
+  const unnamed =
+    !props["aria-label"] && !props["aria-labelledby"] && !props.id
 
   return (
     <InputOTPInvalidContext.Provider value={invalid}>
@@ -29,6 +33,7 @@ function InputOTP({
           containerClassName
         )}
         spellCheck={false}
+        aria-label={unnamed ? "One-time code" : undefined}
         className={cn("disabled:cursor-not-allowed", className)}
         {...props}
       />

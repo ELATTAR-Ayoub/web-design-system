@@ -122,7 +122,7 @@ function QuestionnaireChoice({
         // An optical-row at xl: 44 on one line (the touch floor), the
         // indicator centred on the label's first line with the same space on
         // every side, the label free to wrap.
-        "group/questionnaire-choice optical-row optical-xl relative cursor-pointer rounded-lg bg-muted text-start type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter select-none hover:bg-accent has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-ring data-invalid:ring-[1.5px] data-invalid:ring-destructive data-checked:ring-[1.5px] data-checked:ring-action-ink",
+        "group/questionnaire-choice optical-row optical-xl relative cursor-pointer rounded-lg bg-muted text-start type-small text-foreground transition-[background-color,box-shadow] duration-fast ease-enter select-none hover:bg-accent focus-ring-within invalid-ring data-checked:ring-[1.5px] data-checked:ring-action-ink",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-40",
         className
       )}
@@ -143,12 +143,12 @@ function QuestionnaireChoice({
             // The 20px control is the row's marker: its own --icon-size lets
             // optical-row centre it on the first line.
             data-optical-icon=""
+            data-invalid={state.invalid || undefined}
             className={cn(
-              "pointer-events-none [--icon-size:--spacing(5)]",
+              "pointer-events-none [--icon-size:--spacing(5)] invalid-ring",
               state.type === "radio" ? radioControlClassName : checkboxControlClassName,
               "bg-background",
-              state.checked && "bg-action text-action-foreground ring-0",
-              state.invalid && "ring-[1.5px] ring-destructive"
+              state.checked && "bg-action text-action-foreground ring-0"
             )}
           >
             {state.checked ? (

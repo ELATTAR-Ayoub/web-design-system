@@ -33,7 +33,7 @@ export const SourcesTrigger = ({
     // Vendored change: a line of small text is a ~28px row; `hit-area` reaches 8px above and below it
     // without moving the layout. The shared disclosure row, sized to its label, in the link ink.
     className={cn(
-      "disclosure-row optical optical-sm hit-area relative max-w-fit rounded-lg [--hit-inline:--spacing(0)]",
+      "disclosure-row optical optical-sm hit-area hit-area-block relative max-w-fit rounded-lg",
       className
     )}
     {...props}

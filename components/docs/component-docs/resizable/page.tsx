@@ -118,7 +118,7 @@ export function AdminSplitView() {
               items={[
                 {
                   k: "(props)",
-                  v: "react-resizable-panels' own GroupProps: orientation (\"horizontal\" | \"vertical\", default \"horizontal\"), autoSaveId, disabled, onLayoutChange, etc.: forwarded directly. This wrapper adds flex layout classes that read the resulting aria-orientation attribute to switch from a row to a column.",
+                  v: "react-resizable-panels' own GroupProps (orientation: \"horizontal\" | \"vertical\", default \"horizontal\"; autoSaveId, disabled, onLayoutChange, etc.), forwarded directly. This wrapper adds flex layout classes that read the resulting aria-orientation attribute to switch from a row to a column.",
                 },
               ]}
             />
@@ -150,7 +150,7 @@ export function AdminSplitView() {
                 },
                 {
                   k: "...props",
-                  v: "Every other react-resizable-panels SeparatorProps, forwarded directly: pass aria-label here (see Accessibility).",
+                  v: "Every other react-resizable-panels SeparatorProps, forwarded directly. aria-label defaults to \"Resize\"; pass a more specific one (\"Resize the sidebar\") when the page has more than one handle (see Accessibility).",
                 },
               ]}
             />
@@ -172,7 +172,7 @@ export function AdminSplitView() {
                   k: "hover",
                   v: "The hairline darkens from bg-border to bg-subtle-foreground (hover:bg-subtle-foreground, eased over --duration-fast), and the library sets the resize cursor on the separator.",
                 },
-                { k: "focus-visible", v: "Tab to the handle, a 2px ring-colour outline offset 2px from the separator (focus-visible:outline-2 outline-offset-2 outline-ring)." },
+                { k: "focus-visible", v: "Tab to the handle: a 2px ring-colour outline offset 2px from the separator (focus-visible:outline-2 outline-offset-2 outline-ring)." },
                 { k: "pressed / dragging", v: "While the library marks the separator active (data-separator=\"active\"), the hairline turns the accent, bg-action-ink, and the neighbouring panels resize live." },
                 {
                   k: "loading / success / error / empty",
@@ -198,13 +198,13 @@ export function AdminSplitView() {
                 { k: "Role", v: "separator (react-resizable-panels), on ResizableHandle." },
                 {
                   k: "Accessible name",
-                  v: "None by default. A valued control with no name announces as \"separator, 40\" with nothing to say what is being resized: pass aria-label describing what the handle resizes.",
+                  v: "\"Resize\" by default, so the separator is never announced as a bare \"separator, 40\". With more than one handle on a page, pass an aria-label that says what the handle resizes.",
                 },
                 { k: "State announcements", v: "aria-valuenow (and the implicit min/max) are set by the library as the handle moves." },
                 { k: "Focus order", v: "The handle is a normal tab stop in document order, between the two panels it separates." },
                 {
                   k: "Target size",
-                  v: "The drawn separator is a 1px hairline, but its hit area is an invisible ::after widened to --size-target-min (44px) across the drag axis, react-resizable-panels' own stock class only reached 4px, a mouse-only target. Measured with elementFromPoint: a point 20px off the drawn line still resolves to the handle; a point past 22px does not, matching the 44px floor.",
+                  v: "The drawn separator is a 1px hairline, but its hit area is an invisible ::after widened to --size-target-min (44px) across the drag axis; react-resizable-panels' own stock class only reached 4px, a mouse-only target. Measured with elementFromPoint: a point 20px off the drawn line still resolves to the handle; a point past 22px does not, matching the 44px floor.",
                 },
               ]}
             />

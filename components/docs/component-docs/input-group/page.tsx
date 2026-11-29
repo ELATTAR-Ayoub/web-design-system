@@ -18,9 +18,6 @@ import { Code, Meta, Note, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
-/** The focus ring drawn at rest, so the cell shows what keyboard focus looks like. */
-const FOCUS_SHOWN = "outline-2 outline-offset-2 outline-ring";
-
 export const spec: ComponentDocSpec = {
   name: "input-group",
   sections: [
@@ -162,7 +159,7 @@ export function EmailField() {
             <Meta
               items={[
                 { k: "role", v: "\"group\", fixed. Every InputGroupAddon inside also carries role=\"group\"." },
-                { k: "size", v: "\"default\" | \"sm\". Default \"default\". default is optical-lg (40px) with a radius-lg corner; sm is optical-md (32px) with a radius-md corner. The size class is the only spacing knob, never add px-*, py-* or h-* to the group." },
+                { k: "size", v: "\"default\" | \"sm\". Default \"default\". default is optical-lg (40px) with a radius-lg corner; sm is optical-md (32px) with a radius-md corner. The size class is the only spacing knob: never add px-*, py-* or h-* to the group." },
                 { k: "className", v: "Merged onto the root (rounded, bg-muted, hover:bg-accent). The shared focus ring and invalid ring live here, driven by has-[[data-slot=input-group-control]:focus-visible] and has-[[data-slot][aria-invalid=true]]; data-valid=\"true\" on the group draws the success ring." },
                 { k: "...props", v: "Every other <div> attribute, forwarded directly." },
               ]}
@@ -176,7 +173,7 @@ export function EmailField() {
               items={[
                 { k: "align", v: "\"inline-start\" | \"inline-end\" | \"block-start\" | \"block-end\". Default \"inline-start\". block-start / block-end stack the group into a column, for a label-like addon above or below the control." },
                 { k: "className", v: "Merged onto the addon root, an optical-slot: a direct svg or data-optical-icon child (an Icon, a Spinner) is sized from --icon-size and inset exactly as the group's own optical icon, as far from the edge and from the text as from the top." },
-                { k: "onClick", v: "Fixed: clicking the addon focuses the group's input, unless the click landed on a nested <button>, that is why InputGroupButton keeps its own click behaviour instead of triggering the addon's." },
+                { k: "onClick", v: "Fixed: clicking the addon focuses the group's input, unless the click landed on a nested <button>, which is why InputGroupButton keeps its own click behaviour instead of triggering the addon's." },
               ]}
             />
           ),
@@ -235,8 +232,8 @@ export function EmailField() {
                   <InputGroupInput placeholder="collector@pulls.xyz" aria-label="Rest" />
                 </InputGroup>
               </StateCell>
-              <StateCell label="focus-visible" note="One ring around the whole group, never per part">
-                <InputGroup className={`max-w-full ${FOCUS_SHOWN}`}>
+              <StateCell label="focus-visible" note="One ring around the whole group, never per part" forced="focus">
+                <InputGroup className="max-w-full">
                   <InputGroupAddon>
                     <Icon icon={AtSign} size="sm" tone="subtle" />
                   </InputGroupAddon>
@@ -388,7 +385,7 @@ export function EmailField() {
                 },
                 {
                   k: "block-start / block-end addons",
-                  v: "has-[>[data-align=block-end]]:flex-col and the block-start equivalent switch the group to a column layout whenever that addon is present, a structural reflow triggered by composition, not by the viewport.",
+                  v: "has-[>[data-align=block-end]]:flex-col and the block-start equivalent switch the group to a column layout whenever that addon is present: a structural reflow triggered by composition, not by the viewport.",
                 },
                 {
                   k: "200% zoom",

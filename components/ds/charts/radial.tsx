@@ -14,7 +14,7 @@ import {
 import { useChartMotion } from "@/components/ds/chart-motion";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 
-import { BROWSER_CONFIG, BROWSERS, DESKTOP_MOBILE_CONFIG, PLOT } from "./data";
+import { BROWSER_CONFIG, BROWSERS, CHART_LABEL_BOX, CHART_LABEL_PILL, DESKTOP_MOBILE_CONFIG, PLOT } from "./data";
 import { ChartFigure } from "./source";
 
 const RING_RADIUS_TOKEN = "--radius-md";
@@ -82,7 +82,7 @@ export function RadialGrid() {
   );
 }
 
-const RADIAL_LABEL_BOX = { width: 96, height: 16 };
+const RADIAL_LABEL_BOX = CHART_LABEL_BOX;
 
 type PolarLabelViewBox = {
   cx?: number;
@@ -110,7 +110,7 @@ function RadialArcLabel({ viewBox, value }: { viewBox?: unknown; value?: unknown
       height={RADIAL_LABEL_BOX.height}
     >
       <div className="flex size-full items-center justify-center">
-        <span className="rounded-full bg-card px-2 type-small text-card-foreground">
+        <span className={CHART_LABEL_PILL}>
           {String(BROWSER_CONFIG[value as keyof typeof BROWSER_CONFIG]?.label ?? value)}
         </span>
       </div>

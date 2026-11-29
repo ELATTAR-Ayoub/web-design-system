@@ -289,7 +289,7 @@ export function CloseAccount() {
               neutral settings reads as an error that has already happened; the faint
               destructive tint and the heading say &ldquo;careful&rdquo;, and the full hue is
               spent on the button, which is the thing that acts. Confirm it and the button
-              spins, a success toast fires, and the row itself changes: because
+              spins, a success toast fires, and the row itself changes, because
               a toast is gone in four seconds and the page must still show what
               happened.
             </p>

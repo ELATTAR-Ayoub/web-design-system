@@ -72,7 +72,7 @@ function MenubarTrigger({
       data-slot="menubar-trigger"
       className={cn(
         // An optical-md row (32), the same box as the items it opens.
-        "optical optical-md flex items-center rounded-md type-small text-muted-foreground outline-none select-none transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground focus-ring data-[state=open]:bg-accent data-[state=open]:text-foreground data-disabled:pointer-events-none data-disabled:opacity-40",
+        "optical optical-md flex items-center rounded-md type-small text-muted-foreground outline-none select-none transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground focus-ring data-[state=open]:bg-accent data-[state=open]:text-foreground disabled-dim",
         className
       )}
       {...props}

@@ -255,7 +255,7 @@ export function CardPreview() {
           body: (
             <Note tone="error" title="Never the only way to reach something">
               A <Code>HoverCardContent</Code> is not part of the normal tab
-              sequence beyond its trigger, nothing inside it should be the
+              sequence beyond its trigger, so nothing inside it should be the
               sole path to information or an action a keyboard-only or
               touch-only user needs, because a user who never focuses the
               trigger in a hover-triggering way never sees it.

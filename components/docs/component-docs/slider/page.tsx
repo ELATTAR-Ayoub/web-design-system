@@ -223,7 +223,7 @@ export function OddsThreshold() {
                 },
                 {
                   k: "Target size",
-                  v: "The thumb is drawn at 18px (size-4.5) inside a 4px background ring, and after:-inset-3 widens its hit area to 42px, 2px short of the 44px floor (--size-target-min). A slider owns its own row, so the widened target cannot collide with a neighbouring control the way a stacked checkbox row's would.",
+                  v: "The thumb is drawn at 18px (size-4.5) inside a 4px background ring, and after:-inset-3 widens its hit area to 42px: 2px short of the 44px floor (--size-target-min). A slider owns its own row, so the widened target cannot collide with a neighbouring control the way a stacked checkbox row's would.",
                 },
               ]}
             />

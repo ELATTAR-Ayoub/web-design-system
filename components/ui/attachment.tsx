@@ -3,14 +3,13 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
-import { CheckIcon, DownloadIcon, XIcon } from "lucide-react"
+import { CheckIcon, DownloadIcon } from "lucide-react"
 import { toast } from "sonner"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -25,7 +24,7 @@ import { IconSwap } from "@/components/ui/icon-swap"
 // by `--py` on every side, so the well's radius is the chip's minus `--py` and
 // the two curves share a centre at every size.
 const attachmentVariants = cva(
-  "group/attachment optical relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-(--att-r) bg-muted [--att-r:var(--radius-xl)] type-small text-foreground transition-colors duration-fast ease-enter has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-[>a,>button]:hover:bg-accent has-data-[slot=attachment-media]:p-(--py) data-[state=error]:bg-destructive/8",
+  "group/attachment optical relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-(--att-r) bg-muted [--att-r:var(--radius-xl)] type-small text-foreground transition-colors duration-fast ease-enter focus-ring-within has-[>a,>button]:hover:bg-accent has-data-[slot=attachment-media]:p-(--py) data-[state=error]:bg-destructive/8",
   {
     variants: {
       size: {
@@ -65,7 +64,7 @@ function Attachment({
 }
 
 const attachmentMediaVariants = cva(
-  "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-[calc(var(--att-r)-var(--py))] bg-background glyph-md text-muted-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:glyph-xl group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:glyph-sm group-data-[state=error]/attachment:text-destructive-ink [&_svg]:pointer-events-none *:[svg]:size-(--icon-size)",
+  "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-[calc(var(--att-r)-var(--py))] bg-background glyph-md text-muted-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:glyph-xl group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:glyph-sm group-data-[state=error]/attachment:text-destructive-ink glyph-fit [&_svg]:pointer-events-none",
   {
     variants: {
       variant: {
@@ -124,10 +123,12 @@ function AttachmentMedia({
   return (
     <Dialog>
       {well}
+      {/* The media panel: flush, and its close button is the panel's own,
+          inset concentrically with the corner. */}
       <DialogContent
         data-slot="attachment-preview"
-        showCloseButton={false}
-        className="max-w-3xl overflow-hidden p-0 sm:max-w-3xl"
+        variant="media"
+        className="max-w-3xl sm:max-w-3xl"
       >
         <DialogHeader className="sr-only">
           <DialogTitle>{name}</DialogTitle>
@@ -143,17 +144,6 @@ function AttachmentMedia({
           <img src={src} alt={name} className="max-h-[70vh] w-full bg-muted object-contain" />
         )}
 
-        <DialogClose asChild>
-          <Button
-            type="button"
-            variant="secondary"
-            size="icon"
-            className="absolute top-3 end-3"
-            aria-label="Close"
-          >
-            <Icon icon={XIcon} size="md" tone="inherit" />
-          </Button>
-        </DialogClose>
       </DialogContent>
     </Dialog>
   )
@@ -215,7 +205,10 @@ function AttachmentActions({
     <div
       data-slot="attachment-actions"
       className={cn(
-        "relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-[calc(2*var(--py))] group-data-[orientation=vertical]/attachment:end-[calc(2*var(--py))] group-data-[orientation=vertical]/attachment:gap-1",
+        // Stacked, the actions sit over the well's corner, `--py` in from its edge:
+        // their corners are the well's radius minus that inset, clamped at 0
+        // (concentric, never a curve that overruns the well's).
+        "relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-[calc(2*var(--py))] group-data-[orientation=vertical]/attachment:end-[calc(2*var(--py))] group-data-[orientation=vertical]/attachment:gap-1 group-data-[orientation=vertical]/attachment:*:rounded-[max(0px,calc(var(--att-r)-2*var(--py)))]",
         className
       )}
       {...props}

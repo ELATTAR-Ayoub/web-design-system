@@ -194,7 +194,8 @@ describe("WorkspaceComposer — attachments", () => {
     render(<Harness onSubmit={onSubmit} initial="hi" />);
     await addFiles([new File(["x"], "gone.txt", { type: "text/plain" })]);
     await screen.findByText("gone.txt");
-    await user.click(screen.getByRole("button", { name: "Remove" }));
+    // Named by what it removes (ai-elements AttachmentRemove).
+    await user.click(screen.getByRole("button", { name: "Remove gone.txt" }));
     const confirm = await screen.findByRole("alertdialog", { name: "Remove this attachment?" });
     await user.click(within(confirm).getByRole("button", { name: "Remove" }));
     await waitFor(() => expect(screen.queryByText("gone.txt")).not.toBeInTheDocument());

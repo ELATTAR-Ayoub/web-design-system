@@ -49,7 +49,7 @@ const tabsListVariants = cva(
 )
 
 const tabsTriggerVariants = cva(
-  "relative z-10 optical inline-flex flex-1 items-center justify-center type-nav whitespace-nowrap text-muted-foreground transition-colors duration-normal ease-enter group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-ring disabled:pointer-events-none disabled:opacity-40 aria-invalid:text-destructive-ink [&_svg]:pointer-events-none data-active:bg-transparent data-active:text-foreground",
+  "relative z-10 optical inline-flex flex-1 items-center justify-center type-nav whitespace-nowrap text-muted-foreground transition-colors duration-normal ease-enter group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-ring disabled-dim aria-invalid:text-destructive-ink [&_svg]:pointer-events-none data-active:bg-transparent data-active:text-foreground",
   {
     variants: {
       variant: {

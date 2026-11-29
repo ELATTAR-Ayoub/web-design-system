@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { FORCED, Meta, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { PaymentMethodSpecimen } from "./radio-payment-specimen";
 import { meta } from "./meta";
@@ -223,7 +223,7 @@ export function PlanChoice() {
                 <RadioGroup>
                   <RadioGroupItem
                     value="a"
-                    className="border-ring ring-3 ring-ring/50"
+                    className={FORCED.focus}
                     aria-label="Focus"
                   />
                 </RadioGroup>
@@ -341,7 +341,7 @@ export function PlanChoice() {
                 },
                 {
                   k: "Touch target",
-                  v: "Each RadioGroupItem is a 20px visual circle, but its real hit area is the ::after pseudo-element's -inset-x-3 -inset-y-2, expanding it to size-target-min territory without inflating the drawn control, so the target stays reachable at any width or density.",
+                  v: "Each RadioGroupItem is a 20px visual circle, but its real hit area is the ::after pseudo-element's -inset-x-3 -inset-y-2, which expands it to size-target-min territory without inflating the drawn control, so the target stays reachable at any width or density.",
                 },
                 {
                   k: "Measured",

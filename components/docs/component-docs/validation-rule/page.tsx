@@ -139,8 +139,8 @@ function AccountForm() {
           body: (
             <p className="type-body text-muted-foreground">
               A <Code>ValidationRule</Code> React component would have to either
-              re-implement what Zod already does: parsing, coercion, composable
-              rules, typed inference via <Code>z.infer&lt;typeof schema&gt;</Code>: or
+              re-implement what Zod already does (parsing, coercion, composable
+              rules, typed inference via <Code>z.infer&lt;typeof schema&gt;</Code>) or
               thinly wrap it for no behavioural gain, purely so a rule had a
               component of its own. Neither is a component this
               system should ship: the first duplicates a well-tested dependency

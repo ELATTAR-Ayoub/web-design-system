@@ -71,7 +71,11 @@ export type SpeechInputProps = ComponentProps<typeof Button> & {
   preferMediaRecorder?: boolean;
   // Vendored change: a failure (microphone blocked, recognition error, transcription throwing) used to be swallowed. It now marks the button invalid, names the next step in its label, and is reported here so the caller can show it.
   onError?: (message: string) => void;
+  // Vendored change: show one state regardless of the browser (a docs specimen, a host driving its own recorder). Unset, the button follows its own recognition / recording state.
+  state?: SpeechInputState;
 };
+
+export type SpeechInputState = "idle" | "listening" | "processing" | "error";
 
 const ERROR_MESSAGES = {
   microphone: "Microphone unavailable. Allow microphone access, then try again.",
@@ -110,6 +114,7 @@ export const SpeechInput = ({
   onListeningChange,
   preferMediaRecorder,
   onError,
+  state,
   variant = "default",
   ...props
 }: SpeechInputProps) => {
@@ -337,21 +342,31 @@ export const SpeechInput = ({
     }
   }, [mode, isListening, startMediaRecorder, stopMediaRecorder]);
 
-  const isDisabled =
-    mode === "none" ||
-    (mode === "speech-recognition" && !isRecognitionReady) ||
-    (mode === "media-recorder" && !onAudioRecorded) ||
-    isProcessing;
+  // A forced `state` wins over the live one; an error forced without a live
+  // failure reads as the most common one (the microphone is blocked).
+  const shown: SpeechInputState =
+    state ??
+    (isProcessing ? "processing" : isListening ? "listening" : error ? "error" : "idle");
+  const errorKind: SpeechInputError | null =
+    shown === "error" ? (error ?? "microphone") : null;
 
-  const label = isProcessing
-    ? "Transcribing"
-    : isListening
-      ? "Stop dictation"
-      : error
-        ? `Start dictation. ${ERROR_MESSAGES[error]}`
-        : mode === "none"
-          ? "Dictation isn't available in this browser"
-          : "Start dictation";
+  const isDisabled =
+    shown === "processing" ||
+    (state === undefined &&
+      (mode === "none" ||
+        (mode === "speech-recognition" && !isRecognitionReady) ||
+        (mode === "media-recorder" && !onAudioRecorded)));
+
+  const label =
+    shown === "processing"
+      ? "Transcribing"
+      : shown === "listening"
+        ? "Stop dictation"
+        : errorKind
+          ? `Start dictation. ${ERROR_MESSAGES[errorKind]}`
+          : mode === "none" && state === undefined
+            ? "Dictation isn't available in this browser"
+            : "Start dictation";
 
   // Vendored change: upstream pinged three rings around the button while
   // listening, inside a wrapper that only existed to hold them; both are gone.
@@ -359,33 +374,25 @@ export const SpeechInput = ({
   // for the button's own `variant`.
   return (
     <Button
-      aria-busy={isProcessing || undefined}
-      aria-invalid={error ? true : undefined}
+      aria-busy={shown === "processing" || undefined}
+      aria-invalid={errorKind ? true : undefined}
       aria-label={label}
       // Vendored change: no aria-pressed — the label already names the next action, and a pressed state on a label that changes reads twice.
       className={className}
-      data-state={
-        isProcessing
-          ? "processing"
-          : isListening
-            ? "listening"
-            : error
-              ? "error"
-              : "idle"
-      }
+      data-state={shown}
       disabled={isDisabled}
       onClick={toggleListening}
       // Vendored change: standalone main action is 40px; a consumer may pass size="icon-sm" inside a toolbar.
       size="icon"
-      title={error ? ERROR_MESSAGES[error] : undefined}
+      title={errorKind ? ERROR_MESSAGES[errorKind] : undefined}
       {...props}
       // Vendored change: a caller's `variant` styles the button at rest only.
-      variant={isListening ? "destructive" : variant}
+      variant={shown === "listening" ? "destructive" : variant}
     >
       {/* The spinner is the icon while transcribing: `data-optical-icon` keeps the button square. */}
-      {isProcessing && <Spinner aria-hidden data-optical-icon="" />}
-      {!isProcessing && isListening && <Icon icon={SquareIcon} size="md" />}
-      {!(isProcessing || isListening) && <Icon icon={MicIcon} size="md" />}
+      {shown === "processing" && <Spinner aria-hidden data-optical-icon="" />}
+      {shown === "listening" && <Icon icon={SquareIcon} size="md" />}
+      {(shown === "idle" || shown === "error") && <Icon icon={MicIcon} size="md" />}
     </Button>
   );
 };

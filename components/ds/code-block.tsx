@@ -162,3 +162,18 @@ export function CodeBlock({
     </div>
   );
 }
+
+/** An install or CLI command: a one-line bash `CodeBlock` with its copy button.
+ *  Lives here, beside the highlighter, so the light docs kit (kit.tsx) never
+ *  pulls react-syntax-highlighter in; import it from this module. */
+export function CommandBlock({
+  command,
+  className,
+  copy,
+}: {
+  command: string;
+  className?: string;
+  copy?: CopyFn;
+}) {
+  return <CodeBlock code={command} language="bash" copy={copy} className={className} />;
+}

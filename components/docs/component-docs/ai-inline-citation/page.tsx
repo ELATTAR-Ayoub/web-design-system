@@ -52,7 +52,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It is built on the system HoverCard, Badge, Carousel, Button and Icon.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It is built on the system HoverCard, Badge, Carousel, Button and Icon.
         </p>
       ),
     },
@@ -167,7 +167,7 @@ export const spec: ComponentDocSpec = {
                 { k: "InlineCitationCarouselItem", v: 'CarouselItem props. Base class: "w-full space-y-2 p-4 pl-8".' },
                 { k: "InlineCitationCarouselHeader", v: 'div props. A filled bar: "flex items-center justify-between gap-1 rounded-xl bg-muted p-1.5", concentric with the 8px icon buttons inside (14 − 6 = 8).' },
                 { k: "InlineCitationCarouselIndex", v: 'div props. type-number-sm, muted, inset by optical-inline optical-md so it lines up with the buttons\' optical box. Reads "{current}/{count}" unless children is given.' },
-                { k: "InlineCitationCarouselPrev / Next", v: 'Button props, size icon-sm (a 32px square), variant ghost, aria-label "Previous" / "Next". They scroll the carousel and disable themselves at the ends (read from the embla API); they do not wrap, because embla\'s own loop setting decides.' },
+                { k: "InlineCitationCarouselPrev / Next", v: 'Button props, size icon-sm (a 32px square), variant ghost, aria-label "Previous source" / "Next source". They scroll the carousel and disable themselves at the ends (read from the embla API); they do not wrap, because embla\'s own loop setting decides.' },
               ]}
             />
           ),
@@ -202,7 +202,7 @@ export const spec: ComponentDocSpec = {
                 { k: "Keyboard", v: "The badge is focusable by default (tabIndex 0, which a caller can override), so Tab reaches it; the card then opens on focus and closes on blur or Escape. A disabled Previous or Next leaves the tab order at its end of the carousel." },
                 { k: "Name", v: 'The badge reads its text ("contracts.example +1"), which names the source but not the claim. A screen reader hears it straight after the cited text, which is the order a sighted reader sees.' },
                 { k: "Card content", v: "The card is a popover with no role of its own beyond Radix's hover card, and its content is ordinary text and buttons. Keyboard focus can reach the Previous and Next buttons only if focus moves into the card; the card does not trap or take focus." },
-                { k: "Carousel buttons", v: 'Named "Previous" and "Next", real Buttons.' },
+                { k: "Carousel buttons", v: 'Named "Previous source" and "Next source", real Buttons.' },
                 { k: "Target size", v: "The badge is a small pill (not a standalone target) inline in text. The two carousel buttons are icon-sm, 32px, which is allowed because they sit together in the header bar beside the index." },
                 { k: "Motion", v: "The HoverCard and carousel use the system's CSS animations, which the blanket prefers-reduced-motion rule collapses; the highlight is a transition-colors." },
               ]}

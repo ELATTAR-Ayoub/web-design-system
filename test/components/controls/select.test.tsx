@@ -285,6 +285,20 @@ describe("Command — the searching selector", () => {
     );
   });
 
+  it("says when a search finds nothing, from a live region that is always there", async () => {
+    const user = userEvent.setup();
+    const { container } = render(palette);
+    const status = container.querySelector('[data-slot="command-status"]')!;
+    expect(status).toHaveAttribute("role", "status");
+    expect(status).toBeEmptyDOMElement();
+
+    await user.click(screen.getByPlaceholderText("Search actions"));
+    await user.keyboard("sell");
+    await waitFor(() => expect(status).toHaveTextContent("1 result"));
+    await user.keyboard("zzzz");
+    await waitFor(() => expect(status).toHaveTextContent("No results"));
+  });
+
   it("moves the active option with the arrow keys", async () => {
     const user = userEvent.setup();
     render(palette);

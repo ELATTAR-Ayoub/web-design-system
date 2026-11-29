@@ -69,7 +69,7 @@ export function BalanceSplit() {
       id: "examples",
       title: "Examples",
       description:
-        "Every separator in the Preview above is decorative: the layout around it already says where one thing ends. This one is semantic: the two groups would otherwise read as one list to a screen reader, so it opts out of role=\"none\" with decorative={false}, the space is the same, but the boundary is now announced. See Accessibility for when to choose which.",
+        "Every separator in the Preview above is decorative: the layout around it already says where one thing ends. This one is semantic: the two groups would otherwise read as one list to a screen reader, so it opts out of role=\"none\" with decorative={false}. The space is the same, but the boundary is now announced. See Accessibility for when to choose which.",
       label: "Semantic boundary",
       render: (
         <Panel>

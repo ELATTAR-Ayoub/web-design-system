@@ -2,7 +2,7 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Meta, Note, Panel, PanelGrid, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -89,7 +89,7 @@ export function PossibleHits() {
       description: "Vertical and horizontal ScrollArea, each with an explicit dimension on its scrolling axis. The horizontal rail is a ScrollBar orientation=\"horizontal\" passed as a child: without it Radix keeps the viewport's x-overflow hidden and the rail cannot scroll.",
       label: "Vertical and horizontal",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <Panel label="Possible hits">
             <ScrollArea className="h-64" aria-label="Possible hits">
               <div className="flex flex-col gap-1 p-2">
@@ -122,7 +122,7 @@ export function PossibleHits() {
               <ScrollBar orientation="horizontal" />
             </ScrollArea>
           </Panel>
-        </div>
+        </PanelGrid>
       ),
       source: `<ScrollArea className="h-64 rounded-lg bg-muted" aria-label="Possible hits">
   <div className="flex flex-col gap-1 p-2">{/* rows */}</div>
@@ -142,7 +142,7 @@ export function PossibleHits() {
         "Two different things solve overflow in this system, and they are not interchangeable. The native browser rail is styled globally from app/globals.css and needs no class on the page itself; a nested overflow region opts in with scrollbar-thin (defined in styles/utilities.css). ScrollArea replaces that native rail entirely with a composed Radix control.",
       label: "Native scrollbar-thin vs. composed ScrollArea",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <Panel label="Scrollbar-thin">
             <div
               className="scrollbar-thin scrollbar-gutter-stable h-52 overflow-y-scroll rounded-lg bg-muted"
@@ -176,7 +176,7 @@ export function PossibleHits() {
               </div>
             </ScrollArea>
           </Panel>
-        </div>
+        </PanelGrid>
       ),
       source: `{/* Native — the page and simple shelves get this for free */}
 <div className="scrollbar-thin overflow-y-scroll" tabIndex={0} aria-label="…">
@@ -278,7 +278,7 @@ export function PossibleHits() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "Radix hides the native rail and does not make its viewport focusable on its own. This component's viewport carries tabIndex={0} and a 2px ring-colour outline inset 2px inside its edge (focus-visible:outline-2 -outline-offset-2) so the region stays reachable and arrow-scrollable from the keyboard, the correction this file's own header comment documents.",
+        "Radix hides the native rail and does not make its viewport focusable on its own. This component's viewport carries tabIndex={0} and a 2px ring-colour outline inset 2px inside its edge (the focus-ring-inset utility) so the region stays reachable and arrow-scrollable from the keyboard: the correction this file's own header comment documents.",
       blocks: [
         {
           body: (

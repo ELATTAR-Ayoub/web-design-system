@@ -198,3 +198,14 @@ describe("Commit", () => {
     expect(screen.getByText("No file changes in this commit.")).toBeInTheDocument();
   });
 });
+
+describe("CommitCopyButton — write (cycle 4)", () => {
+  it("copies through a caller's write and shows failed when it rejects", async () => {
+    const user = setup();
+    const write = vi.fn().mockRejectedValue(new Error("blocked"));
+    render(<CommitCopyButton hash={hash} write={write} />);
+    await user.click(screen.getByRole("button"));
+    expect(write).toHaveBeenCalledWith(hash);
+    await waitFor(() => expect(screen.getByRole("button")).toHaveAccessibleName("Copy failed. Try again"));
+  });
+});

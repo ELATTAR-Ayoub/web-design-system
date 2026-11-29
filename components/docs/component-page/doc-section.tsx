@@ -115,7 +115,8 @@ export function ExpandAllToggle() {
       variant="secondary"
       size="sm"
       onClick={() => writeSectionsPreference(next)}
-      aria-pressed={value === "open"}
+      // No aria-pressed: the label already names what a press does, and a
+      // pressed "Collapse all" would read the state twice.
     >
       {value === "open" ? "Collapse all" : "Expand all"}
     </Button>

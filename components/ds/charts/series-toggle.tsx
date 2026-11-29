@@ -30,6 +30,7 @@ export function SeriesToggle<K extends string>({
   label,
   value,
   swatch,
+  groupLabel = "Series",
 }: {
   /** `data-slot` on each tile; the thumb finds the active one by it. */
   slot: string;
@@ -40,6 +41,8 @@ export function SeriesToggle<K extends string>({
   value: (key: K) => string;
   /** The colour the plot paints this series with. */
   swatch: (key: K) => string;
+  /** The strip's accessible name: a screen reader hears it before the tiles. */
+  groupLabel?: string;
 }) {
   const { containerRef, indicatorRef, arrivalRef } = useActiveIndicator(
     `[data-slot="${slot}"][data-state="on"]`,
@@ -47,7 +50,12 @@ export function SeriesToggle<K extends string>({
   );
 
   return (
-    <div ref={containerRef} className="segmented-track relative mb-5 grid grid-cols-2 gap-1 bg-muted">
+    <div
+      ref={containerRef}
+      role="group"
+      aria-label={groupLabel}
+      className="segmented-track relative mb-5 grid grid-cols-2 gap-1 bg-muted"
+    >
       {/* The selected tile sits on a travelling thumb, the segmented control's:
           `bg-background shadow-sm` on the muted strip. */}
       <ActiveIndicator

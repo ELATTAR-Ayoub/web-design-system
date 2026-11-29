@@ -9,7 +9,7 @@ import {
   PlusIcon,
 } from "lucide-react";
 
-import { StateCell, StateGrid } from "@/components/ds/kit";
+import { FORCED, StateCell, StateGrid } from "@/components/ds/kit";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
@@ -234,7 +234,8 @@ const UTILITIES: Utility[] = [
     name: "ink-icon-button",
     note: "A quiet glyph button on the ink surface: code, a terminal, a stack trace.",
     example: (
-      <div className="flex items-center gap-3 rounded-lg bg-ink p-2">
+      // Concentric: the 8 button in the 14 corner, 6 in (14 − 6 = 8).
+      <div className="flex items-center gap-3 rounded-xl bg-ink p-1.5 ps-4">
         <span className="type-code text-ink-foreground">npm run build</span>
         <Button variant="ghost" size="icon-sm" className="ink-icon-button" aria-label="Copy command">
           <Icon icon={CopyIcon} />
@@ -246,7 +247,7 @@ const UTILITIES: Utility[] = [
     name: "focus-ring",
     note: "The keyboard focus ring: 2px in the ring colour, 2px off the edge.",
     example: (
-      <a href="#optical-utilities" className={`${BOX} optical-md type-small focus-ring outline-2 outline-offset-2 outline-ring`}>
+      <a href="#optical-utilities" className={`${BOX} optical-md type-small focus-ring ${FORCED.focus}`}>
         Focused link
       </a>
     ),

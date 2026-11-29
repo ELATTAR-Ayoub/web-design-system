@@ -104,7 +104,7 @@ import { Icon } from "@/components/ui/icon";
       id: "api",
       title: "API reference",
       description:
-        "Every other SVG attribute (aria-*, id, event handlers, strokeWidth...) is forwarded to the underlying Lucide glyph and wins over Icon's defaults, only width, height and ref are not, since Icon owns those; className is merged.",
+        "Every other SVG attribute (aria-*, id, event handlers, strokeWidth...) is forwarded to the underlying Lucide glyph and wins over Icon's defaults; only width, height and ref are not, since Icon owns those; className is merged.",
       blocks: [
         {
           label: "Icon",

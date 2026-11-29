@@ -35,7 +35,7 @@ export function StatDeltaMark({
       data-slot="stat-delta"
       data-direction={delta.direction}
       className={cn(
-        "type-number-sm inline-flex items-center gap-1",
+        "optical-mark type-number-sm",
         delta.direction === "flat"
           ? "text-muted-foreground"
           : favourable
@@ -83,7 +83,7 @@ export function Stat({
       data-state={state}
       data-disabled={disabled || undefined}
       aria-disabled={disabled || undefined}
-      className={cn("min-w-0", disabled && "opacity-40", className)}
+      className={cn("min-w-0 disabled-dim", className)}
     >
       <p className="type-label text-muted-foreground">{label}</p>
 

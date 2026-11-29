@@ -10,12 +10,9 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/c
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, FORCED, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
-
-/** The focus ring drawn at rest, so the cell shows what keyboard focus looks like. */
-const FOCUS_SHOWN = "outline-2 outline-offset-2 outline-ring";
 
 const SETS = [
   "Eclipse Vault",
@@ -242,6 +239,7 @@ export function SetField() {
                 { k: "showTrigger", v: "boolean, default true. Renders the chevron button that opens the list without typing." },
                 { k: "showClear", v: "boolean, default false. Renders a clear (×) button once a value is set; hides the trigger while shown." },
                 { k: "loading", v: "boolean, default false. Options are still arriving: a Spinner takes the trigger's slot in the trailing addon, and the group gets aria-busy and data-loading. Put the wait's words in ComboboxEmpty (role=\"status\") so no match, loading and failure share one footprint." },
+                { k: "loadingLabel", v: "string, default \"Loading options\". What a screen reader hears while loading is true." },
               ]}
             />
           ),
@@ -275,7 +273,7 @@ export function SetField() {
           body: (
             <Meta
               items={[
-                { k: "ComboboxItem", v: "value (required), disabled, disabledReason, one option. Renders a check mark when selected. disabledReason explains a disabled row via components/ui/disabled.tsx: an always-on aria-describedby plus a click/tap-reachable popover, without disturbing the row's own roving-focus semantics." },
+                { k: "ComboboxItem", v: "value (required), disabled, disabledReason: one option. Renders a check mark when selected. disabledReason explains a disabled row via components/ui/disabled.tsx: an always-on aria-describedby plus a click/tap-reachable popover, without disturbing the row's own roving-focus semantics." },
                 { k: "ComboboxGroup / ComboboxLabel", v: "Wrap and caption related items, same pattern as Select." },
                 { k: "ComboboxEmpty", v: "Shown automatically when the filtered list has zero items: no manual empty check needed." },
                 { k: "ComboboxSeparator", v: "A 1px rule between groups." },
@@ -289,7 +287,7 @@ export function SetField() {
             <Meta
               items={[
                 { k: "ComboboxChips", v: "The chip-row container, used with the multiple prop in place of a single ComboboxInput." },
-                { k: "ComboboxChip", v: "showRemove (default true), one selected value as a removable pill." },
+                { k: "ComboboxChip", v: "showRemove (default true): one selected value as a removable pill. removeLabel (string) names its remove button; the default is \"Remove <value>\" when the chip's children are a string, so each remove button says which value it takes away." },
                 { k: "ComboboxChipsInput", v: "The trailing text input inside the chip row." },
                 { k: "ComboboxClear", v: "Defaults aria-label to \"Clear selection\"." },
               ]}
@@ -336,7 +334,7 @@ export function SetField() {
               </StateCell>
               <StateCell label="focus-visible" note="Keyboard focus: the 2px ring around the whole field">
                 <Combobox items={SETS}>
-                  <ComboboxInput placeholder="Search card sets" aria-label="Focus" className={FOCUS_SHOWN} />
+                  <ComboboxInput placeholder="Search card sets" aria-label="Focus" className={FORCED.focus} />
                   <ComboboxContent>
                     <ComboboxList>
                       {SETS.map((s) => (
@@ -480,7 +478,7 @@ export function SetField() {
                 { k: "Icon-only trigger", v: 'ComboboxTrigger and ComboboxClear both default aria-label ("Show options" / "Clear selection") so an icon-only control is never shipped silent.' },
                 { k: "Empty state", v: "ComboboxEmpty is present in the DOM and announced, so a no-results search is not silent to a screen reader." },
                 { k: "Target size", v: "ComboboxItem rows are the shared menu row, optical-md: 32 tall at 14/20, edge to edge in the panel, so the list as a whole is the pointer target. The trigger and the clear button are nested controls inside a 40px field that must sit level with Input, so they keep their 24px box and reclaim 44 × 44 through :after (RULES §7), measured with elementFromPoint, not the box." },
-                { k: "Disabled reason", v: "A disabled ComboboxItem takes disabledReason and surfaces it through components/ui/disabled.tsx: the reason is always attached to the row via aria-describedby (read on focus, whether or not the popover opens) and reachable by click or tap through a small info affordance beside the row, the row itself keeps its own keyboard/roving semantics." },
+                { k: "Disabled reason", v: "A disabled ComboboxItem takes disabledReason and surfaces it through components/ui/disabled.tsx: the reason is always attached to the row via aria-describedby (read on focus, whether or not the popover opens) and reachable by click or tap through a small info affordance beside the row, while the row itself keeps its own keyboard/roving semantics." },
               ]}
             />
           ),
@@ -536,7 +534,7 @@ export function SetField() {
                 },
                 {
                   k: "RTL",
-                  v: "side/align are resolved relative to reading direction, and the chip row's gap-1 flex layout mirrors with it, nothing in combobox.tsx hard-codes a physical left/right offset.",
+                  v: "side/align are resolved relative to reading direction, and the chip row's gap-1 flex layout mirrors with it; nothing in combobox.tsx hard-codes a physical left/right offset.",
                 },
               ]}
             />

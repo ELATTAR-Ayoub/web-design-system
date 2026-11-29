@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { Snippet, SnippetAddon, SnippetCopyButton, SnippetInput, SnippetText } from "@/components/ai-elements/snippet";
 import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { WRITE_FAILS, WRITE_SUCCEEDS } from "@/lib/ds/docs/copy-writes";
 
 const COMMAND = "npm run check:tokens";
 
@@ -43,6 +44,22 @@ export function SnippetStateGrid() {
           <SnippetInput aria-label="Version" />
           <SnippetAddon align="inline-end">
             <SnippetCopyButton />
+          </SnippetAddon>
+        </Snippet>
+      </StateCell>
+      <StateCell label="copied" note="press copy: a check, named Copied">
+        <Snippet className="w-full max-w-xs" code="v2.4.1">
+          <SnippetInput aria-label="Version" />
+          <SnippetAddon align="inline-end">
+            <SnippetCopyButton write={WRITE_SUCCEEDS} />
+          </SnippetAddon>
+        </Snippet>
+      </StateCell>
+      <StateCell label="failed" note="press copy: a cross, named as a failure">
+        <Snippet className="w-full max-w-xs" code="v2.4.1">
+          <SnippetInput aria-label="Version" />
+          <SnippetAddon align="inline-end">
+            <SnippetCopyButton write={WRITE_FAILS} />
           </SnippetAddon>
         </Snippet>
       </StateCell>

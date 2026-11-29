@@ -40,7 +40,7 @@ import { ChartStates } from "@/components/ds/charts/state";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
-import { Code, Meta, Note } from "@/components/ds/kit";
+import { Code, Meta, Note, PanelGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -159,7 +159,7 @@ const config = {
       description:
         "Parts of one whole, and only when the parts genuinely sum to that whole. Five slices is already near the ceiling: past that a bar chart is easier to read and easier to label.",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <ChartStates title="Simple" note="fill carried on each datum" skeleton="pie">
             <PieSimple />
           </ChartStates>
@@ -193,7 +193,7 @@ const config = {
           <ChartStates title="Interactive" note="slice picker, travelling pill" skeleton="pie" controls={PieInteractiveControls}>
             <PieInteractive />
           </ChartStates>
-        </div>
+        </PanelGrid>
       ),
       source: `// Eleven Pie compositions on the shared ChartContainer contract, each a
 // zero-prop demo exported from components/ds/charts/pie.tsx:
@@ -249,7 +249,7 @@ function PieSimple() {
       description:
         "One subject measured on several axes at once, and best when the shape is the point: comparing two profiles rather than reading any single number off the grid.",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <ChartStates title="Default" note="polygon grid, radial lines on" skeleton="radar">
             <RadarDefault />
           </ChartStates>
@@ -292,7 +292,7 @@ function PieSimple() {
           <ChartStates title="Radius axis" note="PolarRadiusAxis shown" skeleton="radar">
             <RadarRadius />
           </ChartStates>
-        </div>
+        </PanelGrid>
       ),
       source: `// Fourteen Radar compositions on the shared ChartContainer contract, each a
 // zero-prop demo exported from components/ds/charts/radar.tsx:
@@ -350,7 +350,7 @@ function RadarDefault() {
       description:
         "A bar chart bent around a circle. It buys compactness and costs accuracy (the outer ring is longer than the inner one at the same value) so use it for a gauge or a rough share, never for a comparison the reader has to trust.",
       render: (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <PanelGrid>
           <ChartStates title="Simple" note="background rings, one bar per tier" skeleton="radial">
             <RadialSimple />
           </ChartStates>
@@ -369,7 +369,7 @@ function RadarDefault() {
           <ChartStates title="Stacked half-gauge" note="startAngle 180 → endAngle 0" skeleton="radial">
             <RadialStacked />
           </ChartStates>
-        </div>
+        </PanelGrid>
       ),
       source: `// Six RadialBar compositions on the shared ChartContainer contract, each a
 // zero-prop demo exported from components/ds/charts/radial.tsx:

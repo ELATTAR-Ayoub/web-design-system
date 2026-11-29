@@ -20,7 +20,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A row of toggles acting as one control, the system segmented control: a muted pill track, pill segments, and a single background thumb that slides to the pressed item rather than each item lighting up its own background. Pick a key and the Stash below actually re-orders.",
+        "A row of toggles acting as one control (the system segmented control): a muted pill track, pill segments, and a single background thumb that slides to the pressed item rather than each item lighting up its own background. Pick a key and the Stash below actually re-orders.",
       label: "Sort the Stash",
       render: <ToggleGroupSortSpecimen />,
       source: `"use client";
@@ -248,7 +248,7 @@ export function SortGroup() {
       id: "states",
       title: "States",
       description:
-        "Per-item focus, disabled and invalid match Toggle's own States section. Hover and press differ: an idle segment takes a faint bg-background/50 wash on hover (/70 while pressed), and an on segment never fills, the travelling thumb is the selection. The group's other addition is a loading state for a group whose choice triggers a fetch: the chosen segment shows a spinner in its icon slot, the others wait, and the group carries aria-busy.",
+        "Per-item focus, disabled and invalid match Toggle's own States section. Hover and press differ: an idle segment takes a faint bg-background/50 wash on hover (/70 while pressed), and an on segment never fills; the travelling thumb is the selection. The group's other addition is a loading state for a group whose choice triggers a fetch: the chosen segment shows a spinner in its icon slot, the others wait, and the group carries aria-busy.",
       blocks: [
         {
           body: (

@@ -33,7 +33,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "The whole anatomy at once: a label, a control, and a description underneath. Field owns the spacing relationship between the three, nothing here relies on a card's padding or a distant grid gap.",
+        "The whole anatomy at once: a label, a control, and a description underneath. Field owns the spacing relationship between the three; nothing here relies on a card's padding or a distant grid gap.",
       render: (
         <div className="max-w-sm">
           <Field>

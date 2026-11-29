@@ -57,7 +57,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It sits on the base Popover, Command and Button. It needs a browser with <Code>navigator.mediaDevices</Code> and a secure context (https or localhost).
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It sits on the base Popover, Command and Button. It needs a browser with <Code>navigator.mediaDevices</Code> and a secure context (https or localhost).
         </p>
       ),
     },
@@ -93,7 +93,7 @@ export const spec: ComponentDocSpec = {
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "Rest and empty depend on the reader's devices; the cells render the real component.",
+      description: "Rest and empty depend on the reader's devices; loading and error are pinned with MicSelectorList's own props. Every cell renders the real component.",
       blocks: [
         {
           body: (
@@ -104,6 +104,12 @@ export const spec: ComponentDocSpec = {
               <StateCell label="compact" note="a bare chevron trigger; the list stays at least min-w-64">
                 <MicSelectorCompactSpecimen />
               </StateCell>
+              <StateCell label="loading" note="open it: item-height skeleton rows · aria-busy">
+                <MicSelectorSpecimen list="loading" />
+              </StateCell>
+              <StateCell label="error" note="open it: what happened, and Try again">
+                <MicSelectorSpecimen list="error" />
+              </StateCell>
             </StateGrid>
           ),
         },
@@ -111,7 +117,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="The other states">
               <p>
-                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the trigger Button&rsquo;s own. <strong>loading</strong>: while the browser lists devices (and asks for permission) with nothing listed yet, <Code>MicSelectorList</Code> draws three skeleton rows at the 44px row height with <Code>aria-busy</Code> and a visually hidden &ldquo;Looking for microphones&rdquo;, so the rows land without a jump. <strong>error</strong>: when the device query fails, the list says &ldquo;Couldn&rsquo;t list microphones.&rdquo; in the destructive ink with the next step (allow microphone access, then try again) and a secondary <em>Try again</em> button that re-runs the lookup, as a <Code>role=&quot;alert&quot;</Code>. Both come from the browser&rsquo;s answer rather than from a prop, so no cell here can pin them: a blocked microphone permission shows the error. <strong>empty</strong> is real: <Code>MicSelectorEmpty</Code> shows &ldquo;No microphone found.&rdquo; when the browser reports none, or when search matches nothing. <strong>success</strong> does not apply; choosing a row closes the popover. <strong>disabled</strong> is the trigger&rsquo;s <Code>disabled</Code>.
+                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the trigger Button&rsquo;s own. <strong>loading</strong>: while the browser lists devices (and asks for permission) with nothing listed yet, <Code>MicSelectorList</Code> draws three skeleton rows at the 44px row height with <Code>aria-busy</Code> and a visually hidden &ldquo;Looking for microphones&rdquo;, so the rows land without a jump. <strong>error</strong>: when the device query fails, the list says &ldquo;Couldn&rsquo;t list microphones.&rdquo; in the destructive ink with the next step (allow microphone access, then try again) and a secondary <em>Try again</em> button that re-runs the lookup, as a <Code>role=&quot;alert&quot;</Code>. Both follow the browser&rsquo;s answer by default (a blocked microphone permission shows the error); <Code>loading</Code>, <Code>error</Code> and <Code>onRetry</Code> on the list pin either state, which is how the two cells above show them. <strong>empty</strong> is real: <Code>MicSelectorEmpty</Code> shows &ldquo;No microphone found.&rdquo; when the browser reports none, or when search matches nothing. <strong>success</strong> does not apply; choosing a row closes the popover. <strong>disabled</strong> is the trigger&rsquo;s <Code>disabled</Code>.
               </p>
             </Note>
           ),
@@ -169,6 +175,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "MicSelectorInput", v: 'Command input; placeholder "Search microphones..." by default.' },
                 { k: "MicSelectorList children", v: "(devices: MediaDeviceInfo[]) => ReactNode: required; only audio inputs are passed. While the first lookup runs it renders skeleton rows instead (aria-busy); when the lookup fails it renders the error and Try again instead." },
+                { k: "MicSelectorList loading? / error? / onRetry?", v: "boolean / ReactNode (true for the default copy) / () => void. Override the lookup's own state, as on the model and voice lists: a host that loads devices itself, or a docs specimen, can show either state. onRetry defaults to asking the browser again." },
                 { k: "MicSelectorEmpty children?", v: 'Default "No microphone found."' },
                 { k: "MicSelectorItem", v: "Command item. value is the device id; selecting it sets the value and closes the popover." },
                 { k: "MicSelectorLabel device", v: "MediaDeviceInfo: shows the label, with a trailing (vid:pid) in muted text." },

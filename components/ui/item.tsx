@@ -53,7 +53,7 @@ function ItemSeparator({
 // centre on the row instead. One size class sets every space:
 // xl (default) · lg (sm) · md (xs).
 const itemVariants = cva(
-  "group/item optical-row flex-wrap rounded-lg type-small transition-colors duration-fast ease-enter focus-ring aria-disabled:pointer-events-none aria-disabled:opacity-40 aria-busy:cursor-progress invalid-ring aria-[current=page]:bg-muted aria-selected:bg-muted [a]:hover:bg-accent [a]:active:bg-accent [button]:cursor-pointer [button]:hover:bg-accent [button]:active:bg-accent [button]:disabled:pointer-events-none [button]:disabled:opacity-40",
+  "group/item optical-row flex-wrap rounded-(--item-r) [--item-r:var(--radius-lg)] type-small transition-colors duration-fast ease-enter focus-ring disabled-dim aria-busy:cursor-progress invalid-ring aria-[current=page]:bg-muted aria-selected:bg-muted [a]:hover:bg-accent [a]:active:bg-accent [button]:cursor-pointer [button]:hover:bg-accent [button]:active:bg-accent",
   {
     variants: {
       variant: {
@@ -106,8 +106,10 @@ const itemMediaVariants = cva(
         // The marker: `--icon-size` (glyph-* on the media) sizes the slot and
         // the glyph inside it.
         icon: "glyph-md text-muted-foreground *:[svg]:size-full",
+        // Concentric with the row: the row's radius minus its `--py` inset,
+        // clamped at 0 (square once the inset passes the corner).
         image:
-          "self-center group-has-data-[slot=item-description]/item:self-start size-10 overflow-hidden rounded-md group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover",
+          "self-center group-has-data-[slot=item-description]/item:self-start size-10 overflow-hidden rounded-[max(0px,calc(var(--item-r)-var(--py)))] group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover",
       },
     },
     defaultVariants: {
@@ -165,7 +167,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="item-description"
       className={cn(
-        "line-clamp-2 text-start type-small text-muted-foreground prose-links [&_a:hover]:text-foreground",
+        "line-clamp-2 text-start type-small text-muted-foreground prose-links",
         className
       )}
       {...props}

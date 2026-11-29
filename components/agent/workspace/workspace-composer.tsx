@@ -169,7 +169,8 @@ function ComposerAttachment({
       <AttachmentHoverCardContent>
         <div className="flex flex-col gap-3">
           {category === "image" && attachment.type === "file" && attachment.url ? (
-            <div className="flex max-h-96 w-80 items-center justify-center overflow-hidden rounded-lg bg-muted">
+            // Concentric: the card is 14 with an 8 inset, so the well is 6.
+            <div className="flex max-h-96 w-80 items-center justify-center overflow-hidden rounded-sm bg-muted">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 alt={label}
@@ -642,7 +643,7 @@ export function WorkspaceComposer({
             <ContextTrigger className="[&>span]:hidden @sm/composer:[&>span]:inline" size="sm" />
             <ContextContent>
               <ContextContentHeader />
-              <ContextContentBody className="space-y-1.5">
+              <ContextContentBody>
                 <ContextInputUsage />
                 <ContextOutputUsage />
                 <ContextReasoningUsage />
@@ -661,12 +662,21 @@ export function WorkspaceComposer({
         data-slot="workspace-composer"
         data-compact={compact ? "" : undefined}
         ref={rootRef}
-        className={cn("@container/composer flex w-full flex-col", className)}
+        // `--composer-r`: the field's corner. Standalone it is 18 (2xl); nested
+        // in a rounded frame it is the frame's inner radius (`--inner-r`, set
+        // by the frame as its corner less the inset), so it stays concentric.
+        className={cn(
+          "@container/composer flex w-full flex-col [--composer-r:var(--inner-r,var(--radius-2xl))]",
+          className,
+        )}
       >
         {dock ? (
           <div
             data-slot="workspace-composer-dock"
-            className="mx-auto w-[95%] *:rounded-b-none *:border-b-0"
+            // The dock spans the composer's straight top edge: inset by the
+            // field's corner on each side, so its sides meet the field where
+            // the curve ends. Its own bottom is square, tucked on top.
+            className="px-(--composer-r) *:rounded-b-none"
           >
             {dock}
           </div>
@@ -676,7 +686,11 @@ export function WorkspaceComposer({
           <PopoverAnchor asChild>
             <div>
         <PromptInput
-          className="[&_[data-slot=input-group]]:isolate [&_[data-slot=input-group]]:rounded-2xl"
+          // The field's corner is `--composer-r`. Its buttons take theirs from
+          // `--slot-radius` (field corner − inset), so the slot radius must be
+          // the same value, or every button is drawn for the input group's
+          // default 10 corner.
+          className="[&_[data-slot=input-group]]:isolate [&_[data-slot=input-group]]:rounded-(--composer-r) [&_[data-slot=input-group]]:[--slot-radius:var(--composer-r)]"
           globalDrop
           multiple
           maxFileSize={MAX_FILE_BYTES}

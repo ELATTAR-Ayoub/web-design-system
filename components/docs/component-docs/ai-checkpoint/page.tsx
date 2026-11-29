@@ -36,7 +36,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It composes the system&apos;s own Button, Icon and Tooltip.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It composes the system&apos;s own Button, Icon and Tooltip.
         </p>
       ),
     },
@@ -74,9 +74,9 @@ export const spec: ComponentDocSpec = {
                 <strong>rest</strong>: a muted filled row with the muted bookmark and the ghost label; no rule. <strong>hover</strong>,{" "}
                 <strong>focus-visible</strong>, <strong>pressed</strong> and <strong>disabled</strong>: inherited from Button; with{" "}
                 <Code>tooltip</Code> set, hover or focus also opens the tooltip below the label.{" "}
-                <strong>loading</strong>, <strong>success</strong> and <strong>error</strong>: N/A, the marker only calls{" "}
+                <strong>loading</strong>, <strong>success</strong> and <strong>error</strong>: N/A: the marker only calls{" "}
                 <Code>onClick</Code>; the restore itself, its progress and its result belong to the caller (the
-                workspace shows a toast). <strong>empty</strong>: N/A, a checkpoint with no label is not a checkpoint; the caller omits
+                workspace shows a toast). <strong>empty</strong>: N/A: a checkpoint with no label is not a checkpoint; the caller omits
                 it.
               </p>
             </Note>
@@ -162,7 +162,7 @@ export const spec: ComponentDocSpec = {
             <Note tone="action">
               The AgentWorkspace marks turn boundaries with Checkpoint in{" "}
               <Code>components/agent/workspace/workspace-thread.tsx</Code> (TurnCheckpoints): a bookmark, the
-              checkpoint label, and one click to go back, each trigger named &quot;Restore to &lt;label&gt;&quot;. Vendored changes: the trailing Separator rule is gone, the checkpoint is a filled row, space and fill rather than a line; and{" "}
+              checkpoint label, and one click to go back, each trigger named &quot;Restore to &lt;label&gt;&quot;. Vendored changes: the trailing Separator rule is gone: the checkpoint is a filled row, space and fill rather than a line; and{" "}
               CheckpointIcon takes Icon&apos;s props instead of raw LucideProps, so tone and size come from the ladder (a size word, not
               a pixel number) while strokeWidth and the rest of the SVG props still forward.
             </Note>

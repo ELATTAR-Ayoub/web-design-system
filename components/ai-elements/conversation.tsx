@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia } from "@/components/ui/empty";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import type { UIMessage } from "ai";
@@ -13,10 +14,13 @@ export type ConversationProps = ComponentProps<typeof StickToBottom>;
 
 export const Conversation = ({ className, ...props }: ConversationProps) => (
   <StickToBottom
-    className={cn("relative flex-1 overflow-y-hidden", className)}
+    className={cn("relative flex-1 overflow-y-hidden outline-none", className)}
     initial="smooth"
     resize="smooth"
     role="log"
+    // Focusable by script only: the scroll button hands focus here when it
+    // disappears at the bottom (see ConversationScrollButton).
+    tabIndex={-1}
     {...props}
   />
 );
@@ -41,6 +45,10 @@ export type ConversationEmptyStateProps = ComponentProps<"div"> & {
   icon?: React.ReactNode;
 };
 
+// Vendored change: the empty state is the system's Empty (its padding, its
+// header stack, its 40px icon circle) on the log's own ground, so nothing here
+// is padded or sized by hand. The circle is muted because the log is the
+// page's background, where Empty's own background-filled circle would vanish.
 export const ConversationEmptyState = ({
   className,
   title = "No messages yet",
@@ -49,25 +57,19 @@ export const ConversationEmptyState = ({
   children,
   ...props
 }: ConversationEmptyStateProps) => (
-  <div
-    className={cn(
-      "flex size-full flex-col items-center justify-center gap-3 p-8 text-center",
-      className
-    )}
-    {...props}
-  >
+  <Empty className={cn("size-full bg-transparent", className)} {...props}>
     {children ?? (
-      <>
-        {icon && <div className="grid size-13 place-items-center rounded-full bg-muted text-muted-foreground">{icon}</div>}
-        <div className="space-y-1">
-          <h3 className="type-nav">{title}</h3>
-          {description && (
-            <p className="type-small text-muted-foreground">{description}</p>
-          )}
-        </div>
-      </>
+      <EmptyHeader>
+        {icon && (
+          <EmptyMedia className="bg-muted" variant="icon">
+            {icon}
+          </EmptyMedia>
+        )}
+        <h3 className="type-nav text-foreground">{title}</h3>
+        {description && <EmptyDescription>{description}</EmptyDescription>}
+      </EmptyHeader>
     )}
-  </div>
+  </Empty>
 );
 
 export type ConversationScrollButtonProps = ComponentProps<typeof Button>;
@@ -78,9 +80,19 @@ export const ConversationScrollButton = ({
 }: ConversationScrollButtonProps) => {
   const { isAtBottom, scrollToBottom } = useStickToBottomContext();
 
-  const handleScrollToBottom = useCallback(() => {
-    scrollToBottom();
-  }, [scrollToBottom]);
+  // The button unmounts once the log reaches the bottom. If it had focus, the
+  // focus goes to the log itself rather than falling to the page.
+  const handleScrollToBottom = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      const button = event.currentTarget;
+      const log = button.closest<HTMLElement>('[role="log"]');
+      if (document.activeElement === button) {
+        log?.focus({ preventScroll: true });
+      }
+      scrollToBottom();
+    },
+    [scrollToBottom]
+  );
 
   // Vendored change: `left-[50%] translate-x-[-50%]` is the same centring as the token utility `left-1/2 -translate-x-1/2` already used elsewhere in this repo, just spelled as an arbitrary value.
   return (

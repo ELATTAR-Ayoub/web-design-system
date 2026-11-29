@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PanelLeftIcon } from "lucide-react";
@@ -31,6 +31,23 @@ const DESTINATIONS = [
   { title: "Agent", href: `${DS_ROOT}/components/agent` },
 ] as const;
 
+const WIDE = "(min-width: 900px)";
+
+/** Whether the views column exists (900px and up) or opens as a drawer. Read
+ *  through a subscription, so the button's name and expanded state follow a
+ *  resize; the server renders the wide layout. */
+function useWide() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(WIDE);
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(WIDE).matches,
+    () => true,
+  );
+}
+
 function useIsActive() {
   const pathname = usePathname();
   return (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -52,9 +69,11 @@ export function DocsHeader({
 }) {
   const isActive = useIsActive();
   const [drawer, setDrawer] = useState(false);
+  const wide = useWide();
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const toggle = () => {
-    if (window.matchMedia("(min-width: 900px)").matches) onToggleViews();
+    if (wide) onToggleViews();
     else setDrawer(true);
   };
 
@@ -62,12 +81,14 @@ export function DocsHeader({
     <header className="sticky top-0 z-40 flex h-(--height-site-header) shrink-0 items-center gap-6 bg-background/82 px-4 backdrop-blur-md">
       <div className="flex items-center gap-2.5">
         <Button
+          ref={toggleRef}
           type="button"
           variant="ghost"
           size="icon-sm"
           onClick={toggle}
-          aria-label={viewsHidden ? "Show views" : "Hide views"}
-          aria-expanded={!viewsHidden}
+          // Wide, it shows and hides the column; narrow, it opens the drawer.
+          aria-label={wide ? (viewsHidden ? "Show views" : "Hide views") : "Open views"}
+          aria-expanded={wide ? !viewsHidden : drawer}
         >
           <Icon icon={PanelLeftIcon} size="md" tone="inherit" />
         </Button>
@@ -98,7 +119,16 @@ export function DocsHeader({
       </div>
 
       <Sheet open={drawer} onOpenChange={setDrawer}>
-        <SheetContent side="left" className="w-(--width-sidebar-mobile)">
+        <SheetContent
+          side="left"
+          className="w-(--width-sidebar-mobile)"
+          // No SheetTrigger (the button also toggles the wide column), and Radix
+          // returns focus to a trigger only, so it fell to <body> on close.
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            toggleRef.current?.focus();
+          }}
+        >
           <SheetHeader>
             <SheetTitle asChild>
               <Link href={DS_ROOT} onClick={() => setDrawer(false)}>

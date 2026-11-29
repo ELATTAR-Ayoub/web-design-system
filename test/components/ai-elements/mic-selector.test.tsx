@@ -4,6 +4,7 @@
  * `navigator.mediaDevices` is stubbed (jsdom has none): enumerateDevices
  * returns two inputs, getUserMedia grants permission.
  */
+import type { ReactNode } from "react";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -117,5 +118,36 @@ describe("MicSelector", () => {
     await user.click(screen.getByRole("button"));
     expect(await screen.findByRole("alert")).toHaveTextContent(/Allow microphone access/);
     expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+  });
+});
+
+describe("MicSelectorList — caller-driven states (cycle 4)", () => {
+  const Forced = (props: { loading?: boolean; error?: ReactNode; onRetry?: () => void }) => (
+    <MicSelector open>
+      <MicSelectorTrigger>
+        <MicSelectorValue />
+      </MicSelectorTrigger>
+      <MicSelectorContent>
+        <MicSelectorList {...props}>{() => null}</MicSelectorList>
+      </MicSelectorContent>
+    </MicSelector>
+  );
+
+  it("loading shows the busy skeleton list whatever the lookup says", async () => {
+    render(<Forced loading />);
+    expect(await screen.findByRole("listbox", { busy: true })).toBeInTheDocument();
+  });
+
+  it("error shows the caller's copy and its own retry", async () => {
+    const onRetry = vi.fn();
+    render(<Forced error="Microphones are blocked." onRetry={onRetry} />);
+    expect(await screen.findByText("Microphones are blocked.")).toBeInTheDocument();
+    await setup().click(screen.getByRole("button", { name: /try again/i }));
+    expect(onRetry).toHaveBeenCalled();
+  });
+
+  it("error={true} keeps the default copy", async () => {
+    render(<Forced error />);
+    expect(await screen.findByText(/Couldn.t list microphones/)).toBeInTheDocument();
   });
 });

@@ -73,8 +73,8 @@ const disclosureRow =
   "disclosure-row optical optical-md";
 
 // The white well a section's rows sit in: 8px in from the 18px card, so 10px
-// (`rounded-lg`); rows 4px in from that take 6px (`rounded-sm`).
-const sectionWell = "flex flex-col rounded-lg bg-background py-1";
+// (`rounded-lg`); rows 4px in from that on every side take 6px (`rounded-sm`).
+const sectionWell = "flex flex-col rounded-lg bg-background p-1";
 
 export type SchemaDisplayHeaderProps = HTMLAttributes<HTMLDivElement>;
 
@@ -160,7 +160,7 @@ export const SchemaDisplayDescription = ({
   return (
     <p
       className={cn(
-        "type-body optical-inline optical-lg pb-3.5 text-muted-foreground",
+        "type-body optical-inline optical-lg pb-(--px) text-muted-foreground",
         className
       )}
       {...props}
@@ -177,7 +177,7 @@ export const SchemaDisplayContent = ({
   children,
   ...props
 }: SchemaDisplayContentProps) => (
-  <div className={cn("flex flex-col gap-1 px-2 pb-2", className)} {...props}>
+  <div className={cn("disclosure-body flex flex-col gap-1", className)} {...props}>
     {children}
   </div>
 );
@@ -316,7 +316,7 @@ export const SchemaDisplayProperty = ({
           <Icon data-disclosure-chevron="" icon={ChevronDownIcon} size="sm" tone="muted" />
         </CollapsibleTrigger>
         {description && (
-          <p className="type-small optical-inline optical-sm pb-2 text-muted-foreground">
+          <p className="type-small optical-inline optical-sm pb-(--px) text-muted-foreground">
             {description}
           </p>
         )}

@@ -47,7 +47,7 @@ export const Suggestion = ({
     <Button
       // Vendored change: a suggestion is a standalone tap target, so the 32px optical pill keeps its look and restores a 44px hit area with `hit-area`, 6px above and below (overflow-visible lets it through Button's overflow-hidden). Its padding is the pill's own; pick a `size` to change it.
       className={cn(
-        "hit-area cursor-pointer overflow-visible [--hit-block:--spacing(1.5)] [--hit-inline:--spacing(0)]",
+        "hit-area cursor-pointer overflow-visible hit-area-block [--hit-block:--spacing(1.5)]",
         className
       )}
       onClick={handleClick}

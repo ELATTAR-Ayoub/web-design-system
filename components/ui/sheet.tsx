@@ -52,6 +52,15 @@ function SheetOverlay({
   )
 }
 
+/* The close sits at the top-end corner, which is the panel's rounded corner
+   only on some sides: a bottom sheet, and the side sheet whose inner edge is
+   the inline end (left in LTR, right in RTL). There it keeps the panel's
+   concentric radius (2xl − its 12 inset); where that corner is the screen's
+   square edge (a top sheet, the other side sheet) there is no curve to follow,
+   so it takes the ghost button's own corner. */
+const sheetCloseClassName =
+  "group-data-[side=top]/sheet-content:rounded-md ltr:group-data-[side=right]/sheet-content:rounded-md rtl:group-data-[side=left]/sheet-content:rounded-md"
+
 function SheetContent({
   className,
   children,
@@ -80,7 +89,13 @@ function SheetContent({
         onInteractOutside={keepOpenForToasts(onInteractOutside)}
       >
         {children}
-        {showCloseButton && <PanelClose close={SheetPrimitive.Close} slot="sheet-close" />}
+        {showCloseButton && (
+          <PanelClose
+            close={SheetPrimitive.Close}
+            slot="sheet-close"
+            className={sheetCloseClassName}
+          />
+        )}
       </SheetPrimitive.Content>
     </SheetPortal>
   )

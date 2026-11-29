@@ -91,7 +91,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 {
                   k: "press",
-                  v: "One transition list for everything clickable: background-color, border-color and color over --duration-fast (240ms, the hover step); transform, box-shadow, filter and opacity over --duration-normal (420ms); all on --ease-enter. It draws no state of its own, no :active scale, no hover rule. The only movement in the system is the filled Button's 1px rise on hover (button.tsx), which press eases. press-grow is the same list plus padding and gap, for a control that changes shape with its state.",
+                  v: "One transition list for everything clickable: background-color, border-color and color over --duration-fast (240ms, the hover step); transform, box-shadow, filter and opacity over --duration-normal (420ms); all on --ease-enter. It draws no state of its own: no :active scale, no hover rule. The only movement in the system is the filled Button's 1px rise on hover (button.tsx), which press eases. press-grow is the same list plus padding and gap, for a control that changes shape with its state.",
                 },
                 {
                   k: "Tokens read",
@@ -131,7 +131,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-body text-muted-foreground">
-              The class carries none of this on its own, it is purely a
+              The class carries none of this on its own; it is purely a
               transform on :active. Use a real <Code>button</Code> or{" "}
               <Code>a</Code> element (never a <Code>div</Code> with an onClick)
               so keyboard activation, the accessible role and the native focus
@@ -149,7 +149,7 @@ export const spec: ComponentDocSpec = {
       id: "keyboard",
       title: "Keyboard",
       description:
-        "Measured twice, with two answers: which is the finding.",
+        "Measured twice, with two answers, which is the finding.",
       blocks: [
         {
           body: (
@@ -166,7 +166,7 @@ export const spec: ComponentDocSpec = {
                 <Code>:active</Code> and set the attribute itself.
               </p>
               <p className="type-body mt-3 text-muted-foreground">
-                What CSS cannot know is when a key is down, the host supplies
+                What CSS cannot know is when a key is down; the host supplies
                 that: <Code>onKeyDown</Code> / <Code>onKeyUp</Code> for Space and
                 Enter set and clear the attribute, and <Code>onBlur</Code> clears
                 it. The button below is exactly that: the three handlers and a{" "}

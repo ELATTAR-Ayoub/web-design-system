@@ -18,7 +18,7 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "checkbox",
   omitted: {
-    responsive: "A checkbox is a fixed 20px filled box (bg-muted with an inset hairline ring) whose hit area is extended to 44 × 36px via after:-inset-x-3 after:-inset-y-2, regardless of viewport, there is no breakpoint at which it resizes, and no layout of its own to reflow: it takes whatever width Field or the caller's row gives it.",
+    responsive: "A checkbox is a fixed 20px filled box (bg-muted with an inset hairline ring) whose hit area is extended to 44 × 36px via after:-inset-x-3 after:-inset-y-2, regardless of viewport: there is no breakpoint at which it resizes, and no layout of its own to reflow: it takes whatever width Field or the caller's row gives it.",
   },
   sections: [
     {
@@ -220,8 +220,8 @@ export function TermsField() {
               <StateCell label="active" note="Pressed: the accent fill">
                 <Checkbox className="bg-accent ring-ring" aria-label="Pressed" />
               </StateCell>
-              <StateCell label="focus-visible" note="Keyboard focus: the 2px ring, 2px off the box">
-                <Checkbox className="outline-2 outline-offset-2 outline-ring" aria-label="Focus" />
+              <StateCell label="focus-visible" note="Keyboard focus: the 2px ring, 2px off the box" forced="focus">
+                <Checkbox aria-label="Focus" />
               </StateCell>
               <StateCell label="disabled">
                 <Checkbox disabled aria-label="Disabled" />
@@ -250,7 +250,7 @@ export function TermsField() {
               </p>
               <p className="mt-2">
                 <strong>loading</strong> and <strong>success</strong> are N/A: toggling
-                is synchronous and has no completion of its own to draw, an
+                is synchronous and has no completion of its own to draw; an
                 async consequence of the toggle (a saved preference, a submitted form)
                 is owned by whatever the change caused, not by the control.
               </p>

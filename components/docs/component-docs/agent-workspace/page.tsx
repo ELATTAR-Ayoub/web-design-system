@@ -88,7 +88,7 @@ function Demo({ conversation }: { conversation: ConversationId }) {
             <Meta
               items={[
                 { k: "History", v: <>A shadcn Sidebar (workspace-history.tsx): New chat, conversations grouped by age, Archive and Delete with Undo. On a phone it is the Sidebar&apos;s own Sheet, opened from the header&apos;s trigger.</> },
-                { k: "Header", v: <>Sidebar trigger, the agent&apos;s animated face<Part name="agent-avatar">CubeAvatar</Part>, one scene per agent state, or your <Code>avatar</Code>: its name and the conversation title, <Part name="agent-voice-orb">VoiceOrb</Part> only while voice is active, and the settings gear (autonomy, length, temperature, <Part name="ai-voice-selector">VoiceSelector</Part>, <Part name="ai-agent">About this agent</Part>).</> },
+                { k: "Header", v: <>Sidebar trigger, the agent&apos;s animated face<Part name="agent-avatar">CubeAvatar</Part>, one scene per agent state (or your <Code>avatar</Code>), its name and the conversation title, <Part name="agent-voice-orb">VoiceOrb</Part> only while voice is active, and the settings gear (autonomy, length, temperature, <Part name="ai-voice-selector">VoiceSelector</Part>, <Part name="ai-agent">About this agent</Part>).</> },
                 { k: "Thread", v: <><Part name="ai-conversation">Conversation</Part> (the scrolling log) of <Part name="ai-message">Message</Part>s. Each reply reads in a fixed order: <Part name="ai-shimmer">Shimmer</Part> while it waits, <Part name="ai-reasoning">Reasoning</Part>, the <Part name="ai-chain-of-thought">ChainOfThought</Part> of tool steps (each a <Part name="ai-tool">Tool</Part>, approvals as a <Part name="ai-confirmation">Confirmation</Part> inside it), the answer, outputs, the run, <Part name="ai-sources">Sources</Part> with <Part name="ai-inline-citation">InlineCitation</Part>s, then the actions (copy, regenerate, read aloud, and <Part name="ai-open-in-chat">Open in…</Part> when you pass <Code>openIn</Code> targets) and follow-up <Part name="ai-suggestion">Suggestion</Part>s. <Part name="ai-checkpoint">Checkpoint</Part>s sit after the turn they restore to.</> },
                 { k: "Answer text", v: <><Part name="ai-message">MessageResponse</Part>: markdown as the system&apos;s <Code>.prose</Code>: headings, lists and table cells take the type roles; links ask first in an AlertDialog; code is a <Part name="ai-code-block">CodeBlock</Part> (a one-line shell command a <Part name="ai-snippet">Snippet</Part>) highlighted on the <Code>--code-*</Code> roles.</> },
               ]}
@@ -131,7 +131,7 @@ function Demo({ conversation }: { conversation: ConversationId }) {
       id: "state-atlas",
       title: "State atlas",
       description:
-        "Frozen StateGrids: all 12 run statuses beside the mark a step wears in the workspace, all 26 avatar states, and the history panel loading, empty and grouped, static props, no transport, rendered in the current theme.",
+        "Frozen StateGrids: all 12 run statuses beside the mark a step wears in the workspace, all 26 avatar states, and the history panel loading, empty and grouped. All static props, no transport, rendered in the current theme.",
       label: "Workspace state atlas",
       flush: true,
       render: (

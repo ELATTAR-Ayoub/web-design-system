@@ -119,6 +119,7 @@ import {
 } from "@/components/ai-elements/tool";
 
 import { usePresence } from "@/components/agent/core/use-presence";
+import { useReturnFocus } from "@/components/agent/core/use-return-focus";
 import { GeneratedImage } from "@/components/agent/parts/generated-image";
 import type { Run } from "@/components/agent/core/run";
 import type {
@@ -231,7 +232,7 @@ function MarkdownLink({ href, children }: React.ComponentProps<"a">) {
     return <Citation ns={ns} />;
   }
   return (
-    <a className="text-action-ink underline underline-offset-4" href={href} rel="noreferrer noopener" target="_blank">
+    <a className="rounded-sm text-action-ink underline underline-offset-4 focus-ring" href={href} rel="noreferrer noopener" target="_blank">
       {children}
     </a>
   );
@@ -281,7 +282,7 @@ function MarkdownBlockCode({ className, children }: React.ComponentProps<"code">
 }
 
 function MarkdownInlineCode({ className, children }: React.ComponentProps<"code">) {
-  return <code className={cn("rounded-sm bg-muted px-1.5 py-0.5 type-code", className)}>{children}</code>;
+  return <code className={cn("inline-code type-code", className)}>{children}</code>;
 }
 
 const MARKDOWN_COMPONENTS = {
@@ -313,6 +314,8 @@ export function WorkspaceUserMessage({ turn, transport, className }: WorkspaceUs
   const [draft, setDraft] = React.useState(turn.text);
   const [saving, setSaving] = React.useState(false);
   const { copied, failed, copy } = useCopy(turn.text);
+  // Save, Cancel or Escape puts focus back on Edit, not on the page.
+  const editRef = useReturnFocus(editing);
 
   const branching = Boolean(transport.capabilities.branching);
   const canNavigate = branching && Boolean(transport.selectBranch);
@@ -426,7 +429,7 @@ export function WorkspaceUserMessage({ turn, transport, className }: WorkspaceUs
               <CopyGlyph copied={copied} failed={failed} />
             </MessageAction>
             {canEdit ? (
-              <MessageAction label="Edit message" onClick={startEditing} tooltip="Edit">
+              <MessageAction label="Edit message" onClick={startEditing} ref={editRef} tooltip="Edit">
                 <Icon icon={PencilIcon} size="sm" tone="inherit" aria-hidden />
               </MessageAction>
             ) : null}
@@ -939,7 +942,9 @@ export function WorkspaceReply({
           ) : null}
 
           {player.mounted && readAloud?.url ? (
-            <div className={cn("rounded-xl bg-muted p-2", player.className)}>
+            // Concentric: 14 outside, 6 in, so the 8-corner ghost buttons
+            // inside sit on the same curve (14 − 6 = 8).
+            <div className={cn("rounded-xl bg-muted p-1.5", player.className)}>
               <AudioPlayer>
                 <AudioPlayerElement autoPlay src={readAloud.url} />
                 <AudioPlayerControlBar>

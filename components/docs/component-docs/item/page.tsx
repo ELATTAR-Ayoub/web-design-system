@@ -29,7 +29,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A structured list row: media, content, actions. Used for payment methods, shipment lines and settings rows. Wrap it in ItemGroup, which gives the list and each row their proper ARIA roles, Item never sets a listitem role itself, since asChild routinely turns it into a real <button> or <a>.",
+        "A structured list row: media, content, actions. Used for payment methods, shipment lines and settings rows. Wrap it in ItemGroup, which gives the list and each row their proper ARIA roles; Item never sets a listitem role itself, since asChild routinely turns it into a real <button> or <a>.",
       render: (
         <Panel label="Payment methods" flush>
           <ItemGroup>
@@ -372,7 +372,7 @@ export function PaymentMethodRow() {
                 screen reader hears is the state the row draws. Under{" "}
                 <Code>asChild</Code> over a real <Code>{"<button disabled>"}</Code>{" "}
                 the same 40% dim applies. <strong>success</strong> is N/A: a row
-                has no outcome of its own, a confirmation belongs to a toast or
+                has no outcome of its own; a confirmation belongs to a toast or
                 the row&rsquo;s description.
               </p>
             </Note>
@@ -385,7 +385,7 @@ export function PaymentMethodRow() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "ItemGroup renders role=\"list\" and wraps each child in role=\"listitem\" itself, Item never sets that role directly.",
+        "ItemGroup renders role=\"list\" and wraps each child in role=\"listitem\" itself; Item never sets that role directly.",
       blocks: [
         {
           body: (

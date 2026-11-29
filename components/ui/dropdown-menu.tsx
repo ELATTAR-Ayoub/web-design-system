@@ -30,12 +30,14 @@ const menuPanelClassName = cn(menuSurfaceClassName, "p-1.5")
 
 // The row without its state selectors: cmdk writes every data attribute as
 // "true" | "false", so a bare `data-disabled:` would match every row there.
+// Disabled is `disabled-dim`, which keys on `aria-disabled="true"`: Radix,
+// Base UI and cmdk all set it on a disabled row, and only then.
 const menuRowClassName =
   "group/menu-row optical optical-md relative flex w-full cursor-default items-center rounded-md type-small text-muted-foreground outline-hidden transition-colors duration-fast ease-enter select-none [&_svg]:pointer-events-none"
 
 const menuItemClassName = cn(
   menuRowClassName,
-  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground data-disabled:pointer-events-none data-disabled:opacity-40 data-inset:optical-reserve-start"
+  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground disabled-dim data-inset:optical-reserve-start"
 )
 
 const menuItemDestructiveClassName =

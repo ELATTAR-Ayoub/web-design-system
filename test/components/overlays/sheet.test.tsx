@@ -137,6 +137,22 @@ describe("Sheet", () => {
     expectNoFixedHeight(sheet.querySelector('[data-slot="sheet-header"]')!);
   });
 
+  it("the close follows the panel's curve only where the corner is rounded", async () => {
+    const user = setup();
+    render(filterSheet("right"));
+    await user.click(screen.getByRole("button", { name: "Filters" }));
+    const close = await screen.findByRole("button", { name: "Close" });
+    // Concentric (2xl − 12) by default; its own ghost corner where the
+    // top-end corner is the screen edge (top sheets, the right sheet in LTR,
+    // the left one in RTL).
+    expect(close.className).toContain("rounded-[calc(var(--radius-2xl)-(--spacing(3)))]");
+    expect(close).toHaveClass(
+      "group-data-[side=top]/sheet-content:rounded-md",
+      "ltr:group-data-[side=right]/sheet-content:rounded-md",
+      "rtl:group-data-[side=left]/sheet-content:rounded-md",
+    );
+  });
+
   it("scrolls its own body rather than letting content escape the panel", async () => {
     const user = setup();
     render(filterSheet());

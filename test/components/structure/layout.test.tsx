@@ -404,11 +404,13 @@ describe("ScrollArea", () => {
     expect(viewport).toHaveAttribute("aria-label", "Possible hits");
   });
 
-  it("the viewport carries a focus-visible ring", () => {
+  it("the viewport carries a focus-visible ring, drawn inside (it clips)", () => {
     const { container } = render(list());
-    expectFocusRing(
-      container.querySelector('[data-slot="scroll-area-viewport"]')!,
-    );
+    // `focus-ring-inset`: the system ring at a negative offset, since the
+    // viewport clips anything drawn outside it.
+    expect(
+      container.querySelector('[data-slot="scroll-area-viewport"]'),
+    ).toHaveClass("focus-ring-inset");
   });
 
   it("axe is clean", async () => {

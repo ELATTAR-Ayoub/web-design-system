@@ -47,7 +47,7 @@ export const SandboxHeader = ({
     className={cn(
       // Vendored change: a sandbox is an ink surface in both themes, so its status pill sits on the ink surface like a badge on a figure.
       // The shared disclosure row on ink; the ring is inset because the card clips.
-      "disclosure-row optical optical-xl rounded-xl text-ink-foreground hover:bg-ink-surface focus-visible:inset-ring-2 focus-visible:inset-ring-ring data-[state=open]:rounded-b-none [&_[data-slot=badge]]:bg-ink-surface [&_[data-slot=badge]]:text-ink-muted",
+      "disclosure-row disclosure-row-inset optical optical-xl rounded-xl text-ink-foreground hover:bg-ink-surface data-[state=open]:rounded-b-none [&_[data-slot=badge]]:bg-ink-surface [&_[data-slot=badge]]:text-ink-muted",
       className
     )}
     {...props}
@@ -66,7 +66,9 @@ export const SandboxContent = ({
   className,
   ...props
 }: SandboxContentProps) => (
-  <CollapsibleContent className={className} {...props} />
+  // Flush in the card (no inset), so what it nests is square: the card's own
+  // clip gives the bottom corners their curve.
+  <CollapsibleContent className={cn("[--inner-r:0px]", className)} {...props} />
 );
 
 export type SandboxTabsProps = ComponentProps<typeof Tabs>;

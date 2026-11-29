@@ -6,6 +6,9 @@ import { axe } from "vitest-axe";
 import {
   Combobox,
   ComboboxContent,
+  ComboboxChip,
+  ComboboxChips,
+  ComboboxChipsInput,
   ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
@@ -67,6 +70,49 @@ describe("Combobox", () => {
     await waitFor(() =>
       expect(screen.getByText("No matching set.")).toBeInTheDocument(),
     );
+  });
+
+  it("announces the empty state from a live region that never leaves the tree", async () => {
+    const user = userEvent.setup();
+    render(<SetCombobox />);
+    await user.click(screen.getByRole("combobox", { name: "Card set" }));
+
+    // Mounted before it has anything to say, and not display:none (a live
+    // region that appears with its text is often not read).
+    const empty = await waitFor(() => {
+      const el = document.querySelector('[data-slot="combobox-empty"]');
+      expect(el).not.toBeNull();
+      return el!;
+    });
+    expect(empty).toHaveAttribute("role", "status");
+    expect(empty.className).not.toMatch(/(?:^|\s)hidden(?:\s|$)/);
+    expect(empty).toHaveClass("empty:sr-only");
+
+    await user.keyboard("zzzz");
+    await waitFor(() => expect(empty).toHaveTextContent("No matching set."));
+  });
+
+  it("names each chip's remove control after the chip", () => {
+    render(
+      <Combobox items={SETS} multiple defaultValue={["Golden Rift"]}>
+        <ComboboxChips>
+          <ComboboxChip>Golden Rift</ComboboxChip>
+          <ComboboxChipsInput aria-label="Card sets" />
+        </ComboboxChips>
+      </Combobox>,
+    );
+    expect(
+      screen.getByRole("button", { name: "Remove Golden Rift", hidden: true }),
+    ).toBeInTheDocument();
+  });
+
+  it("says it is loading", () => {
+    render(
+      <Combobox items={SETS}>
+        <ComboboxInput aria-label="Card set" loading loadingLabel="Loading sets" />
+      </Combobox>,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Loading sets");
   });
 
   it("does not take focus when disabled", async () => {

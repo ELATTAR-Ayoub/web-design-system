@@ -219,7 +219,7 @@ export function WorkingIndicator() {
               the final keyframe. But the <Code>appear</Code>{" "}
               and <Code>drop</Code> scenes deliberately{" "}
               <em>end</em> at opacity 0: cubes arrive one by one and then
-              hard-cut back, Game Boy logo style: so the blanket rule would
+              hard-cut back, Game Boy logo style, so the blanket rule would
               freeze half these scenes to nothing at all. The handoff&rsquo;s
               instruction is to fall back to the static cube layout, so that
               is stated explicitly in <Code>components/agent/avatar/avatar.css</Code>{" "}

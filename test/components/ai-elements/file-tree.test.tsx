@@ -151,3 +151,17 @@ describe("FileTree — the tree pattern", () => {
     expect(src).toHaveFocus();
   });
 });
+
+describe("FileTree — one tab stop (cycle 4)", () => {
+  it("after focus enters the tree only the focused row stays in the tab order", async () => {
+    const user = setup();
+    render(tree({ defaultExpanded: new Set(["src"]) }));
+    const rows = screen.getAllByRole("treeitem");
+    rows[0].focus();
+    await user.keyboard("{ArrowDown}");
+    const focused = document.activeElement as HTMLElement;
+    for (const row of screen.getAllByRole("treeitem")) {
+      expect(row.tabIndex).toBe(row === focused ? 0 : -1);
+    }
+  });
+});

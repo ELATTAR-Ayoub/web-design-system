@@ -263,7 +263,7 @@ export function SortSelect() {
           body: (
             <Meta
               items={[
-                { k: "SelectItem", v: "value (required), disabled, disabledReason: one option. Renders a check mark via SelectPrimitive.ItemIndicator when selected. disabledReason surfaces via components/ui/disabled.tsx (aria mode, the row is a Radix role=\"option\" div, not a native-disableable element): an always-on aria-describedby plus a click/tap-reachable popover beside the row." },
+                { k: "SelectItem", v: "value (required), disabled, disabledReason: one option. Renders a check mark via SelectPrimitive.ItemIndicator when selected. disabledReason surfaces via components/ui/disabled.tsx (aria mode: the row is a Radix role=\"option\" div, not a native-disableable element): an always-on aria-describedby plus a click/tap-reachable popover beside the row." },
                 { k: "SelectGroup / SelectLabel", v: "Wrap related items and caption them, as in the grouped Sort by example above." },
                 { k: "SelectSeparator", v: "8px of space between groups, not a rule (the shared menu separator)." },
               ]}

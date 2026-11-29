@@ -29,6 +29,8 @@ import {
   PIE_MONTHS_MOBILE,
   PLOT,
   CENTER_VALUE,
+  CHART_LABEL_BOX,
+  CHART_LABEL_PILL,
 } from "./data";
 import { ChartFigure } from "./source";
 
@@ -113,7 +115,7 @@ export function PieLabelCustom() {
   );
 }
 
-const PIE_LABEL_BOX = { width: 96, height: 16 };
+const PIE_LABEL_BOX = CHART_LABEL_BOX;
 
 type PolarLabelListViewBox = {
   cx?: number;
@@ -143,7 +145,7 @@ function PieLabelListArcLabel({ viewBox, value }: { viewBox?: unknown; value?: u
       height={PIE_LABEL_BOX.height}
     >
       <div className="flex size-full items-center justify-center">
-        <span className="rounded-full bg-card px-2 type-small text-card-foreground">
+        <span className={CHART_LABEL_PILL}>
           {label}
         </span>
       </div>

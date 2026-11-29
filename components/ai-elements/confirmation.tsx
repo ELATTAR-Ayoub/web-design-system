@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { ToolUIPart } from "ai";
 import type { ComponentProps, ReactNode } from "react";
-import { createContext, useContext, useMemo } from "react";
+import { createContext, useContext, useLayoutEffect, useMemo, useRef } from "react";
 
 type ToolUIPartApproval =
   | {
@@ -77,8 +77,11 @@ export const Confirmation = ({
       {/* Vendored change: an approved request reads as done (the success callout) unless the caller picks a variant.
           The Alert's own optical-row grid stacks title and actions; no flex layout merged over it. */}
       <Alert
-        className={className}
+        // Focus lands here when the answered request's buttons go away (see
+        // ConfirmationActions), so it is focusable by script, not by Tab.
+        className={cn("outline-none", className)}
         data-state={state}
+        tabIndex={-1}
         variant={variant ?? (approval.approved === true ? "success" : "default")}
         {...props}
       />
@@ -158,6 +161,31 @@ export const ConfirmationActions = ({
   ...props
 }: ConfirmationActionsProps) => {
   const { state } = useConfirmation();
+  const ref = useRef<HTMLDivElement>(null);
+  // Whether a button in here holds focus (removing a focused node fires no
+  // blur, so this still reads true when the buttons go away).
+  const focused = useRef(false);
+
+  // Approving or rejecting removes these buttons while one of them has focus.
+  // Hand focus to the request itself, which now reads as answered, instead of
+  // letting it fall to the page.
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node) {
+      return;
+    }
+    const alert = node.closest<HTMLElement>('[data-slot="alert"]');
+    return () => {
+      if (focused.current) {
+        focused.current = false;
+        queueMicrotask(() => {
+          if (alert?.isConnected && document.activeElement === document.body) {
+            alert.focus();
+          }
+        });
+      }
+    };
+  }, [state]);
 
   if (state !== "approval-requested") {
     return null;
@@ -165,6 +193,13 @@ export const ConfirmationActions = ({
 
   return (
     <div
+      onBlur={() => {
+        focused.current = false;
+      }}
+      onFocus={() => {
+        focused.current = true;
+      }}
+      ref={ref}
       // The text column of the Alert's grid (beside a glyph when there is one), buttons at its end.
       className={cn(
         "flex items-center justify-end gap-2 group-has-[>svg]/alert:col-start-2",

@@ -165,8 +165,8 @@ export function PackArt() {
           body: (
             <p className="type-small text-muted-foreground">
               N/A. Keyboard behaviour belongs entirely to whatever interactive
-              content a caller places inside the box, an image with a link
-              wrapped around it, for instance, never to AspectRatio, which
+              content a caller places inside the box (an image with a link
+              wrapped around it, for instance), never to AspectRatio, which
               renders a plain, non-focusable element.
             </p>
           ),

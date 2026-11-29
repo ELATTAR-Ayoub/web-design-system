@@ -242,7 +242,7 @@ export function DepositCleared() {
               items={[
                 {
                   k: "(all)",
-                  v: "React.ComponentProps<\"div\">. The last grid column: a line-tall slot (h-(--lh)) that centres a single small action, a Button, typically size=\"sm\", on the first line, level with the glyph and the title. No required props.",
+                  v: "React.ComponentProps<\"div\">. The last grid column: a line-tall slot (h-(--lh)) that centres a single small action (a Button, typically size=\"sm\") on the first line, level with the glyph and the title. No required props.",
                 },
               ]}
             />
@@ -255,7 +255,7 @@ export function DepositCleared() {
       id: "states",
       title: "States",
       description:
-        "Alert is not a control, it reports, it is not operated, so this section reads as the meanings the component can carry rather than interaction states.",
+        "Alert is not a control (it reports; it is not operated), so this section reads as the meanings the component can carry rather than interaction states.",
       blocks: [
         {
           body: (

@@ -78,7 +78,7 @@ export const spec: ComponentDocSpec = {
                 },
                 {
                   k: "ds-exit → anim-exit",
-                  v: "The paired departure: opacity out with a sideways drift (--exit-x, default 12px) and scale 0.98, three per-purpose exits merged into this one on 2026-09-22. EXIT in the vanishing-keyframe ledger.",
+                  v: "The paired departure: opacity out with a sideways drift (--exit-x, default 12px) and scale 0.98. Three per-purpose exits merged into this one on 2026-09-22. EXIT in the vanishing-keyframe ledger.",
                 },
                 { k: "ds-open → anim-open", v: "Fade in rising 8px from scale 0.98, no overshoot: every overlay's entrance (dialogs, popovers, menus)." },
                 { k: "ds-close → anim-close", v: "The exit: fades out dropping 6px to scale 0.98, on --duration-fast so it leaves faster than it arrived. EXIT in the ledger." },
@@ -113,7 +113,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 {
                   k: "press",
-                  v: "The click feel: one transition (transform, colour, fill, shadow, filter, opacity on --ease-enter) for everything clickable. Colour moves at the hover step and a 1px rise on hover is the only movement, nothing shrinks on press. Five per-surface click feels merged into this one on 2026-09-22. See the press documentation page.",
+                  v: "The click feel: one transition (transform, colour, fill, shadow, filter, opacity on --ease-enter) for everything clickable. Colour moves at the hover step and a 1px rise on hover is the only movement; nothing shrinks on press. Five per-surface click feels merged into this one on 2026-09-22. See the press documentation page.",
                 },
                 { k: "toggle-slide", v: "The travelling selection pill's own transition. Renamed on 2026-09-22." },
                 { k: "swap-roll", v: "Content replacing content in the same slot, via --swap-offset. Unchanged." },

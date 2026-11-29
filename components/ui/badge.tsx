@@ -15,7 +15,7 @@ const GREY_BADGE =
 const ACTION_BADGE = "bg-action text-action-foreground [a]:hover:brightness-[.92]"
 
 const badgeVariants = cva(
-  "group/badge optical optical-pill inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap transition-colors duration-fast ease-enter focus-ring aria-disabled:pointer-events-none aria-disabled:opacity-40 invalid-ring [&>svg]:pointer-events-none",
+  "group/badge optical optical-pill inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap transition-colors duration-fast ease-enter focus-ring disabled-dim invalid-ring [&>svg]:pointer-events-none",
   {
     variants: {
       variant: {

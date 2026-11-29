@@ -122,6 +122,19 @@ describe("WorkflowDialog", () => {
     expect(onEditStep).toHaveBeenCalledWith("s1", "Build it");
   });
 
+  it("keyboard: Escape in a step's title cancels the edit, keeps the dialog open and refocuses Edit step", async () => {
+    const onOpenChange = vi.fn();
+    render(<WorkflowDialog onEditStep={vi.fn()} onOpenChange={onOpenChange} open run={{ ...run, status: "proposed" }} />);
+    const [first] = (await screen.findAllByText("Edit step")).map((t) => t.closest("button") as HTMLButtonElement);
+    await userEvent.click(first);
+    const input = screen.getAllByRole("textbox", { hidden: true })[0];
+    input.focus();
+    await userEvent.keyboard("{Escape}");
+    expect(onOpenChange).not.toHaveBeenCalledWith(false);
+    expect(screen.queryAllByRole("textbox", { hidden: true })).toHaveLength(0);
+    expect(first).toHaveFocus();
+  });
+
   it("offers no editing once the plan runs", () => {
     render(<WorkflowDialog onEditStep={vi.fn()} onOpenChange={vi.fn()} open run={run} />);
     expect(screen.queryByRole("button", { name: /Edit step/ })).toBeNull();

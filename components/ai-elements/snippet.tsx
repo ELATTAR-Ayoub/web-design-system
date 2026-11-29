@@ -40,7 +40,7 @@ export const Snippet = ({
 
   return (
     <SnippetContext.Provider value={contextValue}>
-      <InputGroup className={cn("type-code rounded-xl", className)} {...props}>
+      <InputGroup className={cn("type-code [--slot-radius:var(--inner-r,var(--radius-xl))]", className)} {...props}>
         {children}
       </InputGroup>
     </SnippetContext.Provider>
@@ -82,12 +82,16 @@ export type SnippetCopyButtonProps = Omit<ComponentProps<typeof InputGroupButton
   onCopy?: () => void;
   onError?: (error: Error) => void;
   timeout?: number;
+  /** Where the text goes instead of the system clipboard (an embedding host,
+   * a docs specimen showing copied / failed). Defaults to the clipboard. */
+  write?: (text: string) => Promise<void>;
 };
 
 export const SnippetCopyButton = ({
   onCopy,
   onError,
   timeout = 2000,
+  write,
   children,
   className,
   "aria-label": ariaLabel,
@@ -97,7 +101,7 @@ export const SnippetCopyButton = ({
 
   // Vendored change: a failed copy shows on the button as well as through
   // `onError`, then returns to idle.
-  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError, write });
   const copyToClipboard = useCallback(() => copy(code), [copy, code]);
 
   const label = COPY_LABELS[status];

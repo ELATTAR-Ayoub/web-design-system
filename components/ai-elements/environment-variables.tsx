@@ -135,7 +135,7 @@ export const EnvironmentVariablesContent = ({
   children,
   ...props
 }: EnvironmentVariablesContentProps) => (
-  <div className={cn("flex flex-col gap-1 px-2 pb-2", className)} {...props}>
+  <div className={cn("disclosure-body flex flex-col gap-1", className)} {...props}>
     {Children.count(children) === 0 ? (
       <p className="optical-row optical-md rounded-lg bg-background type-small text-muted-foreground">
         No environment variables set.
@@ -256,6 +256,9 @@ export type EnvironmentVariableCopyButtonProps = ComponentProps<
   onCopy?: () => void;
   onError?: (error: Error) => void;
   timeout?: number;
+  /** Where the text goes instead of the system clipboard (an embedding host,
+   * a docs specimen showing copied / failed). Defaults to the clipboard. */
+  write?: (text: string) => Promise<void>;
   copyFormat?: "name" | "value" | "export";
 };
 
@@ -263,6 +266,7 @@ export const EnvironmentVariableCopyButton = ({
   onCopy,
   onError,
   timeout = 2000,
+  write,
   copyFormat = "value",
   children,
   className,
@@ -281,7 +285,7 @@ export const EnvironmentVariableCopyButton = ({
 
   // Vendored change: a failed copy shows on the button as well as through
   // `onError`, then returns to idle.
-  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError, write });
   const state = status === "failed" ? "error" : status;
   const copyToClipboard = useCallback(() => copy(getTextToCopy()), [copy, getTextToCopy]);
 

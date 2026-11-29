@@ -5,6 +5,7 @@ import type { Edge as FlowEdge, Node as FlowNode, NodeProps as FlowNodeProps } f
 import { PencilIcon } from "lucide-react";
 
 import { remVarToPx, useContainerInlineSize } from "@/components/agent/core/use-container-width";
+import { useReturnFocus } from "@/components/agent/core/use-return-focus";
 import type { PlanStep, Run } from "@/components/agent/core/run";
 import {
   formatDuration,
@@ -75,10 +76,15 @@ function StepNode({ data }: FlowNodeProps<StepFlowNode>) {
   const { step, index, total, editable, onEditStep } = data;
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(step.title);
+  const editRef = useReturnFocus(editing);
 
   const save = () => {
     const title = draft.trim();
     if (title && title !== step.title) onEditStep?.(step.id, title);
+    setEditing(false);
+  };
+  const cancel = () => {
+    setDraft(step.title);
     setEditing(false);
   };
 
@@ -92,6 +98,12 @@ function StepNode({ data }: FlowNodeProps<StepFlowNode>) {
         {editing ? (
           <form
             className="nodrag nopan flex items-center gap-2"
+            // Escape cancels the edit; the dialog stays open (see
+            // `keepOpenWhileEditing`).
+            data-step-editing=""
+            onKeyDown={(e) => {
+              if (e.key === "Escape") cancel();
+            }}
             onSubmit={(e) => {
               e.preventDefault();
               save();
@@ -101,15 +113,7 @@ function StepNode({ data }: FlowNodeProps<StepFlowNode>) {
             <Button size="sm" type="submit">
               Save
             </Button>
-            <Button
-              onClick={() => {
-                setDraft(step.title);
-                setEditing(false);
-              }}
-              size="sm"
-              type="button"
-              variant="ghost"
-            >
+            <Button onClick={cancel} size="sm" type="button" variant="ghost">
               Cancel
             </Button>
           </form>
@@ -131,6 +135,7 @@ function StepNode({ data }: FlowNodeProps<StepFlowNode>) {
               setDraft(step.title);
               setEditing(true);
             }}
+            ref={editRef}
             size="sm"
             variant="ghost"
           >
@@ -180,10 +185,16 @@ function WorkflowGraph({ run, onEditStep }: Pick<WorkflowDialogProps, "run" | "o
   );
 }
 
+/** Escape inside a step's title field belongs to the field (it cancels the
+ *  edit), not to the dialog. */
+const keepOpenWhileEditing = (event: KeyboardEvent) => {
+  if (event.target instanceof Element && event.target.closest("[data-step-editing]")) event.preventDefault();
+};
+
 export function WorkflowDialog({ run, open, onOpenChange, onEditStep }: WorkflowDialogProps) {
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
-      <DialogContent className={WORKFLOW_PANEL}>
+      <DialogContent className={WORKFLOW_PANEL} onEscapeKeyDown={keepOpenWhileEditing}>
         <DialogHeader>
           <DialogTitle>Workflow</DialogTitle>
           <DialogDescription>

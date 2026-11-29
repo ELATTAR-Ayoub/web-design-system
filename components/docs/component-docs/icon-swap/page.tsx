@@ -25,7 +25,7 @@ const PLAY_PAUSE = {
 export const spec: ComponentDocSpec = {
   name: "icon-swap",
   omitted: {
-    responsive: "IconSwap's box is size-(--icon-size): the glyph size of the optical box it sits in (16px by default), or a glyph-* class on the swap itself (not a breakpoint or container query) and overflow-hidden clips the strip to that box. Nothing about the roll or the grid cell reflows differently across widths, 200% zoom or RTL.",
+    responsive: "IconSwap's box is size-(--icon-size), the glyph size of the optical box it sits in (16px by default) or a glyph-* class on the swap itself, not a breakpoint or container query, and overflow-hidden clips the strip to that box. Nothing about the roll or the grid cell reflows differently across widths, 200% zoom or RTL.",
   },
   sections: [
     {
@@ -197,7 +197,7 @@ function PlayButton({ playing, onToggle }: { playing: boolean; onToggle: () => v
                 },
                 {
                   k: "Hidden icons",
-                  v: "Every non-active icon in the strip carries aria-hidden, only the visible one is ever in the accessibility tree.",
+                  v: "Every non-active icon in the strip carries aria-hidden; only the visible one is ever in the accessibility tree.",
                 },
               ]}
             />

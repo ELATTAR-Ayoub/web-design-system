@@ -69,7 +69,7 @@ function SelectTrigger({
       aria-busy={loading || undefined}
       disabled={disabled}
       className={cn(
-        "optical flex w-fit max-w-full min-w-0 items-center justify-between border-0 bg-muted type-small text-foreground whitespace-nowrap outline-none select-none focus-ring data-[state=open]:bg-accent disabled:cursor-not-allowed disabled:opacity-40 data-placeholder:text-muted-foreground data-[size=default]:optical-lg data-[size=default]:rounded-lg data-[size=sm]:optical-md data-[size=sm]:rounded-md *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:truncate [&_svg]:pointer-events-none",
+        "optical flex w-fit max-w-full min-w-0 items-center justify-between border-0 bg-muted type-small text-foreground whitespace-nowrap outline-none select-none focus-ring data-[state=open]:bg-accent disabled-dim data-placeholder:text-muted-foreground data-[size=default]:optical-lg data-[size=default]:rounded-lg data-[size=sm]:optical-md data-[size=sm]:rounded-md *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:truncate [&_svg]:pointer-events-none",
         // Hover, invalid and success: the field's own states.
         fieldStateClassName,
         className

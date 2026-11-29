@@ -106,6 +106,11 @@ describe("PromptInput", () => {
       expect(onStop).toHaveBeenCalledTimes(1);
     });
 
+    it("generating without onStop still submits, so it is not named Stop", () => {
+      render(<PromptInputSubmit status="streaming" />);
+      expect(screen.getByRole("button", { name: "Submit" })).toHaveAttribute("type", "submit");
+    });
+
     it("error shows the submit affordance again", () => {
       render(<PromptInputSubmit status="error" />);
       expect(screen.getByRole("button", { name: "Submit" })).toBeInTheDocument();

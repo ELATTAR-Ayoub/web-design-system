@@ -142,7 +142,7 @@ function NavigationMenuLink({
         active ? "type-nav" : "type-small",
         // An optical-md row. Current (reel 10): a tint, the nav weight and,
         // in a panel list, a bar on inline-start with a gap on both sides.
-        "optical optical-md press relative flex items-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-active:bg-accent data-active:text-foreground in-data-[slot=navigation-menu-content]:rounded-sm in-data-[slot=navigation-menu-content]:data-active:before:absolute in-data-[slot=navigation-menu-content]:data-active:before:inset-y-1/4 in-data-[slot=navigation-menu-content]:data-active:before:-start-1.25 in-data-[slot=navigation-menu-content]:data-active:before:w-0.5 in-data-[slot=navigation-menu-content]:data-active:before:rounded-full in-data-[slot=navigation-menu-content]:data-active:before:bg-foreground",
+        "optical optical-md press relative flex items-center rounded-md text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-ring-inset data-active:bg-accent data-active:text-foreground in-data-[slot=navigation-menu-content]:rounded-sm in-data-[slot=navigation-menu-content]:data-active:before:absolute in-data-[slot=navigation-menu-content]:data-active:before:inset-y-1/4 in-data-[slot=navigation-menu-content]:data-active:before:-start-1.25 in-data-[slot=navigation-menu-content]:data-active:before:w-0.5 in-data-[slot=navigation-menu-content]:data-active:before:rounded-full in-data-[slot=navigation-menu-content]:data-active:before:bg-foreground",
         className
       )}
       {...props}

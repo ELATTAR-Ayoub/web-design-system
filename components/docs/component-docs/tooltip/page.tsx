@@ -192,7 +192,7 @@ export function FilterButton() {
               items={[
                 {
                   k: "delayDuration",
-                  v: "number (ms). Default: 0 on the raw Radix primitive, but this component's own default is overridden by the provider mounted once in app/layout.tsx at 200ms, see the note on the Preview and Installation sections.",
+                  v: "number (ms). Default: 0 on the raw Radix primitive, but this component's own default is overridden by the provider mounted once in app/layout.tsx at 200ms (see the note on the Preview and Installation sections).",
                 },
               ]}
             />
@@ -297,7 +297,7 @@ export function FilterButton() {
                 },
                 {
                   k: "collisionPadding",
-                  v: "Not set by this component (Radix default: 0), so the content can sit flush with the viewport edge before it flips, a caller documenting a product surface with a fixed header or rail should pass collisionPadding to keep tooltips clear of it.",
+                  v: "Not set by this component (Radix default: 0), so the content can sit flush with the viewport edge before it flips; a caller documenting a product surface with a fixed header or rail should pass collisionPadding to keep tooltips clear of it.",
                 },
                 {
                   k: "200% text zoom",

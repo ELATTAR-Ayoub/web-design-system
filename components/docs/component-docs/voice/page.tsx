@@ -84,7 +84,7 @@ function ReadAloud({ answer }: { answer: string }) {
                 { k: "isSpeaking / isPaused", v: "boolean" },
                 { k: "voices / voiceId / setVoiceId", v: "SpeechVoice[]: local voices are preferred as the default, since a network voice stalls for a beat before the first syllable." },
                 { k: "speak(text) / pause() / resume() / stop()", v: "() => void. speak() cancels any utterance already queued rather than reading answers back to back." },
-                { k: "analyser", v: "AnalyserNode | null, always null here: speechSynthesis exposes no audio stream. A network adapter that plays through WebAudio can return a real one, with no change to the components that read it." },
+                { k: "analyser", v: "AnalyserNode | null. Always null here: speechSynthesis exposes no audio stream. A network adapter that plays through WebAudio can return a real one, with no change to the components that read it." },
               ]}
             />
           ),

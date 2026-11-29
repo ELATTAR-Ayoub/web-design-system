@@ -16,7 +16,7 @@ const selectionControlStates = cn(
   // 20 drawn, 44 to press: 12 more on every side.
   "hit-area [--hit-block:--spacing(3)]",
   "focus-ring invalid-ring",
-  "disabled:cursor-not-allowed disabled:opacity-40",
+  "disabled-dim",
   "enabled:hover:ring-ring enabled:active:bg-accent"
 )
 

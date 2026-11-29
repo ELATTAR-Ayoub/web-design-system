@@ -9,12 +9,12 @@ import {
   PageFootNav,
   StateCell,
   StateGrid,
+  Tile,
 } from "@/components/ds/kit";
 import { TokenValue } from "@/components/ds/token-swatch";
 import { cn } from "@/lib/utils";
 
 import { CurveGraph, Replayable, ToggleSlideDemo } from "./motion-demos";
-import { DOC_TILE } from "@/components/docs/layout/tile";
 
 const DURATIONS = [
   { name: "--duration-fast", cls: "duration-fast", ms: "240", use: "Hover colour: a fill or a text grey changing under the pointer." },
@@ -71,7 +71,7 @@ const NAMED: Named[] = [
     name: "anim-open · anim-close",
     use: "Overlays rise 8px into place and fade out. No overshoot.",
     stage: (
-      <span className="anim-open flex flex-col gap-1 rounded-xl bg-popover p-2 shadow-lg">
+      <span className="anim-open flex flex-col gap-1 rounded-xl bg-popover p-1.5 shadow-lg">
         <span className="type-small optical optical-sm rounded-md bg-accent text-foreground">Open the run</span>
         <span className="type-small optical optical-sm text-muted-foreground">Copy the link</span>
       </span>
@@ -180,7 +180,7 @@ export default function MotionPage() {
         <Replayable className="flex flex-col gap-3">
           <div className="grid gap-3 sm:grid-cols-2">
             {EASINGS.map((e) => (
-              <div key={e.name} className={DOC_TILE}>
+              <Tile key={e.name}>
                 <span className="type-nav text-foreground">
                   {e.cls} <span className="text-muted-foreground">· {e.label}</span>
                 </span>
@@ -196,7 +196,7 @@ export default function MotionPage() {
                 </span>
                 <TokenValue token={e.name} />
                 <p className="type-small text-muted-foreground">{e.use}</p>
-              </div>
+              </Tile>
             ))}
           </div>
         </Replayable>

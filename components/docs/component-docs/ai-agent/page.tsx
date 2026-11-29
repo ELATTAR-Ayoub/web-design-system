@@ -38,7 +38,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, and not redistributed through the registry. It composes the system&apos;s own Accordion, Badge and Icon, and the CodeBlock sibling (Shiki) for schemas; the <Code>Tool</Code> type comes from the <Code>ai</Code> package.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system, not redistributed through the registry. It composes the system&apos;s own Accordion, Badge and Icon, and the CodeBlock sibling (Shiki) for schemas; the <Code>Tool</Code> type comes from the <Code>ai</Code> package.
         </p>
       ),
     },
@@ -86,7 +86,7 @@ import { Agent, AgentContent, AgentHeader, AgentInstructions, AgentOutput, Agent
                 <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: on a tool row only, inherited from the
                 Accordion trigger (the chevron darkens on hover; a focus outline offset from the row); the card itself is not interactive. A tool row opens on{" "}
                 <Code>anim-expand</Code> to show its schema. <strong>loading</strong>, <strong>success</strong> and{" "}
-                <strong>error</strong>: N/A, Agent describes a configuration; it fetches and runs nothing. <strong>disabled</strong>: N/A, 
+                <strong>error</strong>: N/A: Agent describes a configuration; it fetches and runs nothing. <strong>disabled</strong>: N/A: 
                 there is no action to withhold. <strong>empty</strong>: the parts are optional and independent: no model means no badge,
                 and a caller that has no instructions, tools or output simply omits AgentContent (the workspace does). A tool with no
                 description reads &quot;No description&quot;.

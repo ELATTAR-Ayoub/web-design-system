@@ -378,7 +378,7 @@ export function FilterSheet() {
               items={[
                 {
                   k: "SheetHeader",
-                  v: "React.ComponentProps<\"div\"> plus icon?: ReactNode. A muted band with no border, the same header Dialog uses: an optical-row at optical-lg, title in type-h4, shrink-0 so it stays put while the body scrolls, and pe-14 reserved at the end for the close button when it is shown. icon is a leading glyph (glyph-lg, 20px) centred on the title's first line and set as far from the edge as from the text, however the title wraps: the Preview's Filters sheet passes one.",
+                  v: "React.ComponentProps<\"div\"> plus icon?: ReactNode. A muted band with no border (the same header Dialog uses): an optical-row at optical-lg, title in type-h4, shrink-0 so it stays put while the body scrolls, and pe-14 reserved at the end for the close button when it is shown. icon is a leading glyph (glyph-lg, 20px) centred on the title's first line and set as far from the edge as from the text, however the title wraps: the Preview's Filters sheet passes one.",
                 },
                 {
                   k: "SheetBody",
@@ -467,7 +467,7 @@ export function FilterSheet() {
           body: (
             <Meta
               items={[
-                { k: "Below the sm breakpoint (640px)", v: "data-[side=left/right]:w-3/4, the sheet takes three quarters of the viewport width, so a sliver of the page stays visible behind it." },
+                { k: "Below the sm breakpoint (640px)", v: "data-[side=left/right]:w-3/4: the sheet takes three quarters of the viewport width, so a sliver of the page stays visible behind it." },
                 { k: "sm and above", v: "Capped at sm:max-w-sm and no longer tied to a fraction of the viewport." },
                 { k: "side=\"top\" / side=\"bottom\"", v: "Always full width (inset-x-0); height is intrinsic to content rather than viewport-relative." },
               ]}

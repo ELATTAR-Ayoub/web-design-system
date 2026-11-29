@@ -291,6 +291,11 @@
   --dot-ink: var(--foreground);
   --wire: 0;
   --exit-x: 12px;
+  /* `concentric`: the container's radius (its inset defaults to its own
+     `--py`; see the @property below). */
+  --outer-r: var(--radius-xl);
+  /* `current-bar`: how far the bar sits outside its item. */
+  --bar-gap: calc(var(--spacing) * 1.25);
   /* How far `hit-area` reaches past a small control. */
   --hit-inline: calc(var(--spacing) * 3);
   --hit-block: calc(var(--spacing) * 2);
@@ -394,6 +399,13 @@
 }
 
 @property --optical-border {
+  syntax: "*";
+  inherits: false;
+}
+
+/* Unset unless a container states it, so `concentric` falls back to that
+   container's own `--py` rather than to a value frozen at the root. */
+@property --inset {
   syntax: "*";
   inherits: false;
 }

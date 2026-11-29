@@ -62,14 +62,15 @@ export default function DepthPage() {
             </p>
           </div>
           <div className="flex flex-col gap-4 rounded-xl bg-muted p-6">
-            <div className="flex flex-col gap-1 rounded-xl bg-popover p-2 shadow-lg">
+            {/* The menu panel: rows 6 in from its 14 corner take 14 − 6 = 8. */}
+            <div className="flex flex-col gap-1 rounded-xl bg-popover p-1.5 shadow-lg">
               {["Open the run", "Copy the link", "Download the report"].map((item, i) => (
                 <span
                   key={item}
                   className={
                     i === 0
-                      ? "type-nav rounded-md bg-accent px-2.5 py-1.75 text-foreground"
-                      : "type-small rounded-md px-2.5 py-1.75 text-muted-foreground"
+                      ? "type-nav optical optical-md rounded-md bg-accent text-foreground"
+                      : "type-small optical optical-md rounded-md text-muted-foreground"
                   }
                 >
                   {item}

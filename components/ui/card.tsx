@@ -3,6 +3,10 @@ import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
+// One radius and one inset. `--inner-r` is the concentric radius for a surface
+// nested in the card's padding (a code block, a well, a header fill): the
+// card's corner minus its inset, clamped at 0. Flush children (a leading or
+// trailing image) take the card's own `--card-r`.
 function Card({
   className,
   size = "default",
@@ -13,7 +17,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-muted py-(--card-spacing) type-small text-foreground [--card-spacing:--spacing(5)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--card-r) bg-muted py-(--card-spacing) type-small text-foreground [--card-r:var(--radius-xl)] [--card-spacing:--spacing(5)] [--inner-r:max(0px,calc(var(--card-r)-var(--card-spacing)))] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-(--card-r) *:[img:last-child]:rounded-b-(--card-r)",
         className
       )}
       {...props}
@@ -26,7 +30,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-header"
       className={cn(
-        "group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-xl px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto]",
+        "group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-(--inner-r) px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto]",
         className
       )}
       {...props}
@@ -90,7 +94,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center gap-2 rounded-b-xl px-(--card-spacing)",
+        "flex items-center gap-2 rounded-b-(--inner-r) px-(--card-spacing)",
         className
       )}
       {...props}

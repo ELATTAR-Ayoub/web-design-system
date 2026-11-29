@@ -209,7 +209,7 @@ export function AdvancedFilters() {
             <Meta
               items={[
                 { k: "Tab / Shift+Tab", v: "Moves focus to and from the trigger in document order: a single stop, since there is only one trigger." },
-                { k: "Enter / Space", v: "Toggles the panel (native activation of whatever element the trigger wraps, Button, in every specimen here)." },
+                { k: "Enter / Space", v: "Toggles the panel (native activation of whatever element the trigger wraps: Button, in every specimen here)." },
                 { k: "During disabled", v: "The trigger is inert; activation has no effect." },
               ]}
             />

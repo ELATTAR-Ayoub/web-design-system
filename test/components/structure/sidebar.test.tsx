@@ -128,6 +128,72 @@ describe("SidebarProvider", () => {
     );
   });
 
+  it("Cmd/Ctrl+B is left alone in a text field, where it means bold", async () => {
+    const user = setup();
+    const { container } = render(
+      <SidebarProvider>
+        <Sidebar>
+          <SidebarContent />
+        </Sidebar>
+        <SidebarInset>
+          <textarea aria-label="Message" />
+        </SidebarInset>
+      </SidebarProvider>,
+    );
+    await user.click(screen.getByRole("textbox", { name: "Message" }));
+    await user.keyboard("{Control>}b{/Control}");
+    expect(container.querySelector('[data-slot="sidebar"]')).toHaveAttribute(
+      "data-state",
+      "expanded",
+    );
+  });
+
+  it("the pinned toggle is the first tab stop, where it is drawn", async () => {
+    const user = setup();
+    render(shell());
+    await user.tab();
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Collapse sidebar" }),
+    );
+  });
+
+  it("the toggle advertises its shortcut", () => {
+    render(shell());
+    expect(
+      screen.getByRole("button", { name: "Collapse sidebar" }),
+    ).toHaveAttribute("aria-keyshortcuts", "Control+B Meta+B");
+  });
+
+  it("folded off-canvas, the panel leaves the tab order and focus inside it goes to the toggle", async () => {
+    const user = setup();
+    const { container } = render(
+      <SidebarProvider>
+        <Sidebar>
+          <SidebarContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton>Inbox</SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarContent>
+        </Sidebar>
+        <SidebarInset>
+          <SidebarTrigger />
+        </SidebarInset>
+      </SidebarProvider>,
+    );
+    const panel = container.querySelector('[data-slot="sidebar-container"]')!;
+    expect(panel).not.toHaveAttribute("inert");
+
+    screen.getByRole("button", { name: "Inbox" }).focus();
+    await user.keyboard("{Control>}b{/Control}");
+
+    await waitFor(() => expect(panel).toHaveAttribute("inert"));
+    expect(document.activeElement).toBe(
+      screen.getByRole("button", { name: "Expand sidebar" }),
+    );
+  });
+
   it("useSidebar outside a provider throws with a usable message", () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     function Orphan() {

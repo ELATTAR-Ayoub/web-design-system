@@ -303,3 +303,26 @@ describe("SpeechInput — chosen input device and listening callback (vendored)"
     expect(screen.getByRole("button", { name: "Stop dictation" })).not.toHaveAttribute("aria-invalid");
   });
 });
+
+describe("SpeechInput — forced state for specimens and hosts (cycle 4)", () => {
+  it("state=listening shows the stop affordance without any browser API", () => {
+    render(<SpeechInput state="listening" />);
+    const button = screen.getByRole("button", { name: "Stop dictation" });
+    expect(button).toHaveAttribute("data-state", "listening");
+    expect(button).not.toBeDisabled();
+  });
+
+  it("state=error is invalid and names the next step", () => {
+    render(<SpeechInput state="error" />);
+    const button = screen.getByRole("button", { name: /Start dictation\. Microphone unavailable/ });
+    expect(button).toHaveAttribute("aria-invalid", "true");
+    expect(button).toHaveAttribute("data-state", "error");
+  });
+
+  it("state=processing is busy and disabled", () => {
+    render(<SpeechInput state="processing" />);
+    const button = screen.getByRole("button", { name: "Transcribing" });
+    expect(button).toHaveAttribute("aria-busy", "true");
+    expect(button).toBeDisabled();
+  });
+});

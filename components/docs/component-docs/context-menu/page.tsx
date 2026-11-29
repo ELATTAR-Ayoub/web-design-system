@@ -2,7 +2,7 @@ import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { CircleAlert, Heart, Plus, RotateCw } from "lucide-react";
 
-import { Code, Meta, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, MenuStateTarget, Meta, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 import { Icon } from "@/components/ui/icon";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -22,8 +22,6 @@ import {
 import { ContextMenuShowcase } from "./context-menu-showcase";
 import { meta } from "./meta";
 
-/** The surface each state cell opens its menu on. */
-const STATE_TARGET = "grid h-20 w-full cursor-context-menu place-items-center rounded-lg bg-muted";
 
 export const spec: ComponentDocSpec = {
   name: "context-menu",
@@ -148,16 +146,14 @@ export function CardContextMenu({ children }: { children: React.ReactNode }) {
       id: "states",
       title: "States",
       description:
-        "A context menu is opened on something, so the fixed actions for that thing never wait, only the group that depends on a request does. That group alone shows loading, empty or error, each at a normal row's height.",
+        "A context menu is opened on something, so the fixed actions for that thing never wait; only the group that depends on a request does. That group alone shows loading, empty or error, each at a normal row's height.",
       label: "Add to collection: loading · empty · error",
       render: (
         <StateGrid cols={3}>
-          <StateCell label="loading" note="aria-busy on the group that waits">
+          <StateCell label="loading" note="aria-busy on the group that waits" flush>
             <ContextMenu>
               <ContextMenuTrigger asChild>
-                <div className={STATE_TARGET}>
-                  <p className="type-small text-muted-foreground">Right-click</p>
-                </div>
+                <MenuStateTarget />
               </ContextMenuTrigger>
               <ContextMenuContent className="w-60">
                 <ContextMenuItem>
@@ -175,12 +171,10 @@ export function CardContextMenu({ children }: { children: React.ReactNode }) {
               </ContextMenuContent>
             </ContextMenu>
           </StateCell>
-          <StateCell label="empty" note="Say so, then offer the way to fill it">
+          <StateCell label="empty" note="Say so, then offer the way to fill it" flush>
             <ContextMenu>
               <ContextMenuTrigger asChild>
-                <div className={STATE_TARGET}>
-                  <p className="type-small text-muted-foreground">Right-click</p>
-                </div>
+                <MenuStateTarget />
               </ContextMenuTrigger>
               <ContextMenuContent className="w-60">
                 <ContextMenuItem>
@@ -197,12 +191,10 @@ export function CardContextMenu({ children }: { children: React.ReactNode }) {
               </ContextMenuContent>
             </ContextMenu>
           </StateCell>
-          <StateCell label="error" note="What failed, then the retry">
+          <StateCell label="error" note="What failed, then the retry" flush>
             <ContextMenu>
               <ContextMenuTrigger asChild>
-                <div className={STATE_TARGET}>
-                  <p className="type-small text-muted-foreground">Right-click</p>
-                </div>
+                <MenuStateTarget />
               </ContextMenuTrigger>
               <ContextMenuContent className="w-60">
                 <ContextMenuItem>
@@ -297,7 +289,7 @@ export function CardContextMenu({ children }: { children: React.ReactNode }) {
                 { k: "checked", v: "boolean, for ContextMenuCheckboxItem: controlled." },
                 { k: "value", v: "string, for ContextMenuRadioItem: its value within the enclosing ContextMenuRadioGroup." },
                 { k: "inset", v: "boolean. Same alignment role as on ContextMenuItem." },
-                { k: "Indicator", v: "Fixed: a trailing check (text-action-ink) in a slot that is always there, at the row's inline end, the row keeps its width whether or not it is checked, and a checked row's text turns text-foreground." },
+                { k: "Indicator", v: "Fixed: a trailing check (text-action-ink) in a slot that is always there, at the row's inline end, so the row keeps its width whether or not it is checked, and a checked row's text turns text-foreground." },
                 { k: "disabledReason", v: "Same reason surface as ContextMenuItem." },
               ]}
             />
@@ -328,7 +320,7 @@ export function CardContextMenu({ children }: { children: React.ReactNode }) {
                 { k: "Content role", v: 'menu. Items are role="menuitem", role="menuitemcheckbox" or role="menuitemradio" to match the item kind.' },
                 {
                   k: "Trigger",
-                  v: "Opens on right-click or the keyboard menu key, in addition to the pointer gesture, never the only route to an action, since a touch user cannot reach a right-click.",
+                  v: "Opens on right-click or the keyboard menu key, in addition to the pointer gesture. It is never the only route to an action, since a touch user cannot reach a right-click.",
                 },
                 { k: "Disabled items", v: "Announced but not actionable, and skipped by arrow-key navigation." },
               ]}

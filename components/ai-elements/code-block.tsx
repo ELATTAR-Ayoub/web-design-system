@@ -299,7 +299,9 @@ export const CodeBlockContainer = ({
 }: HTMLAttributes<HTMLDivElement> & { language: string }) => (
   <div
     className={cn(
-      "group relative w-full overflow-hidden rounded-xl bg-ink text-ink-foreground",
+      // Its own corner is 14 (xl); nested in a card it takes the card's
+      // concentric radius, which the card hands down as `--inner-r`.
+      "group relative w-full overflow-hidden rounded-[var(--inner-r,var(--radius-xl))] bg-ink text-ink-foreground",
       className
     )}
     data-language={language}
@@ -448,12 +450,16 @@ export type CodeBlockCopyButtonProps = ComponentProps<typeof Button> & {
   onCopy?: () => void;
   onError?: (error: Error) => void;
   timeout?: number;
+  /** Where the text goes instead of the system clipboard (an embedding host,
+   * a docs specimen showing copied / failed). Defaults to the clipboard. */
+  write?: (text: string) => Promise<void>;
 };
 
 export const CodeBlockCopyButton = ({
   onCopy,
   onError,
   timeout = 2000,
+  write,
   children,
   className,
   "aria-label": ariaLabel,
@@ -462,7 +468,7 @@ export const CodeBlockCopyButton = ({
   const { code } = useContext(CodeBlockContext);
   // Vendored change: a failed copy shows on the button (a cross, "Copy failed,
   // try again") instead of only reaching an optional `onError`.
-  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError, write });
   const copyCode = useCallback(() => copy(code), [copy, code]);
 
   return (

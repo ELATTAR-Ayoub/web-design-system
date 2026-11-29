@@ -329,7 +329,7 @@ function SidebarTrigger({
       size="icon-sm"
       className={cn(
         // The slot is zero-size, so a percentage max-width would collapse the
-        // button to its padding: lift it.
+        // button to its padding: remove the cap.
         pinned && "absolute start-(--sidebar-trigger-inset) top-(--sidebar-trigger-inset) max-w-none",
         className
       )}

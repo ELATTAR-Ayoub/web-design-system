@@ -424,16 +424,22 @@
 /* Sonner renders the action itself; these mirror `<Button variant="secondary"
    size="sm">`. */
 .cn-toast.cn-toast.cn-toast [data-button] {
+  /* The secondary optical pill at the md size (32), written out because Sonner
+     renders this button itself. */
+  --py: var(--py-md);
+  --px: calc(var(--py) + (var(--lh) - var(--cap)) / 2);
+  --pill: calc(var(--py) + var(--lh) / 2);
   flex-shrink: 0;
-  margin-left: auto;
-  height: calc(var(--spacing) * 8);
-  padding-inline: calc(var(--spacing) * 3.5);
+  margin-inline-start: auto;
+  padding-block: var(--py);
+  padding-inline: calc(var(--px) + var(--pill) * var(--curve-loss) * var(--curve-compensation));
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--pill);
   background: var(--secondary);
   box-shadow: none;
   color: var(--secondary-foreground);
-  font-size: var(--text-small);
+  font-size: var(--text-nav);
+  line-height: var(--leading-nav);
   font-weight: 500;
   transition: background-color var(--duration-fast) var(--ease-enter);
 }
@@ -582,21 +588,25 @@
    Grey first. Red, green and amber keep their meaning; every other ANSI hue
    falls back to a grey, because nothing else gets a hue. */
 @utility terminal-colors {
+  /* A terminal sits on the ink surface in both themes, so its colours are the
+     ink set: greys first, and only red, green and amber keep a hue. */
   & .term-fg-black,
-  & .term-fg-bright-black {
-    color: var(--color-muted-foreground);
+  & .term-fg-bright-black,
+  & .term-fg-cyan,
+  & .term-fg-bright-cyan {
+    color: var(--ink-muted);
   }
   & .term-fg-red,
   & .term-fg-bright-red {
-    color: var(--color-destructive-ink);
+    color: var(--ink-signal);
   }
   & .term-fg-green,
   & .term-fg-bright-green {
-    color: var(--color-success-ink);
+    color: var(--ink-success);
   }
   & .term-fg-yellow,
   & .term-fg-bright-yellow {
-    color: var(--color-warning-ink);
+    color: var(--ink-warning);
   }
   & .term-fg-blue,
   & .term-fg-bright-blue,
@@ -604,23 +614,19 @@
   & .term-fg-bright-magenta,
   & .term-fg-white,
   & .term-fg-bright-white {
-    color: var(--color-foreground);
-  }
-  & .term-fg-cyan,
-  & .term-fg-bright-cyan {
-    color: var(--color-muted-foreground);
+    color: var(--ink-fg);
   }
   & .term-bg-red,
   & .term-bg-bright-red {
-    background-color: color-mix(in oklch, var(--color-destructive) 14%, transparent);
+    background-color: color-mix(in oklch, var(--ink-signal) 22%, transparent);
   }
   & .term-bg-green,
   & .term-bg-bright-green {
-    background-color: color-mix(in oklch, var(--color-success) 14%, transparent);
+    background-color: color-mix(in oklch, var(--ink-success) 22%, transparent);
   }
   & .term-bg-yellow,
   & .term-bg-bright-yellow {
-    background-color: color-mix(in oklch, var(--color-warning) 16%, transparent);
+    background-color: color-mix(in oklch, var(--ink-warning) 22%, transparent);
   }
   & .term-bg-black,
   & .term-bg-bright-black,
@@ -632,13 +638,13 @@
   & .term-bg-bright-cyan,
   & .term-bg-white,
   & .term-bg-bright-white {
-    background-color: var(--color-muted);
+    background-color: var(--ink-raised);
   }
   & .term-bold {
     font-weight: 600;
   }
   & .term-dim {
-    color: var(--color-muted-foreground);
+    color: var(--ink-faint);
   }
   & .term-italic {
     font-style: italic;

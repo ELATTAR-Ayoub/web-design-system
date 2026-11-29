@@ -26,11 +26,15 @@ const USAGE = {
   outputTokenDetails: { textTokens: undefined, reasoningTokens: 2_400 },
 } as LanguageModelUsage;
 
+// The popup drawn in place (open, no hover needed): ContextContent's own frame
+// on the popover surface, so the static copy matches the floating card.
+const POPUP_FRAME = "flex w-60 flex-col gap-1 overflow-hidden rounded-xl bg-popover p-2 shadow-lg";
+
 function PopupBody() {
   return (
-    <div className="flex w-60 flex-col gap-1 overflow-hidden rounded-xl bg-popover p-2 shadow-lg">
+    <div className={POPUP_FRAME}>
       <ContextContentHeader />
-      <ContextContentBody className="space-y-1.5">
+      <ContextContentBody>
         <ContextInputUsage />
         <ContextOutputUsage />
         <ContextReasoningUsage />
@@ -49,7 +53,7 @@ export function ContextShowcase() {
           <ContextTrigger size="sm" />
           <ContextContent>
             <ContextContentHeader />
-            <ContextContentBody className="space-y-1.5">
+            <ContextContentBody>
               <ContextInputUsage />
               <ContextOutputUsage />
               <ContextReasoningUsage />
@@ -103,7 +107,7 @@ export function ContextExamples() {
     <Panel label="Custom rows">
       <div className="flex justify-center">
         <Context maxTokens={200_000} modelId="gpt-4o" usage={USAGE} usedTokens={54_300}>
-          <div className="flex w-60 flex-col gap-1 overflow-hidden rounded-xl bg-popover p-2 shadow-lg">
+          <div className={POPUP_FRAME}>
             <ContextContentHeader />
             <ContextContentBody>
               <ContextInputUsage>

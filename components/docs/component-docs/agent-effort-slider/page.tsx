@@ -51,7 +51,7 @@ const [level, setLevel] = React.useState("Medium");
       <span>{effort}</span>
     </PromptInputButton>
   </PopoverTrigger>
-  <PopoverContent align="end" aria-label="Effort" className="w-64 p-3.5" side="top">
+  <PopoverContent align="end" aria-label="Effort" className="w-64" side="top">
     <EffortSlider
       efforts={efforts}
       value={effort}
@@ -72,7 +72,7 @@ const maxed = isMaxEffort(efforts, effort);`,
       blocks: [
         {
           body: (
-            <StateGrid cols={3}>
+            <StateGrid cols={4}>
               <StateCell label="rest" note="a middle level, neutral fill and thumb">
                 <EffortSliderSpecimen initial="Medium" />
               </StateCell>
@@ -82,6 +82,9 @@ const maxed = isMaxEffort(efforts, effort);`,
               <StateCell label="success (max)" note="the last level: agent-coloured fill and thumb">
                 <EffortSliderSpecimen initial="Max" />
               </StateCell>
+              <StateCell label="disabled" note="read-only: shown at its value, 40%, not focusable or draggable">
+                <EffortSliderSpecimen disabled initial="High" />
+              </StateCell>
             </StateGrid>
           ),
         },
@@ -89,7 +92,7 @@ const maxed = isMaxEffort(efforts, effort);`,
           body: (
             <Note tone="action" title="Focus, and N/A rows">
               <p>
-                <strong>focus-visible</strong> is a ring on the track, shown for keyboard focus only (Tab to the specimen above). <strong>pressed</strong> is the thumb snapping to the nearest notch under the pointer, and following it while dragging. <strong>hover</strong> changes only the cursor. <strong>disabled</strong> does not apply: render nothing, or disable the chip that opens it, when effort cannot be chosen. <strong>loading</strong> and <strong>error</strong> do not apply: the levels are given, and a change is immediate. <strong>empty</strong>: with no levels there is nothing to draw, and the host hides the chip.
+                <strong>focus-visible</strong> is a 2px outline offset from the track, shown for keyboard focus only (Tab to the specimen above). <strong>pressed</strong> is the thumb snapping to the nearest notch under the pointer, and following it while dragging. <strong>hover</strong> changes only the cursor. <strong>disabled</strong> is the <code className="type-code">disabled</code> prop: the slider stays visible at its value (so the reader still sees the level in force) at 40% opacity, leaves the tab order, ignores the pointer and the keys, and carries <code className="type-code">aria-disabled</code>. Use it when the level is fixed for this run; hide the chip instead when effort does not apply at all. <strong>loading</strong> and <strong>error</strong> do not apply: the levels are given, and a change is immediate. <strong>empty</strong>: with no levels there is nothing to draw, and the host hides the chip.
               </p>
             </Note>
           ),
@@ -112,6 +115,7 @@ const maxed = isMaxEffort(efforts, effort);`,
                 { k: "value", v: "string — required. The current level. A value that is not in efforts is treated as the first." },
                 { k: "onValueChange", v: "(level: string) => void — required. Called only when the level changes, never with the current one." },
                 { k: "onEscape?", v: "() => void — Escape pressed on the track. The host closes its panel and returns focus." },
+                { k: "disabled?", v: "boolean, default false — read-only: shown at its value at 40% opacity, tabIndex -1, aria-disabled, the pointer and keys do nothing, and the outer element gets data-disabled." },
                 { k: "className?", v: "string — on the outer element (data-slot=\"effort-slider\"; data-max is set at the last level)." },
               ]}
             />

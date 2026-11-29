@@ -23,7 +23,7 @@ export function ScrimToggleSpecimen() {
           className={
             scrim
               ? "media-scrim absolute inset-0 flex flex-col justify-end p-6"
-              : "absolute inset-0 flex flex-col justify-end p-6 text-(--media-foreground)"
+              : "absolute inset-0 flex flex-col justify-end p-6 text-ink-foreground"
           }
         >
           <p className="type-h3">Eclipse Vault</p>

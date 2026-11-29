@@ -58,6 +58,16 @@ export function PackageInfoStateGrid() {
       <StateCell label="no new version" note="current version alone, no arrow">
         <PackageInfo className="w-full" currentVersion="1.0.0" name="clsx" />
       </StateCell>
+      <StateCell label="no dependencies" note="an empty list says so">
+        <PackageInfo className="w-full" name="clsx">
+          <PackageInfoHeader>
+            <PackageInfoName />
+          </PackageInfoHeader>
+          <PackageInfoContent>
+            <PackageInfoDependencies />
+          </PackageInfoContent>
+        </PackageInfo>
+      </StateCell>
     </StateGrid>
   );
 }

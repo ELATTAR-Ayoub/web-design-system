@@ -53,15 +53,15 @@ import { Controls } from "@/components/ai-elements/controls";
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "Each button is a native button inside a bordered card; the configurations below are what the props change.",
+      description: "Each button is a native button inside a filled bg-background card with no border; the configurations below are what the props change.",
       blocks: [
         { body: <ControlsStateGrid /> },
         {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: a card surface with a border and no shadow, buttons transparent on it.{" "}
-                <strong>hover</strong>: a button fills with the secondary surface.{" "}
+                <strong>rest</strong>: a rounded-xl bg-background card with no border and a small shadow (shadow-sm) that lifts it off the dotted muted ground; the buttons are transparent on it, in muted ink.{" "}
+                <strong>hover</strong>: a button takes the accent fill and its glyph steps to the foreground ink, on the fast colour step.{" "}
                 <strong>focus-visible</strong>: the buttons are native, so they take the browser&apos;s focus ring; the wrapper sets none of its own, and its overflow-hidden clips anything that is drawn outside the box.{" "}
                 <strong>pressed</strong>: no press treatment beyond hover — N/A by design; the click acts at once.{" "}
                 <strong>disabled</strong>: React Flow disables zoom in at the maximum zoom and zoom out at the minimum; the disabled button keeps its place and loses its action. Try zooming all the way in on the preview.{" "}
@@ -126,7 +126,7 @@ import { Controls } from "@/components/ai-elements/controls";
                 { k: "Roles and names", v: 'The container is a Panel with an aria-label ("Control Panel" by default — set a more useful one). Each button has both an aria-label and a title: "Zoom In", "Zoom Out", "Fit View", "Toggle Interactivity". The icons inside are svg with no text.' },
                 { k: "Keyboard", v: "Every button is a native button in the tab order; Enter and Space activate. Zoom in and out are disabled at the zoom limits and drop out of the tab order there." },
                 { k: "Target size", v: "Each button is held at --size-target-min (44px) with !important, because xyflow's own stylesheet sets 26px and is unlayered. They are icon-only controls in a column, so the 44px meets the 40px floor rather than relying on the 32px toolbar exemption." },
-                { k: "Colour", v: "Card surface, border and foreground roles; the hover fill is the secondary surface, which differs per theme." },
+                { k: "Colour", v: "Background surface, muted-foreground glyphs at rest, accent fill and foreground glyph on hover — all roles, so both themes follow. No border." },
                 { k: "Motion", v: "None of its own; the zoom animation is React Flow's, with fit view taking an optional duration through fitViewOptions." },
               ]}
             />
@@ -145,7 +145,7 @@ import { Controls } from "@/components/ai-elements/controls";
               The workflow dialog (<code className="type-code">components/agent/workspace/workflow-dialog.tsx</code>)
               shows Controls so a long plan can be zoomed and fitted without a mouse
               wheel; scroll pans (it does not zoom), so a button is the plain way to zoom. The wrapper&apos;s only
-              job is dressing xyflow&apos;s buttons in the system&apos;s card surface and the
+              job is dressing xyflow&apos;s buttons in the system&apos;s background surface and the
               44px target size. It was vendored without a &ldquo;Vendored change&rdquo; marker
               in the source: the shadow and button overrides use <code className="type-code">!</code>
               because xyflow&apos;s stylesheet is unlayered and would otherwise win.

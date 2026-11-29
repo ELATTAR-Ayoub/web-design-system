@@ -15,8 +15,12 @@ export function useCopyToClipboard({
   timeout = 2000,
   onCopy,
   onError,
+  write,
 }: {
   timeout?: number;
+  /** Writes the text somewhere other than the system clipboard (a test, an
+   * embedding host). Defaults to `navigator.clipboard.writeText`. */
+  write?: (text: string) => Promise<void>;
   onCopy?: () => void;
   onError?: (error: Error) => void;
 } = {}) {
@@ -37,10 +41,14 @@ export function useCopyToClipboard({
   const copy = useCallback(
     async (text: string) => {
       try {
-        if (typeof window === "undefined" || !navigator.clipboard?.writeText) {
-          throw new Error("Clipboard API not available");
+        if (write) {
+          await write(text);
+        } else {
+          if (typeof window === "undefined" || !navigator.clipboard?.writeText) {
+            throw new Error("Clipboard API not available");
+          }
+          await navigator.clipboard.writeText(text);
         }
-        await navigator.clipboard.writeText(text);
         settle("copied");
         onCopy?.();
         return true;
@@ -50,7 +58,7 @@ export function useCopyToClipboard({
         return false;
       }
     },
-    [settle, onCopy, onError],
+    [settle, onCopy, onError, write],
   );
 
   return { status, copy };

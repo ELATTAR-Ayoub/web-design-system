@@ -46,7 +46,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger optical-row optical-xl relative flex-1 rounded-xl text-start type-nav text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40",
+          "group/accordion-trigger optical-row optical-xl relative flex-1 rounded-xl text-start type-nav text-foreground outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-40",
           className
         )}
         {...props}

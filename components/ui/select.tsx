@@ -8,14 +8,15 @@ import { Disabled } from "@/components/ui/disabled"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
 import { Spinner } from "@/components/ui/spinner"
+import { fieldStateClassName } from "@/components/ui/input"
 import {
-  MenuLabelText,
-  menuIndicatorClassName,
-  menuItemClassName,
+  menuCheckableItemClassName,
+  MenuItemIndicator,
   menuLabelClassName,
+  MenuLabelText,
   menuSeparatorClassName,
   menuSurfaceClassName,
-  opticalSlotClassName,
+  withDisabledReason,
 } from "@/components/ui/dropdown-menu"
 
 function Select({
@@ -68,7 +69,9 @@ function SelectTrigger({
       aria-busy={loading || undefined}
       disabled={disabled}
       className={cn(
-        "optical flex w-fit max-w-full min-w-0 items-center justify-between border-0 bg-muted type-small text-foreground whitespace-nowrap transition-[background-color,box-shadow] duration-fast ease-enter outline-none select-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=open]:bg-accent disabled:cursor-not-allowed disabled:opacity-40 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive data-placeholder:text-muted-foreground data-[size=default]:optical-lg data-[size=default]:rounded-lg data-[size=sm]:optical-md data-[size=sm]:rounded-md *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:truncate [&_svg]:pointer-events-none",
+        "optical flex w-fit max-w-full min-w-0 items-center justify-between border-0 bg-muted type-small text-foreground whitespace-nowrap outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[state=open]:bg-accent disabled:cursor-not-allowed disabled:opacity-40 data-placeholder:text-muted-foreground data-[size=default]:optical-lg data-[size=default]:rounded-lg data-[size=sm]:optical-md data-[size=sm]:rounded-md *:data-[slot=select-value]:min-w-0 *:data-[slot=select-value]:truncate [&_svg]:pointer-events-none",
+        // Hover, invalid and success: the field's own states.
+        fieldStateClassName,
         className
       )}
       {...props}
@@ -159,32 +162,20 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       disabled={disabled}
-      className={cn(menuItemClassName, "data-[state=checked]:text-foreground", className)}
+      className={cn(menuCheckableItemClassName, className)}
       {...props}
     >
       {/* ItemText wraps the label (the trigger copies its children), so its
           glyphs take the row's icon slot through the slot class. */}
-      <SelectPrimitive.ItemText className={opticalSlotClassName}>{children}</SelectPrimitive.ItemText>
-      <span data-optical-icon="" className={cn(menuIndicatorClassName, "ms-auto!")}>
+      <SelectPrimitive.ItemText className="optical-slot">{children}</SelectPrimitive.ItemText>
+      <MenuItemIndicator>
         <SelectPrimitive.ItemIndicator>
           <Icon icon={CheckIcon} />
         </SelectPrimitive.ItemIndicator>
-      </span>
+      </MenuItemIndicator>
     </SelectPrimitive.Item>
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function SelectSeparator({
@@ -200,6 +191,10 @@ function SelectSeparator({
   )
 }
 
+// The scroll steppers: an optical-sm band with the chevron as its icon.
+const selectScrollButtonClassName =
+  "optical optical-sm z-10 flex cursor-default items-center justify-center bg-popover text-muted-foreground hover:text-foreground"
+
 function SelectScrollUpButton({
   className,
   ...props
@@ -207,14 +202,10 @@ function SelectScrollUpButton({
   return (
     <SelectPrimitive.ScrollUpButton
       data-slot="select-scroll-up-button"
-      className={cn(
-        "optical optical-sm z-10 flex cursor-default items-center justify-center bg-popover text-muted-foreground hover:text-foreground",
-        className
-      )}
+      className={cn(selectScrollButtonClassName, className)}
       {...props}
     >
-      <Icon icon={ChevronUpIcon}
-      />
+      <Icon icon={ChevronUpIcon} />
     </SelectPrimitive.ScrollUpButton>
   )
 }
@@ -226,14 +217,10 @@ function SelectScrollDownButton({
   return (
     <SelectPrimitive.ScrollDownButton
       data-slot="select-scroll-down-button"
-      className={cn(
-        "optical optical-sm z-10 flex cursor-default items-center justify-center bg-popover text-muted-foreground hover:text-foreground",
-        className
-      )}
+      className={cn(selectScrollButtonClassName, className)}
       {...props}
     >
-      <Icon icon={ChevronDownIcon}
-      />
+      <Icon icon={ChevronDownIcon} />
     </SelectPrimitive.ScrollDownButton>
   )
 }

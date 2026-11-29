@@ -8,7 +8,7 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "media-scrim",
   omitted: {
-    api: "There is no API: this is one utility class on the element that covers the media, and the ramp's numbers are tokens rather than parameters.",
+    api: "There is no API: this is one utility class on the element that covers the media, and the ramp's stops are fixed in the utility rather than parameters.",
     states:
       "A gradient has no interaction or async state of its own — rest is the only state, and hover, focus, loading and disabled all belong to whatever control is composed on top of it.",
     keyboard:
@@ -36,7 +36,7 @@ function ScrimToggleSpecimen() {
         className={
           scrim
             ? "media-scrim absolute inset-0 flex flex-col justify-end p-6"
-            : "absolute inset-0 flex flex-col justify-end p-6 text-(--media-foreground)"
+            : "absolute inset-0 flex flex-col justify-end p-6 text-ink-foreground"
         }
       >
         <p className="type-h3">Eclipse Vault</p>
@@ -69,7 +69,7 @@ function ScrimToggleSpecimen() {
       kind: "disclosure",
       id: "classes",
       title: "The ramp",
-      description: "Three stops, and the numbers are fixed tokens rather than tuned per use.",
+      description: "Three stops on the ink surface, fixed in the utility rather than tuned per use.",
       blocks: [
         {
           body: (
@@ -77,16 +77,16 @@ function ScrimToggleSpecimen() {
               items={[
                 { k: "0%", v: "Transparent. The upper half of the media is untouched." },
                 {
-                  k: "--media-scrim-mid-stop (58%)",
-                  v: "The ink at --media-scrim-mid (18%) — a restrained bridge between the transparent field and the readable edge.",
+                  k: "58%",
+                  v: "--ink-bg mixed at 20% — a restrained bridge between the transparent field and the readable edge.",
                 },
                 {
                   k: "100%",
-                  v: "The ink at --media-scrim-end (82%) — enough for white title copy without becoming an opaque slab.",
+                  v: "--ink-bg mixed at 82% — enough for --ink-fg title copy without becoming an opaque slab.",
                 },
                 {
-                  k: "--media-ink / --media-foreground",
-                  v: "Black and white, declared once and never redefined for dark mode. A photograph does not change when the application does, so the pair contrasted against it cannot either.",
+                  k: "--ink-bg / --ink-fg",
+                  v: "The ink pair the utility reads (it sets color: var(--ink-fg) as well as the ramp). Ink is the same in both themes: a photograph does not change when the application does, so the pair contrasted against it cannot either.",
                 },
               ]}
             />
@@ -103,11 +103,11 @@ function ScrimToggleSpecimen() {
           body: (
             <div className="space-y-4">
               <Note tone="action" title="The ramp is what makes the contrast claim true">
-                White copy at the bottom edge sits on the ink at 82%, so its contrast
+                Ink-foreground copy at the bottom edge sits on the ink at 82%, so its contrast
                 against the darkest part of the ramp is the same on every image. Copy
                 placed in the transparent upper half has whatever contrast the
-                photograph happens to give it — which is why the utility sets{" "}
-                <Code>justify-end</Code> in every example on this page and why a title
+                photograph happens to give it — which is why every example on this page
+                sets <Code>justify-end</Code> on the covering element and why a title
                 belongs at the bottom.
               </Note>
               <Meta

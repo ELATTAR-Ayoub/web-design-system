@@ -294,7 +294,7 @@ export function DepositAction() {
                 },
                 {
                   k: "loading",
-                  v: "boolean. Default: false. Swaps the leading content for a Spinner, sets aria-busy and disables the button; the label stays in place so the control does not change width mid-action.",
+                  v: "boolean. Default: false. Puts a Spinner ahead of the content (it is the box's optical icon, so the spacing holds), sets aria-busy and data-loading and disables the button. The label stays, so the control keeps its shape and only gains the icon slot.",
                 },
                 {
                   k: "asChild",
@@ -319,7 +319,7 @@ export function DepositAction() {
               items={[
                 {
                   k: "(all)",
-                  v: "React.ComponentProps<\"span\">. A text slot with min-w-0 and truncate applied, for a button whose label must ellipsis instead of forcing the control wider or wrapping to a second line.",
+                  v: "React.ComponentProps<\"span\">. A text slot (data-slot=\"button-label\") with min-w-0 and truncate applied, for a label that must ellipsis instead of forcing the control wider or wrapping to a second line. Button already wraps a plain string or number child in one; use it directly for a label built from nodes.",
                 },
               ]}
             />
@@ -360,10 +360,10 @@ export function DepositAction() {
               <StateCell label="pressed" note="Click and hold">
                 <Button>Open Pack</Button>
               </StateCell>
-              <StateCell label="loading" note="aria-busy, width held">
+              <StateCell label="loading" note="spinner ahead of the label, aria-busy">
                 <Button loading>Open Pack</Button>
               </StateCell>
-              <StateCell label="disabled" note="50% opacity, exempt from contrast">
+              <StateCell label="disabled" note="40% opacity, exempt from contrast">
                 <Button disabled>Open Pack</Button>
               </StateCell>
               <StateCell label="error" note="aria-invalid">

@@ -319,10 +319,10 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
             <Meta
               items={[
                 { k: "direction", v: "\"start\" | \"end\", optional, defaults to \"end\"." },
-                { k: "variant / size", v: "Forwarded straight to the underlying Button. Default variant=\"secondary\", size=\"icon-sm\"." },
+                { k: "variant / size", v: "Forwarded straight to the underlying Button. Default variant=\"secondary\", size=\"icon-sm\" — a 32px optical square (a circle, as a pill), drawn on bg-background with shadow-lg so it floats over the thread, bg-accent on hover." },
                 {
                   k: "Visibility",
-                  v: "Hides itself — scale, opacity and a translate off its own edge — the moment that direction has nowhere left to go, rather than unmounting.",
+                  v: "Hides itself — opacity and a translate off its own edge — the moment that direction has nowhere left to go, rather than unmounting.",
                 },
               ]}
             />
@@ -356,7 +356,7 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
                 { k: "rest / hover / focus-visible / pressed", v: "Native Button states — see the Button page. This component sets no visual state of its own beyond them." },
                 {
                   k: "hidden",
-                  v: "data-active=\"false\" — scaled to 95%, faded to 0 opacity and translated off its own edge with a slow ease-in, once that direction has no travel left. Not display:none, so it never abruptly disappears under focus.",
+                  v: "data-active=\"false\" — faded to 0 opacity and translated off its own edge on --duration-slow, once that direction has no travel left. Not display:none, so it never abruptly disappears under focus.",
                 },
                 { k: "loading / disabled / success / empty (button)", v: "N/A — the button has no async action of its own; scrolling is synchronous." },
                 { k: "empty / loading / failed (thread)", v: "Drawn by the caller inside MessageScrollerContent, at the start edge where older turns would arrive — so the live edge, and the reader's place, never move. Shown below." },
@@ -394,7 +394,7 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
                     <MessageScroller>
                       <MessageScrollerViewport>
                         <MessageScrollerContent className="p-4">
-                          <div role="status" aria-busy="true" className="flex items-center justify-center gap-2 type-small text-muted-foreground">
+                          <div role="status" aria-busy="true" className="optical-mark justify-center type-small text-muted-foreground">
                             <Spinner aria-hidden />
                             Loading earlier messages…
                           </div>
@@ -519,7 +519,7 @@ export function Transcript({ messages }: { messages: ChatMessage[] }) {
                 },
                 {
                   k: "RTL",
-                  v: "MessageScrollerButton's chevron carries rtl:translate-x-1/2 and data-[direction=start]:[&_svg]:rotate-180 so the icon points the correct logical direction under RTL rather than a fixed screen direction; no RTL overflow measured.",
+                  v: "MessageScrollerButton sits at inset-s-1/2 (logical) and carries rtl:translate-x-1/2, so it stays centred under RTL; data-[direction=start]:[&_svg]:rotate-180 turns its arrow to point at the start edge. No RTL overflow measured.",
                 },
               ]}
             />

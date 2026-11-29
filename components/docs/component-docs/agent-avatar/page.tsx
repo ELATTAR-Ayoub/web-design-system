@@ -222,7 +222,7 @@ export function WorkingIndicator() {
               hard-cut back, Game Boy logo style — so the blanket rule would
               freeze half these scenes to nothing at all. The handoff&rsquo;s
               instruction is to fall back to the static cube layout, so that
-              is stated explicitly in <code className="type-code">globals.css</code>{" "}
+              is stated explicitly in <code className="type-code">components/agent/avatar/avatar.css</code>{" "}
               rather than inherited: no animation, everything visible, no
               transforms.
             </Note>

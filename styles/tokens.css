@@ -291,6 +291,9 @@
   --dot-ink: var(--foreground);
   --wire: 0;
   --exit-x: 12px;
+  /* How far `hit-area` reaches past a small control. */
+  --hit-inline: calc(var(--spacing) * 3);
+  --hit-block: calc(var(--spacing) * 2);
 
   /* Code sits on ink in both themes, in greys: keywords and calls read
      brightest, strings and values one step down, comments faintest. */
@@ -366,6 +369,28 @@
 @property --curve-pad {
   syntax: "*";
   inherits: false;
+}
+
+/* The derived lengths resolve once, on the control that declares them, and
+   reach its children as plain pixels: a nested 12px header can read its 14px
+   bubble's `--px` and line up with it, and long lists do not re-run the
+   `lh`/`cap` maths per descendant. */
+@property --py {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --px {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --pad {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
 }
 
 @property --optical-border {

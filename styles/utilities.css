@@ -162,10 +162,16 @@
   inline-size: 100%;
   align-items: center;
   text-align: start;
-  transition: background-color var(--duration-fast) var(--ease-enter);
+  outline: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-enter),
+    color var(--duration-fast) var(--ease-enter);
 
   &:hover {
     background-color: var(--accent);
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring);
   }
   &:disabled {
     pointer-events: none;
@@ -177,6 +183,25 @@
   &[data-state="open"] [data-disclosure-chevron],
   &[aria-expanded="true"] [data-disclosure-chevron] {
     rotate: 180deg;
+  }
+}
+
+/* The quiet disclosure: muted text that brightens on hover, no fill, and a
+   hit area that reaches 8px above and below the line (reasoning, a chain of
+   thought, a task). Pair with `disclosure-row` and a type role. */
+@utility disclosure-row-quiet {
+  position: relative;
+  color: var(--muted-foreground);
+
+  &:hover {
+    background-color: transparent;
+    color: var(--foreground);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block: calc(var(--spacing) * -2);
   }
 }
 
@@ -259,6 +284,45 @@
   --py: var(--py-size, var(--py-lg));
   --px: calc(var(--py) + (var(--lh) - var(--cap)) / 2);
   padding-inline: var(--px);
+}
+
+/* ── Interaction marks ───────────────────────────────────────────────────────
+   One spelling each for the three marks every control repeats. */
+
+/* The focus ring: 2px in `--ring`, 2px off the edge, keyboard focus only. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* An invalid control: a 1.5px ring in the destructive hue. */
+@utility invalid-ring {
+  &[aria-invalid="true"] {
+    box-shadow: 0 0 0 1.5px var(--destructive);
+  }
+}
+
+/* A small control (checkbox, radio, switch, an inline icon button) reaches the
+   44px target floor without drawing any larger. The owner is `relative`. */
+@utility hit-area {
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: calc(-1 * var(--hit-inline, calc(var(--spacing) * 3)));
+    inset-block: calc(-1 * var(--hit-block, calc(var(--spacing) * 2)));
+  }
+}
+
+/* Links inside a description, a field hint or a disclosure body. */
+@utility prose-links {
+  & a {
+    color: var(--action-ink);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
 }
 
 /* ── Dot grid ─────────────────────────────────────────────────────────────────

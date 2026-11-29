@@ -62,11 +62,11 @@ import { Panel } from "@/components/ai-elements/panel";
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: a card with a border, a 16px margin from the canvas edge and 4px of padding, content clipped to its rounded corners.{" "}
+                <strong>rest</strong>: a filled card on the background surface with a small shadow and no border, a 16px margin from the canvas edge and 4px of padding, content clipped to its rounded corners.{" "}
                 <strong>hover</strong>, <strong>pressed</strong>, <strong>focus-visible</strong>: N/A on the panel itself — it is not a control; anything interactive inside it has its own states.{" "}
                 <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A — the panel holds whatever the caller puts in it, including its own status.{" "}
                 <strong>disabled</strong>: N/A.{" "}
-                <strong>empty</strong>: a panel with no children still draws a small bordered box, so do not mount one with nothing in it.
+                <strong>empty</strong>: a panel with no children still draws a small filled box with a shadow, so do not mount one with nothing in it.
               </p>
             </Note>
           ),
@@ -119,7 +119,7 @@ import { Panel } from "@/components/ai-elements/panel";
                 { k: "Roles and names", v: 'A div with no role. If the content is a region the reader should be able to jump to, add role="region" and an aria-label, or a labelled group; for plain text, as in the workflow dialog, nothing is needed.' },
                 { k: "Keyboard", v: "Nothing of its own; interactive children join the tab order after the graph's nodes and edges, in the order React Flow mounts them." },
                 { k: "Target size", v: "Controls inside follow the usual rule: icon-only 40px or more; a 32px Button sm only beside other small controls. A button that would be the only control in the panel should be a full-size one." },
-                { k: "Colour", v: "Card surface, border and foreground roles, which switch with the theme." },
+                { k: "Colour", v: "Background surface, shadow and foreground roles, which switch with the theme; no border." },
                 { k: "Motion", v: "None." },
               ]}
             />
@@ -138,7 +138,7 @@ import { Panel } from "@/components/ai-elements/panel";
               The workflow dialog (<code className="type-code">components/agent/workspace/workflow-dialog.tsx</code>)
               uses a top-left Panel to say which goal and plan version the graph shows, so that
               context stays visible however the graph is scrolled. The wrapper only restyles
-              xyflow&apos;s Panel as a card on system tokens; it has no vendored behaviour
+              xyflow&apos;s Panel as a filled card on system tokens; it has no vendored behaviour
               changes.
             </Note>
           ),

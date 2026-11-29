@@ -130,6 +130,14 @@ describe("Tabs", () => {
     }
   });
 
+  it("the default list is the system segmented control", () => {
+    const { container } = render(packTabs());
+    expect(container.querySelector('[data-slot="tabs-list"]')!.className).toContain(
+      "segmented-track",
+    );
+    expect(container.querySelector(".segmented-thumb")).not.toBeNull();
+  });
+
   it("carries a focus-visible ring on every trigger", () => {
     render(packTabs());
     for (const trigger of screen.getAllByRole("tab")) expectFocusRing(trigger);

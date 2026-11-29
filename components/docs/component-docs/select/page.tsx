@@ -15,7 +15,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { Spinner } from "@/components/ui/spinner";
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
@@ -226,7 +225,9 @@ export function SortSelect() {
           body: (
             <Meta
               items={[
-                { k: "size", v: '"sm" | "default" (default). Sets the min-height rung — see Sizes.' },
+                { k: "size", v: '"sm" | "default" (default). The optical rung: default is optical-lg rounded-lg (40 at 14/20), sm is optical-md rounded-md (32). Never pass padding or height classes.' },
+                { k: "loading", v: "boolean. Default false. Options are still arriving: the chevron is replaced by a Spinner in the same slot and the trigger gets aria-busy and data-loading. Pair it with disabled." },
+                { k: "aria-invalid / data-valid", v: 'The field states shared with Input: a 1.5px destructive ring when invalid, a 1.5px success ring when data-valid="true". Hover is the accent fill; open is the accent fill held.' },
                 { k: "disabledReason", v: "Why the select as a whole is disabled, shown via components/ui/disabled.tsx (native mode — Radix's Select.Trigger is a real <button disabled>). Pass `disabled` on the trigger alongside it: Radix's root-level `disabled` reaches the button through context, which the wrapper cannot see, so a reason on a trigger disabled only from the root renders nothing. Falls back to nothing." },
                 { k: "...props", v: "Every other attribute Radix's Select.Trigger accepts, forwarded directly." },
               ]}
@@ -264,7 +265,7 @@ export function SortSelect() {
               items={[
                 { k: "SelectItem", v: "value (required), disabled, disabledReason — one option. Renders a check mark via SelectPrimitive.ItemIndicator when selected. disabledReason surfaces via components/ui/disabled.tsx (aria mode — the row is a Radix role=\"option\" div, not a native-disableable element): an always-on aria-describedby plus a click/tap-reachable popover beside the row." },
                 { k: "SelectGroup / SelectLabel", v: "Wrap related items and caption them, as in the grouped Sort by example above." },
-                { k: "SelectSeparator", v: "A 1px rule between groups." },
+                { k: "SelectSeparator", v: "8px of space between groups, not a rule (the shared menu separator)." },
               ]}
             />
           ),
@@ -301,10 +302,17 @@ export function SortSelect() {
               </StateCell>
               <StateCell label="focus-visible" note="Tab to it">
                 <Select defaultValue="a">
-                  <SelectTrigger
-                    className="w-40 border-ring ring-3 ring-ring/50"
-                    aria-label="Focus"
-                  >
+                  <SelectTrigger className="w-40" aria-label="Focus">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="a">Legendary</SelectItem>
+                  </SelectContent>
+                </Select>
+              </StateCell>
+              <StateCell label="success" note='data-valid="true"'>
+                <Select defaultValue="a">
+                  <SelectTrigger className="w-40" data-valid="true" aria-label="Success">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -357,10 +365,9 @@ export function SortSelect() {
                   <SelectContent />
                 </Select>
               </StateCell>
-              <StateCell label="loading options" note="Options fetched · aria-busy, opens when they land">
+              <StateCell label="loading options" note="loading · the chevron becomes a spinner">
                 <Select disabled>
-                  <SelectTrigger className="w-40" aria-label="Card set, loading" aria-busy="true" disabled>
-                    <Spinner aria-hidden />
+                  <SelectTrigger className="w-40" aria-label="Card set, loading" loading disabled>
                     <SelectValue placeholder="Loading sets…" />
                   </SelectTrigger>
                   <SelectContent />
@@ -378,12 +385,15 @@ export function SortSelect() {
                 open/closed distinction — there is no separate held-down look.
               </p>
               <p className="mt-2">
-                <strong>success</strong> is N/A, and so is <strong>loading</strong>{" "}
-                once the options are on the page: choosing an option is
-                synchronous. The one wait Select can show is its options still
-                arriving — the trigger stays disabled with a spinner in its icon
-                slot and <code className="type-code">aria-busy</code> until the
-                list lands. An async consequence of the
+                <strong>loading</strong> is the trigger&rsquo;s{" "}
+                <code className="type-code">loading</code> prop: while the options
+                are still arriving the chevron becomes a Spinner in the same
+                trailing optical slot (so nothing moves) and the trigger is{" "}
+                <code className="type-code">aria-busy</code>; keep it disabled
+                until the list lands. Choosing an option is synchronous.{" "}
+                <strong>success</strong> is{" "}
+                <code className="type-code">data-valid=&quot;true&quot;</code>, set
+                by the caller once the choice is checked. An async consequence of the
                 choice (saving a filter, submitting a form) is owned by whatever
                 the change caused, not by the control.
               </p>
@@ -416,7 +426,7 @@ export function SortSelect() {
                 },
                 {
                   k: "Target size",
-                  v: 'Default trigger is min-h-10 (40px). The sm rung is min-h-8 (32px), under --size-target-min (44px) — the same ladder Input documents, extended to Select: text-entry and short-value controls sit level with each other rather than each hitting 44px independently.',
+                  v: 'Default trigger is optical-lg, 40 tall. The sm rung is optical-md, 32 tall, under --size-target-min (44px) — the same ladder Input documents, extended to Select: text-entry and short-value controls sit level with each other rather than each hitting 44px independently.',
                 },
               ]}
             />
@@ -461,7 +471,7 @@ export function SortSelect() {
               items={[
                 {
                   k: "The trigger",
-                  v: "SelectTrigger is w-fit whitespace-nowrap with the selected value line-clamp-1'd inside SelectValue's own span — it never wraps to a second line or grows the row's height, so it holds a consistent height in a form grid regardless of how long the chosen label is; a caller who needs the trigger itself to shrink on narrow layouts adds their own width class, since the component sets none.",
+                  v: "SelectTrigger is w-fit whitespace-nowrap with the selected value truncated inside SelectValue's own span — it never wraps to a second line or grows the row's height, so it holds a consistent height in a form grid regardless of how long the chosen label is; a caller who needs the trigger itself to shrink on narrow layouts adds their own width class, since the component sets none.",
                 },
                 {
                   k: "The panel",

@@ -83,14 +83,20 @@ function MyToggleGroup({ options }: { options: string[] }) {
     // default attribute watched: data-state
 
   return (
-    <div ref={containerRef} className="relative flex gap-1">
+    // segmented-track / segmented-thumb keep the track, thumb and segment
+    // radii concentric; each segment is an optical pill of the track's size.
+    <div ref={containerRef} className="segmented-track optical-sm relative flex bg-muted">
       <ActiveIndicator
         indicatorRef={indicatorRef}
         arrivalRef={arrivalRef}
-        className="block size-full rounded-lg bg-secondary"
+        className="segmented-thumb block size-full bg-background shadow-sm"
       />
       {options.map((label) => (
-        <button key={label} data-state={label === "collection" ? "active" : undefined}>
+        <button
+          key={label}
+          className="optical optical-sm optical-pill relative z-10 type-nav"
+          data-state={label === "collection" ? "active" : undefined}
+        >
           {label}
         </button>
       ))}
@@ -109,8 +115,10 @@ function MyToggleGroup({ options }: { options: string[] }) {
         <div className="space-y-6">
           <div>
             <p className="type-small mb-3 text-muted-foreground">
-              ToggleGroup — Radix writes data-state=&quot;on&quot;, matching
-              the hook&rsquo;s default selector and default watched attribute.
+              ToggleGroup — Radix writes data-state=&quot;on&quot;, so the
+              group keeps the default watched attribute and only scopes the
+              selector to its own items (
+              <Code>{'[data-slot="toggle-group-item"][data-state="on"]'}</Code>).
             </p>
             <ToggleGroup type="single" defaultValue="grid" variant="outline">
               <ToggleGroupItem value="grid">Grid</ToggleGroupItem>
@@ -154,7 +162,7 @@ function MyToggleGroup({ options }: { options: string[] }) {
                 },
                 {
                   k: "arrivalAnimation",
-                  v: 'string, default "anim-change". The anim-* utility class replayed on the pill each time it lands on a new element. Must be an @utility defined in globals.css and drive transform only — the element already carries a transform for its travel.',
+                  v: 'string, default "anim-change". The anim-* utility class replayed on the pill each time it lands on a new element. Must be an @utility defined in styles/motion.css and drive transform only — the element already carries a transform for its travel.',
                 },
                 {
                   k: "attributeName",
@@ -181,7 +189,7 @@ function MyToggleGroup({ options }: { options: string[] }) {
                 { k: "arrivalRef", v: "RefObject<HTMLSpanElement | null> — required, from the hook." },
                 {
                   k: "className",
-                  v: 'string, optional. Defaults to "block size-full rounded-full bg-primary" when omitted.',
+                  v: 'string, optional. Defaults to "block size-full rounded-full bg-action-ink" when omitted. Tabs (default variant) and ToggleGroup pass "segmented-thumb block size-full bg-background shadow-sm"; the line tab variant passes a 2px action-ink bar; SidebarMenu passes a rounded-md bg-sidebar-accent row.',
                 },
                 {
                   k: "children",

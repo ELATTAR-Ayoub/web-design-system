@@ -93,7 +93,7 @@ export function FilterButton() {
       id: "examples",
       title: "Examples",
       description:
-        "An icon-only trigger, and inline text acting as a trigger for supplementary information — cursor-help plus a dashed underline signal there is more to read without a visible icon.",
+        "An icon-only trigger, and inline text acting as a trigger for supplementary information — cursor-help plus a dotted underline signal there is more to read without a visible icon.",
       label: "Icon buttons and inline text",
       render: (
         <Row>
@@ -158,10 +158,14 @@ export function FilterButton() {
           body: (
             <Meta
               items={[
-                { k: "sideOffset", v: "number (px). Default: 0 (this component's own default, not Radix's)." },
+                { k: "sideOffset", v: "number (px). Default: 6 (this component's own default, not Radix's)." },
+                {
+                  k: "Box",
+                  v: "An optical-row at optical-md: 32px for one line, on the ink surface (bg-ink-surface, rounded-lg, shadow-lg), capped at max-w-72 (288px). A glyph or a Kbd placed in the content sits on the first line with even space round it, however far the words wrap — the caller passes no padding or gap.",
+                },
                 {
                   k: "...props",
-                  v: "Every Radix TooltipPrimitive.Content prop (side, align, collisionPadding, etc.), forwarded directly. Renders its own arrow (TooltipPrimitive.Arrow) automatically — content is capped at max-w-xs, matching the \"short label\" contract.",
+                  v: "Every Radix TooltipPrimitive.Content prop (side, align, collisionPadding, etc.), forwarded directly. Renders its own arrow (TooltipPrimitive.Arrow) automatically — content is capped at max-w-72, matching the \"short label\" contract.",
                 },
               ]}
             />
@@ -241,7 +245,7 @@ export function FilterButton() {
                 },
                 {
                   k: "200% text zoom",
-                  v: "TooltipContent's own text is capped at max-w-xs and wraps rather than growing wider, so zoom increases its height, not its width — the flip logic above still applies at the larger footprint.",
+                  v: "TooltipContent's own text is capped at max-w-72 and wraps rather than growing wider, so zoom increases its height, not its width — the flip logic above still applies at the larger footprint.",
                 },
                 {
                   k: "RTL",

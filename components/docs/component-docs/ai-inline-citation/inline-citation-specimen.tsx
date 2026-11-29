@@ -37,7 +37,7 @@ function Card({ urls, open }: { urls: string[]; open?: boolean }) {
   const picked = SOURCES.filter((s) => urls.includes(s.url));
   return (
     <InlineCitationCard open={open}>
-      <InlineCitationCardTrigger sources={urls} tabIndex={0} />
+      <InlineCitationCardTrigger sources={urls} />
       <InlineCitationCardBody>
         <InlineCitationCarousel>
           {picked.length > 1 ? (

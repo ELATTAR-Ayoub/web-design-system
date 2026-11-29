@@ -49,8 +49,8 @@ function simulateSale() {
   hint="vs last month"
   state={state}
 />
-<Button onClick={simulateSale} disabled={state === "loading"}>
-  {state === "loading" ? "Selling…" : "Simulate a sale"}
+<Button onClick={simulateSale} loading={state === "loading"}>
+  Simulate a sale
 </Button>`,
     },
     {
@@ -88,7 +88,7 @@ export function RevenueCard() {
         hint="vs last month"
         state={state}
       />
-      <Button onClick={reload} disabled={state === "loading"}>
+      <Button onClick={reload} loading={state === "loading"}>
         Reload
       </Button>
     </>
@@ -245,7 +245,7 @@ export function RevenueCard() {
       id: "when-a-stat-navigates",
       title: "When a Stat navigates",
       description:
-        "A Stat is not a control and carries no hover, focus or pressed state of its own — applying one would promise an affordance that is not there. When a figure navigates, the wrapper is the control: it takes the surface change on hover, the global focus ring, and press for the press. The container is still a real Card, so the composition this teaches — a Stat inside a Card — is not repainted by hand.",
+        "A Stat is not a control and carries no hover, focus or pressed state of its own — applying one would promise an affordance that is not there. When a figure navigates, the wrapper is the control: it takes the surface change on hover, the global focus ring, and press for the click-feel transition. The container is still a real Card, so the composition this teaches — a Stat inside a Card — is not repainted by hand.",
       label: "Stat inside a navigating wrapper",
       render: (
         <a
@@ -430,7 +430,7 @@ export function RevenueCard() {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              N/A on the component itself. See the Preview specimen&rsquo;s{" "}
+              N/A on the component itself. See the Examples specimen&rsquo;s{" "}
               <Code>sm:grid-cols-3</Code> for the caller-owned pattern.
             </p>
           ),

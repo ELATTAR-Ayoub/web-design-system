@@ -77,7 +77,7 @@ export function TransactionTableShowcase() {
   return (
     <div className="w-full space-y-3">
       {selected.size > 0 && (
-        <div className="anim-enter flex items-center justify-between gap-4 rounded-lg bg-muted px-4 py-2.5">
+        <div className="anim-enter optical-band flex items-center justify-between rounded-lg bg-muted type-small">
           <span className="type-small text-foreground">
             {selected.size} selected
           </span>
@@ -96,7 +96,7 @@ export function TransactionTableShowcase() {
         <TableCaption>Showing the 5 most recent transactions of 248.</TableCaption>
         <TableHeader>
           <TableRow>
-            <TableHead className="pr-0">
+            <TableHead>
               <Checkbox
                 checked={allSelected ? true : someSelected ? "indeterminate" : false}
                 onCheckedChange={(v) => toggleAll(!!v)}
@@ -130,7 +130,7 @@ export function TransactionTableShowcase() {
         <TableBody>
           {sorted.map((r) => (
             <TableRow key={r.id} data-state={selected.has(r.id) ? "selected" : undefined}>
-              <TableCell className="pr-0">
+              <TableCell>
                 <Checkbox
                   checked={selected.has(r.id)}
                   onCheckedChange={(v) => toggleRow(r.id, !!v)}
@@ -139,12 +139,14 @@ export function TransactionTableShowcase() {
               </TableCell>
               <TableCell>
                 <span className="flex items-center gap-2">
-                  <Icon
-                    icon={r.direction === "in" ? ArrowDownLeft : ArrowUpRight}
-                    size="sm"
-                    tone={r.direction === "in" ? "success" : "subtle"}
-                  />
-                  <span className="text-foreground">{r.type}</span>
+                  <span className="optical-mark text-foreground">
+                    <Icon
+                      icon={r.direction === "in" ? ArrowDownLeft : ArrowUpRight}
+                      size="sm"
+                      tone={r.direction === "in" ? "success" : "subtle"}
+                    />
+                    {r.type}
+                  </span>
                   {r.flagged && <Badge variant="warning">Flagged</Badge>}
                 </span>
               </TableCell>

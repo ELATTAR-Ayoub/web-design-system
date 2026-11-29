@@ -29,49 +29,49 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "All five tones on one filled callout: default, success, info, destructive and warning. The fill stays muted and the hue lands on the icon, with a faint tint for the three state tones. Info has no hue of its own and stays grey.",
+        "All five tones on one filled callout, at size sm (one line lands at 32px): default, success, info, destructive and warning. The fill stays muted and the hue lands on the icon, with a faint tint for the three state tones. Info has no hue of its own and stays grey.",
       render: (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Alert className="text-left">
-            <Icon icon={Info} size="sm" tone="inherit" />
+          <Alert size="sm">
+            <Icon icon={Info} tone="inherit" />
             <AlertTitle>Provably fair</AlertTitle>
           </Alert>
-          <Alert variant="success" className="text-left">
-            <Icon icon={CheckCircle2} size="sm" tone="inherit" />
+          <Alert size="sm" variant="success">
+            <Icon icon={CheckCircle2} tone="inherit" />
             <AlertTitle>Deposit cleared</AlertTitle>
           </Alert>
-          <Alert variant="info" className="text-left">
-            <Icon icon={Hourglass} size="sm" tone="inherit" />
+          <Alert size="sm" variant="info">
+            <Icon icon={Hourglass} tone="inherit" />
             <AlertTitle>Under review</AlertTitle>
           </Alert>
-          <Alert variant="destructive" className="text-left">
-            <Icon icon={XCircle} size="sm" tone="inherit" />
+          <Alert size="sm" variant="destructive">
+            <Icon icon={XCircle} tone="inherit" />
             <AlertTitle>Payment failed</AlertTitle>
           </Alert>
-          <Alert variant="warning" className="text-left">
-            <Icon icon={AlertTriangle} size="sm" tone="inherit" />
+          <Alert size="sm" variant="warning">
+            <Icon icon={AlertTriangle} tone="inherit" />
             <AlertTitle>Limit approaching</AlertTitle>
           </Alert>
         </div>
       ),
-      source: `<Alert>
-  <Icon icon={Info} size="sm" tone="inherit" />
+      source: `<Alert size="sm">
+  <Icon icon={Info} tone="inherit" />
   <AlertTitle>Provably fair</AlertTitle>
 </Alert>
-<Alert variant="success">
-  <Icon icon={CheckCircle2} size="sm" tone="inherit" />
+<Alert size="sm" variant="success">
+  <Icon icon={CheckCircle2} tone="inherit" />
   <AlertTitle>Deposit cleared</AlertTitle>
 </Alert>
-<Alert variant="info">
-  <Icon icon={Hourglass} size="sm" tone="inherit" />
+<Alert size="sm" variant="info">
+  <Icon icon={Hourglass} tone="inherit" />
   <AlertTitle>Under review</AlertTitle>
 </Alert>
-<Alert variant="destructive">
-  <Icon icon={XCircle} size="sm" tone="inherit" />
+<Alert size="sm" variant="destructive">
+  <Icon icon={XCircle} tone="inherit" />
   <AlertTitle>Payment failed</AlertTitle>
 </Alert>
-<Alert variant="warning">
-  <Icon icon={AlertTriangle} size="sm" tone="inherit" />
+<Alert size="sm" variant="warning">
+  <Icon icon={AlertTriangle} tone="inherit" />
   <AlertTitle>Limit approaching</AlertTitle>
 </Alert>`,
     },
@@ -207,12 +207,16 @@ export function DepositCleared() {
                   v: '"default" · "destructive" · "success" · "warning" · "info". Default: "default".',
                 },
                 {
+                  k: "size",
+                  v: '"sm" · "default". Default: "default". The one spacing knob: it sets the optical row\'s --py, so the edge inset, the glyph-to-text gap and the first-line centring all follow it. sm is optical-md (one line at 32px, inside a dense panel), default is optical-xl (44px, like the toast); both give a raw svg glyph 16px (glyph-md). Pick a size instead of padding the alert in className.',
+                },
+                {
                   k: "role",
                   v: 'Not a settable prop with a default value — computed from variant (see Accessibility) and always present. Pass your own role in the spread to override it; the explicit prop wins.',
                 },
                 {
                   k: "...props",
-                  v: "Every other native <div> attribute, forwarded directly. children are composed from AlertTitle / AlertDescription / AlertAction.",
+                  v: "Every other native <div> attribute, forwarded directly. children are a leading glyph (a direct svg or <Icon>) plus AlertTitle / AlertDescription / AlertAction. data-size reflects size.",
                 },
               ]}
             />
@@ -225,7 +229,7 @@ export function DepositCleared() {
               items={[
                 {
                   k: "(both)",
-                  v: "React.ComponentProps<\"div\">. AlertTitle is the bold first line; AlertDescription is the supporting sentence and sits at text-balance (md:text-pretty above 768px).",
+                  v: "React.ComponentProps<\"div\">. AlertTitle is the first line in the type-nav role (14/500), in the foreground; AlertDescription is the supporting sentence in the muted foreground, at text-balance (md:text-pretty above 768px).",
                 },
               ]}
             />
@@ -238,7 +242,7 @@ export function DepositCleared() {
               items={[
                 {
                   k: "(all)",
-                  v: "React.ComponentProps<\"div\">. Absolutely positioned top-right slot for a single small action — a Button, typically size=\"sm\". No required props.",
+                  v: "React.ComponentProps<\"div\">. The last grid column: a line-tall slot (h-(--lh)) that centres a single small action — a Button, typically size=\"sm\" — on the first line, level with the glyph and the title. No required props.",
                 },
               ]}
             />
@@ -257,33 +261,52 @@ export function DepositCleared() {
           body: (
             <StateGrid cols={5}>
               <StateCell label="rest / default" note="A condition worth explaining">
-                <Alert className="max-w-40 text-left">
-                  <Icon icon={Info} size="sm" tone="inherit" />
+                <Alert className="max-w-40" size="sm">
+                  <Icon icon={Info} tone="inherit" />
                   <AlertTitle>Provably fair</AlertTitle>
                 </Alert>
               </StateCell>
               <StateCell label="success">
-                <Alert variant="success" className="max-w-40 text-left">
-                  <Icon icon={CheckCircle2} size="sm" tone="inherit" />
+                <Alert variant="success" className="max-w-40" size="sm">
+                  <Icon icon={CheckCircle2} tone="inherit" />
                   <AlertTitle>Deposit cleared</AlertTitle>
                 </Alert>
               </StateCell>
               <StateCell label="info" note="Pending, not a caution">
-                <Alert variant="info" className="max-w-40 text-left">
-                  <Icon icon={Hourglass} size="sm" tone="inherit" />
+                <Alert variant="info" className="max-w-40" size="sm">
+                  <Icon icon={Hourglass} tone="inherit" />
                   <AlertTitle>Under review</AlertTitle>
                 </Alert>
               </StateCell>
               <StateCell label="error" note="destructive">
-                <Alert variant="destructive" className="max-w-40 text-left">
-                  <Icon icon={XCircle} size="sm" tone="inherit" />
+                <Alert variant="destructive" className="max-w-40" size="sm">
+                  <Icon icon={XCircle} tone="inherit" />
                   <AlertTitle>Payment failed</AlertTitle>
                 </Alert>
               </StateCell>
               <StateCell label="warning">
-                <Alert variant="warning" className="max-w-40 text-left">
-                  <Icon icon={AlertTriangle} size="sm" tone="inherit" />
+                <Alert variant="warning" className="max-w-40" size="sm">
+                  <Icon icon={AlertTriangle} tone="inherit" />
                   <AlertTitle>Limit approaching</AlertTitle>
+                </Alert>
+              </StateCell>
+            </StateGrid>
+          ),
+        },
+        {
+          label: "Sizes",
+          body: (
+            <StateGrid cols={2}>
+              <StateCell label="sm" note="optical-md: one line at 32px">
+                <Alert size="sm">
+                  <Icon icon={Info} tone="inherit" />
+                  <AlertTitle>Provably fair</AlertTitle>
+                </Alert>
+              </StateCell>
+              <StateCell label="default" note="optical-xl: one line at 44px">
+                <Alert>
+                  <Icon icon={Info} tone="inherit" />
+                  <AlertTitle>Provably fair</AlertTitle>
                 </Alert>
               </StateCell>
             </StateGrid>
@@ -385,7 +408,7 @@ export function DepositCleared() {
               items={[
                 {
                   k: "Layout",
-                  v: "A two-column grid (has-[>svg]:grid-cols-[auto_1fr]) that appears the moment an icon is present, regardless of container width — it is not a breakpoint-driven reflow, so a narrow Alert and a wide one both keep the icon in its own column rather than stacking it above the text.",
+                  v: "An optical-row grid: a glyph column appears the moment an icon is present (has-[>svg]:grid-cols-[auto_minmax(0,1fr)]) and an action column when AlertAction is present, regardless of container width — it is not a breakpoint-driven reflow, so a narrow Alert and a wide one both keep the icon in its own column, centred on the first line of the title however far the words wrap.",
                 },
                 {
                   k: "Description wrapping",
@@ -393,7 +416,7 @@ export function DepositCleared() {
                 },
                 {
                   k: "AlertAction",
-                  v: "Absolutely positioned into the top-right corner (has-data-[slot=alert-action]:pr-20 reserves the room on the title/description column) rather than reflowing into the grid at any width, so it never collides with wrapped description text even in the Preview grid's narrowest cards.",
+                  v: "A grid column of its own (col-end-[-1]), spanning the title and description rows, so wrapped description text flows beside it and never under it, even in the narrowest cards.",
                 },
                 {
                   k: "Measured",

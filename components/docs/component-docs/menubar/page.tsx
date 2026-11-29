@@ -212,12 +212,35 @@ export function AdminMenubar() {
           ),
         },
         {
+          label: "MenubarTrigger",
+          body: (
+            <Meta
+              items={[
+                { k: "Box", v: "An optical-md box (32px at 14/20 text), rounded-md — the same box as the rows it opens. Rests in muted ink; hover and the open state take bg-accent with foreground ink; focus-visible draws the 2px ring outline; disabled is 40% opacity." },
+                { k: "...props", v: "Every Radix MenubarPrimitive.Trigger prop, forwarded directly." },
+              ]}
+            />
+          ),
+        },
+        {
+          label: "MenubarContent",
+          body: (
+            <Meta
+              items={[
+                { k: "align", v: '"start" | "center" | "end". Default: "start".' },
+                { k: "alignOffset / sideOffset", v: "number, px. Defaults: -4 and 8." },
+                { k: "Panel", v: "The shared menu panel from dropdown-menu.tsx: rounded-xl bg-popover with p-1.5 and shadow-lg, no border; every row an optical-md box with a rounded-md corner, concentric with the panel. Rows highlight to bg-accent with foreground ink; destructive rows are destructive ink on a bg-destructive/10 highlight; disabled rows are 40% opacity." },
+              ]}
+            />
+          ),
+        },
+        {
           label: "MenubarItem",
           body: (
             <Meta
               items={[
                 { k: "variant", v: '"default" | "destructive". Default: "default".' },
-                { k: "inset", v: "boolean. Adds left padding to align with items that carry an indicator." },
+                { k: "inset", v: "boolean. Reserves one icon slot at the start (optical-reserve-start), so an item with no leading icon lines its text up with checkbox and radio rows, whose check takes that slot. Logical, so it mirrors under RTL." },
                 { k: "disabledReason", v: "Why a disabled item can't be chosen, surfaced via components/ui/disabled.tsx (aria mode — the row is a Radix role=\"menuitem\" div, not a native-disableable element): an always-on aria-describedby plus a click/tap-reachable popover beside the row. Kept in parity with ContextMenuItem and DropdownMenuItem, so all three menus behave alike." },
               ]}
             />
@@ -230,6 +253,8 @@ export function AdminMenubar() {
               items={[
                 { k: "checked", v: "boolean, for MenubarCheckboxItem — controlled." },
                 { k: "value", v: "string, for MenubarRadioItem — its value within the enclosing MenubarRadioGroup." },
+                { k: "inset", v: "boolean. Same alignment role as on MenubarItem." },
+                { k: "Indicator", v: "Fixed: a LEADING check (text-action-ink) in the row's icon slot, unlike DropdownMenu and ContextMenu, which put it at the end — the slot is always there, so the label starts where an inset item's does, checked or not. A checked row's text turns text-foreground." },
                 { k: "disabledReason", v: "Same reason surface as MenubarItem." },
               ]}
             />

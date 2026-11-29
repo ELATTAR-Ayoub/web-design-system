@@ -181,14 +181,14 @@ function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// A full-width band above or below the row's media and content.
+const ITEM_BAND = "flex basis-full items-center justify-between gap-2"
+
 function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="item-header"
-      className={cn(
-        "flex basis-full items-center justify-between gap-2",
-        className
-      )}
+      className={cn(ITEM_BAND, className)}
       {...props}
     />
   )
@@ -198,10 +198,7 @@ function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="item-footer"
-      className={cn(
-        "flex basis-full items-center justify-between gap-2",
-        className
-      )}
+      className={cn(ITEM_BAND, className)}
       {...props}
     />
   )

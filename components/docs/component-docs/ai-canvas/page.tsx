@@ -80,7 +80,7 @@ const edgeTypes = { animated: Edge.Animated, temporary: Edge.Temporary };
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: the dotted background in the sidebar colour with the graph fitted into view (<code className="type-code">fitView</code>).{" "}
+                <strong>rest</strong>: the reading system&apos;s dot grid (1.5px dots every 18px) on the muted fill, with the graph fitted into view (<code className="type-code">fitView</code>).{" "}
                 <strong>hover</strong>, <strong>pressed</strong>: N/A on the surface itself — the controls, handles and nodes inside carry their own.{" "}
                 <strong>focus-visible</strong>: React Flow makes nodes and edges focusable by default, so Tab walks the graph; the surface is not a control and takes no ring.{" "}
                 <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A — it draws what it is given synchronously and reports nothing; a caller that is still fetching the graph shows its own skeleton instead of mounting the canvas.{" "}

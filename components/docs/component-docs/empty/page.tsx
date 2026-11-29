@@ -35,7 +35,7 @@ export const spec: ComponentDocSpec = {
           <Empty className="w-full">
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <Icon icon={PackageOpen} size="xl" tone="action" />
+                <Icon icon={PackageOpen} size="lg" tone="action" />
               </EmptyMedia>
               <EmptyTitle>Your Stash is empty</EmptyTitle>
               <EmptyDescription>
@@ -52,7 +52,7 @@ export const spec: ComponentDocSpec = {
       source: `<Empty>
   <EmptyHeader>
     <EmptyMedia variant="icon">
-      <Icon icon={PackageOpen} size="xl" tone="action" />
+      <Icon icon={PackageOpen} size="lg" tone="action" />
     </EmptyMedia>
     <EmptyTitle>Your Stash is empty</EmptyTitle>
     <EmptyDescription>
@@ -92,7 +92,7 @@ export function EmptyStash() {
     <Empty>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <Icon icon={PackageOpen} size="xl" tone="action" />
+          <Icon icon={PackageOpen} size="lg" tone="action" />
         </EmptyMedia>
         <EmptyTitle>Your Stash is empty</EmptyTitle>
         <EmptyDescription>
@@ -120,7 +120,7 @@ export function EmptyStash() {
             <Empty>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <Icon icon={PackageOpen} size="xl" tone="action" />
+                  <Icon icon={PackageOpen} size="lg" tone="action" />
                 </EmptyMedia>
                 <EmptyTitle>Your Stash is empty</EmptyTitle>
                 <EmptyDescription>
@@ -138,7 +138,7 @@ export function EmptyStash() {
             <Empty>
               <EmptyHeader>
                 <EmptyMedia variant="icon">
-                  <Icon icon={Search} size="xl" tone="subtle" />
+                  <Icon icon={Search} size="lg" tone="subtle" />
                 </EmptyMedia>
                 <EmptyTitle>No packs match those filters</EmptyTitle>
                 <EmptyDescription>
@@ -156,7 +156,7 @@ export function EmptyStash() {
       source: `<Empty>
   <EmptyHeader>
     <EmptyMedia variant="icon">
-      <Icon icon={Search} size="xl" tone="subtle" />
+      <Icon icon={Search} size="lg" tone="subtle" />
     </EmptyMedia>
     <EmptyTitle>No packs match those filters</EmptyTitle>
     <EmptyDescription>
@@ -179,8 +179,8 @@ export function EmptyStash() {
           body: (
             <p className="type-small text-muted-foreground">
               React.ComponentProps&lt;&quot;div&quot;&gt;. No required props.
-              The outer dashed-border frame — flex column, centred content,
-              text-balance.
+              The filled frame — rounded-xl bg-muted with px-6 py-10, no border; a
+              flex column with gap-4, centred content, text-balance.
             </p>
           ),
         },
@@ -201,7 +201,7 @@ export function EmptyStash() {
               items={[
                 {
                   k: "variant",
-                  v: '"default" · "icon". Default: "default". "icon" adds an 8-unit muted rounded square behind the glyph (matching the Icon size="xl" specimens above); "default" is transparent, for a larger illustration.',
+                  v: '"default" · "icon". Default: "default". "icon" is an icon-only optical optical-lg pill on bg-background in muted ink: a 40px circle with the glyph concentric. Give it a glyph no taller than one line (Icon size="lg", 20px, as in the specimens above) so the circle stays round. "default" is transparent, for a larger illustration.',
                 },
               ]}
             />
@@ -214,7 +214,7 @@ export function EmptyStash() {
               items={[
                 {
                   k: "EmptyTitle",
-                  v: "React.ComponentProps<\"div\">. The bold headline naming what's missing.",
+                  v: "React.ComponentProps<\"div\">. The type-h5 headline naming what's missing.",
                 },
                 {
                   k: "EmptyDescription",

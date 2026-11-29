@@ -234,12 +234,12 @@ export function PackSupply() {
               <Code>Progress</Code> sets <Code>h-2.5 w-full</Code> and nothing else about
               its own dimensions, so it stretches to its container at 375, 768, 1440 and
               1920 alike — measured with no overflow at any of them, none at 200% text
-              zoom, and none under RTL. One real gap: the fill&rsquo;s{" "}
-              <Code>transform: translateX(-{"{100 - value}"}%)</Code> is a fixed
-              left-to-right calculation with no <Code>rtl:</Code> variant, so under an
-              RTL page the bar still fills from its left edge rather than mirroring —
-              the indeterminate sliver (<Code>anim-progress-indeterminate</Code>) has the
-              same LTR-only travel direction.
+              zoom, and none under RTL. The fill&rsquo;s{" "}
+              <Code>transform: translateX(-{"{100 - value}"}%)</Code> is a left-to-right
+              calculation, so the track carries <Code>rtl:-scale-x-100</Code>: under an
+              RTL page the whole channel mirrors and the bar fills from the inline start,
+              and the indeterminate sliver (<Code>anim-progress-indeterminate</Code>)
+              travels the mirrored way with it.
             </p>
           ),
         },

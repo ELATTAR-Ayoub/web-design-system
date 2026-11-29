@@ -8,6 +8,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Icon } from "@/components/ui/icon";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 import {
   CheckIcon,
@@ -20,7 +21,7 @@ import {
   PlusIcon,
 } from "lucide-react";
 import type { ComponentProps, HTMLAttributes } from "react";
-import { Children, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Children, useCallback, useSyncExternalStore } from "react";
 
 export type CommitProps = ComponentProps<typeof Collapsible>;
 
@@ -47,7 +48,7 @@ export const CommitHeader = ({
     {/* Vendored change: the header holds its own buttons (copy), so it cannot be a <button>; upstream left a bare div that the keyboard could not reach. */}
     <div
       className={cn(
-        "group/disclosure optical optical-lg flex w-full cursor-pointer items-center rounded-2xl text-start outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
+        "disclosure-row optical optical-lg cursor-pointer rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
       onKeyDown={(event) => {
@@ -62,7 +63,7 @@ export const CommitHeader = ({
     >
       {children}
       <Icon
-        className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
+        data-disclosure-chevron=""
         icon={ChevronDownIcon}
         tone="muted"
       />
@@ -250,45 +251,12 @@ export const CommitCopyButton = ({
   className,
   ...props
 }: CommitCopyButtonProps) => {
-  const [state, setState] = useState<"idle" | "copied" | "error">("idle");
-  const timeoutRef = useRef<number>(0);
 
-  // Vendored change: a failed copy shows on the button (alert glyph, "try
-  // again" name) as well as through `onError`, then returns to idle.
-  const settle = useCallback(
-    (next: "copied" | "error") => {
-      setState(next);
-      window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = window.setTimeout(() => setState("idle"), timeout);
-    },
-    [timeout]
-  );
-
-  const copyToClipboard = useCallback(async () => {
-    if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
-      onError?.(new Error("Clipboard API not available"));
-      settle("error");
-      return;
-    }
-
-    try {
-      if (state !== "copied") {
-        await navigator.clipboard.writeText(hash);
-        settle("copied");
-        onCopy?.();
-      }
-    } catch (error) {
-      onError?.(error as Error);
-      settle("error");
-    }
-  }, [hash, onCopy, onError, settle, state]);
-
-  useEffect(
-    () => () => {
-      window.clearTimeout(timeoutRef.current);
-    },
-    []
-  );
+  // Vendored change: a failed copy shows on the button as well as through
+  // `onError`, then returns to idle.
+  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+  const state = status === "failed" ? "error" : status;
+  const copyToClipboard = useCallback(() => copy(hash), [copy, hash]);
 
   const Glyph = COPY_GLYPH[state];
 

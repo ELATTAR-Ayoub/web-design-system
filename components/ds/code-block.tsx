@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, XIcon } from "lucide-react";
 import { toast } from "sonner";
 import { PrismLight as SyntaxHighlighter } from "react-syntax-highlighter";
 import bash from "react-syntax-highlighter/dist/esm/languages/prism/bash";
@@ -18,6 +17,7 @@ import typescript from "react-syntax-highlighter/dist/esm/languages/prism/typesc
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { IconSwap } from "@/components/ui/icon-swap";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 
 SyntaxHighlighter.registerLanguage("bash", bash);
@@ -85,47 +85,41 @@ export const STYLED_PRISM_TOKEN_CLASSES = [
   "imports", // the binding an `import … from` names
 ] as const;
 
+/** @deprecated No longer used: the block copies through the system's
+ *  `useCopyToClipboard` (navigator.clipboard). Kept so imports keep compiling. */
 export type CopyFn = (text: string) => Promise<void>;
 
-const defaultCopy: CopyFn = (text) => navigator.clipboard.writeText(text);
+const copiedToast = () => toast("Copied to clipboard");
+const failedToast = () =>
+  toast("Couldn't copy the code", {
+    description: "Your browser blocked clipboard access. Select the text and copy it instead.",
+  });
 
-function CopyButton({ code, copy = defaultCopy }: { code: string; copy?: CopyFn }) {
-  const [copied, setCopied] = useState(false);
-
-  const onCopy = () => {
-    copy(code)
-      .then(() => {
-        setCopied(true);
-        toast("Copied to clipboard");
-        window.setTimeout(() => setCopied(false), 1600);
-      })
-      .catch(() => {
-        toast("Couldn't copy the code", {
-          description: "Your browser blocked clipboard access. Select the text and copy it instead.",
-        });
-      });
-  };
+function CopyButton({ code }: { code: string }) {
+  const { status, copy } = useCopyToClipboard({ timeout: 1600, onCopy: copiedToast, onError: failedToast });
+  const copied = status === "copied";
 
   return (
     <Button
       type="button"
       variant="ghost"
       size="xs"
-      onClick={onCopy}
+      onClick={() => void copy(code)}
       aria-label={copied ? "Copied" : "Copy code"}
-      // Size is the Button's (xs: 28 tall, optical); only the ink colours are local.
-      className="bg-ink-raised text-ink-foreground hover:bg-ink-raised hover:text-ink-foreground hover:brightness-125 focus-visible:ring-offset-ink"
+      // Size is the Button's (xs: 28 tall, optical); the ink colours are the
+      // system's quiet ink button.
+      className="ink-icon-button focus-visible:ring-offset-ink"
     >
-      {/* A wrapper, not an svg: `data-optical-icon` puts it on the icon math. */}
-      <span data-optical-icon="" className="glyph-sm inline-grid place-items-center">
-        <IconSwap
-          active={copied ? "copied" : "idle"}
-          icons={{
-            idle: <Icon icon={CopyIcon} size="sm" tone="inherit" />,
-            copied: <Icon icon={CheckIcon} size="sm" tone="inherit" />,
-          }}
-        />
-      </span>
+      {/* IconSwap is itself an optical icon: it takes the Button's glyph slot. */}
+      <IconSwap
+        className="glyph-sm"
+        active={status}
+        icons={{
+          idle: <Icon icon={CopyIcon} size="sm" tone="inherit" />,
+          copied: <Icon icon={CheckIcon} size="sm" tone="inherit" />,
+          failed: <Icon icon={XIcon} size="sm" tone="inherit" />,
+        }}
+      />
       {copied ? "Copied" : "Copy"}
     </Button>
   );
@@ -136,11 +130,11 @@ function CopyButton({ code, copy = defaultCopy }: { code: string; copy?: CopyFn 
 export function CodeBlock({
   code,
   language,
-  copy,
   className,
 }: {
   code: string;
   language?: string;
+  /** @deprecated Ignored; see `CopyFn`. */
   copy?: CopyFn;
   className?: string;
 }) {
@@ -170,7 +164,7 @@ export function CodeBlock({
       )}
       {/* Inset 6 inside the 14 corner, so the button's 8 corner is concentric. */}
       <div className="absolute top-1.5 right-1.5">
-        <CopyButton code={code} copy={copy} />
+        <CopyButton code={code} />
       </div>
     </div>
   );

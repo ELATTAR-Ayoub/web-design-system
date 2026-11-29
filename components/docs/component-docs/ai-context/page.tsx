@@ -26,7 +26,7 @@ export const spec: ComponentDocSpec = {
   <ContextTrigger size="sm" />
   <ContextContent>
     <ContextContentHeader />
-    <ContextContentBody className="space-y-1.5">
+    <ContextContentBody>
       <ContextInputUsage />
       <ContextOutputUsage />
       <ContextReasoningUsage />
@@ -67,7 +67,7 @@ function ContextMeter({ usage, usedTokens, maxTokens, modelId }: {
       <ContextTrigger size="sm" />
       <ContextContent>
         <ContextContentHeader />
-        <ContextContentBody className="space-y-1.5">
+        <ContextContentBody>
           <ContextInputUsage />
           <ContextOutputUsage />
           <ContextReasoningUsage />
@@ -90,8 +90,8 @@ function ContextMeter({ usage, usedTokens, maxTokens, modelId }: {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: the trigger is a ghost Button showing the used percentage in type-nav beside a 20px ring; the popup
-                is closed. <strong>hover</strong> and <strong>focus-visible</strong>: the trigger takes Button&apos;s hover fill and ring,
+                <strong>rest</strong>: the trigger is a ghost Button (optical, so the ring sits as far from the edge as from the figure) showing
+                the used percentage in type-nav beside a 20px ring — the action-ink arc on the chart track; the popup is closed. <strong>hover</strong> and <strong>focus-visible</strong>: the trigger takes Button&apos;s hover fill and ring,
                 and the HoverCard opens (<code className="type-code">openDelay</code> and{" "}
                 <code className="type-code">closeDelay</code> are 0). <strong>pressed</strong>: inherited from Button; pressing does
                 nothing of its own. <strong>empty</strong>: zero used tokens reads 0% with an empty ring and bar; rows with a zero count
@@ -144,31 +144,31 @@ function ContextMeter({ usage, usedTokens, maxTokens, modelId }: {
             <Meta
               items={[
                 { k: "children?", v: "ReactNode — replaces the default percentage and ring; it becomes the HoverCard trigger as is." },
-                { k: "...props", v: 'Button props on the default trigger (variant "ghost", type "button"). The ring is an svg with role="img" and the label "Model context usage".' },
+                { k: "...props", v: 'Button props on the default trigger (variant "ghost", type "button", glyph-lg so the ring is 20px); pick its height with size, never padding. The button is named "Model context usage: <percent> used"; the ring svg is aria-hidden.' },
               ]}
             />
           ),
         },
-        { label: "ContextContent", body: <Meta items={[{ k: "...props", v: "HoverCardContent props. min-w-60, divided, no padding of its own." }]} /> },
+        { label: "ContextContent", body: <Meta items={[{ k: "...props", v: "HoverCardContent props. min-w-60, a column of three bands 4px apart, with p-2 replacing the floating panel's optical padding so each band insets its own text." }]} /> },
         {
           label: "ContextContentHeader",
           body: (
             <Meta
               items={[
                 { k: "children?", v: "ReactNode — replaces the default percentage, compact used / max count and the Progress bar." },
-                { k: "...props", v: "div props. The bar is the thin Progress, h-1.5 (vendored change)." },
+                { k: "...props", v: "div props. An optical optical-md band at type-small; the bar is a thinner Progress (h-2 on the muted track, vendored change)." },
               ]}
             />
           ),
         },
-        { label: "ContextContentBody", body: <Meta items={[{ k: "...props", v: "div props. Padded container for the usage rows." }]} /> },
+        { label: "ContextContentBody", body: <Meta items={[{ k: "...props", v: "div props. An optical optical-md band holding the usage rows 6px apart; hidden when empty (no rows above zero)." }]} /> },
         {
           label: "ContextContentFooter",
           body: (
             <Meta
               items={[
                 { k: "children?", v: 'ReactNode — replaces "Total cost" and the dollar figure (input plus output, priced from modelId).' },
-                { k: "...props", v: "div props. Secondary-filled band." },
+                { k: "...props", v: "div props. An optical optical-md band on the muted fill, rounded-sm so it stays concentric with the card (14px corners less the 8px padding)." },
               ]}
             />
           ),
@@ -188,10 +188,10 @@ function ContextMeter({ usage, usedTokens, maxTokens, modelId }: {
           body: (
             <Meta
               items={[
-                { k: "Roles and names", v: 'The trigger is a button whose content is the percentage text and a ring svg with role="img" and aria-label "Model context usage", so it is announced as, for example, "54.3% Model context usage". The Progress bar is a progressbar with its value. The popup is plain text rows, readable in order: percentage, used and max, then each row and its price.' },
+                { k: "Roles and names", v: 'The trigger is a button named by its aria-label, "Model context usage: 54.3% used" for example; the ring svg is aria-hidden, so the figure is not read twice. The Progress bar is a progressbar with its value. The popup is plain text rows, readable in order: percentage, used and max, then each row and its price.' },
                 { k: "Keyboard", v: "Tab reaches the trigger and the card opens on focus (Radix HoverCard), closing on blur or Escape. Hover-only content is therefore also reachable without a pointer. Touch does not open a HoverCard, so the percentage on the trigger is the figure on a phone." },
                 { k: "Target size", v: "The trigger is a Button; the workspace passes size=\"sm\" (32px) because it sits in the composer's toolbar beside other small controls — the one place the system allows 32px." },
-                { k: "Colour", v: "Ring and text use currentColor and the muted foreground, so they follow the theme; nothing carries meaning by colour alone." },
+                { k: "Colour", v: "The ring is the action-ink arc on the chart-track circle, the bar the action ink on the muted track, and the text the foreground and muted roles, so all follow the theme; nothing carries meaning by colour alone." },
                 { k: "Motion", v: "The popup uses the system's popover animation. The ring has no animation of its own. Reduced motion collapses the popup transition." },
               ]}
             />
@@ -212,7 +212,7 @@ function ContextMeter({ usage, usedTokens, maxTokens, modelId }: {
               context meter (its number hides on narrow widths and the ring stays), and the popup lists input, output, reasoning and cache
               with the price, priced via tokenlens from the model id. The transport&apos;s usage is mapped to these props by{" "}
               <code className="type-code">contextProps</code> in <code className="type-code">reply-model.ts</code>. Vendored change: the
-              bar in the popup header is the thin Progress (h-1.5), because the card already states the figure in words.
+              bar in the popup header is a thinner Progress (h-2), because the card already states the figure in words; the card is three optical bands, the footer concentric with the card; an unknown window reads 0% instead of NaN and usage past the window is clamped to 100%.
             </Note>
           ),
         },

@@ -118,13 +118,29 @@ transport.send("What is left?", {} satisfies SendOptions);`,
           body: (
             <Meta
               items={[
-                { k: "AgentEvent", v: '{ type: "text" } | { type: "tool_call" } | { type: "tool_result" } | { type: "action_request" } | { type: "error" } | { type: "done" } — the wire contract, restated locally.' },
+                { k: "AgentEvent", v: '{ type: "text" } | "tool_call" | "tool_progress" | "tool_result" | "action_request" | "error" | "done" | "sources" | "reasoning" | "reasoning_done" | "confidence" | "suggestions" | "run" — the wire contract, restated locally. tool_progress carries a partial result; run wraps a RunEvent from core/run.ts.' },
                 { k: "AgentTurn", v: "UserTurn | TextTurn | ToolTurn | ActionTurn | ErrorTurn" },
                 { k: "TurnStatus", v: '"running" | "ok" | "error"' },
-                { k: "TextTurn", v: "{ kind: \"text\", id, text, attachments?, streaming? } — streaming distinguishes \"writing\" from \"written\"." },
-                { k: "ToolTurn", v: "{ kind: \"tool\", id, name, params, status, result?, error?, attachments?, startedAt, ms?, attempt } — attempt drives the retrying state when a tool is re-called after failing." },
+                { k: "UserTurn", v: "{ kind: \"user\", id, text, attachments?, versions?, activeVersion?, at? } — versions hold the user's earlier edits of the same message." },
+                { k: "TextTurn", v: "{ kind: \"text\", id, text, attachments?, at?, streaming?, sources?, regenerations?, activeVersion?, confidence?, suggestions?, reasoning?, model? } — streaming distinguishes \"writing\" from \"written\"." },
+                { k: "ToolTurn", v: "{ kind: \"tool\", id, name, params, status, result?, partial?, error?, attachments?, startedAt, ms?, attempt } — attempt drives the retrying state when a tool is re-called after failing." },
                 { k: "ActionTurn", v: '{ kind: "action", id, action, params, status, error?, startedAt, ms?, approval? } — approval is set when this action is held at an approval card rather than run.' },
                 { k: "ErrorTurn", v: "{ kind: \"error\", id, message, fatal }" },
+              ]}
+            />
+          ),
+        },
+        {
+          label: "Sources, versions and the composer",
+          body: (
+            <Meta
+              items={[
+                { k: "Source", v: "{ id, n, title, url, domain, snippet? } — a cited source; n is the number the inline citation shows." },
+                { k: "Version", v: "{ id, text } — one edit of a user message or one regeneration of a reply." },
+                { k: "PromptSource", v: "{ id, label, description?, icon? } — a source the composer can switch on." },
+                { k: "AgentCommand", v: '{ id, label, hint?, group: "command" | "skill", icon?, run?, directive? } — a slash command or skill in the composer menu.' },
+                { k: "ModelOption", v: "{ value, label, description? } — one row of the model picker." },
+                { k: "DEFAULT_EFFORTS", v: '["Low", "Medium", "High", "Extra", "Max"] — the effort steps when a caller passes none.' },
               ]}
             />
           ),
@@ -134,11 +150,13 @@ transport.send("What is left?", {} satisfies SendOptions);`,
           body: (
             <Meta
               items={[
-                { k: "AgentTransport", v: "turns, send, abort, reset, isLoading, error, isReady, pendingApprovals, capabilities, restore?, sessionId? — the contract documented in full on the agent-workspace page (/design-system/components/agent-workspace); lib/agent/mock-transport.ts is the reference implementation." },
-                { k: "SendOptions", v: "{ attachments?, model?, wireText? } — wireText is what actually goes on the wire when it differs from the sentence the transcript keeps." },
+                { k: "AgentTransport", v: "Required: turns, send, abort, reset, isLoading, error, isReady, pendingApprovals, capabilities. Optional, each advertised by a capability flag or simply absent: restore, sessionId, runState and the run controls (approvePlan, pause, resume, cancel, skipStep, retryStep, verifyStep, retryEffect, compensate, handoff, approveWithCode), the queue (enqueue, reorderQueue, dequeue, sendQueuedNow), branching (editMessage, regenerate, selectBranch), usage, summarise, restoreTo, restorePoints, agent and transcribe — the contract documented in full on the agent-workspace page (/design-system/components/agent-workspace); lib/agent/mock-transport.ts is the reference implementation." },
+                { k: "SendOptions", v: "{ attachments?, model?, wireText?, settings?, sources?, webSearch? } — settings carries autonomy (ask | plan | act), temperature, length and effort; wireText is what actually goes on the wire when it differs from the sentence the transcript keeps." },
                 { k: "PendingApproval", v: "{ turnId, action, params, approve(), reject(reason?) }" },
-                { k: "TransportCapabilities", v: '{ attachments: "content" | "reference" | "none", models: boolean, approvals: boolean } — advertised so the workspace renders only what this agent can actually do.' },
+                { k: "TransportCapabilities", v: '{ attachments: "content" | "reference" | "none", models: boolean, approvals: boolean, plans?, pause?, checkpoints?, queue?, compensation?, effects?, handoff?, branching?, sources?, settings? } — advertised so the workspace renders only what this agent can actually do.' },
                 { k: "AgentSignals", v: "{ isLoading, awaitingFirstEvent, declared? } — everything outside the transcript that changes what the face should show, kept separate so resolveState stays a pure function of its arguments." },
+                { k: "ContextUsage", v: "{ usedTokens, maxTokens, inputTokens?, outputTokens?, reasoningTokens?, cachedInputTokens?, modelId? } — what the context meter draws." },
+                { k: "AgentProfile", v: "{ name, model?, instructions?, tools?, outputSchema? } — the agent's own configuration, drawn by the Agent card." },
               ]}
             />
           ),

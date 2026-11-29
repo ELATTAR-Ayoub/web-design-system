@@ -265,9 +265,14 @@ export function Faq() {
             <p className="type-small text-muted-foreground">
               <Code>AccordionTrigger</Code> renders inside an{" "}
               <Code>AccordionPrimitive.Header</Code> (an h3-equivalent) with the chevron built
-              in — pass only the trigger text as children. <Code>AccordionContent</Code>{" "}
-              animates its own measured height (see Keyboard/States sources) rather than a
-              canned keyframe.
+              in — pass only the trigger text as children. The trigger is an{" "}
+              <Code>optical-row</Code> at <Code>optical-xl</Code>: 44px on one line, the title
+              free to wrap, and the chevron centred on its first line as far from the end as
+              the title is from the top. Each item is a filled rounded-xl muted tile, 6px from
+              the next, with no rule between them. <Code>AccordionContent</Code> insets the
+              answer by the trigger&rsquo;s own optical size, so it starts under the
+              question&rsquo;s first letter, and animates its own measured height rather than a
+              canned keyframe; its <Code>className</Code> lands on that inner inset box.
             </p>
           ),
         },

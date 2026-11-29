@@ -6,12 +6,12 @@ import { cn } from "@/lib/utils"
 // `.callout`: a filled muted surface, never bordered. The tone shows on the
 // glyph (the -ink end of its hue) and, for the state tones, as a faint tint.
 //
-// An optical row (xl): the glyph is centred on the FIRST line of the title and
+// An optical row (see `size`): the glyph is centred on the FIRST line of the title and
 // sits as far from the edge as from the text, however far the words wrap. A
 // grid, not a flex row, so title and description stack in the text column;
 // an action takes a last column and centres on the first line too.
 const alertVariants = cva(
-  "group/alert optical-row optical-xl glyph-md relative grid w-full grid-cols-[minmax(0,1fr)] gap-y-1 overflow-hidden rounded-xl bg-muted text-left type-small text-foreground has-[>svg]:grid-cols-[auto_minmax(0,1fr)] has-data-[slot=alert-action]:grid-cols-[minmax(0,1fr)_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_minmax(0,1fr)_auto] has-data-[slot=alert-description]:*:[svg]:row-span-2",
+  "group/alert optical-row relative grid w-full grid-cols-[minmax(0,1fr)] gap-y-1 overflow-hidden rounded-xl bg-muted text-left type-small text-foreground has-[>svg]:grid-cols-[auto_minmax(0,1fr)] has-data-[slot=alert-action]:grid-cols-[minmax(0,1fr)_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_minmax(0,1fr)_auto] has-data-[slot=alert-description]:*:[svg]:row-span-2",
   {
     variants: {
       variant: {
@@ -22,9 +22,16 @@ const alertVariants = cva(
         // There is no info hue: an info alert is the plain callout.
         info: "*:[svg]:text-muted-foreground",
       },
+      // The row's `--py`: one line of text lands on the ladder, sm 32 (inside
+      // a dense panel) or default 44 (like the toast). 44 is the top step.
+      size: {
+        sm: "optical-md glyph-md",
+        default: "optical-xl glyph-md",
+      },
     },
     defaultVariants: {
       variant: "default",
+      size: "default",
     },
   }
 )
@@ -34,14 +41,16 @@ const ASSERTIVE_VARIANTS = new Set(["destructive", "warning"])
 function Alert({
   className,
   variant,
+  size = "default",
   children,
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) {
   return (
     <div
       data-slot="alert"
+      data-size={size}
       role={ASSERTIVE_VARIANTS.has(variant ?? "default") ? "alert" : "status"}
-      className={cn(alertVariants({ variant }), className)}
+      className={cn(alertVariants({ variant, size }), className)}
       {...props}
     >
       {children}

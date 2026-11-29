@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { SYSTEM_CODE_THEME } from "@/lib/code-theme";
 import { cn } from "@/lib/utils";
 import { CheckIcon, CopyIcon, XIcon } from "lucide-react";
@@ -21,7 +22,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 import type {
@@ -453,70 +453,33 @@ export const CodeBlockCopyButton = ({
   "aria-label": ariaLabel,
   ...props
 }: CodeBlockCopyButtonProps) => {
-  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
-  const timeoutRef = useRef<number>(0);
   const { code } = useContext(CodeBlockContext);
-
   // Vendored change: a failed copy shows on the button (a cross, "Copy failed,
   // try again") instead of only reaching an optional `onError`.
-  const settle = useCallback(
-    (next: "copied" | "failed") => {
-      setStatus(next);
-      window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = window.setTimeout(() => setStatus("idle"), timeout);
-    },
-    [timeout]
-  );
-
-  const copyToClipboard = useCallback(async () => {
-    if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
-      settle("failed");
-      onError?.(new Error("Clipboard API not available"));
-      return;
-    }
-
-    try {
-      if (status !== "copied") {
-        await navigator.clipboard.writeText(code);
-        settle("copied");
-        onCopy?.();
-      }
-    } catch (error) {
-      settle("failed");
-      onError?.(error as Error);
-    }
-  }, [code, onCopy, onError, settle, status]);
-
-  useEffect(
-    () => () => {
-      window.clearTimeout(timeoutRef.current);
-    },
-    []
-  );
+  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+  const copyCode = useCallback(() => copy(code), [copy, code]);
 
   return (
     <Button
       aria-label={ariaLabel ?? COPY_LABELS[status]}
-      className={cn(INK_ICON_BUTTON, className)}
+      className={cn("ink-icon-button", className)}
       data-status={status}
-      onClick={copyToClipboard}
+      onClick={copyCode}
       size="icon-sm"
       variant="ghost"
       {...props}
     >
       {children ?? (
-        // The swap is the button's glyph: `data-optical-icon` gives it the icon
-        // box, so the icon-only button stays square.
-        <span className="glyph-sm" data-optical-icon>
-          <IconSwap
-            active={status}
-            icons={{
-              idle: <Icon icon={CopyIcon} size="sm" />,
-              copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
-              failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
-            }}
-          />
-        </span>
+        // The swap is itself the button's optical icon, so the button stays square.
+        <IconSwap
+          active={status}
+          className="glyph-sm"
+          icons={{
+            idle: <Icon icon={CopyIcon} size="sm" />,
+            copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
+            failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
+          }}
+        />
       )}
     </Button>
   );
@@ -527,11 +490,6 @@ const COPY_LABELS = {
   copied: "Copied",
   failed: "Copy failed, try again",
 } as const;
-
-// A quiet icon button on an ink surface: muted at rest, the raised ink fill
-// and the ink foreground on hover and while its menu is open.
-const INK_ICON_BUTTON =
-  "text-ink-muted hover:bg-ink-raised hover:text-ink-foreground aria-expanded:bg-ink-raised aria-expanded:text-ink-foreground";
 
 export type CodeBlockLanguageSelectorProps = ComponentProps<typeof Select>;
 

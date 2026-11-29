@@ -1,7 +1,7 @@
 "use client";
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
+import { Badge, BadgeDot } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
@@ -61,23 +61,11 @@ const statusTones: Record<ToolPart["state"], NonNullable<ComponentProps<typeof B
   "output-error": "destructive",
 };
 
-// The status pill: a Badge whose dot is its optical icon. The dot sits in a
-// 12px glyph box so the badge spaces it exactly as it would an icon; a running
-// tool pulses its dot (the loading state of the header).
+// The status pill: a Badge with its status dot; a running tool pulses its dot
+// (the loading state of the header).
 export const getStatusBadge = (status: ToolPart["state"]) => (
   <Badge data-state={status} variant={statusTones[status]}>
-    <span
-      aria-hidden="true"
-      className="glyph-xs inline-flex items-center justify-center"
-      data-optical-icon=""
-    >
-      <span
-        className={cn(
-          "size-1.75 rounded-full bg-current",
-          status === "input-available" && "anim-pulse"
-        )}
-      />
-    </span>
+    <BadgeDot className={status === "input-available" ? "anim-pulse" : undefined} />
     {statusLabels[status]}
   </Badge>
 );
@@ -100,7 +88,7 @@ export const ToolHeader = ({
     <CollapsibleTrigger
       aria-busy={state === "input-streaming" || state === "input-available" || undefined}
       className={cn(
-        "group/disclosure optical optical-xl flex w-full items-center rounded-2xl text-start transition-colors duration-fast ease-enter outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+        "disclosure-row optical optical-xl rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
       {...props}
@@ -110,11 +98,7 @@ export const ToolHeader = ({
         {title ?? derivedName}
       </span>
       <span className="flex min-w-0 flex-1">{getStatusBadge(state)}</span>
-      <Icon
-        className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
-        icon={ChevronDownIcon}
-        tone="muted"
-      />
+      <Icon data-disclosure-chevron="" icon={ChevronDownIcon} tone="muted" />
     </CollapsibleTrigger>
   );
 };

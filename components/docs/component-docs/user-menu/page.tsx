@@ -246,7 +246,7 @@ return <UserMenu user={session.user} items={items} />;`,
                 },
                 {
                   k: "items",
-                  v: "UserMenuItem[] — required, no default. Rendered in two groups: everything not marked destructive, then a separator, then every destructive item.",
+                  v: "UserMenuItem[] — required, no default. Rendered in two groups: everything not marked destructive, then a separator (space, not a line), then every destructive item.",
                 },
               ]}
             />
@@ -292,7 +292,7 @@ return <UserMenu user={session.user} items={items} />;`,
                 },
                 {
                   k: "Destructive items",
-                  v: "Rendered in DropdownMenuItem's destructive tone, separated from ordinary actions by a DropdownMenuSeparator rather than by colour alone.",
+                  v: "Rendered in DropdownMenuItem's destructive tone and set apart from ordinary actions by their own group after a DropdownMenuSeparator (8px of space, no rule) — position as well as colour. Always visible in the open menu, never revealed on hover.",
                 },
                 {
                   k: "Identity header",

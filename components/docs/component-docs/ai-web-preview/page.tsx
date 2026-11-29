@@ -54,15 +54,15 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "A rounded-lg bordered card: a toolbar row, the iframe filling the rest, and a Console bar at the bottom when WebPreviewConsole is present." },
+                { k: "rest", v: "A filled rounded-2xl card (bg-muted, p-2, no border): a toolbar row, the frame on a rounded-lg background tile filling the rest, and a Console bar at the bottom when WebPreviewConsole is present." },
                 { k: "hover", v: "WebPreviewNavigationButton takes Button's ghost hover plus a foreground text colour, and opens its tooltip. The Console trigger takes a muted hover fill." },
-                { k: "focus-visible", v: "Inherited: Button's ring on the toolbar buttons and the Console trigger, Input's ring on the address field. The iframe is focusable as a document." },
+                { k: "focus-visible", v: "Inherited: Button's outline on the toolbar buttons and the Console trigger, Input's outline on the address field. The iframe is focusable as a document." },
                 { k: "pressed", v: "Inherited from Button on the toolbar buttons and the Console trigger. N/A on the frame." },
-                { k: "loading", v: "WebPreviewBody renders its loading prop as a sibling after the iframe, when you pass one; the component never decides when to show it and does not position it over the frame. It is typed as ReactNode — the iframe's own loading attribute is omitted from the props — so a JSX element (a Spinner, a skeleton) type-checks." },
+                { k: "loading", v: "Built in: until the frame fires load, an overlay covers it with a Spinner (\"Loading preview\") and the body is aria-busy, so nothing moves when the page arrives. Pass loading (a ReactNode) to replace that overlay with your own view; you then decide when it shows. The iframe's own loading attribute is omitted from the props." },
                 { k: "success", v: "N/A: loading a page has no completion state the component can observe. The workspace toasts nothing here." },
-                { k: "error", v: "N/A for the frame: it cannot see why a page failed to load. Page errors are reported by the caller through the logs of WebPreviewConsole, shown in the destructive ink colour." },
+                { k: "error", v: "error (ReactNode | true): an iframe cannot report a failed load, so the caller says so. An overlay shows a destructive Alert, \"The preview did not load\", your words (or \"Check the address, then reload.\") and a Reload button that remounts the frame and then calls onRetry. Page errors inside a loaded page still go to the WebPreviewConsole logs, in the destructive ink." },
                 { k: "disabled", v: "WebPreviewNavigationButton forwards disabled to Button and keeps its tooltip. The address field accepts disabled and readOnly through Input. There is no whole-frame disabled state." },
-                { k: "empty", v: "With no URL the iframe has no src and shows blank. With no logs the opened console reads \"No console output\"." },
+                { k: "empty", v: "With no URL an overlay reads \"Enter a URL above to preview it here.\" beside a globe glyph (an optical row). With no logs the opened console reads \"No console output\"." },
               ]}
             />
           ),
@@ -128,7 +128,9 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "...ComponentProps<\"iframe\">", v: "Every iframe prop except that title is \"Preview\" and sandbox is fixed to allow-scripts allow-same-origin allow-forms allow-popups allow-presentation. Both are applied before your props, so title can be overridden; sandbox can be too, which you should not do." },
                 { k: "src?", v: "string. Overrides the shared url when set." },
-                { k: "loading?", v: "Rendered after the iframe, inside the same wrapper. ReactNode. The iframe's own loading attribute is omitted from the props, so a JSX element type-checks." },
+                { k: "loading?", v: "ReactNode. Your own loading view, rendered after the iframe inside the same wrapper (position it over the frame yourself). Without it the body shows a Spinner overlay until the frame loads. The iframe's own loading attribute is omitted from the props, so a JSX element type-checks." },
+                { k: "error?", v: "ReactNode | true. The page failed to load: an overlay with a destructive Alert and a Reload button. true uses the default next step." },
+                { k: "onRetry?", v: "() => void. Called by the error's Reload, after the frame is remounted." },
               ]}
             />
           ),

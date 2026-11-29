@@ -70,9 +70,7 @@ const methodVariants: Record<
 // The ai-elements disclosure row (same recipe as tool, reasoning, file tree):
 // leading icon, label, trailing chevron, all spaced by the optical box.
 const disclosureRow =
-  "group/disclosure optical optical-md flex w-full items-center rounded-xl text-start transition-colors duration-fast ease-enter outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
-const disclosureChevron =
-  "transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180";
+  "disclosure-row optical optical-md outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 // The white well a section's rows sit in: 8px in from the 18px card, so 10px
 // (`rounded-lg`); rows 4px in from that take 6px (`rounded-sm`).
@@ -233,7 +231,7 @@ const SchemaSection = ({
         <Icon icon={icon} tone="muted" />
         <span className="type-nav min-w-0 flex-1 truncate">{label}</span>
         {count !== undefined && <Badge variant="outline">{count}</Badge>}
-        <Icon className={disclosureChevron} icon={ChevronDownIcon} tone="muted" />
+        <Icon data-disclosure-chevron="" icon={ChevronDownIcon} tone="muted" />
       </CollapsibleTrigger>
       <CollapsibleContent>
         <div className={sectionWell}>
@@ -315,7 +313,7 @@ export const SchemaDisplayProperty = ({
         >
           <Icon icon={items ? BracketsIcon : BracesIcon} size="sm" tone="muted" />
           <PropertyLabel name={name} required={required} type={type} />
-          <Icon className={disclosureChevron} icon={ChevronDownIcon} size="sm" tone="muted" />
+          <Icon data-disclosure-chevron="" icon={ChevronDownIcon} size="sm" tone="muted" />
         </CollapsibleTrigger>
         {description && (
           <p className="type-small optical-inline optical-sm pb-2 text-muted-foreground">

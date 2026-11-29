@@ -21,12 +21,10 @@ export function BetaFeaturesSpecimen() {
       </Field>
 
       {beta && (
-        <div className="flex items-center gap-3 rounded-lg bg-muted p-4">
+        <p className="optical-mark rounded-lg bg-muted p-4 type-small text-muted-foreground">
           <Icon icon={FlaskConical} size="sm" tone="muted" />
-          <p className="type-small text-muted-foreground">
-            Live pull odds preview is now visible on every pack page.
-          </p>
-        </div>
+          Live pull odds preview is now visible on every pack page.
+        </p>
       )}
     </div>
   );

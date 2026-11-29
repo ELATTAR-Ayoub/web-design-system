@@ -16,6 +16,9 @@ import { Icon } from "@/components/ui/icon";
 import { PLOT, SPORT_CONFIG, SPORT_DAYS } from "./data";
 import { ChartFigure } from "./source";
 
+/** A tooltip row's value: right-aligned number with its unit on the baseline. */
+const TOOLTIP_VALUE = "type-number-sm ml-auto flex items-baseline gap-0.5 text-ink-foreground";
+
 const TOOLTIP_BAR_RADIUS_TOKEN = "--radius-md";
 const SSR_TOOLTIP_BAR_RADIUS = 8;
 
@@ -208,7 +211,7 @@ export function TooltipFormatter() {
                 formatter={(value, name) => (
                   <div className="flex min-w-32 items-center type-small text-ink-muted">
                     {SPORT_CONFIG[name as keyof typeof SPORT_CONFIG]?.label ?? name}
-                    <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-ink-foreground">
+                    <div className={TOOLTIP_VALUE}>
                       {value}
                       <span className="type-small text-ink-muted">kcal</span>
                     </div>
@@ -277,14 +280,14 @@ export function TooltipAdvanced() {
                       style={{ backgroundColor: SPORT_ADVANCED_FILL[name as SportSeries] }}
                     />
                     {SPORT_CONFIG[name as keyof typeof SPORT_CONFIG]?.label ?? name}
-                    <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-ink-foreground">
+                    <div className={TOOLTIP_VALUE}>
                       {value}
                       <span className="type-small text-ink-muted">kcal</span>
                     </div>
                     {index === 1 && (
                       <div className="mt-2 flex basis-full items-center type-nav text-ink-foreground">
                         Total
-                        <div className="type-number-sm ml-auto flex items-baseline gap-0.5 text-ink-foreground">
+                        <div className={TOOLTIP_VALUE}>
                           {item.payload.running + item.payload.swimming}
                           <span className="type-small text-ink-muted">kcal</span>
                         </div>

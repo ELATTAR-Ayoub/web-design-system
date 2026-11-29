@@ -96,6 +96,20 @@ describe("Button", () => {
       expect(spinner).not.toHaveAttribute("role");
     });
 
+    // No layout jump: the spinner takes the leading glyph's slot instead of
+    // adding a second glyph, so an icon button stays square.
+    it("swaps the leading glyph for the spinner rather than adding one", () => {
+      const { container } = render(
+        <Button loading aria-label="Refresh">
+          <svg data-testid="glyph" />
+        </Button>,
+      );
+      const button = container.querySelector("button")!;
+      expect(button.querySelector('[data-testid="glyph"]')).toBeNull();
+      expect(button.querySelectorAll(':scope > [data-slot="spinner"]')).toHaveLength(1);
+      expect(button.querySelectorAll(":scope > svg, :scope > [data-optical-icon]")).toHaveLength(1);
+    });
+
     it("does not fire onClick while loading", async () => {
       const user = userEvent.setup();
       const onClick = vi.fn();

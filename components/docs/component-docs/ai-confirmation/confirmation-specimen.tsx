@@ -71,7 +71,20 @@ export function ConfirmationStateGrid() {
           <Body />
         </Confirmation>
       </StateCell>
-      <StateCell label="approved" note="approval-responded, approved: true">
+      <StateCell label="sending" note="loading on the pressed action · width holds">
+        <Confirmation approval={{ id: "a" }} className="w-full max-w-xs" state="approval-requested">
+          <ConfirmationTitle>
+            <ConfirmationRequest>Run the migration?</ConfirmationRequest>
+          </ConfirmationTitle>
+          <ConfirmationActions>
+            <ConfirmationAction disabled variant="outline">
+              Decline
+            </ConfirmationAction>
+            <ConfirmationAction loading>Approve</ConfirmationAction>
+          </ConfirmationActions>
+        </Confirmation>
+      </StateCell>
+      <StateCell label="approved" note="approval-responded, approved: true · success callout">
         <Confirmation approval={{ id: "a", approved: true }} className="w-full max-w-xs" state="approval-responded">
           <Body />
         </Confirmation>

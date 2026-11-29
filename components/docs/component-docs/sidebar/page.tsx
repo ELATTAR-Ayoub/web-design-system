@@ -81,10 +81,10 @@ function FixtureHeader() {
       <SidebarMenu>
         <SidebarMenuItem>
           <SidebarMenuButton size="lg" tooltip="Eclipse Vault workspace">
-            <span className="type-number-sm flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground">
+            <span className="type-number-sm flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground">
               EV
             </span>
-            <span className="grid min-w-0 flex-1 text-left group-data-[collapsible=icon]:hidden">
+            <span className="grid min-w-0 flex-1 text-start group-data-[collapsible=icon]:hidden">
               <span className="type-nav truncate text-foreground">Eclipse Vault</span>
               <span className="type-small truncate text-muted-foreground">12 members</span>
             </span>
@@ -183,12 +183,14 @@ export const spec: ComponentDocSpec = {
         <div className="grid lg:grid-cols-[1fr_20rem]">
           <div className="relative isolate h-160 transform-gpu overflow-hidden [&_[data-slot=sidebar-container]]:h-full">
             <SidebarProvider className="h-full min-h-0">
+              {/* Pinned by default (reel 09): it renders into the shell's
+                  top-start slot and never moves when the panel folds. */}
+              <SidebarTrigger />
               <Sidebar collapsible="icon">
                 <CompleteFixture />
               </Sidebar>
               <SidebarInset>
-                <header className="flex h-16 shrink-0 items-center gap-3 px-6">
-                  <SidebarTrigger />
+                <header className="flex h-16 shrink-0 items-center gap-3 pe-6 ps-[max(var(--sidebar-trigger-room),--spacing(6))]">
                   <span className="type-label text-muted-foreground">Eclipse Vault</span>
                 </header>
                 <div className="p-6">
@@ -207,20 +209,23 @@ export const spec: ComponentDocSpec = {
                 { k: "Content", v: "The only scrolling region; it owns the shared groups." },
                 { k: "Menu", v: "One FixtureMenu supplies active state, counts and tooltips." },
                 { k: "Footer", v: "One UserMenu composition, pinned by SidebarFooter." },
-                { k: "Spacing", v: "p-3 regions and groups, gap-1 menus, equal X/Y row padding." },
+                { k: "Spacing", v: "p-2 regions and groups (the rail's icon column in both states), gap-1 menus, optical rows: sm 28, default 32, lg 40." },
+                { k: "Toggle", v: "SidebarTrigger is pinned: it holds the shell's top-start slot expanded, collapsed and off-canvas, and the header leaves it room." },
               ]}
             />
           </div>
         </div>
       ),
       source: `<SidebarProvider>
+  {/* Pinned by default: it never moves when the panel folds. */}
+  <SidebarTrigger />
   <Sidebar collapsible="icon">
     <SidebarHeader>
       <SidebarMenu>
         <SidebarMenuItem>
           <SidebarMenuButton size="lg" tooltip="Eclipse Vault workspace">
             <span>EV</span>
-            <span className="grid min-w-0 flex-1 text-left group-data-[collapsible=icon]:hidden">
+            <span className="grid min-w-0 flex-1 text-start group-data-[collapsible=icon]:hidden">
               <span>Eclipse Vault</span>
               <span>12 members</span>
             </span>
@@ -247,8 +252,8 @@ export const spec: ComponentDocSpec = {
     </SidebarFooter>
   </Sidebar>
   <SidebarInset>
-    <header className="flex h-16 items-center gap-3 px-6">
-      <SidebarTrigger />
+    <header className="flex h-16 items-center gap-3 pe-6 ps-[max(var(--sidebar-trigger-room),--spacing(6))]">
+      {title}
     </header>
     {children}
   </SidebarInset>
@@ -274,7 +279,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "A minimal SidebarProvider > Sidebar > SidebarContent > SidebarMenuButton composition. SidebarTrigger toggles it from anywhere inside the provider — including from beside SidebarInset, as here.",
+        "A minimal SidebarProvider > Sidebar > SidebarContent > SidebarMenuButton composition. SidebarTrigger is pinned by default (reel 09): wherever it is written inside the provider it renders into the shell's fixed top-start slot, so it does not move when the panel collapses and a second click undoes the first without moving the pointer. The inset header pads by --sidebar-trigger-room so its title never sits under the toggle. Pass pinned={false} to render it in place.",
       language: "tsx",
       code: `import {
   Sidebar,
@@ -289,9 +294,12 @@ export const spec: ComponentDocSpec = {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({ title, children }: { title: React.ReactNode; children: React.ReactNode }) {
   return (
     <SidebarProvider>
+      {/* Pinned by default (reel 09): it renders into the shell's fixed
+          top-start slot, so it sits still expanded and collapsed. */}
+      <SidebarTrigger />
       <Sidebar collapsible="icon">
         <SidebarContent>
           <SidebarGroup>
@@ -308,8 +316,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-16 items-center gap-3 px-6">
-          <SidebarTrigger />
+        {/* --sidebar-trigger-room is the pinned toggle's slot, set only while
+            the toggle would sit over the header (panel off-canvas, or phone). */}
+        <header className="flex h-16 items-center gap-3 pe-6 ps-[max(var(--sidebar-trigger-room),--spacing(6))]">
+          {title}
         </header>
         {children}
       </SidebarInset>
@@ -661,7 +671,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 },
                 {
                   k: "SidebarTrigger",
-                  v: 'Toggles the panel. Directional accessible name ("Collapse sidebar" / "Expand sidebar"), no required props.',
+                  v: 'Toggles the panel. Directional accessible name ("Collapse sidebar" / "Expand sidebar"), no required props. pinned (default true) holds it in the shell\'s fixed top-start slot, on the rail\'s icon column, so it never moves (reel 09); the sidebar header leaves it room and the content can pad by --sidebar-trigger-room. pinned={false} renders it in place. A ghost icon-sm Button (32, square) whose IconSwap is its optical icon.',
                 },
                 {
                   k: "SidebarRail",
@@ -852,7 +862,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 &ldquo;Collapse sidebar&rdquo; becomes &ldquo;Expand
                 sidebar&rdquo; when pressed. It deliberately carries no{" "}
                 <Code>aria-expanded</Code>: Button&rsquo;s ghost variant paints{" "}
-                <Code>aria-expanded:bg-secondary</Code> for popover triggers,
+                <Code>aria-expanded:bg-accent</Code> for popover triggers,
                 which would leave the trigger permanently painted for the
                 whole session the sidebar is open.
               </p>

@@ -226,16 +226,17 @@ export const AudioPlayerControlBar = ({
 );
 
 // Icon-only controls are the system's icon-sm Button (32px). media-chrome
-// draws the glyph in its shadow root at `--media-button-icon-*`.
+// draws the glyph in its shadow root at `--media-button-icon-*`, where the
+// optical box cannot see it, so `optical-square` forces the square.
 export type AudioPlayerPlayButtonProps = ComponentProps<typeof MediaPlayButton>;
 
 export const AudioPlayerPlayButton = ({
   className,
   ...props
 }: AudioPlayerPlayButtonProps) => (
-  <Button asChild size="icon-sm" variant="ghost">
+  <Button asChild className="optical-square" size="icon-sm" variant="ghost">
     <MediaPlayButton
-      className={cn("bg-transparent", className)}
+      className={className}
       data-slot="audio-player-play-button"
       {...props}
     />
@@ -250,7 +251,7 @@ export const AudioPlayerSeekBackwardButton = ({
   seekOffset = 10,
   ...props
 }: AudioPlayerSeekBackwardButtonProps) => (
-  <Button asChild size="icon-sm" variant="ghost">
+  <Button asChild className="optical-square" size="icon-sm" variant="ghost">
     <MediaSeekBackwardButton
       data-slot="audio-player-seek-backward-button"
       seekOffset={seekOffset}
@@ -267,7 +268,7 @@ export const AudioPlayerSeekForwardButton = ({
   seekOffset = 10,
   ...props
 }: AudioPlayerSeekForwardButtonProps) => (
-  <Button asChild size="icon-sm" variant="ghost">
+  <Button asChild className="optical-square" size="icon-sm" variant="ghost">
     <MediaSeekForwardButton
       data-slot="audio-player-seek-forward-button"
       seekOffset={seekOffset}
@@ -333,9 +334,9 @@ export const AudioPlayerMuteButton = ({
   className,
   ...props
 }: AudioPlayerMuteButtonProps) => (
-  <Button asChild size="icon-sm" variant="ghost">
+  <Button asChild className="optical-square" size="icon-sm" variant="ghost">
     <MediaMuteButton
-      className={cn("bg-transparent", className)}
+      className={className}
       data-slot="audio-player-mute-button"
       {...props}
     />

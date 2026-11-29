@@ -81,8 +81,11 @@ function TransitionTile({
     window.setTimeout(() => setActive(false), 500)
   }
 
+  // press moves nothing on press: the 1px hover rise is its only travel.
   const style: React.CSSProperties | undefined =
-    className === "toggle-slide"
+    className === "press"
+      ? { transform: active ? "translateY(-1px)" : undefined }
+      : className === "toggle-slide"
       ? { transform: active ? "translateX(1.5rem)" : undefined }
       : className === "swap-roll"
         ? ({ "--swap-offset": active ? 1 : 0 } as React.CSSProperties)
@@ -91,7 +94,6 @@ function TransitionTile({
   return (
     <div className="flex flex-col items-center gap-2">
       <div
-        data-pressed={className === "press" && active ? true : undefined}
         style={style}
         className={`${className} flex h-16 w-full items-center justify-center rounded-lg bg-muted`}
       >

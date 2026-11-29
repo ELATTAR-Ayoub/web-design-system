@@ -8,7 +8,7 @@ import { edgeTypes, FlowFrame, miniNodeTypes, pairEdges, pairNodes, planEdges, p
 const NOTES = {
   default: "React Flow's own bezier, coloured by xy-tokens",
   animated: "Edge.Animated: a bezier plus a travelling dot",
-  temporary: "Edge.Temporary: a dashed stroke in the ring colour",
+  temporary: "Edge.Temporary: a dashed stroke in the subtle ink",
 } as const;
 
 export function EdgePreview() {

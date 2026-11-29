@@ -113,7 +113,7 @@ export const spec: ComponentDocSpec = {
 const [selected, setSelected] = useState<Set<string>>(new Set());
 
 {selected.size > 0 && (
-  <div className="flex items-center justify-between gap-4 rounded-lg bg-muted px-4 py-2.5">
+  <div className="optical-band flex items-center justify-between rounded-lg bg-muted type-small">
     <span>{selected.size} selected</span>
     <Button size="sm" onClick={flagSelected}>Flag for review</Button>
   </div>
@@ -123,7 +123,7 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
   <TableCaption>Showing the 5 most recent transactions of 248.</TableCaption>
   <TableHeader>
     <TableRow>
-      <TableHead className="pr-0">
+      <TableHead>
         <Checkbox checked={allSelected} onCheckedChange={toggleAll} aria-label="Select all rows" />
       </TableHead>
       <TableHead>Type</TableHead>
@@ -136,7 +136,7 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
   </TableHeader>
   <TableBody>
     <TableRow data-state={selected.has(row.id) ? "selected" : undefined}>
-      <TableCell className="pr-0">
+      <TableCell>
         <Checkbox checked={selected.has(row.id)} onCheckedChange={(v) => toggleRow(row.id, !!v)} aria-label={\`Select \${row.detail}\`} />
       </TableCell>
       <TableCell>Deposit</TableCell>
@@ -159,16 +159,19 @@ const [selected, setSelected] = useState<Set<string>>(new Set());
       id: "states",
       title: "States",
       description:
-        "The three states every table that fetches its rows will meet. The header stays put in all of them, so the columns never shift when data lands. Loading is skeleton rows that take each cell's own typography, so they are exactly as tall as real rows; empty says what will appear and offers one way in; a failed load says what happened and offers a retry.",
-      label: "Loading, empty, error",
+        "Selected first: a selected row is more than the hover fill — it keeps bg-muted, reads in the nav weight and draws a hairline in the action ink around the whole row, so selected never reads as merely hovered. Then the three states every table that fetches its rows will meet. The header stays put in all of them, so the columns never shift when data lands. Loading is skeleton rows that take each cell's own typography, so they are exactly as tall as real rows; empty says what will appear and offers one way in; a failed load says what happened and offers a retry.",
+      label: "Selected, loading, empty, error",
       render: <TableStatesShowcase />,
-      source: `// Loading: same header, skeleton cells in each cell's own type, aria-busy on the table.
+      source: `// Selected: TanStack-style data-state (or aria-selected) — fill, nav weight and ring come with it.
+<TableRow data-state="selected">…</TableRow>
+
+// Loading: same header, skeleton cells in each cell's own type, aria-busy on the table.
 <Table aria-busy="true" aria-label="Transactions, loading">
   <TableHeader>…</TableHeader>
   <TableBody>
     {SKELETON_ROWS.map((key) => (
       <TableRow key={key}>
-        <TableCell className="pr-0"><Checkbox disabled aria-label="Select row" /></TableCell>
+        <TableCell><Checkbox disabled aria-label="Select row" /></TableCell>
         <TableCell><Skeleton className="h-(--lh) w-28" /></TableCell>
         <TableCell><Skeleton className="h-(--lh) w-36" /></TableCell>
         <TableCell className="type-number-base"><Skeleton className="ml-auto h-(--lh) w-20" /></TableCell>
@@ -372,7 +375,7 @@ import { Badge } from "@/components/ui/badge";
             <Meta
               items={[
                 { k: "TableHeader", v: "<thead>, with no rule under it. The header is set apart by type-label in the muted grey." },
-                { k: "TableBody", v: "<tbody>. No row rules: a hovered, selected or expanded row fills its cells bg-muted, rounded-l-md on the first cell and rounded-r-md on the last." },
+                { k: "TableBody", v: "<tbody>. No row rules: a hovered, selected or expanded (a cell holding [aria-expanded=true]) row fills its cells bg-muted, rounded-s-lg on the first cell and rounded-e-lg on the last — logical, so RTL rounds the other ends, and the container's own radius since the fill reaches its edge. A selected row also turns its cells' transparent hairlines action-ink, a ring around the whole row that costs no layout." },
                 {
                   k: "TableFooter",
                   v: "<tfoot>, exported but not used by the Preview or Data Table specimens above. Its cells fill bg-muted in type-nav, rounded at the row ends, for a totals row.",
@@ -388,7 +391,7 @@ import { Badge } from "@/components/ui/badge";
               items={[
                 {
                   k: "(styling)",
-                  v: "<tr> with no border of its own. The hover, expanded and data-[state=selected] fills are set by TableBody on the row's cells, so the fill can round at the row ends.",
+                  v: "<tr> with no border of its own. data-state=\"selected\" (TanStack-style) or aria-selected marks it selected: the row gets data-selected and the nav weight (type-nav), and TableBody draws the fill and the action-ink ring on its cells so both can round at the row ends.",
                 },
               ]}
             />
@@ -401,11 +404,11 @@ import { Badge } from "@/components/ui/badge";
               items={[
                 {
                   k: "TableHead",
-                  v: "<th>, left-aligned in type-label (12px, uppercase) and the muted grey. Pass className=\"text-right\" on numeric columns, paired with type-number-base on the cell.",
+                  v: "<th>, the same optical box as a cell (14/20, so a heading and its column's values start on one edge), text-start and vertically centred, with the label itself in type-label (12px, uppercase) and the muted grey. Pass className=\"text-right\" on numeric columns, paired with type-number-base on the cell.",
                 },
                 {
                   k: "TableCell",
-                  v: "<td>, top-aligned with whitespace-nowrap, px-3 py-2.75. Both TableHead and TableCell collapse their own padding when they contain a checkbox ([&:has([role=checkbox])]:pr-0).",
+                  v: "<td>, top-aligned with whitespace-nowrap: an optical-lg box (40px on one line, the text clearing the side by what it clears the top) with a transparent 1px hairline taken out of its padding by optical-bordered, which is what the selected ring colours. Both TableHead and TableCell drop their end padding when they contain a checkbox ([&:has([role=checkbox])]:pe-0) — pass no padding classes yourself.",
                 },
               ]}
             />
@@ -449,7 +452,7 @@ import { Badge } from "@/components/ui/badge";
                 },
                 {
                   k: "data-state=\"selected\"",
-                  v: "Visual only. It changes the row's background but sets no aria-selected — a caller that needs the selection announced must add aria-selected itself (the Data Table pattern's checkbox column is what actually carries the selection state to assistive tech).",
+                  v: "Visual only. It gives the row the fill, the nav weight and the action-ink ring but sets no aria-selected — a caller that needs the selection announced must add aria-selected itself (which draws the same look) (the Data Table pattern's checkbox column is what actually carries the selection state to assistive tech).",
                 },
               ]}
             />
@@ -468,7 +471,7 @@ import { Badge } from "@/components/ui/badge";
           body: (
             <Meta
               items={[
-                { k: "Table alone", v: "No keyboard interaction — there is nothing focusable in the Preview specimen above." },
+                { k: "Table alone", v: "No keyboard interaction of its own. In the Preview, Tab reaches what the caller placed in it: the select-all checkbox, the Amount sort button, then each row's checkbox." },
                 {
                   k: "Data Table pattern",
                   v: "Tab reaches the filter input, each column's sort button, the row checkboxes and the Previous/Next buttons in document order. Space/Enter on a sort button toggles that column's sort direction; Space toggles a checkbox.",
@@ -487,7 +490,7 @@ import { Badge } from "@/components/ui/badge";
         {
           body: (
             <p className="type-small text-muted-foreground">
-              Table wraps itself in <Code>{"<div data-slot=\"table-container\" className=\"relative w-full overflow-x-auto\">"}</Code>{" "}
+              Table wraps itself in <Code>{"<div data-slot=\"table-container\" className=\"relative w-full overflow-x-auto rounded-lg\">"}</Code>{" "}
               — every table scrolls horizontally on its own rather than
               overflowing the page, with no extra wrapper required at the call
               site.

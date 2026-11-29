@@ -24,12 +24,14 @@ export function SparkFieldSpecimen({
 
   return (
     <div className="flex w-full max-w-xl flex-col gap-4">
-      {/* The box must be `relative isolate`: the field fills it behind the content. */}
+      {/* The box must be `relative isolate`: the field fills it behind the content.
+          The Textarea keeps its own optical box and focus outline; it only goes
+          transparent so the sparks show through it. */}
       <div className="bg-muted relative isolate overflow-hidden rounded-xl">
         <SparkField active={armed} ref={sparks} />
         <Textarea
           aria-label="Message"
-          className="min-h-24 resize-none border-0 bg-transparent shadow-none focus-visible:ring-0"
+          className="resize-none bg-transparent"
           onBlur={() => setFocused(false)}
           onChange={() => sparks.current?.bump()}
           onFocus={() => setFocused(true)}

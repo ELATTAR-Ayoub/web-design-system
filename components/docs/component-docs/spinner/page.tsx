@@ -33,9 +33,10 @@ function requestWithdrawal() {
 }
 
 {status === "pending" && (
-  <span className="inline-flex items-center gap-2">
-    <Spinner aria-label="Requesting withdrawal" />
-    <span className="type-small text-muted-foreground">Requesting…</span>
+  // The sm Button's optical box (28), so the swap moves nothing.
+  <span role="status" className="optical optical-sm inline-flex items-center type-small text-muted-foreground">
+    <Spinner aria-hidden />
+    Requesting…
   </span>
 )}`,
     },
@@ -55,12 +56,11 @@ function requestWithdrawal() {
 
 export function RequestingWithdrawal() {
   return (
-    <span className="inline-flex items-center gap-2">
-      <Spinner aria-label="Requesting withdrawal" />
-      <span className="type-small text-muted-foreground">
-        Requesting withdrawal…
-      </span>
-    </span>
+    // A status line: the spinner is the first-line mark, the words wrap.
+    <p role="status" className="optical-mark type-small text-muted-foreground">
+      <Spinner aria-hidden />
+      Requesting withdrawal…
+    </p>
   );
 }`,
     },

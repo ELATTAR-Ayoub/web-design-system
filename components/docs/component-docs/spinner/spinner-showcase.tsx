@@ -30,15 +30,17 @@ export function SpinnerShowcase() {
           </Button>
         )}
         {status === "pending" && (
-          <span className="inline-flex items-center gap-2">
-            <Spinner aria-label="Requesting withdrawal" />
-            <span className="type-small text-muted-foreground">Requesting&hellip;</span>
+          // The sm Button's own optical box (28): swapping the button for the
+          // status moves nothing, and the glyph is the box's icon.
+          <span role="status" className="optical optical-sm inline-flex items-center type-small text-muted-foreground">
+            <Spinner aria-hidden />
+            Requesting&hellip;
           </span>
         )}
         {status === "done" && (
-          <span className="inline-flex items-center gap-2">
+          <span role="status" className="optical optical-sm glyph-sm inline-flex items-center type-small text-success-ink">
             <Icon icon={CheckCircle2} size="sm" tone="success" />
-            <span className="type-small text-success-ink">Requested</span>
+            Requested
           </span>
         )}
       </div>

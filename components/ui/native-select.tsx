@@ -10,10 +10,10 @@ type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
 }
 
 // The field box (optical-lg, or optical-md when sm) with the chevron in the
-// trailing icon slot. The select cannot hold an svg, so the slot is drawn by
-// hand from the same numbers: the end padding is one slot, 2·py + 1lh (the
-// glyph plus the space each side of it), and the chevron sits py + (lh − 16)/2
-// from the end: 10 + 2 = 12 (end-3) at default, 6 + 2 = 8 (end-2) at sm.
+// trailing icon slot. The select cannot hold an svg, so the end keeps one slot
+// free (`optical-reserve-end`, 2·py + 1lh) and the chevron is laid over it,
+// py + (lh − 16)/2 from the end: 10 + 2 = 12 (end-3) at default, 6 + 2 = 8
+// (end-2) at sm.
 function NativeSelect({
   className,
   size = "default",
@@ -29,7 +29,7 @@ function NativeSelect({
         data-slot="native-select"
         data-size={size}
         className={cn(
-          "optical appearance-none select-none pe-[calc(2*var(--py)+var(--lh))] data-[size=default]:optical-lg data-[size=sm]:optical-md data-[size=sm]:rounded-md",
+          "optical optical-reserve-end appearance-none select-none data-[size=default]:optical-lg data-[size=sm]:optical-md data-[size=sm]:rounded-md",
           fieldBoxClassName,
           "placeholder:text-muted-foreground"
         )}

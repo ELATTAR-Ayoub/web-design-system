@@ -38,6 +38,8 @@ import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { useChartMotion } from "@/components/ds/chart-motion";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { BadgeDot } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 const config = {
   desktop: { label: "Desktop", color: "var(--color-chart-1)" },
@@ -58,7 +60,7 @@ function Trend() {
       {/* Legend: real buttons reading the same ChartConfig the chart does. */}
       {Object.entries(config).map(([key, entry]) => (
         <Button key={key} variant="outline" size="sm" onClick={() => toggle(key)} aria-pressed={!hidden.has(key)}>
-          <span style={{ backgroundColor: hidden.has(key) ? "var(--color-muted-foreground)" : entry.color }} />
+          <BadgeDot style={{ color: hidden.has(key) ? "var(--color-muted-foreground)" : entry.color }} />
           {entry.label}
         </Button>
       ))}
@@ -409,6 +411,10 @@ const iconConfig = {
           body: (
             <Meta
               items={[
+                {
+                  k: "ChartTooltipContent surface",
+                  v: "An optical-row optical-lg panel on the ink surface (bg-ink-surface, ink foreground, muted ink labels) in both themes, rounded-lg with a large shadow, 192 to 288px wide. Values are type-nav with tabular figures.",
+                },
                 {
                   k: "ChartTooltipContent indicator",
                   v: "dot (default) · line · dashed. dashed conventionally marks a projection — do not spend it on a plain second series.",

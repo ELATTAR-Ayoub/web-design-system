@@ -2,8 +2,11 @@
 
 import { AGENT_STATES, AGENT_STATE_LABEL, AgentAvatar, type AgentState } from "@/components/agent";
 import { RUN_STATUS_LABEL, type RunStatus, type StepStatus } from "@/components/agent/core/run";
+import type { ConversationSummary } from "@/components/agent/core/conversations";
 import { STEP_STATUS_LABEL, StepStatusMark } from "@/components/agent/workspace/step-status";
+import { WorkspaceHistory } from "@/components/agent/workspace/workspace-history";
 import { DsSection, StateCell, StateGrid } from "@/components/ds/kit";
+import { Sidebar, SidebarProvider } from "@/components/ui/sidebar";
 
 const RUN_STATUSES: RunStatus[] = [
   "proposed", "queued", "running", "paused", "waiting_for_approval",
@@ -31,10 +34,10 @@ export function RunStatusAtlas() {
     <StateGrid cols={4}>
       {RUN_STATUSES.map((status) => (
         <StateCell key={status} label={RUN_STATUS_LABEL[status]} note={status}>
-          <div className="flex items-center gap-2">
+          <p className="optical-mark type-small text-muted-foreground">
             <StepStatusMark status={RUN_TO_STEP[status]} decorative />
-            <span className="type-small text-muted-foreground">{STEP_STATUS_LABEL[RUN_TO_STEP[status]]}</span>
-          </div>
+            {STEP_STATUS_LABEL[RUN_TO_STEP[status]]}
+          </p>
         </StateCell>
       ))}
     </StateGrid>
@@ -49,6 +52,43 @@ export function AvatarStateAtlas() {
           <AgentAvatar state={state} size="sm" />
         </StateCell>
       ))}
+    </StateGrid>
+  );
+}
+
+// A fixed clock, so the groups render the same on the server and the client.
+const NOW = Date.parse("2026-03-12T12:00:00Z");
+const HISTORY: ConversationSummary[] = [
+  { id: "q1", title: "Q1 revenue review", updatedAt: "2026-03-12T09:10:00Z" },
+  { id: "inv", title: "Overdue invoices", updatedAt: "2026-03-11T16:40:00Z" },
+  { id: "ret", title: "Retention cohort, March", updatedAt: "2026-03-08T11:00:00Z" },
+];
+const noop = () => {};
+
+// The real history panel in a static sidebar (collapsible="none"), so each
+// state renders without a transport or a viewport-sized shell.
+function HistoryCell({ items, loading = false }: { items: ConversationSummary[]; loading?: boolean }) {
+  return (
+    <SidebarProvider className="min-h-0 w-full">
+      <Sidebar collapsible="none" className="h-auto w-full rounded-xl">
+        <WorkspaceHistory activeId="q1" items={items} loading={loading} now={NOW} onNew={noop} onOpen={noop} />
+      </Sidebar>
+    </SidebarProvider>
+  );
+}
+
+export function HistoryStateAtlas() {
+  return (
+    <StateGrid cols={3}>
+      <StateCell label="loading" note="conversations.loading · skeleton rows at the rows' footprint, aria-busy">
+        <HistoryCell items={[]} loading />
+      </StateCell>
+      <StateCell label="empty" note="no conversations yet">
+        <HistoryCell items={[]} />
+      </StateCell>
+      <StateCell label="rest" note="grouped by age, the open one current">
+        <HistoryCell items={HISTORY} />
+      </StateCell>
     </StateGrid>
   );
 }
@@ -69,6 +109,13 @@ export function WorkspaceAtlas() {
         description="All 26 AgentState values — AgentAvatar and AGENT_STATE_LABEL."
       >
         <AvatarStateAtlas />
+      </DsSection>
+      <DsSection
+        id="atlas-history"
+        title="History states"
+        description="WorkspaceHistory — loading (conversations.loading), empty and grouped — the real panel the workspace puts in its Sidebar."
+      >
+        <HistoryStateAtlas />
       </DsSection>
     </div>
   );

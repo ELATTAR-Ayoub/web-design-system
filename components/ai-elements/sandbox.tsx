@@ -49,7 +49,7 @@ export const SandboxHeader = ({
     className={cn(
       // Vendored change: a sandbox is an ink surface in both themes, so its status pill sits on the ink surface like a badge on a figure.
       // The shared disclosure row on ink; the ring is inset because the card clips.
-      "group/disclosure optical optical-xl flex w-full items-center rounded-xl text-start text-ink-foreground transition-colors duration-fast ease-enter outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40 data-[state=open]:rounded-b-none [&_[data-slot=badge]]:bg-ink-surface [&_[data-slot=badge]]:text-ink-muted",
+      "disclosure-row optical optical-xl rounded-xl text-ink-foreground outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:rounded-b-none [&_[data-slot=badge]]:bg-ink-surface [&_[data-slot=badge]]:text-ink-muted",
       className
     )}
     {...props}
@@ -57,11 +57,7 @@ export const SandboxHeader = ({
     <Icon className="text-ink-muted" icon={Code} tone="inherit" />
     <span className="type-nav min-w-0 truncate">{title}</span>
     <span className="flex min-w-0 flex-1">{getStatusBadge(state)}</span>
-    <Icon
-      icon={ChevronDownIcon}
-      tone="inherit"
-      className="text-ink-muted transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
-    />
+    <Icon className="text-ink-muted" data-disclosure-chevron="" icon={ChevronDownIcon} tone="inherit" />
   </CollapsibleTrigger>
 );
 

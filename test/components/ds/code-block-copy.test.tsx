@@ -18,10 +18,10 @@ describe("CodeBlock copy control", () => {
 
   it("copying rolls the glyph to a check and confirms via a live toast — two signals", async () => {
     const user = setup();
-    const copy = vi.fn().mockResolvedValue(undefined);
+    const copy = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
     render(
       <>
-        <CodeBlock code="const x = 1;" language="ts" copy={copy} />
+        <CodeBlock code="const x = 1;" language="ts" />
         <Toaster />
       </>,
     );
@@ -39,10 +39,10 @@ describe("CodeBlock copy control", () => {
 
   it("ships the failure path: a rejected copy reports human copy with a next step", async () => {
     const user = setup();
-    const copy = vi.fn().mockRejectedValue(new Error("denied"));
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("denied"));
     render(
       <>
-        <CodeBlock code="const x = 1;" language="ts" copy={copy} />
+        <CodeBlock code="const x = 1;" language="ts" />
         <Toaster />
       </>,
     );

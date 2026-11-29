@@ -165,8 +165,8 @@ export function Reply() {
             <BubbleGroup className="w-full">
               <Bubble align="end" aria-busy="true">
                 <BubbleContent>Hold the strongest box.</BubbleContent>
-                <span role="status" className="flex items-center gap-1 self-end type-xsmall text-muted-foreground">
-                  <Spinner aria-hidden className="glyph-xs" />
+                <span role="status" className="optical-mark optical-xs glyph-xs self-end type-xsmall text-muted-foreground">
+                  <Spinner aria-hidden />
                   Sending…
                 </span>
               </Bubble>
@@ -205,8 +205,8 @@ export function Reply() {
       source: `// Sending: the bubble is unchanged; a caption under it carries the spinner.
 <Bubble align="end" aria-busy="true">
   <BubbleContent>Hold the strongest box.</BubbleContent>
-  <span role="status" className="flex items-center gap-1 self-end type-xsmall text-muted-foreground">
-    <Spinner aria-hidden className="glyph-xs" />
+  <span role="status" className="optical-mark optical-xs glyph-xs self-end type-xsmall text-muted-foreground">
+    <Spinner aria-hidden />
     Sending…
   </span>
 </Bubble>

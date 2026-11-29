@@ -167,15 +167,13 @@ export function OpticalSpecimen() {
               </Button>
             </Measured>
             <Measured>
-              {/* The badge has one system size; the size class is the only
-                  knob, so this is all it takes to scale it. */}
-              <Badge variant="success" className={size.badge}>
+              <Badge variant="success" size={size.badge}>
                 <Icon icon={BellIcon} size="xs" />
                 Live
               </Badge>
             </Measured>
             <Measured className="items-stretch">
-              <Alert className={size.alert}>
+              <Alert size={size.alert}>
                 <Icon icon={InfoIcon} size="md" />
                 <AlertTitle>Drops open at noon</AlertTitle>
                 <AlertDescription>The bell sits on the title&rsquo;s first line, however far this wraps.</AlertDescription>
@@ -188,8 +186,10 @@ export function OpticalSpecimen() {
   );
 }
 
+/* Each component's own size prop, never an optical class through className:
+   the heights stay on the ladder (badge 22 · 22 · 28, alert 32 · 32 · 44). */
 const SIZES = [
-  { label: "Small · 28", button: "xs", icon: "icon-xs", badge: "optical-xs", alert: "optical-md" },
-  { label: "Medium · 32", button: "sm", icon: "icon-sm", badge: "optical-sm", alert: "optical-lg" },
-  { label: "Large · 40", button: "default", icon: "icon", badge: "optical-md", alert: "optical-xl" },
+  { label: "Small · 28", button: "xs", icon: "icon-xs", badge: "default", alert: "sm" },
+  { label: "Medium · 32", button: "sm", icon: "icon-sm", badge: "default", alert: "sm" },
+  { label: "Large · 40", button: "default", icon: "icon", badge: "lg", alert: "default" },
 ] as const;

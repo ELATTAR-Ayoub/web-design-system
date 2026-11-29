@@ -190,6 +190,56 @@ describe("SidebarTrigger", () => {
   });
 });
 
+/*
+ * Reel 09: the toggle never moves. Pinned is the default — the trigger renders
+ * into the shell's fixed top-start slot whatever tree it was written in, so it
+ * has the same screen position expanded, collapsed and off-canvas.
+ */
+describe("SidebarTrigger pinning", () => {
+  it("is pinned by default: it lives in the shell's top-start slot, not where it was written", () => {
+    const { container } = render(shell());
+    const trigger = screen.getByRole("button", { name: "Collapse sidebar" });
+    expect(trigger).toHaveAttribute("data-pinned", "true");
+    const slot = container.querySelector('[data-slot="sidebar-trigger-slot"]')!;
+    expect(slot).toContainElement(trigger);
+    expect(slot.parentElement).toHaveAttribute("data-slot", "sidebar-wrapper");
+    expect(container.querySelector('[data-slot="sidebar-inset"]')).not.toContainElement(trigger);
+  });
+
+  it("stays in the same slot after toggling", async () => {
+    const user = setup();
+    const { container } = render(shell());
+    const slot = container.querySelector('[data-slot="sidebar-trigger-slot"]')!;
+    await user.click(screen.getByRole("button", { name: "Collapse sidebar" }));
+    const expand = await screen.findByRole("button", { name: "Expand sidebar" });
+    expect(slot).toContainElement(expand);
+  });
+
+  it("opts out with pinned={false} and renders where it was written", () => {
+    const { container } = render(
+      <SidebarProvider>
+        <Sidebar>
+          <SidebarContent />
+        </Sidebar>
+        <SidebarInset>
+          <SidebarTrigger pinned={false} />
+        </SidebarInset>
+      </SidebarProvider>,
+    );
+    const trigger = screen.getByRole("button", { name: "Collapse sidebar" });
+    expect(trigger).not.toHaveAttribute("data-pinned");
+    expect(container.querySelector('[data-slot="sidebar-inset"]')).toContainElement(trigger);
+  });
+
+  it("uses IconSwap as its one optical icon, with no wrapper", () => {
+    render(shell());
+    const trigger = screen.getByRole("button", { name: "Collapse sidebar" });
+    const glyph = trigger.querySelector(":scope > [data-optical-icon]");
+    expect(glyph).not.toBeNull();
+    expect(trigger.querySelectorAll(":scope > [data-optical-icon]")).toHaveLength(1);
+  });
+});
+
 describe("SidebarMenuButton", () => {
   /*
    * `data-active` is a styling hook. It reaches CSS and it reaches nothing

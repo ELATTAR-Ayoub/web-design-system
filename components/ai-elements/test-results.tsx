@@ -305,13 +305,6 @@ export const TestSuite = ({
   );
 };
 
-// The ai-elements disclosure row (same recipe as tool, reasoning, file tree):
-// leading icon, label, trailing chevron, all spaced by the optical box.
-const disclosureRow =
-  "group/disclosure optical optical-md flex w-full items-center rounded-xl text-start transition-colors duration-fast ease-enter outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40";
-const disclosureChevron =
-  "transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180";
-
 export type TestSuiteNameProps = ComponentProps<typeof CollapsibleTrigger>;
 
 export const TestSuiteName = ({
@@ -323,12 +316,16 @@ export const TestSuiteName = ({
 
   return (
     <CollapsibleTrigger
-      className={cn(disclosureRow, "rounded-lg", className)}
+      className={cn(
+        // The shared disclosure row: status, label, trailing chevron.
+        "disclosure-row optical optical-md rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className
+      )}
       {...props}
     >
       <StatusIcon status={status} />
       <span className="type-nav min-w-0 flex-1 truncate">{children ?? name}</span>
-      <Icon className={disclosureChevron} icon={ChevronDownIcon} tone="muted" />
+      <Icon data-disclosure-chevron="" icon={ChevronDownIcon} tone="muted" />
     </CollapsibleTrigger>
   );
 };

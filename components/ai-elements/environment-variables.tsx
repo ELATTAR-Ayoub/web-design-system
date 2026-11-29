@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Switch } from "@/components/ui/switch";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 import { CheckIcon, CircleAlertIcon, CopyIcon, EyeIcon, EyeOffIcon } from "lucide-react";
 import type { ComponentProps, HTMLAttributes } from "react";
@@ -12,9 +13,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 
@@ -270,8 +269,6 @@ export const EnvironmentVariableCopyButton = ({
   className,
   ...props
 }: EnvironmentVariableCopyButtonProps) => {
-  const [state, setState] = useState<"idle" | "copied" | "error">("idle");
-  const timeoutRef = useRef<number>(0);
   const { name, value } = useContext(EnvironmentVariableContext);
 
   const getTextToCopy = useCallback((): string => {
@@ -283,40 +280,11 @@ export const EnvironmentVariableCopyButton = ({
     return formatMap[copyFormat]();
   }, [name, value, copyFormat]);
 
-  // Vendored change: a failed copy shows on the button (alert glyph, "try
-  // again" name) as well as through `onError`, then returns to idle.
-  const settle = useCallback(
-    (next: "copied" | "error") => {
-      setState(next);
-      window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = window.setTimeout(() => setState("idle"), timeout);
-    },
-    [timeout]
-  );
-
-  const copyToClipboard = useCallback(async () => {
-    if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
-      onError?.(new Error("Clipboard API not available"));
-      settle("error");
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(getTextToCopy());
-      settle("copied");
-      onCopy?.();
-    } catch (error) {
-      onError?.(error as Error);
-      settle("error");
-    }
-  }, [getTextToCopy, onCopy, onError, settle]);
-
-  useEffect(
-    () => () => {
-      window.clearTimeout(timeoutRef.current);
-    },
-    []
-  );
+  // Vendored change: a failed copy shows on the button as well as through
+  // `onError`, then returns to idle.
+  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+  const state = status === "failed" ? "error" : status;
+  const copyToClipboard = useCallback(() => copy(getTextToCopy()), [copy, getTextToCopy]);
 
   const label = {
     copied: `${name} copied`,

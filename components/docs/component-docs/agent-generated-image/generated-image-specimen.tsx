@@ -16,16 +16,26 @@ const STAGE_NAMES: Record<ImageStage, string> = {
   error: "Error",
 };
 
+const noop = () => {};
+
 function Picture() {
   const src = React.useMemo(() => heroImageUrl(), []);
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt="A dusk landscape with three ranges of hills" />;
 }
 
-export function GeneratedImageStill({ stage, withImage = true }: { stage: ImageStage; withImage?: boolean }) {
+export function GeneratedImageStill({
+  stage,
+  withImage = true,
+  retry = true,
+}: {
+  stage: ImageStage;
+  withImage?: boolean;
+  retry?: boolean;
+}) {
   return (
     <div className="mx-auto w-full max-w-64">
-      <GeneratedImage stage={stage} onRetry={stage === "error" ? () => {} : undefined}>
+      <GeneratedImage stage={stage} onRetry={retry ? noop : undefined}>
         {withImage ? <Picture /> : null}
       </GeneratedImage>
     </div>

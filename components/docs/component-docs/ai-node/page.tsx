@@ -61,7 +61,7 @@ const nodeTypes = {
       <NodeContent>
         <p className="type-small text-muted-foreground">{data.step.detail}</p>
       </NodeContent>
-      <NodeFooter className="justify-between gap-2">
+      <NodeFooter className="justify-between">
         <span className="type-small">Running</span>
       </NodeFooter>
     </Node>
@@ -72,16 +72,17 @@ const nodeTypes = {
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "A node is a card; it has no interactive states of its own. Selection and dragging are React Flow's, applied to the wrapper around it.",
+      description: "A node is a card. Selection and keyboard focus are React Flow's, marked on the wrapper around it; Node draws them on the card itself.",
       blocks: [
         { body: <NodeStateGrid /> },
         {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: a bordered card; the header and footer sit on the secondary surface with a hairline between them and the body.{" "}
-                <strong>hover</strong>, <strong>pressed</strong>: N/A — the node is not a control. In the workflow dialog a click selects it, and that selection is React Flow&apos;s (it outlines the wrapper through xy-tokens), not Node&apos;s.{" "}
-                <strong>focus-visible</strong>: the focusable element is React Flow&apos;s node wrapper (tabIndex 0), not Node itself; the controls inside it keep their own rings.{" "}
+                <strong>rest</strong>: a filled rounded-2xl card on the page colour with a small shadow, no border and no rules; header, body and footer are spaced, not divided.{" "}
+                <strong>hover</strong>: the card rises 2px (<code className="type-code">hover:-translate-y-0.5</code>) on the fast step. <strong>pressed</strong>: N/A — the node is not a control.{" "}
+                <strong>selected</strong>: when React Flow marks the wrapper <code className="type-code">.selected</code> (a click in the workflow dialog), the card takes a 2px ring in the ring colour.{" "}
+                <strong>focus-visible</strong>: the focusable element is React Flow&apos;s node wrapper (tabIndex 0); while it has keyboard focus the card draws the same 2px ring. The controls inside keep their own rings.{" "}
                 <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A in the node — a step&apos;s status is content, written by the caller into the footer, with a status mark and a word, never a colour alone.{" "}
                 <strong>disabled</strong>: N/A — a locked node is made on the node object (<code className="type-code">draggable</code>, <code className="type-code">connectable</code>, <code className="type-code">deletable</code> false), as the workflow dialog does.{" "}
                 <strong>empty</strong>: every part is optional; a body-only node keeps its rounded corners because the radius sits on the card.
@@ -103,7 +104,7 @@ const nodeTypes = {
             <Meta
               items={[
                 { k: "handles", v: "{ target: boolean; source: boolean }, required — target draws a left-hand Handle (type target), source a right-hand one (type source)." },
-                { k: "className?", v: "string — merged after node-container relative size-full h-auto w-sm gap-0 rounded-md p-0. Pass a width here." },
+                { k: "className?", v: "string — merged after node-container relative w-sm gap-0 rounded-2xl border-0 bg-background p-0 shadow-sm ring-0, a 2px hover rise, and a 2px ring while the wrapper is .selected or keyboard-focused. Pass a width here." },
                 { k: "children?", v: "ReactNode — the parts below, in order." },
                 { k: "…rest", v: "The props of Card (size?: default or sm, and any div attribute)." },
               ]}
@@ -128,7 +129,7 @@ const nodeTypes = {
         },
         {
           label: "NodeContent",
-          body: <Meta items={[{ k: "className?", v: "string — merged after p-3." }, { k: "…rest", v: "The props of CardContent." }]} />,
+          body: <Meta items={[{ k: "className?", v: "string — merged after px-4 py-2." }, { k: "…rest", v: "The props of CardContent." }]} />,
         },
         {
           label: "NodeFooter",
@@ -154,8 +155,8 @@ const nodeTypes = {
                 { k: "Keyboard", v: "Tab reaches each node; Enter or Space selects it; arrow keys move a draggable node. Controls inside a node (a field, a button) are ordinary tab stops after the wrapper." },
                 { k: "Handles", v: "Handles are pointer targets with no keyboard path, and are small by xyflow's design. A graph that has to be edited should not rely on dragging between them alone; the workflow dialog sets connectable false and offers an Edit step button on the node toolbar instead." },
                 { k: "Target size", v: "A button inside a node follows the usual rule — a 32px Button sm only beside other small controls, as in the node toolbar; a lone icon button is 40px or more." },
-                { k: "Colour and status", v: "Text sits on card or secondary surfaces with foreground and muted-foreground roles. Never signal a step's status by colour alone: pair the footer's mark with a word." },
-                { k: "Motion", v: "Node has none. React Flow moves the wrapper when it is dragged or the view changes." },
+                { k: "Colour and status", v: "Text sits on the page-colour card with foreground and muted-foreground roles; the selected and focus ring is the ring colour. Never signal a step's status by colour alone: pair the footer's mark with a word." },
+                { k: "Motion", v: "The 2px hover rise and the ring are transitions on the fast step, which the blanket reduced-motion rule collapses. React Flow moves the wrapper when it is dragged or the view changes." },
               ]}
             />
           ),
@@ -175,9 +176,11 @@ const nodeTypes = {
               the title and &ldquo;Step n of N&rdquo; in the header, the detail in the
               body, the status and duration in the footer. Node is a Card with the
               handles React Flow needs, so it reads as the same surface as every
-              other card. It was vendored without changes to its markup — only the
-              Card underneath it was restyled; the handles&apos; colours come from
-              xy-tokens on the Canvas.
+              other card. Vendored change: selected and keyboard-focused read on
+              the card itself — xyflow marks them on its wrapper (.selected, focus),
+              which upstream left unstyled — and the card is filled on the page
+              colour with no border. The handles&apos; colours come from xy-tokens on
+              the Canvas.
             </Note>
           ),
         },

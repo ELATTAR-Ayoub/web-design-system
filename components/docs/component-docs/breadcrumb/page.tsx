@@ -177,7 +177,8 @@ export function PackTrail() {
             <Meta
               items={[
                 { k: "asChild", v: "boolean. Renders the single child via Radix Slot instead of an <a> — for a Link from next/link, for instance." },
-                { k: "...props", v: "Every native <a> attribute (href, target, etc.), forwarded directly." },
+                { k: "children", v: "The label, optionally after a leading glyph: a raw svg child takes the 14px crumb glyph size (glyph-sm), an <Icon> its own size." },
+                { k: "...props", v: "Every native <a> attribute (href, target, etc.), forwarded directly. Muted at rest, the foreground on hover, the system focus outline on focus-visible." },
               ]}
             />
           ),
@@ -241,8 +242,8 @@ export function PackTrail() {
               <p>
                 <strong>focus-visible</strong> and <strong>pressed</strong> belong to{" "}
                 <Code>BreadcrumbLink</Code>, not to <Code>Breadcrumb</Code> itself — it is a
-                real <Code>&lt;a&gt;</Code> and inherits the platform&rsquo;s own focus ring and
-                press behaviour. <strong>loading</strong>, <strong>success</strong>,{" "}
+                real <Code>&lt;a&gt;</Code>: focus-visible draws the system 2px focus outline
+                (outline-ring, offset 2px) and pressing follows the platform. <strong>loading</strong>, <strong>success</strong>,{" "}
                 <strong>error</strong> and <strong>empty</strong> are N/A: a breadcrumb moves
                 you somewhere, and the outcome belongs to the destination, not to the trail
                 you left.
@@ -264,7 +265,7 @@ export function PackTrail() {
                 { k: "Root", v: 'The nav carries aria-label="breadcrumb", so it is announced as a named landmark distinct from the page\'s primary navigation.' },
                 { k: "Current page", v: 'BreadcrumbPage carries aria-current="page" and aria-disabled and is not a link — the current step must not be the only breadcrumb-labelled control on the page that is also clickable to itself.' },
                 { k: "Separator", v: 'role="presentation" aria-hidden, so a screen reader does not announce the glyph between items.' },
-                { k: "Ellipsis", v: 'role="presentation" aria-hidden on the glyph, with a visually-hidden "More pages" label for the wrapper.' },
+                { k: "Ellipsis", v: 'role="presentation" aria-hidden on the wrapper, which also carries a visually-hidden "More" label; since the wrapper is hidden, a caller that turns it into a menu trigger names that trigger itself.' },
               ]}
             />
           ),
@@ -311,7 +312,7 @@ export function PackTrail() {
                 },
                 {
                   k: "RTL",
-                  v: "Shown live under Examples above — the same composition, unmirrored markup, reads correctly right-to-left because the chevron separator and layout are driven by logical properties rather than a hand-authored LTR assumption.",
+                  v: "Shown live under Examples above — the same composition, unmirrored markup, reads correctly right-to-left: the flex row follows the direction and the separator's chevron turns 180 degrees under rtl.",
                 },
                 {
                   k: "Measured",

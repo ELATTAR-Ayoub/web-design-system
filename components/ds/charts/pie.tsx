@@ -28,6 +28,7 @@ import {
   PIE_MONTHS_DESKTOP,
   PIE_MONTHS_MOBILE,
   PLOT,
+  CENTER_VALUE,
 } from "./data";
 import { ChartFigure } from "./source";
 
@@ -263,7 +264,7 @@ export function PieDonutText() {
                 if (viewBox && "cx" in viewBox && "cy" in viewBox) {
                   return (
                     <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
-                      <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground type-number-xl">
+                      <tspan x={viewBox.cx} y={viewBox.cy} className={CENTER_VALUE}>
                         {totalVisitors.toLocaleString()}
                       </tspan>
                       <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} className="fill-muted-foreground">
@@ -397,7 +398,7 @@ export function PieInteractive() {
                 if (viewBox && "cx" in viewBox && "cy" in viewBox) {
                   return (
                     <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
-                      <tspan x={viewBox.cx} y={viewBox.cy} className="fill-foreground type-number-xl">
+                      <tspan x={viewBox.cx} y={viewBox.cy} className={CENTER_VALUE}>
                         {PIE_MONTHS_DESKTOP[activeIndex].desktop.toLocaleString()}
                       </tspan>
                       <tspan x={viewBox.cx} y={(viewBox.cy ?? 0) + 24} className="fill-muted-foreground">

@@ -20,7 +20,7 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "icon-swap",
   omitted: {
-    responsive: "IconSwap's box comes from the className the caller sizes it with (size-5, size-6, ...), not a breakpoint or container query, and overflow-hidden clips the strip to that box — there is nothing about the roll or the grid cell that reflows differently across widths, 200% zoom or RTL.",
+    responsive: "IconSwap's box is size-(--icon-size): the glyph size of the optical box it sits in (16px by default), or a glyph-* class on the swap itself — not a breakpoint or container query — and overflow-hidden clips the strip to that box. Nothing about the roll or the grid cell reflows differently across widths, 200% zoom or RTL.",
   },
   sections: [
     {
@@ -28,7 +28,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "IconSwap renders every icon in the set as a physical strip, stacked in the same grid cell, and only the active one is visible — advancing rolls the strip up, going back rolls it down. Two independent controls to flip: play/pause, and a sort-direction toggle. Put it inside a Button as the child, not beside one.",
+        "IconSwap renders every icon in the set as a physical strip, stacked in the same grid cell, and only the active one is visible — advancing rolls the strip up, going back rolls it down. Two independent controls to flip: play/pause, and a sort-direction toggle. Put it inside a Button as a direct child, not beside one and not in a wrapper span: IconSwap is itself an optical icon (data-optical-icon), so the Button gives it the glyph slot, the inset and its --icon-size, and an icon-only button stays square.",
       label: "Play / pause, and a sort toggle",
       render: (
         <Row>
@@ -42,7 +42,7 @@ export const spec: ComponentDocSpec = {
     play: <Icon icon={Play} size="lg" tone="inherit" />,
     pause: <Icon icon={Pause} size="lg" tone="inherit" />,
   }}
-  className="size-6"
+  className="glyph-lg"
 />
 
 <IconSwap
@@ -51,7 +51,7 @@ export const spec: ComponentDocSpec = {
     desc: <Icon icon={ArrowDownNarrowWide} size="sm" tone="inherit" />,
     asc: <Icon icon={ArrowUpNarrowWide} size="sm" tone="inherit" />,
   }}
-  className="size-4"
+  className="glyph-sm"
 />`,
     },
     {
@@ -79,7 +79,7 @@ function PlayButton({ playing, onToggle }: { playing: boolean; onToggle: () => v
           play: <Icon icon={Play} size="lg" tone="inherit" />,
           pause: <Icon icon={Pause} size="lg" tone="inherit" />,
         }}
-        className="size-6"
+        className="glyph-lg"
       />
     </Button>
   );
@@ -102,7 +102,6 @@ function PlayButton({ playing, onToggle }: { playing: boolean; onToggle: () => v
       source: `<IconSwap
   active={view}
   icons={{ grid: <Icon icon={LayoutGrid} .../>, list: <Icon icon={Rows3} .../> }}
-  className="size-5"
 />`,
     },
     {
@@ -118,7 +117,8 @@ function PlayButton({ playing, onToggle }: { playing: boolean; onToggle: () => v
               items={[
                 { k: "active", v: "string — the key of icons currently shown. Must match one of the keys in the icons object." },
                 { k: "icons", v: "Record<string, React.ReactNode> — the full set, in strip order. The first key given sits at the top of the wheel." },
-                { k: "className", v: "string — sizes the swap surface (e.g. size-5, size-6); each icon inside should be sized to match." },
+                { k: "className", v: "string — merged onto the root span. The box is size-(--icon-size), inherited from the host optical box (a Button's 16px by default); to change it, pass a glyph-* class (glyph-sm 14, glyph-lg 20, …) rather than a size-* class, and size each Icon inside to match." },
+                { k: "data-optical-icon", v: "Fixed on the root, so inside any optical box the swap takes the icon slot and inset exactly as a bare svg would. No wrapper span is needed or wanted." },
               ]}
             />
           ),
@@ -143,7 +143,7 @@ function PlayButton({ playing, onToggle }: { playing: boolean; onToggle: () => v
                       play: <Icon icon={Play} size="lg" tone="inherit" />,
                       pause: <Icon icon={Pause} size="lg" tone="inherit" />,
                     }}
-                    className="size-6"
+                    className="glyph-lg"
                   />
                   <span className="type-small text-muted-foreground">
                     play → pause rolls up
@@ -156,7 +156,7 @@ function PlayButton({ playing, onToggle }: { playing: boolean; onToggle: () => v
                       play: <Icon icon={Play} size="lg" tone="inherit" />,
                       pause: <Icon icon={Pause} size="lg" tone="inherit" />,
                     }}
-                    className="size-6"
+                    className="glyph-lg"
                   />
                   <span className="type-small text-muted-foreground">
                     pause → play rolls down

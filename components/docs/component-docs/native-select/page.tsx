@@ -105,9 +105,10 @@ export function CountryField() {
           body: (
             <Meta
               items={[
-                { k: "size", v: '"sm" | "default" (default). Sets the min-height rung, matching Select and Input.' },
-                { k: "disabled", v: "Native boolean. The wrapper drops to 50% opacity via has-[select:disabled]." },
-                { k: "aria-invalid", v: "Native ARIA boolean. Switches the border to destructive and adds a destructive focus ring." },
+                { k: "size", v: '"sm" | "default" (default). Picks the optical rung: optical-lg (40px) at default, optical-md (32px, rounded-md) at sm — the same field box as Input.' },
+                { k: "disabled", v: "Native boolean. The select drops to 40% opacity with a not-allowed cursor, and the chevron dims with it via group-has-[select:disabled]." },
+                { k: "aria-invalid", v: "Native ARIA boolean. Draws a 1.5px destructive ring on the filled field (there is no border to recolour)." },
+                { k: "data-valid", v: "Set to \"true\" once the caller has checked the value; draws the 1.5px success ring shared with Input." },
                 { k: "...props", v: "Every other native <select> attribute (value, onChange, name, required, multiple, etc.), forwarded directly." },
               ]}
             />
@@ -157,6 +158,11 @@ export function CountryField() {
                   <NativeSelectOption value="us">United States</NativeSelectOption>
                 </NativeSelect>
               </StateCell>
+              <StateCell label="success" note='data-valid="true"'>
+                <NativeSelect data-valid="true" aria-label="Success" defaultValue="us">
+                  <NativeSelectOption value="us">United States</NativeSelectOption>
+                </NativeSelect>
+              </StateCell>
               <StateCell label="disabled">
                 <NativeSelect disabled aria-label="Disabled" defaultValue="us">
                   <NativeSelectOption value="us">United States</NativeSelectOption>
@@ -169,10 +175,11 @@ export function CountryField() {
           body: (
             <Note tone="action" title="Reading the N/A rows">
               <p>
-                <strong>pressed</strong>, <strong>loading</strong> and{" "}
-                <strong>success</strong> are N/A for the same reasons as Select:
-                the control opens the OS picker rather than drawing its own
-                pressed state, and choosing an option is synchronous.
+                <strong>pressed</strong> and <strong>loading</strong> are N/A
+                for the same reasons as Select: the control opens the OS picker
+                rather than drawing its own pressed state, and choosing an
+                option is synchronous. <strong>hover</strong> fills the field
+                with the accent, as Input does.
               </p>
               <p className="mt-2">
                 <strong>empty</strong> is N/A: a native <Code>{"<select>"}</Code>{" "}
@@ -206,7 +213,7 @@ export function CountryField() {
                 },
                 {
                   k: "Target size",
-                  v: "Default min-h-10 (40px), sm rung min-h-8 (32px) — same ladder as Select and Input; both are exempt from --size-target-min for the same reason Input is: the target is the field's full width, not a fixed-size icon.",
+                  v: "Default optical-lg (40px), sm optical-md (32px) — same ladder as Select and Input; both are exempt from --size-target-min for the same reason Input is: the target is the field's full width, not a fixed-size icon.",
                 },
               ]}
             />
@@ -247,7 +254,7 @@ export function CountryField() {
               items={[
                 {
                   k: "The field",
-                  v: "The wrapper is w-fit and the select itself min-h-10 (min-h-8 at size=\"sm\") w-full min-w-0, so it sizes to its own longest option text rather than a fixed width — it shrinks and grows with its container's font size and available space, with no breakpoint of its own.",
+                  v: "The wrapper is w-fit and the select itself an optical-lg box (optical-md at size=\"sm\") with w-full min-w-0, the end padding reserving one icon square for the chevron, so it sizes to its own longest option text rather than a fixed width — it shrinks and grows with its container's font size and available space, with no breakpoint of its own.",
                 },
                 {
                   k: "The popup",

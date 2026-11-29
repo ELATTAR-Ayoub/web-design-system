@@ -80,20 +80,13 @@ export const PackageInfoChangeType = ({
   }
 
   return (
-    // A status pill: the state dot is the pill's optical icon.
     <Badge
       className={className}
       data-state={changeType}
+      dot
       variant={changeTypeVariants[changeType]}
       {...props}
     >
-      <span
-        aria-hidden
-        className="glyph-xs inline-flex items-center justify-center"
-        data-optical-icon
-      >
-        <span className="size-1.75 rounded-full bg-current" />
-      </span>
       {children ?? changeType.charAt(0).toUpperCase() + changeType.slice(1)}
     </Badge>
   );

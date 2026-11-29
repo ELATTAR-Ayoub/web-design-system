@@ -66,7 +66,7 @@ const moveInTree = (event: React.KeyboardEvent<HTMLElement>) => {
 // last. The tree pads by 8px inside its 18px corners, so rows take 10px.
 const rowClass = (selected: boolean) =>
   cn(
-    "optical optical-xl glyph-sm flex w-full cursor-pointer items-center rounded-lg text-start text-muted-foreground transition-colors duration-fast ease-enter hover:bg-accent hover:text-foreground",
+    "disclosure-row optical optical-xl glyph-sm cursor-pointer rounded-lg text-muted-foreground hover:text-foreground",
     selected && "bg-background text-foreground type-nav shadow-sm hover:bg-background"
   );
 

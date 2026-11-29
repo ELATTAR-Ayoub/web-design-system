@@ -28,6 +28,9 @@ export type DangerZoneProps = {
   loading?: boolean;
 };
 
+/** The muted line under a danger-zone row's title. */
+const DESCRIPTION = "type-small mt-1 max-w-md text-muted-foreground";
+
 const DEFAULT_DELETE = () =>
   new Promise<void>((resolve) => setTimeout(resolve, 1400));
 
@@ -81,7 +84,7 @@ export function DangerZone({
           <>
             <div className="min-w-0">
               <p className="type-body text-foreground">Delete account</p>
-              <p className="type-small mt-1 max-w-md text-muted-foreground">
+              <p className={DESCRIPTION}>
                 Your workspace, its members and every file in it are removed
                 immediately. This cannot be undone.
               </p>
@@ -148,7 +151,7 @@ function DeletedRow() {
   return (
     <div className="anim-enter min-w-0">
       <p className="type-body text-foreground">Account deleted</p>
-      <p className="type-small mt-1 max-w-md text-muted-foreground">
+      <p className={DESCRIPTION}>
         Deleted a moment ago. You will be signed out of every device shortly.
       </p>
     </div>
@@ -162,7 +165,7 @@ function DangerZoneRowSkeleton() {
         <p className="type-body">
           <Skeleton as="span" className="h-4 w-36 align-middle" />
         </p>
-        <p className="type-small mt-1 max-w-md text-muted-foreground">
+        <p className={DESCRIPTION}>
           <Skeleton as="span" className="h-3.5 w-72 align-middle" />
         </p>
       </div>

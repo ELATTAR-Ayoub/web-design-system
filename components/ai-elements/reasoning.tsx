@@ -178,7 +178,7 @@ export const ReasoningTrigger = memo(
           // The quiet disclosure row (reasoning, chain of thought, task): a
           // small-text optical row that fills on hover; `after:` stretches the
           // ~28px row to a 44px target without moving the layout.
-          "group/disclosure optical optical-sm relative flex w-full items-center rounded-lg text-start type-small text-muted-foreground transition-colors duration-fast ease-enter outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+          "disclosure-row optical optical-sm relative rounded-lg type-small text-muted-foreground outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
           className
         )}
         {...props}
@@ -189,7 +189,7 @@ export const ReasoningTrigger = memo(
             <span className="min-w-0 flex-1 truncate">
               {getThinkingMessage(isStreaming, duration)}
             </span>
-            <Icon className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180" icon={ChevronDownIcon} tone="inherit" />
+            <Icon data-disclosure-chevron="" icon={ChevronDownIcon} tone="inherit" />
           </>
         )}
       </CollapsibleTrigger>

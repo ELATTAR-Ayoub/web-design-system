@@ -42,7 +42,7 @@ const [shipping, setShipping] = useState("standard");
 
 <ContextMenu>
   <ContextMenuTrigger asChild>
-    <div className="grid h-40 place-items-center rounded-lg border">Right-click me</div>
+    <div className="grid h-40 place-items-center rounded-lg bg-muted">Right-click me</div>
   </ContextMenuTrigger>
   <ContextMenuContent className="w-60">
     <ContextMenuItem>
@@ -268,6 +268,7 @@ export function CardContextMenu({ children }: { children: React.ReactNode }) {
                   k: "collisionPadding",
                   v: 'number. Default: 8. A context menu opens at the pointer rather than against a trigger box, so at a narrow viewport an uncapped panel can run past the screen edge — collisionPadding is the primitive\'s own answer to that, not a re-implementation.',
                 },
+                { k: "Panel", v: "The shared menu panel from dropdown-menu.tsx: rounded-xl bg-popover with p-1.5 and shadow-lg, no border. Every row is an optical-md box (32px at 14/20 text) with a rounded-md corner, concentric with the panel; rows rest in muted ink and take bg-accent with foreground ink when highlighted, destructive rows are destructive ink on a bg-destructive/10 highlight, disabled rows are 40% opacity." },
                 { k: "...props", v: "Every Radix ContextMenuPrimitive.Content prop, forwarded directly." },
               ]}
             />
@@ -279,7 +280,7 @@ export function CardContextMenu({ children }: { children: React.ReactNode }) {
             <Meta
               items={[
                 { k: "variant", v: '"default" | "destructive". Default: "default". Destructive items go last, after a separator.' },
-                { k: "inset", v: "boolean. Adds left padding to align with items that carry an indicator." },
+                { k: "inset", v: "boolean. Reserves one icon slot at the start (optical-reserve-start), so an item with no leading icon lines its text up with items that have one. Logical, so it mirrors under RTL." },
                 { k: "disabledReason", v: "Why a disabled item can't be chosen, surfaced via components/ui/disabled.tsx (aria mode — the row is a Radix role=\"menuitem\" div, not a native-disableable element): an always-on aria-describedby plus a click/tap-reachable popover beside the row, without disturbing arrow-key navigation." },
               ]}
             />
@@ -292,6 +293,8 @@ export function CardContextMenu({ children }: { children: React.ReactNode }) {
               items={[
                 { k: "checked", v: "boolean, for ContextMenuCheckboxItem — controlled." },
                 { k: "value", v: "string, for ContextMenuRadioItem — its value within the enclosing ContextMenuRadioGroup." },
+                { k: "inset", v: "boolean. Same alignment role as on ContextMenuItem." },
+                { k: "Indicator", v: "Fixed: a trailing check (text-action-ink) in a slot that is always there, at the row's inline end — the row keeps its width whether or not it is checked, and a checked row's text turns text-foreground." },
                 { k: "disabledReason", v: "Same reason surface as ContextMenuItem." },
               ]}
             />
@@ -367,11 +370,11 @@ export function CardContextMenu({ children }: { children: React.ReactNode }) {
               items={[
                 {
                   k: "Collision-aware sizing",
-                  v: "ContentContent's max-h and max-w read Radix's own --radix-context-menu-content-available-height/-width, recalculated against collisionPadding (8px) on open — a right-click near the edge of a 375px screen gets a panel clamped to what is actually left, not one that runs off it.",
+                  v: "ContextMenuContent's max-h and max-w read Radix's own --radix-context-menu-content-available-height/-width, recalculated against collisionPadding (8px) on open — a right-click near the edge of a 375px screen gets a panel clamped to what is actually left, not one that runs off it.",
                 },
                 {
                   k: "Side flip",
-                  v: "data-[side=*] slide-in classes cover all four sides, because Radix can flip the panel to whichever side of the pointer has room — bottom is only the common case, not the only one.",
+                  v: "Radix can flip the panel to whichever side of the pointer has room — bottom is only the common case, not the only one — and the anim-open / anim-close motion grows from --radix-context-menu-content-transform-origin, so it reads from the pointer on whichever side the panel lands.",
                 },
                 {
                   k: "Internal scroll",

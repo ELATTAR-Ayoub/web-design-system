@@ -58,7 +58,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>loading</strong>: the only state it has. A gradient from the muted foreground to the agent colour sweeps across the text
+                <strong>loading</strong>: the only state it has. A gradient from the muted foreground to the full foreground sweeps across the text
                 (<code className="type-code">anim-shimmer-text</code>), forever, until the caller unmounts it. <strong>rest</strong>: N/A, there is
                 no still version; to stop it, render ordinary text instead. <strong>hover</strong>, <strong>focus-visible</strong> and{" "}
                 <strong>pressed</strong>: N/A, it is not interactive. <strong>disabled</strong>: N/A for the same reason.{" "}
@@ -118,7 +118,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "Semantics", v: "A p, span or whatever as names. It has no role, no aria-live and no aria-busy, so a screen reader does not announce that work started or stopped. Put the status text in a real live region if it must be announced; the workspace shows it inside its own status rows." },
-                { k: "Contrast", v: "The sweep runs from --muted-foreground through --agent and back, in the system's own tokens (the gradient is defined in styles/motion.css). The agent colour is the fill shade rather than an -ink shade, so check the pair you place it on if it carries small text." },
+                { k: "Contrast", v: "The sweep runs from --muted-foreground through --foreground and back, in the system's own tokens (the gradient is defined in styles/motion.css), so every point of the sweep is one of the two text colours; there is no hue in it." },
                 { k: "Keyboard", v: "Not interactive, no tab stop." },
                 { k: "Motion", v: "It is a CSS animation (anim-shimmer-text, timed by --duration-shimmer on --ease-move), so the blanket prefers-reduced-motion rule in styles/motion.css stops it. The vendored version it replaces was driven by JavaScript and ignored that preference." },
               ]}

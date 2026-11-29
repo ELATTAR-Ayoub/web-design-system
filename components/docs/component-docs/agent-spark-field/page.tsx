@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A prompt box set to Max effort. Click into it and the box tints in the agent colour and sparks rise from its floor; type and they speed up and flare on every key. Lower the effort or click away and it stops. With reduced motion it never starts.",
+        "A prompt box set to Max effort. Click into it and the box takes the muted fill and grey sparks rise from its floor; type and they speed up and flare on every key. Lower the effort or click away and it stops. With reduced motion it never starts.",
       label: "SparkField",
       render: (
         <Panel label="Spark Field" note="Max effort, focus the box">
@@ -28,7 +28,7 @@ const reduce = usePrefersReducedMotion();
 const sparks = React.useRef<SparkFieldHandle>(null);
 const armed = isMaxEffort(efforts, effort) && focused && !reduce;
 
-<div className="relative isolate overflow-hidden rounded-xl border">
+<div className="relative isolate overflow-hidden rounded-xl bg-muted">
   <SparkField active={armed} ref={sparks} />
   <textarea onChange={() => sparks.current?.bump()} onFocus={…} onBlur={…} />
 </div>`,
@@ -48,13 +48,13 @@ const armed = isMaxEffort(efforts, effort) && focused && !reduce;
       id: "usage",
       title: "Usage",
       description:
-        "Place SparkField as the first child of the prompt box and make the box relative and isolate: the field fills it behind the content (-z-10) and is clipped by the box's own rounded corners. It draws nothing on its own: the host passes active, and arms it with all three of the same conditions as the product, which are max effort, the prompt focused, and no reduced-motion preference. Hold a ref and call ref.current?.bump() on each keystroke, which speeds the sparks up and flares them. The sparks take the agent colour from the canvas's own text colour, so they follow the theme.",
+        "Place SparkField as the first child of the prompt box and make the box relative and isolate: the field fills it behind the content (-z-10) and is clipped by the box's own rounded corners. It draws nothing on its own: the host passes active, and arms it with all three of the same conditions as the product, which are max effort, the prompt focused, and no reduced-motion preference. Hold a ref and call ref.current?.bump() on each keystroke, which speeds the sparks up and flares them. The sparks take their colour from the canvas's own text colour (text-muted-foreground), so they follow the theme.",
       language: "tsx",
       code: `const sparks = React.useRef<SparkFieldHandle>(null);
 const reduce = usePrefersReducedMotion();
 const sparking = isMaxEffort(efforts, effort) && focused && !reduce;
 
-<form className="relative isolate overflow-hidden rounded-xl border">
+<form className="relative isolate overflow-hidden rounded-xl bg-muted">
   <SparkField active={sparking} ref={sparks} />
   <textarea
     onFocus={() => setFocused(true)}
@@ -110,8 +110,8 @@ const sparking = isMaxEffort(efforts, effort) && focused && !reduce;
                 { k: "active", v: "boolean — required. true starts the particle loop and fades the tint in; false stops the loop, clears the canvas and fades the tint out." },
                 { k: "ref?", v: "Ref<SparkFieldHandle> — gives the host the imperative handle (React 19 ref prop)." },
                 { k: "className?", v: "string — on the tint layer (data-slot=\"spark-tint\"), not on the canvas." },
-                { k: "Elements", v: "Two aria-hidden layers, both absolutely placed at the back (-z-10) and rounded to inherit the box's corners: a tint (bg-agent/15, fades with the slow duration token) and a canvas (data-slot=\"spark-field\", text-agent, data-active when armed)." },
-                { k: "Loop", v: "While active: 26 sparks are seeded, then one more every 0.14 s up to 30 live, rising and swaying with a twinkle. Typing adds energy that decays over about 0.8 s, which speeds the sparks, enlarges them and widens their blur. The canvas is sized to its box and follows resizes, at a pixel ratio capped at 2." },
+                { k: "Elements", v: "Two aria-hidden layers, both absolutely placed at the back (-z-10) and rounded to inherit the box's corners: a tint (data-slot=\"spark-tint\", bg-muted, opacity 0 → 100 on the slow duration token) and a canvas (data-slot=\"spark-field\", text-muted-foreground, data-active when armed)." },
+                { k: "Loop", v: "While active: 26 sparks are seeded, then one more every 0.14 s up to 30 live, rising and swaying with a twinkle. Typing adds energy that decays over about 0.8 s, which speeds the sparks, brightens and enlarges them and widens their sway; each keystroke also flares them for a moment. Sparks are flat dots at 60% opacity with no shadow blur. The canvas is sized to its box and follows resizes, at a pixel ratio capped at 2." },
               ]}
             />
           ),
@@ -141,8 +141,8 @@ const sparking = isMaxEffort(efforts, effort) && focused && !reduce;
                 { k: "Roles and names", v: "Both layers are aria-hidden and carry no text or role. The field conveys nothing the page depends on: max effort is also named in the Effort chip and slider." },
                 { k: "Keyboard", v: "Not focusable and takes no pointer events; typing in the prompt behind it is unaffected." },
                 { k: "Reduced motion", v: "A canvas loop is JavaScript motion, so the system's CSS rule cannot stop it: the host must not arm it. The rule is that active needs no reduced-motion preference (usePrefersReducedMotion), and the specimen follows it. The tint's fade is a CSS transition and is collapsed by the system rule." },
-                { k: "Contrast", v: "Sparks and the tint are drawn behind the text at low opacity (the tint is 15%) and never carry text. Keep the prompt's own text on a token colour." },
-                { k: "Blur", v: "The sparks carry a soft blur that widens as the user types. It belongs to the particles on the canvas, never to a surface or a control, and it runs only at max effort while the box is focused." },
+                { k: "Contrast", v: "The tint is the same muted fill as a field, and the sparks are muted-foreground dots at 60% opacity drawn behind the text; neither ever carries text. Keep the prompt's own text on a token colour." },
+                { k: "No glow", v: "A spark is a flat grey dot: the canvas sets shadowBlur to 0 and nothing is blurred, on the particles or on the surface. It runs only at max effort while the box is focused." },
               ]}
             />
           ),
@@ -157,7 +157,7 @@ const sparking = isMaxEffort(efforts, effort) && focused && !reduce;
         {
           body: (
             <p className="type-small text-muted-foreground">
-              Max effort should feel different from the others, and a sparking box tells the reader the agent is going to think hard before they send. The AgentWorkspace composer (<code>components/agent/workspace/workspace-composer.tsx</code>) arms it when the Effort chip is at its last level, the message is focused and motion is not reduced, and calls <code>bump()</code> on each keystroke. It is original to this system and ships with the agent family, with the colours taken from the agent token and the timing from the system&rsquo;s duration tokens.
+              Max effort should feel different from the others, and a sparking box tells the reader the agent is going to think hard before they send. The AgentWorkspace composer (<code>components/agent/workspace/workspace-composer.tsx</code>) arms it when the Effort chip is at its last level, the message is focused and motion is not reduced, and calls <code>bump()</code> on each keystroke. It is original to this system and ships with the agent family, with the colours taken from the muted tokens and the timing from the system&rsquo;s duration tokens.
             </p>
           ),
         },

@@ -4,18 +4,21 @@ import * as React from "react"
 import { Menubar as MenubarPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import { Disabled } from "@/components/ui/disabled"
-import { CheckIcon, ChevronRightIcon } from "lucide-react"
+import { CheckIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
 import {
-  MenuLabelText,
+  menuCheckableItemClassName,
   menuIndicatorClassName,
   menuItemClassName,
   menuItemDestructiveClassName,
   menuLabelClassName,
+  MenuLabelText,
   menuPanelClassName,
   menuSeparatorClassName,
   menuShortcutClassName,
+  MenuSubChevron,
+  menuSubTriggerClassName,
+  withDisabledReason,
 } from "@/components/ui/dropdown-menu"
 
 function Menubar({
@@ -124,19 +127,7 @@ function MenubarItem({
       {...props}
     />
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function MenubarCheckboxItem({
@@ -156,7 +147,7 @@ function MenubarCheckboxItem({
       data-slot="menubar-checkbox-item"
       data-inset={inset}
       disabled={disabled}
-      className={cn(menuItemClassName, "data-[state=checked]:text-foreground", className)}
+      className={cn(menuCheckableItemClassName, className)}
       checked={checked}
       {...props}
     >
@@ -170,19 +161,7 @@ function MenubarCheckboxItem({
       {children}
     </MenubarPrimitive.CheckboxItem>
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function MenubarRadioItem({
@@ -201,7 +180,7 @@ function MenubarRadioItem({
       data-slot="menubar-radio-item"
       data-inset={inset}
       disabled={disabled}
-      className={cn(menuItemClassName, "data-[state=checked]:text-foreground", className)}
+      className={cn(menuCheckableItemClassName, className)}
       {...props}
     >
       {/* Leading: the check takes the icon slot, so the label starts where an
@@ -214,19 +193,7 @@ function MenubarRadioItem({
       {children}
     </MenubarPrimitive.RadioItem>
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function MenubarLabel({
@@ -293,11 +260,11 @@ function MenubarSubTrigger({
     <MenubarPrimitive.SubTrigger
       data-slot="menubar-sub-trigger"
       data-inset={inset}
-      className={cn(menuItemClassName, "data-open:bg-accent data-open:text-foreground", className)}
+      className={cn(menuSubTriggerClassName, className)}
       {...props}
     >
       {children}
-      <Icon icon={ChevronRightIcon} className="ms-auto! rtl:rotate-180" />
+      <MenuSubChevron />
     </MenubarPrimitive.SubTrigger>
   )
 }

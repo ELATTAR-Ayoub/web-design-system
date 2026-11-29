@@ -102,7 +102,7 @@ export const spec: ComponentDocSpec = {
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "The trigger is whatever you pass; the dialog has an open and a no-results state. The cells render the real component.",
+      description: "The trigger is whatever you pass; the list has a ready, a loading, a failed and a no-results state. The cells render the real component: open each one to see its list.",
       blocks: [
         {
           body: (
@@ -113,14 +113,20 @@ export const spec: ComponentDocSpec = {
               <StateCell label="empty (two models)" note="open it and type zzz: ModelSelectorEmpty shows">
                 <ModelSelectorSpecimen models={MODELS.slice(0, 2)} />
               </StateCell>
+              <StateCell label="loading" note="open it: item-height skeleton rows · aria-busy">
+                <ModelSelectorSpecimen list="loading" />
+              </StateCell>
+              <StateCell label="error" note="open it: what happened, and Try again">
+                <ModelSelectorSpecimen list="error" />
+              </StateCell>
             </StateGrid>
           ),
         },
         {
           body: (
-            <Note tone="action" title="N/A rows">
+            <Note tone="action" title="The other states">
               <p>
-                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the trigger&rsquo;s own and the Command row&rsquo;s own (the highlighted row fills with the accent); this component draws neither. <strong>disabled</strong> is the trigger&rsquo;s <code>disabled</code>; a disabled row takes <code>disabled</code> on <code>ModelSelectorItem</code>. <strong>loading</strong>, <strong>success</strong> and <strong>error</strong> do not apply: the list is data the caller already has, and choosing a row closes the dialog without a request.
+                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the trigger&rsquo;s own and the Command row&rsquo;s own (the highlighted row fills with the accent); this component draws neither. <strong>disabled</strong> is the trigger&rsquo;s <code>disabled</code>; a disabled row takes <code>disabled</code> on <code>ModelSelectorItem</code>. <strong>loading</strong>: <code>loading</code> on <code>ModelSelectorList</code> keeps the list&rsquo;s footprint with three skeleton rows at the 44px row height, <code>aria-busy</code> and a visually hidden &ldquo;Loading models&rdquo;. <strong>error</strong>: <code>error</code> replaces the list with the message in the destructive ink as a <code>role=&quot;alert&quot;</code>, and <code>onRetry</code> adds a secondary <em>Try again</em> button. <strong>success</strong> does not apply: choosing a row closes the dialog without a request.
               </p>
             </Note>
           ),
@@ -153,7 +159,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "title?", v: 'ReactNode — the dialog\'s accessible name, rendered screen-reader-only. Default "Model Selector".' },
                 { k: "showCloseButton?", v: "boolean — default false. A search dialog has no corner close: it would sit on the search field. Escape and a press outside close it." },
-                { k: "…DialogContent props", v: "Forwarded. The content has no padding and an outlined border, and wraps its children in a Command." },
+                { k: "…DialogContent props", v: "Forwarded. The content has no padding, no border and no outline (the Command inside carries the surface), and wraps its children in a Command." },
               ]}
             />
           ),
@@ -175,11 +181,12 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "ModelSelectorInput", v: "Command input; padded with py-3.5, height from its content. placeholder, value, onValueChange." },
-                { k: "ModelSelectorList / Empty / Group / Separator", v: "The base Command list, empty message, group (heading) and separator." },
+                { k: "ModelSelectorInput", v: "Command input at CommandInput's own height, with no padding override. placeholder, value, onValueChange." },
+                { k: "ModelSelectorList", v: "The base Command list, plus loading?: boolean (skeleton rows at the row height, aria-busy), error?: ReactNode (shown in place of the list as an alert) and onRetry?: () => void (adds Try again under the error)." },
+                { k: "ModelSelectorEmpty / Group / Separator", v: "The base Command empty message, group (heading) and separator." },
                 { k: "ModelSelectorItem", v: "Command item. value is the filter text; onSelect(value) fires on Enter or click; disabled is supported." },
                 { k: "ModelSelectorShortcut", v: "Right-aligned muted text on a row, for a note such as a speed tier." },
-                { k: "ModelSelectorName", v: "span, flex-1 truncate text-left, the row's label." },
+                { k: "ModelSelectorName", v: "span, min-w-0 flex-1 truncate text-start, the row's label." },
               ]}
             />
           ),
@@ -190,7 +197,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "ModelSelectorLogo provider", v: "string — a provider id such as \"anthropic\" or \"openai\". Draws a local monogram: the first letter in type-label, foreground on the secondary surface, in a 20px round chip with a border ring, and makes no network request. Pass src for your own approved logo: it then renders a 20px round img, never colour-inverted, with alt text \"<provider> logo\"." },
+                { k: "ModelSelectorLogo provider", v: "string — a provider id such as \"anthropic\" or \"openai\". Draws a local monogram: the first letter in type-label, muted ink on the muted fill, in a 20px round chip with no border, and makes no network request. Pass src for your own approved logo: it then renders a 20px round img, never colour-inverted, with alt text \"<provider> logo\". Either way it is marked data-optical-icon, so inside an optical Button or row it is spaced as the icon." },
                 { k: "ModelSelectorLogoGroup", v: "div that overlaps several logos, each separated from the next by a 2px outline in the background colour so the stack reads in both themes." },
               ]}
             />
@@ -226,7 +233,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              A model list grows past what a select can hold, and a searchable dialog scales. The AgentWorkspace uses it in <code>components/agent/workspace/workspace-composer.tsx</code> as the model chip in the tools row, grouped by provider; choosing a row calls <code>onModelChange</code> and closes the dialog. The vendored change is that the content shows no corner close button (<code>showCloseButton</code> defaults to false): the button sat on top of the search field, and Escape and an outside press already close it, as the system&rsquo;s Command dialog does.
+              A model list grows past what a select can hold, and a searchable dialog scales. The AgentWorkspace uses it in <code>components/agent/workspace/workspace-composer.tsx</code> as the model chip in the tools row, grouped by provider; choosing a row calls <code>onModelChange</code> and closes the dialog. The vendored changes: the content shows no corner close button (<code>showCloseButton</code> defaults to false), because it sat on top of the search field and Escape and an outside press already close it, as the system&rsquo;s Command dialog does; the list takes optional <code>loading</code>, <code>error</code> and <code>onRetry</code>; and the logo is a local monogram (no remote fetch) that the optical box spaces as an icon.
             </p>
           ),
         },

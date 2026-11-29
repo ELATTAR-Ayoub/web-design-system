@@ -64,10 +64,10 @@ const type = step.status === "running" ? "animated" : step.status === "skipped" 
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: the default type, a bezier on the border colour.{" "}
+                <strong>rest</strong>: the default type, a 2px bezier in the foreground held back to 22% (xy-tokens).{" "}
                 <strong>loading</strong>: <code className="type-code">Edge.Animated</code> — a bezier plus a dot in the action-ink colour that rides the path every two seconds, for work that is in flight.{" "}
-                <strong>pending / alternate</strong>: <code className="type-code">Edge.Temporary</code> — a dashed (5, 5) stroke in the ring colour, for a path that is not taken or not confirmed.{" "}
-                <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong>: N/A in the edge components — React Flow makes an edge focusable and selectable through its wrapper and draws the selected stroke (ring colour, via xy-tokens); the edges here add nothing to it.{" "}
+                <strong>pending / alternate</strong>: <code className="type-code">Edge.Temporary</code> — a 2px dashed (5, 5) stroke in the subtle ink, for a path that is not taken or not confirmed.{" "}
+                <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong>: N/A in the edge components — React Flow makes an edge focusable and selectable through its wrapper and draws the selected stroke (action ink, via xy-tokens); the edges here add nothing to it.{" "}
                 <strong>success</strong>, <strong>error</strong>: N/A — an edge says nothing about the outcome of its target; the node footer does, in words.{" "}
                 <strong>disabled</strong>: N/A — a fixed edge is made with <code className="type-code">deletable</code> and <code className="type-code">reconnectable</code> false on the edge object.{" "}
                 <strong>empty</strong>: Animated draws nothing until both of its nodes exist in the store; before that it returns null.
@@ -106,7 +106,7 @@ const type = step.status === "running" ? "animated" : step.status === "skipped" 
                 { k: "sourceX / sourceY / targetX / targetY", v: "number, from EdgeProps — the endpoints of the path." },
                 { k: "sourcePosition / targetPosition", v: "Position, from EdgeProps — which side of each node the path leaves and enters." },
                 { k: "style?", v: "CSSProperties, from EdgeProps — merged LAST, so it can override the default stroke and dash array." },
-                { k: "Path", v: "getSimpleBezierPath; class stroke-1 stroke-ring; inline stroke var(--color-ring) and strokeDasharray 5, 5." },
+                { k: "Path", v: "getSimpleBezierPath; class stroke-2 stroke-subtle-foreground; inline stroke var(--color-subtle-foreground), strokeWidth 2 and strokeDasharray 5, 5." },
               ]}
             />
           ),
@@ -139,7 +139,7 @@ const type = step.status === "running" ? "animated" : step.status === "skipped" 
                 { k: "Roles and names", v: 'React Flow wraps each edge as role="group" (focusable) or role="img" with aria-roledescription="edge", named "Edge from <source> to <target>" unless the edge object sets ariaLabel — set one that uses the step titles, not the ids.' },
                 { k: "Keyboard", v: "A focusable edge is a tab stop; Enter or Space selects it; Backspace or Delete removes it unless the Canvas or the edge forbids it." },
                 { k: "Not colour alone", v: "Animated and Temporary differ by motion and by dash, not only by colour, and the node footer carries the status in words, so the edge is never the only signal." },
-                { k: "Colour", v: "The stroke is the ring colour (Temporary) or the border colour (default); the dot is action-ink, which differs per theme, because a mark with no foreground of its own is judged like text." },
+                { k: "Colour", v: "The stroke is the subtle ink (Temporary) or the foreground at 22% (default, from xy-tokens), 2px either way; a selected edge is action ink; the dot is action-ink, which differs per theme, because a mark with no foreground of its own is judged like text." },
                 { k: "Motion", v: "Animated's dot is a SMIL animation that repeats forever and does not read prefers-reduced-motion. Where that matters, give the edge the default type instead; the running state is still announced by the node footer." },
               ]}
             />
@@ -159,7 +159,7 @@ const type = step.status === "running" ? "animated" : step.status === "skipped" 
               draws an edge between each consecutive pair of steps and picks the type
               from the step the edge enters: running travels, skipped is dashed. Two
               vendored changes. <strong>Temporary&apos;s stroke is set inline</strong>:
-              <code className="type-code"> stroke-ring</code> lives in a utilities layer and
+              <code className="type-code"> stroke-subtle-foreground</code> lives in a utilities layer and
               lost to xyflow&apos;s unlayered edge-path rule, which painted its hard-coded
               grey. <strong>Animated&apos;s dot</strong> was <code className="type-code">var(--primary)</code>;
               it is action-ink now, because a mark with no foreground of its own is on the

@@ -86,7 +86,7 @@ export const spec: ComponentDocSpec = {
                 folds on <code className="type-code">anim-expand</code>/<code className="type-code">anim-collapse</code>.{" "}
                 <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: on the trigger, inherited from Button
                 variant ghost. <strong>loading</strong>: <code className="type-code">isStreaming</code> shimmers the title and description
-                while the plan is still being drafted. <strong>success</strong>: N/A — a plan is a proposal; whether it ran lives in the
+                and sets <code className="type-code">aria-busy</code> on the card while the plan is still being drafted. <strong>success</strong>: N/A — a plan is a proposal; whether it ran lives in the
                 run, not in this card. <strong>error</strong>: N/A — the card has no failure of its own; a rejected plan is told by a
                 sibling (the workspace uses a Confirmation) inside PlanContent. <strong>disabled</strong>: N/A — a plan card is never
                 inert; a caller disables its own action buttons. <strong>empty</strong>: N/A — a plan with no steps is a PlanContent with
@@ -126,9 +126,9 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "isStreaming?", v: "boolean, default false — provided to PlanTitle and PlanDescription through context; they render their text inside Shimmer." },
+                { k: "isStreaming?", v: "boolean, default false — provided to PlanTitle and PlanDescription through context; they render their text inside Shimmer, and the Card takes aria-busy." },
                 { k: "defaultOpen? / open? / onOpenChange?", v: "Forwarded to Collapsible; the open state of the content." },
-                { k: "className?", v: "string — merged onto the Card, which already has shadow-none." },
+                { k: "className?", v: "string — merged onto the Card after rounded-2xl (the Card is a filled muted surface, no border)." },
                 { k: "...props", v: 'Collapsible props, spread on the Collapsible; Plan renders Collapsible asChild around a Card with data-slot="plan".' },
               ]}
             />
@@ -190,7 +190,7 @@ export const spec: ComponentDocSpec = {
                 { k: "Keyboard", v: "Tab reaches the trigger; Enter or Space toggles the content." },
                 { k: "Target size", v: "The trigger is the 40px icon Button. The upstream 32px size-8 override was removed, because an icon-only control never goes below 40px." },
                 { k: "Motion", v: "The fold plays anim-expand/anim-collapse from the motion system and the streaming shimmer is Shimmer's; the blanket prefers-reduced-motion rule collapses both." },
-                { k: "Streaming", v: "Shimmer is visual only; the text stays real text throughout, so a screen reader reads it." },
+                { k: "Streaming", v: "Shimmer is visual only; the text stays real text throughout, so a screen reader reads it. The card carries aria-busy while isStreaming is true." },
               ]}
             />
           ),

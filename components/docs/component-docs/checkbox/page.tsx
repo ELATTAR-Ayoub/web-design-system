@@ -18,7 +18,7 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "checkbox",
   omitted: {
-    responsive: "A checkbox is a fixed 20px box with a hit area already extended to the 44px target floor via after:-inset-x-3 after:-inset-y-2, regardless of viewport — there is no breakpoint at which it resizes, and no layout of its own to reflow: it takes whatever width Field or the caller's row gives it.",
+    responsive: "A checkbox is a fixed 20px filled box (bg-muted with an inset hairline ring) whose hit area is extended to 44 × 36px via after:-inset-x-3 after:-inset-y-2, regardless of viewport — there is no breakpoint at which it resizes, and no layout of its own to reflow: it takes whatever width Field or the caller's row gives it.",
   },
   sections: [
     {
@@ -215,7 +215,7 @@ export function TermsField() {
                 <Checkbox checked="indeterminate" aria-label="Indeterminate" />
               </StateCell>
               <StateCell label="focus-visible" note="Tab to it">
-                <Checkbox className="border-ring ring-3 ring-ring/50" aria-label="Focus" />
+                <Checkbox className="outline-2 outline-offset-2 outline-ring" aria-label="Focus" />
               </StateCell>
               <StateCell label="disabled">
                 <Checkbox disabled aria-label="Disabled" />
@@ -236,10 +236,11 @@ export function TermsField() {
           body: (
             <Note tone="action" title="Reading the N/A rows">
               <p>
-                <strong>pressed</strong> is N/A: toggling squashes the box via
-                useReplayOnStateChange on every change, but there is no held-down
-                visual distinct from that transition — press and release collapse
-                into the same checked-change animation a native checkbox already has.
+                <strong>hover</strong> and <strong>pressed</strong> are live on every
+                cell above rather than drawn as cells of their own: hover turns the
+                unchecked box&rsquo;s inset ring to the ring colour (and dims a checked
+                box slightly), and holding it down fills an unchecked box with
+                bg-accent. Toggling then squashes the mark via useReplayOnStateChange.
               </p>
               <p className="mt-2">
                 <strong>loading</strong> and <strong>success</strong> are N/A: toggling
@@ -307,7 +308,7 @@ export function TermsField() {
                 },
                 {
                   k: "Target size",
-                  v: "Drawn at 20px, but the hit area is extended with after:-inset-x-3 after:-inset-y-2, reaching the 44px floor (--size-target-min) without changing the visual box.",
+                  v: "Drawn at 20px, but the hit area is extended with after:-inset-x-3 after:-inset-y-2 to 44px wide by 36px tall without changing the visual box; in a Field row the label is a second, larger target for the same control.",
                 },
               ]}
             />

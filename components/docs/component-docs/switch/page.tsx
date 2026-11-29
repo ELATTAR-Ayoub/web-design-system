@@ -180,7 +180,7 @@ export function BetaToggle() {
                 <Switch defaultChecked aria-label="On" />
               </StateCell>
               <StateCell label="focus-visible" note="Tab to it">
-                <Switch className="border-ring ring-3 ring-ring/50" aria-label="Focus" />
+                <Switch className="outline-2 outline-offset-2 outline-ring" aria-label="Focus" />
               </StateCell>
               <StateCell label="disabled off">
                 <Switch disabled aria-label="Disabled off" />
@@ -232,7 +232,7 @@ export function BetaToggle() {
                 },
                 {
                   k: "Target size",
-                  v: "The default track is 44×24 with a generous negative-inset hit area (after:-inset-x-3 after:-inset-y-2), clearing --size-target-min (44px). size=\"sm\" (36×20) sits under that floor and is for dense settings rows only, matching the xs/sm Button guidance in RULES §7 — never the only control on a screen.",
+                  v: "The default track is 44×24, and a negative-inset ::after (after:-inset-x-3 after:-inset-y-2) widens the hit area to 68×40 — wide enough, but 4px short of --size-target-min (44px) vertically; inside a Field row the FieldLabel (htmlFor) is a second, full-row target. size=\"sm\" (36×20, hit area 60×36) is for dense settings rows only, matching the xs/sm Button guidance in RULES §7 — never the only control on a screen.",
                 },
               ]}
             />

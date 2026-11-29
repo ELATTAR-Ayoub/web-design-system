@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { Slot } from "radix-ui"
 
 import { useIsMobile } from "@/hooks/use-mobile"
@@ -52,6 +53,8 @@ type SidebarContextProps = {
   setOpenMobile: (open: boolean) => void
   isMobile: boolean
   toggleSidebar: () => void
+  /** The shell's fixed top-start slot a pinned `SidebarTrigger` renders into. */
+  triggerSlot: HTMLElement | null
 }
 
 const SidebarContext = React.createContext<SidebarContextProps | null>(null)
@@ -80,6 +83,7 @@ function SidebarProvider({
 }) {
   const isMobile = useIsMobile()
   const [openMobile, setOpenMobile] = React.useState(false)
+  const [triggerSlot, setTriggerSlot] = React.useState<HTMLElement | null>(null)
 
   // This is the internal state of the sidebar.
   // We use openProp and setOpenProp for control from outside the component.
@@ -134,8 +138,9 @@ function SidebarProvider({
       openMobile,
       setOpenMobile,
       toggleSidebar,
+      triggerSlot,
     }),
-    [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
+    [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar, triggerSlot]
   )
 
   return (
@@ -152,11 +157,26 @@ function SidebarProvider({
         }
         className={cn(
           "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar",
+          // The pinned toggle's inset from the shell corner: the rail's 8px
+          // icon column, 16 when the sidebar floats or is inset.
+          "[--sidebar-trigger-inset:--spacing(2)] has-data-[variant=floating]:[--sidebar-trigger-inset:--spacing(4)] has-data-[variant=inset]:[--sidebar-trigger-inset:--spacing(4)]",
+          // The room the pinned toggle takes from the content's top-start when
+          // no sidebar is beside it (collapsed off-canvas, or on a phone):
+          // inset + the 32px box + inset. 0 otherwise. Callers pad by it.
+          "[--sidebar-trigger-room:0px] has-[[data-sidebar=trigger][data-pinned]]:has-[[data-slot=sidebar][data-collapsible=offcanvas]]:[--sidebar-trigger-room:calc(2*var(--sidebar-trigger-inset)+--spacing(8))] has-[[data-sidebar=trigger][data-pinned]]:max-md:[--sidebar-trigger-room:calc(2*var(--sidebar-trigger-inset)+--spacing(8))]",
           className
         )}
         {...props}
       >
         {children}
+        {/* The shell's fixed top-start slot (reel 09). Zero-size and sticky,
+            so it holds the toggle at the same screen position in every state,
+            in a full-page shell or an embedded one, without taking space. */}
+        <div
+          ref={setTriggerSlot}
+          data-slot="sidebar-trigger-slot"
+          className="sticky top-0 z-20 order-first size-0 shrink-0 self-start"
+        />
       </div>
       </TooltipProvider>
     </SidebarContext.Provider>
@@ -282,23 +302,25 @@ function Sidebar({
   )
 }
 
-/* The toggle. `pinned` puts it in the shell's fixed top-start slot (reel 09):
-   the same screen position expanded and collapsed, so a second click undoes
-   the first without moving the pointer. It lands on the rail's icon column
-   (the group's 8px inset, or 16 for floating/inset), and the sidebar header
-   leaves it room. Unpinned, it flows wherever the caller puts it. */
+/* The toggle. Pinned by default (reel 09): it renders into the shell's fixed
+   top-start slot, so it sits at the same screen position expanded, collapsed
+   and off-canvas, and a second click undoes the first without moving the
+   pointer. It lands on the rail's icon column (8px in, or 16 for a floating or
+   inset sidebar); the sidebar header leaves it room, and the content can pad
+   by `--sidebar-trigger-room` when no sidebar is beside it. `pinned={false}`
+   renders it in place instead, wherever the caller puts it. */
 function SidebarTrigger({
   className,
   onClick,
-  pinned = false,
+  pinned = true,
   ...props
 }: React.ComponentProps<typeof Button> & {
-  /** Hold the toggle in the shell's fixed top-start slot, so it never moves. */
+  /** Hold the toggle in the shell's fixed top-start slot (default). `false` renders it in place. */
   pinned?: boolean
 }) {
-  const { toggleSidebar, state, open, isMobile, openMobile } = useSidebar()
+  const { toggleSidebar, state, open, isMobile, openMobile, triggerSlot } = useSidebar()
 
-  return (
+  const trigger = (
     <Button
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
@@ -306,8 +328,9 @@ function SidebarTrigger({
       variant="ghost"
       size="icon-sm"
       className={cn(
-        pinned &&
-          "fixed start-2 top-2 z-20 group-has-[[data-variant=floating]]/sidebar-wrapper:start-4 group-has-[[data-variant=floating]]/sidebar-wrapper:top-4 group-has-[[data-variant=inset]]/sidebar-wrapper:start-4 group-has-[[data-variant=inset]]/sidebar-wrapper:top-4",
+        // The slot is zero-size, so a percentage max-width would collapse the
+        // button to its padding: lift it.
+        pinned && "absolute start-(--sidebar-trigger-inset) top-(--sidebar-trigger-inset) max-w-none",
         className
       )}
       onClick={(event) => {
@@ -316,23 +339,24 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      {/* The swap is the button's one glyph: marked as its optical icon so
-          the button stays square. */}
-      <span data-optical-icon="" className="inline-flex">
-        <IconSwap
-          active={state}
-          icons={{
-            expanded: <Icon icon={PanelLeftCloseIcon} />,
-            collapsed: <Icon icon={PanelLeftIcon} />,
-          }}
-          className="size-full"
-        />
-      </span>
+      {/* IconSwap is itself the button's optical icon, so it stays square. */}
+      <IconSwap
+        active={state}
+        icons={{
+          expanded: <Icon icon={PanelLeftCloseIcon} />,
+          collapsed: <Icon icon={PanelLeftIcon} />,
+        }}
+      />
       <span className="sr-only">
         {(isMobile ? openMobile : open) ? "Collapse sidebar" : "Expand sidebar"}
       </span>
     </Button>
   )
+
+  if (!pinned) return trigger
+  // The slot mounts with the provider; until then (the first client pass)
+  // there is nowhere to pin to.
+  return triggerSlot ? createPortal(trigger, triggerSlot) : null
 }
 
 function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
@@ -395,8 +419,10 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
       data-sidebar="header"
       className={cn(
         // The same 8px inset expanded and collapsed, so no icon moves when the
-        // rail folds (reel 09); a pinned trigger above gets its slot back.
-        "flex flex-col gap-2 p-2 group-has-[[data-sidebar=trigger][data-pinned]]/sidebar-wrapper:pt-12 group-data-[variant=floating]:group-has-[[data-sidebar=trigger][data-pinned]]/sidebar-wrapper:pt-10 group-data-[variant=inset]:group-has-[[data-sidebar=trigger][data-pinned]]/sidebar-wrapper:pt-10",
+        // rail folds (reel 09). A pinned trigger above gets its slot back:
+        // 8 + its 32 box + 8, measured inside the sidebar's own surface (a
+        // floating card's 8px margin already sits under the trigger's 16).
+        "flex flex-col gap-2 p-2 group-has-[[data-sidebar=trigger][data-pinned]]/sidebar-wrapper:pt-12",
         className
       )}
       {...props}
@@ -467,7 +493,7 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
 
 // The row box (optical-md, 32, in the rows' 14/20 metrics) so the label's text
 // starts where a row's does; the words are set small. The end keeps one slot
-// (2·py + 1lh) free for a group action.
+// free for a group action (`optical-reserve-end`).
 function SidebarGroupLabel({
   className,
   asChild = false,
@@ -481,7 +507,7 @@ function SidebarGroupLabel({
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        "optical optical-md flex shrink-0 items-center rounded-md pe-[calc(2*var(--py)+var(--lh))] type-small text-sidebar-foreground outline-none transition-[margin,opacity] duration-normal ease-move group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "optical optical-md optical-reserve-end flex shrink-0 items-center rounded-md type-small text-sidebar-foreground outline-none transition-[margin,opacity] duration-normal ease-move group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className
       )}
       {...props}
@@ -664,8 +690,8 @@ function SidebarMenuButton({
       className={cn(
         // Collapsed, every row is the md square (32) on the rail: the label
         // leaves, the icon keeps its place. An action keeps one slot free at
-        // the end (2·py + 1lh); a badge, two.
-        "peer/menu-button group/menu-button w-full justify-start text-start group-has-data-[sidebar=menu-action]/menu-item:pe-[calc(2*var(--py)+var(--lh))] group-has-data-[sidebar=menu-badge]/menu-item:pe-16 group-data-[collapsible=icon]:optical-md group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:[&>svg~span]:hidden [&>span:last-child]:truncate",
+        // the end (`optical-reserve-end`); a badge, two (2 × 32).
+        "peer/menu-button group/menu-button w-full justify-start text-start group-has-data-[sidebar=menu-action]/menu-item:optical-reserve-end group-has-data-[sidebar=menu-badge]/menu-item:pe-16 group-data-[collapsible=icon]:optical-md group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:[&>svg~span]:hidden [&>span:last-child]:truncate",
         // The `.nav-item` ladder: a quiet row in the small role, the current
         // page in the nav role. Picked here, not through a data variant (§5.7).
         variant === "ghost" && (isActive ? "type-nav" : "type-small"),

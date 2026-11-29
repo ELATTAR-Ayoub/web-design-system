@@ -9,20 +9,25 @@ import { cn } from "@/lib/utils"
 // solid badge. A leading or trailing icon, spinner or status dot is a direct
 // child (`svg` or `data-optical-icon`): the optical box insets it as far from
 // the edge and the text as it sits from the top, in either position.
+// `secondary` and `premium` are retired aliases of `default` and `action`.
+const GREY_BADGE =
+  "bg-muted text-muted-foreground [a]:hover:bg-accent [a]:hover:text-foreground [a]:active:bg-accent"
+const ACTION_BADGE = "bg-action text-action-foreground [a]:hover:brightness-[.92]"
+
 const badgeVariants = cva(
-  "group/badge optical optical-xs optical-pill glyph-xs type-label inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap transition-colors duration-fast ease-enter outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-40 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive [&>svg]:pointer-events-none",
+  "group/badge optical optical-pill inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap transition-colors duration-fast ease-enter outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-40 aria-invalid:ring-[1.5px] aria-invalid:ring-destructive [&>svg]:pointer-events-none",
   {
     variants: {
       variant: {
-        default: "bg-muted text-muted-foreground [a]:hover:bg-accent [a]:hover:text-foreground [a]:active:bg-accent",
-        secondary: "bg-muted text-muted-foreground [a]:hover:bg-accent [a]:hover:text-foreground [a]:active:bg-accent",
+        default: GREY_BADGE,
+        secondary: GREY_BADGE,
         destructive: "bg-destructive/14 text-destructive-ink [a]:hover:bg-destructive/20",
         // No hairline: an "outline" badge is the quiet one that sits on a fill.
         outline: "bg-background text-muted-foreground [a]:hover:bg-accent [a]:hover:text-foreground",
         ghost: "text-muted-foreground hover:bg-accent hover:text-foreground",
         link: "text-action-ink underline underline-offset-[0.2em] hover:text-foreground",
-        action: "bg-action text-action-foreground [a]:hover:brightness-[.92]",
-        premium: "bg-action text-action-foreground [a]:hover:brightness-[.92]",
+        action: ACTION_BADGE,
+        premium: ACTION_BADGE,
         success: "bg-success/14 text-success-ink [a]:hover:bg-success/20",
         warning: "bg-warning/16 text-warning-ink [a]:hover:bg-warning/22",
         // There is no info hue: an info badge is the grey default.
@@ -30,9 +35,17 @@ const badgeVariants = cva(
         // Dashed means inferred. The only dashed badge.
         inferred: "mark-inferred text-muted-foreground",
       },
+      // Heights stay on the ladder: `default` is the 22 badge (xs on the 12/16
+      // label), `lg` the 28 chip (sm on 14/20 nav text). 22 is the floor, so
+      // there is no smaller size.
+      size: {
+        default: "optical-xs glyph-xs type-label",
+        lg: "optical-sm glyph-sm type-nav",
+      },
     },
     defaultVariants: {
       variant: "default",
+      size: "default",
     },
   }
 )
@@ -53,6 +66,7 @@ function BadgeDot({ className, ...props }: React.ComponentProps<"span">) {
 function Badge({
   className,
   variant = "default",
+  size = "default",
   asChild = false,
   dot = false,
   children,
@@ -69,7 +83,8 @@ function Badge({
     <Comp
       data-slot="badge"
       data-variant={variant}
-      className={cn(badgeVariants({ variant }), className)}
+      data-size={size}
+      className={cn(badgeVariants({ variant, size }), className)}
       {...props}
     >
       {dot && !asChild ? (

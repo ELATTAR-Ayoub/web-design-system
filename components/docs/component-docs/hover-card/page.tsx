@@ -194,7 +194,8 @@ export function CardPreview() {
             <Meta
               items={[
                 { k: "align", v: "\"start\" · \"center\" · \"end\". Default: \"center\"." },
-                { k: "sideOffset", v: "number (px). Default: 4." },
+                { k: "sideOffset", v: "number (px). Default: 6." },
+                { k: "Panel", v: "The shared floating panel from popover.tsx: rounded-xl bg-popover with shadow-lg and no border, padded as an optical optical-xl box (--py-xl above and below, the derived optical inset at the sides — the same panel Popover uses), type-small text." },
                 {
                   k: "...props",
                   v: "Every Radix HoverCardPrimitive.Content prop (side, collisionPadding, forceMount, etc.), forwarded directly. Default width is w-64; override per instance as needed.",

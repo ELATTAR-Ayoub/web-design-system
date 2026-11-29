@@ -27,10 +27,10 @@ import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { meta } from "./meta";
 
 const ATTACHMENT_STATES = [
-  { state: "idle", label: "idle", note: "dashed — nothing chosen yet" },
+  { state: "idle", label: "idle", note: "the resting fill — nothing in flight" },
   { state: "uploading", label: "uploading", note: "spinner + shimmer" },
   { state: "processing", label: "processing", note: "sent, being read" },
-  { state: "error", label: "error", note: "border and media turn" },
+  { state: "error", label: "error", note: "fill tints, the media turns red" },
   { state: "done", label: "done", note: "the resting state" },
 ] as const;
 
@@ -385,13 +385,16 @@ export function PickedFile() {
         {
           body: (
             <Note tone="action" title="Reading the state model">
-              <Code>idle</Code> draws a dashed border — nothing chosen yet.{" "}
+              <Code>idle</Code> looks like <Code>done</Code> — a filled tile with no
+              edge; it only differs for the image variant, which is not dimmed.{" "}
               <Code>uploading</Code> and <Code>processing</Code> put the
               title on a shimmer, distinct states because a file mid-upload
               and a file already received but still being read are different
               claims about where the bytes are. <Code>error</Code> tints the
-              border and the media well and switches the description to
-              &ldquo;Upload failed&rdquo;. <Code>done</Code> is the resting
+              fill (<Code>bg-destructive/8</Code>), turns the media glyph and the
+              description to the destructive ink, and the description says
+              &ldquo;Upload failed&rdquo;. While uploading or processing the
+              tile is <Code>aria-busy</Code>. <Code>done</Code> is the resting
               state a picked or produced file settles into.
             </Note>
           ),
@@ -479,7 +482,7 @@ export function PickedFile() {
               items={[
                 {
                   k: "State exposure",
-                  v: "data-state, data-size and data-orientation drive the visual variants directly — there is no separate ARIA state kept in sync with them.",
+                  v: "data-state, data-size and data-orientation drive the visual variants directly. uploading and processing also set aria-busy on the tile; error is carried by the description text (\"Upload failed\"), never by the tint alone.",
                 },
                 {
                   k: "AttachmentTrigger",

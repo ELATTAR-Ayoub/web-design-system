@@ -22,9 +22,12 @@ const END = 4.5;
 export function TranscriptionSpecimen({
   initialTime = 2.2,
   seekable = true,
+  empty = false,
 }: {
   initialTime?: number;
   seekable?: boolean;
+  /** Render no spoken text, to show the `empty` slot. */
+  empty?: boolean;
 }) {
   const [time, setTime] = React.useState(initialTime);
   const step = (delta: number) => setTime((t) => Math.min(END, Math.max(0, +(t + delta).toFixed(1))));
@@ -33,8 +36,9 @@ export function TranscriptionSpecimen({
     <div className="flex flex-col gap-4">
       <Transcription
         currentTime={time}
+        empty="Nothing heard yet."
         onSeek={seekable ? setTime : undefined}
-        segments={SEGMENTS}
+        segments={empty ? [] : SEGMENTS}
       >
         {(segment, index) => <TranscriptionSegment index={index} key={`${segment.startSecond}-${index}`} segment={segment} />}
       </Transcription>

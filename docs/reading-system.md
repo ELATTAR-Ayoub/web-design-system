@@ -172,12 +172,14 @@ apply classes, they never re-type the math.
 | `optical-marker` | A first-line marker with no box (parent owns padding and `items-start`): glyph/dot/avatar sized from `--icon-size`, centred on line 1. |
 | `optical-mark` | A mark row (glyph + wrapping text) inside a container that owns its padding: step lines, do/don't items, status lines. Replaces local `MARK_ROW` consts. |
 | `disclosure-row` | Collapsible header: full-width row (+ `optical` + size), hover fill, trailing `[data-disclosure-chevron]` rotates when open. |
+| `disclosure-row-quiet` | Modifier: muted text that brightens on hover, no fill, 8px taller hit area (reasoning, chain of thought, task). Focus ring is built into `disclosure-row`. |
 | `ink-icon-button` | Quiet glyph button on the ink surface. Pair with a ghost `Button size="icon-*"`. |
 | `optical-square` | Force a square when the glyph lives where the optical box cannot see it (shadow DOM). |
 | `optical-slot` | Icon slot inside a larger optical box (select value, menu row content); glyph gets the optical inset. |
 | `optical-reserve-start` / `-end` | Reserve one icon square of the box's size at start/end (inset menu rows, native select chevron, sidebar trailing action). Replaces hand-written `calc(2*var(--py)+var(--lh))`. |
 | `optical-band` | Even band: `--py` on every side and between children (dialog/sheet footer button rows). |
 | `segmented-track` / `segmented-thumb` | A segmented control (tabs default, toggle group, theme toggle, chart series toggles): concentric pill track and thumb; segment size from the track's `optical-*` (default sm, 28). Segments are `optical optical-pill`. |
+| `focus-ring` / `invalid-ring` / `hit-area` | The three repeated interaction marks: keyboard focus ring, aria-invalid ring, invisible 44px target for small controls (owner `relative`). |
 | `optical-inline` | Inline padding only, `px` derived from the size: a header/footer band whose block padding is set elsewhere. |
 
 Rules:
@@ -197,4 +199,5 @@ Rules:
 Shared code (use, never re-implement):
 - Status dot: `BadgeDot` from `components/ui/badge.tsx` (or the Badge `dot` prop).
 - Copy buttons: `useCopyToClipboard()` from `hooks/use-copy-to-clipboard.ts` → `{ status: "idle"|"copied"|"failed", copy(text) }`.
+- `--py`, `--px`, `--pad` are registered `<length>`s: they resolve on the optical box and reach children as pixels, so a nested element in a different font size can line up with `px-(--px)`.
 - Icon swap: `IconSwap` is itself an optical icon (`data-optical-icon`); no wrapper.

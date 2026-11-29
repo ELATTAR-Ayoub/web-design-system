@@ -29,10 +29,10 @@ export function SandboxPreview() {
               </SandboxTabsList>
             </SandboxTabsBar>
             <SandboxTabContent value="code">
-              <pre className="type-code p-4 text-foreground">{CODE}</pre>
+              <pre className="type-code p-4 text-ink-foreground">{CODE}</pre>
             </SandboxTabContent>
             <SandboxTabContent value="output">
-              <pre className="type-code p-4 text-foreground">16</pre>
+              <pre className="type-code p-4 text-ink-foreground">16</pre>
             </SandboxTabContent>
           </SandboxTabs>
         </SandboxContent>

@@ -20,20 +20,13 @@ import { Icon } from "@/components/ui/icon"
           inset like any optical icon; a trailing shortcut or indicator takes
           the free space with an auto start margin.
    Inset  an item with no icon lines its text up with items that have one:
-          the text of an icon row starts at 2·py + 1lh, whatever the glyph.
+          `optical-reserve-start` keeps one icon slot (2·py + 1lh) free.
    State  the highlight is `data-highlighted` (Radix and Base UI both set it
           on the active row, pointer or keyboard); cmdk is `data-selected`. */
 const menuSurfaceClassName =
   "rounded-xl bg-popover text-popover-foreground shadow-lg"
 
 const menuPanelClassName = cn(menuSurfaceClassName, "p-1.5")
-
-// A wrapper inside an optical box whose own svg children must behave as the
-// box's icons (Select's ItemText, an input-group addon): same size, same inset,
-// same gap. The arithmetic is the `optical` icon rule, read from the box's
-// inherited --py / --pad / --lh. (Requested as an `optical-slot` utility.)
-const opticalSlotClassName =
-  "flex min-w-0 items-center gap-(--pad) *:[svg]:size-(--icon-size) *:[svg]:shrink-0 *:[svg]:mx-[calc(var(--py)-var(--pad)+(var(--lh)-var(--icon-size))/2)] *:data-optical-icon:size-(--icon-size) *:data-optical-icon:shrink-0 *:data-optical-icon:mx-[calc(var(--py)-var(--pad)+(var(--lh)-var(--icon-size))/2)]"
 
 // The row without its state selectors: cmdk writes every data attribute as
 // "true" | "false", so a bare `data-disabled:` would match every row there.
@@ -42,7 +35,7 @@ const menuRowClassName =
 
 const menuItemClassName = cn(
   menuRowClassName,
-  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground data-disabled:pointer-events-none data-disabled:opacity-40 data-inset:ps-[calc(2*var(--py)+var(--lh))]"
+  "data-highlighted:bg-accent data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground data-disabled:pointer-events-none data-disabled:opacity-40 data-inset:optical-reserve-start"
 )
 
 const menuItemDestructiveClassName =
@@ -51,7 +44,7 @@ const menuItemDestructiveClassName =
 // A label sits in the item's 14/20 box, so its text starts where an item's
 // does; the words themselves are set small.
 const menuLabelClassName =
-  "optical-inline optical-md pt-2 pb-1 type-small text-muted-foreground data-inset:ps-[calc(2*var(--py-md)+var(--lh))]"
+  "optical-inline optical-md pt-2 pb-1 type-small text-muted-foreground data-inset:optical-reserve-start"
 
 const menuSeparatorClassName = "pt-2"
 
@@ -62,6 +55,54 @@ const menuShortcutClassName =
 // row keeps its width whether or not it is checked.
 const menuIndicatorClassName =
   "pointer-events-none flex items-center justify-center text-action-ink"
+
+// A checkbox / radio / select / combobox row: checked reads in the foreground.
+const menuCheckableItemClassName = cn(
+  menuItemClassName,
+  "data-[state=checked]:text-foreground"
+)
+
+// A row that opens a submenu stays lit while the submenu is open.
+const menuSubTriggerClassName = cn(
+  menuItemClassName,
+  "data-open:bg-accent data-open:text-foreground"
+)
+
+// The trailing check slot, at the row's end in the optical icon slot. Pass the
+// library's ItemIndicator (with the check inside) as the child.
+function MenuItemIndicator({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-optical-icon=""
+      className={cn(menuIndicatorClassName, "ms-auto!", className)}
+      {...props}
+    />
+  )
+}
+
+// The submenu chevron: the row's trailing optical icon, mirrored in RTL.
+function MenuSubChevron() {
+  return <Icon icon={ChevronRightIcon} className="ms-auto! rtl:rotate-180" />
+}
+
+// Every menu row that takes `disabledReason`: the reason is reachable by
+// keyboard and pointer only when one is given; otherwise the row is returned
+// untouched.
+function withDisabledReason(
+  item: React.ReactElement,
+  disabled: boolean | undefined,
+  reason: string | undefined
+) {
+  if (!reason) return item
+  return (
+    <Disabled disabled={!!disabled} reason={reason} mode="aria" className="w-full">
+      {item}
+    </Disabled>
+  )
+}
 
 function MenuLabelText({ children }: { children?: React.ReactNode }) {
   return <span className="type-xsmall">{children}</span>
@@ -145,19 +186,7 @@ function DropdownMenuItem({
       {...props}
     />
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function DropdownMenuCheckboxItem({
@@ -177,35 +206,19 @@ function DropdownMenuCheckboxItem({
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
       disabled={disabled}
-      className={cn(menuItemClassName, "data-[state=checked]:text-foreground", className)}
+      className={cn(menuCheckableItemClassName, className)}
       checked={checked}
       {...props}
     >
       {children}
-      <span
-        data-optical-icon=""
-        className={cn(menuIndicatorClassName, "ms-auto!")}
-        data-slot="dropdown-menu-checkbox-item-indicator"
-      >
+      <MenuItemIndicator data-slot="dropdown-menu-checkbox-item-indicator">
         <DropdownMenuPrimitive.ItemIndicator>
           <Icon icon={CheckIcon} />
         </DropdownMenuPrimitive.ItemIndicator>
-      </span>
+      </MenuItemIndicator>
     </DropdownMenuPrimitive.CheckboxItem>
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function DropdownMenuRadioGroup({
@@ -235,34 +248,18 @@ function DropdownMenuRadioItem({
       data-slot="dropdown-menu-radio-item"
       data-inset={inset}
       disabled={disabled}
-      className={cn(menuItemClassName, "data-[state=checked]:text-foreground", className)}
+      className={cn(menuCheckableItemClassName, className)}
       {...props}
     >
       {children}
-      <span
-        data-optical-icon=""
-        className={cn(menuIndicatorClassName, "ms-auto!")}
-        data-slot="dropdown-menu-radio-item-indicator"
-      >
+      <MenuItemIndicator data-slot="dropdown-menu-radio-item-indicator">
         <DropdownMenuPrimitive.ItemIndicator>
           <Icon icon={CheckIcon} />
         </DropdownMenuPrimitive.ItemIndicator>
-      </span>
+      </MenuItemIndicator>
     </DropdownMenuPrimitive.RadioItem>
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function DropdownMenuLabel({
@@ -329,11 +326,11 @@ function DropdownMenuSubTrigger({
     <DropdownMenuPrimitive.SubTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
-      className={cn(menuItemClassName, "data-open:bg-accent data-open:text-foreground", className)}
+      className={cn(menuSubTriggerClassName, className)}
       {...props}
     >
       {children}
-      <Icon icon={ChevronRightIcon} className="ms-auto! rtl:rotate-180" />
+      <MenuSubChevron />
     </DropdownMenuPrimitive.SubTrigger>
   )
 }
@@ -356,7 +353,10 @@ function DropdownMenuSubContent({
 }
 
 export {
+  MenuItemIndicator,
   MenuLabelText,
+  MenuSubChevron,
+  menuCheckableItemClassName,
   menuIndicatorClassName,
   menuItemClassName,
   menuItemDestructiveClassName,
@@ -364,9 +364,10 @@ export {
   menuPanelClassName,
   menuRowClassName,
   menuSeparatorClassName,
+  menuSubTriggerClassName,
   menuSurfaceClassName,
-  opticalSlotClassName,
   menuShortcutClassName,
+  withDisabledReason,
 }
 
 export {

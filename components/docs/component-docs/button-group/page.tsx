@@ -68,7 +68,7 @@ export function SortBar() {
       id: "variants",
       title: "Variants",
       description:
-        "One prop, orientation, switches which edge each button gives up: horizontal buttons lose their left border and left corners, vertical buttons lose their top border and top corners.",
+        "One prop, orientation, sets the direction of the row. Nothing is given up at the seams: every member keeps its own pill or corner shape in both orientations, and the 4px gap is what joins them.",
       label: "Orientation",
       render: (
         <div className="space-y-6">
@@ -165,7 +165,7 @@ export function SortBar() {
               items={[
                 {
                   k: "orientation",
-                  v: "\"horizontal\" · \"vertical\". Default: \"horizontal\". Controls which border and corners each non-edge child gives up.",
+                  v: "\"horizontal\" · \"vertical\". Default: \"horizontal\". flex-row or flex-col; members sit 4px apart (8px between nested groups) and keep their own shapes.",
                 },
                 {
                   k: "...props",
@@ -180,6 +180,10 @@ export function SortBar() {
           body: (
             <Meta
               items={[
+                {
+                  k: "size",
+                  v: "\"xs\" · \"sm\" · \"default\". Default: \"default\". Match the buttons beside it: xs 28 (optical-sm), sm 32 (optical-md), default 40 (optical-lg). The label is a muted optical pill, so its text clears the edges by what a button label does; pick a size rather than padding it in className.",
+                },
                 {
                   k: "asChild",
                   v: "boolean. Default: false. Renders the single child via Radix Slot instead of a <div> — for a label built from a different element.",
@@ -199,7 +203,7 @@ export function SortBar() {
               items={[
                 {
                   k: "orientation",
-                  v: "\"horizontal\" · \"vertical\", from the underlying Separator. Default: \"vertical\" — the opposite of ButtonGroup's own default, since a separator inside a horizontal group is drawn as a vertical line.",
+                  v: "\"horizontal\" · \"vertical\", from the underlying Separator. Default: \"vertical\" — the opposite of ButtonGroup's own default, since a separator inside a horizontal group runs vertically. It draws no line: it is 8px of extra space (self-stretch), because the system makes groups with space, not rules.",
                 },
                 {
                   k: "...props",
@@ -215,7 +219,7 @@ export function SortBar() {
             <p className="type-small text-muted-foreground">
               The class-variance-authority function <Code>ButtonGroup</Code> is built on
               (<Code>orientation</Code>). Exported for a consumer that needs the identical
-              join treatment on an element other than the default wrapper.
+              grouping treatment on an element other than the default wrapper.
             </p>
           ),
         },
@@ -282,8 +286,8 @@ export function SortBar() {
               <p>
                 Two things, both structural rather than visual: <Code>role=&quot;group&quot;</Code>{" "}
                 for assistive tech, and a focus-visible rule that lifts the focused
-                child above its neighbours (<Code>z-10</Code>) so a ring drawn at the
-                shared border is never clipped by the button beside it.
+                child above its neighbours (<Code>z-10</Code>) so its offset focus ring is
+                never painted under the button beside it, 4px away.
               </p>
             </Note>
           ),
@@ -340,7 +344,7 @@ export function SortBar() {
                 },
                 {
                   k: "Arrow keys",
-                  v: "Not handled. ButtonGroup is a visual join, not a Radix composite — use ToggleGroup instead when arrow-key roving between options is the intent.",
+                  v: "Not handled. ButtonGroup is a visual grouping, not a Radix composite — use ToggleGroup instead when arrow-key roving between options is the intent.",
                 },
               ]}
             />
@@ -369,11 +373,11 @@ export function SortBar() {
                 },
                 {
                   k: "Children",
-                  v: "Whatever the group joins (usually Button) keeps its own fixed height and truncation behaviour at every width — see the Button page's own Responsive section for how a label inside the group adapts.",
+                  v: "Whatever the group holds (usually Button) keeps its own fixed height and truncation behaviour at every width — see the Button page's own Responsive section for how a label inside the group adapts.",
                 },
                 {
                   k: "RTL",
-                  v: "The seam-removal classes (rounded-l-none, border-l-0, etc.) are written against physical left/right edges, not logical start/end — under a right-to-left document the joined seam does not automatically follow the mirrored reading order. No overflow was measured under RTL, but the seam side itself has not been verified to flip.",
+                  v: "Nothing in the group is side-specific: there are no seam classes, only a gap, so under a right-to-left document the row simply follows the reading order.",
                 },
                 {
                   k: "Measured",

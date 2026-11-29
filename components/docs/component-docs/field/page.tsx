@@ -114,7 +114,7 @@ export function EmailField() {
       id: "examples",
       title: "Examples",
       description:
-        "FieldGroup composes several fields with consistent gaps; FieldSet + FieldLegend groups related fields under one legend (the correct native grouping for a control with no single labelable element, such as a checkbox group); FieldContent pairs a FieldTitle with a FieldDescription beside a control that is not plain text; FieldSeparator draws a labelled rule between groups.",
+        "FieldGroup composes several fields with consistent gaps; FieldSet + FieldLegend groups related fields under one legend (the correct native grouping for a control with no single labelable element, such as a checkbox group); FieldContent pairs a FieldTitle with a FieldDescription beside a control that is not plain text; FieldSeparator puts a centred caption (“Or”) in the space between groups — no line, just the caption in muted ink.",
       label: "Composition",
       render: (
         <div className="space-y-6">
@@ -172,7 +172,7 @@ export function EmailField() {
             </div>
           </Panel>
 
-          <Panel label="FieldSeparator — a labelled rule between groups">
+          <Panel label="FieldSeparator — a caption between groups">
             <div className="max-w-sm">
               <Field>
                 <FieldLabel htmlFor="ex-card">Card number</FieldLabel>
@@ -295,7 +295,7 @@ export function EmailField() {
                   v: 'variant: "legend" (default, larger) | "label" (matches FieldLabel\'s size — used for a group standing in for a single field, as in the Examples above).',
                 },
                 { k: "FieldGroup", v: "A flex column with the system's field-to-field gap. @container-scoped for the responsive orientation to read." },
-                { k: "FieldSeparator", v: "children renders a centred caption breaking the rule (e.g. \"Or\"); omitted, it is a plain divider." },
+                { k: "FieldSeparator", v: "A min-h-2 flex row with no line drawn. children renders a centred type-small caption in muted ink (e.g. \"Or\"); omitted, it is only a small spacer." },
                 { k: "FieldContent", v: "A flex column for a title/description pair sitting beside a control, inside FieldLabel or Field." },
               ]}
             />
@@ -350,10 +350,10 @@ export function EmailField() {
                   </FieldDescription>
                 </Field>
               </StateCell>
-              <StateCell label="valid" note="the check came back clear">
+              <StateCell label="valid" note="the check came back clear · data-valid">
                 <Field className="max-w-40">
                   <FieldLabel htmlFor="st-valid">Handle</FieldLabel>
-                  <InputGroup>
+                  <InputGroup data-valid="true">
                     <InputGroupInput
                       id="st-valid"
                       defaultValue="ayoub"

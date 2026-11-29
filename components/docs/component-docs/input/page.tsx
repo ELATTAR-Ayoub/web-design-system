@@ -6,6 +6,7 @@ import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import {
   InputGroup,
   InputGroupAddon,
@@ -78,6 +79,7 @@ export const spec: ComponentDocSpec = {
       language: "tsx",
       code: `import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 
 export function UsernameField() {
   return (
@@ -288,19 +290,23 @@ export function PasswordField() {
                 },
                 {
                   k: "className",
-                  v: "Merged onto the root via cn(); an application may add contextual styling, but the built-in Input states are focus-visible, aria-invalid, and disabled.",
+                  v: "Merged onto the root via cn() for layout (width, margin). Never padding, gap or height: the field is optical-lg, 40 tall at 14/20, and its text clears the side by what it clears the top. The built-in states are hover, focus-visible, aria-invalid, data-valid and disabled.",
                 },
                 {
                   k: "disabled",
-                  v: "Native boolean. Applies pointer-events-none and 50% opacity.",
+                  v: "Native boolean. Applies cursor-not-allowed and 40% opacity.",
                 },
                 {
                   k: "aria-invalid",
-                  v: "Native ARIA boolean. Switches the border to destructive and adds a destructive focus ring — the single flag the error appearance is keyed on.",
+                  v: "Native ARIA boolean. Draws a 1.5px destructive ring around the filled box (there is no border) — the single flag the error appearance is keyed on.",
+                },
+                {
+                  k: "data-valid",
+                  v: "\"true\" marks a value the caller has checked and accepted: a 1.5px success ring. Set it only after real validation, and say why in a FieldDescription; it is never the default.",
                 },
                 {
                   k: "...props",
-                  v: "Every other native <input> attribute (value, onChange, placeholder, readOnly, min/max, autoComplete, aria-*, etc.), forwarded directly — Input adds no props of its own beyond styling.",
+                  v: "Every other native <input> attribute (value, onChange, placeholder, readOnly, min/max, autoComplete, aria-*, etc.), forwarded directly — Input adds no props of its own. A field that waits on a lookup is shown loading through InputGroup: aria-busy on the group and a Spinner in an InputGroupAddon (see States).",
                 },
               ]}
             />
@@ -313,7 +319,7 @@ export function PasswordField() {
       id: "states",
       title: "States",
       description:
-        "The distinct states Input actually renders. Focus the live field to see its ring; aria-invalid and disabled are visible without interaction. Hover has no separate visual treatment.",
+        "The distinct states Input actually renders. Hover the live field to see the accent fill and tab into it for the focus outline; error, success, loading and disabled are visible without interaction.",
       blocks: [
         {
           body: (
@@ -330,7 +336,18 @@ export function PasswordField() {
               <StateCell label="error" note="aria-invalid">
                 <Input defaultValue="not-an-email" aria-invalid aria-label="Error" />
               </StateCell>
-              <StateCell label="disabled" note="50% opacity, exempt from contrast">
+              <StateCell label="success" note='data-valid="true"'>
+                <Input defaultValue="collector@pulls.xyz" data-valid="true" aria-label="Success" />
+              </StateCell>
+              <StateCell label="loading" note="InputGroup aria-busy · Spinner addon">
+                <InputGroup aria-busy="true">
+                  <InputGroupInput defaultValue="EV-044" aria-label="Pack code, checking" />
+                  <InputGroupAddon align="inline-end">
+                    <Spinner aria-label="Checking the code" />
+                  </InputGroupAddon>
+                </InputGroup>
+              </StateCell>
+              <StateCell label="disabled" note="40% opacity, exempt from contrast">
                 <Input placeholder="Unavailable" disabled aria-label="Disabled" />
               </StateCell>
             </StateGrid>
@@ -345,18 +362,13 @@ export function PasswordField() {
                 focus, which is already its own row.
               </p>
               <p className="mt-2">
-                <strong>loading</strong> is N/A on Input itself: typing is synchronous and
-                Input has no async effect of its own to inject. A field that is disabled
-                while a request is in flight (for example while a form submits) is
-                expressed with the existing <Code>disabled</Code> prop, not a separate
-                loading state.
-              </p>
-              <p className="mt-2">
-                <strong>success</strong> is validation feedback from the form, not a
-                built-in Input state. Pair a valid value with explanatory text or
-                another outcome component rather than inventing a success border.
-                An empty Input is the rest state with a placeholder, not a second
-                visual state.
+                <strong>loading</strong> is not a prop on Input: typing is synchronous.
+                When the value waits on a lookup (a code check, an address search) the
+                wrapping InputGroup carries <Code>aria-busy</Code> and a Spinner sits in
+                an addon, so the field keeps its footprint and stays editable.
+                <strong> success</strong> is <Code>data-valid=&quot;true&quot;</Code>, set by
+                the caller once the value has been checked. An empty Input is the rest
+                state with a placeholder, not a second visual state.
               </p>
             </Note>
           ),
@@ -408,7 +420,7 @@ export function PasswordField() {
                 },
                 {
                   k: "Target size",
-                  v: "min-h-10 sets a 40px floor, 4px under --size-target-min (44px). Input is treated as the RULES §7 inline-text exception rather than a violation: the field's target is its full width, not a fixed-size icon, and text-entry controls on this ladder are consistently 40px so they sit level with a default Button.",
+                  v: "optical-lg makes the field 40 tall at 14/20, 4px under --size-target-min (44px). Input is treated as the RULES §7 inline-text exception rather than a violation: the field's target is its full width, not a fixed-size icon, and text-entry controls on this ladder are consistently 40px so they sit level with a default Button.",
                 },
               ]}
             />
@@ -446,7 +458,7 @@ export function PasswordField() {
       id: "responsive",
       title: "Responsive",
       description:
-        "w-full min-w-0 with a min-h-10 floor and no max-height: Input is fluid by construction, so it never overflows or needs a breakpoint of its own — the width it takes comes entirely from whatever Field, FieldGroup or InputGroup wraps it.",
+        "w-full min-w-0, 40 tall from optical-lg and no max-height: Input is fluid by construction, so it never overflows or needs a breakpoint of its own — the width it takes comes entirely from whatever Field, FieldGroup or InputGroup wraps it.",
       blocks: [
         {
           body: (
@@ -454,7 +466,7 @@ export function PasswordField() {
               items={[
                 {
                   k: "375–1920px",
-                  v: "No layout change — text-sm and the fixed 16px horizontal padding stay constant at every width; only the available width (set by the parent) changes, and min-w-0 lets it shrink inside a flex row (InputGroup) without blowing out the container.",
+                  v: "No layout change — type-small and the optical padding (derived from one block padding, in em) stay constant at every width; only the available width (set by the parent) changes, and min-w-0 lets it shrink inside a flex row (InputGroup) without blowing out the container.",
                 },
                 {
                   k: "200% zoom",
@@ -462,7 +474,7 @@ export function PasswordField() {
                 },
                 {
                   k: "Touch target",
-                  v: "min-h-10 is a 40px floor, 4px under the 44px --size-target-min — see the Target size row in Accessibility above for why that is treated as the RULES §7 inline-text exception rather than a violation.",
+                  v: "The 40 optical height is 4px under the 44px --size-target-min — see the Target size row in Accessibility above for why that is treated as the RULES §7 inline-text exception rather than a violation.",
                 },
                 {
                   k: "RTL",

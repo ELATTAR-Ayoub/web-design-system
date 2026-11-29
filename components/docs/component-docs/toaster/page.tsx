@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         {children}
-        <Toaster position="bottom-right" />
+        <Toaster position="top-center" />
       </body>
     </html>
   );
@@ -83,7 +83,7 @@ function onSell() {
       id: "variants",
       title: "Variants",
       description:
-        "Five types on one surface. Every toast is the same popover fill with shadow-lg and no border; the type shows only on the glyph, green for done, amber for alert, red for harm, and grey for everything else.",
+        "Five types on one surface. Every toast is the same popover fill with shadow-lg and no border, laid out as an optical row at xl — 44px on one line, the 16px glyph centred on the title's first line and set as far from the edge as from the text, however the description wraps. The type shows only on the glyph: green for done, amber for alert, red for harm, and grey for everything else.",
       label: "All five types",
       render: (
         <ToastPreviewStack>
@@ -178,11 +178,11 @@ toast.promise(requestWithdrawal(), {
                 },
                 {
                   k: "toastOptions.classNames.toast",
-                  v: '"cn-toast", fixed. Every visual rule lives in the .cn-toast block in styles/utilities.css.',
+                  v: '"cn-toast", fixed. Every visual rule — the optical row, the glyph inset, the type colours, the action button — lives in the .cn-toast block in styles/utilities.css; the toast takes no padding or gap from a caller.',
                 },
                 {
                   k: "...props (ToasterProps, forwarded to sonner)",
-                  v: "position (default \"bottom-right\" in this app's root layout), duration, expand, gap, visibleToasts, closeButton, richColors, invert, offset, mobileOffset, hotkey (default [\"altKey\",\"KeyT\"]), swipeDirections, dir, containerAriaLabel (default \"Notifications\"), className, style. Every one of these is sonner's own prop, forwarded unmodified.",
+                  v: "position (\"top-center\" in this app's root layout), duration, expand, gap, visibleToasts, closeButton, richColors, invert, offset, mobileOffset, hotkey (default [\"altKey\",\"KeyT\"]), swipeDirections, dir, containerAriaLabel (default \"Notifications\"), className, style. Every one of these is sonner's own prop, forwarded unmodified.",
                 },
               ]}
             />

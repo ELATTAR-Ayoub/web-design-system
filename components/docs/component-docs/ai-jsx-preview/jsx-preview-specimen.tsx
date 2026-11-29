@@ -56,7 +56,7 @@ export function JsxPreviewStateGrid() {
           <JSXPreviewError />
         </JSXPreview>
       </StateCell>
-      <StateCell label="error" note="malformed JSX, not streaming">
+      <StateCell label="error" note="malformed JSX, not streaming · destructive callout, role=alert">
         <JSXPreview jsx="<div>{</div>">
           <JSXPreviewContent />
           <JSXPreviewError />

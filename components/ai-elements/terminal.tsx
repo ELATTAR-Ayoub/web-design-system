@@ -4,6 +4,7 @@ import { AlertDialogConfirm } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { IconSwap } from "@/components/ui/icon-swap";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 import { TerminalText } from "@/lib/terminal-text";
 import { Spinner } from "@/components/ui/spinner";
@@ -16,7 +17,6 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useState,
 } from "react";
 
 interface TerminalContextType {
@@ -114,11 +114,6 @@ const COPY_LABELS = {
   failed: "Copy failed, try again",
 } as const;
 
-// A quiet icon button on an ink surface: muted at rest, the raised ink fill
-// and the ink foreground on hover.
-const INK_ICON_BUTTON =
-  "text-ink-muted hover:bg-ink-raised hover:text-ink-foreground aria-expanded:bg-ink-raised aria-expanded:text-ink-foreground";
-
 export type TerminalCopyButtonProps = ComponentProps<typeof Button> & {
   onCopy?: () => void;
   onError?: (error: Error) => void;
@@ -134,49 +129,17 @@ export const TerminalCopyButton = ({
   "aria-label": ariaLabel,
   ...props
 }: TerminalCopyButtonProps) => {
-  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
-  const timeoutRef = useRef<number>(0);
   const { output } = useContext(TerminalContext);
 
-  // Vendored change: a failed copy shows on the button (a cross, "Copy failed,
-  // try again") instead of only reaching an optional `onError`.
-  const settle = useCallback(
-    (next: "copied" | "failed") => {
-      setStatus(next);
-      window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = window.setTimeout(() => setStatus("idle"), timeout);
-    },
-    [timeout]
-  );
-
-  const copyToClipboard = useCallback(async () => {
-    if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
-      settle("failed");
-      onError?.(new Error("Clipboard API not available"));
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(output);
-      settle("copied");
-      onCopy?.();
-    } catch (error) {
-      settle("failed");
-      onError?.(error as Error);
-    }
-  }, [output, onCopy, onError, settle]);
-
-  useEffect(
-    () => () => {
-      window.clearTimeout(timeoutRef.current);
-    },
-    []
-  );
+  // Vendored change: a failed copy shows on the button as well as through
+  // `onError`, then returns to idle.
+  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+  const copyToClipboard = useCallback(() => copy(output), [copy, output]);
 
   return (
     <Button
       aria-label={ariaLabel ?? COPY_LABELS[status]}
-      className={cn(INK_ICON_BUTTON, className)}
+      className={cn("ink-icon-button", className)}
       data-status={status}
       onClick={copyToClipboard}
       size="icon-sm"
@@ -184,17 +147,16 @@ export const TerminalCopyButton = ({
       {...props}
     >
       {children ?? (
-        // `data-optical-icon` gives the swap the icon box, so the button stays square.
-        <span className="glyph-sm" data-optical-icon>
-          <IconSwap
-            active={status}
-            icons={{
-              idle: <Icon icon={CopyIcon} size="sm" />,
-              copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
-              failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
-            }}
-          />
-        </span>
+        // The swap is itself the button's optical icon, so the button stays square.
+        <IconSwap
+          active={status}
+          className="glyph-sm"
+          icons={{
+            idle: <Icon icon={CopyIcon} size="sm" />,
+            copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
+            failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
+          }}
+        />
       )}
     </Button>
   );
@@ -224,7 +186,7 @@ export const TerminalClearButton = ({
     >
       <Button
         aria-label={ariaLabel ?? "Clear terminal"}
-        className={cn(INK_ICON_BUTTON, className)}
+        className={cn("ink-icon-button", className)}
         size="icon-sm"
         variant="ghost"
         {...props}

@@ -5,6 +5,7 @@ import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 
 import { useChartMotion } from "@/components/ds/chart-motion";
 import { DAILY_VISITS, DESKTOP_MOBILE_CONFIG, PLOT } from "@/components/ds/charts/data";
+import { BadgeDot } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -53,11 +54,8 @@ export function ChartShowcase() {
                 aria-pressed={!off}
                 className={cn(off ? "text-muted-foreground" : "text-foreground")}
               >
-                <span
-                  aria-hidden
-                  className="size-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: off ? "var(--color-muted-foreground)" : entry.color }}
-                />
+                {/* The series swatch is the button's optical icon: BadgeDot in the series colour. */}
+                <BadgeDot style={{ color: off ? "var(--color-muted-foreground)" : entry.color }} />
                 {entry.label}
               </Button>
             );

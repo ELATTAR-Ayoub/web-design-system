@@ -279,6 +279,7 @@ export function BuyerSurvey() {
             <Meta
               items={[
                 { k: "QuestionnaireChoice", v: "value (required), disabled, checked / defaultChecked, onChange, disabledReason. disabledReason is wired by hand in the same shape components/ui/disabled.tsx uses — an always-on aria-describedby on the real hidden <input> plus a click/tap-reachable popover — because Choice's own render prop already owns the full <label> composition, leaving no seam for the Disabled wrapper's single-child clone." },
+                { k: "Choice box", v: "An optical-row at optical-xl on a muted rounded-lg fill: 44px on one line (the touch floor), the 20px radio/checkbox mark centred on the label's first line with equal space on every side, the label free to wrap. Hover fills with the accent; checked adds a 1.5px action-ink ring, invalid a 1.5px destructive ring, disabled drops to 40% opacity — no border in any state." },
                 { k: "QuestionnaireChoiceDescription", v: "Muted secondary line inside a choice's label." },
                 { k: "QuestionnaireChoiceShortcut", v: "Renders a Kbd automatically from the computed shortcut letter/number; hidden entirely when shortcuts is unset." },
               ]}
@@ -291,6 +292,7 @@ export function BuyerSurvey() {
             <Meta
               items={[
                 { k: "type", v: '"text" (default) | "email" | "number" | "password" | "search" | "tel" | "url" | date/time variants.' },
+                { k: "Box", v: "Input's field box (muted fill, hover accent, 1.5px destructive ring on aria-invalid) as an optical-lg box — 40px from sm, optical-xl 44px below it for touch." },
                 { k: "(no name prop)", v: "Bound to the enclosing QuestionnaireItem's name automatically — omitted from the public props for that reason." },
               ]}
             />
@@ -302,7 +304,7 @@ export function BuyerSurvey() {
             <Meta
               items={[
                 { k: "QuestionnaireProgress", v: 'Renders "Question X of Y" from Root\'s own current/total state — nothing to pass.' },
-                { k: "QuestionnairePrevious / Skip / Next / Submit", v: "size / variant (Button's own), forwarded to buttonVariants(). Visibility, disabled state and the Enter shortcut all come from Root's navigation state, not from props." },
+                { k: "QuestionnairePrevious / Skip / Next / Submit", v: "size / variant (Button's own), forwarded to buttonVariants(); below sm each steps up to optical-xl (44px) for touch. Visibility, disabled state and the Enter shortcut all come from Root's navigation state, not from props." },
               ]}
             />
           ),

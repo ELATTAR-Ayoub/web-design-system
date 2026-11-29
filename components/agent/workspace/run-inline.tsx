@@ -25,7 +25,7 @@ import { compensationOrder, RUN_STATUS_LABEL } from "@/components/agent/core/run
 import type { ActivityEntry, Effect, PlanStep, Run, RunStatus } from "@/components/agent/core/run";
 import type { AgentTransport } from "@/components/agent/core/types";
 import { queueMessages } from "@/components/agent/workspace/reply-model";
-import { formatDuration, MARK_ROW, RECORD_CONFIRMATION, StepStatusMark } from "@/components/agent/workspace/step-status";
+import { formatDuration, RECORD_CONFIRMATION, StepStatusMark } from "@/components/agent/workspace/step-status";
 import { WorkflowDialog } from "@/components/agent/workspace/workflow-dialog";
 import {
   Confirmation,
@@ -124,7 +124,7 @@ function ProposedPlan({ transport, run, className }: RunInlineProps) {
       <PlanHeader>
         <div className="flex min-w-0 flex-col gap-1">
           {/* The title's role on the row, so the glyph centres on its line. */}
-          <div className={cn(MARK_ROW, "type-h5")}>
+          <div className="optical-mark type-h5">
             <Icon icon={FileTextIcon} size="md" tone="muted" />
             <PlanTitle>{run.goal}</PlanTitle>
           </div>
@@ -157,7 +157,7 @@ function ProposedPlan({ transport, run, className }: RunInlineProps) {
             >
               <ConfirmationTitle>
                 <ConfirmationRejected>
-                  <span className={MARK_ROW}>
+                  <span className="optical-mark">
                     <Icon icon={XIcon} size="sm" tone="error" />
                     <span>{notice.text}</span>
                   </span>
@@ -168,7 +168,7 @@ function ProposedPlan({ transport, run, className }: RunInlineProps) {
           <ol className="flex flex-col gap-2">
             {plan.map((step, i) => (
               <li className="flex items-start gap-3" key={step.id}>
-                <span className="mt-1 w-5 shrink-0 text-right type-number-sm text-muted-foreground">{i + 1}</span>
+                <span className="w-5 shrink-0 py-1 text-right type-number-sm text-muted-foreground">{i + 1}</span>
                 {editing === step.id ? (
                   <form
                     className="flex min-w-0 flex-1 items-center gap-2"
@@ -271,7 +271,7 @@ function StepRow({
   return (
     <TaskItem className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
-        <span className={cn(MARK_ROW, "min-w-0 flex-1 type-small")}>
+        <span className="optical-mark min-w-0 flex-1 type-small">
           <StepStatusMark status={step.status} />
           {step.status === "running" ? (
             <Shimmer as="span">{step.title}</Shimmer>
@@ -309,13 +309,13 @@ function StepRow({
           <ConfirmationTitle>
             <ConfirmationRequest>This step is low confidence. Verify it before it goes ahead, or skip it.</ConfirmationRequest>
             <ConfirmationAccepted>
-              <span className={MARK_ROW}>
+              <span className="optical-mark">
                 <Icon icon={CheckIcon} size="sm" tone="success" />
                 <span>Verified</span>
               </span>
             </ConfirmationAccepted>
             <ConfirmationRejected>
-              <span className={MARK_ROW}>
+              <span className="optical-mark">
                 <Icon icon={MinusIcon} size="sm" tone="muted" />
                 <span>Skipped</span>
               </span>
@@ -583,7 +583,7 @@ export function RunInline({ transport, run, className }: RunInlineProps) {
           >
             <ConfirmationTitle>
               <ConfirmationAccepted>
-                <span className={MARK_ROW}>
+                <span className="optical-mark">
                   <Icon icon={CheckIcon} size="sm" tone="success" />
                   <span>{`Plan v${run.version} approved`}</span>
                 </span>

@@ -11,6 +11,7 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarHeader,
   SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
@@ -23,29 +24,46 @@ import { NAV, ShellStage } from "@/components/ds/sidebar-specimens";
 
 function DemoNav() {
   return (
-    <SidebarContent>
-      <SidebarGroup>
-        <SidebarGroupContent>
-          <SidebarMenu>
-            {NAV.map((item) => (
-              <SidebarMenuItem key={item.label}>
-                <SidebarMenuButton tooltip={item.label}>
-                  <Icon icon={item.icon} />
-                  <span>{item.label}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroupContent>
-      </SidebarGroup>
-    </SidebarContent>
+    <>
+      {/* Empty: the pinned toggle's room at the top of the panel. */}
+      <SidebarHeader />
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {NAV.map((item) => (
+                <SidebarMenuItem key={item.label}>
+                  <SidebarMenuButton tooltip={item.label}>
+                    <Icon icon={item.icon} />
+                    <span>{item.label}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+    </>
   );
 }
 
-function InsetHeader({ label }: { label: string }) {
+/* The toggle is the sidebar's own pinned one (reel 09): it holds the shell's
+   top-start slot expanded and collapsed, so it is never placed in this header,
+   which moves with the panel. The header only reserves that slot while the
+   toggle would otherwise sit over it: an offcanvas panel folded away, or a
+   panel on the far side. */
+const TOGGLE_RESERVE =
+  "size-8 shrink-0 group-has-[[data-slot=sidebar][data-side=left][data-state=expanded]]/sidebar-wrapper:hidden group-has-[[data-slot=sidebar][data-side=left][data-collapsible=icon]]/sidebar-wrapper:hidden";
+
+function InsetHeader({ label, toggle = true }: { label: string; toggle?: boolean }) {
   return (
     <header className="optical optical-lg type-small flex shrink-0 items-center">
-      <SidebarTrigger />
+      {toggle ? (
+        <>
+          <SidebarTrigger pinned />
+          <span aria-hidden data-slot="sidebar-toggle-reserve" className={TOGGLE_RESERVE} />
+        </>
+      ) : null}
       <span className="type-label text-muted-foreground">{label}</span>
     </header>
   );
@@ -197,7 +215,11 @@ export function ShellMatrixDemo() {
           {collapsible !== "none" && <SidebarRail />}
         </Sidebar>
         <SidebarInset>
-          <InsetHeader label={`${side} · ${variant} · ${collapsible}`} />
+          {/* A panel that cannot collapse has nothing to toggle. */}
+          <InsetHeader
+            label={`${side} · ${variant} · ${collapsible}`}
+            toggle={collapsible !== "none"}
+          />
         </SidebarInset>
       </ShellStage>
     </div>

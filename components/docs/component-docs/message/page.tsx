@@ -301,7 +301,7 @@ export function TwoTurnExchange() {
                 },
                 {
                   k: "MessageAvatar",
-                  v: "No required props. A rounded well on --muted; the component only sets min-w-8, so give it a size. It lifts itself by 32px when the message has a footer, so it stays level with the bubble rather than the timestamp.",
+                  v: "No required props. A round well on bg-muted in muted ink; the component only sets min-w-8, so give it a size (size-8 in every specimen here). It sits at the row's end (self-end) and, when the message has a footer, clears exactly one 12/16 footer line plus the content gap (--leading-xsmall + 10px) by layout, so it stays level with the bubble's last line rather than the timestamp.",
                 },
                 {
                   k: "MessageContent",
@@ -309,7 +309,7 @@ export function TwoTurnExchange() {
                 },
                 {
                   k: "MessageHeader / MessageFooter",
-                  v: "No required props. text-xs on --muted-foreground, inset by 12px to line up with BubbleContent's padding. Both collapse that inset to zero when the bubble is ghost, which has no padding to line up with.",
+                  v: "No required props. type-xsmall in muted ink, inset px-4 so the text starts level with the bubble's text (BubbleContent is an optical-lg box, about 15px in at 14/20; px-4 is the nearest step at this 12px size). Both collapse that inset to zero when the bubble is ghost, which has no fill to inset from. MessageFooter also aligns to the end on an align=\"end\" turn.",
                 },
               ]}
             />

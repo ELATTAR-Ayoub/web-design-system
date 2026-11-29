@@ -54,7 +54,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "A rounded-lg bordered card with a muted header band and a content area; the shadow-sm elevation sits on the root." },
+                { k: "rest", v: "A filled rounded-2xl bg-muted card with no border and no shadow: an optical header band, then the content on an inset bg-background tile." },
                 { k: "hover", v: "Only ArtifactAction and ArtifactClose react: they are ghost icon-sm Buttons and take Button's hover fill. The frame itself does not change." },
                 { k: "focus-visible", v: "Inherited from Button on ArtifactAction and ArtifactClose. The frame is not focusable." },
                 { k: "pressed", v: "Inherited from Button on the two button parts. N/A on the frame." },
@@ -62,7 +62,7 @@ export const spec: ComponentDocSpec = {
                 { k: "success", v: "N/A: no operation of its own to confirm. The workspace toasts from the copy and download handlers it passes to ArtifactAction." },
                 { k: "error", v: "N/A: nothing here can fail. Copy failures are reported by the caller that owns the handler." },
                 { k: "disabled", v: "ArtifactAction and ArtifactClose forward disabled to Button, which dims them and blocks the click. The frame has no disabled state." },
-                { k: "empty", v: "ArtifactContent with no children renders an empty padded area; the specimen above shows the usual choice of a one-line message inside it." },
+                { k: "empty", v: "ArtifactContent with no children renders an empty inset tile; the specimen above shows the usual choice of a one-line message inside it." },
               ]}
             />
           ),
@@ -90,7 +90,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex row with justify-between, a bottom border and a muted band. Holds the title block on the left and ArtifactActions or ArtifactClose on the right." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "An optical optical-lg band (flex, items-center, justify-between): its block padding and the title's inset from the edge come from the one size, so the title clears the side by what it clears the top. No border; it sits on the card's muted fill. Holds the title block on the left and ArtifactActions or ArtifactClose on the right." },
               ]}
             />
           ),
@@ -133,7 +133,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex row with gap-1 for the action buttons." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex row of the action buttons, 4px apart; each button is its own optical square." },
               ]}
             />
           ),
@@ -158,7 +158,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex-1 area that scrolls on overflow, with p-4. Pass className=\"p-0\" when the content brings its own padding." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex-1 area that scrolls on overflow: a bg-background tile inset 8px from the card on three sides (m-2 mt-0), rounded-lg so it stays concentric with the card's rounded-2xl, with p-4.5 inside. Pass className=\"p-0\" when the content brings its own padding (the workspace does, for its CodeBlock)." },
               ]}
             />
           ),

@@ -44,7 +44,7 @@ export const spec: ComponentDocSpec = {
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "A plain image element. It has no interactive state and no loading state of its own.",
+      description: "One component for the whole lifecycle: a square skeleton while the image is generating, the picture, or an error with a next step. Nothing in it is interactive except the optional Try again button.",
       blocks: [
         {
           body: <ImageStateGrid />,
@@ -54,15 +54,15 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "An img with a data URL source, h-auto and max-w-full so it scales down with its container, and rounded-md with overflow hidden." },
+                { k: "rest", v: "An img with a data URL source, h-auto and max-w-full so it scales down with its container, and rounded-xl with overflow hidden." },
                 { k: "hover", v: "N/A: not interactive." },
-                { k: "focus-visible", v: "N/A: an img is not focusable and the component adds no button or link." },
+                { k: "focus-visible", v: "Only on the error's Try again button (the Button's outline). The img itself is not focusable." },
                 { k: "pressed", v: "N/A: not interactive." },
-                { k: "loading", v: "N/A: the bytes are already inline, so the data URL decodes immediately. The workspace shows its own skeleton or progress while an image is still being generated." },
+                { k: "loading", v: "loading: a rounded-xl Skeleton in an aspect-square box (the footprint a generated image lands in), role=\"status\" with aria-busy and a screen-reader \"Generating image\"." },
                 { k: "success", v: "N/A: no operation of its own." },
-                { k: "error", v: "N/A: no onError handling. Invalid base64 or a wrong media type leaves a broken image." },
+                { k: "error", v: "error: a destructive Alert. true uses \"The image couldn't be generated\"; a node replaces the title. With onRetry the description is a Try again button; without it, the words say what to do next." },
                 { k: "disabled", v: "N/A: nothing to disable." },
-                { k: "empty", v: "N/A: base64 and mediaType are required. An empty base64 string renders a broken image rather than nothing." },
+                { k: "empty", v: "No base64 and no error renders nothing, so a half-finished result never shows a broken image." },
               ]}
             />
           ),
@@ -80,12 +80,15 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "base64", v: "string, required. The image bytes, base64 encoded, without a data: prefix." },
-                { k: "mediaType", v: "string, required. For example image/png. Used to build the data URL." },
-                { k: "uint8Array", v: "Uint8Array, required by the type. Accepted and discarded; it is not rendered." },
+                { k: "base64?", v: "string. The image bytes, base64 encoded, without a data: prefix. Optional while loading or after an error." },
+                { k: "mediaType?", v: "string. For example image/png. Used to build the data URL." },
+                { k: "uint8Array?", v: "Uint8Array. Accepted and discarded; it is not rendered." },
+                { k: "loading?", v: "boolean, default false. Still generating: the square skeleton above. Note this replaces the img attribute of the same name; lazy loading does not apply to an inline data URL." },
+                { k: "error?", v: "ReactNode | true. Generation failed: shown as a destructive Alert title; true uses the default wording." },
+                { k: "onRetry?", v: "() => void. Adds a Try again button to the error." },
                 { k: "alt?", v: "string. The alternative text. Not defaulted: leave it out and the picture has no description." },
-                { k: "className?", v: "string. Merged after h-auto max-w-full overflow-hidden rounded-md." },
-                { k: "...img attributes", v: "Any other img attribute (width, height, loading, onLoad) is spread onto the element." },
+                { k: "className?", v: "string. Merged after h-auto max-w-full overflow-hidden rounded-xl on the img, onto the skeleton box while loading, and onto the Alert on error." },
+                { k: "...img attributes", v: "Any other img attribute (width, height, onLoad) is spread onto the element." },
               ]}
             />
           ),
@@ -96,16 +99,17 @@ export const spec: ComponentDocSpec = {
       kind: "disclosure",
       id: "accessibility",
       title: "Accessibility",
-      description: "One img element, so the whole of its accessibility is its alt text.",
+      description: "At rest one img element, so its accessibility is its alt text; the loading and error faces carry their own announcements.",
       blocks: [
         {
           body: (
             <Meta
               items={[
                 { k: "Role and name", v: "A native img. The name is the alt prop. There is no fallback, so an Image without alt is read as an unnamed image by some screen readers and skipped by others; pass alt for every generated picture, or alt=\"\" if it is purely decorative." },
-                { k: "Keyboard", v: "None: it is not interactive." },
-                { k: "Target size", v: "N/A: not a control." },
-                { k: "Motion", v: "None." },
+                { k: "Loading and error", v: "Loading is role=\"status\" with aria-busy and a screen-reader \"Generating image\". The error is a destructive Alert (role=\"alert\"), so it is announced when it appears." },
+                { k: "Keyboard", v: "Only the error's Try again button is reachable: Tab, then Enter or Space." },
+                { k: "Target size", v: "Try again is a Button at size xs; the image itself is not a control." },
+                { k: "Motion", v: "The skeleton's pulse only; reduced motion holds it still." },
               ]}
             />
           ),

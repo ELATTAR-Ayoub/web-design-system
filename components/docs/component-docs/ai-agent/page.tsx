@@ -82,9 +82,9 @@ import { Agent, AgentContent, AgentHeader, AgentInstructions, AgentOutput, Agent
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: bordered card, name in type-nav, the model as a secondary Badge in type-identifier.{" "}
+                <strong>rest</strong>: a filled rounded-2xl muted card with no border, name in type-nav, the model as a secondary Badge in type-identifier.{" "}
                 <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: on a tool row only, inherited from the
-                Accordion trigger (hover:no-underline here); the card itself is not interactive. A tool row opens on{" "}
+                Accordion trigger (the chevron darkens on hover; a focus outline offset from the row); the card itself is not interactive. A tool row opens on{" "}
                 <code className="type-code">anim-expand</code> to show its schema. <strong>loading</strong>, <strong>success</strong> and{" "}
                 <strong>error</strong>: N/A — Agent describes a configuration; it fetches and runs nothing. <strong>disabled</strong>: N/A —
                 there is no action to withhold. <strong>empty</strong>: the parts are optional and independent: no model means no badge,
@@ -118,22 +118,22 @@ import { Agent, AgentContent, AgentHeader, AgentInstructions, AgentOutput, Agent
       title: "API Reference",
       description: `Read from ${SRC}.`,
       blocks: [
-        { label: "Agent", body: <Meta items={[{ k: "...props", v: "div props. Memoised; full width, rounded-md, bordered, not-prose." }]} /> },
+        { label: "Agent", body: <Meta items={[{ k: "...props", v: "div props. Memoised; full width, a filled rounded-2xl bg-muted surface with no border, not-prose." }]} /> },
         {
           label: "AgentHeader",
           body: (
             <Meta
               items={[
-                { k: "name", v: "string, required — type-nav, beside a bot glyph." },
+                { k: "name", v: "string, required — type-nav, truncated, beside a muted bot glyph. The header is an optical optical-xl row (44px on one line): the glyph sits as far from the top and the start as it is from the name." },
                 { k: "model?", v: "string — a model id, shown as a secondary Badge in type-identifier." },
                 { k: "...props", v: "div props." },
               ]}
             />
           ),
         },
-        { label: "AgentContent", body: <Meta items={[{ k: "...props", v: "div props. Vertical spacing, padding without a top edge so it continues from the header." }]} /> },
-        { label: "AgentInstructions", body: <Meta items={[{ k: "children", v: 'string, required — printed in a muted panel under an "Instructions" label.' }, { k: "...props", v: "div props." }]} /> },
-        { label: "AgentTools", body: <Meta items={[{ k: "...props", v: 'Accordion props (type, value, defaultValue, onValueChange, collapsible…). Adds a "Tools" label and a bordered frame.' }]} /> },
+        { label: "AgentContent", body: <Meta items={[{ k: "...props", v: "div props. optical-inline optical-xl: the header's own inline inset, so the body lines up under the glyph; a 20px gap between parts and a bottom edge, no top edge, so it continues from the header." }]} /> },
+        { label: "AgentInstructions", body: <Meta items={[{ k: "children", v: 'string, required — printed in type-body on a rounded-lg bg-background tile (inside the muted card) under an "Instructions" label.' }, { k: "...props", v: "div props." }]} /> },
+        { label: "AgentTools", body: <Meta items={[{ k: "...props", v: 'Accordion props (type, value, defaultValue, onValueChange, collapsible…). Adds a "Tools" label above the Accordion; each row is its own filled tile, with no frame around the list.' }]} /> },
         {
           label: "AgentTool",
           body: (
@@ -141,7 +141,7 @@ import { Agent, AgentContent, AgentHeader, AgentInstructions, AgentOutput, Agent
               items={[
                 { k: "tool", v: "Tool (from ai), required — description is the row title; jsonSchema, else inputSchema, is the body." },
                 { k: "value", v: "string, required — the AccordionItem value." },
-                { k: "...props", v: "AccordionItem props." },
+                { k: "...props", v: "AccordionItem props. The item is a rounded-lg bg-background tile; the schema CodeBlock sits in its body." },
               ]}
             />
           ),
@@ -160,7 +160,7 @@ import { Agent, AgentContent, AgentHeader, AgentInstructions, AgentOutput, Agent
               items={[
                 { k: "Roles and names", v: "Each tool row is an Accordion trigger button named by the tool description, with aria-expanded and aria-controls. The three small headings (Instructions, Tools, Output Schema) are spans, not heading elements, so they do not enter the page outline; the bot glyph is decorative." },
                 { k: "Keyboard", v: "Tab reaches each tool trigger; Enter or Space opens it, and the Accordion's arrow keys move between triggers. The schema code is selectable text." },
-                { k: "Target size", v: "Tool triggers carry min-h-(--size-target-min), 44px, so a short description is still a full target." },
+                { k: "Target size", v: "Tool triggers are the Accordion's optical-row at xl: 44px on one line, taller when the description wraps, with the chevron centred on the first line." },
                 { k: "Motion", v: "Rows open on anim-expand/anim-collapse; reduced motion collapses it." },
               ]}
             />
@@ -180,8 +180,8 @@ import { Agent, AgentContent, AgentHeader, AgentInstructions, AgentOutput, Agent
               <code className="type-code">components/agent/workspace/workspace-settings.tsx</code>: the header with name and model, then
               instructions, an AgentTools accordion built from the transport&apos;s tool list, and the output schema, each only when the
               agent has one. Vendored changes: the model id Badge uses type-identifier (declared after type-label in typeset.css, so it
-              wins on the shared properties) because a model id is code people read back; and the tool trigger carries the 44px target
-              minimum.
+              wins on the shared properties) because a model id is code people read back; and the tool rows are the system Accordion, whose
+              trigger is 44px on one line.
             </Note>
           ),
         },

@@ -52,7 +52,7 @@ const [appearance, setAppearance] = useState("system");
   <DropdownMenuContent align="start" className="w-64">
     <DropdownMenuLabel>
       <span className="block text-foreground">voidwing</span>
-      <span className="type-small mt-1 flex items-center gap-1.5 text-muted-foreground">
+      <span className="type-small optical-mark optical-xs mt-1 text-muted-foreground">
         <Icon icon={ShieldCheck} size="xs" tone="success" />
         Verified · Rank 24
       </span>
@@ -76,7 +76,12 @@ const [appearance, setAppearance] = useState("system");
         Preferences
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent>
-        <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+        <DropdownMenuLabel>
+          <span className="optical-mark optical-xs">
+            <Icon icon={Palette} size="xs" tone="subtle" />
+            Appearance
+          </span>
+        </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuRadioGroup value={appearance} onValueChange={setAppearance}>
           <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
@@ -278,7 +283,7 @@ export function AccountMenu() {
                   k: "variant",
                   v: '"default" | "destructive". Default: "default". Destructive items go last, after a separator.',
                 },
-                { k: "inset", v: "boolean. Adds left padding to align with items that carry a checkbox/radio indicator." },
+                { k: "inset", v: "boolean. Reserves one icon slot at the start (optical-reserve-start: 2·py + 1lh of the optical-md row), so an item with no leading icon lines its text up with items that have one. Logical, so it mirrors under RTL." },
                 { k: "disabledReason", v: "Why a disabled item can't be chosen, surfaced via components/ui/disabled.tsx (aria mode — the row is a Radix role=\"menuitem\" div, not a native-disableable element): an always-on aria-describedby plus a click/tap-reachable popover beside the row, without disturbing arrow-key navigation. Kept in parity with ContextMenuItem and MenubarItem." },
                 { k: "...props", v: "Every Radix DropdownMenuPrimitive.Item prop (onSelect, disabled, etc.), forwarded directly." },
               ]}
@@ -293,6 +298,7 @@ export function AccountMenu() {
                 { k: "checked", v: "boolean, for DropdownMenuCheckboxItem — controlled." },
                 { k: "value", v: "string, for DropdownMenuRadioItem — its value within the enclosing DropdownMenuRadioGroup." },
                 { k: "inset", v: "boolean. Same alignment role as on DropdownMenuItem." },
+                { k: "Indicator", v: "Fixed: a trailing check (text-action-ink) in a slot that is always there, pushed to the inline end — the row keeps its width whether or not it is checked, and a checked row's text turns text-foreground." },
                 { k: "disabledReason", v: "Same reason surface as DropdownMenuItem." },
               ]}
             />
@@ -302,7 +308,8 @@ export function AccountMenu() {
           label: "DropdownMenuShortcut",
           body: (
             <p className="type-small text-muted-foreground">
-              Right-aligned slot. Used for keyboard hints — the account menu preview
+              Pushed to the inline end of the row (ms-auto), set type-xsmall in
+              muted ink that turns foreground with the highlighted row. Used for keyboard hints — the account menu preview
               above wraps a real <Code>Kbd</Code> in it for Wallet&rsquo;s{" "}
               <Code>⌘W</Code> — and for live figures like a balance, not decoration.
             </p>
@@ -323,6 +330,7 @@ export function AccountMenu() {
           body: (
             <Meta
               items={[
+                { k: "Panel", v: "rounded-xl bg-popover with p-1.5 and shadow-lg — no border. Every item is an optical-md row (32px at 14/20 text) with a rounded-md corner, concentric with the panel (14 − 6 = 8). Rows rest in muted ink and take bg-accent with foreground ink when highlighted (pointer or keyboard); destructive rows are destructive ink on a bg-destructive/10 highlight; disabled rows are 40% opacity." },
                 { k: "align", v: '"start" | "center" | "end". Default: "start".' },
                 { k: "sideOffset", v: "number, px. Default: 4." },
                 { k: "...props", v: "Every Radix DropdownMenuPrimitive.Content prop, forwarded directly." },
@@ -351,7 +359,7 @@ export function AccountMenu() {
                 },
                 {
                   k: "Focus on open",
-                  v: "Opening the menu moves focus to the first item (or the checked item, for a radio/checkbox group).",
+                  v: "Opening the menu from the keyboard moves focus to the first item; opening it with the pointer focuses the panel, and the first arrow key moves into the items.",
                 },
               ]}
             />
@@ -396,7 +404,7 @@ export function AccountMenu() {
               items={[
                 {
                   k: "Width",
-                  v: "w-(--radix-dropdown-menu-trigger-width) with a min-w-40 floor — the account menu preview matches its avatar-and-name trigger's width rather than an arbitrary fixed panel width.",
+                  v: "w-(--radix-dropdown-menu-trigger-width) with a min-w-40 floor by default, so a bare panel is as wide as its trigger; a className width replaces it — the account menu preview passes w-64 so the label and shortcut fit, the Examples pass w-52.",
                 },
                 {
                   k: "Collision-aware height",
@@ -404,7 +412,7 @@ export function AccountMenu() {
                 },
                 {
                   k: "Side flip",
-                  v: "The data-[side=*] slide-in classes cover all four sides — Radix repositions the panel to whichever side of the trigger has room, which matters most near the top or bottom edge of a short viewport.",
+                  v: "Radix repositions the panel to whichever side of the trigger has room, which matters most near the top or bottom edge of a short viewport; the anim-open / anim-close motion grows from --radix-dropdown-menu-content-transform-origin, so it reads from the trigger on whichever side the panel lands.",
                 },
                 {
                   k: "RTL",

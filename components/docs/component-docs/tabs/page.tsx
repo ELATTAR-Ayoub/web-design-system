@@ -17,7 +17,7 @@ export const spec: ComponentDocSpec = {
       kind: "showcase",
       id: "preview",
       title: "Preview",
-      description: "The default filled-pill list, switching real content panels.",
+      description: "The default segmented control, switching real content panels: a muted pill track holding 28px pill triggers, with one background thumb that travels to the selected one.",
       render: (
         <Tabs defaultValue="live" className="max-w-md">
           <TabsList>
@@ -80,7 +80,7 @@ export function PullFeedTabs() {
       id: "variants",
       title: "Variants",
       description:
-        "default travels as a filled pill that physically slides between triggers. line travels as a 2px underline instead — for a lighter-weight tab set that should not compete visually with a filled control nearby.",
+        "default is the system segmented control: a bg-muted segmented-track, optical-sm optical-pill triggers (28px), and a segmented-thumb in bg-background that physically slides between them — the thumb's radius is the segment's own half-height and the track adds its padding to it, so the two curves share a centre. line travels as a 2px rule in the action ink under 40px (optical-lg, rounded-md) text triggers instead — for a lighter-weight tab set that should not compete visually with a filled control nearby.",
       label: "default vs. line",
       render: (
         <div className="max-w-md space-y-8">
@@ -119,8 +119,8 @@ export function PullFeedTabs() {
           </Tabs>
         </div>
       ),
-      source: `<TabsList>{/* variant="default" — filled travelling pill */}</TabsList>
-<TabsList variant="line">{/* 2px travelling underline */}</TabsList>`,
+      source: `<TabsList>{/* variant="default" — segmented track, travelling thumb */}</TabsList>
+<TabsList variant="line">{/* 2px travelling rule */}</TabsList>`,
     },
     {
       kind: "disclosure",
@@ -231,7 +231,7 @@ export function PullFeedTabs() {
               items={[
                 {
                   k: "variant",
-                  v: "\"default\" · \"line\". Default: \"default\". Controls both the track's own styling and the shape of the travelling ActiveIndicator (filled pill vs. 2px rule) it renders as its first child.",
+                  v: "\"default\" · \"line\". Default: \"default\". Controls both the track's own styling and the shape of the travelling ActiveIndicator it renders as its first child. default: segmented-track (bg-muted, concentric pill radius, 3px padding) with a segmented-thumb in bg-background and shadow-sm. line: no track, a 2px bg-action-ink rule along the bottom (inline end when vertical).",
                 },
                 {
                   k: "...props",
@@ -252,7 +252,15 @@ export function PullFeedTabs() {
                 },
                 {
                   k: "disabled",
-                  v: "boolean. Removes the trigger from arrow-key navigation and blocks activation, matching native disabled controls.",
+                  v: "boolean. Removes the trigger from arrow-key navigation and blocks activation, matching native disabled controls; drawn at 40% opacity.",
+                },
+                {
+                  k: "aria-invalid",
+                  v: "boolean. Turns the trigger's label the destructive ink — for a tab whose panel holds a field that failed validation, so the reader can find it from the strip.",
+                },
+                {
+                  k: "Box",
+                  v: "An optical box sized by the list's variant: optical-sm optical-pill (28px) in default, optical-lg rounded-md (40px) in line. A glyph placed as a direct child gets the optical inset. Pass no padding, gap or height in className.",
                 },
                 {
                   k: "...props",
@@ -296,7 +304,7 @@ export function PullFeedTabs() {
       id: "states",
       title: "States",
       description:
-        "Hover, focus-visible and press are live on the triggers below — interact with them directly.",
+        "Hover, focus-visible and press are live on the triggers below — interact with them directly. An idle default trigger takes a faint bg-background/50 wash on hover and /70 while pressed (the thumb alone marks the selection); a line trigger takes the accent fill on hover.",
       blocks: [
         {
           body: (
@@ -341,6 +349,16 @@ export function PullFeedTabs() {
                   </TabsList>
                 </Tabs>
               </StateCell>
+              <StateCell label="invalid" note="aria-invalid — its panel has an error">
+                <Tabs defaultValue="a">
+                  <TabsList>
+                    <TabsTrigger value="a">Odds</TabsTrigger>
+                    <TabsTrigger value="b" aria-invalid>
+                      Payout
+                    </TabsTrigger>
+                  </TabsList>
+                </Tabs>
+              </StateCell>
               <StateCell label="disabled" note="Skipped by arrow keys">
                 <Tabs defaultValue="a">
                   <TabsList>
@@ -358,8 +376,8 @@ export function PullFeedTabs() {
           body: (
             <Note tone="action" title="Reading the N/A rows">
               <p>
-                <strong>loading</strong>, <strong>success</strong> and{" "}
-                <strong>error</strong> are N/A: switching tabs is a synchronous,
+                <strong>loading</strong> and <strong>success</strong> are N/A
+                (an error inside a panel is the invalid row above): switching tabs is a synchronous,
                 client-side reveal of already-rendered content — there is no request in
                 flight for Tabs to represent, and no effect to inject. A tab panel that
                 itself fetches data owns its own loading/error state inside{" "}

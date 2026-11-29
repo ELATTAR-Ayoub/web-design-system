@@ -12,6 +12,7 @@ import {
 } from "@/components/ai-elements/web-preview";
 import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
 import { Icon } from "@/components/ui/icon";
+import { Spinner } from "@/components/ui/spinner";
 
 const SRC_DOC =
   "<!doctype html><html><body><h1>Preview</h1><p>This frame is an inline document, not a remote page.</p></body></html>";
@@ -51,12 +52,35 @@ export function WebPreviewStateGrid() {
           <WebPreviewBody srcDoc={SRC_DOC} />
         </WebPreview>
       </StateCell>
-      <StateCell label="empty" note="no URL: the frame has no src">
+      <StateCell label="empty" note="no URL: the overlay says what to do">
         <WebPreview className="h-40 w-full">
           <WebPreviewNavigation>
             <WebPreviewUrl aria-label="Address" readOnly />
           </WebPreviewNavigation>
           <WebPreviewBody />
+        </WebPreview>
+      </StateCell>
+      <StateCell label="error" note="error + onRetry · Reload reloads the frame">
+        <WebPreview className="h-64 w-full" defaultUrl="about:blank">
+          <WebPreviewNavigation>
+            <WebPreviewUrl aria-label="Address" readOnly />
+          </WebPreviewNavigation>
+          <WebPreviewBody error="The dev server stopped. Start it again, then reload." onRetry={() => {}} />
+        </WebPreview>
+      </StateCell>
+      <StateCell label="loading" note="a custom loading view over the frame">
+        <WebPreview className="h-40 w-full" defaultUrl="about:blank">
+          <WebPreviewNavigation>
+            <WebPreviewUrl aria-label="Address" readOnly />
+          </WebPreviewNavigation>
+          <WebPreviewBody
+            loading={
+              <div className="absolute inset-0 grid place-items-center bg-background">
+                <Spinner aria-label="Loading preview" />
+              </div>
+            }
+            srcDoc={SRC_DOC}
+          />
         </WebPreview>
       </StateCell>
     </StateGrid>

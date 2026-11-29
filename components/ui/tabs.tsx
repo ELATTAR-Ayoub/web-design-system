@@ -28,17 +28,17 @@ function Tabs({
   )
 }
 
-// `default` is a pill track of optical sm (28) pill triggers. Concentric: the
-// track radius is the trigger's (`--py-sm` + half a line) plus the track
-// padding, and the travelling thumb takes the trigger's radius exactly.
-// `line` is text over a travelling rule: optical lg (40) rectangles.
+// `default` is the system segmented control (`segmented-track` /
+// `segmented-thumb`): a pill track of optical sm (28) pill triggers with
+// concentric radii. `line` is text over a travelling rule: optical lg (40)
+// rectangles.
 const tabsListVariants = cva(
   "group/tabs-list relative inline-flex w-fit items-center justify-center type-nav text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col group-data-vertical/tabs:items-stretch",
   {
     variants: {
       variant: {
         default:
-          "isolate gap-0.5 bg-muted [--track-pad:--spacing(0.75)] p-(--track-pad) rounded-[calc(var(--py-sm)+var(--lh)/2+var(--track-pad))] group-data-vertical/tabs:w-full",
+          "segmented-track isolate gap-0.5 bg-muted group-data-vertical/tabs:w-full",
         line: "gap-1 rounded-none bg-transparent",
       },
     },
@@ -95,7 +95,7 @@ function TabsList({
         className={
           resolved === "line"
             ? "absolute rounded-full bg-action-ink group-data-horizontal/tabs:inset-x-0 group-data-horizontal/tabs:bottom-0 group-data-horizontal/tabs:h-0.5 group-data-vertical/tabs:inset-y-0 group-data-vertical/tabs:end-0 group-data-vertical/tabs:w-0.5"
-            : "block size-full rounded-[calc(var(--py-sm)+var(--lh)/2)] bg-background shadow-sm"
+            : "segmented-thumb block size-full bg-background shadow-sm"
         }
       />
       <TabsVariantContext.Provider value={resolved}>

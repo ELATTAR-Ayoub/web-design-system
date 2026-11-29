@@ -30,12 +30,15 @@ function Message({
   )
 }
 
+// The avatar sits level with the bubble's last line. A footer under the bubble
+// is one 12/16 line plus the content gap, and the avatar clears exactly that,
+// by layout, not a nudge.
 function MessageAvatar({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-avatar"
       className={cn(
-        "flex w-fit min-w-8 shrink-0 items-center justify-center self-end overflow-hidden rounded-full bg-muted text-muted-foreground group-has-data-[slot=message-footer]/message:-translate-y-8",
+        "flex w-fit min-w-8 shrink-0 items-center justify-center self-end overflow-hidden rounded-full bg-muted text-muted-foreground group-has-data-[slot=message-footer]/message:mb-[calc(var(--leading-xsmall)+--spacing(2.5))]",
         className
       )}
       {...props}
@@ -56,14 +59,18 @@ function MessageContent({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// Header and footer text starts level with the bubble's text (the bubble's
+// optical lg inset at 14/20, about 15px; px-4 is the nearest step, since the
+// em-based `--px` cannot be read at this 12px size), and flush on a ghost
+// bubble, which has no fill to inset from.
+const MESSAGE_META =
+  "flex max-w-full min-w-0 items-center gap-2 px-4 type-xsmall text-muted-foreground group-has-data-[variant=ghost]/message:px-0"
+
 function MessageHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-header"
-      className={cn(
-        "flex max-w-full min-w-0 items-center gap-2 px-4 type-xsmall text-muted-foreground group-has-data-[variant=ghost]/message:px-0",
-        className
-      )}
+      className={cn(MESSAGE_META, className)}
       {...props}
     />
   )
@@ -74,7 +81,8 @@ function MessageFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="message-footer"
       className={cn(
-        "flex max-w-full min-w-0 items-center gap-2 px-4 type-xsmall text-muted-foreground group-has-data-[variant=ghost]/message:px-0 group-data-[align=end]/message:justify-end",
+        MESSAGE_META,
+        "group-data-[align=end]/message:justify-end",
         className
       )}
       {...props}

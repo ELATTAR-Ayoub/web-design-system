@@ -50,12 +50,13 @@ export function ConversationPreview() {
 export function ConversationStateGrid() {
   return (
     <StateGrid cols={2}>
-      <StateCell label="empty" note="the default ConversationEmptyState">
+      <StateCell label="empty" note="the default ConversationEmptyState · download disabled">
         <div className="flex h-48 w-full flex-col">
           <Conversation aria-label="Empty thread">
             <ConversationContent className="h-full">
               <ConversationEmptyState />
             </ConversationContent>
+            <ConversationDownload messages={[]} />
           </Conversation>
         </div>
       </StateCell>

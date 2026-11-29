@@ -27,9 +27,17 @@ export function SkeletonShowcase() {
           </div>
         ) : (
           <div className="anim-enter">
-            <Skeleton className="mb-4 h-32 w-full rounded-md" />
-            <Skeleton className="h-3 w-24" />
-            <Skeleton className="mt-2.5 h-4 w-40" />
+            {/* The loaded card's footprint, line for line: each text bar
+                sits in a line box of the role it stands in for, and the
+                badge keeps its 22px pill, so loading lands without a jump. */}
+            <Skeleton className="mb-4 h-32 w-full" />
+            <p className="type-small">
+              <Skeleton as="span" className="w-24">&nbsp;</Skeleton>
+            </p>
+            <p className="type-h4 mt-1">
+              <Skeleton as="span" className="w-40">&nbsp;</Skeleton>
+            </p>
+            <Skeleton className="mt-4 h-5.5 w-20 rounded-full" />
           </div>
         )}
       </div>

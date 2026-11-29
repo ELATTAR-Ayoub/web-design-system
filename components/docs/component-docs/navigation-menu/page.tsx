@@ -158,7 +158,7 @@ export function TopNav() {
       id: "variants",
       title: "Variants",
       description:
-        "Without a viewport, each item owns its own panel instead of sharing one resizing surface — right when the panels are very different sizes. The indicator is the caret naming the open trigger, and it is not an active-page marker; that stays aria-current plus the accent fill on the current item.",
+        "Without a viewport, each item owns its own panel instead of sharing one resizing surface — right when the panels are very different sizes. The indicator is the caret naming the open trigger, and it is not an active-page marker; that stays aria-current plus the current link's own look: the accent fill, the nav weight and, inside a panel, a bar on inline-start.",
       label: "viewport={false}, and the indicator",
       render: (
         <div className="space-y-6">
@@ -250,8 +250,9 @@ export function TopNav() {
               items={[
                 {
                   k: "active",
-                  v: 'boolean. Marks the current destination. Radix writes data-active="" (an empty string, not the literal "true"), so style it with the data-active: Tailwind variant — data-[active=true] matches nothing.',
+                  v: 'boolean. Marks the current destination: accent fill, the nav weight instead of small and, inside a panel, a 2px bar on inline-start with a gap each side (reel 10). Radix writes data-active="" (an empty string, not the literal "true"), so style it with the data-active: Tailwind variant — data-[active=true] matches nothing.',
                 },
+                { k: "Box", v: "An optical-md row (32px at 14/20): a leading Icon placed as a direct child gets the optical inset, so callers pass no padding or gap. rounded-md in the top row, rounded-sm inside a panel (the panel's 14px corner minus its 8px inset)." },
                 { k: "asChild", v: "boolean. Renders the single child via Radix Slot — the usual way to pair it with next/link's Link or a plain <a>." },
               ]}
             />
@@ -261,7 +262,9 @@ export function TopNav() {
           label: "navigationMenuTriggerStyle()",
           body: (
             <p className="type-small text-muted-foreground">
-              The 40px pill class-variance-authority function, for a{" "}
+              The trigger&rsquo;s class-variance-authority function — an{" "}
+              <Code>optical optical-md</Code> row (32px, <Code>rounded-md</Code>), the
+              chevron its trailing optical icon — for a{" "}
               <Code>NavigationMenuLink</Code> that is a plain link rather than a trigger with
               a panel — pass it to the link&rsquo;s <Code>className</Code> so both sit level in the
               row (see Leaderboard in the Preview above).
@@ -274,7 +277,7 @@ export function TopNav() {
             <p className="type-small text-muted-foreground">
               The caret pointing at the open trigger. Optional, and it is{" "}
               <strong>not</strong> an active-page marker — RULES §3 reserves that role for{" "}
-              <Code>aria-current</Code> plus the accent fill on the current item.
+              <Code>aria-current</Code> plus the current link&rsquo;s accent fill and nav weight.
             </p>
           ),
         },

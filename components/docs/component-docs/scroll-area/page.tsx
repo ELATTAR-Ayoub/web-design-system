@@ -1,4 +1,4 @@
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
@@ -57,7 +57,7 @@ export const spec: ComponentDocSpec = {
       title: "Usage",
       description: "Set an explicit dimension on the axis that scrolls, and always name the region.",
       language: "tsx",
-      code: `import { ScrollArea } from "@/components/ui/scroll-area";
+      code: `import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
 export function PossibleHits() {
   return (
@@ -71,7 +71,7 @@ export function PossibleHits() {
       kind: "showcase",
       id: "examples",
       title: "Examples",
-      description: "Vertical and horizontal ScrollArea, each with an explicit dimension on its scrolling axis.",
+      description: "Vertical and horizontal ScrollArea, each with an explicit dimension on its scrolling axis. The horizontal rail is a ScrollBar orientation=\"horizontal\" passed as a child — without it Radix keeps the viewport's x-overflow hidden and the rail cannot scroll.",
       label: "Vertical and horizontal",
       render: (
         <div className="grid gap-4 lg:grid-cols-2">
@@ -104,6 +104,7 @@ export function PossibleHits() {
                   </div>
                 ))}
               </div>
+              <ScrollBar orientation="horizontal" />
             </ScrollArea>
           </Panel>
         </div>
@@ -114,6 +115,8 @@ export function PossibleHits() {
 
 <ScrollArea className="w-full rounded-lg bg-muted" aria-label="Card set rail">
   <div className="flex gap-3 p-4">{/* cards */}</div>
+  {/* ScrollArea draws only the vertical rail; a horizontal region adds its own */}
+  <ScrollBar orientation="horizontal" />
 </ScrollArea>`,
     },
     {
@@ -216,7 +219,7 @@ export function PossibleHits() {
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "focus-visible is the only interaction state ScrollArea itself draws; everything else belongs to its content.",
+      description: "ScrollArea draws two interaction states of its own: the viewport's focus outline, and the thumb darkening from bg-subtle-foreground/50 to bg-subtle-foreground under the pointer. Everything else belongs to its content.",
       blocks: [
         {
           body: (
@@ -263,7 +266,7 @@ export function PossibleHits() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "Radix hides the native rail and does not make its viewport focusable on its own. This component's viewport carries tabIndex={0} and focus-visible:ring-3 so the region stays reachable and arrow-scrollable from the keyboard — the correction this file's own header comment documents.",
+        "Radix hides the native rail and does not make its viewport focusable on its own. This component's viewport carries tabIndex={0} and a 2px ring-colour outline inset 2px inside its edge (focus-visible:outline-2 -outline-offset-2) so the region stays reachable and arrow-scrollable from the keyboard — the correction this file's own header comment documents.",
       blocks: [
         {
           body: (
@@ -330,7 +333,7 @@ export function PossibleHits() {
                 },
                 {
                   k: "Measured",
-                  v: "No overflow of the ScrollArea's own frame at 375, 768, 1440 or 1920, and none at 200% text zoom or under RTL. One real gap: the vertical scrollbar's separating border is a hardcoded border-l-transparent rather than a logical border-inline-start, so a scrollbar that Radix places on the opposite edge under RTL keeps a border drawn for the LTR side.",
+                  v: "No overflow of the ScrollArea's own frame at 375, 768, 1440 or 1920, and none at 200% text zoom or under RTL. The rail carries no border, only p-0.5 around a rounded-full thumb, so there is no side-specific edge to get wrong when Radix places it on the opposite edge under RTL.",
                 },
               ]}
             />

@@ -6,22 +6,15 @@ import { Heart, LayoutGrid, Pause, Play, Rows3, Volume2, VolumeX } from "lucide-
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { IconSwap } from "@/components/ui/icon-swap";
-import { cn } from "@/lib/utils";
 
-/** IconSwap is a wrapper, not an svg: `data-optical-icon` lets the Button's
- *  optical box size and inset it like a glyph, so the button stays square. */
-function SwapSlot({ glyph, children }: { glyph: "glyph-md" | "glyph-lg"; children: React.ReactNode }) {
-  return (
-    <span data-optical-icon="" className={cn(glyph, "inline-grid place-items-center")}>
-      {children}
-    </span>
-  );
-}
+const DEMO = "flex flex-col items-center gap-3";
 
+// IconSwap is itself an optical icon: inside a Button it takes the glyph
+// slot and the Button's own icon size, so the button stays square.
 export function ViewSwitchDemo() {
   const [view, setView] = useState<"grid" | "list">("grid");
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className={DEMO}>
       <Button
         variant="outline"
         size="icon"
@@ -29,15 +22,13 @@ export function ViewSwitchDemo() {
         aria-pressed={view === "list"}
         onClick={() => setView((v) => (v === "grid" ? "list" : "grid"))}
       >
-        <SwapSlot glyph="glyph-md">
-          <IconSwap
-            active={view}
-            icons={{
-              grid: <Icon icon={LayoutGrid} size="md" tone="inherit" />,
-              list: <Icon icon={Rows3} size="md" tone="inherit" />,
-            }}
-          />
-        </SwapSlot>
+        <IconSwap
+          active={view}
+          icons={{
+            grid: <Icon icon={LayoutGrid} size="md" tone="inherit" />,
+            list: <Icon icon={Rows3} size="md" tone="inherit" />,
+          }}
+        />
       </Button>
       <span className="type-small text-muted-foreground">View · {view}</span>
     </div>
@@ -47,21 +38,20 @@ export function ViewSwitchDemo() {
 export function PlayPauseDemo() {
   const [playing, setPlaying] = useState(false);
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className={DEMO}>
       <Button
         size="icon-lg"
         aria-label={playing ? "Pause" : "Play"}
         onClick={() => setPlaying((p) => !p)}
       >
-        <SwapSlot glyph="glyph-lg">
-          <IconSwap
-            active={playing ? "pause" : "play"}
-            icons={{
-              play: <Icon icon={Play} size="lg" tone="inherit" />,
-              pause: <Icon icon={Pause} size="lg" tone="inherit" />,
-            }}
-          />
-        </SwapSlot>
+        <IconSwap
+          className="glyph-lg"
+          active={playing ? "pause" : "play"}
+          icons={{
+            play: <Icon icon={Play} size="lg" tone="inherit" />,
+            pause: <Icon icon={Pause} size="lg" tone="inherit" />,
+          }}
+        />
       </Button>
       <span className="type-small text-muted-foreground">{playing ? "Playing" : "Paused"}</span>
     </div>
@@ -71,7 +61,7 @@ export function PlayPauseDemo() {
 export function FavouriteDemo() {
   const [on, setOn] = useState(false);
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className={DEMO}>
       <Button
         variant="secondary"
         size="icon"
@@ -79,15 +69,13 @@ export function FavouriteDemo() {
         aria-pressed={on}
         onClick={() => setOn((v) => !v)}
       >
-        <SwapSlot glyph="glyph-md">
-          <IconSwap
-            active={on ? "on" : "off"}
-            icons={{
-              off: <Icon icon={Heart} size="md" tone="muted" />,
-              on: <Icon icon={Heart} size="md" tone="action" className="fill-action-ink" />,
-            }}
-          />
-        </SwapSlot>
+        <IconSwap
+          active={on ? "on" : "off"}
+          icons={{
+            off: <Icon icon={Heart} size="md" tone="muted" />,
+            on: <Icon icon={Heart} size="md" tone="action" className="fill-action-ink" />,
+          }}
+        />
       </Button>
       <span className="type-small text-muted-foreground">{on ? "Favourited" : "Not favourited"}</span>
     </div>
@@ -97,7 +85,7 @@ export function FavouriteDemo() {
 export function MuteDemo() {
   const [muted, setMuted] = useState(false);
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className={DEMO}>
       <Button
         variant="ghost"
         size="icon"
@@ -105,15 +93,13 @@ export function MuteDemo() {
         aria-pressed={muted}
         onClick={() => setMuted((m) => !m)}
       >
-        <SwapSlot glyph="glyph-md">
-          <IconSwap
-            active={muted ? "muted" : "on"}
-            icons={{
-              on: <Icon icon={Volume2} size="md" tone="inherit" />,
-              muted: <Icon icon={VolumeX} size="md" tone="inherit" />,
-            }}
-          />
-        </SwapSlot>
+        <IconSwap
+          active={muted ? "muted" : "on"}
+          icons={{
+            on: <Icon icon={Volume2} size="md" tone="inherit" />,
+            muted: <Icon icon={VolumeX} size="md" tone="inherit" />,
+          }}
+        />
       </Button>
       <span className="type-small text-muted-foreground">{muted ? "Muted" : "Sound on"}</span>
     </div>

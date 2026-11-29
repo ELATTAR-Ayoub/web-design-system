@@ -103,19 +103,22 @@ export default function SidebarDemoPage() {
       key={`${side}-${variant}-${collapsible}`}
       className="min-h-svh"
     >
+      {/* Pinned by default (reel 09): the toggle renders into the shell's
+          fixed top-start slot, so it never moves when the panel folds. */}
+      <SidebarTrigger />
       <Sidebar side={side} variant={variant} collapsible={collapsible}>
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" tooltip="Lumen workspace">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-foreground">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground">
                   <Icon icon={Sparkles} size="sm" tone="inherit" />
                 </span>
-                <span className="grid min-w-0 flex-1 text-left group-data-[collapsible=icon]:hidden">
+                <span className="grid min-w-0 flex-1 text-start group-data-[collapsible=icon]:hidden">
                   <span className="type-nav truncate text-foreground">Lumen</span>
                   <span className="type-small truncate text-muted-foreground">12 members</span>
                 </span>
-                <Icon icon={ChevronsUpDown} className="ml-auto group-data-[collapsible=icon]:hidden" />
+                <Icon icon={ChevronsUpDown} className="ms-auto group-data-[collapsible=icon]:hidden" />
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -203,10 +206,11 @@ export default function SidebarDemoPage() {
       </Sidebar>
 
       <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-3 px-6">
-          <SidebarTrigger />
+        {/* --sidebar-trigger-room: the pinned toggle's slot, set only while the
+            toggle would otherwise sit over this header. */}
+        <header className="flex h-14 shrink-0 items-center gap-3 pe-6 ps-[max(var(--sidebar-trigger-room),--spacing(6))]">
           <span className="type-small text-muted-foreground">{active}</span>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ms-auto flex items-center gap-2">
             <span className="type-small hidden text-muted-foreground sm:inline">
               Toggle with
             </span>
@@ -260,9 +264,11 @@ export default function SidebarDemoPage() {
                 <Badge variant="outline">1</Badge>
                 <span>
                   <strong className="text-foreground">Collapsing.</strong> Hit
-                  the trigger, or press ⌘B. In rail mode the panel narrows to
-                  48px and every label is replaced by a tooltip; off-canvas, it
-                  leaves entirely.
+                  the trigger, or press ⌘B. The trigger is pinned: it stays in
+                  the same corner expanded and collapsed, so a second click
+                  undoes the first. In rail mode the panel narrows to the icon
+                  column and every label is replaced by a tooltip; off-canvas,
+                  it leaves entirely.
                 </span>
               </li>
               <li className="type-small flex gap-3 text-muted-foreground">

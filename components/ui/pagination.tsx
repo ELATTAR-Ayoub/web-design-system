@@ -57,7 +57,7 @@ function PaginationLink({
       variant="ghost"
       size={size}
       className={cn(
-        "rounded-md type-small",
+        "type-small",
         // Current page: fill, an inset hairline and weight, never fill alone
         // (the hover fill is the same grey).
         isActive &&

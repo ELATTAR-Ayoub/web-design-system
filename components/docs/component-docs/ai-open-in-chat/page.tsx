@@ -91,10 +91,10 @@ const targets: OpenInTarget[] = [
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: the default trigger is a Button, variant outline, reading &quot;Open in chat&quot; with a chevron.{" "}
+                <strong>rest</strong>: the default trigger is a Button, variant secondary (the filled pill), reading &quot;Open in chat&quot; with a trailing chevron as its optical icon.{" "}
                 <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: inherited from Button on the trigger and from
                 DropdownMenuItem on the rows (the highlighted row is the one the arrow keys or pointer are on). <strong>open</strong>: the menu is
-                a DropdownMenuContent aligned to the start, 15rem wide; each row has the target icon (a chat bubble when it has none), its name and an external-link icon.{" "}
+                a DropdownMenuContent aligned to the start, 15rem wide; each row is the item&apos;s own optical row: the target icon (a chat bubble when it has none) as the leading icon, its name, and an external-link icon at the end.{" "}
                 <strong>disabled</strong>: put disabled on the Button you pass to OpenInTrigger, or on an item (items take DropdownMenuItem props);
                 the default trigger has no disabled prop of its own beyond what OpenInTrigger forwards. <strong>empty</strong>: an empty query
                 still builds a link to the service with an empty prompt; the caller should not offer the menu with nothing to send.{" "}
@@ -147,7 +147,7 @@ const targets: OpenInTarget[] = [
           body: (
             <Meta
               items={[
-                { k: "OpenInTrigger.children?", v: 'ReactNode, rendered asChild. Default: a Button variant outline reading "Open in chat" with a chevron.' },
+                { k: "OpenInTrigger.children?", v: 'ReactNode, rendered asChild. Default: a Button variant secondary reading "Open in chat" with a chevron.' },
                 { k: "OpenInTrigger…", v: "DropdownMenuTrigger props." },
                 { k: "OpenInContent", v: 'DropdownMenuContent props. align="start", base class "w-60".' },
               ]}
@@ -179,7 +179,7 @@ const targets: OpenInTarget[] = [
                 { k: "OpenInTarget.title", v: 'string. The row text, such as "Open in Intranet Chat".' },
                 { k: "OpenInTarget.icon?", v: "ReactNode. Your own logo or glyph. Default: a chat-bubble Icon." },
                 { k: "OpenInTarget.createUrl", v: "(query: string) => string. Builds the address the row links to; encode the query yourself." },
-                { k: "Rendering", v: 'An anchor (asChild) with target="_blank" and rel="noopener noreferrer", a flex row of icon, title and an external-link icon.' },
+                { k: "Rendering", v: 'An anchor (asChild) with target="_blank" and rel="noopener noreferrer". The DropdownMenuItem owns the row\'s layout and spacing; the link only adds the target. A caller\'s icon is wrapped in a data-optical-icon span so it is spaced as the row\'s leading icon; then the truncating title, an external-link icon and a visually hidden "(opens in a new tab)".' },
               ]}
             />
           ),
@@ -199,7 +199,7 @@ const targets: OpenInTarget[] = [
                 { k: "Roles", v: 'The trigger is a button with aria-haspopup="menu" and aria-expanded. The content has role menu, and each target is a menuitem wrapping an anchor.' },
                 { k: "Names", v: 'The default trigger reads "Open in chat". An icon-only custom trigger needs an aria-label. Each item reads its target title, such as "Open in Intranet Chat". Give a custom icon its own accessible name only if it carries meaning the title does not.' },
                 { k: "Keyboard", v: "Enter, Space or the Down arrow on the trigger opens the menu; Up and Down move, Enter follows the link, Escape closes and returns focus to the trigger. Typing a letter jumps to a matching item." },
-                { k: "New tab", v: "Each row opens a new tab. The external-link icon marks it visually; there is no text for a screen reader beyond the name." },
+                { k: "New tab", v: "Each row opens a new tab. The external-link icon marks it visually, and a visually hidden \"(opens in a new tab)\" says so to a screen reader." },
                 { k: "Target size", v: "The default trigger is a regular Button. Menu rows are DropdownMenuItem rows, the system's menu density, not standalone targets." },
                 { k: "Motion", v: "The menu enters and leaves with the DropdownMenu's own animation, a CSS animation that the blanket prefers-reduced-motion rule collapses." },
                 { k: "Privacy", v: "Following a row sends the query to the service you configured. The menu says nothing about that, so decide what you pass as the query accordingly." },
@@ -225,7 +225,7 @@ const targets: OpenInTarget[] = [
               </p>
               <p className="mt-3">
                 The file differs from upstream in one way, marked with a &quot;Vendored change:&quot; comment: the built-in providers and their brand icons are removed and
-                callers pass OpenInTarget. It uses the system DropdownMenu, Button and Icon, so it picks up the system&apos;s tokens through them.
+                callers pass OpenInTarget. The link row also leaves its spacing to the menu item&apos;s optical row (a caller&apos;s icon becomes the row&apos;s optical icon) and tells a screen reader that it opens a new tab. It uses the system DropdownMenu, Button and Icon, so it picks up the system&apos;s tokens through them.
               </p>
             </Note>
           ),

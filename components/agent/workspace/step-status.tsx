@@ -43,11 +43,4 @@ export function StepStatusMark({ status, decorative = false }: { status: StepSta
   }
 }
 
-/** A status mark (glyph, dot) beside text that may wrap, inside a container
- *  that already has its padding: the mark sits centred on the FIRST line, never
- *  `items-center`. `optical-row` without the box; see the utility request in
- *  the optical sweep report (`optical-mark`). */
-export const MARK_ROW =
-  "flex items-start gap-2 [&>svg]:my-[calc((var(--lh)-var(--icon-size))/2)] [&>[data-optical-icon]]:my-[calc((var(--lh)-var(--icon-size))/2)]";
-
 export const RECORD_CONFIRMATION = "before:hidden after:hidden [&>[data-slot=alert-stars]]:hidden";

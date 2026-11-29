@@ -99,8 +99,8 @@ export const spec: ComponentDocSpec = {
   name: "menu",
   omitted: {
     usage: "There is no separate minimal call to show beyond DropdownMenu, ContextMenu and Menubar's own — each has a full Usage section on its own page, and the Preview above already shows all three side by side. A fourth snippet here would either repeat one of those three or invent a shape none of them actually is.",
-    api: "menu exports no component of its own to table. DropdownMenu, ContextMenu and Menubar are three separately-tested exports with three different prop surfaces — Why below measures zero shared class strings between them — so a props list here would either merge three different APIs into one that does not exist, or duplicate one of the three and drift the moment it changed.",
-    states: "Open/closed, hover, focus-visible and the destructive item variant are wired slightly differently per primitive — DropdownMenu's item carries a destructive-variant rule the others do not, per Why below — so a shared states table here would either flatten that difference or duplicate three separate ones already on their own pages.",
+    api: "menu exports no component of its own to table. DropdownMenu, ContextMenu and Menubar are three separately-tested exports on three different Radix primitives — each has its own root, trigger and content props (Menubar's row of triggers, ContextMenu's pointer anchor) — so a props list here would either merge three APIs into one that does not exist, or duplicate one of the three and drift the moment it changed.",
+    states: "The row states are the same in all three because the row is the same class string (Why below): rest in muted ink, highlighted bg-accent with foreground ink, destructive ink with a bg-destructive/10 highlight, 40% opacity when disabled, and a disabledReason that stays reachable. Each component's own page draws them, with its loading, empty and error menus, against its own trigger — a fourth copy here would only drift.",
     responsive: "Positioning is entirely Radix's collision-aware Popper for DropdownMenu and ContextMenu, and the browser's own inline layout for Menubar's row of triggers — each repositions or wraps independently, and neither is something this decision page configures. See DropdownMenu, ContextMenu and Menubar's own pages for their specific reflow.",
   },
   sections: [
@@ -109,7 +109,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "The three components this capability actually is, side by side: a trigger you place, a panel that opens at the pointer, and a row of always-visible triggers. Open each — none shares a class string with the others (see Why below).",
+        "The three components this capability actually is, side by side: a trigger you place, a panel that opens at the pointer, and a row of always-visible triggers. Open each — the panels are identical: one panel, one optical-md row, one label, separator and shortcut, defined once (see Why below).",
       label: "DropdownMenu · ContextMenu · Menubar",
       render: (
         <Row align="start" className="items-stretch">
@@ -209,31 +209,35 @@ export const spec: ComponentDocSpec = {
     {
       kind: "disclosure",
       id: "why",
-      title: "Why there is no shared menu module",
+      title: "Why there is no separate menu module",
       blocks: [
         {
           body: (
             <div className="space-y-4">
               <p className="type-body text-muted-foreground">
                 It is natural to ask for <Code>menu</Code> as the shared body of
-                the menu components. The obvious move would be to hoist a common
-                module out of the three components here — and the reason not to is measurable rather than
-                a matter of taste.
+                the menu components. That body already exists — it just lives in{" "}
+                <Code>dropdown-menu.tsx</Code> rather than in a module of its own.
               </p>
               <p className="type-body text-muted-foreground">
-                Comparing every class string of eighty characters or more across{" "}
-                <Code>dropdown-menu.tsx</Code>, <Code>context-menu.tsx</Code> and{" "}
-                <Code>menubar.tsx</Code> finds <strong>none shared by all
-                three</strong>, and none shared even between the closest pair.
-                They are similar in shape and different in detail:
-                DropdownMenu&rsquo;s item carries a destructive-variant rule the
-                others do not, and each tunes its own focus and inset behaviour.
+                The menu geometry is defined once there and imported by{" "}
+                <Code>context-menu.tsx</Code>, <Code>menubar.tsx</Code>,{" "}
+                <Code>select.tsx</Code>, <Code>combobox.tsx</Code> and{" "}
+                <Code>command.tsx</Code>: the panel (<Code>rounded-xl</Code> with{" "}
+                <Code>p-1.5</Code>), the row (an <Code>optical optical-md</Code>{" "}
+                box, 32px, <Code>rounded-md</Code> so it is concentric with the
+                panel), the destructive variant, the inset row
+                (<Code>optical-reserve-start</Code>), the label, separator and
+                shortcut, the trailing check slot, the submenu chevron and the{" "}
+                <Code>disabledReason</Code> wrapper. A row looks and behaves the
+                same in every one of them.
               </p>
               <p className="type-body text-muted-foreground">
-                Extracting a shared body would therefore not be a refactor of
-                existing duplication — it would be a behavioural change to three
-                working, separately-tested components, made to satisfy a name.
-                The name is documented here instead.
+                What differs is the Radix primitive underneath — where the panel
+                anchors (a trigger, the pointer, a row of triggers) and the props
+                that come with it. A separate <Code>menu</Code> component would
+                have to pick one of those or hide all three behind a mode switch,
+                so the name is documented here instead.
               </p>
             </div>
           ),

@@ -52,7 +52,7 @@ function Header({ date, withCopy = true }: { date: Date; withCopy?: boolean }) {
       </CommitInfo>
       {withCopy ? (
         <CommitActions>
-          <CommitCopyButton aria-label="Copy commit hash" hash={HASH} />
+          <CommitCopyButton hash={HASH} />
         </CommitActions>
       ) : null}
     </CommitHeader>
@@ -133,7 +133,7 @@ export function CommitExamples() {
   return (
     <Panel label="Counts" note="a zero count renders nothing">
       <Commit defaultOpen>
-        <CommitContent className="border-t-0">
+        <CommitContent>
           <CommitFiles>
             <CommitFile>
               <CommitFileInfo>

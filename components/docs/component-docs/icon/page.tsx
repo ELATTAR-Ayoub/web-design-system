@@ -104,7 +104,7 @@ import { Icon } from "@/components/ui/icon";
       id: "api",
       title: "API Reference",
       description:
-        "Every other SVG attribute (aria-*, id, event handlers, ...) is forwarded to the underlying Lucide glyph — width, height, className, strokeWidth and ref are not, since Icon owns those.",
+        "Every other SVG attribute (aria-*, id, event handlers, strokeWidth, ...) is forwarded to the underlying Lucide glyph and wins over Icon's defaults — only width, height and ref are not, since Icon owns those; className is merged.",
       blocks: [
         {
           label: "Icon",
@@ -123,7 +123,10 @@ import { Icon } from "@/components/ui/icon";
                           {i < SIZE_NAMES.length - 1 ? ", " : ""}
                         </span>
                       ))}{" "}
-                      — {ICON_SIZES.xs}px through {ICON_SIZES["3xl"]}px.
+                      — {ICON_SIZES.xs}px through {ICON_SIZES["3xl"]}px. Icon also sets{" "}
+                      <Code>--icon-size</Code> on the glyph itself, so inside any optical box
+                      (a Button, a Badge, a menu row) the inset math uses the glyph&rsquo;s real
+                      size and the space beside it equals the space above it.
                     </>
                   ),
                 },
@@ -185,7 +188,7 @@ import { Icon } from "@/components/ui/icon";
             <Note tone="action" title="Why the rest is N/A">
               An icon has no interaction of its own to hover, focus or press — those
               states belong to whatever control it sits inside (a Button&rsquo;s hover
-              ring, a Tab&rsquo;s focus outline). Loading, success, error, disabled and
+              fill, a Tab&rsquo;s focus outline). Loading, success, error, disabled and
               empty are states of an operation or a control, and Icon renders neither;
               a spinner icon inside a loading Button is the button&rsquo;s loading state,
               not the icon&rsquo;s.

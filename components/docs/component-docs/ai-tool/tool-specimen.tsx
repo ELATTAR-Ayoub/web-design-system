@@ -47,11 +47,19 @@ export function ToolStateGrid() {
 export function ToolExamples() {
   return (
     <div className="flex flex-col gap-4">
-      <Panel label="Failed call" note="errorText replaces the result">
+      <Panel label="Failed call" note="errorText replaces the result · onRetry adds Run again">
         <Tool defaultOpen>
           <ToolHeader state="output-error" toolName="send_reminder" type="dynamic-tool" />
           <ToolContent>
             <ToolInput input={{ invoice: "INV-2041" }} />
+            <ToolOutput errorText="Mail provider refused the recipient address." onRetry={() => {}} output={undefined} />
+          </ToolContent>
+        </Tool>
+      </Panel>
+      <Panel label="Failed call, no retry" note="without onRetry the next step is in the words">
+        <Tool defaultOpen>
+          <ToolHeader state="output-error" toolName="send_reminder" type="dynamic-tool" />
+          <ToolContent>
             <ToolOutput errorText="Mail provider refused the recipient address." output={undefined} />
           </ToolContent>
         </Tool>

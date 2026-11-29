@@ -73,8 +73,8 @@ export const spec: ComponentDocSpec = {
                 The block opens (unless <code className="type-code">{"defaultOpen={false}"}</code> was set), and the label is Shimmer text reading
                 &quot;Thinking...&quot;. A duration of 0 also shows it. <strong>success</strong>: streaming ends, the elapsed seconds replace the
                 label and, if the block is still open, it closes after one second. This happens once; reopening it by hand is left alone.{" "}
-                <strong>hover</strong>: the trigger&apos;s text goes from muted to full foreground. <strong>focus-visible</strong>: the
-                trigger&apos;s ring comes from the focus utilities of the underlying Collapsible trigger. <strong>pressed</strong>: no separate
+                <strong>hover</strong>: the trigger row fills with the accent and its text goes from muted to full foreground. <strong>focus-visible</strong>: the
+                trigger takes the system focus ring (focus-visible:ring-2 ring-ring). <strong>pressed</strong>: no separate
                 treatment; the chevron turns 180 degrees when the block opens. <strong>empty</strong>: ReasoningContent with an empty string
                 renders an empty block; callers should not mount Reasoning until there is thought to show. <strong>error</strong> and{" "}
                 <strong>disabled</strong>: N/A. A thought is text the model produced, so there is nothing to fail, and there is no reason to stop
@@ -115,7 +115,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "getThinkingMessage?", v: "(isStreaming: boolean, duration?: number) => ReactNode. Builds the label." },
                 { k: "children?", v: "ReactNode. Replaces the whole row: brain icon, label and chevron." },
-                { k: "…CollapsibleTrigger props", v: "Base: a full-width row, type-small, muted, hover:text-foreground, with a 44px hit area added by an after: pseudo-element." },
+                { k: "…CollapsibleTrigger props", v: "Base: the shared disclosure row, disclosure-row optical optical-sm (28px), rounded-lg, type-small, muted; hover fills with the accent and goes to the foreground; brain glyph, truncated label, then a trailing chevron that turns when open. An after: pseudo-element stretches the hit area to 44px high." },
               ]}
             />
           ),
@@ -127,7 +127,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "children", v: "string, required. Rendered by Streamdown with the code, math, mermaid and CJK plugins." },
-                { k: "…CollapsibleContent props", v: 'Base class: "mt-4 type-small text-muted-foreground outline-none". Opens with anim-expand and closes with anim-collapse, from Collapsible.' },
+                { k: "…CollapsibleContent props", v: 'Base class: "optical-inline optical-sm mt-2 type-small text-muted-foreground outline-none", so the text lines up with the trigger label. Opens with anim-expand and closes with anim-collapse, from Collapsible.' },
               ]}
             />
           ),
@@ -158,8 +158,8 @@ export const spec: ComponentDocSpec = {
                 { k: "Role and state", v: "The trigger is a button with aria-expanded and aria-controls from Radix Collapsible. The content is the controlled region." },
                 { k: "Name", v: 'The trigger\'s name is its label text: "Thinking...", "Thought for N seconds" or "Thought for a few seconds". A custom label keeps that job; a custom trigger with only an icon would have no name.' },
                 { k: "Keyboard", v: "Tab to the trigger, Enter or Space toggles. The auto-close fires once, one second after streaming ends." },
-                { k: "Target size", v: "The label is a single line of small text, about 20px tall. An after: pseudo-element extends the hit area to 44px high without moving the layout." },
-                { k: "Motion", v: "The shimmer label is the anim-shimmer-text CSS utility, the chevron turns with transition-transform, and the body opens with anim-expand. All three are CSS, so the blanket prefers-reduced-motion rule in styles/motion.css collapses them." },
+                { k: "Target size", v: "The trigger is a 28px optical-sm row. An after: pseudo-element extends the hit area to 44px high without moving the layout." },
+                { k: "Motion", v: "The shimmer label is the anim-shimmer-text CSS utility, the chevron turns with a rotate transition from disclosure-row, and the body opens with anim-expand. All three are CSS, so the blanket prefers-reduced-motion rule in styles/motion.css collapses them." },
               ]}
             />
           ),
@@ -182,8 +182,8 @@ export const spec: ComponentDocSpec = {
                 steps joined with blank lines. Once the reply has steps or text, the thought moves into the ChainOfThought instead.
               </p>
               <p className="mt-3">
-                The vendored changes: the trigger gets a 44px hit area through an <code className="type-code">after:</code> pseudo-element,
-                because a line of small text is a small target; the label now says &quot;1 second&quot; rather than &quot;1 seconds&quot;; and the
+                The vendored changes: the trigger is the shared <code className="type-code">disclosure-row</code> on the optical rhythm and gets a 44px
+                hit area through an <code className="type-code">after:</code> pseudo-element, because a row of small text is a small target; the label now says &quot;1 second&quot; rather than &quot;1 seconds&quot;; and the
                 hand-rolled enter and exit classes on ReasoningContent are gone, because the system Collapsible already animates from the measured
                 Radix height and a second animation fought it.
               </p>

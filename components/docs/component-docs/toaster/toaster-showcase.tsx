@@ -13,7 +13,6 @@ export function ToasterShowcase() {
   return (
     <Row className="flex-wrap justify-center gap-3">
       <Button
-        variant="premium"
         onClick={() =>
           toast.success("Sold 3 cards for $2,481.00", {
             description: "Credited to your available balance.",

@@ -35,7 +35,7 @@ export const SourcesTrigger = ({
     // Vendored change: a line of small text is a ~20px target; `after:` restores 44px without moving the layout.
     // The quiet disclosure row (as reasoning), sized to its label.
     className={cn(
-      "group/disclosure optical optical-sm relative flex w-fit items-center rounded-lg text-start transition-colors duration-fast ease-enter outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+      "disclosure-row optical optical-sm relative max-w-fit rounded-lg outline-none after:absolute after:inset-x-0 after:-inset-y-2 focus-visible:ring-2 focus-visible:ring-ring",
       className
     )}
     {...props}
@@ -47,7 +47,7 @@ export const SourcesTrigger = ({
           Used {count} {count === 1 ? "source" : "sources"}
         </span>
         <Icon
-          className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
+          data-disclosure-chevron=""
           icon={ChevronDownIcon}
           size="sm"
           tone="inherit"

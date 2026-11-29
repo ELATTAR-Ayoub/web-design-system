@@ -2,7 +2,6 @@ import { Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { Spinner } from "@/components/ui/spinner";
 import {
   Command,
   CommandEmpty,
@@ -210,12 +209,12 @@ export function GlobalPalette() {
           body: (
             <Meta
               items={[
-                { k: "CommandInput", v: "Wraps cmdk's Input in this system's InputGroup, with a leading search icon." },
+                { k: "CommandInput", v: "Wraps cmdk's Input in this system's InputGroup, with a leading search icon. loading (boolean, default false): results are still arriving, so a Spinner takes the search glyph's slot and the group is aria-busy; nothing moves." },
                 { k: "CommandList", v: "max-h-72, scrolling; forwards cmdk's own filtering and keyboard navigation." },
                 { k: "CommandGroup", v: "heading (string) captions a set of items." },
                 { k: "CommandItem", v: "onSelect, value, disabled, forwarded from cmdk, plus disabledReason. Shows a check mark automatically when data-checked is set and there is no CommandShortcut. disabledReason explains a disabled row via components/ui/disabled.tsx: an always-on aria-describedby plus a click/tap-reachable popover, without disturbing the row's own keyboard semantics." },
                 { k: "CommandShortcut", v: "Right-aligned metadata — a price, a key combo — inside a CommandItem." },
-                { k: "CommandSeparator / CommandEmpty", v: "A 1px rule between groups; the no-results message, shown automatically when the filtered list is empty." },
+                { k: "CommandSeparator / CommandEmpty", v: "8px of space between groups (no rule); the no-results message, an optical-xl centred row shown automatically when the filtered list is empty." },
               ]}
             />
           ),
@@ -273,14 +272,11 @@ export function GlobalPalette() {
                   </CommandList>
                 </Command>
               </StateCell>
-              <StateCell label="loading" note="Remote results in flight · aria-busy">
+              <StateCell label="loading" note="loading · the spinner takes the search glyph's slot">
                 <Command shouldFilter={false} className="w-56 rounded-lg bg-muted">
-                  <CommandInput defaultValue="eclipse" aria-label="Loading" />
+                  <CommandInput defaultValue="eclipse" aria-label="Loading" loading />
                   <CommandList aria-busy="true">
-                    <CommandEmpty role="status" className="flex items-center justify-center gap-2">
-                      <Spinner aria-hidden />
-                      Searching packs…
-                    </CommandEmpty>
+                    <CommandEmpty role="status">Searching packs…</CommandEmpty>
                   </CommandList>
                 </Command>
               </StateCell>
@@ -311,9 +307,10 @@ export function GlobalPalette() {
               <p className="mt-2">
                 <strong>loading</strong> and <strong>error</strong> belong to a
                 palette backed by a remote search: pass{" "}
-                <code className="type-code">shouldFilter={"{false}"}</code>, mark the
-                list <code className="type-code">aria-busy</code> while the request
-                is in flight, and put the spinner or the failure in{" "}
+                <code className="type-code">shouldFilter={"{false}"}</code>, set{" "}
+                <code className="type-code">loading</code> on CommandInput and{" "}
+                <code className="type-code">aria-busy</code> on the list while the
+                request is in flight, and put the words or the failure in{" "}
                 <code className="type-code">CommandEmpty</code> — the slot a list
                 with no rows already shows, so loading, no match and failure share
                 one footprint. Client-side filtering is synchronous and never
@@ -339,7 +336,7 @@ export function GlobalPalette() {
                 { k: "CommandInput accessible name", v: "Give it an aria-label describing what it searches, or wrap it with a visually hidden label — it renders no visible label of its own." },
                 { k: "CommandDialog name", v: "title and description are rendered sr-only via DialogTitle/DialogDescription, so the modal always announces a name even though nothing is visible in the header." },
                 { k: "Empty announcement", v: "CommandEmpty is a real element the screen reader reaches inside the listbox, so a no-results search is not silent." },
-                { k: "Target size", v: "CommandItem rows carry min-h-(--size-target-min) (44px) — the owner's cross-cutting call on the parked interactive-row hit-target question, recorded in docs/audits/web-component-audit.md. The label stays centred at the same font size; only the row grows." },
+                { k: "Target size", v: "CommandItem rows are the shared menu row, optical-md: 32 tall at 14/20, inset in a 6px panel padding. Rows sit edge to edge, so the list as a whole is the pointer target; there is no per-row min-height override." },
                 { k: "Disabled reason", v: "A disabled CommandItem takes disabledReason and surfaces it through components/ui/disabled.tsx: the reason is always attached to the row via aria-describedby (read on focus, whether or not the popover opens) and reachable by click or tap through a small info affordance beside the row." },
               ]}
             />

@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "The line React Flow draws while a connection is being dragged from one handle toward another: a bezier in the ring colour ending in a small dot. The first panel freezes it; in the second, drag from the right-hand handle of the From node.",
+        "The line React Flow draws while a connection is being dragged from one handle toward another: a 2px bezier in the action ink ending in an action-ink dot ringed in the page colour. The first panel freezes it; in the second, drag from the right-hand handle of the From node.",
       label: "Connection",
       render: <ConnectionPreview />,
       source: `import { Canvas } from "@/components/ai-elements/canvas";
@@ -61,7 +61,7 @@ import { Connection } from "@/components/ai-elements/connection";
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest</strong>: nothing is rendered — React Flow mounts the component only while a drag out of a handle is in progress.{" "}
-                <strong>active (dragging)</strong>: a 1px bezier in the ring colour whose control points sit half way across, ending in a 3px dot (action-ink fill, ring stroke) at the pointer. The line follows the pointer on every frame; there is no easing.{" "}
+                <strong>active (dragging)</strong>: a 2px bezier in the action ink whose control points sit half way across, ending in a radius-4 dot (action-ink fill, a 2px stroke in the background colour) at the pointer. The line follows the pointer on every frame; there is no easing.{" "}
                 <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong>: N/A — the line is a drawing, not a control; the handle being dragged from is React Flow&apos;s.{" "}
                 <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A — it does not know whether the drop will be accepted; validity is the Canvas&apos;s isValidConnection, and the handle under the pointer reports it.{" "}
                 <strong>disabled</strong>: N/A — a graph that cannot be connected simply never starts a drag.{" "}
@@ -86,8 +86,8 @@ import { Connection } from "@/components/ai-elements/connection";
                 { k: "fromX / fromY", v: "number — where the drag started, at the source handle." },
                 { k: "toX / toY", v: "number — the pointer, or the handle it has snapped to." },
                 { k: "Path", v: "M from C (from + half the horizontal distance, fromY) (the same x, toY) to — a horizontal-tangent cubic bezier. The path carries the class animated, which xyflow's stylesheet turns into a marching dash." },
-                { k: "Stroke", v: "var(--color-ring), 1px, no fill." },
-                { k: "End dot", v: "A circle of radius 3 at the end, fill var(--color-action-ink), stroke var(--color-ring)." },
+                { k: "Stroke", v: "var(--color-action-ink), 2px, no fill." },
+                { k: "End dot", v: "A circle of radius 4 at the end, fill var(--color-action-ink), a 2px stroke in var(--color-background) so it reads against the line and the ground." },
                 { k: "Other props", v: "Everything else React Flow passes (connection state, handles, nodes, positions) is ignored." },
               ]}
             />
@@ -107,7 +107,7 @@ import { Connection } from "@/components/ai-elements/connection";
               items={[
                 { k: "Roles and names", v: "None — it is a decorative drawing inside React Flow's connection-line svg, which is hidden from assistive tech." },
                 { k: "Keyboard", v: "There is no keyboard path through a drag. Where connecting is a real feature, offer another way to make the link, such as a menu on the node, and use connectOnClick if click-to-connect fits." },
-                { k: "Colour", v: "Ring colour on the canvas background, and an action-ink dot, which differs per theme. The line is not the only signal: the target handle highlights when a drop would be valid." },
+                { k: "Colour", v: "Action ink on the canvas's muted ground, line and dot alike, tuned per theme; the dot's background-coloured stroke separates it from the line. The line is not the only signal: the target handle highlights when a drop would be valid." },
                 { k: "Motion", v: "The path follows the pointer with no animation of its own; the animated class's marching dash is a CSS animation in xyflow's stylesheet." },
               ]}
             />
@@ -126,9 +126,9 @@ import { Connection } from "@/components/ai-elements/connection";
               The workflow dialog (<code className="type-code">components/agent/workspace/workflow-dialog.tsx</code>)
               hands it to its Canvas so that an in-progress link is drawn in the
               system&apos;s colours rather than xyflow&apos;s default grey. Vendored change:
-              the end dot&apos;s hard-coded <code className="type-code">#fff</code> fill
-              (banned outside the style files) is now{" "}
-              <code className="type-code">var(--color-action-ink)</code> — the same reasoning as the
+              the line and the end dot are drawn in{" "}
+              <code className="type-code">var(--color-action-ink)</code>, and the dot&apos;s hard-coded{" "}
+              <code className="type-code">#fff</code> fill (banned outside the style files) went with it — the same reasoning as the
               travelling dot in Edge.Animated: a mark with no foreground of its own is
               judged like text.
             </Note>

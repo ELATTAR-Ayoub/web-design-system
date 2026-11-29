@@ -100,12 +100,15 @@ export function PlanChoice() {
               ["bank", "Bank transfer", "1–3 business days.", "$0.00"],
               ["card", "Card refund", "Back to the original card. 5–10 days.", "$0.00"],
             ].map(([value, title, desc, fee]) => (
+              // An optical row in the title's own type: the 20px circle is the
+              // row's marker, centred on the title's first line with the same
+              // space above it as beside it. No hand margin on the control.
               <Label
                 key={value}
                 htmlFor={`w-${value}`}
-                className="flex cursor-pointer items-start gap-3 rounded-lg bg-muted p-4 transition-colors duration-fast has-[[data-state=checked]]:ring-[1.5px] has-[[data-state=checked]]:ring-action-ink hover:bg-accent"
+                className="optical-row optical-lg glyph-lg type-h4 items-start gap-(--px) cursor-pointer rounded-lg bg-muted transition-colors duration-fast ease-enter hover:bg-accent has-[[data-state=checked]]:ring-[1.5px] has-[[data-state=checked]]:ring-action-ink"
               >
-                <RadioGroupItem value={value} id={`w-${value}`} className="mt-0.5" />
+                <RadioGroupItem value={value} id={`w-${value}`} data-optical-icon="" />
                 <span className="min-w-0 flex-1">
                   <span className="type-h4 block text-foreground">{title}</span>
                   <span className="type-small mt-1 block text-muted-foreground">{desc}</span>
@@ -123,13 +126,15 @@ export function PlanChoice() {
         </Panel>
       ),
       source: `<RadioGroup defaultValue="usdc">
+  {/* optical-row: the circle is the row's first-line marker (glyph-lg = its
+      20px), inset as far from the edge as from the title. No margin on it. */}
   <Label
     htmlFor="usdc"
-    className="has-[[data-state=checked]]:ring-[1.5px] has-[[data-state=checked]]:ring-action-ink"
+    className="optical-row optical-lg glyph-lg type-h4 items-start gap-(--px) rounded-lg bg-muted hover:bg-accent has-[[data-state=checked]]:ring-[1.5px] has-[[data-state=checked]]:ring-action-ink"
   >
-    <RadioGroupItem value="usdc" id="usdc" />
-    <span>USDC</span>
-    <span>No fee</span>
+    <RadioGroupItem value="usdc" id="usdc" data-optical-icon="" />
+    <span className="min-w-0 flex-1">USDC</span>
+    <span className="type-number-sm">No fee</span>
   </Label>
 </RadioGroup>`,
     },

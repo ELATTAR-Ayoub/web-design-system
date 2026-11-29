@@ -73,9 +73,9 @@ export const spec: ComponentDocSpec = {
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest</strong>: open by default (<code className="type-code">defaultOpen</code> is true), muted text.{" "}
-                <strong>hover</strong>: the trigger text moves from muted to foreground. <strong>focus-visible</strong>: the system focus
-                ring on the trigger button. <strong>pressed</strong>: toggles the content; the chevron turns 180 degrees through{" "}
-                <code className="type-code">group-data-[state=open]</code>. <strong>loading</strong>, <strong>success</strong> and{" "}
+                <strong>hover</strong>: the trigger row (the shared disclosure row) fills with the accent and its text moves from muted to foreground. <strong>focus-visible</strong>: the system focus
+                ring on the trigger button. <strong>pressed</strong>: toggles the content; the trailing chevron turns 180 degrees through{" "}
+                <code className="type-code">disclosure-row</code> when open. <strong>loading</strong>, <strong>success</strong> and{" "}
                 <strong>error</strong>: N/A — Task is narration, not a state machine; the workspace puts the run status in a separate{" "}
                 <code className="type-code">role=&quot;status&quot;</code> line beside it. <strong>disabled</strong>: N/A — a fold is
                 never inert. <strong>empty</strong>: N/A — a Task with no items is a title with nothing under it; the caller should not
@@ -130,7 +130,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "title", v: "string, required — the label of the default row." },
                 { k: "children?", v: "ReactNode — replaces the default search glyph, title and chevron row." },
-                { k: "className?", v: "string — merged with group on the trigger." },
+                { k: "className?", v: "string — merged onto the default row (disclosure-row optical optical-sm, 28px, rounded-lg, type-small, muted), or with group on a custom child trigger." },
                 { k: "...props", v: "CollapsibleTrigger props." },
               ]}
             />
@@ -141,7 +141,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "children", v: "The items; wrapped in a left-ruled, spaced list." },
+                { k: "children", v: "The items; wrapped in a filled muted well (rounded-xl, 12px from the trigger), spaced with space-y-2. No rule." },
                 { k: "className?", v: "string" },
                 { k: "...props", v: "CollapsibleContent props." },
               ]}
@@ -149,7 +149,7 @@ export const spec: ComponentDocSpec = {
           ),
         },
         { label: "TaskItem", body: <Meta items={[{ k: "...props", v: "div props. type-small, muted." }]} /> },
-        { label: "TaskItemFile", body: <Meta items={[{ k: "...props", v: "div props. An inline chip: bordered, secondary fill, type-identifier." }]} /> },
+        { label: "TaskItemFile", body: <Meta items={[{ k: "...props", v: "div props. An inline chip: optical optical-xs, rounded-sm, filled with the background surface (no border), type-identifier." }]} /> },
       ],
     },
     {
@@ -163,8 +163,8 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "Roles and names", v: "The default trigger is a real button whose name is the title; Radix adds aria-expanded and aria-controls. The glyphs are decorative." },
                 { k: "Keyboard", v: "Tab reaches the trigger; Enter or Space toggles. Upstream rendered a div here which the keyboard could not reach." },
-                { k: "Target size", v: "The line of small text would be a short target, so an after: pseudo-element extends the hit area 12px above and below (44px total) while the visual stays one line." },
-                { k: "Motion", v: "CollapsibleContent plays anim-expand/anim-collapse from the measured height; the chevron rotates with a transition. Both collapse under prefers-reduced-motion." },
+                { k: "Target size", v: "The default row is 28px (optical-sm), so an after: pseudo-element extends the hit area 8px above and below (44px total) while the visual stays one row." },
+                { k: "Motion", v: "CollapsibleContent plays anim-expand/anim-collapse from the measured height; the chevron turn is a disclosure-row transition. Both collapse under prefers-reduced-motion." },
               ]}
             />
           ),
@@ -182,8 +182,8 @@ export const spec: ComponentDocSpec = {
               The AgentWorkspace uses Task for the run&apos;s live step list in{" "}
               <code className="type-code">components/agent/workspace/run-inline.tsx</code> (RunTask): a TaskTrigger with a custom child
               row (a checklist glyph and the goal with &quot;n of m&quot;) next to Pause, Resume and Cancel, a status line, then the
-              steps inside TaskContent. Vendored changes: the trigger is a button rather than a div so the keyboard can reach it, with an
-              after: hit area to reach 44px; and TaskContent dropped the hand-rolled tw-animate classes because CollapsibleContent
+              steps inside TaskContent. Vendored changes: the trigger is a button rather than a div so the keyboard can reach it, drawn as the shared disclosure
+              row with an after: hit area to reach 44px; the content sits in a filled well rather than behind a rule; and TaskContent dropped the hand-rolled tw-animate classes because CollapsibleContent
               already animates off the measured height, so the two were fighting.
             </Note>
           ),

@@ -12,7 +12,7 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "label",
   omitted: {
-    responsive: "Label is inline text with no width, breakpoint or container query of its own — it wraps and sizes exactly the way any flex row of text-sm text does, so there is nothing about it that reflows, zooms or mirrors differently from the container it sits in.",
+    responsive: "Label is inline text with no width, breakpoint or container query of its own — it is a flex row (items-center gap-2) of type-nav text and wraps and sizes exactly the way that text does, so there is nothing about it that reflows, zooms or mirrors differently from the container it sits in.",
   },
   sections: [
     {

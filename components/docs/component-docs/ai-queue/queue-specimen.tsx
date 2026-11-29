@@ -61,13 +61,13 @@ function MessageRows({ messages, onChange }: { messages: QueueMessage[]; onChang
               <QueueItemIndicator />
               <QueueItemContent>{text}</QueueItemContent>
               <QueueItemActions>
-                <QueueItemAction aria-label="Move up" className="focus-visible:opacity-100 pointer-coarse:opacity-100" disabled={i === 0} onClick={() => move(i, -1)}>
+                <QueueItemAction aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}>
                   <Icon icon={ArrowUpIcon} size="xs" tone="inherit" />
                 </QueueItemAction>
-                <QueueItemAction aria-label="Move down" className="focus-visible:opacity-100 pointer-coarse:opacity-100" disabled={i === messages.length - 1} onClick={() => move(i, 1)}>
+                <QueueItemAction aria-label="Move down" disabled={i === messages.length - 1} onClick={() => move(i, 1)}>
                   <Icon icon={ArrowDownIcon} size="xs" tone="inherit" />
                 </QueueItemAction>
-                <QueueItemAction aria-label="Send now" className="focus-visible:opacity-100 pointer-coarse:opacity-100">
+                <QueueItemAction aria-label="Send now">
                   <Icon icon={SendHorizontalIcon} size="xs" tone="inherit" />
                 </QueueItemAction>
                 <AlertDialogConfirm
@@ -76,7 +76,7 @@ function MessageRows({ messages, onChange }: { messages: QueueMessage[]; onChang
                   onConfirm={() => onChange(messages.filter((m) => m.id !== message.id))}
                   title="Remove this message from the queue?"
                 >
-                  <QueueItemAction aria-label="Remove from queue" className="focus-visible:opacity-100 pointer-coarse:opacity-100">
+                  <QueueItemAction aria-label="Remove from queue">
                     <Icon icon={Trash2Icon} size="xs" tone="inherit" />
                   </QueueItemAction>
                 </AlertDialogConfirm>

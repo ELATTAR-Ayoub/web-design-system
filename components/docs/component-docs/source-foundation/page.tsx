@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
     states: "A stylesheet and a merge function have no interaction states — nothing here is rendered, focused or clicked. States belongs to the components built from this foundation, each documented on its own page.",
     accessibility: "This foundation has no role, name or announcement of its own to get right or wrong — accessibility is a property of the components and pages built from these tokens, not of the tokens' delivery mechanism. Colour contrast, motion and focus-ring accessibility are covered on the Colors and Motion foundation pages, where the actual values live.",
     keyboard: "Nothing here is focusable — there is no keyboard behaviour to document for a stylesheet import and a class-merge function.",
-    responsive: "The four stylesheets define values, not layout — a token like -- or a .type-h1 rule has no viewport of its own. Responsive behaviour belongs to the component consuming a token (see Table or Sidebar, which genuinely reflow), not to the token's definition.",
+    responsive: "The four stylesheets define values, not layout — a token like --radius-xl or a .type-h1 rule has no viewport of its own. Responsive behaviour belongs to the component consuming a token (see Table or Sidebar, which genuinely reflow), not to the token's definition.",
   },
   sections: [
     {
@@ -31,10 +31,10 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "tokens.css", v: "Faces, the dark variant, the brand and semantic colour scales, the light and dark theme blocks, and @layer base." },
+                { k: "tokens.css", v: "Faces, the dark variant, the brand and semantic colour scales, the light and dark theme blocks, the optical spacing constants (--py-xs … --py-xl, one per control size, in em so they scale with the text), and @layer base." },
                 { k: "typeset.css", v: "Every .type-* role and the .prose long-form flow." },
                 { k: "motion.css", v: "The duration and easing scale, every @keyframes block, the motion utilities, and both reduced-motion overrides." },
-                { k: "utilities.css", v: "The few functional utilities left: dot-grid, mark-inferred, the toast, safe-area padding, media-scrim, code and terminal colours." },
+                { k: "utilities.css", v: "The optical spacing system every icon-and-label shape is built from (optical and its xs–xl sizes, optical-pill, optical-bordered, optical-row, optical-mark, optical-marker, optical-band, optical-slot, optical-reserve-start/-end, optical-square, glyph-xs–xl, segmented-track/-thumb, disclosure-row, ink-icon-button), then the few functional utilities: dot-grid, mark-inferred, the toast, safe-area padding, media-scrim, code and terminal colours, the voice orb." },
               ]}
             />
           ),

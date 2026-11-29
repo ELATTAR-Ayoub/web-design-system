@@ -132,6 +132,25 @@ describe("Alert", () => {
     expect(screen.getByRole("button", { name: "Dismiss" })).toBeInTheDocument();
   });
 
+  // Callers pick a size; they never pass optical classes through className.
+  it("maps size onto the optical ladder (sm 32 · default 44 · lg 44 + large glyph)", () => {
+    const cases = [
+      ["sm", "optical-md"],
+      ["default", "optical-xl"],
+    ] as const;
+    for (const [size, cls] of cases) {
+      const { container, unmount } = render(
+        <Alert size={size}>
+          <AlertTitle>Sized</AlertTitle>
+        </Alert>,
+      );
+      const root = container.querySelector('[data-slot="alert"]')!;
+      expect(root).toHaveAttribute("data-size", size);
+      expect(root.className).toContain(cls);
+      unmount();
+    }
+  });
+
   it("is axe clean in all five tones", async () => {
     for (const variant of VARIANTS) {
       const { unmount } = render(alertOf(variant));
@@ -170,6 +189,21 @@ describe("Badge", () => {
   it("does not pin a fixed height", () => {
     render(<Badge>Featured</Badge>);
     expectNoFixedHeight(screen.getByText("Featured"));
+  });
+
+  it("is the 22 xs pill by default and steps to the 28 chip at lg", () => {
+    render(
+      <>
+        <Badge>Base</Badge>
+        <Badge size="lg">Large</Badge>
+      </>,
+    );
+    const base = screen.getByText("Base");
+    expect(base).toHaveAttribute("data-size", "default");
+    expect(base.className).toContain("optical-xs");
+    const large = screen.getByText("Large");
+    expect(large.className).toContain("optical-sm");
+    expect(large.className).not.toContain("optical-xs");
   });
 
   it("sets no case of its own — sentence case unless a call site says otherwise", () => {

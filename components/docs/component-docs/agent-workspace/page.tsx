@@ -131,7 +131,7 @@ function Demo({ conversation }: { conversation: ConversationId }) {
       id: "state-atlas",
       title: "State atlas",
       description:
-        "Frozen StateGrids: all 12 run statuses beside the mark a step wears in the workspace, and all 26 avatar states — static props, no transport, rendered in the current theme.",
+        "Frozen StateGrids: all 12 run statuses beside the mark a step wears in the workspace, all 26 avatar states, and the history panel loading, empty and grouped — static props, no transport, rendered in the current theme.",
       label: "Workspace state atlas",
       flush: true,
       render: (
@@ -189,6 +189,8 @@ function Workspace({ transport }: { transport: AgentTransport }) {
             <Meta
               items={[
                 { k: "empty", v: "No turns yet — the Conversation's empty state: a greeting and the starter Suggestions." },
+                { k: "offline", v: "transport.runState.connection is not \"connected\". With no turns yet it is its own empty state (data-state=\"offline\"): \"Can't reach the assistant\" and a role=\"status\" Reconnecting… shimmer, with no starters to click into a dead line. Mid-conversation the avatar takes its offline face and the reply shows the drop and the return (the Recovery conversation in the Preview)." },
+                { k: "history loading", v: "conversations.loading: the history Sidebar draws skeleton rows at the rows' footprint under aria-busy (\"Loading conversations\") until the list arrives. Empty reads \"No conversations yet.\" (State atlas, History states)." },
                 { k: "loading / busy", v: "Shown in the reply that is working — Shimmer \"Thinking…\" before the first event, Reasoning or the chain of tool steps while it works, the run's Task inline — and in the composer's submit↔stop swap. No separate status row." },
                 { k: "error", v: "A fatal transport error renders inline in the thread; a non-fatal one is a turn (see the transport's own error turn handling). A failed step says it once, in the step, with its own Retry." },
                 { k: "paused / waiting", v: "A reply whose run is paused or waiting on the reader is not finished: no actions and no follow-ups until the run settles, and a message sent meanwhile waits in the queue." },
@@ -219,7 +221,7 @@ function Workspace({ transport }: { transport: AgentTransport }) {
                 { k: "openIn?", v: "OpenInTarget[] — { id, title, icon?, createUrl(query) } for each chat service the reply's Open in… menu offers, opened in a new tab with the user message as the query. Absent or empty renders no menu; nothing third-party is built in." },
                 { k: "toolStates?", v: "ToolStateMap — maps the caller's own tool names onto the 26-state vocabulary." },
                 { k: "name? / title?", v: "string — the agent's name and the conversation's own title in the thin header. Absent title renders nothing there." },
-                { k: "conversations?", v: "{ items; activeId?; onOpen; onNew?; onArchive?; onDelete?; onRestore? } — the history Sidebar, grouped Today / Yesterday / Previous 7 days / Older, with New chat, and Archive / Delete (Delete offers Undo through onRestore). Absent renders no history and no sidebar trigger." },
+                { k: "conversations?", v: "{ items; activeId?; onOpen; onNew?; onArchive?; onDelete?; onRestore?; loading? } — the history Sidebar (loading draws skeleton rows while the list is fetched), grouped Today / Yesterday / Previous 7 days / Older, with New chat, and Archive / Delete (Delete offers Undo through onRestore). Absent renders no history and no sidebar trigger." },
                 { k: "models?", v: "GlideOption[] — the composer's ModelSelector, shown only when transport.capabilities.models is true." },
                 { k: "sources?", v: "PromptSource[] — what @ offers. Typing @ at the start of a word opens a Sources palette above the composer, and the + menu lists them as checkable items; picks show as chips and ride SendOptions.sources. Shown only when transport.capabilities.sources is true." },
                 { k: "commands?", v: "AgentCommand[] — what / offers. Typing / at the start of a word opens a Commands palette; a command either runs in the browser (run) or writes its directive into the message. Commands with group \"skill\" are also in the + menu." },

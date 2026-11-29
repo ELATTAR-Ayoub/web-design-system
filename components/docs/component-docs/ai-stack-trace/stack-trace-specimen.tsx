@@ -76,7 +76,7 @@ export function StackTraceStateGrid() {
           <Composed defaultOpen trace="Error: connection refused" />
         </div>
       </StateCell>
-      <StateCell label="path not clickable" note="no onFilePathClick: the path button is disabled">
+      <StateCell label="path not clickable" note="no onFilePathClick: the path is plain text">
         <div className="w-full">
           <Composed defaultOpen trace={"RangeError: bad index\n    at pick (/app/src/list.ts:3:7)"} />
         </div>

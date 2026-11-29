@@ -44,7 +44,7 @@ export const spec: ComponentDocSpec = {
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "The method badge colour is the main visual state; the rest is open or closed sections.",
+      description: "Grey method badges with DELETE in the destructive colour, open or closed sections, and a loading skeleton while the schema is fetched.",
       blocks: [
         {
           body: <SchemaDisplayStateGrid />,
@@ -54,13 +54,13 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "A rounded-lg bordered card: a header with the method badge and path (path parameters in braces are tinted), an optional description, then the sections, each open by default." },
-                { k: "hover", v: "The section triggers and nested property triggers take a muted hover fill. The header and static rows do not react." },
+                { k: "rest", v: "A rounded-2xl card on the muted surface, no border: a header with the method badge and path (path parameters in braces are set apart in muted grey), an optional description, then the sections, each open by default, with their rows in a background-coloured well." },
+                { k: "hover", v: "The section triggers and nested property triggers are the shared disclosure row and fill with the accent on hover. The header and static rows do not react." },
                 { k: "focus-visible", v: "Each section and nested-property trigger is a button and shows the system focus ring." },
-                { k: "pressed", v: "The triggers carry the press class, so they get the system press feel." },
-                { k: "loading", v: "N/A: it renders data it is given; there is no pending state." },
-                { k: "success", v: "The GET method uses the success Badge variant. That is the method's colour, not an outcome." },
-                { k: "error", v: "DELETE uses the destructive Badge variant, again a colour for the method. A required field gets a destructive \"required\" badge. Neither is a failure state." },
+                { k: "pressed", v: "No separate treatment; the trailing chevron turns half a turn when a section or property is open." },
+                { k: "loading", v: "loading: the section rows are replaced by three skeleton rows in the same well, the header stays, and the card carries aria-busy." },
+                { k: "success", v: "N/A: GET, POST, PUT and PATCH are all the secondary (grey) Badge, because a method is not an outcome." },
+                { k: "error", v: "DELETE uses the destructive Badge variant, the one method that harms. A required field gets a destructive \"required\" badge. Neither is a failure state." },
                 { k: "disabled", v: "N/A: the triggers are disclosures with nothing to withhold." },
                 { k: "empty", v: "Sections with no data are not drawn: no parameters, request body or response means the header (and description) only. A section whose data is an empty array is skipped as well." },
               ]}
@@ -81,9 +81,10 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "...HTMLAttributes<HTMLDivElement>", v: "Base classes: overflow-hidden rounded-2xl bg-muted." },
-                { k: "method", v: "\"GET\" | \"POST\" | \"PUT\" | \"PATCH\" | \"DELETE\", required. GET success, POST info, PUT and PATCH warning, DELETE destructive." },
+                { k: "method", v: "\"GET\" | \"POST\" | \"PUT\" | \"PATCH\" | \"DELETE\", required. DELETE is the destructive Badge; every other method is secondary (grey)." },
                 { k: "path", v: "string, required. {name} segments are tinted as parameters." },
-                { k: "description?", v: "string. Shown in a bordered row under the header." },
+                { k: "description?", v: "string. Shown under the header, inset to the header text (optical-inline optical-lg)." },
+                { k: "loading?", v: "boolean, default false. The schema is still being fetched: the sections are replaced by skeleton rows that hold their footprint, and the card takes aria-busy." },
                 { k: "parameters?", v: "{ name, type, required?, description?, location?: \"path\" | \"query\" | \"header\" }[]" },
                 { k: "requestBody? / responseBody?", v: "{ name, type, required?, description?, properties?, items? }[]. properties nests an object, items nests an array element (shown as name[])." },
                 { k: "children?", v: "ReactNode. Replaces the default layout; the context stays available to the parts." },
@@ -96,7 +97,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex row with a bottom border." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "An optical optical-lg flex row (method badge, then path); no border." },
               ]}
             />
           ),
@@ -106,7 +107,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<typeof Badge>", v: "Children default to the method; the Badge variant is chosen from it." },
+                { k: "...ComponentProps<typeof Badge>", v: "Children default to the method; the Badge variant is chosen from it (destructive for DELETE, secondary otherwise)." },
               ]}
             />
           ),
@@ -136,7 +137,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex flex-col gap-1 px-2 pb-2 container: sections separated by a gap, not a rule." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "SchemaDisplayContent: flex flex-col gap-1 px-2 pb-2, sections separated by a gap, not a rule. SchemaDisplayBody: the same column without the inset." },
               ]}
             />
           ),
@@ -146,7 +147,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<typeof Collapsible>", v: "A section titled Parameters with a count badge, open by default. children replace the default parameter rows." },
+                { k: "...ComponentProps<typeof Collapsible>", v: "A section titled Parameters with a count badge, open by default: a disclosure row (optical-md, leading glyph, trailing chevron) over a well of rows, or \"No parameters.\" when empty. children replace the default parameter rows." },
               ]}
             />
           ),
@@ -156,7 +157,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "name, type, required?, description?, location?", v: "One parameter row: name, a type badge, a location badge and a required badge." },
+                { k: "name, type, required?, description?, location?", v: "One optical-row optical-sm row: name, a type badge, a location badge and a required badge, with the description below." },
               ]}
             />
           ),
@@ -176,8 +177,8 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "name, type, required?, description?, properties?, items?", v: "One property. With properties or items it is a collapsible row." },
-                { k: "depth?", v: "number, default 0. Indent depth; rows open by default when depth is under 2." },
+                { k: "name, type, required?, description?, properties?, items?", v: "One property. With properties or items it is a collapsible optical-sm disclosure row with a braces or brackets glyph; a leaf keeps an empty glyph slot so its name sits on its siblings' axis." },
+                { k: "depth?", v: "number, default 0. Nesting depth; each nested list is indented by ps-4, and rows open by default when depth is under 2." },
               ]}
             />
           ),
@@ -187,7 +188,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLPreElement>", v: "A pre in the type-code role on a muted surface, for a sample payload." },
+                { k: "...HTMLAttributes<HTMLPreElement>", v: "A pre in the type-code role on the ink surface, rounded-lg (concentric with the card), for a sample payload." },
               ]}
             />
           ),
@@ -207,8 +208,8 @@ export const spec: ComponentDocSpec = {
                 { k: "Disclosures", v: "Each section and each nested property with children is a button; Radix sets aria-expanded and aria-controls. Enter or Space toggles it." },
                 { k: "Names and meaning", v: "The method is badge text (GET, POST), the location and required flags are badge text, not colour alone. Property names are plain text in the type-identifier role." },
                 { k: "Structure", v: "There are no headings, lists or tables: the sections are buttons and the rows are divs, so a screen reader reads them in order without a count of properties. The Parameters count badge is the only quantity." },
-                { k: "Target size", v: "Every trigger keeps min-h-(--size-target-min), the full 44px." },
-                { k: "Motion", v: "Section content animates its height through CollapsibleContent, and the chevron turns 90 degrees; both fall under the blanket prefers-reduced-motion rule." },
+                { k: "Target size", v: "Section triggers are 32px optical-md rows and nested property triggers 28px optical-sm rows, each the full width of the card." },
+                { k: "Motion", v: "Section content animates its height through CollapsibleContent, and the chevron turns 180 degrees through disclosure-row; both fall under the blanket prefers-reduced-motion rule." },
               ]}
             />
           ),
@@ -231,7 +232,7 @@ export const spec: ComponentDocSpec = {
           label: "Vendored changes",
           body: (
             <Note tone="action">
-              {"The per-method palette classes are mapped onto the system's semantic Badge variants; PUT and PATCH both land on warning, because the system has one amber where upstream had two. The path-parameter highlight is the muted grey rather than an embedded blue palette class, because the system has no info hue. SchemaDisplayPath renders children as nodes instead of feeding a ReactNode into dangerouslySetInnerHTML. SchemaDisplayProperty replaces a raw per-depth pixel padding with a calc() on the spacing unit, so nesting reads in steps of the token scale."}
+              {"The per-method palette classes are mapped onto the system's semantic Badge variants, grey first: a method is not a state, so only DELETE, which harms, carries a hue. The path-parameter highlight is the muted grey rather than an embedded blue palette class, because the system has no info hue. SchemaDisplayPath renders children as nodes instead of feeding a ReactNode into dangerouslySetInnerHTML. SchemaDisplayProperty replaces a raw per-depth pixel padding with ps-4 on each nested list, so every row keeps its optical box and the glyphs of one level share an axis. A loading prop draws skeleton rows."}
             </Note>
           ),
         },

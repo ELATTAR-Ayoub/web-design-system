@@ -17,7 +17,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "Four attachments as inline chips: an image, a document, audio and a source page. Hover a chip to reveal its remove button, then press it.",
+        "Four attachments as inline chips: an image, a document, audio and a source page. Each chip shows its remove control at rest; press it and confirm.",
       label: "Attachments",
       render: (
         <Panel label="Attachments" note="inline">
@@ -87,7 +87,7 @@ export const spec: ComponentDocSpec = {
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "An attachment has a rest, hover and empty state; the cells render the real component.",
+      description: "Rest, hover, uploading, failed and empty; the cells render the real component.",
       blocks: [
         {
           body: (
@@ -95,8 +95,17 @@ export const spec: ComponentDocSpec = {
               <StateCell label="rest" note="grid, inline and list variants (below)">
                 <AttachmentsSpecimen items={[{ id: "a", type: "file", mediaType: "application/pdf", filename: "campaign-brief.pdf", url: "data:application/pdf;base64,JVBERi0=" }]} variant="inline" />
               </StateCell>
-              <StateCell label="hover" note="the chip fills with the accent and the remove button appears">
+              <StateCell label="hover" note="the chip fills with the accent">
                 <AttachmentHoverSpecimen />
+              </StateCell>
+              <StateCell label="loading" note="loading · spinner in the preview slot, aria-busy">
+                <AttachmentsSpecimen items={[{ id: "u", type: "file", mediaType: "image/jpeg", filename: "pack-shot.jpg", url: "/imgs/sample-photo.jpg" }]} loading variant="inline" />
+              </StateCell>
+              <StateCell label="error" note="invalid · tinted, aria-invalid, named in the preview">
+                <AttachmentsSpecimen items={[{ id: "f", type: "file", mediaType: "application/pdf", filename: "campaign-brief.pdf", url: "data:application/pdf;base64,JVBERi0=" }]} invalid variant="inline" />
+              </StateCell>
+              <StateCell label="loading, grid" note="the 96px tile keeps its footprint">
+                <AttachmentsSpecimen items={[{ id: "g", type: "file", mediaType: "image/jpeg", filename: "pack-shot.jpg", url: "/imgs/sample-photo.jpg" }]} loading variant="grid" />
               </StateCell>
               <StateCell label="empty" note="AttachmentEmpty">
                 <AttachmentsEmptySpecimen />
@@ -108,7 +117,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="N/A rows">
               <p>
-                <strong>focus-visible</strong> and <strong>pressed</strong> belong to the remove Button, which is the only control inside a chip; the chip itself is not focusable. <strong>loading</strong>, <strong>success</strong> and <strong>error</strong> do not apply: an attachment is a finished object, and upload progress or failure belongs to the code that stages the files. <strong>disabled</strong> does not apply: leave out <code>onRemove</code> and the remove button is not rendered at all.
+                <strong>focus-visible</strong> and <strong>pressed</strong> belong to the remove Button, which is the only control inside a chip; the chip itself is not focusable. <strong>loading</strong> (<code>loading</code>) and <strong>error</strong> (<code>invalid</code>) are set by the code that stages the files: the preview slot becomes a Spinner or a red alert glyph, in the same footprint. <strong>success</strong> is the rest state: a staged file is simply there. <strong>disabled</strong> does not apply: leave out <code>onRemove</code> and the remove button is not rendered at all.
               </p>
             </Note>
           ),
@@ -169,7 +178,9 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "data", v: "AttachmentData — a FileUIPart or SourceDocumentUIPart with an id. Required. It decides the media category: image, video, audio, document (application/ or text/), source or unknown." },
                 { k: "onRemove?", v: "() => void — enables AttachmentRemove." },
-                { k: "…div props", v: "Forwarded. Grid is a 96px rounded square; inline is a filled h-8 chip (bg-secondary, a border, type-nav) that fills with the accent on hover; list is a bordered row." },
+                { k: "loading?", v: "boolean, default false. Still uploading or processing: the preview shows a Spinner (\"Uploading\") and the item is aria-busy. The footprint does not change." },
+                { k: "invalid?", v: "boolean, default false. The upload failed or the file was rejected: the item is aria-invalid and the preview shows a red alert glyph labelled \"Upload failed\". The inline chip tints to bg-destructive/8 with destructive ink, the grid tile takes a 1.5px destructive ring, the list row tints. Say why next to it." },
+                { k: "…div props", v: "Forwarded. Grid is a 96px rounded-xl square; inline is a filled 32px chip (optical-sm on 14/20 nav text, bg-muted, no border) whose preview and remove control are its 20px icons, inset as far from the edge as from the top, and which fills with the accent on hover; list is an optical-lg card row on bg-background with a shadow, its thumbnail concentric with its corners." },
               ]}
             />
           ),
@@ -181,7 +192,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "fallbackIcon?", v: "ReactNode — replaces the category icon shown when there is no image or video URL." },
-                { k: "…div props", v: "Forwarded. An image or video file with a URL renders the media itself; everything else renders the category icon at xs (inline) or md size, muted." },
+                { k: "…div props", v: "Forwarded. Loading renders a Spinner, invalid a red alert glyph; otherwise an image or video file with a URL renders the media itself, and everything else renders the category icon at xs (inline) or md size, muted." },
               ]}
             />
           ),
@@ -206,7 +217,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "label?", v: 'string — the accessible name, default "Remove". Name the file: "Remove pack-shot.jpg".' },
                 { k: "children?", v: "Replaces the X glyph." },
-                { k: "…Button props", v: 'Forwarded; the button is variant "ghost", size "icon". Renders nothing without an onRemove on the Attachment. Its click does not bubble to the chip.' },
+                { k: "…Button props", v: "Forwarded. Inline, it is the chip's trailing optical icon (a 20px glyph box, hit area stretched to 40px); grid is a secondary icon-xs button in the corner; list is a ghost icon-sm button. Always visible: a destructive control is never hidden behind hover. Renders nothing without an onRemove on the Attachment. Its click does not bubble to the chip." },
                 { k: "Confirmation", v: 'Pressing it opens an AlertDialogConfirm naming the attachment; onRemove runs only from its Remove button.' },
               ]}
             />
@@ -251,9 +262,10 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "Roles and names", v: 'A chip is a plain div, not a control. Images carry alt text from the file name (or "Image"). The remove button is a real button named by its label plus a screen-reader-only copy of the same text, so give it the file name.' },
-                { k: "Keyboard", v: "The remove button is reachable by Tab and acts on Enter or Space. In grid and inline it is invisible until the chip is hovered; it becomes visible on keyboard focus through the Button's own focus ring." },
-                { k: "Target sizes", v: "Inline and grid remove buttons are nested controls: the visible pill is 20px (inline) or 24px (grid) and the button around it keeps a 40px hit area, pulled back with a negative margin so the chip does not grow. The list remove is a standalone 40px icon button." },
-                { k: "Motion", v: "The remove button fades in with a short opacity transition from the system's motion tokens; reduced motion collapses it to a single frame." },
+                { k: "Keyboard", v: "The remove button is reachable by Tab and acts on Enter or Space; it is visible at rest in every variant and shows the Button's focus outline. Removing asks first through AlertDialogConfirm." },
+                { k: "Busy and failed", v: "loading sets aria-busy on the item and names the Spinner \"Uploading\"; invalid sets aria-invalid and names the glyph \"Upload failed\". Put the reason in text beside the attachment." },
+                { k: "Target sizes", v: "The inline remove is a 20px glyph box whose hit area a pseudo-element stretches to 40px, so the chip does not grow. The grid remove is a 24px icon-xs button in the tile corner; the list remove is a 32px icon-sm button." },
+                { k: "Motion", v: "Hover fills use a short colour transition from the motion tokens; the list row rises 2px on hover. Reduced motion collapses both to a single frame." },
               ]}
             />
           ),

@@ -7,8 +7,11 @@ import { cn } from "@/lib/utils"
 import { Button, ButtonLabel } from "@/components/ui/button"
 import {
   PanelHeaderBody,
+  panelDescriptionClassName,
   panelFooterClassName,
   panelHeaderClassName,
+  panelOverlayClassName,
+  panelTitleClassName,
 } from "@/components/ui/dialog"
 import { Spinner } from "@/components/ui/spinner"
 import {
@@ -35,6 +38,32 @@ function useLabelIsTruncated() {
   }, [])
 
   return [ref, truncated] as const
+}
+
+// A footer button whose label may be clipped by a narrow panel: the full label
+// shows in a tooltip, but only while it is actually clipped (or a `tooltip` is
+// given) — an always-on tooltip would take the first Escape from the dialog.
+function ClippedLabelTooltip({
+  tooltip,
+  label,
+  children,
+}: {
+  tooltip?: React.ReactNode
+  label: React.ReactNode
+  children: (ref: React.RefObject<HTMLButtonElement | null>) => React.ReactElement
+}) {
+  const [ref, truncated] = useLabelIsTruncated()
+  const [open, setOpen] = React.useState(false)
+  const control = children(ref)
+  const fullLabel = tooltip ?? (typeof label === "string" ? label : null)
+  if (!fullLabel) return control
+
+  return (
+    <Tooltip open={(tooltip != null || truncated) && open} onOpenChange={setOpen}>
+      <TooltipTrigger asChild>{control}</TooltipTrigger>
+      <TooltipContent>{fullLabel}</TooltipContent>
+    </Tooltip>
+  )
 }
 
 function AlertDialog({
@@ -66,10 +95,7 @@ function AlertDialogOverlay({
   return (
     <AlertDialogPrimitive.Overlay
       data-slot="alert-dialog-overlay"
-      className={cn(
-        "fixed inset-0 z-50 bg-scrim data-open:anim-enter data-closed:anim-exit [--enter-y:0px] [--enter-scale:1]",
-        className
-      )}
+      className={cn(panelOverlayClassName, className)}
       {...props}
     />
   )
@@ -89,7 +115,7 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl bg-popover p-5 text-popover-foreground shadow-lg outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:anim-open data-closed:anim-close",
+          "group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl bg-popover p-5 text-popover-foreground shadow-lg outline-none max-w-xs data-[size=default]:sm:max-w-sm data-open:anim-open data-closed:anim-close",
           className
         )}
         {...props}
@@ -173,10 +199,7 @@ function AlertDialogTitle({
   return (
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
-      className={cn(
-        "type-h4 text-foreground",
-        className
-      )}
+      className={cn(panelTitleClassName, className)}
       {...props}
     />
   )
@@ -189,10 +212,7 @@ function AlertDialogDescription({
   return (
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
-      className={cn(
-        "type-small text-balance text-muted-foreground md:text-pretty *:[a]:text-action-ink *:[a]:underline *:[a]:underline-offset-[0.2em]",
-        className
-      )}
+      className={cn(panelDescriptionClassName, "text-balance md:text-pretty", className)}
       {...props}
     />
   )
@@ -212,35 +232,25 @@ function AlertDialogAction({
     tooltip?: React.ReactNode
     loading?: boolean
   }) {
-  const fullLabel = tooltip ?? (typeof children === "string" ? children : null)
-  const [ref, truncated] = useLabelIsTruncated()
-  const [tipOpen, setTipOpen] = React.useState(false)
-  // Tooltip only when the label is clipped; otherwise it would take the first Escape.
-  const mayOpen = tooltip != null || truncated
-  const action = (
-    <Button variant={variant} size={size} asChild>
-      <AlertDialogPrimitive.Action
-        ref={ref}
-        data-slot="alert-dialog-action"
-        data-loading={loading || undefined}
-        aria-busy={loading || undefined}
-        disabled={disabled || loading}
-        className={cn("min-w-0 shrink!", className)}
-        {...props}
-      >
-        {loading && <Spinner aria-hidden />}
-        <ButtonLabel>{children}</ButtonLabel>
-      </AlertDialogPrimitive.Action>
-    </Button>
-  )
-
-  if (!fullLabel) return action
-
   return (
-    <Tooltip open={mayOpen && tipOpen} onOpenChange={setTipOpen}>
-      <TooltipTrigger asChild>{action}</TooltipTrigger>
-      <TooltipContent>{fullLabel}</TooltipContent>
-    </Tooltip>
+    <ClippedLabelTooltip tooltip={tooltip} label={children}>
+      {(ref) => (
+        <Button variant={variant} size={size} asChild>
+          <AlertDialogPrimitive.Action
+            ref={ref}
+            data-slot="alert-dialog-action"
+            data-loading={loading || undefined}
+            aria-busy={loading || undefined}
+            disabled={disabled || loading}
+            className={cn("min-w-0 shrink!", className)}
+            {...props}
+          >
+            {loading && <Spinner aria-hidden />}
+            <ButtonLabel>{children}</ButtonLabel>
+          </AlertDialogPrimitive.Action>
+        </Button>
+      )}
+    </ClippedLabelTooltip>
   )
 }
 
@@ -255,31 +265,21 @@ function AlertDialogCancel({
   Pick<React.ComponentProps<typeof Button>, "variant" | "size"> & {
     tooltip?: React.ReactNode
   }) {
-  const fullLabel = tooltip ?? (typeof children === "string" ? children : null)
-  const [ref, truncated] = useLabelIsTruncated()
-  const [tipOpen, setTipOpen] = React.useState(false)
-  // Tooltip only when the label is clipped; otherwise it would take the first Escape.
-  const mayOpen = tooltip != null || truncated
-  const cancel = (
-    <Button variant={variant} size={size} asChild>
-      <AlertDialogPrimitive.Cancel
-        ref={ref}
-        data-slot="alert-dialog-cancel"
-        className={cn("min-w-0 shrink!", className)}
-        {...props}
-      >
-        <ButtonLabel>{children}</ButtonLabel>
-      </AlertDialogPrimitive.Cancel>
-    </Button>
-  )
-
-  if (!fullLabel) return cancel
-
   return (
-    <Tooltip open={mayOpen && tipOpen} onOpenChange={setTipOpen}>
-      <TooltipTrigger asChild>{cancel}</TooltipTrigger>
-      <TooltipContent>{fullLabel}</TooltipContent>
-    </Tooltip>
+    <ClippedLabelTooltip tooltip={tooltip} label={children}>
+      {(ref) => (
+        <Button variant={variant} size={size} asChild>
+          <AlertDialogPrimitive.Cancel
+            ref={ref}
+            data-slot="alert-dialog-cancel"
+            className={cn("min-w-0 shrink!", className)}
+            {...props}
+          >
+            <ButtonLabel>{children}</ButtonLabel>
+          </AlertDialogPrimitive.Cancel>
+        </Button>
+      )}
+    </ClippedLabelTooltip>
   )
 }
 

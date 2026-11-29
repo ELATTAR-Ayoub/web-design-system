@@ -32,7 +32,7 @@ function invite() {
 
 <Avatar size="lg">
   <AvatarFallback>VW</AvatarFallback>
-  <AvatarBadge className="bg-action" />
+  <AvatarBadge />
 </Avatar>
 
 <AvatarGroup>
@@ -112,13 +112,14 @@ export function Collector() {
             <Row>
               <Avatar size="lg">
                 <AvatarFallback>VW</AvatarFallback>
-                <AvatarBadge className="bg-action" />
+                <AvatarBadge />
               </Avatar>
             </Row>
             <p className="type-small mt-5 text-muted-foreground">
-              AvatarBadge is a plain absolutely-positioned span — it carries no
-              meaning of its own. Its size tracks the avatar&rsquo;s size via
-              the same group-data selector as the fallback.
+              AvatarBadge is an absolutely-positioned dot, filled with the action
+              colour by default and ringed in the background so it reads against
+              any avatar. Its size tracks the avatar&rsquo;s size through the
+              avatar&rsquo;s data-size.
             </p>
           </Panel>
 
@@ -149,7 +150,7 @@ export function Collector() {
       ),
       source: `<Avatar size="lg">
   <AvatarFallback>VW</AvatarFallback>
-  <AvatarBadge className="bg-action" />
+  <AvatarBadge />
 </Avatar>
 
 <AvatarGroup>
@@ -169,7 +170,7 @@ export function Collector() {
           body: (
             <Meta
               items={[
-                { k: "size", v: '"default" | "sm" | "lg". Default: "default" (32px). Sets data-size, which AvatarFallback, AvatarBadge and AvatarGroupCount all key their own sizing to.' },
+                { k: "size", v: '"default" | "sm" | "lg". Default: "default" (32px). Sets data-size, which AvatarBadge keys its size to; AvatarGroupCount follows the size of the avatars in its group.' },
                 { k: "...props", v: "Every other Radix Avatar.Root prop (onLoadingStatusChange, delayMs on children, etc.), forwarded directly." },
               ]}
             />
@@ -191,8 +192,8 @@ export function Collector() {
           label: "AvatarFallback",
           body: (
             <p className="type-small text-muted-foreground">
-              Radix <Code>Avatar.Fallback</Code>, styled as centred initials
-              on a muted circle. Accepts an optional{" "}
+              Radix <Code>Avatar.Fallback</Code>, styled as centred initials in
+              the type-label role on a muted circle. Accepts an optional{" "}
               <Code>delayMs</Code> (inherited from Radix) to avoid a flash of
               fallback on a fast connection.
             </p>
@@ -202,10 +203,12 @@ export function Collector() {
           label: "AvatarBadge",
           body: (
             <p className="type-small text-muted-foreground">
-              A plain <Code>{"<span>"}</Code>, absolutely positioned at the
-              avatar&rsquo;s bottom-right corner. Carries no colour of its own
-              — pass a background utility (<Code>bg-action</Code>,{" "}
-              <Code>bg-success</Code>) at the call site for what it means.
+              A <Code>{"<span>"}</Code>, absolutely positioned at the
+              avatar&rsquo;s bottom end corner, filled with{" "}
+              <Code>bg-action</Code> and ringed in the background by default.
+              Pass another background utility (<Code>bg-success</Code>) at the
+              call site when it means something else. 8, 10 or 12px for sm,
+              default and lg; a glyph inside shows from default up.
             </p>
           ),
         },
@@ -215,7 +218,7 @@ export function Collector() {
             <Meta
               items={[
                 { k: "AvatarGroup", v: "A flex row with negative spacing (-space-x-2) so avatars overlap, and a ring-2 ring-background forced onto every Avatar child so the overlap reads as stacked circles rather than clipped ones." },
-                { k: "AvatarGroupCount", v: "A same-sized circle for the remainder — \"+248\" — tracking the group's size via the same group-data selector as AvatarFallback." },
+                { k: "AvatarGroupCount", v: "A pill for the remainder — \"+248\" — as tall as the group's avatars and at least as wide (h-8 min-w-8 by default, 24 or 40 when the group holds sm or lg avatars), growing sideways for a longer count; a glyph inside takes the matching glyph size." },
               ]}
             />
           ),

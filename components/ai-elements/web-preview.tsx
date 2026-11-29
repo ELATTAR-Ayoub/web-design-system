@@ -304,13 +304,10 @@ export const WebPreviewConsole = ({
       {...props}
     >
       {/* The shared disclosure row, on ink: same radius as the console it fills, square at the seam when open. */}
-      <CollapsibleTrigger className="group/disclosure optical optical-md flex w-full items-center rounded-lg text-start text-ink-foreground transition-colors duration-fast ease-enter outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40 data-[state=open]:rounded-b-none">
+      <CollapsibleTrigger className="disclosure-row optical optical-md rounded-lg text-ink-foreground outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-[state=open]:rounded-b-none">
         <Icon className="text-ink-muted" icon={TerminalIcon} />
         <span className="min-w-0 flex-1 truncate type-nav">Console</span>
-        <Icon
-          className="text-ink-muted transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
-          icon={ChevronDownIcon}
-        />
+        <Icon className="text-ink-muted" data-disclosure-chevron="" icon={ChevronDownIcon} />
       </CollapsibleTrigger>
       <CollapsibleContent className="optical-inline optical-md pb-3 outline-none">
         <div className="max-h-48 space-y-1 overflow-y-auto">

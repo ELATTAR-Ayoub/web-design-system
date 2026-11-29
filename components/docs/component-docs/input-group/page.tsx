@@ -26,7 +26,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A bordered control that wraps InputGroupInput with a leading icon addon — the focus ring and invalid state live on the group, not on the inner field, so the whole shape reacts as one control.",
+        "A filled field box (bg-muted, the same surface as Input) that wraps InputGroupInput with a leading icon addon. The group IS the optical box — optical-lg, 40px tall — so the control inside carries no padding and the addon glyph sits as far from the edge and from the text as from the top. Hover fill, focus ring and invalid ring live on the group, so the whole shape reacts as one control.",
       render: (
         <div className="max-w-sm">
           <InputGroup>
@@ -159,7 +159,8 @@ export function EmailField() {
             <Meta
               items={[
                 { k: "role", v: "\"group\", fixed. Every InputGroupAddon inside also carries role=\"group\"." },
-                { k: "className", v: "Merged onto the pill-shaped root; the shared focus ring and invalid ring live here, driven by has-[[data-slot=input-group-control]:focus-visible] and has-[[data-slot][aria-invalid=true]]." },
+                { k: "size", v: "\"default\" | \"sm\". Default \"default\". default is optical-lg (40px) with a radius-lg corner; sm is optical-md (32px) with a radius-md corner. The size class is the only spacing knob — never add px-*, py-* or h-* to the group." },
+                { k: "className", v: "Merged onto the root (rounded, bg-muted, hover:bg-accent). The shared focus ring and invalid ring live here, driven by has-[[data-slot=input-group-control]:focus-visible] and has-[[data-slot][aria-invalid=true]]; data-valid=\"true\" on the group draws the success ring." },
                 { k: "...props", v: "Every other <div> attribute, forwarded directly." },
               ]}
             />
@@ -171,7 +172,7 @@ export function EmailField() {
             <Meta
               items={[
                 { k: "align", v: "\"inline-start\" | \"inline-end\" | \"block-start\" | \"block-end\". Default \"inline-start\". block-start / block-end stack the group into a column, for a label-like addon above or below the control." },
-                { k: "className", v: "Merged onto the addon root." },
+                { k: "className", v: "Merged onto the addon root, an optical-slot: a direct svg or data-optical-icon child (an Icon, a Spinner) is sized from --icon-size and inset exactly as the group's own optical icon — as far from the edge and from the text as from the top." },
                 { k: "onClick", v: "Fixed: clicking the addon focuses the group's input, unless the click landed on a nested <button> — that is why InputGroupButton keeps its own click behaviour instead of triggering the addon's." },
               ]}
             />
@@ -182,7 +183,7 @@ export function EmailField() {
           body: (
             <Meta
               items={[
-                { k: "size", v: "\"xs\" | \"sm\" | \"icon-xs\" | \"icon-sm\". Default \"xs\" — sized to sit inside the group's addon padding rather than Button's own size scale." },
+                { k: "size", v: "\"xs\" | \"sm\" | \"icon-xs\" | \"icon-sm\". Default \"xs\". These are Button's own sizes (xs and icon-xs are optical-sm, sm and icon-sm are optical-md); InputGroupButton adds no padding or height of its own. It only sets an edge margin and a concentric corner from the group's --slot-py / --slot-pad / --slot-radius, so the button's glyph lands in the same icon slot an addon icon would." },
                 { k: "variant", v: "Any Button variant. Default \"ghost\"." },
                 { k: "type", v: "Default \"button\" — set explicitly so a group inside a <form> never submits by accident." },
                 { k: "...props", v: "Every Button prop except size, forwarded directly." },
@@ -195,7 +196,7 @@ export function EmailField() {
           body: (
             <Meta
               items={[
-                { k: "className", v: "Merged onto a plain <span> — use for static text or a unit label that is not interactive (\"USD\", \"packs\", \"+1\")." },
+                { k: "className", v: "Merged onto a <span> carrying optical-slot, so a glyph inside it gets the same size and inset as an addon icon — use for static text or a unit label that is not interactive (\"USD\", \"packs\", \"+1\")." },
               ]}
             />
           ),
@@ -206,7 +207,7 @@ export function EmailField() {
             <Meta
               items={[
                 { k: "data-slot", v: "\"input-group-control\", fixed — this is the attribute the group's has-[...] selectors key focus and invalid styling on." },
-                { k: "...props", v: "Every native <input> or <textarea> prop respectively (InputGroupInput wraps Input, InputGroupTextarea wraps Textarea), with the border, shadow and ring stripped so only the group chrome shows." },
+                { k: "...props", v: "Every native <input> or <textarea> prop respectively. Both render the bare native element — no border, background or padding (border-0 bg-transparent p-0), with Input's placeholder styling — because the group already carries the box, fill, hover and focus. InputGroupTextarea is field-sizing-content with a min-h-16 floor." },
               ]}
             />
           ),
@@ -218,7 +219,7 @@ export function EmailField() {
       id: "states",
       title: "States",
       description:
-        "State lives on the group, not the inner control — the whole pill takes the ring, so an addon icon and the text share one focus and one invalid signal.",
+        "State lives on the group, not the inner control — the whole box takes the fill, ring or dim, so an addon icon and the text share one hover, one focus and one invalid signal.",
       blocks: [
         {
           body: (
@@ -255,7 +256,23 @@ export function EmailField() {
                   <InputGroupInput defaultValue="not-an-email" aria-invalid aria-label="Error" />
                 </InputGroup>
               </StateCell>
-              <StateCell label="disabled" note="50% opacity, whole group">
+              <StateCell label="success" note="data-valid on the group">
+                <InputGroup className="max-w-full" data-valid="true">
+                  <InputGroupAddon>
+                    <Icon icon={AtSign} size="sm" tone="subtle" />
+                  </InputGroupAddon>
+                  <InputGroupInput defaultValue="collector@pulls.xyz" aria-label="Valid" />
+                </InputGroup>
+              </StateCell>
+              <StateCell label="size sm" note="optical-md · 32px">
+                <InputGroup size="sm" className="max-w-full">
+                  <InputGroupAddon>
+                    <Icon icon={AtSign} size="sm" tone="subtle" />
+                  </InputGroupAddon>
+                  <InputGroupInput placeholder="collector@pulls.xyz" aria-label="Small" />
+                </InputGroup>
+              </StateCell>
+              <StateCell label="disabled" note="40% opacity, whole group">
                 <InputGroup className="max-w-full">
                   <InputGroupAddon>
                     <Icon icon={AtSign} size="sm" tone="subtle" />
@@ -285,9 +302,12 @@ export function EmailField() {
           body: (
             <Note tone="action" title="States the group does not own">
               <p>
-                <strong>pressed</strong> and <strong>success</strong> are N/A for the same
-                reasons as Input: the group is a container around a text field, not an
-                action with its own press to draw. <strong>loading</strong> is drawn
+                <strong>pressed</strong> is N/A for the same reason as Input: the group
+                is a container around a text field, not an action with its own press to
+                draw. <strong>hover</strong> is the group&rsquo;s own fill change
+                (bg-muted to bg-accent), and <strong>success</strong> is the success-ink
+                ring that <code className="type-code">data-valid=&quot;true&quot;</code> on
+                the group draws, shared with Input. <strong>loading</strong> is drawn
                 because an addon is exactly where a lookup reports itself: the spinner
                 takes the end addon&rsquo;s slot while the input carries{" "}
                 <code className="type-code">aria-busy</code>. <strong>empty</strong> is the
@@ -353,7 +373,7 @@ export function EmailField() {
       id: "responsive",
       title: "Responsive",
       description:
-        "InputGroup is fluid (w-full min-w-0, min-h-10) like Input itself, so it takes whatever width its container gives it at every viewport. The one structural switch it has is not viewport-driven at all: an addon aligned block-start or block-end flips the whole group to flex-col, stacking the addon above or below the control regardless of screen width.",
+        "InputGroup is fluid (w-full min-w-0) like Input itself, and its height is the optical box's floor (2·py + 1 line: 40px default, 32px sm), so it takes whatever width its container gives it at every viewport. The one structural switch it has is not viewport-driven at all: an addon aligned block-start or block-end flips the whole group to flex-col, stacking the addon above or below the control regardless of screen width.",
       blocks: [
         {
           body: (
@@ -369,11 +389,11 @@ export function EmailField() {
                 },
                 {
                   k: "200% zoom",
-                  v: "min-h-10 is a floor, not a fixed height, so the group grows with the control's own text zoom instead of clipping it.",
+                  v: "The optical min-block-size is a floor, not a fixed height, and --py is in em, so the group grows with the control's own text zoom instead of clipping it.",
                 },
                 {
                   k: "RTL",
-                  v: "InputGroupAddon's order-first / order-last (for inline-start / inline-end) is a flex order, which flips automatically under dir=\"rtl\"; its horizontal padding (pl-4 / pr-4 in the source) is physical rather than logical, so that spacing does not mirror with it — worth a visual check on an RTL screen that uses an addon.",
+                  v: "InputGroupAddon's order-first / order-last (for inline-start / inline-end) is a flex order, which flips automatically under dir=\"rtl\"; the group's inline padding is the optical padding-inline and InputGroupButton's edge margins are ms-/me-, all logical, so the spacing mirrors with it.",
                 },
               ]}
             />

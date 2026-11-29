@@ -5,7 +5,6 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { opticalSlotClassName } from "@/components/ui/dropdown-menu"
 import { fieldStateClassName, fieldTextClassName } from "@/components/ui/input"
 
 /* The group IS the field box: `optical-lg` (40) or `optical-md` (32, sm), so
@@ -49,10 +48,7 @@ function InputGroup({
 }
 
 const inputGroupAddonVariants = cva(
-  cn(
-    opticalSlotClassName,
-    "cursor-text type-nav text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-40"
-  ),
+  "optical-slot cursor-text type-nav text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-40",
   {
     variants: {
       align: {
@@ -107,7 +103,6 @@ function InputGroupButton({
   return (
     <Button
       type={type}
-      data-size={size}
       variant={variant}
       size={size ?? "xs"}
       className={cn(inputGroupButtonClassName, className)}
@@ -120,8 +115,7 @@ function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       className={cn(
-        opticalSlotClassName,
-        "type-small text-muted-foreground [&_svg]:pointer-events-none",
+        "optical-slot type-small text-muted-foreground [&_svg]:pointer-events-none",
         className
       )}
       {...props}

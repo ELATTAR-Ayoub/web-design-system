@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CircleAlert } from "lucide-react";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
@@ -7,6 +7,7 @@ import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/k
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Item,
   ItemActions,
@@ -108,20 +109,20 @@ export function PaymentMethodRow() {
       id: "variants",
       title: "Variants",
       description:
-        "default is borderless, outline adds a visible border, and muted sits on a translucent muted fill — pick the one that matches how much the row needs to separate itself from the list around it.",
+        "default is transparent and only fills on hover when it is a link or button; outline and muted both sit on the bg-muted fill — outline is kept as a name, but a row is filled, never outlined. Pick the one that matches how much the row needs to separate itself from the list around it.",
       label: "variant",
       render: (
         <div className="space-y-3">
           <Item variant="default">
             <ItemContent>
               <ItemTitle>default</ItemTitle>
-              <ItemDescription>border-transparent</ItemDescription>
+              <ItemDescription>bg-transparent</ItemDescription>
             </ItemContent>
           </Item>
           <Item variant="outline">
             <ItemContent>
               <ItemTitle>outline</ItemTitle>
-              <ItemDescription>bg-muted, no border</ItemDescription>
+              <ItemDescription>bg-muted, no border (same as muted)</ItemDescription>
             </ItemContent>
           </Item>
           <Item variant="muted">
@@ -143,20 +144,26 @@ export function PaymentMethodRow() {
       id: "sizes",
       title: "Sizes",
       description:
-        "default and sm share the same padding and gap; xs tightens both and drops the gap between title and description — reach for it inside a dense surface such as a dropdown menu, which the base class accounts for directly (in-data-[slot=dropdown-menu-content]:p-0).",
+        "Item is an optical-row, so one size class sets every space — padding, the gap to the media and the media's first-line centring: default is optical-xl, sm optical-lg, xs optical-md, and xs also drops the gap between title and description. Reach for xs inside a dense surface such as a dropdown menu, where the menu row owns the padding (in-data-[slot=dropdown-menu-content]:p-0).",
       label: "size",
       render: (
         <div className="space-y-3">
           <Item variant="outline" size="default">
             <ItemContent>
               <ItemTitle>default</ItemTitle>
-              <ItemDescription>gap-2.5 px-3 py-2.5</ItemDescription>
+              <ItemDescription>optical-xl</ItemDescription>
+            </ItemContent>
+          </Item>
+          <Item variant="outline" size="sm">
+            <ItemContent>
+              <ItemTitle>sm</ItemTitle>
+              <ItemDescription>optical-lg</ItemDescription>
             </ItemContent>
           </Item>
           <Item variant="outline" size="xs">
             <ItemContent>
               <ItemTitle>xs</ItemTitle>
-              <ItemDescription>gap-2 px-2.5 py-2, no title/description gap</ItemDescription>
+              <ItemDescription>optical-md, no title/description gap</ItemDescription>
             </ItemContent>
           </Item>
         </div>
@@ -172,8 +179,8 @@ export function PaymentMethodRow() {
       id: "examples",
       title: "Examples",
       description:
-        "A divided list of three rows, using ItemSeparator between them rather than a border on every Item — ItemSeparator passes straight through to Separator, which is decorative by default, so a list containing it stays a valid list.",
-      label: "Divided list with ItemSeparator",
+        "A list of three rows set apart by ItemSeparator rather than a border on every Item. Separator draws no line in this system — it is a transparent 8px spacer (plus ItemSeparator's my-1) — and it is decorative by default, so a list containing it stays a valid list.",
+      label: "Spaced list with ItemSeparator",
       render: (
         <Panel flush>
           <ItemGroup>
@@ -217,7 +224,8 @@ export function PaymentMethodRow() {
             <Meta
               items={[
                 { k: "variant", v: '"default" | "outline" | "muted". Default: "default".' },
-                { k: "size", v: '"default" | "sm" | "xs". Default: "default". sm is styled identically to default; xs tightens padding and gap.' },
+                { k: "size", v: '"default" | "sm" | "xs". Default: "default". The optical size of the row: optical-xl, optical-lg and optical-md. Never add px-*, py-* or gap-* to an Item — pick a size.' },
+                { k: "aria-* states", v: "The row reads its state from ARIA rather than props: aria-current=\"page\" and aria-selected fill it bg-muted, aria-disabled dims it to 40% and stops pointer events, aria-busy shows the progress cursor, aria-invalid draws the 1.5px destructive ring. As a link or button (asChild) it also fills bg-accent on hover and press, and a disabled button dims the same way." },
                 { k: "asChild", v: "boolean. Default: false. Renders via Radix Slot instead of a <div> — a payment row that is itself a <button> or <a>." },
                 { k: "...props", v: "Every other native <div> attribute (or the wrapped element's, under asChild), forwarded directly." },
               ]}
@@ -229,7 +237,7 @@ export function PaymentMethodRow() {
           body: (
             <Meta
               items={[
-                { k: "variant", v: '"default" | "icon" | "image". Default: "default". icon forces unsized child <svg>s to size-4; image sizes the media box itself (size-10, stepping down with the parent Item\'s size) and clips a child <img> to cover it.' },
+                { k: "variant", v: '"default" | "icon" | "image". Default: "default". icon is the optical marker of the row: glyph-md (16px) sets --icon-size, the glyph fills it, and the media carries data-optical-icon so the optical-row centres it on the first line of the title, as far from the edge as from the text, however far the description wraps (glyph-* on the media resizes it); image sizes the media box itself (size-10, stepping down with the parent Item\'s size) and clips a child <img> to cover it.' },
               ]}
             />
           ),
@@ -263,7 +271,7 @@ export function PaymentMethodRow() {
             <Meta
               items={[
                 { k: "ItemGroup", v: "role=\"list\", and wraps each real child in its own role=\"listitem\" div — see Accessibility below for why this lives on the group rather than on Item." },
-                { k: "ItemSeparator", v: "Separator with orientation=\"horizontal\" and my-2, passed through ItemGroup's child-wrapping untouched since Separator is already decorative (role=\"none\")." },
+                { k: "ItemSeparator", v: "Separator (a transparent h-2 spacer, no line) with orientation=\"horizontal\" and my-1, passed through ItemGroup's child-wrapping untouched since Separator is already decorative (role=\"none\")." },
               ]}
             />
           ),
@@ -275,7 +283,7 @@ export function PaymentMethodRow() {
       id: "states",
       title: "States",
       description:
-        "Item is a layout row, not a control — hover and focus-visible only paint when it wraps something interactive.",
+        "Item is a layout row, not a control — hover, press and focus-visible only paint when it wraps something interactive, but the row states it reads from ARIA (current, disabled, busy, invalid) paint on any Item.",
       blocks: [
         {
           body: (
@@ -305,6 +313,44 @@ export function PaymentMethodRow() {
                   </button>
                 </Item>
               </StateCell>
+              <StateCell label="current" note='aria-current="page"'>
+                <Item asChild className="w-full">
+                  <a href="#states" aria-current="page">
+                    <ItemContent>
+                      <ItemTitle>Row title</ItemTitle>
+                    </ItemContent>
+                  </a>
+                </Item>
+              </StateCell>
+              <StateCell label="disabled" note="aria-disabled · 40%">
+                <Item variant="outline" aria-disabled="true" className="w-full">
+                  <ItemContent>
+                    <ItemTitle>Row title</ItemTitle>
+                  </ItemContent>
+                </Item>
+              </StateCell>
+              <StateCell label="loading" note="aria-busy · Spinner as the marker">
+                <Item variant="outline" aria-busy="true" className="w-full">
+                  <ItemMedia variant="icon">
+                    <Spinner aria-hidden />
+                  </ItemMedia>
+                  <ItemContent>
+                    <ItemTitle>Row title</ItemTitle>
+                    <ItemDescription>Checking the card…</ItemDescription>
+                  </ItemContent>
+                </Item>
+              </StateCell>
+              <StateCell label="error" note="aria-invalid · the reason in the row">
+                <Item variant="outline" aria-invalid="true" className="w-full">
+                  <ItemMedia variant="icon">
+                    <Icon icon={CircleAlert} tone="error" />
+                  </ItemMedia>
+                  <ItemContent>
+                    <ItemTitle>Card ···· 4242</ItemTitle>
+                    <ItemDescription>Expired 04/24. Add a new card.</ItemDescription>
+                  </ItemContent>
+                </Item>
+              </StateCell>
             </StateGrid>
           ),
         },
@@ -312,25 +358,22 @@ export function PaymentMethodRow() {
           body: (
             <Note tone="action" title="Reading the N/A rows">
               <p>
-                <strong>hover</strong> and <strong>focus-visible</strong> only
-                paint when Item wraps an interactive child via{" "}
-                <Code>asChild</Code> — the base class gates its hover rule on
-                an <Code>[a]</Code> or <Code>[button]</Code> descendant
-                selector. A plain <Code>{"<div>"}</Code> Item is not focusable
-                and has nothing to hover into.
+                <strong>hover</strong>, <strong>pressed</strong> and{" "}
+                <strong>focus-visible</strong> only paint when Item is itself a
+                link or button via <Code>asChild</Code> — the base class gates
+                its bg-accent hover and press on <Code>[a]</Code> /{" "}
+                <Code>[button]</Code>. A plain <Code>{"<div>"}</Code> Item is not
+                focusable and has nothing to hover into.
               </p>
               <p className="mt-2">
-                <strong>pressed</strong>, <strong>loading</strong>,{" "}
-                <strong>success</strong> and <strong>error</strong> are N/A:
-                Item is a layout row with no action of its own to press,
-                await, or fail at.
-              </p>
-              <p className="mt-2">
-                <strong>disabled</strong> is N/A on Item directly — it has no
-                disabled prop. Under <Code>asChild</Code> over a real{" "}
-                <Code>{"<button disabled>"}</Code>, the browser&rsquo;s native
-                disabled styling and behaviour applies, not anything Item
-                contributes.
+                <strong>current</strong>, <strong>disabled</strong>,{" "}
+                <strong>loading</strong> and <strong>error</strong> come from
+                ARIA on the row (there are no props for them), so the state a
+                screen reader hears is the state the row draws. Under{" "}
+                <Code>asChild</Code> over a real <Code>{"<button disabled>"}</Code>{" "}
+                the same 40% dim applies. <strong>success</strong> is N/A: a row
+                has no outcome of its own — a confirmation belongs to a toast or
+                the row&rsquo;s description.
               </p>
             </Note>
           ),
@@ -398,7 +441,7 @@ export function PaymentMethodRow() {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              Item is <Code>flex w-full flex-wrap</Code> — content wraps onto
+              Item is an <Code>optical-row</Code> with <Code>flex-wrap</Code> — content wraps onto
               a second line at narrow widths rather than overflowing, and{" "}
               <Code>ItemHeader</Code> / <Code>ItemFooter</Code> (
               <Code>basis-full</Code>) are the pieces meant to carry that

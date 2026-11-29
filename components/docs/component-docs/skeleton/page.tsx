@@ -31,9 +31,10 @@ export const spec: ComponentDocSpec = {
     <div className="anim-enter">{/* real card content */}</div>
   ) : (
     <div className="anim-enter">
-      <Skeleton className="mb-4 h-32 w-full rounded-md" />
-      <Skeleton className="h-3 w-24" />
-      <Skeleton className="mt-2.5 h-4 w-40" />
+      <Skeleton className="mb-4 h-32 w-full" />
+      {/* Text bars sit in a line box of the role they stand in for. */}
+      <p className="type-small"><Skeleton as="span" className="w-24">&nbsp;</Skeleton></p>
+      <p className="type-h4 mt-1"><Skeleton as="span" className="w-40">&nbsp;</Skeleton></p>
     </div>
   )}
 </div>`,
@@ -55,9 +56,10 @@ export const spec: ComponentDocSpec = {
 export function PackCardSkeleton() {
   return (
     <div aria-busy="true" className="rounded-lg bg-muted p-4">
-      <Skeleton className="mb-4 h-32 w-full rounded-md" />
-      <Skeleton className="h-3 w-24" />
-      <Skeleton className="mt-2.5 h-4 w-40" />
+      <Skeleton className="mb-4 h-32 w-full" />
+      {/* Text bars sit in a line box of the role they stand in for. */}
+      <p className="type-small"><Skeleton as="span" className="w-24">&nbsp;</Skeleton></p>
+      <p className="type-h4 mt-1"><Skeleton as="span" className="w-40">&nbsp;</Skeleton></p>
     </div>
   );
 }`,
@@ -73,12 +75,13 @@ export function PackCardSkeleton() {
         <div className="grid gap-4 lg:grid-cols-2">
           <Panel label="Pack card skeleton">
             <div className="rounded-lg bg-muted p-4">
-              <Skeleton className="mb-4 h-32 w-full rounded-md" />
-              <Skeleton className="h-3 w-24" />
-              <Skeleton className="mt-2.5 h-4 w-40" />
+              <Skeleton className="mb-4 h-32 w-full" />
+              {/* Text bars sit in a line box of the role they stand in for. */}
+              <p className="type-small"><Skeleton as="span" className="w-24">&nbsp;</Skeleton></p>
+              <p className="type-h4 mt-1"><Skeleton as="span" className="w-40">&nbsp;</Skeleton></p>
               <div className="mt-4 flex gap-2">
-                <Skeleton className="h-5 w-20 rounded-full" />
-                <Skeleton className="h-5 w-16 rounded-full" />
+                <Skeleton className="h-5.5 w-20 rounded-full" />
+                <Skeleton className="h-5.5 w-16 rounded-full" />
               </div>
               <Skeleton className="mt-4 h-6 w-20" />
               <Skeleton className="mt-4 h-10 w-full rounded-md" />
@@ -102,12 +105,13 @@ export function PackCardSkeleton() {
         </div>
       ),
       source: `<div className="rounded-lg bg-muted p-4">
-  <Skeleton className="mb-4 h-32 w-full rounded-md" />
-  <Skeleton className="h-3 w-24" />
-  <Skeleton className="mt-2.5 h-4 w-40" />
+  <Skeleton className="mb-4 h-32 w-full" />
+  {/* Text bars sit in a line box of the role they stand in for. */}
+  <p className="type-small"><Skeleton as="span" className="w-24">&nbsp;</Skeleton></p>
+  <p className="type-h4 mt-1"><Skeleton as="span" className="w-40">&nbsp;</Skeleton></p>
   <div className="mt-4 flex gap-2">
-    <Skeleton className="h-5 w-20 rounded-full" />
-    <Skeleton className="h-5 w-16 rounded-full" />
+    <Skeleton className="h-5.5 w-20 rounded-full" />
+    <Skeleton className="h-5.5 w-16 rounded-full" />
   </div>
   <Skeleton className="mt-4 h-6 w-20" />
   <Skeleton className="mt-4 h-10 w-full rounded-md" />

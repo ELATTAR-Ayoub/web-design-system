@@ -74,14 +74,14 @@ export const spec: ComponentDocSpec = {
               items={[
                 {
                   k: "ds-enter → anim-enter",
-                  v: "Opacity 0→1 plus a translateY + scale rise, both parameterised (--enter-y, default 12px; --enter-scale, default 0.97) so a scrim can zero the travel and a staggered row can read --enter-stage. Ten per-purpose arrivals merged into this one parameterised timeline on 2026-09-22.",
+                  v: "Opacity 0→1 plus a translateY rise, parameterised (--enter-y, default 14px) so a scrim can zero the travel, and staggered by --enter-stage ticks for a row in a list. Ten per-purpose arrivals merged into this one parameterised timeline on 2026-09-22.",
                 },
                 {
                   k: "ds-exit → anim-exit",
-                  v: "The paired departure — three per-purpose exits merged into this one on 2026-09-22. EXIT in the vanishing-keyframe ledger.",
+                  v: "The paired departure: opacity out with a sideways drift (--exit-x, default 12px) and scale 0.98 — three per-purpose exits merged into this one on 2026-09-22. EXIT in the vanishing-keyframe ledger.",
                 },
-                { k: "ds-open → anim-open", v: "Scale + rise with overshoot — every modal overlay's entrance. Unchanged." },
-                { k: "ds-close → anim-close", v: "The exit. Unchanged. EXIT in the ledger — anticipates up, then drops away faster than it arrived." },
+                { k: "ds-open → anim-open", v: "Fade in rising 8px from scale 0.98, no overshoot — every overlay's entrance (dialogs, popovers, menus)." },
+                { k: "ds-close → anim-close", v: "The exit: fades out dropping 6px to scale 0.98, on --duration-fast so it leaves faster than it arrived. EXIT in the ledger." },
               ]}
             />
           ),
@@ -93,9 +93,9 @@ export const spec: ComponentDocSpec = {
               items={[
                 {
                   k: "ds-change → anim-change",
-                  v: "Squash-and-stretch reward. Four per-purpose reward timelines merged into this one on 2026-09-22 — IconSwap's landed icon, the checkbox tick, its indeterminate dash and the radio dot all replay this one shared keyframe now.",
+                  v: "The pop: fade in from scale 0.96. Four per-purpose reward timelines merged into this one on 2026-09-22 — IconSwap's landed icon, the checkbox tick, its indeterminate dash and the radio dot all replay this one shared keyframe now.",
                 },
-                { k: "ds-expand → anim-expand", v: "Height 0 to --unfold-h with an emphasized overshoot — Collapsible / Accordion content opening. Unchanged." },
+                { k: "ds-expand → anim-expand", v: "Height 0 to --unfold-h with a fade, no overshoot, filled backwards only so content added after opening is never cut off — Collapsible / Accordion content opening." },
                 { k: "ds-expand → anim-collapse", v: "The reverse, held at height 0 (both fill mode) so the panel does not flash open before unmounting. Unchanged. EXIT in the ledger." },
                 { k: "ds-spin → anim-spin", v: "A plain 360° rotation, linear — the loading spinner. Unchanged." },
                 { k: "ds-shimmer → anim-shimmer, anim-shimmer-text", v: "The loading sweep. Renamed on 2026-09-22." },
@@ -113,7 +113,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 {
                   k: "press",
-                  v: "Transform-scale click feel, 0.9 on :active or [data-pressed]. Five per-surface click feels merged into this one on 2026-09-22 — the one click feel in the system now. See the press documentation page.",
+                  v: "The click feel: one transition (transform, colour, fill, shadow, filter, opacity on --ease-enter) for everything clickable. Colour moves at the hover step and a 1px rise on hover is the only movement — nothing shrinks on press. Five per-surface click feels merged into this one on 2026-09-22. See the press documentation page.",
                 },
                 { k: "toggle-slide", v: "The travelling selection pill's own transition. Renamed on 2026-09-22." },
                 { k: "swap-roll", v: "Content replacing content in the same slot, via --swap-offset. Unchanged." },

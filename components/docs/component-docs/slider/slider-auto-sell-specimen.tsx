@@ -5,11 +5,11 @@ import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
 
-const BANDS: { max: number; label: string; variant: "outline" | "secondary" | "action" | "premium" }[] = [
+const BANDS: { max: number; label: string; variant: "outline" | "secondary" | "action" | "warning" }[] = [
   { max: 20, label: "Common only", variant: "outline" },
   { max: 60, label: "Rare and below", variant: "secondary" },
   { max: 90, label: "Epic and below", variant: "action" },
-  { max: 100, label: "Everything", variant: "premium" },
+  { max: 100, label: "Everything", variant: "warning" },
 ];
 
 const MAX_VALUE = 500;

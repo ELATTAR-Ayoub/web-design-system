@@ -659,7 +659,8 @@
         "radix-ui"
       ],
       "registryDependencies": [
-        "@elattar/source-foundation"
+        "@elattar/source-foundation",
+        "@elattar/popover"
       ],
       "files": [
         {
@@ -1059,7 +1060,8 @@
         "@elattar/disabled",
         "@elattar/source-foundation",
         "@elattar/spinner",
-        "@elattar/dropdown-menu"
+        "@elattar/dropdown-menu",
+        "@elattar/input"
       ],
       "files": [
         {
@@ -1500,7 +1502,8 @@
         "@elattar/use-reduced-motion",
         "@elattar/item",
         "@elattar/skeleton",
-        "@elattar/kbd"
+        "@elattar/kbd",
+        "@elattar/use-copy-to-clipboard"
       ],
       "files": [
         {

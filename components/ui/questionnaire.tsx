@@ -291,6 +291,31 @@ function QuestionnaireActions({
   )
 }
 
+// The action row's buttons: Button looks, 44 on touch screens, each in its
+// grid cell (Previous at the start, Skip then Next/Submit at the end).
+const QUESTIONNAIRE_ACTION_CELL = {
+  previous: "col-start-1 row-start-1 justify-self-start",
+  skip: "col-start-2 row-start-1 justify-self-end",
+  next: "col-start-3 row-start-1 justify-self-end",
+  submit: "col-start-3 row-start-1 justify-self-end",
+} as const
+
+type QuestionnaireActionLook = Pick<React.ComponentProps<typeof Button>, "size" | "variant">
+
+function questionnaireActionClassName(
+  size: QuestionnaireActionLook["size"],
+  variant: QuestionnaireActionLook["variant"],
+  cell: keyof typeof QUESTIONNAIRE_ACTION_CELL,
+  className?: string
+) {
+  return cn(
+    buttonVariants({ size, variant }),
+    "max-sm:optical-xl",
+    QUESTIONNAIRE_ACTION_CELL[cell],
+    className
+  )
+}
+
 function QuestionnairePrevious({
   children,
   className,
@@ -298,17 +323,13 @@ function QuestionnairePrevious({
   variant = "secondary",
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Previous> &
-  Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  QuestionnaireActionLook) {
   return (
     <QuestionnairePrimitive.Previous
       data-slot="questionnaire-previous"
       data-size={size}
       data-variant={variant}
-      className={cn(
-        buttonVariants({ size, variant }),
-        "max-sm:optical-xl col-start-1 row-start-1 justify-self-start",
-        className
-      )}
+      className={questionnaireActionClassName(size, variant, "previous", className)}
       {...props}
     >
       {children ?? "Previous"}
@@ -323,17 +344,13 @@ function QuestionnaireSkip({
   variant = "secondary",
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Skip> &
-  Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  QuestionnaireActionLook) {
   return (
     <QuestionnairePrimitive.Skip
       data-slot="questionnaire-skip"
       data-size={size}
       data-variant={variant}
-      className={cn(
-        buttonVariants({ size, variant }),
-        "max-sm:optical-xl col-start-2 row-start-1 justify-self-end",
-        className
-      )}
+      className={questionnaireActionClassName(size, variant, "skip", className)}
       {...props}
     >
       {children ?? "Skip"}
@@ -348,17 +365,13 @@ function QuestionnaireNext({
   variant = "default",
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Next> &
-  Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  QuestionnaireActionLook) {
   return (
     <QuestionnairePrimitive.Next
       data-slot="questionnaire-next"
       data-size={size}
       data-variant={variant}
-      className={cn(
-        buttonVariants({ size, variant }),
-        "max-sm:optical-xl col-start-3 row-start-1 justify-self-end",
-        className
-      )}
+      className={questionnaireActionClassName(size, variant, "next", className)}
       {...props}
     >
       {children ?? "Next"}
@@ -373,17 +386,13 @@ function QuestionnaireSubmit({
   variant = "default",
   ...props
 }: React.ComponentProps<typeof QuestionnairePrimitive.Submit> &
-  Pick<React.ComponentProps<typeof Button>, "size" | "variant">) {
+  QuestionnaireActionLook) {
   return (
     <QuestionnairePrimitive.Submit
       data-slot="questionnaire-submit"
       data-size={size}
       data-variant={variant}
-      className={cn(
-        buttonVariants({ size, variant }),
-        "max-sm:optical-xl col-start-3 row-start-1 justify-self-end",
-        className
-      )}
+      className={questionnaireActionClassName(size, variant, "submit", className)}
       {...props}
     >
       {children ?? "Submit"}

@@ -54,11 +54,11 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "A rounded-md bordered card, open by default (defaultOpen is set before your props, so pass defaultOpen={false} to start collapsed), with the header trigger on top." },
-                { k: "hover", v: "The header trigger and each tab trigger take their hover treatment from the Collapsible trigger and TabsTrigger styles; the chevron does not change on hover." },
-                { k: "focus-visible", v: "The header trigger and every tab trigger are focusable and show the system focus ring." },
+                { k: "rest", v: "A rounded-xl card on the ink surface in both themes (no border), open by default (defaultOpen is set before your props, so pass defaultOpen={false} to start collapsed), with the header trigger on top." },
+                { k: "hover", v: "The header row fills with the raised ink surface (ink-surface); an inactive tab trigger fills with it too and its text goes from ink-muted to ink-foreground. The chevron does not change on hover." },
+                { k: "focus-visible", v: "The header trigger and every tab trigger are focusable and show the system focus ring (an outline on the tabs); the header's ring is inset because the card clips its corners." },
                 { k: "pressed", v: "Inherited from the underlying trigger styles. The card itself has no pressed state." },
-                { k: "loading", v: "The header badge shows the tool's pending and running states (input-streaming and input-available), each with its own label and icon from the shared status badge. The content area is the caller's to fill." },
+                { k: "loading", v: "The header badge shows the tool's pending and running states (input-streaming and input-available), each with its own label and icon from the shared status badge, and the header carries aria-busy while either is showing. The content area is the caller's to fill." },
                 { k: "success", v: "state=\"output-available\" shows the completed badge." },
                 { k: "error", v: "state=\"output-error\" shows the error badge. The card does not render the error text; the caller puts it in the Output tab." },
                 { k: "disabled", v: "N/A: the card is a disclosure with no action to withhold. Collapsible and Tabs would accept disabled through props, but the workspace never uses it." },
@@ -81,7 +81,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "...ComponentProps<typeof Collapsible>", v: "Open state props (open, onOpenChange, disabled) go to the Radix root. defaultOpen is true and is applied before your props." },
-                { k: "className", v: "Merged after not-prose group mb-4 w-full overflow-hidden rounded-md border." },
+                { k: "className", v: "Merged after not-prose group mb-4 w-full overflow-hidden rounded-xl bg-ink text-ink-foreground." },
               ]}
             />
           ),
@@ -93,7 +93,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "state", v: "ToolUIPart[\"state\"], required. One of input-streaming, input-available, output-available, output-error and the approval states the badge supports." },
                 { k: "title?", v: "string. Shown in the type-nav role beside a code icon." },
-                { k: "className?", v: "string. Merged onto the trigger." },
+                { k: "className?", v: "string. Merged onto the trigger: the shared disclosure row on ink, disclosure-row optical optical-xl (44px), rounded-xl, square bottom corners while open; the status badge is recoloured onto the ink surface." },
               ]}
             />
           ),
@@ -123,7 +123,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<\"div\">", v: "A flex row with top and bottom borders holding the TabsList." },
+                { k: "...ComponentProps<\"div\">", v: "A flex row holding the TabsList, inset with optical-inline optical-md so the tabs line up with the header text. No borders." },
               ]}
             />
           ),
@@ -143,7 +143,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<typeof TabsTrigger>", v: "value is required by Tabs. Keeps min-h-(--size-target-min), px-4 and a square corner." },
+                { k: "...ComponentProps<typeof TabsTrigger>", v: "value is required by Tabs. The base line-variant TabsTrigger (optical-lg, 40px), recoloured for ink: ink-muted at rest, ink-foreground when hovered or active, ink-surface fill on hover when inactive. flex-none, so tabs keep their width." },
               ]}
             />
           ),
@@ -173,8 +173,8 @@ export const spec: ComponentDocSpec = {
                 { k: "Disclosure", v: "The header is a button that toggles the region; Radix sets aria-expanded and aria-controls. Its name is the title plus the status badge text, so the status is read with the title." },
                 { k: "Tabs", v: "SandboxTabsList is role=tablist, each trigger role=tab with aria-selected, each content role=tabpanel. Left and Right arrows move between tabs; Home and End jump to the ends." },
                 { k: "Keyboard", v: "Tab reaches the header, then the active tab; Enter or Space toggles the card." },
-                { k: "Target size", v: "The header and the tab triggers keep min-h-(--size-target-min), the full 44px." },
-                { k: "Motion", v: "The card opens and closes by animating its height (anim-expand and anim-collapse on CollapsibleContent); the header chevron turns 180 degrees on duration-normal with ease-enter. The blanket prefers-reduced-motion rule collapses both." },
+                { k: "Target size", v: "The header is a 44px optical-xl row; the line-variant tab triggers are 40px optical-lg." },
+                { k: "Motion", v: "The card opens and closes by animating its height (anim-expand and anim-collapse on CollapsibleContent); the header chevron turns 180 degrees through disclosure-row (duration-normal, ease-enter). The blanket prefers-reduced-motion rule collapses both." },
               ]}
             />
           ),
@@ -197,7 +197,7 @@ export const spec: ComponentDocSpec = {
           label: "Vendored changes",
           body: (
             <Note tone="action">
-              {"The chevron is the system's Icon and its bare transition-transform, which was silently instant, now runs on duration-normal and ease-enter, the same pair the navigation-menu chevron uses. The upstream tw-animate fade and slide classes on the content are dropped, because CollapsibleContent already animates its measured height and layering both would play two unrelated animations. SandboxTabsList passes variant=\"line\" to the real TabsList instead of hand-rolling a border, which also gives it the travelling underline."}
+              {"The card is an ink surface in both themes, like a code figure, and the header is the shared disclosure-row, whose chevron turn runs on duration-normal and ease-enter (upstream's bare transition-transform was silently instant). The upstream tw-animate fade and slide classes on the content are dropped, because CollapsibleContent already animates its measured height and layering both would play two unrelated animations. SandboxTabsList passes variant=\"line\" to the real TabsList instead of hand-rolling a border, which also gives it the travelling underline; the bar has no borders, only an optical inline inset."}
             </Note>
           ),
         },

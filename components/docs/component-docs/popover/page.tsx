@@ -77,7 +77,7 @@ export const spec: ComponentDocSpec = {
                   Every card in a pack is rolled independently.
                 </PopoverDescription>
               </PopoverHeader>
-              <dl className="mt-4 space-y-2">
+              <dl className="space-y-2">
                 {[
                   ["Common", "68.00%"],
                   ["Uncommon", "21.00%"],
@@ -203,7 +203,7 @@ export function OddsExplainer() {
           <StateCell label="loading" note="Rows keep their line boxes">
             <OddsPopoverState>
               <div aria-busy="true">
-                <dl className="mt-4 space-y-2">
+                <dl className="space-y-2">
                   {ODDS.map(([k, v]) => (
                     <div key={k} className="flex justify-between">
                       <Skeleton as="span" className="type-small">
@@ -240,7 +240,7 @@ export function OddsExplainer() {
           </StateCell>
           <StateCell label="error" note="What failed, retry in the panel">
             <OddsPopoverState>
-              <div className="mt-4 flex flex-col items-start gap-3">
+              <div className="flex flex-col items-start gap-3">
                 <p className="type-small text-foreground">
                   Couldn&rsquo;t load the odds for Eclipse Vault. Try again.
                 </p>
@@ -255,7 +255,7 @@ export function OddsExplainer() {
       ),
       source: `// loading — the table as Skeleton rows; invisible text keeps each line box
 <div aria-busy="true">
-  <dl className="mt-4 space-y-2">
+  <dl className="space-y-2">
     {ODDS.map(([k, v]) => (
       <div key={k} className="flex justify-between">
         <Skeleton as="span" className="type-small"><span className="invisible">{k}</span></Skeleton>
@@ -306,14 +306,18 @@ export function OddsExplainer() {
             <Meta
               items={[
                 { k: "align", v: "\"start\" · \"center\" · \"end\". Default: \"center\"." },
-                { k: "sideOffset", v: "number (px). Default: 4." },
+                { k: "sideOffset", v: "number (px). Default: 6." },
                 {
                   k: "aria-labelledby / aria-describedby",
                   v: "Set automatically from a rendered PopoverTitle / PopoverDescription. Passing an explicit aria-label suppresses the generated aria-labelledby, since a name and a labelledby on the same node is ambiguous for the reader.",
                 },
                 {
                   k: "...props",
-                  v: "Every Radix PopoverPrimitive.Content prop (side, collisionPadding, onOpenAutoFocus, etc.), forwarded directly. No explicit width is set — always give the content its own w-* class.",
+                  v: "Every Radix PopoverPrimitive.Content prop (side, collisionPadding, onOpenAutoFocus, etc.), forwarded directly.",
+                },
+                {
+                  k: "Box",
+                  v: "An optical-xl panel (12px block padding, the derived pad beside it, so the first line clears the side by what it clears the top), w-72 (288px) by default, rounded-xl bg-popover with shadow-lg, children stacked flex-col gap-3. Change the width with a w-* class; leave the padding to the optical box.",
                 },
               ]}
             />

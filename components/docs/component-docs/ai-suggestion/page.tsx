@@ -52,7 +52,7 @@ export const spec: ComponentDocSpec = {
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "Every chip is Button variant outline, size sm underneath, so it inherits Button's whole state set.",
+      description: "Every chip is Button variant secondary, size sm underneath (a 32px filled optical pill), so it inherits Button's whole state set.",
       blocks: [
         { body: <SuggestionStateGrid /> },
         {
@@ -60,11 +60,13 @@ export const spec: ComponentDocSpec = {
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest</strong>, <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: all inherited from
-                Button&apos;s outline variant; the chip draws none of them itself. <strong>disabled</strong>: pass{" "}
+                Button&apos;s secondary variant (a muted fill that turns to the accent on hover); the chip draws none of them itself. <strong>disabled</strong>: pass{" "}
                 <code className="type-code">disabled</code> to a Suggestion, which reaches the Button; there is no row-wide switch, so disable
                 each chip when the composer is busy. <strong>empty</strong>: a Suggestions with no children renders an empty row, so do not mount
-                it without chips. The workspace guards that with a length check. <strong>loading</strong>, <strong>success</strong> and{" "}
-                <strong>error</strong>: N/A. A click calls onClick and returns; the chip has no asynchronous work of its own to report.
+                it without chips. The workspace guards that with a length check. <strong>loading</strong>: pass{" "}
+                <code className="type-code">loading</code>, which reaches the Button: a spinner joins the label, the chip is aria-busy and
+                cannot be pressed again. <strong>success</strong> and <strong>error</strong>: N/A. A click calls onClick and returns; the
+                chip has no asynchronous work of its own to report.
               </p>
             </Note>
           ),
@@ -109,10 +111,11 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "suggestion", v: "string, required. Passed to onClick and shown as the label unless children is given." },
                 { k: "onClick?", v: "(suggestion: string) => void. Receives the suggestion string, not the event." },
-                { k: "variant?", v: 'Button variant, default "outline".' },
-                { k: "size?", v: 'Button size, default "sm" (min-h-8, 32px).' },
+                { k: "variant?", v: 'Button variant, default "secondary": a filled pill, space and fill rather than lines.' },
+                { k: "size?", v: 'Button size, default "sm" (optical-md, 32px). Pick a size rather than padding the chip in className.' },
                 { k: "children?", v: "ReactNode. Replaces the label." },
-                { k: "…Button props", v: 'Except onClick. Base class "cursor-pointer px-4"; always type="button".' },
+                { k: "loading? / disabled?", v: "boolean. Forwarded to Button: loading shows a spinner and sets aria-busy; both make the chip inert." },
+                { k: "…Button props", v: 'Except onClick. Base class "cursor-pointer overflow-visible" plus an after: hit area; the padding is the optical pill\'s own. Always type="button".' },
               ]}
             />
           ),
@@ -156,8 +159,9 @@ export const spec: ComponentDocSpec = {
                 turn.
               </p>
               <p className="mt-3">
-                The vendored change: the chip dropped the stock <code className="type-code">rounded-full</code>, because Button already ships the
-                pill radius (RULES section 3, controls are pills), so the arbitrary radius was redundant and off the scale.
+                The vendored changes: the chip is a filled secondary pill instead of an outline, and it dropped the stock{" "}
+                <code className="type-code">rounded-full</code> and hand padding, because Button&apos;s optical pill already ships the radius and
+                the spacing (RULES section 3, controls are pills); an after: pseudo-element restores a 44px hit area.
               </p>
             </Note>
           ),

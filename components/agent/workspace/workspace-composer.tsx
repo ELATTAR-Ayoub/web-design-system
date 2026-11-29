@@ -158,14 +158,12 @@ function ComposerAttachment({
   return (
     <AttachmentHoverCard>
       <AttachmentHoverCardTrigger asChild>
+        {/* The remove control is the chip's trailing icon, always visible: a
+            destructive action is never hidden behind hover (reel 03). */}
         <Attachment data={attachment} onRemove={handleRemove}>
-          <div className="relative size-5 shrink-0">
-            <div className="absolute inset-0 transition-opacity group-hover:opacity-0">
-              <AttachmentPreview />
-            </div>
-            <AttachmentRemove className="absolute inset-0" />
-          </div>
+          <AttachmentPreview />
           <AttachmentInfo />
+          <AttachmentRemove />
         </Attachment>
       </AttachmentHoverCardTrigger>
       <AttachmentHoverCardContent>

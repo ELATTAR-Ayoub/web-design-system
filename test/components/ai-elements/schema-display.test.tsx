@@ -107,7 +107,7 @@ describe("SchemaDisplay", () => {
       .getByText("Parameters")
       .closest('[data-slot="collapsible-trigger"]') as HTMLElement;
     expect(trigger.className).not.toMatch(/\bpress\b/);
-    expect(trigger.className).toMatch(/\bhover:bg-accent\b/);
+    expect(trigger.className).toMatch(/\bdisclosure-row\b/);
     expect(trigger.getAttribute("data-state")).toBe("open");
     expect(screen.getByText("q")).toBeInTheDocument();
 

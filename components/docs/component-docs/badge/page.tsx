@@ -26,7 +26,7 @@ export const spec: ComponentDocSpec = {
             ["Nightfall", "Series I · 40 left", <Badge key="c" variant="warning">Limited</Badge>],
             ["Cobalt Run", "Retired", <Badge key="d" variant="outline">Sold out</Badge>],
           ].map(([title, sub, badge]) => (
-            <div key={title as string} className="flex items-center justify-between gap-4 px-4 py-3">
+            <div key={title as string} className="optical optical-lg flex items-center justify-between">
               <div className="min-w-0">
                 <p className="type-body truncate text-foreground">{title as string}</p>
                 <p className="type-small text-muted-foreground">{sub as string}</p>
@@ -62,7 +62,7 @@ export function StatusChip() {
       id: "variants",
       title: "Variants",
       description:
-        "Twelve variants, all small uppercase pills with no border and no shadow. Grey is the default: default, secondary and info are muted fills, and outline is the background fill for a badge that sits on a muted surface. Only a state takes a hue: success is green, warning amber, destructive red, each as a faint tint. The accent is reserved for the solid badge (action, with premium as its alias). Inferred is the only dashed one. Ghost and link carry no fill.",
+        "Twelve variants, all uppercase optical pills with no border and no shadow. Grey is the default: default, secondary and info are muted fills, and outline is the background fill for a badge that sits on a muted surface. Only a state takes a hue: success is green, warning amber, destructive red, each as a faint tint. The accent is reserved for the solid badge (action, with premium as its alias). Inferred is the only dashed one. Ghost and link carry no fill.",
       label: "Variants",
       render: (
         <StateGrid cols={4}>
@@ -121,8 +121,8 @@ export function StatusChip() {
       id: "examples",
       title: "Examples",
       description:
-        "A leading or trailing icon, a status dot, and asChild for rendering as a link — the only case where Badge's hover and press styling on an [a] child actually applies. The badge is an optical pill (optical-xs on 12/16 text, 22 tall): the icon is a plain direct child, with no data-icon marker or margin, and the box insets it as far from the round end and from the text as it sits from the top, on either side. The radius is the badge's real half-height, and the text end gets back the area the round cap takes.",
-      label: "Icons, dot and asChild",
+        "A leading or trailing icon, a status dot, the lg size, and asChild for rendering as a link — the only case where Badge's hover and press styling on an [a] child actually applies. The badge is an optical pill (optical-xs on 12/16 text, 22 tall): the icon is a plain direct child, with no data-icon marker or margin, and the box insets it as far from the round end and from the text as it sits from the top, on either side. The radius is the badge's real half-height, and the text end gets back the area the round cap takes. size=\"lg\" is the 28 chip (optical-sm on 14/20 nav text, 14px glyph) for a badge that stands beside a 28 control.",
+      label: "Icons, dot, size and asChild",
       render: (
         <Row>
           <Badge variant="premium">
@@ -135,6 +135,13 @@ export function StatusChip() {
           </Badge>
           <Badge variant="warning" dot>
             Low supply
+          </Badge>
+          <Badge variant="success" size="lg" dot>
+            In stock
+          </Badge>
+          <Badge variant="secondary" size="lg">
+            <Icon icon={Check} size="sm" />
+            Verified
           </Badge>
           <Badge variant="secondary" asChild>
             <a href="#examples">
@@ -150,6 +157,9 @@ export function StatusChip() {
 </Badge>
 
 <Badge variant="warning" dot>Low supply</Badge>
+
+// lg: the 28 chip on 14/20 nav text, for a badge that sits beside a control.
+<Badge variant="success" size="lg" dot>In stock</Badge>
 
 <Badge variant="secondary" asChild>
   <a href="/docs">
@@ -173,6 +183,10 @@ export function StatusChip() {
                   v: "\"default\" · \"secondary\" · \"destructive\" · \"outline\" · \"ghost\" · \"link\" · \"action\" · \"premium\" · \"success\" · \"warning\" · \"info\" · \"inferred\". Default: \"default\".",
                 },
                 {
+                  k: "size",
+                  v: "\"default\" · \"lg\". Default: \"default\". default is the 22 badge (optical-xs on the 12/16 uppercase label role, 12px glyph); lg is the 28 chip (optical-sm on 14/20 nav text, 14px glyph). 22 is the floor, so there is no smaller size. Pick a size instead of passing spacing classes.",
+                },
+                {
                   k: "dot",
                   v: "boolean. Default: false. A leading 6px status dot in the badge's own colour, inset by the optical box like an icon.",
                 },
@@ -182,7 +196,7 @@ export function StatusChip() {
                 },
                 {
                   k: "...props",
-                  v: "Every other native <span> attribute (or the wrapped element's attributes, under asChild), forwarded directly. Badge adds no props beyond variant, dot and asChild. Do not pass px-*, py-*, gap-*, h-* or rounded-full: the spacing is derived from one block padding, and an override breaks the equal space around the icon and the text.",
+                  v: "Every other native <span> attribute (or the wrapped element's attributes, under asChild), forwarded directly. Badge adds no props beyond variant, size, dot and asChild. Do not pass px-*, py-*, gap-*, h-* or rounded-full: the spacing is derived from one block padding, and an override breaks the equal space around the icon and the text.",
                 },
               ]}
             />
@@ -192,9 +206,9 @@ export function StatusChip() {
           label: "badgeVariants",
           body: (
             <p className="type-small text-muted-foreground">
-              The class-variance-authority function Badge is built on (<Code>variant</Code>
-              {" "}only — there is no size axis: a badge is always optical-xs, 22 tall on the
-              12/16 label role). Exported so a consumer can apply the identical class set to an
+              The class-variance-authority function Badge is built on (<Code>variant</Code> and <Code>size</Code>:
+              default is optical-xs, 22 tall on the 12/16 label role; lg is optical-sm, 28 tall
+              on 14/20 nav text). Exported so a consumer can apply the identical class set to an
               element Badge itself does not render.
             </p>
           ),
@@ -240,7 +254,7 @@ export function StatusChip() {
                 },
                 {
                   k: "aria-invalid",
-                  v: "Styles a destructive border and ring. As with Button and Input, pair it with a written message elsewhere on the page; a boolean attribute is not itself announced as an error description.",
+                  v: "Styles a 1.5px destructive ring (no border). As with Button and Input, pair it with a written message elsewhere on the page; a boolean attribute is not itself announced as an error description.",
                 },
               ]}
             />
@@ -280,7 +294,7 @@ export function StatusChip() {
               items={[
                 {
                   k: "Sizing",
-                  v: "An optical pill: one block padding (optical-xs, 0.25em) and everything else derived — side padding, gap, icon inset, the half-height radius and the round-end compensation — so it is 22 tall on 12/16 text with or without an icon. inline-flex w-fit shrink-0 whitespace-nowrap: the label never wraps, and a badge sized for its text stays exactly that size from 375px to 1920px.",
+                  v: "An optical pill: one block padding (optical-xs, 0.25em) and everything else derived — side padding, gap, icon inset, the half-height radius and the round-end compensation — so it is 22 tall on 12/16 text (28 at size lg on 14/20) with or without an icon. inline-flex w-fit shrink-0 whitespace-nowrap: the label never wraps, and a badge sized for its text stays exactly that size from 375px to 1920px.",
                 },
                 {
                   k: "In a flex row",

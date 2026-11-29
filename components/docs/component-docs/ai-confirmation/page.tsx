@@ -72,7 +72,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: the request text with Decline and Approve. <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong> and <strong>disabled</strong>: inherited from Button — ConfirmationAction renders a real <code className="type-code">Button</code>, so fill, ring and press feel are not redrawn; disabling is the caller&apos;s <code className="type-code">disabled</code> prop. <strong>loading</strong>: N/A — the component has no pending visual; while the tool is <code className="type-code">input-streaming</code> or <code className="type-code">input-available</code> it renders nothing. <strong>success</strong>: the Accepted child, shown once approved. <strong>error</strong>: N/A as a failure — a decline is a recorded answer shown by the Rejected child, in the same neutral alert. <strong>empty</strong>: no <code className="type-code">approval</code> prop renders <code className="type-code">null</code>, so a tool that needs no approval leaves no empty alert behind.
+                <strong>rest</strong>: the request text with Decline and Approve. <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong> and <strong>disabled</strong>: inherited from Button — ConfirmationAction renders a real <code className="type-code">Button</code>, so fill, ring and press feel are not redrawn; disabling is the caller&apos;s <code className="type-code">disabled</code> prop. <strong>loading</strong>: while the answer is being sent, pass <code className="type-code">loading</code> to the pressed ConfirmationAction: Button puts its spinner in the icon slot, keeps its width and blocks a second press. While the tool is <code className="type-code">input-streaming</code> or <code className="type-code">input-available</code> the component renders nothing. <strong>success</strong>: the Accepted child, shown once approved, on the success callout (a faint success tint) unless the caller picks a variant. <strong>error</strong>: N/A as a failure — a decline is a recorded answer shown by the Rejected child, in the neutral muted callout. <strong>empty</strong>: no <code className="type-code">approval</code> prop renders <code className="type-code">null</code>, so a tool that needs no approval leaves no empty alert behind.
               </p>
             </Note>
           ),
@@ -100,7 +100,8 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "state", v: 'ToolUIPart["state"], required — decides which children show.' },
                 { k: "approval?", v: "{ id: string; approved?: boolean; reason?: string } | undefined — approved is absent while the request is open. Without it the component renders null." },
-                { k: "…Alert props", v: 'className and the rest go to the Alert; the base is "flex flex-col gap-2".' },
+                { k: "variant?", v: 'Alert variant. Defaults to "success" once approval.approved is true and "default" (the muted callout) otherwise; a caller\'s variant wins.' },
+                { k: "…Alert props", v: 'className and the rest go to the Alert (a filled rounded-xl optical-row callout, no border), with "flex flex-col gap-2" merged on so the text and the action row stack.' },
               ]}
             />
           ),
@@ -121,7 +122,7 @@ export const spec: ComponentDocSpec = {
         },
         {
           label: "ConfirmationActions",
-          body: <Meta items={[{ k: "…div props", v: "Rendered only in approval-requested; a right-aligned row with gap-2." }]} />,
+          body: <Meta items={[{ k: "…div props", v: "Rendered only in approval-requested; a right-aligned row of the actions, 8px apart." }]} />,
         },
         {
           label: "ConfirmationAction",
@@ -129,6 +130,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "size?", v: 'Button size, default "sm" (32px) — the compact action row beside one other small control.' },
+                { k: "loading?", v: "boolean — Button's own loading: the spinner takes the icon slot, the width holds, the press is blocked. Pass it on the action that was pressed while the answer is sent." },
                 { k: "…Button props", v: 'variant, onClick, disabled and the rest pass through; type is always "button".' },
               ]}
             />
@@ -150,7 +152,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "Role", v: 'The root is the system Alert in its default variant, which carries role="status": a polite live region, so a request that appears is announced at the next pause rather than interrupting. Pass role="alert" yourself when a request is urgent. A recorded answer is not new news, which is why the workspace gives it a record class and no actions.' },
+                { k: "Role", v: 'The root is the system Alert; in its default and success variants it carries role="status": a polite live region, so a request that appears is announced at the next pause rather than interrupting. Pass role="alert" yourself when a request is urgent. A recorded answer is not new news, which is why the workspace gives it a record class and no actions.' },
                 { k: "Accessible names", v: "Each action is a Button named by its visible text (Approve, Decline); the request itself is the alert's text." },
                 { k: "Keyboard", v: "Tab reaches each action in DOM order, Enter or Space activates it. No custom key handling." },
                 { k: "Target size", v: "The default size is sm, 32px, which RULES allows only beside other small controls; here the two actions sit side by side in one row. Pass size=\"default\" for a standalone action." },
@@ -169,7 +171,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <Note tone="action">
-              The agent asks before doing anything it is unsure about, and the answer has to be kept where the question was. The AgentWorkspace uses this in <code className="type-code">components/agent/workspace/run-inline.tsx</code>: the plan-approval request (Approve plan v-n to start the run), the recorded rejection notice on a plan, and the per-step Verify or Skip prompt for a low-confidence step, which becomes a quiet Verified or Skipped record once answered. Vendored change: the action buttons duplicated Button&apos;s own small size by hand (<code className="type-code">h-8 px-3 text-sm</code>), so ConfirmationAction now just defaults to <code className="type-code">size=&quot;sm&quot;</code>.
+              The agent asks before doing anything it is unsure about, and the answer has to be kept where the question was. The AgentWorkspace uses this in <code className="type-code">components/agent/workspace/run-inline.tsx</code>: the plan-approval request (Approve plan v-n to start the run), the recorded rejection notice on a plan, and the per-step Verify or Skip prompt for a low-confidence step, which becomes a quiet Verified or Skipped record once answered. Vendored change: the action buttons duplicated Button&apos;s own small size by hand (<code className="type-code">h-8 px-3 text-sm</code>), so ConfirmationAction now just defaults to <code className="type-code">size=&quot;sm&quot;</code> (the optical 32px pill) and takes Button&apos;s <code className="type-code">loading</code>; and an approved answer reads as done, on the success callout.
             </Note>
           ),
         },

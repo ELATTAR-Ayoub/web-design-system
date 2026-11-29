@@ -3,7 +3,7 @@ import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
-import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
+import { Code, Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
 
@@ -106,15 +106,23 @@ export function ShippingNoteField() {
               items={[
                 {
                   k: "className",
-                  v: "Merged onto the root via cn(); every token class below can be overridden per instance.",
+                  v: "Merged onto the root via cn(). Change width or the min-h-20 floor here; leave the padding to the optical box.",
+                },
+                {
+                  k: "Box",
+                  v: "Input's field box at optical-lg — a muted rounded-lg fill with no border, the first line sitting exactly where a one-line Input puts its text — grown to its content with field-sizing-content from an 80px (min-h-20) floor. Hover fills it with the accent.",
                 },
                 {
                   k: "disabled",
-                  v: "Native boolean. Applies cursor-not-allowed and 50% opacity.",
+                  v: "Native boolean. Applies cursor-not-allowed and 40% opacity.",
                 },
                 {
                   k: "aria-invalid",
-                  v: "Native ARIA boolean. Switches the border to destructive and adds a destructive focus ring — the single flag the error appearance is keyed on, same as Input.",
+                  v: "Native ARIA boolean. Draws a 1.5px destructive ring on the filled field (there is no border to recolour) — the single flag the error appearance is keyed on, same as Input.",
+                },
+                {
+                  k: "data-valid",
+                  v: "Set to \"true\" once the caller has checked the value; draws the 1.5px success ring shared with Input.",
                 },
                 {
                   k: "...props",
@@ -131,7 +139,7 @@ export function ShippingNoteField() {
       id: "states",
       title: "States",
       description:
-        "The distinct states Textarea actually renders. Focus the live field to see its ring; aria-invalid and disabled are visible without interaction. Hover has no separate visual treatment.",
+        "The distinct states Textarea actually renders. Focus the live field to see its outline, hover it to see the accent fill; aria-invalid, data-valid and disabled are visible without interaction.",
       blocks: [
         {
           body: (
@@ -148,7 +156,10 @@ export function ShippingNoteField() {
               <StateCell label="error" note="aria-invalid">
                 <Textarea defaultValue="Too short" aria-invalid aria-label="Error" />
               </StateCell>
-              <StateCell label="disabled" note="50% opacity, exempt from contrast">
+              <StateCell label="success" note='data-valid="true"'>
+                <Textarea defaultValue="Leave at the front desk, ring twice." data-valid="true" aria-label="Success" />
+              </StateCell>
+              <StateCell label="disabled" note="40% opacity, exempt from contrast">
                 <Textarea placeholder="Unavailable" disabled aria-label="Disabled" />
               </StateCell>
             </StateGrid>
@@ -167,10 +178,10 @@ export function ShippingNoteField() {
                 no async effect of its own to inject.
               </p>
               <p className="mt-2">
-                <strong>success</strong> is N/A: unlike a single-value field such as an
-                email or username Input, free-form prose has no single condition that
-                reads as &ldquo;valid&rdquo; worth a dedicated affordance — only the
-                error case is drawn.
+                <strong>success</strong> is opt-in: free-form prose rarely has a single
+                condition that reads as &ldquo;valid&rdquo;, so nothing is drawn until the
+                caller sets <Code>data-valid=&quot;true&quot;</Code> (a length or format
+                check it actually ran).
               </p>
             </Note>
           ),

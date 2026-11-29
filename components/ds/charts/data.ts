@@ -1,6 +1,10 @@
 import type { ChartConfig } from "@/components/ui/chart";
 
 export const PLOT = "h-64 w-full";
+/** An SVG value label on a plot (bar tops, line points, radar axes). */
+export const DATA_LABEL = "fill-foreground type-small";
+/** The big SVG total at the centre of a donut. */
+export const CENTER_VALUE = "fill-foreground type-number-xl";
 
 export const MONTHS_DESKTOP = [
   { month: "January", desktop: 186 },

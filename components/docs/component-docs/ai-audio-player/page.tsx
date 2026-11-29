@@ -54,13 +54,13 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "Paused at 0:00: a row of small outline icon buttons, a time label, a range for position, the duration and a mute control, all in one ButtonGroup." },
-                { k: "hover", v: "The play and seek buttons take Button's outline hover; the other controls take the accent fill through the --media-control-hover-background variable." },
-                { k: "focus-visible", v: "The play and seek buttons use Button's focus ring; the other media-chrome controls use their own focus styling, themed through the same variables." },
+                { k: "rest", v: "Paused at 0:00: a row of 32px ghost icon buttons (icon-sm, forced square with optical-square because media-chrome draws the glyph in its shadow root), a time label, a range for position, the duration and a mute control, all in one ButtonGroup as bare text with no chip fill." },
+                { k: "hover", v: "The play and seek buttons take Button's ghost hover; the other controls take the accent fill through the --media-control-hover-background variable." },
+                { k: "focus-visible", v: "The play and seek buttons use Button's focus outline; the other media-chrome controls use their own focus styling, themed through the same variables." },
                 { k: "pressed", v: "Inherited from Button for the play and seek buttons. The ranges drag natively." },
-                { k: "loading", v: "N/A: this wrapper adds no loading state. Until metadata loads the duration shows the media-chrome default and the position range cannot be dragged. The specimens use preload=\"metadata\"." },
+                { k: "loading", v: "Read from the audio element's own events (loadstart, waiting): the player is aria-busy and data-state=\"loading\", and the bar ends in a 32px Spinner box (\"Loading audio\"), the footprint of an icon-sm button, so nothing moves when it goes ready (canplay, playing)." },
                 { k: "success", v: "N/A: playback has no success state. The play button's glyph changes between play and pause with the audio state." },
-                { k: "error", v: "N/A: the wrapper adds no error display. A source that cannot play leaves the controls inert; the caller decides how to report it." },
+                { k: "error", v: "When the element fires error the player is data-state=\"error\" and the bar ends in role=\"alert\" text, \"Couldn't load the audio.\", with a Try again button that reloads the source. Your onError still runs." },
                 { k: "disabled", v: "N/A: no part sets disabled. Without a media element, media-chrome controls do nothing." },
                 { k: "empty", v: "N/A: AudioPlayerElement requires either src or data. The workspace mounts the player only when a read-aloud URL exists." },
               ]}
@@ -93,7 +93,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "src", v: "string. A URL or data URL. Use this or data." },
                 { k: "data", v: "SpeechResult[\"audio\"]. An AI SDK audio object; becomes a data URL from mediaType and base64. Use this or src." },
-                { k: "...ComponentProps<\"audio\"> (without src)", v: "autoPlay, preload, onEnded and so on. Rendered in slot=\"media\"." },
+                { k: "...ComponentProps<\"audio\"> (without src)", v: "autoPlay, preload, onEnded and so on. Rendered in slot=\"media\". onLoadStart, onWaiting, onCanPlay, onPlaying and onError also move the player's status (loading, ready, error) and then reach your handler." },
               ]}
             />
           ),
@@ -103,7 +103,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<typeof MediaControlBar>", v: "The media-chrome control bar, with children wrapped in a horizontal ButtonGroup." },
+                { k: "...ComponentProps<typeof MediaControlBar>", v: "The media-chrome control bar, with children wrapped in a horizontal ButtonGroup that ends in the status slot (the loading spinner or the error with Try again)." },
               ]}
             />
           ),
@@ -113,7 +113,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<typeof MediaPlayButton>", v: "An outline icon-sm Button (as child) around the media-chrome play button." },
+                { k: "...ComponentProps<typeof MediaPlayButton>", v: "A ghost icon-sm Button (as child, optical-square) around the media-chrome play button." },
               ]}
             />
           ),
@@ -123,7 +123,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "seekOffset?", v: "number, default 10. Seconds to jump. Other props go to the media-chrome button, rendered as an outline icon-sm Button." },
+                { k: "seekOffset?", v: "number, default 10. Seconds to jump. Other props go to the media-chrome button, rendered as a ghost icon-sm Button with optical-square." },
               ]}
             />
           ),
@@ -207,7 +207,7 @@ export const spec: ComponentDocSpec = {
           label: "Vendored changes",
           body: (
             <Note tone="action">
-              {"The source carries no Vendored change comments. The theming is its own: --media-* variables are set from the system's colour, font, radius and spacing variables instead of media-chrome's defaults, and the play and seek controls are the system's outline Button used as the wrapper element."}
+              {"Vendored changes: the player tracks its own status from the audio element's media events, so the bar can show a spinner while it loads and an error with a retry when the source fails; data and src no longer leak onto the element as attributes. The theming is its own: --media-* variables are set from the system's colour, font, radius and spacing variables instead of media-chrome's defaults, and the play and seek controls are the system's ghost icon-sm Button used as the wrapper element."}
             </Note>
           ),
         },

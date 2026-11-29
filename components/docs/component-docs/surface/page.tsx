@@ -19,16 +19,17 @@ function SurfaceSpecimen() {
         </div>
       </div>
       <div className="flex w-full max-w-xs flex-col gap-1.5">
-        <div className="rounded-lg bg-muted px-4.5 py-3.5 transition-colors duration-fast ease-enter hover:bg-accent">
-          <p className="type-small text-foreground">A row that can be hovered</p>
+        <div className="optical optical-xl rounded-lg bg-muted type-small text-foreground transition-colors duration-fast ease-enter hover:bg-accent">
+          A row that can be hovered
         </div>
-        <div className="rounded-lg bg-muted px-4.5 py-3.5 transition-colors duration-fast ease-enter hover:bg-accent">
-          <p className="type-small text-foreground">Another row, no rule between</p>
+        <div className="optical optical-xl rounded-lg bg-muted type-small text-foreground transition-colors duration-fast ease-enter hover:bg-accent">
+          Another row, no rule between
         </div>
       </div>
       <div className="w-full max-w-56 rounded-xl bg-popover p-2 shadow-lg">
-        <p className="rounded-md px-2.5 py-1.75 type-small text-muted-foreground">Floating surface</p>
-        <p className="rounded-md bg-accent px-2.5 py-1.75 type-nav text-foreground">shadow-lg only here</p>
+        {/* Concentric: the row's corner is the panel's 14 minus its 8 inset. */}
+        <p className="optical optical-md rounded-sm type-small text-muted-foreground">Floating surface</p>
+        <p className="optical optical-md rounded-sm bg-accent type-nav text-foreground">shadow-lg only here</p>
       </div>
     </Row>
   );
@@ -57,11 +58,13 @@ export const spec: ComponentDocSpec = {
 </div>
 
 <div className="flex flex-col gap-1.5">
-  <div className="rounded-lg bg-muted px-4.5 py-3.5 hover:bg-accent">A row</div>
-  <div className="rounded-lg bg-muted px-4.5 py-3.5 hover:bg-accent">Another row</div>
+  <div className="optical optical-xl rounded-lg bg-muted hover:bg-accent">A row</div>
+  <div className="optical optical-xl rounded-lg bg-muted hover:bg-accent">Another row</div>
 </div>
 
-<div className="rounded-xl bg-popover p-2 shadow-lg">Floating surface</div>`,
+<div className="rounded-xl bg-popover p-2 shadow-lg">
+  <p className="optical optical-md rounded-sm">Floating surface</p>
+</div>`,
     },
     {
       kind: "install",
@@ -98,7 +101,8 @@ export const spec: ComponentDocSpec = {
                 { k: "bg-popover", v: "Menus, popovers, dialogs and sheets. The only surfaces that take shadow-lg." },
                 { k: "shadow-sm", v: "A thumb on a track, or a node lifted off its fill. Never a card." },
                 { k: "shadow-lg", v: "Popover, tooltip, menu, dialog and the ink figure: things that float above the page." },
-                { k: "rounded-xl / rounded-lg", v: "14px for a group, 10px for a tile inside it. rounded-2xl (18px) for a dialog, a figure or a drop zone." },
+                { k: "rounded-xl / rounded-lg", v: "14px for a group, 10px for a tile inside it. rounded-2xl (18px) for a dialog, a figure or a drop zone. Anything nested in a padded rounded surface is concentric: inner radius = outer − padding, so a row inset 8px in a 14px popover takes rounded-sm (6px)." },
+                { k: "Rows on a surface", v: "A one-line row is an optical box, not hand padding: optical optical-xl (44px) for a muted list row, optical optical-md (32px) for a menu row in a popover. The size class sets the padding; add only fill and radius." },
                 { k: "No border", v: "A border survives only where it is the control itself: a focus ring, the dashed inferred mark, a selection ring." },
               ]}
             />

@@ -47,7 +47,8 @@ export const spec: ComponentDocSpec = {
       description:
         "Button already wears press. Add it to any other clickable surface, such as a row, a card link or a node, so every control in the product answers the pointer at the same speed.",
       language: "tsx",
-      code: `<a className="press rounded-lg bg-muted px-4.5 py-3.5 hover:bg-accent hover:-translate-y-px">
+      code: `// The box is optical (one size class, no hand padding); press only adds the feel.
+<a className="press optical optical-lg rounded-lg bg-muted type-nav hover:bg-accent">
   Open run
 </a>`,
     },

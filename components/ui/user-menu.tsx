@@ -113,7 +113,9 @@ export function UserMenu({
             collisionPadding={16}
           >
             <DropdownMenuLabel>
-              <span className="flex items-center gap-2">
+              {/* Avatar to name by the label's own inset (`--px`), the
+                  space the name already clears from the menu's edge. */}
+              <span className="flex items-center gap-(--px)">
                 <Identity user={user} />
               </span>
             </DropdownMenuLabel>

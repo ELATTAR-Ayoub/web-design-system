@@ -54,13 +54,13 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "A filled rounded-2xl bg-muted surface with px-4.5 py-4 and no border: the header row with the package icon and name, then the version row." },
+                { k: "rest", v: "A filled rounded-2xl bg-muted surface with no border, inset optically (optical-row optical-lg: the same space above the name as beside it): the header row with the package icon, the name and the change-type badge, then the version row." },
                 { k: "hover", v: "N/A: nothing in it is interactive." },
                 { k: "focus-visible", v: "N/A: nothing focusable." },
                 { k: "pressed", v: "N/A: nothing pressable." },
                 { k: "loading", v: "N/A: it renders the data it is given. The workspace only draws it once the tool output is complete." },
                 { k: "success", v: "The patch change type uses the success Badge variant, meaning a safe update; it is a classification of the change, not the result of an operation." },
-                { k: "error", v: "The major change type uses the destructive Badge variant, a breaking change; again a classification, not a failure. Minor is warning, added is info and removed is secondary." },
+                { k: "error", v: "The major change type uses the destructive Badge variant, a breaking change; again a classification, not a failure. Minor is warning; added and removed are the grey secondary badge (there is no info hue). Every change-type badge carries the Badge status dot." },
                 { k: "disabled", v: "N/A: no controls." },
                 { k: "empty", v: "With no changeType the badge is omitted, and with no versions the version row is omitted, leaving the name alone. PackageInfoVersion and PackageInfoChangeType each render null when their data is missing." },
               ]}
@@ -89,11 +89,11 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "Base classes: rounded-2xl bg-muted px-4.5 py-4." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "Base classes: optical-row optical-lg flex-col rounded-2xl bg-muted type-small — the inset comes from the one optical size, never hand padding." },
                 { k: "name", v: "string, required. Shown by PackageInfoName." },
                 { k: "currentVersion?", v: "string. The version being moved from." },
                 { k: "newVersion?", v: "string. The version being moved to." },
-                { k: "changeType?", v: "\"major\" | \"minor\" | \"patch\" | \"added\" | \"removed\". Chooses the badge variant and glyph." },
+                { k: "changeType?", v: "\"major\" | \"minor\" | \"patch\" | \"added\" | \"removed\". Chooses the badge variant; the badge always shows its status dot." },
                 { k: "children?", v: "ReactNode. Replaces the default header and version row." },
               ]}
             />
@@ -104,7 +104,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex row with justify-between." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "A wrapping flex row with justify-between, 8px between the name and the badge." },
               ]}
             />
           ),
@@ -124,7 +124,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "children?", v: "ReactNode. Defaults to the change type text, capitalised in a Badge. Renders null when changeType is not set." },
+                { k: "children?", v: "ReactNode. Defaults to the change type text, capitalised in a Badge with dot (the system status dot, BadgeDot) and data-state set to the change type. Renders null when changeType is not set." },
               ]}
             />
           ),
@@ -134,7 +134,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "children?", v: "ReactNode. Defaults to current, an arrow and new. Renders null when neither version is set." },
+                { k: "children?", v: "ReactNode. Defaults to current, an arrow and new (the new version in the foreground ink), in type-identifier. Renders null when neither version is set." },
               ]}
             />
           ),
@@ -154,7 +154,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A background tile inside the muted card: mt-3 rounded-xl bg-background p-4." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "A background tile inside the muted card: optical-row optical-md, flex-col, mt-3, rounded-md bg-background, its inset optical like the card's." },
               ]}
             />
           ),
@@ -164,7 +164,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "The \"Dependencies\" heading in type-small and a list area for PackageInfoDependency rows." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "The \"Dependencies\" heading in type-label and a list area for PackageInfoDependency rows; with no rows it reads \"No dependencies.\"" },
               ]}
             />
           ),
@@ -194,7 +194,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "Roles and names", v: "No roles. The Dependencies heading is a span, not a heading element, and the dependency rows are divs, not a list. The card reads as running text: name, change type, then versions." },
-                { k: "Colour is not the only signal", v: "The change type is always the badge text (Major, Minor, Patch, Added, Removed) beside a glyph, so the severity colour is reinforcement. The versions are text; the arrow between them is decorative." },
+                { k: "Colour is not the only signal", v: "The change type is always the badge text (Major, Minor, Patch, Added, Removed) beside a status dot, so the severity colour is reinforcement. The versions are text; the arrow between them is decorative." },
                 { k: "Keyboard", v: "None: not interactive." },
                 { k: "Target size", v: "N/A: no controls." },
                 { k: "Motion", v: "None." },
@@ -220,7 +220,7 @@ export const spec: ComponentDocSpec = {
           label: "Vendored changes",
           body: (
             <Note tone="action">
-              {"The upstream hardcoded palette classes for each change type are replaced with the system's semantic Badge variants, keeping the same severity mapping (major destructive, minor warning, patch success, added info, removed secondary). The Dependencies heading drops its font-medium, wide tracking and uppercase and becomes quiet type-small text, because it is a row heading and not a badge."}
+              {"The upstream hardcoded palette classes for each change type are replaced with the system's semantic Badge variants, keeping the same severity mapping (major destructive, minor warning, patch success; added and removed secondary, since the system has no info hue), each with the Badge status dot. The card and the content tile are inset optically instead of by hand padding. The Dependencies heading drops its hand-rolled font-medium, wide tracking and uppercase for the system's type-label role, and an empty list says so."}
             </Note>
           ),
         },

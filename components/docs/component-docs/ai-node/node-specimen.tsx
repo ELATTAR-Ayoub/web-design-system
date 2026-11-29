@@ -50,6 +50,20 @@ export function NodeStateGrid() {
           </NodeContent>
         </Node>
       </StateCell>
+      <StateCell label="selected" note="React Flow's .selected on the wrapper: a 2px ring on the card">
+        {/* React Flow puts `.selected` on the node's wrapper; this div stands in for it. */}
+        <div className="selected w-full">
+          <Node className="w-full" handles={{ target: false, source: false }}>
+            <NodeHeader>
+              <NodeTitle>Summarise findings</NodeTitle>
+              <NodeDescription>Step 2 of 3</NodeDescription>
+            </NodeHeader>
+            <NodeFooter>
+              <span className="type-small">Running</span>
+            </NodeFooter>
+          </Node>
+        </div>
+      </StateCell>
       <StateCell label="body only" note="no header or footer: the card keeps its radius">
         <Node className="w-full" handles={{ target: false, source: false }}>
           <NodeContent>

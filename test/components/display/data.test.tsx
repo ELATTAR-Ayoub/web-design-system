@@ -130,6 +130,36 @@ describe("Table", () => {
     ).toHaveLength(1);
   });
 
+  // Reel 10: a selected row must not read as a hovered one. Hover is the fill
+  // alone; selected adds the nav weight and a ring in the action ink, drawn by
+  // the cells' transparent hairlines so nothing moves when it appears.
+  it("marks a selected row with a second cue beyond the hover fill", () => {
+    const { container } = render(ledger());
+    const selected = container.querySelector('[data-slot="table-row"][data-selected]')!;
+    expect(selected).toHaveAttribute("data-state", "selected");
+    expect(selected).toHaveClass("type-nav");
+    const plain = container.querySelector('[data-slot="table-body"] > tr:not([data-selected])')!;
+    expect(plain).not.toHaveClass("type-nav");
+    const body = container.querySelector('[data-slot="table-body"]')!;
+    expect(body.className).toContain("[&>tr[data-selected]>td]:border-y-action-ink");
+    for (const cell of container.querySelectorAll('[data-slot="table-cell"]')) {
+      expect(cell).toHaveClass("border", "border-transparent", "optical-bordered");
+    }
+  });
+
+  it("treats aria-selected as selected too", () => {
+    const { container } = render(
+      <Table aria-label="Picks">
+        <TableBody>
+          <TableRow aria-selected>
+            <TableCell>Genesis Holo</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    expect(container.querySelector('[data-slot="table-row"]')).toHaveAttribute("data-selected", "true");
+  });
+
   it("is axe clean, with and without a caption", async () => {
     const { unmount } = render(ledger());
     expect(await axe(document.body, OVERLAY_AXE_OPTIONS)).toHaveNoViolations();

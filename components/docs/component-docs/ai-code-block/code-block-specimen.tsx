@@ -58,7 +58,7 @@ export function CodeBlockStateGrid() {
           <CodeBlock code={'const answer = 42;'} language="typescript" />
         </div>
       </StateCell>
-      <StateCell label="with header and copy" note="copy swaps to a check for 2s">
+      <StateCell label="with header and copy" note="copy swaps to a check for 2s, or a cross if the clipboard refuses">
         <div className="w-full">
           <CodeBlock code={'npm run build'} language="bash">
             <CodeBlockHeader>

@@ -58,9 +58,9 @@ export const spec: ComponentDocSpec = {
                 { k: "hover", v: "N/A: no interactive parts. Anything interactive in the rendered markup is whatever the string contains." },
                 { k: "focus-visible", v: "N/A for the same reason: the component adds nothing focusable." },
                 { k: "pressed", v: "N/A: no controls." },
-                { k: "loading", v: "isStreaming repairs the string (closes open tags, drops a trailing half tag). If a streamed step does not parse, the last version that did parse stays on screen and no error is reported or shown." },
+                { k: "loading", v: "isStreaming marks the root aria-busy and repairs the string (closes open tags, drops a trailing half tag). If a streamed step does not parse, the last version that did parse stays on screen and no error is reported or shown." },
                 { k: "success", v: "N/A: a successful parse simply renders; there is no confirmation." },
-                { k: "error", v: "When not streaming and the JSX fails to parse, JSXPreviewError renders a destructive-bordered block with an alert icon and the error message, and onError is called once for that string. A new jsx value clears it." },
+                { k: "error", v: "When not streaming and the JSX fails to parse, JSXPreviewError renders the system's destructive callout (a filled, faintly tinted Alert, no border): an alert glyph on the first line, the title \"This preview could not render\", the parser's message in type-code and the next step, \"Fix the markup and the preview renders again.\" onError is called once for that string. A new jsx value clears it." },
                 { k: "disabled", v: "N/A: the component takes no input, so there is nothing to disable." },
                 { k: "empty", v: "An empty or whitespace string renders nothing in JSXPreviewContent and no error." },
               ]}
@@ -80,7 +80,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<\"div\">", v: "Everything a div takes. Memoised. The base class is relative." },
+                { k: "...ComponentProps<\"div\">", v: "Everything a div takes. Memoised. The base class is relative; aria-busy is set while isStreaming." },
                 { k: "jsx", v: "string, required. The markup to render." },
                 { k: "isStreaming?", v: "boolean, default false. Repairs incomplete markup and suppresses errors, falling back to the last version that rendered." },
                 { k: "components?", v: "JsxParserProps[\"components\"]. React components the markup may use by tag name." },
@@ -105,8 +105,8 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<\"div\">", v: "Returns null when there is no error." },
-                { k: "children?", v: "ReactNode | ((error: Error) => ReactNode). Replaces the default icon and message; a function receives the error." },
+                { k: "...ComponentProps<\"div\">", v: "Alert props (className, size…). Returns null when there is no error." },
+                { k: "children?", v: "ReactNode | ((error: Error) => ReactNode). Replaces the description (the message and the next step); the glyph and the title stay. A function receives the error." },
               ]}
             />
           ),
@@ -134,7 +134,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "Roles and names", v: "None added. The rendered tree is exactly the elements in the string, so a string with an img needs its own alt and a button its own name." },
-                { k: "Error block", v: "JSXPreviewError is not a live region, so a screen reader is not told when an error appears. The error colour is text-destructive-ink on a tinted destructive surface, and the alert icon is decorative beside the message text. Pass role=\"alert\" through props if the error should be announced." },
+                { k: "Error block", v: "JSXPreviewError is the destructive Alert, which carries role=\"alert\", so the failure is announced when it appears. The glyph is text-destructive-ink on the faintly tinted destructive fill and is decorative beside the title and message; the message itself stays in the foreground ink." },
                 { k: "Keyboard", v: "No handlers of its own. Whatever focusable elements the markup contains take part in the normal tab order." },
                 { k: "Target size", v: "N/A: there are no controls of its own. Controls in the rendered markup follow the same rules as any other control." },
                 { k: "Motion", v: "None. Streaming re-renders the content without an animation." },
@@ -160,7 +160,7 @@ export const spec: ComponentDocSpec = {
           label: "Vendored changes",
           body: (
             <Note tone="action">
-              {"JSXPreviewContent replaces a hadError boolean that was reset inside an effect, and a render-time read of a ref, with a single state value keyed to the jsx that errored. It goes stale, and is ignored, as soon as the processed JSX changes, which is what the reset effect did, without tripping the react-hooks rules about setting state in effects and reading refs in render."}
+              {"JSXPreviewError is the system's destructive callout with a title and a next step instead of a hand-built grid. JSXPreviewContent replaces a hadError boolean that was reset inside an effect, and a render-time read of a ref, with a single state value keyed to the jsx that errored. It goes stale, and is ignored, as soon as the processed JSX changes, which is what the reset effect did, without tripping the react-hooks rules about setting state in effects and reading refs in render."}
             </Note>
           ),
         },

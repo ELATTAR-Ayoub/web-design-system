@@ -20,6 +20,20 @@ export const TOAST_ICONS = {
 
 export type ToastType = keyof typeof TOAST_ICONS | "default"
 
+// Built once: the glyphs fill Sonner's `[data-icon]` slot, which the toast's
+// optical row (styles/utilities.css) sizes and insets. The loader turns.
+const ICONS = Object.fromEntries(
+  Object.entries(TOAST_ICONS).map(([k, Glyph]) => [
+    k,
+    <Glyph key={k} className={k === "loading" ? "size-full anim-spin" : "size-full"} />,
+  ]),
+)
+
+const TOAST_OPTIONS: ToasterProps["toastOptions"] = {
+  // pointer-events-auto: an open modal sets pointer-events:none on body; keep toast actions pressable.
+  classNames: { toast: "cn-toast pointer-events-auto" },
+}
+
 const Toaster = ({ ...props }: ToasterProps) => {
   const { resolvedTheme } = useTheme()
 
@@ -28,16 +42,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
       // resolvedTheme: follow the theme the document actually wears.
       theme={resolvedTheme === "light" ? "light" : "dark"}
       className="toaster group"
-      icons={Object.fromEntries(
-        Object.entries(TOAST_ICONS).map(([k, Icon]) => [
-          k,
-          <Icon key={k} className="size-4" />,
-        ]),
-      )}
-      toastOptions={{
-        // pointer-events-auto: an open modal sets pointer-events:none on body; keep toast actions pressable.
-        classNames: { toast: "cn-toast pointer-events-auto" },
-      }}
+      icons={ICONS}
+      toastOptions={TOAST_OPTIONS}
       {...props}
     />
   )

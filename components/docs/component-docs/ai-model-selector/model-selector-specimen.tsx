@@ -24,9 +24,12 @@ const providerId = (provider: string) => provider.toLowerCase();
 export function ModelSelectorSpecimen({
   defaultOpen = false,
   models = MODELS,
+  list = "ready",
 }: {
   defaultOpen?: boolean;
   models?: typeof MODELS;
+  /** Pin the list in its loading or failed state, to show those states. */
+  list?: "ready" | "loading" | "error";
 }) {
   const [open, setOpen] = React.useState(defaultOpen);
   const [id, setId] = React.useState("sonnet");
@@ -44,7 +47,11 @@ export function ModelSelectorSpecimen({
         </ModelSelectorTrigger>
         <ModelSelectorContent title="Choose a model">
           <ModelSelectorInput placeholder="Search models..." />
-          <ModelSelectorList>
+          <ModelSelectorList
+            error={list === "error" ? "Couldn't load the model list." : undefined}
+            loading={list === "loading"}
+            onRetry={list === "error" ? () => {} : undefined}
+          >
             <ModelSelectorEmpty>No models found.</ModelSelectorEmpty>
             {providers.map((provider) => (
               <ModelSelectorGroup heading={provider} key={provider}>

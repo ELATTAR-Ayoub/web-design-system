@@ -17,6 +17,17 @@ import { Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 const OWNERS = ["Dana", "Marcus", "Priya"];
 
+const ANSWERED: QuestionValue = { selectedValues: ["Dana"], text: "Needs the March ledger." };
+
+// Specimen handlers: one that takes a moment (Submit shows its spinner), one
+// that is rejected (the form says so and keeps the answer).
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+const slowSubmit = () => wait(2400);
+const failingSubmit = async () => {
+  await wait(900);
+  throw new Error("The hand-off did not reach the server.");
+};
+
 function OwnerQuestion({
   disabled,
   defaultValue,
@@ -72,12 +83,22 @@ export function QuestionStateGrid() {
       </StateCell>
       <StateCell label="answered" note="a choice and a note make Submit available">
         <div className="w-full">
-          <OwnerQuestion defaultValue={{ selectedValues: ["Dana"], text: "Needs the March ledger." }} />
+          <OwnerQuestion defaultValue={ANSWERED} />
+        </div>
+      </StateCell>
+      <StateCell label="submitting" note="Press Hand off · an async onSubmit shows on Submit, aria-busy">
+        <div className="w-full">
+          <OwnerQuestion defaultValue={ANSWERED} onSubmit={slowSubmit} />
+        </div>
+      </StateCell>
+      <StateCell label="error" note="Press Hand off · a rejected onSubmit keeps the answer and says so">
+        <div className="w-full">
+          <OwnerQuestion defaultValue={ANSWERED} onSubmit={failingSubmit} />
         </div>
       </StateCell>
       <StateCell label="disabled" note="the whole form is inert">
         <div className="w-full">
-          <OwnerQuestion defaultValue={{ selectedValues: ["Dana"], text: "Needs the March ledger." }} disabled />
+          <OwnerQuestion defaultValue={ANSWERED} disabled />
         </div>
       </StateCell>
       <StateCell label="multiple" note='selectionMode="multiple" — checkboxes'>

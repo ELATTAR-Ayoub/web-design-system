@@ -34,12 +34,15 @@ export function SuggestionExamples() {
 
 export function SuggestionStateGrid() {
   return (
-    <StateGrid cols={3}>
-      <StateCell label="rest, hover, focus, pressed" note="inherited from Button outline">
+    <StateGrid cols={2}>
+      <StateCell label="rest, hover, focus, pressed" note="inherited from Button secondary">
         <Suggestion onClick={() => {}} suggestion="Summarise this" />
       </StateCell>
       <StateCell label="disabled" note="disabled passes to Button">
         <Suggestion disabled onClick={() => {}} suggestion="Summarise this" />
+      </StateCell>
+      <StateCell label="loading" note="loading passes to Button: spinner, aria-busy, inert">
+        <Suggestion loading onClick={() => {}} suggestion="Summarise this" />
       </StateCell>
       <StateCell label="custom children" note="label differs from the sent text">
         <Suggestion onClick={() => {}} suggestion="Summarise this">

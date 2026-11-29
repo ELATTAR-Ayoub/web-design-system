@@ -22,7 +22,7 @@ export function SortToggleDemo() {
             desc: <Icon icon={ArrowDownNarrowWide} size="sm" tone="inherit" />,
             asc: <Icon icon={ArrowUpNarrowWide} size="sm" tone="inherit" />,
           }}
-          className="size-4"
+          className="glyph-sm"
         />
         Price
       </Button>

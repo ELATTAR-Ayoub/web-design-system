@@ -85,12 +85,12 @@ export function ChainOfThoughtStateGrid() {
           <ChainOfThoughtStep label="Read the form" status="complete" />
         </ChainOfThought>
       </StateCell>
-      <StateCell label="step: active" note="foreground text">
+      <StateCell label="step: active" note="foreground text, pulsing glyph">
         <ChainOfThought className="w-48">
           <ChainOfThoughtStep label="Comparing dates" status="active" />
         </ChainOfThought>
       </StateCell>
-      <StateCell label="step: pending" note="half-strength text">
+      <StateCell label="step: pending" note="subtle ink">
         <ChainOfThought className="w-48">
           <ChainOfThoughtStep label="Draft the summary" status="pending" />
         </ChainOfThought>

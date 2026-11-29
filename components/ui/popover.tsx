@@ -14,6 +14,13 @@ type PopoverNaming = {
   setHasDescription: (v: boolean) => void
 }
 
+// The floating panel shared by popover and hover card. Optical padding:
+// `--py-xl` above and below, the derived pad beside, so the first line clears
+// the side by what it clears the top (12 + 5 = 17 at 14/20). A caller's `p-*`
+// still replaces it.
+const floatingPanelClassName =
+  "optical optical-xl z-50 rounded-xl bg-popover type-small text-popover-foreground shadow-lg outline-hidden data-open:anim-open data-closed:anim-close"
+
 const PopoverNamingContext = React.createContext<PopoverNaming | null>(null)
 
 function Popover({
@@ -78,10 +85,8 @@ function PopoverContent({
           naming?.hasDescription ? naming.descriptionId : undefined
         }
         className={cn(
-          // Optical panel padding: `--py-xl` above and below, the derived pad
-          // beside, so the first line clears the side by what it clears the
-          // top (12 + 5 = 17 at 14/20). A caller's `p-*` still replaces it.
-          "optical optical-xl z-50 flex w-72 origin-(--radix-popover-content-transform-origin) flex-col gap-3 rounded-xl bg-popover type-small text-popover-foreground shadow-lg outline-hidden data-open:anim-open data-closed:anim-close",
+          floatingPanelClassName,
+          "flex w-72 origin-(--radix-popover-content-transform-origin) flex-col gap-3",
           className
         )}
         {...props}
@@ -135,6 +140,7 @@ function PopoverDescription({
 }
 
 export {
+  floatingPanelClassName,
   Popover,
   PopoverAnchor,
   PopoverContent,

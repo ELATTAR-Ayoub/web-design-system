@@ -7,8 +7,13 @@ import { cn } from "@/lib/utils"
 import {
   PanelClose,
   PanelHeaderBody,
+  keepOpenForToasts,
+  panelBodyClassName,
+  panelDescriptionClassName,
   panelFooterClassName,
   panelHeaderClassName,
+  panelOverlayClassName,
+  panelTitleClassName,
 } from "@/components/ui/dialog"
 import "./sheet.css"
 
@@ -41,24 +46,10 @@ function SheetOverlay({
   return (
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
-      className={cn(
-        "fixed inset-0 z-50 bg-scrim data-open:anim-enter data-closed:anim-exit [--enter-y:0px] [--enter-scale:1]",
-        className
-      )}
+      className={cn(panelOverlayClassName, className)}
       {...props}
     />
   )
-}
-
-// Toasts sit outside the sheet; a click on one must not dismiss it.
-function keepOpenForToasts(
-  handler: React.ComponentProps<typeof SheetPrimitive.Content>["onInteractOutside"]
-): React.ComponentProps<typeof SheetPrimitive.Content>["onInteractOutside"] {
-  return (event) => {
-    const target = event.target
-    if (target instanceof Element && target.closest("[data-sonner-toaster]")) event.preventDefault()
-    handler?.(event)
-  }
 }
 
 function SheetContent({
@@ -124,7 +115,7 @@ function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-body"
-      className={cn("min-h-0 flex-1 overflow-y-auto p-4", className)}
+      className={cn(panelBodyClassName, className)}
       {...props}
     />
   )
@@ -147,10 +138,7 @@ function SheetTitle({
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
-      className={cn(
-        "type-h4 text-foreground",
-        className
-      )}
+      className={cn(panelTitleClassName, className)}
       {...props}
     />
   )
@@ -163,7 +151,7 @@ function SheetDescription({
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
-      className={cn("type-small text-muted-foreground", className)}
+      className={cn(panelDescriptionClassName, className)}
       {...props}
     />
   )

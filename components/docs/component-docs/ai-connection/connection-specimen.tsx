@@ -23,7 +23,7 @@ export function ConnectionFrozen({ toX = 220, toY = 70 }: { toX?: number; toY?: 
 export function ConnectionPreview() {
   return (
     <div className="flex flex-col gap-4">
-      <Panel label="Connection" note="frozen mid-drag: a bezier in the ring colour ending in a dot">
+      <Panel label="Connection" note="frozen mid-drag: an action-ink bezier ending in a dot">
         <ConnectionFrozen />
       </Panel>
       <Panel label="Live" note="drag from the right-hand handle of From">

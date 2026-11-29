@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/collapsible";
 import { Icon } from "@/components/ui/icon";
 import { IconSwap } from "@/components/ui/icon-swap";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 import {
   AlertTriangleIcon,
@@ -23,10 +24,7 @@ import {
   memo,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useRef,
-  useState,
 } from "react";
 
 const STACK_FRAME_WITH_PARENS_REGEX = /^at\s+(.+?)\s+\((.+):(\d+):(\d+)\)$/;
@@ -220,7 +218,7 @@ export const StackTraceHeader = memo(
             className={cn(
               // The shared disclosure row on the ink surface: one optical size,
               // the warning glyph leading and the chevron trailing.
-              "group/disclosure optical optical-md flex w-full cursor-pointer items-center rounded-xl text-start transition-colors duration-fast ease-enter outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+              "disclosure-row optical optical-md cursor-pointer rounded-xl outline-none hover:bg-ink-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
               className
             )}
             onKeyDown={(event) => {
@@ -244,19 +242,15 @@ export const StackTraceHeader = memo(
 export type StackTraceErrorProps = ComponentProps<"div">;
 
 // Vendored change: the type and message wrap, so a narrow header moves the
-// message to its own line instead of squeezing it. The glyph stays centred on
-// the FIRST line (the optical-row rule), and every gap is the header's `--pad`.
+// message to its own line instead of squeezing it. `optical-mark` keeps the
+// glyph on the FIRST line, and every gap is the header's optical `--pad`.
 export const StackTraceError = memo(
   ({ className, children, ...props }: StackTraceErrorProps) => (
     <div
-      className={cn("flex min-w-0 flex-1 items-start gap-(--pad)", className)}
+      className={cn("optical-mark min-w-0 flex-1", className)}
       {...props}
     >
-      <Icon
-        className="my-[calc((var(--lh)-var(--icon-size))/2)] shrink-0 text-ink-signal"
-        icon={AlertTriangleIcon}
-        size="md"
-      />
+      <Icon className="text-ink-signal" icon={AlertTriangleIcon} size="md" />
       <div className="flex min-w-0 flex-1 flex-wrap gap-x-(--pad) overflow-hidden">
         {children}
       </div>
@@ -341,52 +335,17 @@ export const StackTraceCopyButton = memo(
     "aria-label": ariaLabel,
     ...props
   }: StackTraceCopyButtonProps) => {
-    const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
-    const timeoutRef = useRef<number>(0);
     const { raw } = useStackTrace();
 
-    // Vendored change: a failed copy shows on the button (a cross, "Copy
-    // failed, try again") instead of only reaching an optional `onError`.
-    const settle = useCallback(
-      (next: "copied" | "failed") => {
-        setStatus(next);
-        window.clearTimeout(timeoutRef.current);
-        timeoutRef.current = window.setTimeout(() => setStatus("idle"), timeout);
-      },
-      [timeout]
-    );
-
-    const copyToClipboard = useCallback(async () => {
-      if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
-        settle("failed");
-        onError?.(new Error("Clipboard API not available"));
-        return;
-      }
-
-      try {
-        await navigator.clipboard.writeText(raw);
-        settle("copied");
-        onCopy?.();
-      } catch (error) {
-        settle("failed");
-        onError?.(error as Error);
-      }
-    }, [raw, onCopy, onError, settle]);
-
-    useEffect(
-      () => () => {
-        window.clearTimeout(timeoutRef.current);
-      },
-      []
-    );
+    // Vendored change: a failed copy shows on the button as well as through
+    // `onError`, then returns to idle.
+    const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+    const copyToClipboard = useCallback(() => copy(raw), [copy, raw]);
 
     return (
       <Button
         aria-label={ariaLabel ?? COPY_LABELS[status]}
-        className={cn(
-          "text-ink-muted hover:bg-ink-raised hover:text-ink-foreground",
-          className
-        )}
+        className={cn("ink-icon-button", className)}
         data-status={status}
         onClick={copyToClipboard}
         size="icon-sm"
@@ -394,17 +353,16 @@ export const StackTraceCopyButton = memo(
         {...props}
       >
         {children ?? (
-          // `data-optical-icon` gives the swap the icon box, so the button stays square.
-          <span className="glyph-sm" data-optical-icon>
-            <IconSwap
-              active={status}
-              icons={{
-                idle: <Icon icon={CopyIcon} size="sm" />,
-                copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
-                failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
-              }}
-            />
-          </span>
+          // The swap is itself the button's optical icon, so the button stays square.
+          <IconSwap
+            active={status}
+            className="glyph-sm"
+            icons={{
+              idle: <Icon icon={CopyIcon} size="sm" />,
+              copied: <Icon className="text-ink-success" icon={CheckIcon} size="sm" />,
+              failed: <Icon className="text-ink-signal" icon={XIcon} size="sm" />,
+            }}
+          />
         )}
       </Button>
     );

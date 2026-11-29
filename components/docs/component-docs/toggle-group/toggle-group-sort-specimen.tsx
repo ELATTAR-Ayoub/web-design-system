@@ -33,7 +33,6 @@ export function ToggleGroupSortSpecimen() {
     <div className="w-full max-w-sm space-y-4">
       <ToggleGroup
         type="single"
-        variant="outline"
         value={sort}
         onValueChange={(v) => v && setSort(v as SortKey)}
         aria-label="Sort the Stash"

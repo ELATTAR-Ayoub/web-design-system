@@ -4,7 +4,6 @@ import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react"
 
 import { cn } from "@/lib/utils"
-import { Disabled } from "@/components/ui/disabled"
 import {
   InputGroup,
   InputGroupAddon,
@@ -15,12 +14,13 @@ import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
 import { Spinner } from "@/components/ui/spinner"
 import {
-  MenuLabelText,
-  menuIndicatorClassName,
   menuItemClassName,
+  MenuItemIndicator,
   menuLabelClassName,
+  MenuLabelText,
   menuSeparatorClassName,
   menuSurfaceClassName,
+  withDisabledReason,
 } from "@/components/ui/dropdown-menu"
 
 const Combobox = ComboboxPrimitive.Root
@@ -188,26 +188,14 @@ function ComboboxItem({
     >
       {children}
       {/* The check slot is always there, so a row keeps its width. */}
-      <span data-optical-icon="" className={cn(menuIndicatorClassName, "ms-auto!")}>
+      <MenuItemIndicator>
         <ComboboxPrimitive.ItemIndicator>
           <Icon icon={CheckIcon} />
         </ComboboxPrimitive.ItemIndicator>
-      </span>
+      </MenuItemIndicator>
     </ComboboxPrimitive.Item>
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {

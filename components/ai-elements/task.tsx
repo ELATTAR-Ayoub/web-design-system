@@ -64,7 +64,7 @@ export const TaskTrigger = ({
   ) : (
     <CollapsibleTrigger
       className={cn(
-        "group/disclosure optical optical-sm relative flex w-full items-center rounded-lg text-start type-small text-muted-foreground transition-colors duration-fast ease-enter outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+        "disclosure-row optical optical-sm relative rounded-lg type-small text-muted-foreground outline-none after:absolute after:inset-x-0 after:-inset-y-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
       {...props}
@@ -72,7 +72,7 @@ export const TaskTrigger = ({
       <Icon icon={SearchIcon} tone="inherit" />
       <span className="min-w-0 flex-1 truncate">{title}</span>
       <Icon
-        className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
+        data-disclosure-chevron=""
         icon={ChevronDownIcon}
         tone="inherit"
       />

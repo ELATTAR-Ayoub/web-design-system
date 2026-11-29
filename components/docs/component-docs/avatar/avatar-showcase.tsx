@@ -35,7 +35,7 @@ export function InviteAvatarShowcase() {
       <Row align="end">
         <Avatar size="lg">
           <AvatarFallback>VW</AvatarFallback>
-          <AvatarBadge className="bg-action" />
+          <AvatarBadge />
         </Avatar>
         <AvatarGroup>
           {invited.map((initials) => (

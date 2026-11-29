@@ -190,7 +190,7 @@ export function VerificationCodeField() {
           body: (
             <Meta
               items={[
-                { k: "className", v: "Merged onto the group root. Carries has-aria-invalid: styling for the destructive border and ring." },
+                { k: "className", v: "Merged onto the group root — a flex row with gap-1.5 between the separate slot boxes; it draws no border or fill of its own." },
                 { k: "...props", v: "Every other <div> attribute, forwarded directly." },
               ]}
             />
@@ -202,6 +202,7 @@ export function VerificationCodeField() {
             <Meta
               items={[
                 { k: "index", v: "number, required. Which OTPInputContext slot (char, hasFakeCaret, isActive) this box renders." },
+                { k: "Box", v: "Fixed: a size-10 (40px) filled box — rounded-lg bg-muted, no border, type-nav tabular digits. The active slot (data-active, the caret position) takes the 2px ring outline offset 2px; aria-invalid on the slot draws the 1.5px destructive ring." },
                 { k: "className", v: "Merged onto the slot root." },
                 { k: "...props", v: "Every other <div> attribute, forwarded directly." },
               ]}
@@ -261,22 +262,22 @@ export function VerificationCodeField() {
                   </InputOTPGroup>
                 </InputOTP>
               </Panel>
-              <Panel label="error" note="aria-invalid on the group">
+              <Panel label="error" note="aria-invalid on the control and each slot">
                 <InputOTP maxLength={6} defaultValue="4082" aria-invalid aria-label="Error">
                   <InputOTPGroup>
-                    <InputOTPSlot index={0} />
-                    <InputOTPSlot index={1} />
-                    <InputOTPSlot index={2} />
+                    <InputOTPSlot index={0} aria-invalid />
+                    <InputOTPSlot index={1} aria-invalid />
+                    <InputOTPSlot index={2} aria-invalid />
                   </InputOTPGroup>
                   <InputOTPSeparator />
                   <InputOTPGroup>
-                    <InputOTPSlot index={3} />
-                    <InputOTPSlot index={4} />
-                    <InputOTPSlot index={5} />
+                    <InputOTPSlot index={3} aria-invalid />
+                    <InputOTPSlot index={4} aria-invalid />
+                    <InputOTPSlot index={5} aria-invalid />
                   </InputOTPGroup>
                 </InputOTP>
               </Panel>
-              <Panel label="disabled" note="50% opacity on the container">
+              <Panel label="disabled" note="40% opacity on the container">
                 <InputOTP maxLength={6} defaultValue="4082" disabled aria-label="Disabled">
                   <InputOTPGroup>
                     <InputOTPSlot index={0} />
@@ -300,7 +301,7 @@ export function VerificationCodeField() {
               <p>
                 <strong>hover</strong> and <strong>focus-visible</strong> are not drawn as
                 separate static specimens: the active slot (data-active, driven by caret
-                position, not CSS :focus) already carries the ring and border treatment,
+                position, not CSS :focus) already carries the ring outline,
                 and it can only be demonstrated by focusing the live control, not
                 screenshotted as a fixed state.
               </p>
@@ -336,11 +337,11 @@ export function VerificationCodeField() {
                 },
                 {
                   k: "Error announcement",
-                  v: "aria-invalid is exposed on the group (has-aria-invalid: styling) for the destructive border and ring; pair it with a written error message elsewhere on the screen, as with any field.",
+                  v: "aria-invalid on InputOTP reaches the hidden input, which is what assistive tech reads; the visual destructive ring is per slot, so pass aria-invalid to each InputOTPSlot too (as the error specimen does). Pair it with a written error message, as with any field.",
                 },
                 {
                   k: "Target size",
-                  v: "Each slot is drawn at size-8 (32px), under --size-target-min (44px) — the six-slot row is treated as one continuous control rather than six discrete targets, matching how a native OTP input group is operated (typing, not individually tapping each box).",
+                  v: "Each slot is drawn at size-10 (40px), just under --size-target-min (44px) — the six-slot row is treated as one continuous control rather than six discrete targets, matching how a native OTP input group is operated (typing, not individually tapping each box).",
                 },
               ]}
             />
@@ -373,7 +374,7 @@ export function VerificationCodeField() {
       id: "responsive",
       title: "Responsive",
       description:
-        "Every slot is a fixed size-8 (32px) box laid out in an inline flex row that never wraps — InputOTP does not reflow across widths, it simply stays the width its maxLength dictates.",
+        "Every slot is a fixed size-10 (40px) box laid out in an inline flex row that never wraps — InputOTP does not reflow across widths, it simply stays the width its maxLength dictates.",
       blocks: [
         {
           body: (
@@ -381,7 +382,7 @@ export function VerificationCodeField() {
               items={[
                 {
                   k: "375–1920px",
-                  v: "A 6-digit code (the shape in every specimen above) renders at roughly 200px wide including borders and the separator — well inside a 375px viewport with room to spare; there is no breakpoint that changes slot size or wrapping.",
+                  v: "A 6-digit code (the shape in every specimen above) renders at roughly 290px wide including the gaps and the separator — well inside a 375px viewport with room to spare; there is no breakpoint that changes slot size or wrapping.",
                 },
                 {
                   k: "Very long codes",
@@ -389,11 +390,11 @@ export function VerificationCodeField() {
                 },
                 {
                   k: "200% zoom",
-                  v: "Slots are a fixed pixel size (size-8), not typographic, so zoom scales the whole control like any other fixed-size box rather than reflowing its layout.",
+                  v: "Slots are a fixed size (size-10), not sized from their text, so zoom scales the whole control like any other fixed-size box rather than reflowing its layout.",
                 },
                 {
                   k: "RTL",
-                  v: "first:rounded-l-lg / last:rounded-r-lg are physical corners tied to source order, not dir — the group's rounded ends do not swap sides under dir=\"rtl\", though the digit entry order itself is unaffected since OTPInput tracks the underlying value, not visual position.",
+                  v: "Every slot is its own rounded-lg box, so there are no direction-dependent corners to mirror; the separator's px-1 is symmetric, and the digit entry order is unaffected since OTPInput tracks the underlying value, not visual position.",
                 },
               ]}
             />

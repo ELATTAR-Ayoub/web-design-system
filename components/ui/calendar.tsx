@@ -35,6 +35,12 @@ function Calendar({
 }) {
   const defaultClassNames = getDefaultClassNames()
 
+  // An icon-only optical md button: a 32px square, the cell size.
+  const navButton = cn(
+    buttonVariants({ variant: buttonVariant, size: "icon-sm" }),
+    "select-none aria-disabled:pointer-events-none aria-disabled:opacity-40"
+  )
+
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
@@ -62,18 +68,8 @@ function Calendar({
           "absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1",
           defaultClassNames.nav
         ),
-        button_previous: cn(
-          // An icon-only optical md button: a 32px square, the cell size.
-          buttonVariants({ variant: buttonVariant, size: "icon-sm" }),
-          "select-none aria-disabled:pointer-events-none aria-disabled:opacity-40",
-          defaultClassNames.button_previous
-        ),
-        button_next: cn(
-          // An icon-only optical md button: a 32px square, the cell size.
-          buttonVariants({ variant: buttonVariant, size: "icon-sm" }),
-          "select-none aria-disabled:pointer-events-none aria-disabled:opacity-40",
-          defaultClassNames.button_next
-        ),
+        button_previous: cn(navButton, defaultClassNames.button_previous),
+        button_next: cn(navButton, defaultClassNames.button_next),
         month_caption: cn(
           "flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)",
           defaultClassNames.month_caption

@@ -12,14 +12,15 @@ import { Stat } from "@/components/ui/stat";
  * `LineInteractive`): a segmented control whose items are stat tiles. One
  * implementation, so the two pickers cannot drift.
  *
- * Geometry: the strip is `rounded-xl` (14) with `p-1` (4), so the thumb and the
- * tiles take 14 − 4 = 10, `rounded-lg` — concentric. Each tile is the system
+ * Geometry: the strip is the system `segmented-track` and the thumb and tiles
+ * take `segmented-thumb`, so the radii stay concentric (track = thumb + track
+ * padding) exactly as in every other segmented control. Each tile is the system
  * `Item` (an optical row): the series swatch is its marker, centred on the
  * first line, as far from the edge as from the text. The thumb is the
  * selection, so the selected tile never takes the hover fill over it.
  */
 const TILE =
-  "press relative z-10 text-left data-[state=on]:hover:bg-transparent data-[state=on]:active:bg-transparent";
+  "press segmented-thumb relative z-10 text-left data-[state=on]:hover:bg-transparent data-[state=on]:active:bg-transparent";
 
 export function SeriesToggle<K extends string>({
   slot,
@@ -46,13 +47,13 @@ export function SeriesToggle<K extends string>({
   );
 
   return (
-    <div ref={containerRef} className="relative mb-5 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
+    <div ref={containerRef} className="segmented-track relative mb-5 grid grid-cols-2 gap-1 bg-muted">
       {/* The selected tile sits on a travelling thumb, the segmented control's:
           `bg-background shadow-sm` on the muted strip. */}
       <ActiveIndicator
         indicatorRef={indicatorRef}
         arrivalRef={arrivalRef}
-        className="block size-full rounded-lg bg-background shadow-sm"
+        className="segmented-thumb block size-full bg-background shadow-sm"
       />
       {series.map((key) => (
         <Item key={key} asChild className={TILE}>

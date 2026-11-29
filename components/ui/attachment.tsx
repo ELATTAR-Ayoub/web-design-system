@@ -20,17 +20,18 @@ import {
 import { Icon } from "@/components/ui/icon"
 import { IconSwap } from "@/components/ui/icon-swap"
 
-// Concentric: the media well's radius is the chip's (`--att-r`) minus the
-// padding round it (`--att-pad`), at every size.
+// An optical box: one `--py` per size. Text alone gets the optical inset
+// (py above, px beside, px between). With a media well the chip pads the well
+// by `--py` on every side, so the well's radius is the chip's minus `--py` and
+// the two curves share a centre at every size.
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-(--att-r) bg-muted [--att-r:var(--radius-xl)] text-foreground transition-colors duration-fast ease-enter has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-[>a,>button]:hover:bg-accent data-[state=error]:bg-destructive/8",
+  "group/attachment optical relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-(--att-r) bg-muted [--att-r:var(--radius-xl)] type-small text-foreground transition-colors duration-fast ease-enter has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-[>a,>button]:hover:bg-accent has-data-[slot=attachment-media]:p-(--py) data-[state=error]:bg-destructive/8",
   {
     variants: {
       size: {
-        default:
-          "type-small gap-2 has-data-[slot=attachment-content]:px-2.5 has-data-[slot=attachment-content]:py-2 [--att-pad:--spacing(2)] has-data-[slot=attachment-media]:p-(--att-pad)",
-        sm: "type-small gap-2.5 has-data-[slot=attachment-content]:px-2 has-data-[slot=attachment-content]:py-1.5 [--att-pad:--spacing(1.5)] has-data-[slot=attachment-media]:p-(--att-pad)",
-        xs: "type-small gap-1.5 [--att-r:var(--radius-lg)] has-data-[slot=attachment-content]:px-1.5 has-data-[slot=attachment-content]:py-1 [--att-pad:--spacing(1)] has-data-[slot=attachment-media]:p-(--att-pad)",
+        default: "optical-lg",
+        sm: "optical-md",
+        xs: "optical-sm [--att-r:var(--radius-lg)]",
       },
       orientation: {
         horizontal: "min-w-40 items-center",
@@ -64,7 +65,7 @@ function Attachment({
 }
 
 const attachmentMediaVariants = cva(
-  "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-[calc(var(--att-r)-var(--att-pad))] bg-background text-muted-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[state=error]/attachment:text-destructive-ink group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6! [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5",
+  "relative flex aspect-square w-10 shrink-0 items-center justify-center overflow-hidden rounded-[calc(var(--att-r)-var(--py))] bg-background glyph-md text-muted-foreground group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:glyph-xl group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:glyph-sm group-data-[state=error]/attachment:text-destructive-ink [&_svg]:pointer-events-none *:[svg]:size-(--icon-size)",
   {
     variants: {
       variant: {
@@ -166,7 +167,7 @@ function AttachmentContent({
     <div
       data-slot="attachment-content"
       className={cn(
-        "max-w-full min-w-0 flex-1 group-data-[orientation=vertical]/attachment:px-1",
+        "max-w-full min-w-0 flex-1",
         className
       )}
       {...props}
@@ -198,8 +199,7 @@ function AttachmentDescription({
     <span
       data-slot="attachment-description"
       className={cn(
-        "type-xsmall mt-0.5 block min-w-0 truncate text-muted-foreground group-data-[state=error]/attachment:text-destructive-ink",
-        "max-w-full",
+        "type-xsmall mt-0.5 block max-w-full min-w-0 truncate text-muted-foreground group-data-[state=error]/attachment:text-destructive-ink",
         className
       )}
       {...props}
@@ -215,7 +215,7 @@ function AttachmentActions({
     <div
       data-slot="attachment-actions"
       className={cn(
-        "relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-3 group-data-[orientation=vertical]/attachment:end-3 group-data-[orientation=vertical]/attachment:gap-1",
+        "relative z-20 flex shrink-0 items-center group-data-[orientation=vertical]/attachment:absolute group-data-[orientation=vertical]/attachment:top-[calc(2*var(--py))] group-data-[orientation=vertical]/attachment:end-[calc(2*var(--py))] group-data-[orientation=vertical]/attachment:gap-1",
         className
       )}
       {...props}
@@ -246,7 +246,7 @@ function AttachmentAction({
         data-slot="attachment-action"
         variant={variant ?? "ghost"}
         size={size}
-        className={cn(className)}
+        className={className}
         onClick={onClick}
         {...props}
       >
@@ -265,7 +265,7 @@ function AttachmentAction({
       variant={variant ?? "ghost"}
       size={size}
       aria-label={props["aria-label"] ?? (download ? `Download ${name}` : `Open ${name}`)}
-      className={cn(className)}
+      className={className}
       onClick={(event) => {
         if (download) {
           setSaving(true)

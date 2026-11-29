@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { Icon } from "@/components/ui/icon"
 import { Spinner } from "@/components/ui/spinner"
 
 // Pills, no border, no shadow. The primary pill rises 1px and dims slightly on
@@ -89,6 +90,13 @@ function buttonVariants({ className, ...props }: ButtonStyleProps & { className?
   return cn(buttonStyles(props), buttonRole(props), className)
 }
 
+// A glyph child: an `<Icon>`, a raw svg, or anything marked as an optical icon.
+function isGlyph(child: React.ReactNode) {
+  if (!React.isValidElement(child)) return false
+  if (child.type === Icon || child.type === "svg") return true
+  return (child.props as Record<string, unknown>)["data-optical-icon"] !== undefined
+}
+
 function ButtonLabel({
   className,
   ...props
@@ -124,13 +132,17 @@ function Button({
   ) : (
     <>
       {loading && <Spinner aria-hidden />}
-      {React.Children.map(children, (child) =>
-        (typeof child === "string" && child.trim()) || typeof child === "number" ? (
+      {React.Children.map(children, (child, index) => {
+        // Loading takes the leading glyph's slot rather than adding a second
+        // one, so an icon button stays square and an icon + label pill keeps
+        // its width.
+        if (loading && index === 0 && isGlyph(child)) return null
+        return (typeof child === "string" && child.trim()) || typeof child === "number" ? (
           <ButtonLabel>{child}</ButtonLabel>
         ) : (
           child
         )
-      )}
+      })}
     </>
   )
 

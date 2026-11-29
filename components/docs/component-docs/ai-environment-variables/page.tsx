@@ -15,7 +15,7 @@ export const spec: ComponentDocSpec = {
       description: "Values start masked as bullets. Use the switch to reveal them and the copy button to put an export line on the clipboard. The values are placeholders.",
       label: "EnvironmentVariables",
       render: <EnvironmentVariablesPreview />,
-      source: "import {\n  EnvironmentVariable,\n  EnvironmentVariableCopyButton,\n  EnvironmentVariableGroup,\n  EnvironmentVariableName,\n  EnvironmentVariableRequired,\n  EnvironmentVariableValue,\n  EnvironmentVariables,\n  EnvironmentVariablesContent,\n  EnvironmentVariablesHeader,\n  EnvironmentVariablesTitle,\n  EnvironmentVariablesToggle,\n} from \"@/components/ai-elements/environment-variables\";\n\n<EnvironmentVariables>\n  <EnvironmentVariablesHeader>\n    <EnvironmentVariablesTitle />\n    <EnvironmentVariablesToggle />\n  </EnvironmentVariablesHeader>\n  <EnvironmentVariablesContent>\n    <EnvironmentVariable name=\"DATABASE_URL\" value={url}>\n      <EnvironmentVariableGroup>\n        <EnvironmentVariableName />\n        <EnvironmentVariableRequired />\n      </EnvironmentVariableGroup>\n      <EnvironmentVariableGroup>\n        <EnvironmentVariableValue />\n        <EnvironmentVariableCopyButton aria-label=\"Copy DATABASE_URL\" copyFormat=\"export\" />\n      </EnvironmentVariableGroup>\n    </EnvironmentVariable>\n  </EnvironmentVariablesContent>\n</EnvironmentVariables>",
+      source: "import {\n  EnvironmentVariable,\n  EnvironmentVariableCopyButton,\n  EnvironmentVariableGroup,\n  EnvironmentVariableName,\n  EnvironmentVariableRequired,\n  EnvironmentVariableValue,\n  EnvironmentVariables,\n  EnvironmentVariablesContent,\n  EnvironmentVariablesHeader,\n  EnvironmentVariablesTitle,\n  EnvironmentVariablesToggle,\n} from \"@/components/ai-elements/environment-variables\";\n\n<EnvironmentVariables>\n  <EnvironmentVariablesHeader>\n    <EnvironmentVariablesTitle />\n    <EnvironmentVariablesToggle />\n  </EnvironmentVariablesHeader>\n  <EnvironmentVariablesContent>\n    <EnvironmentVariable name=\"DATABASE_URL\" value={url}>\n      <EnvironmentVariableGroup>\n        <EnvironmentVariableName />\n        <EnvironmentVariableRequired />\n      </EnvironmentVariableGroup>\n      <EnvironmentVariableGroup>\n        <EnvironmentVariableValue />\n        <EnvironmentVariableCopyButton copyFormat=\"export\" />\n      </EnvironmentVariableGroup>\n    </EnvironmentVariable>\n  </EnvironmentVariablesContent>\n</EnvironmentVariables>",
     },
     {
       kind: "install",
@@ -38,7 +38,7 @@ export const spec: ComponentDocSpec = {
       title: "Usage",
       description: "EnvironmentVariables owns the show or hide switch and shares it with every row. Each EnvironmentVariable takes name and value and shares them with its parts. With no children a row draws the name and the masked value; compose children to add a Required badge or a copy button. The copy button reads from the row, and copyFormat chooses name, value or an export line.",
       language: "tsx",
-      code: "<EnvironmentVariables defaultShowValues={false} onShowValuesChange={track}>\n  <EnvironmentVariablesHeader>\n    <EnvironmentVariablesTitle />\n    <EnvironmentVariablesToggle />\n  </EnvironmentVariablesHeader>\n  <EnvironmentVariablesContent>\n    {variables.map((variable) => (\n      <EnvironmentVariable key={variable.name} name={variable.name} value={variable.value}>\n        <EnvironmentVariableGroup>\n          <EnvironmentVariableName />\n          {variable.required ? <EnvironmentVariableRequired /> : null}\n        </EnvironmentVariableGroup>\n        <EnvironmentVariableGroup>\n          <EnvironmentVariableValue />\n          <EnvironmentVariableCopyButton\n            aria-label={`Copy ${variable.name}`}\n            copyFormat=\"export\"\n            onCopy={() => toast.success(`${variable.name} copied`)}\n          />\n        </EnvironmentVariableGroup>\n      </EnvironmentVariable>\n    ))}\n  </EnvironmentVariablesContent>\n</EnvironmentVariables>",
+      code: "<EnvironmentVariables defaultShowValues={false} onShowValuesChange={track}>\n  <EnvironmentVariablesHeader>\n    <EnvironmentVariablesTitle />\n    <EnvironmentVariablesToggle />\n  </EnvironmentVariablesHeader>\n  <EnvironmentVariablesContent>\n    {variables.map((variable) => (\n      <EnvironmentVariable key={variable.name} name={variable.name} value={variable.value}>\n        <EnvironmentVariableGroup>\n          <EnvironmentVariableName />\n          {variable.required ? <EnvironmentVariableRequired /> : null}\n        </EnvironmentVariableGroup>\n        <EnvironmentVariableGroup>\n          <EnvironmentVariableValue />\n          <EnvironmentVariableCopyButton\n            copyFormat=\"export\"\n            onCopy={() => toast.success(`${variable.name} copied`)}\n          />\n        </EnvironmentVariableGroup>\n      </EnvironmentVariable>\n    ))}\n  </EnvironmentVariablesContent>\n</EnvironmentVariables>",
     },
     {
       kind: "disclosure",
@@ -54,15 +54,15 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "rest", v: "A rounded-lg bordered card with a header (title and a switch with an eye glyph), then rows divided by hairlines. Values are masked: one bullet per character, capped at 20, and not selectable." },
+                { k: "rest", v: "A filled rounded-2xl muted card with no border: an optical header band (title, and a switch with an eye glyph), then each variable on its own rounded-lg bg-background row, 4px apart — no rules. Values are masked: one bullet per character, capped at 20, and not selectable." },
                 { k: "hover", v: "The switch and the copy button take their own hover states from Switch and the ghost Button. The rows do not react." },
                 { k: "focus-visible", v: "Inherited: the switch and each copy button show the system focus ring." },
                 { k: "pressed", v: "Inherited from Switch and Button." },
                 { k: "loading", v: "N/A: values are passed in, not fetched. The component has no pending state." },
-                { k: "success", v: "After a copy succeeds the button's glyph changes from copy to a check for timeout milliseconds (default 2000), then returns, and onCopy is called. Revealed values (the switch on) are the other settled state." },
-                { k: "error", v: "If the clipboard is unavailable or the write is rejected, nothing visible changes and onError is called with the error; the caller should show the failure (the workspace toasts it)." },
+                { k: "success", v: "After a copy succeeds the button's glyph changes from copy to a check in the success tone and its name to \"<NAME> copied\" for timeout milliseconds (default 2000), then returns, and onCopy is called. Revealed values (the switch on) are the other settled state." },
+                { k: "error", v: "If the clipboard is unavailable or the write is rejected, the glyph changes to an alert in the error tone and the name to \"Copying <NAME> failed. Try again\" for timeout milliseconds, and onError is called with the error (the workspace also toasts it)." },
                 { k: "disabled", v: "The switch takes disabled through its props and the copy button takes disabled through Button; the value then stays in whichever state it was in." },
-                { k: "empty", v: "With no EnvironmentVariable children the content area is empty and only the header shows; the component draws no empty message." },
+                { k: "empty", v: "With no EnvironmentVariable children the content draws one row reading \"No environment variables set.\" in the muted ink, at the same footprint as a variable row." },
               ]}
             />
           ),
@@ -93,7 +93,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex row with a bottom border." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "An optical optical-lg band (flex, items-center, justify-between), no border: the title clears the top and the side by the same visible space." },
               ]}
             />
           ),
@@ -103,7 +103,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "children?", v: "ReactNode, default \"Environment Variables\". An h3 in the type-h4 role." },
+                { k: "children?", v: "ReactNode, default \"Environment Variables\". An h3 in the type-h5 role, truncated." },
               ]}
             />
           ),
@@ -113,7 +113,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<typeof Switch>", v: "Wrapped with an eye or eye-off glyph. checked and onCheckedChange are set from context before your props. aria-label defaults to \"Toggle value visibility\"." },
+                { k: "...ComponentProps<typeof Switch>", v: "Wrapped with a muted eye or eye-off glyph, 8px before the switch. checked and onCheckedChange are set from context before your props. aria-label defaults to \"Toggle value visibility\"." },
               ]}
             />
           ),
@@ -123,7 +123,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "The row container: flex flex-col gap-1 px-2 pb-2, rows separated by a gap rather than a rule." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "The row container, 8px in from the card on three sides, rows 4px apart rather than divided by a rule. With no children it draws the empty row." },
               ]}
             />
           ),
@@ -133,7 +133,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex row, justify-between, px-4 py-3." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "An optical optical-md row (flex, justify-between), rounded-lg bg-background — 8px in from the 18px card, so 10px corners. The one size spaces the name, the value and the copy button." },
                 { k: "name", v: "string, required." },
                 { k: "value", v: "string, required." },
                 { k: "children?", v: "ReactNode. Replaces the default name and masked value." },
@@ -146,7 +146,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex row with gap-2 to group parts on one side of the row." },
+                { k: "...HTMLAttributes<HTMLDivElement>", v: "A flex row (min-w-0, 8px between parts) to group parts on one side of the row." },
               ]}
             />
           ),
@@ -176,9 +176,9 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<typeof Button>", v: "A ghost icon Button, size fixed to \"icon\". Named “Copy <NAME>”, then “<NAME> copied”; an aria-label you pass wins." },
+                { k: "...ComponentProps<typeof Button>", v: "A ghost Button size=\"icon\" (a 40px square), data-state idle, copied or error. Named “Copy <NAME>”, then “<NAME> copied” or “Copying <NAME> failed. Try again”; an aria-label you pass replaces all three, so leave it off." },
                 { k: "copyFormat?", v: "\"name\" | \"value\" | \"export\", default \"value\". export copies `export NAME=\"value\"`." },
-                { k: "timeout?", v: "number, default 2000. How long the check glyph stays." },
+                { k: "timeout?", v: "number, default 2000. How long the check or alert glyph stays." },
                 { k: "onCopy?", v: "() => void." },
                 { k: "onError?", v: "(error: Error) => void. Called when the Clipboard API is missing or rejects." },
                 { k: "children?", v: "ReactNode. Replaces the glyph." },
@@ -191,7 +191,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "...ComponentProps<typeof Badge>", v: "A ghost Button, size defaults to \"icon\" (40px). There is no default accessible name: pass aria-label." },
+                { k: "...ComponentProps<typeof Badge>", v: "A secondary Badge; children default to \"Required\"." },
               ]}
             />
           ),
@@ -202,7 +202,7 @@ export const spec: ComponentDocSpec = {
       kind: "disclosure",
       id: "accessibility",
       title: "Accessibility",
-      description: "The switch and the copy button are the controls. The switch has a built-in name; the copy button needs one from you.",
+      description: "The switch and the copy button are the controls. Both have built-in names.",
       blocks: [
         {
           body: (
@@ -210,7 +210,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "Switch", v: "EnvironmentVariablesToggle is a Switch (role=switch, aria-checked) with aria-label \"Toggle value visibility\"; the eye glyph beside it is decorative. Space toggles it." },
                 { k: "Masked values", v: "While masked the value text is a run of bullets and select-none, so a screen reader reads bullets, not the secret. Revealing it is a deliberate switch." },
-                { k: "Copy button", v: "The button shows only a glyph and has no default name. Pass aria-label such as \"Copy DATABASE_URL\" so each row is distinguishable. The change from a copy to a check glyph is not announced; pair onCopy with a toast or live region." },
+                { k: "Copy button", v: "The button shows only a glyph and names itself from its row and state: \"Copy DATABASE_URL\", then \"DATABASE_URL copied\" or \"Copying DATABASE_URL failed. Try again\", so each row is distinguishable. The name change is not announced as a live region; pair onCopy with a toast for that." },
                 { k: "Target size", v: "The copy button is the standard icon size (40px) with a smaller glyph, which meets the icon-only minimum; the switch keeps its own hit area." },
                 { k: "Motion", v: "The glyph swap has no animation here. Any transition on the switch comes from Switch and is covered by the blanket prefers-reduced-motion rule." },
               ]}
@@ -235,7 +235,7 @@ export const spec: ComponentDocSpec = {
           label: "Vendored changes",
           body: (
             <Note tone="action">
-              {"The source carries no Vendored change comments. It is the upstream composition with its structural classes on the system's tokens and its glyphs drawn through the Icon component."}
+              {"The card is a filled muted surface with no borders or rules: an optical header band and each variable on its own inset background row; an empty list says so. The copy button uses the shared useCopyToClipboard hook, names itself from the row and its state, and shows a failure on the button as well as through onError. Glyphs are drawn through the Icon component."}
             </Note>
           ),
         },

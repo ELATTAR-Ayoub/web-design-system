@@ -66,9 +66,9 @@ export const spec: ComponentDocSpec = {
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest</strong>: closed, only the trigger shows, in the action ink colour. <strong>open</strong>: the list unfolds with
-                anim-expand and the chevron stays as it is; the trigger&apos;s chevron here does not rotate. <strong>hover</strong>,{" "}
-                <strong>focus-visible</strong> and <strong>pressed</strong>: the trigger and each Source have no hover or pressed styling of their
-                own, only the browser&apos;s link behaviour and the system-wide 2px focus ring from styles/tokens.css. <strong>empty</strong>: with
+                anim-expand and the trigger&apos;s chevron turns half a turn. <strong>hover</strong>: the trigger (the shared disclosure row)
+                and each Source fill with the accent. <strong>focus-visible</strong>: both take the system 2px focus ring.{" "}
+                <strong>pressed</strong>: a Source keeps the accent fill while pressed; the trigger has no separate treatment. <strong>empty</strong>: with
                 zero sources the trigger would say &quot;Used 0 sources&quot;, so a caller should not mount Sources then; the workspace renders it
                 only when the reply has sources. <strong>loading</strong>, <strong>success</strong>, <strong>error</strong> and{" "}
                 <strong>disabled</strong>: N/A. The list is data the caller already has, a link either opens or the browser handles the failure,
@@ -123,7 +123,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "count", v: 'number, required. Printed as "Used 1 source" / "Used {count} sources".' },
                 { k: "children?", v: "ReactNode. Replaces the label and the chevron." },
-                { k: "…CollapsibleTrigger props", v: "Base: a flex row with gap-2 and a 44px hit area from an after: pseudo-element." },
+                { k: "…CollapsibleTrigger props", v: "Base: the shared disclosure row sized to its label, disclosure-row optical optical-sm (28px), rounded-lg, max-w-fit, label then a trailing chevron; an after: pseudo-element stretches the hit area to 44px high." },
               ]}
             />
           ),
@@ -133,7 +133,7 @@ export const spec: ComponentDocSpec = {
           anchor: "api-sources-content",
           body: (
             <Meta
-              items={[{ k: "…CollapsibleContent props", v: 'Base class: "mt-3 flex w-fit flex-col gap-2 outline-none". Opens with anim-expand and closes with anim-collapse.' }]}
+              items={[{ k: "…CollapsibleContent props", v: 'Base class: "mt-3 flex w-fit flex-col gap-1.5 outline-none". Opens with anim-expand and closes with anim-collapse.' }]}
             />
           ),
         },
@@ -144,9 +144,9 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "href?", v: "string. The link target." },
-                { k: "title?", v: "string. Shown in type-nav next to a book icon when there are no children." },
+                { k: "title?", v: "string. Shown in type-nav, truncated, next to a book glyph when there are no children." },
                 { k: "children?", v: "ReactNode. Replaces the icon and title." },
-                { k: "…anchor props", v: 'Spread after the defaults. Always target="_blank" rel="noreferrer" unless overridden; the row is flex items-center gap-2.' },
+                { k: "…anchor props", v: 'Spread after the defaults. Always target="_blank" rel="noreferrer" unless overridden. The row is a filled optical optical-md link (32px), rounded-lg on the muted surface, glyph and title spaced by the optical box; it fills with the accent on hover and press.' },
               ]}
             />
           ),
@@ -167,8 +167,8 @@ export const spec: ComponentDocSpec = {
                 { k: "Names", v: 'The trigger reads "Used N sources" and each link its title. A Source with children and no title needs its own text, or the link has no name.' },
                 { k: "New tab", v: "Links open in a new tab and nothing tells a screen reader so; add a visually hidden hint in children if that matters for your audience." },
                 { k: "Keyboard", v: "Tab to the trigger, Enter or Space toggles; Tab then moves through the links." },
-                { k: "Target size", v: "The trigger is one line of small text. An after: pseudo-element extends its hit area to 44px high without moving the layout. The links are single lines of type-nav text, about 20px tall, with gap-2 between them, so they sit below the 44px floor; a dense list of links, not standalone buttons." },
-                { k: "Colour", v: "Text uses text-action-ink, the theme-aware ink, never the fill shade." },
+                { k: "Target size", v: "The trigger is a 28px optical-sm row; an after: pseudo-element extends its hit area to 44px high without moving the layout. Each link is a 32px optical-md row with a 6px gap between them, below the 44px floor: a dense list of links, not standalone buttons." },
+                { k: "Colour", v: "The trigger text uses text-action-ink, the theme-aware ink, never the fill shade; the links sit on the muted surface." },
                 { k: "Motion", v: "The list opens with anim-expand, a CSS animation the blanket prefers-reduced-motion rule collapses." },
               ]}
             />
@@ -192,7 +192,7 @@ export const spec: ComponentDocSpec = {
               </p>
               <p className="mt-3">
                 The vendored changes: the text colour was <code className="type-code">text-primary</code>, the accent&apos;s fill shade, which
-                fails contrast in one theme, so it takes <code className="type-code">text-action-ink</code>; the trigger gets a 44px hit area; and
+                fails contrast in one theme, so it takes <code className="type-code">text-action-ink</code>; the trigger is the shared disclosure row with a 44px hit area; each Source is a filled optical row; and
                 the hand-rolled enter, exit, slide and fade classes on the content are gone, because the Collapsible already animates from the
                 measured Radix height and the extras were a second, conflicting animation.
               </p>

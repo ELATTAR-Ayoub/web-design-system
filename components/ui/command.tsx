@@ -11,7 +11,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Disabled } from "@/components/ui/disabled"
 import {
   InputGroup,
   InputGroupAddon,
@@ -23,6 +22,7 @@ import {
   menuRowClassName,
   menuSeparatorClassName,
   menuShortcutClassName,
+  withDisabledReason,
 } from "@/components/ui/dropdown-menu"
 
 function Command({
@@ -213,19 +213,7 @@ function CommandItem({
       <Icon icon={CheckIcon} className="ms-auto! text-action-ink opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
     </CommandPrimitive.Item>
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function CommandShortcut({

@@ -79,11 +79,11 @@ function StepNode({ data }: NodeProps<StepFlowNode>) {
             <Note tone="action" title="Every state, classified">
               <p>
                 <strong>rest (hidden)</strong>: nothing is rendered while the node is not selected.{" "}
-                <strong>visible</strong>: when the node is the only selected one, or isVisible is true — a bordered bar on the background colour, 6px of padding, a 4px gap between items, centred under the node.{" "}
+                <strong>visible</strong>: when the node is the only selected one, or isVisible is true — a filled bar on the popover surface with a large shadow and no border, rounded-xl, 6px of padding, a 4px gap between items, centred under the node.{" "}
                 <strong>hover</strong>, <strong>pressed</strong>, <strong>focus-visible</strong>: N/A on the bar; the buttons inside carry Button&apos;s own states.{" "}
                 <strong>loading</strong>, <strong>success</strong>, <strong>error</strong>: N/A — the bar reports nothing; an action that is in flight shows it on its own button.{" "}
                 <strong>disabled</strong>: N/A for the bar; disable the buttons inside, or leave the Toolbar out of nodes that cannot be edited (the workflow dialog does this for a plan that is no longer proposed).{" "}
-                <strong>empty</strong>: a Toolbar with no children draws an empty bordered box when visible, so do not render one with nothing in it.
+                <strong>empty</strong>: a Toolbar with no children draws an empty floating box when visible, so do not render one with nothing in it.
               </p>
             </Note>
           ),
@@ -128,7 +128,7 @@ function StepNode({ data }: NodeProps<StepFlowNode>) {
                 { k: "Roles and names", v: 'A div with no role. Each action is a real button named by its visible text; give an icon-only action an aria-label. If the actions need grouping for a screen reader, add role="toolbar" and an aria-label naming the node it acts on.' },
                 { k: "Keyboard", v: "The bar appears when a node is selected, which a keyboard user does with Tab and Enter on the node. Its buttons come after the node in the tab order; arrow-key movement inside the bar is not provided. The bar goes when the node is deselected, so a focused button can disappear — move focus back to the node when an action completes." },
                 { k: "Target size", v: "The bar is the one place a 32px Button sm is right: the actions sit side by side in a toolbar. A bar with a single action should use a full-size button." },
-                { k: "Colour", v: "Background and border roles; the bar is on the page background rather than the card so it reads as floating above the node." },
+                { k: "Colour", v: "The popover surface and its shadow, with no border, so the bar reads as floating above the node." },
                 { k: "Motion", v: "None of its own; it appears and disappears with no transition." },
               ]}
             />

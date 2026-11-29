@@ -138,7 +138,7 @@ export function CloseAccount() {
       id: "sizes",
       title: "Sizes",
       description:
-        "default and sm both cap at max-w-xs below the sm breakpoint; sm keeps that cap at desktop width too, and stacks its two footer buttons into a grid instead of a row — for a panel with two long consequences that both need to stay fully readable.",
+        "default and sm both cap at max-w-xs below the sm breakpoint; sm keeps that cap at desktop width too, centres its header and puts its two footer buttons in an even two-column grid instead of a row — for a panel with two long consequences that both need to stay fully readable.",
       label: "default vs. sm",
       render: (
         <div className="space-y-6">
@@ -227,7 +227,7 @@ export function CloseAccount() {
       id: "examples",
       title: "Examples",
       description:
-        "Danger Zone — where an Alert Dialog actually lives. A settings page collects its irreversible actions into one bordered region, apart from everything reversible above it, so nothing destructive is ever the next control after a text field. This is a composition built on AlertDialog (components/ds/danger-zone-demo.tsx), not a separate registry item.",
+        "Danger Zone — where an Alert Dialog actually lives. A settings page collects its irreversible actions into one region of their own, apart from everything reversible above it, so nothing destructive is ever the next control after a text field. This is a composition built on AlertDialog (components/ds/danger-zone-demo.tsx), not a separate registry item.",
       label: "Settings · Account",
       render: (
         <div className="space-y-6">
@@ -242,11 +242,11 @@ export function CloseAccount() {
               <DangerZone />
             </div>
             <p className="type-small mt-6 text-muted-foreground">
-              The region is <strong className="text-foreground">bordered, not
-              filled</strong>. A red block beside three neutral settings blocks
-              reads as an error that has already happened; the hairline and the
-              heading say &ldquo;careful&rdquo;, and the tint is spent on the
-              button, which is the thing that acts. Confirm it and the button
+              The region is a <strong className="text-foreground">muted block with a
+              faintly tinted heading band</strong>, not a red block. A solid red block beside
+              neutral settings reads as an error that has already happened; the faint
+              destructive tint and the heading say &ldquo;careful&rdquo;, and the full hue is
+              spent on the button, which is the thing that acts. Confirm it and the button
               spins, a success toast fires, and the row itself changes — because
               a toast is gone in four seconds and the page must still show what
               happened.
@@ -415,15 +415,15 @@ export function CloseAccount() {
               items={[
                 {
                   k: "AlertDialogHeader",
-                  v: "React.ComponentProps<\"div\">. Deliberately unbanded, unlike DialogHeader — see the note below.",
+                  v: "React.ComponentProps<\"div\">. An optical-row optical-lg header in the type-h4 role, bled to the panel's top and sides so its optical padding is the text inset; unlike DialogHeader it has no fill. An AlertDialogMedia child leaves the text column and becomes the marker on the title's first line; at size sm the header stacks centred, media above the title.",
                 },
                 {
                   k: "AlertDialogFooter",
-                  v: "React.ComponentProps<\"div\">. The one banded zone: a muted, bordered strip holding Cancel and Action.",
+                  v: "React.ComponentProps<\"div\">. The one filled zone: a muted optical-band strip (the same padding on every side and between the buttons), bled to the panel edges with the panel's bottom radius, no border, holding Cancel and Action.",
                 },
                 {
                   k: "AlertDialogMedia",
-                  v: "React.ComponentProps<\"div\">. A small icon slot beside the title/description, for a glyph rather than a full media lead.",
+                  v: "React.ComponentProps<\"div\">. A 40px muted disc carrying a 24px glyph. It is a data-optical-icon, so the header sizes it and centres it on the title's first line (above the title at size sm).",
                 },
               ]}
             />
@@ -477,7 +477,7 @@ export function CloseAccount() {
           body: (
             <Meta
               items={[
-                { k: "variant", v: "Button variant. Default: \"outline\"." },
+                { k: "variant", v: "Button variant. Default: \"secondary\" (the filled grey pill beside the destructive one)." },
                 { k: "size", v: "Button size. Default: \"default\"." },
                 {
                   k: "tooltip",
@@ -537,11 +537,11 @@ export function CloseAccount() {
                 },
                 {
                   k: "Focus on open",
-                  v: "AlertDialogContent overrides onOpenAutoFocus to move focus to AlertDialogCancel specifically, not just \"the first focusable element\" — the safe action is what should be easiest to reach immediately after the dialog appears.",
+                  v: "The Radix AlertDialog primitive moves focus to AlertDialogCancel specifically, not just \"the first focusable element\" — the safe action is what should be easiest to reach immediately after the dialog appears.",
                 },
                 {
                   k: "Outside dismissal is disabled",
-                  v: "AlertDialogContent overrides both onPointerDownOutside and onInteractOutside to event.preventDefault(), read directly from @radix-ui/react-alert-dialog. Clicking the overlay or anywhere outside the panel does nothing — only AlertDialogCancel or AlertDialogAction dismiss it.",
+                  v: "The Radix AlertDialog primitive overrides both onPointerDownOutside and onInteractOutside to event.preventDefault(), read directly from @radix-ui/react-alert-dialog. Clicking the overlay or anywhere outside the panel does nothing — only AlertDialogCancel or AlertDialogAction dismiss it.",
                 },
                 {
                   k: "Focus trap and return",
@@ -598,7 +598,7 @@ export function CloseAccount() {
       id: "responsive",
       title: "Responsive",
       description:
-        "AlertDialogContent is the one component on this page with real breakpoint behaviour — it caps its own width and grows only from the sm breakpoint, and its footer changes from a grid to a row at the same point.",
+        "AlertDialogContent is the one component on this page with real breakpoint behaviour — it caps its own width and grows only from the sm breakpoint, and its footer changes from a reversed column to a row at the same point.",
       blocks: [
         {
           body: (
@@ -618,7 +618,7 @@ export function CloseAccount() {
                 },
                 {
                   k: "Header alignment",
-                  v: "Centered and stacked (place-items-center, text-center) below the sm breakpoint for the default size; from sm it left-aligns (sm:...:place-items-start sm:...:text-left) — a dialog this narrow reads better centered, and one with room reads better left-aligned like the rest of the page.",
+                  v: "Not breakpoint-driven. The default size is a start-aligned optical row at every width (media on the title's first line); size=\"sm\" stacks the header and centres it (flex-col items-center text-center) at every width, since a panel that narrow reads better centred.",
                 },
                 {
                   k: "Clipped-label tooltip",

@@ -261,8 +261,8 @@ export function AcquiredDateFilter() {
                 { k: "numberOfMonths", v: "How many months render side by side — 1 by default, 2 is common for a range picker." },
                 { k: "showOutsideDays", v: "boolean, default true. Renders the leading/trailing days of adjacent months, muted." },
                 { k: "captionLayout", v: '"label" (default) | "dropdown" | "dropdown-months" | "dropdown-years" — react-day-picker\'s month/year caption style.' },
-                { k: "buttonVariant", v: 'Button variant for the previous/next month controls, default "ghost".' },
-                { k: "disabled", v: "A Date, array, range, or matcher function — days that cannot be selected, shown at 50% opacity." },
+                { k: "buttonVariant", v: 'Button variant for the previous/next month controls, default "ghost". They are drawn at size icon-sm: a 32px optical square, the same as a day cell.' },
+                { k: "disabled", v: "A Date, array, range, or matcher function — days that cannot be selected, shown at 40% opacity." },
                 { k: "locale", v: "A date-fns Locale, changes weekday names and week start." },
               ]}
             />
@@ -295,11 +295,12 @@ export function AcquiredDateFilter() {
             <Meta
               items={[
                 { k: "rest / today", v: "Unselected days render plain; today gets a muted background (data-today) even when nothing is selected." },
-                { k: "selected (single)", v: "data-selected-single — filled with the primary colour, rounded on all sides." },
-                { k: "range start / middle / end", v: "data-range-start / data-range-middle / data-range-end — the endpoints are filled and rounded on their outer edge only; the days between are a flat muted fill with no rounding, so the range reads as one continuous band." },
+                { k: "selected (single)", v: "data-selected-single — filled with the action colour (text in the action foreground), rounded on all sides." },
+                { k: "range start / middle / end", v: "data-range-start / data-range-middle / data-range-end — the endpoints are rounded day buttons filled with the action colour, sitting on a muted band that starts at their outer edge; the days between are the same flat muted fill with no rounding, so the range reads as one continuous band." },
                 { k: "outside", v: "Leading/trailing days from adjacent months, muted text, shown when showOutsideDays is true (default)." },
-                { k: "disabled", v: "50% opacity, removed from the tab sequence via the underlying Button's own disabled state." },
-                { k: "focus-visible", v: "The day under keyboard focus gets a ring — see Keyboard for how focus moves through the grid." },
+                { k: "disabled", v: "40% opacity, removed from the tab sequence by the day button's native disabled state." },
+                { k: "hover", v: "A day fills with the accent." },
+                { k: "focus-visible", v: "The day under keyboard focus gets a 2px outline in the ring colour, offset 2px — see Keyboard for how focus moves through the grid." },
                 { k: "pressed / loading / success / empty", v: "N/A — a day is a toggleable value, not an async action; a month with no selectable days is still a full grid, not an empty state." },
               ]}
             />
@@ -319,7 +320,7 @@ export function AcquiredDateFilter() {
             <Meta
               items={[
                 { k: "Grid role", v: 'The month grid carries role="grid" and aria-multiselectable when mode is "multiple" or "range".' },
-                { k: "Day cells", v: "Each day is a real Button, so it is reachable, focusable and announced as a button with its date as the accessible name — not a styled <td>." },
+                { k: "Day cells", v: "Each day is a real <button> (CalendarDayButton), so it is reachable, focusable and announced as a button with its date as the accessible name — not a styled <td>. It is a plain button sized to the cell rather than the optical Button: a day is a grid cell, not an icon-and-label shape." },
                 {
                   k: "Month navigation landmark",
                   v: 'react-day-picker renders the previous/next stepper as <nav aria-label="Navigation bar"> by default — a landmark. Two calendars on one route would then publish two landmarks with the same name, which axe flags as landmark-unique. Calendar\'s own Nav override strips the role (role="none", no aria-label) and leaves the semantics on the two buttons, which already carry their own "Go to the Previous/Next Month" names.',
@@ -349,7 +350,7 @@ export function AcquiredDateFilter() {
                 { k: "ArrowUp / ArrowDown", v: "Moves one week back / forward. With Shift held, moves one year back / forward instead." },
                 { k: "PageUp / PageDown", v: "Moves one month back / forward. With Shift held, moves one year back / forward." },
                 { k: "Home / End", v: "Jumps to the start / end of the current week." },
-                { k: "Enter / Space", v: "Selects the focused day (native Button activation)." },
+                { k: "Enter / Space", v: "Selects the focused day (native button activation)." },
                 { k: "Tab", v: "Enters the grid at the focused day (roving tabindex) rather than tabbing through every cell; Tab again leaves the grid entirely." },
               ]}
             />
@@ -378,7 +379,7 @@ export function AcquiredDateFilter() {
                 },
                 {
                   k: "Day cell size",
-                  v: "Each day is a fixed-size Button (CalendarDayButton) inside a fixed-width grid — the grid does not reflow into fewer or more columns at any width; a narrow viewport gets a smaller calendar, not a differently-shaped one.",
+                  v: "Each day is a square button (CalendarDayButton, at least --cell-size, 32px) inside a fixed-width grid — the grid does not reflow into fewer or more columns at any width; a narrow viewport gets a smaller calendar, not a differently-shaped one.",
                 },
                 {
                   k: "Measured",

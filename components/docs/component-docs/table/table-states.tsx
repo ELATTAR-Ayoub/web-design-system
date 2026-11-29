@@ -2,6 +2,7 @@ import { ReceiptText, XCircle } from "lucide-react";
 
 import { Panel } from "@/components/ds/kit";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -31,7 +32,7 @@ function Header({ disabled = false }: { disabled?: boolean }) {
   return (
     <TableHeader>
       <TableRow>
-        <TableHead className="pr-0">
+        <TableHead>
           <Checkbox disabled={disabled} aria-label="Select all rows" />
         </TableHead>
         <TableHead>Type</TableHead>
@@ -55,7 +56,7 @@ export function TableLoadingState() {
       <TableBody>
         {SKELETON_ROWS.map((key) => (
           <TableRow key={key}>
-            <TableCell className="pr-0">
+            <TableCell>
               <Checkbox disabled aria-label="Select row" />
             </TableCell>
             <TableCell>
@@ -133,9 +134,45 @@ export function TableErrorState() {
   );
 }
 
+const SELECTED_ROWS = [
+  { id: "a", type: "Card sale", detail: "Voidwing Ascendant", amount: "+$1,240.00", selected: true },
+  { id: "b", type: "Deposit", detail: "Card ···· 4242", amount: "+$250.00", selected: false },
+  { id: "c", type: "Reward", detail: "Weekly leaderboard · 4th", amount: "+$50.00", selected: false },
+];
+
+/**
+ * Selected is more than the hover fill (reel 10): the row also reads in the
+ * nav weight and wears an action-ink hairline. Hover the other rows to compare.
+ */
+export function TableSelectedState() {
+  return (
+    <Table aria-label="Transactions, one selected">
+      <Header />
+      <TableBody>
+        {SELECTED_ROWS.map((r) => (
+          <TableRow key={r.id} data-state={r.selected ? "selected" : undefined}>
+            <TableCell>
+              <Checkbox defaultChecked={r.selected} aria-label={"Select " + r.detail} />
+            </TableCell>
+            <TableCell>{r.type}</TableCell>
+            <TableCell className="text-muted-foreground">{r.detail}</TableCell>
+            <TableCell className="type-number-base text-right">{r.amount}</TableCell>
+            <TableCell className="text-right">
+              <Badge variant="success">Completed</Badge>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
 export function TableStatesShowcase() {
   return (
     <div className="grid w-full grid-cols-1 gap-4">
+      <Panel label="selected" note="fill + nav weight + action-ink ring · hover a row to compare" flush bodyClassName="p-4">
+        <TableSelectedState />
+      </Panel>
       <Panel label="loading" note="aria-busy · skeleton rows at the real row height" flush bodyClassName="p-4">
         <TableLoadingState />
       </Panel>

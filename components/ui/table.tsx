@@ -40,7 +40,12 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
         // container's (rounded-lg, flush: inner = outer − 0). Logical, so RTL
         // rounds the right end.
         "[&>tr>td:first-child]:rounded-s-lg [&>tr>td:last-child]:rounded-e-lg",
-        "[&>tr:hover>td]:bg-muted [&>tr[data-state=selected]>td]:bg-muted [&>tr:has([aria-expanded=true])>td]:bg-muted",
+        "[&>tr:hover>td]:bg-muted [&>tr[data-selected]>td]:bg-muted [&>tr:has([aria-expanded=true])>td]:bg-muted",
+        // Selected is more than the hover fill (reel 10): the row's label
+        // weight (TableRow) and a hairline ring in the action ink around the
+        // whole row, drawn by the cells' own transparent borders so nothing
+        // moves when it appears.
+        "[&>tr[data-selected]>td]:border-y-action-ink [&>tr[data-selected]>td:first-child]:border-s-action-ink [&>tr[data-selected]>td:last-child]:border-e-action-ink",
         className
       )}
       {...props}
@@ -61,14 +66,19 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   )
 }
 
+// A row is selected when TanStack-style `data-state="selected"` or
+// `aria-selected` says so; it then reads in the nav weight as well.
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+  const selected =
+    (props as Record<string, unknown>)["data-state"] === "selected" ||
+    props["aria-selected"] === true ||
+    props["aria-selected"] === "true"
+
   return (
     <tr
       data-slot="table-row"
-      className={cn(
-        "group/table-row",
-        className
-      )}
+      data-selected={selected || undefined}
+      className={cn("group/table-row", selected && "type-nav", className)}
       {...props}
     />
   )
@@ -79,7 +89,9 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
    same 14/20 box and its 12px label sits inside it, so a column's heading and
    its values start on one edge. */
 const cellClassName =
-  "optical optical-lg text-start [&:has([role=checkbox])]:pe-0"
+  // Every cell carries a transparent hairline (taken out of its padding by
+  // optical-bordered), so the selected row's ring costs no layout.
+  "optical optical-lg optical-bordered border border-transparent text-start [&:has([role=checkbox])]:pe-0"
 
 function TableHead({
   className,

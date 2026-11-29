@@ -50,7 +50,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "from decides the side: a user message right-aligns in a secondary bubble, an assistant message sits flush on the page. MessageContent is the bubble, and MessageResponse inside it renders the markdown. Put several versions of a reply inside MessageBranchContent and add the selector to let the reader page through them. Actions go in MessageToolbar, so they sit under the reply.",
+        "from decides the side: a user message right-aligns in a filled muted bubble, an assistant message sits flush on the page. MessageContent is the bubble, and MessageResponse inside it renders the markdown. Put several versions of a reply inside MessageBranchContent and add the selector to let the reader page through them. Actions go in MessageToolbar, so they sit under the reply.",
       language: "tsx",
       code: `import {
   Message,
@@ -95,12 +95,13 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: a user bubble (<code className="type-code">bg-secondary</code>) or a plain assistant block.{" "}
+                <strong>rest</strong>: a user bubble (a filled rounded-2xl <code className="type-code">bg-muted</code>, no border) or a plain assistant block.{" "}
                 <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: only on the controls. MessageAction and the
                 branch buttons are Button, so they inherit its states; Message and MessageContent are not interactive and have none.{" "}
                 <strong>loading</strong>: a MessageAction takes Button&apos;s <code className="type-code">loading</code> prop (the workspace uses it for &quot;Preparing audio&quot;), and MessageResponse takes{" "}
-                <code className="type-code">isAnimating</code> from Streamdown while text is still arriving; the memo re-renders on every change to
-                children or isAnimating. <strong>disabled</strong>: MessageBranchPrevious and MessageBranchNext disable when there is one version
+                <code className="type-code">isAnimating</code> from Streamdown while text is still arriving and is <code className="type-code">aria-busy</code> until it settles; before
+                the first token it shows one &quot;Writing a reply…&quot; status line in a Shimmer, at the first line&apos;s footprint, so the text replaces
+                it without a jump. The memo re-renders on every change to children or isAnimating. <strong>disabled</strong>: MessageBranchPrevious and MessageBranchNext disable when there is one version
                 or none; MessageAction passes disabled to its Button. <strong>empty</strong>: MessageBranchSelector renders{" "}
                 <code className="type-code">null</code> with one version or fewer, so no selector shows for a reply that was never regenerated;
                 a Message without children is an empty block. <strong>success</strong>: N/A, nothing in the component reports completion; the
@@ -159,7 +160,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "…div props", v: HTML_PROPS + " Type is type-body. A user message gets the rounded bg-secondary bubble with px-4 py-3; an assistant message has no fill." },
+                { k: "…div props", v: HTML_PROPS + " Type is type-body. A user message gets the filled rounded-2xl bg-muted bubble (px-4.5 py-3, no border), pushed to the end; an assistant message has no fill." },
               ]}
             />
           ),
@@ -171,7 +172,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "children", v: "string, the markdown. Re-renders only when children or isAnimating change (React.memo)." },
-                { k: "isAnimating?", v: "boolean, Streamdown's. Set it while the reply is streaming." },
+                { k: "isAnimating?", v: "boolean, Streamdown's. Set it while the reply is streaming: the reply is aria-busy, and while children is still empty it renders a role=\"status\" \"Writing a reply…\" line (data-slot=\"message-response-pending\") instead." },
                 { k: "components?", v: "Streamdown's Components map, merged over the system's own. The system map renders h1–h6, p, ul, ol, li, blockquote, hr, strong, em, th, td and inline code as bare elements so .prose sets their type." },
                 { k: "plugins, shikiTheme, linkSafety, mermaid", v: "Preset by the system: code (Shiki), math, mermaid and CJK plugins; SYSTEM_CODE_THEME for both light and dark; the link check on; the diagram error Alert. Passing one replaces the preset." },
                 { k: "className?", v: 'Merged after "prose streamdown-chrome size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0".' },
@@ -186,12 +187,12 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "MessageActions", v: "div props. A flex row, gap-1." },
+                { k: "MessageActions", v: "div props. A flex row of icon buttons, 4px apart; each button is its own optical square." },
                 { k: "MessageAction.tooltip?", v: "string. When set, the button is wrapped in a Tooltip showing it, and the string is also the accessible name unless label is given." },
-                { k: "MessageAction.label?", v: "string. The sr-only text inside the button, taking priority over tooltip." },
+                { k: "MessageAction.label?", v: "string. The button's aria-label, taking priority over tooltip." },
                 { k: "MessageAction.variant?", v: 'Button variant, default "ghost".' },
                 { k: "MessageAction.size?", v: 'Button size, default "icon-sm" (32px).' },
-                { k: "MessageAction…", v: "Every other Button prop. Always type=button." },
+                { k: "MessageAction…", v: "Every other Button prop, loading included (the spinner takes the icon slot and the square holds). Always type=button." },
                 { k: "MessageToolbar", v: "div props. A full-width row, mt-4, items-center justify-between, gap-4: the actions on one side and the branch selector on the other." },
               ]}
             />
@@ -209,7 +210,7 @@ export const spec: ComponentDocSpec = {
                 { k: "MessageBranchContent", v: "Its children are the versions, one element each with a stable key. Only the current one is shown (the others are hidden, still mounted). It registers the count with MessageBranch." },
                 { k: "MessageBranchSelector", v: "ButtonGroup props. Returns null when there are fewer than two versions." },
                 { k: "MessageBranchPrevious / MessageBranchNext", v: 'Button props. aria-label "Previous branch" / "Next branch", size icon-sm, variant ghost, disabled with fewer than two versions. They wrap around at the ends. children replaces the chevron.' },
-                { k: "MessageBranchPage", v: 'span props. Reads "{n} of {total}".' },
+                { k: "MessageBranchPage", v: 'span props. An optical optical-md label (the branch buttons\' size) in type-number-sm, muted, aria-live="polite". Reads "{n} of {total}".' },
               ]}
             />
           ),
@@ -228,8 +229,8 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "Structure", v: "Message and MessageContent are plain divs. Authorship is shown by alignment and fill only, so a screen reader does not hear who spoke unless the caller adds a visible or sr-only label." },
                 { k: "Markdown", v: "MessageResponse renders real heading, list, table, blockquote and code elements, so the reply has semantic structure. Headings inside a reply start wherever the markdown does; the caller should keep them below the page's own." },
-                { k: "Action names", v: "MessageAction has no icon-only fallback of its own: it needs label or tooltip, which becomes sr-only text. Without either the button has no name." },
-                { k: "Branch buttons", v: 'Named "Previous branch" and "Next branch"; the page text "1 of 2" is read as ordinary text.' },
+                { k: "Action names", v: "MessageAction has no icon-only fallback of its own: it needs label or tooltip, which becomes its aria-label. Without either the button has no name." },
+                { k: "Branch buttons", v: 'Named "Previous branch" and "Next branch"; the page text "1 of 2" is a polite live region, so the new page is announced when a branch button moves it.' },
                 { k: "Keyboard", v: "Every control is a button, so Tab reaches it and Enter or Space presses it. The link check is an AlertDialog: focus moves into it, Escape cancels, and Cancel and Open link are the two exits." },
                 { k: "Target size", v: "MessageAction and the branch buttons are icon-sm (32px). That is allowed only because they sit together in a toolbar row beside other small controls; a lone message action should be size icon (40px) or larger." },
                 { k: "Motion", v: "The reply has no motion of its own. The action row's fade in the workspace comes from md:duration-fast classes, which the blanket reduced-motion rule in styles/motion.css collapses." },
@@ -258,7 +259,7 @@ export const spec: ComponentDocSpec = {
               <p className="mt-3">
                 The vendored changes, each marked &quot;Vendored change:&quot; in the source: MessageContent drops the dead{" "}
                 <code className="type-code">is-user:dark</code> class (no such variant is registered) and uses type-body; MessageBranch gets min-w-0
-                on its grid children so a wide code block cannot push the message past its column; MessageResponse is the large one. Streamdown
+                on its grid children so a wide code block cannot push the message past its column; MessageBranchPage is a plain optical label at the branch buttons&apos; size instead of a ButtonGroupText with its fill, padding and border overridden away; a streaming reply with no text yet shows one &quot;Writing a reply…&quot; line and is aria-busy until it settles; MessageResponse is the large one. Streamdown
                 draws markdown with its own Tailwind type classes, which beat .prose, so plain elements are rendered without them and .prose sets
                 them on the type roles. The elements that carry behaviour (links, code blocks, tables) keep Streamdown&apos;s component and are
                 restyled by <code className="type-code">streamdown-chrome</code> in styles/utilities.css. Code is highlighted with the system theme

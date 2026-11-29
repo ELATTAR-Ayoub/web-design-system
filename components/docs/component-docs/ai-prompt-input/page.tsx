@@ -197,7 +197,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "PromptInputBody", v: "div with display: contents — a grouping wrapper that adds no box of its own." },
-                { k: "PromptInputHeader", v: "Input group addon on the block-end edge, ordered first so it renders above the text; wraps with gap-1. Takes addon props except align." },
+                { k: "PromptInputHeader", v: "Input group addon on the block-start edge (the top band, so it takes the top padding), above the text; wraps with gap-1. Takes addon props except align." },
                 { k: "PromptInputFooter", v: "Input group addon on the block-end edge with justify-between, tools left and submit right. Takes addon props except align." },
                 { k: "PromptInputTools", v: "div, flex min-w-0 items-center gap-1 — the group of tool buttons." },
               ]}
@@ -210,8 +210,8 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "PromptInputButton variant?", v: 'Input group button variant — default "ghost". type is always "button", so it never submits.' },
-                { k: "PromptInputButton size?", v: 'Default "icon-sm" with a single child, "sm" when it has several (icon plus label).' },
+                { k: "PromptInputButton variant?", v: 'Button variant — default "ghost". Renders the system Button directly at a Button size (no Input Group re-padding), so icon and label keep their optical spacing. type is always "button", so it never submits.' },
+                { k: "PromptInputButton size?", v: 'Default "icon-sm" (a 32px square) with a single child, "sm" (32px, optical icon-and-label) when it has several. Pick another Button size here rather than padding it in className.' },
                 { k: "PromptInputButton tooltip?", v: "string | { content: ReactNode; shortcut?: string; side?: Side } — wraps the button in a Tooltip. Needs a TooltipProvider above it." },
                 { k: "PromptInputActionMenu", v: "Dropdown Menu root; takes its props." },
                 { k: "PromptInputActionMenuTrigger", v: "A PromptInputButton as the menu trigger; children default to a plus icon. Give it an aria-label." },
@@ -228,9 +228,9 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "status?", v: '"ready" | "submitted" | "streaming" | "error" — the icon: corner-down-left, spinner, stop square, X.' },
+                { k: "status?", v: '"ready" | "submitted" | "streaming" | "error" — the icon: corner-down-left, spinner, stop square, X. While submitted the button carries aria-busy but stays clickable, so it can still stop the reply.' },
                 { k: "onStop?", v: '() => void — while submitted or streaming, a press calls this instead of submitting, and the button becomes type="button".' },
-                { k: "variant? / size?", v: 'Default "default" and "icon-sm".' },
+                { k: "variant? / size?", v: 'Default "default" and "icon-sm": a 32px circle on the primary pill.' },
                 { k: "children?", v: "Replaces the status icon." },
               ]}
             />
@@ -243,7 +243,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "PromptInputSelect / Content / Item / Value", v: "The base Select parts, unchanged in props." },
-                { k: "PromptInputSelectTrigger", v: "Select trigger restyled for the tools row: type-nav, no border, transparent, muted text; hover and open fill with the accent." },
+                { k: "PromptInputSelectTrigger", v: "Select trigger at size \"sm\" by default (32px, level with the tool buttons). Only colour is restyled: type-nav, transparent, muted text; hover and open fill with the accent." },
               ]}
             />
           ),
@@ -256,8 +256,8 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "PromptInputHoverCard openDelay? closeDelay?", v: 'Both default to 0. Trigger and Content are the base Hover Card parts; Content aligns "start".' },
                 { k: "PromptInputTabsList / Tab / TabBody", v: "Plain divs for a tabbed picker panel; TabBody spaces its children." },
-                { k: "PromptInputTabLabel", v: "h3 in type-nav, muted, for a panel heading." },
-                { k: "PromptInputTabItem", v: "div row in type-small that fills with the accent on hover." },
+                { k: "PromptInputTabLabel", v: "h3 in type-label, muted, inset with optical-inline optical-sm so it lines up with the item text below it." },
+                { k: "PromptInputTabItem", v: "div row on optical optical-sm (32px), type-small, rounded-md, muted; fills with the accent and goes to the foreground on hover." },
               ]}
             />
           ),
@@ -303,7 +303,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              The message box is where a chat surface starts, and AI Elements ships one that already handles the parts that are easy to get subtly wrong: IME composition, paste-to-attach, drop, validation, blob-to-data URL conversion and clearing only on success. The AgentWorkspace builds its composer from it in <code>components/agent/workspace/workspace-composer.tsx</code>: the + menu (files, sources to tick, skills), attachment chips in the header, the tools row, a mic beside Send, and the submit button. The vendored copy&rsquo;s changes are restyles onto the system&rsquo;s tokens and type roles: the select trigger, tab label and tab item use <code>.type-*</code> roles, and the submit and tool buttons ride the system&rsquo;s Input Group button. The composer adds what upstream does not have, such as the <code>@</code> and <code>/</code> palettes, on top rather than inside it.
+              The message box is where a chat surface starts, and AI Elements ships one that already handles the parts that are easy to get subtly wrong: IME composition, paste-to-attach, drop, validation, blob-to-data URL conversion and clearing only on success. The AgentWorkspace builds its composer from it in <code>components/agent/workspace/workspace-composer.tsx</code>: the + menu (files, sources to tick, skills), attachment chips in the header, the tools row, a mic beside Send, and the submit button. The vendored copy&rsquo;s changes are restyles onto the system&rsquo;s tokens and type roles: the select trigger, tab label and tab item use <code>.type-*</code> roles, and the submit and tool buttons are the system&rsquo;s own Button at its sizes, instead of an Input Group button with its padding overridden. The composer adds what upstream does not have, such as the <code>@</code> and <code>/</code> palettes, on top rather than inside it.
             </p>
           ),
         },

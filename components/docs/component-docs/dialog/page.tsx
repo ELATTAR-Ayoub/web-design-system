@@ -59,11 +59,11 @@ export const spec: ComponentDocSpec = {
                   </DialogDescription>
                 </DialogHeader>
                 <dl className="my-2 flex flex-col gap-1 rounded-xl bg-muted p-2">
-                  <div className="flex justify-between px-4 py-3">
+                  <div className="optical-row optical-lg justify-between">
                     <dt className="type-small text-muted-foreground">3 × Eclipse Vault</dt>
                     <dd className="type-number-base text-foreground">$144.00</dd>
                   </div>
-                  <div className="flex justify-between px-4 py-3">
+                  <div className="optical-row optical-lg justify-between">
                     <dt className="type-small text-muted-foreground">Total</dt>
                     <dd className="type-number-md text-foreground">$144.00</dd>
                   </div>
@@ -180,7 +180,7 @@ export function ConfirmDialog() {
                   </DialogDescription>
                 </DialogHeader>
                 <dl className="my-2 flex flex-col gap-1 rounded-xl bg-muted p-2">
-                  <div className="flex justify-between px-4 py-3">
+                  <div className="optical-row optical-lg justify-between">
                     <dt className="type-small text-muted-foreground">Total</dt>
                     <dd className="type-number-md text-foreground">$144.00</dd>
                   </div>
@@ -216,7 +216,7 @@ export function ConfirmDialog() {
                   </AlertDescription>
                 </Alert>
                 <dl className="my-2 flex flex-col gap-1 rounded-xl bg-muted p-2">
-                  <div className="flex justify-between px-4 py-3">
+                  <div className="optical-row optical-lg justify-between">
                     <dt className="type-small text-muted-foreground">Total</dt>
                     <dd className="type-number-md text-foreground">$144.00</dd>
                   </div>
@@ -261,7 +261,7 @@ export function ConfirmDialog() {
       id: "variants",
       title: "Variants",
       description:
-        "default is the standard header/body/footer composition. media adds a full-bleed visual lead via DialogMedia and hides the corner close button behind the image instead of the header band — for announcements and promotions, not confirmations.",
+        "default is the standard header/body/footer composition — here with DialogHeader's optional icon, centred on the title's first line with the same space on every side. media adds a full-bleed visual lead via DialogMedia, drops the muted bands so header and footer sit on the panel, and gives the corner close button a bg-popover fill so it reads over the image — for announcements and promotions, not confirmations.",
       label: "default vs. media",
       render: (
         <Row>
@@ -270,7 +270,7 @@ export function ConfirmDialog() {
               <Button variant="outline">Form dialog (default)</Button>
             </DialogTrigger>
             <DialogContent>
-              <DialogHeader>
+              <DialogHeader icon={<Icon icon={Truck} size="lg" tone="subtle" />}>
                 <DialogTitle>Request shipment</DialogTitle>
                 <DialogDescription>
                   Physical cards ship from our vault once a request is approved.
@@ -318,7 +318,12 @@ export function ConfirmDialog() {
           </Dialog>
         </Row>
       ),
-      source: `<DialogContent>{/* default — standard header/body/footer */}</DialogContent>
+      source: `<DialogContent>
+  {/* default — standard header/body/footer; icon sits on the title's first line */}
+  <DialogHeader icon={<Icon icon={Truck} size="lg" tone="subtle" />}>
+    <DialogTitle>Request shipment</DialogTitle>
+  </DialogHeader>
+</DialogContent>
 
 <DialogContent variant="media">
   <DialogMedia>{/* full-bleed image or video */}</DialogMedia>
@@ -363,11 +368,11 @@ export function ConfirmDialog() {
               items={[
                 {
                   k: "variant",
-                  v: "\"default\" · \"media\". Default: \"default\". \"media\" removes body padding and header/footer bands' rounding so DialogMedia can bleed to the edge.",
+                  v: "\"default\" · \"media\". Default: \"default\". default is rounded-2xl bg-popover with p-5 and gap-4, no border. \"media\" removes the content padding and gap (and widens the cap to sm:max-w-md) so DialogMedia bleeds to the edge, and turns the header and footer bands transparent and square.",
                 },
                 {
                   k: "showCloseButton",
-                  v: "boolean. Default: true. Hides the absolutely-positioned ✕ in the top-right corner when false — used when DialogFooter's own showCloseButton covers dismissal instead.",
+                  v: "boolean. Default: true. The ✕ is a ghost icon-sm Button (32px) inset end-3 top-3 from the corner, with a radius concentric with the panel's (2xl minus the inset) and a hit area extended past its box; the header reserves pe-14 for it. false removes both — used when DialogFooter's own showCloseButton covers dismissal instead.",
                 },
                 {
                   k: "...props",
@@ -384,11 +389,11 @@ export function ConfirmDialog() {
               items={[
                 {
                   k: "DialogHeader",
-                  v: "React.ComponentProps<\"div\">. The title/description band; bleeds to the content's edges and reserves space for the corner close button via a group-data hook.",
+                  v: "React.ComponentProps<\"div\"> & { icon?: React.ReactNode }. The muted title/description band, bled to the content's edges: an optical-row optical-lg set in the title's type-h4 metrics, so the title clears the side by what it clears the top. icon is an optional leading glyph (raw svg gets glyph-lg; an Icon or any data-optical-icon keeps its own size) centred on the title's first line. Reserves pe-14 for the corner close button via a group-data hook.",
                 },
                 {
                   k: "DialogFooter",
-                  v: "React.ComponentProps<\"div\"> & { showCloseButton?: boolean }. showCloseButton (default false) appends a Button variant=\"outline\" wrapped in DialogClose after the footer's own children.",
+                  v: "React.ComponentProps<\"div\"> & { showCloseButton?: boolean }. The muted button band: an optical-band (the same --py on every side and between buttons, so a button corner is concentric with the panel's), stacked flex-col-reverse below sm and an end-aligned row from sm up. showCloseButton (default false) appends a Button variant=\"secondary\" wrapped in DialogClose after the footer's own children.",
                 },
                 {
                   k: "DialogMedia",
@@ -489,8 +494,8 @@ export function ConfirmDialog() {
             <Meta
               items={[
                 {
-                  k: "Below the sm breakpoint (768px)",
-                  v: "max-w-[calc(100%-2rem)] — the dialog fills the viewport minus a 1rem margin on each side, so it never touches the screen edge on a phone.",
+                  k: "Below the sm breakpoint (640px)",
+                  v: "max-w-[calc(100%-2rem)] — the dialog fills the viewport minus a 1rem margin on each side, so it never touches the screen edge on a phone; the footer stacks its buttons (flex-col-reverse), primary on top.",
                 },
                 {
                   k: "sm and above",

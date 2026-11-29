@@ -9,6 +9,7 @@ import {
   InputGroupInput,
   InputGroupText,
 } from "@/components/ui/input-group";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";
 import { CheckIcon, CopyIcon, XIcon } from "lucide-react";
 import type { ComponentProps } from "react";
@@ -16,10 +17,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useRef,
-  useState,
 } from "react";
 
 interface SnippetContextType {
@@ -97,46 +95,12 @@ export const SnippetCopyButton = ({
   "aria-label": ariaLabel,
   ...props
 }: SnippetCopyButtonProps) => {
-  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
-  const timeoutRef = useRef<number>(0);
   const { code } = useContext(SnippetContext);
 
-  // Vendored change: a failed copy shows on the button (a cross, "Copy failed,
-  // try again") instead of only reaching an optional `onError`.
-  const settle = useCallback(
-    (next: "copied" | "failed") => {
-      setStatus(next);
-      window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = window.setTimeout(() => setStatus("idle"), timeout);
-    },
-    [timeout]
-  );
-
-  const copyToClipboard = useCallback(async () => {
-    if (typeof window === "undefined" || !navigator?.clipboard?.writeText) {
-      settle("failed");
-      onError?.(new Error("Clipboard API not available"));
-      return;
-    }
-
-    try {
-      if (status !== "copied") {
-        await navigator.clipboard.writeText(code);
-        settle("copied");
-        onCopy?.();
-      }
-    } catch (error) {
-      settle("failed");
-      onError?.(error as Error);
-    }
-  }, [code, onCopy, onError, settle, status]);
-
-  useEffect(
-    () => () => {
-      window.clearTimeout(timeoutRef.current);
-    },
-    []
-  );
+  // Vendored change: a failed copy shows on the button as well as through
+  // `onError`, then returns to idle.
+  const { status, copy } = useCopyToClipboard({ timeout, onCopy, onError });
+  const copyToClipboard = useCallback(() => copy(code), [copy, code]);
 
   const label = COPY_LABELS[status];
 
@@ -151,17 +115,16 @@ export const SnippetCopyButton = ({
       {...props}
     >
       {children ?? (
-        // `data-optical-icon` gives the swap the icon box, so the button stays square.
-        <span className="glyph-sm" data-optical-icon>
-          <IconSwap
-            active={status}
-            icons={{
-              idle: <Icon icon={CopyIcon} size="sm" />,
-              copied: <Icon icon={CheckIcon} size="sm" tone="success" />,
-              failed: <Icon icon={XIcon} size="sm" tone="error" />,
-            }}
-          />
-        </span>
+        // The swap is itself the button's optical icon, so the button stays square.
+        <IconSwap
+          active={status}
+          className="glyph-sm"
+          icons={{
+            idle: <Icon icon={CopyIcon} size="sm" />,
+            copied: <Icon icon={CheckIcon} size="sm" tone="success" />,
+            failed: <Icon icon={XIcon} size="sm" tone="error" />,
+          }}
+        />
       )}
     </InputGroupButton>
   );

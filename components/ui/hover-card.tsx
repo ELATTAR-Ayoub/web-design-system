@@ -4,6 +4,7 @@ import * as React from "react"
 import { HoverCard as HoverCardPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
+import { floatingPanelClassName } from "@/components/ui/popover"
 
 function HoverCard({
   ...props
@@ -32,8 +33,8 @@ function HoverCardContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          // The popover's optical padding (see popover.tsx).
-          "optical optical-xl z-50 w-64 origin-(--radix-hover-card-content-transform-origin) rounded-xl bg-popover type-small text-popover-foreground shadow-lg outline-hidden data-open:anim-open data-closed:anim-close",
+          floatingPanelClassName,
+          "w-64 origin-(--radix-hover-card-content-transform-origin)",
           className
         )}
         {...props}

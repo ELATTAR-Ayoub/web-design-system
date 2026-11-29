@@ -13,13 +13,16 @@ import {
 
 type ToggleGroupSize = NonNullable<VariantProps<typeof toggleVariants>["size"]>
 
-// A segment's `--py`. Segments are optical sm (28) at the default size: the
-// pill track adds its padding around them, so the control lands at 34. `sm`
-// keeps the same 28 segment with a smaller glyph; `lg` steps to md (32).
-const SEGMENT_PY: Record<ToggleGroupSize, string> = {
-  sm: "optical-sm glyph-sm [--seg-py:var(--py-sm)]",
-  default: "optical-sm [--seg-py:var(--py-sm)]",
-  lg: "optical-md [--seg-py:var(--py-md)]",
+// One size per group, on the system segmented control (`segmented-track` /
+// `segmented-thumb`, styles/utilities.css). The same size class goes on the
+// track and on every segment: the track reads the segment's `--py` from it, so
+// track, thumb and segment radii stay concentric at every size. Segment
+// heights: sm 22 (xs on 12/16 text, the badge step) · default 28 (sm on 14/20)
+// · lg 32 (md on 14/20); the track adds its padding around them.
+const SEGMENT_SIZE: Record<ToggleGroupSize, string> = {
+  sm: "optical-xs glyph-xs type-xsmall",
+  default: "optical-sm type-nav",
+  lg: "optical-md type-nav",
 }
 
 const ToggleGroupContext = React.createContext<
@@ -50,6 +53,7 @@ function ToggleGroup({
   const { containerRef, indicatorRef, arrivalRef } = useActiveIndicator(
     '[data-slot="toggle-group-item"][data-state="on"]',
   )
+  const resolvedSize: ToggleGroupSize = size ?? "default"
   const contextValue = React.useMemo(
     () => ({ variant, size, spacing, orientation }),
     [variant, size, spacing, orientation]
@@ -65,10 +69,8 @@ function ToggleGroup({
       data-orientation={orientation}
       style={{ "--gap": spacing } as React.CSSProperties}
       className={cn(
-        // Concentric: the track's radius is the segment's (`--seg-py` + half a
-        // line) plus the track padding, so the thumb's curve runs parallel to
-        // the track's at every size. type-nav gives `1lh` the segment's line.
-        "group/toggle-group relative isolate flex w-fit flex-row items-center gap-[--spacing(var(--gap))] bg-muted type-nav [--seg-py:var(--py-sm)] [--track-pad:--spacing(0.75)] p-(--track-pad) rounded-[calc(var(--seg-py)+var(--lh)/2+var(--track-pad))] data-[size=lg]:[--seg-py:var(--py-md)] data-vertical:flex-col data-vertical:items-stretch",
+        "group/toggle-group segmented-track relative isolate flex w-fit flex-row items-center gap-[--spacing(var(--gap))] bg-muted data-vertical:flex-col data-vertical:items-stretch",
+        SEGMENT_SIZE[resolvedSize],
         className
       )}
       {...props}
@@ -76,7 +78,7 @@ function ToggleGroup({
       <ActiveIndicator
         indicatorRef={indicatorRef}
         arrivalRef={arrivalRef}
-        className="block size-full rounded-[calc(var(--seg-py)+var(--lh)/2)] bg-background shadow-sm"
+        className="segmented-thumb block size-full bg-background shadow-sm"
       />
       <ToggleGroupContext.Provider value={contextValue}>
         {children}
@@ -106,7 +108,7 @@ function ToggleGroupItem({
         "relative z-10 shrink-0 focus:z-10 focus-visible:z-10",
         // No size from the toggle: a segment's size is its own (below).
         toggleVariants({ variant: context.variant || variant, size: null }),
-        SEGMENT_PY[resolvedSize],
+        SEGMENT_SIZE[resolvedSize],
         // A pill segment. The travelling thumb is the selection, so the item
         // never fills when on; an idle segment gets a faint wash on hover.
         "optical-pill ring-0 hover:bg-transparent active:bg-transparent data-[state=on]:bg-transparent data-[state=on]:ring-0 data-[state=off]:hover:bg-background/50 data-[state=off]:active:bg-background/70 group-data-vertical/toggle-group:justify-start",

@@ -14,7 +14,7 @@ export const spec: ComponentDocSpec = {
       kind: "showcase",
       id: "preview",
       title: "Preview",
-      description: "A bookmark, a label and a rule between two turns. Press the label to restore to that point.",
+      description: "A filled row between two turns: a bookmark and a label. Press the label to restore to that point.",
       label: "Checkpoint",
       render: <CheckpointShowcase />,
       source: `import { Checkpoint, CheckpointIcon, CheckpointTrigger } from "@/components/ai-elements/checkpoint";
@@ -36,7 +36,7 @@ export const spec: ComponentDocSpec = {
       title: "Installation",
       notes: (
         <p className="type-small text-muted-foreground">
-          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It composes the system&apos;s own Button, Separator and Tooltip.
+          Vendored from Vercel AI Elements (Apache-2.0, see components/ai-elements/NOTICE.md) and restyled to the system — not redistributed through the registry. It composes the system&apos;s own Button, Icon and Tooltip.
         </p>
       ),
     },
@@ -45,7 +45,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Checkpoint always appends a Separator after its children, so the marker reads as icon, label, then a rule filling the row. The restore behaviour is yours: put it in onClick on CheckpointTrigger. Give the trigger an aria-label that says what it restores, and a tooltip when the label alone is not enough. A tooltip needs a TooltipProvider above it.",
+        "Checkpoint is a filled row (rounded-lg bg-muted, no rule): one optical size sets its inset and the gap, and the bookmark is a direct child, so it sits as far from the edge as from the top. The restore behaviour is yours: put it in onClick on CheckpointTrigger. Give the trigger an aria-label that says what it restores, and a tooltip when the label alone is not enough. A tooltip needs a TooltipProvider above it.",
       language: "tsx",
       code: `import { Checkpoint, CheckpointIcon, CheckpointTrigger } from "@/components/ai-elements/checkpoint";
 
@@ -71,7 +71,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: muted bookmark, ghost label, a rule to the edge. <strong>hover</strong>,{" "}
+                <strong>rest</strong>: a muted filled row with the muted bookmark and the ghost label; no rule. <strong>hover</strong>,{" "}
                 <strong>focus-visible</strong>, <strong>pressed</strong> and <strong>disabled</strong>: inherited from Button; with{" "}
                 <code className="type-code">tooltip</code> set, hover or focus also opens the tooltip below the label.{" "}
                 <strong>loading</strong>, <strong>success</strong> and <strong>error</strong>: N/A — the marker only calls{" "}
@@ -104,7 +104,7 @@ export const spec: ComponentDocSpec = {
       title: "API Reference",
       description: `Read from ${SRC}.`,
       blocks: [
-        { label: "Checkpoint", body: <Meta items={[{ k: "...props", v: "div props. Flex row, muted, overflow hidden; renders its children and then a Separator." }]} /> },
+        { label: "Checkpoint", body: <Meta items={[{ k: "...props", v: "div props. An optical optical-sm row (flex, items-center), rounded-lg bg-muted, muted text, overflow hidden; renders its children and nothing else." }]} /> },
         {
           label: "CheckpointIcon",
           body: (
@@ -142,7 +142,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "Roles and names", v: "The trigger is a native button named by its visible label; pass aria-label when the action is more specific than the label (the workspace says \"Restore to <label>\"). The bookmark is a decorative Icon (aria-hidden) and the Separator is decorative." },
+                { k: "Roles and names", v: "The trigger is a native button named by its visible label; pass aria-label when the action is more specific than the label (the workspace says \"Restore to <label>\"). The bookmark is a decorative Icon (aria-hidden)." },
                 { k: "Keyboard", v: "Tab reaches the trigger; Enter or Space restores. The tooltip opens on keyboard focus as well as on hover." },
                 { k: "Target size", v: "The label is Button size sm, 32px tall. That is the toolbar rung and this is a single marker on its own line, so call sites that need a 40px target should pass size=\"default\"." },
                 { k: "Motion", v: "None of its own; the tooltip uses the system's tooltip animation, which the reduced-motion rule collapses." },
@@ -162,7 +162,7 @@ export const spec: ComponentDocSpec = {
             <Note tone="action">
               The AgentWorkspace marks turn boundaries with Checkpoint in{" "}
               <code className="type-code">components/agent/workspace/workspace-thread.tsx</code> (TurnCheckpoints): a bookmark, the
-              checkpoint label, and one click to go back, each trigger named &quot;Restore to &lt;label&gt;&quot;. Vendored change:{" "}
+              checkpoint label, and one click to go back, each trigger named &quot;Restore to &lt;label&gt;&quot;. Vendored changes: the trailing Separator rule is gone — the checkpoint is a filled row, space and fill rather than a line; and{" "}
               CheckpointIcon takes Icon&apos;s props instead of raw LucideProps, so tone and size come from the ladder (a size word, not
               a pixel number) while strokeWidth and the rest of the SVG props still forward.
             </Note>

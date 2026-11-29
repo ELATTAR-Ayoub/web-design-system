@@ -16,19 +16,20 @@ function BubbleGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// Grey first: a bubble is a filled surface, never the accent and never
+// outlined. Whose turn it is reads from alignment. default, secondary and
+// muted are the same grey bubble.
+const GREY_BUBBLE =
+  "*:data-[slot=bubble-content]:bg-muted *:data-[slot=bubble-content]:text-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-accent"
+
 const bubbleVariants = cva(
   "group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1 group-data-[align=end]/message:self-end data-[align=end]:self-end data-[variant=ghost]:max-w-full",
   {
     variants: {
       variant: {
-        // Grey first: a bubble is a filled surface, never the accent and
-        // never outlined. Whose turn it is reads from alignment.
-        default:
-          "*:data-[slot=bubble-content]:bg-muted *:data-[slot=bubble-content]:text-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-accent",
-        secondary:
-          "*:data-[slot=bubble-content]:bg-muted *:data-[slot=bubble-content]:text-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-accent",
-        muted:
-          "*:data-[slot=bubble-content]:bg-muted *:data-[slot=bubble-content]:text-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-accent",
+        default: GREY_BUBBLE,
+        secondary: GREY_BUBBLE,
+        muted: GREY_BUBBLE,
         tinted:
           "*:data-[slot=bubble-content]:bg-accent *:data-[slot=bubble-content]:text-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted",
         // A bubble set on a muted ground.
@@ -79,7 +80,9 @@ function BubbleContent({
     <Comp
       data-slot="bubble-content"
       className={cn(
-        "w-fit max-w-full min-w-0 overflow-hidden rounded-xl px-4 py-2.5 type-small wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:duration-fast [button,a]:ease-enter [button,a]:outline-none [button,a]:focus-visible:outline-2 [button,a]:focus-visible:outline-offset-2 [button,a]:focus-visible:outline-ring",
+        // An optical text box (lg on 14/20): the words clear the side by
+        // what they clear the top, so a one-line bubble reads evenly padded.
+        "optical optical-lg w-fit max-w-full min-w-0 overflow-hidden rounded-xl type-small wrap-break-word group-data-[align=end]/bubble:self-end [button]:text-left [button,a]:transition-colors [button,a]:duration-fast [button,a]:ease-enter [button,a]:outline-none [button,a]:focus-visible:outline-2 [button,a]:focus-visible:outline-offset-2 [button,a]:focus-visible:outline-ring",
         className
       )}
       {...props}
@@ -88,7 +91,9 @@ function BubbleContent({
 }
 
 const bubbleReactionsVariants = cva(
-  "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-full bg-background px-1.5 py-0.5 type-small shadow-sm has-[button]:p-0",
+  // An optical sm pill (28), the reaction buttons' own size: loose emoji get
+  // the even inset; a row of buttons fills it edge to edge.
+  "optical optical-sm optical-pill absolute z-10 flex w-fit shrink-0 items-center justify-center bg-background type-small shadow-sm has-[button]:gap-1 has-[button]:p-0",
   {
     variants: {
       side: {

@@ -25,11 +25,11 @@ const SUMMARY = { passed: 5, failed: 1, skipped: 1, total: 7, duration: 1840 };
 
 function FailedRow() {
   return (
-    <Test className="flex-wrap" duration={31} name="applies the tax rate" status="failed">
+    <Test duration={31} name="applies the tax rate" status="failed">
       <TestStatus />
       <TestName />
       <TestDuration />
-      <TestError className="w-full basis-full">
+      <TestError>
         <TestErrorMessage>expected 21.00 to equal 20.00</TestErrorMessage>
         <TestErrorStack>{"at taxFor (src/invoices.ts:42:11)\nat invoices.test.ts:18:5"}</TestErrorStack>
       </TestError>
@@ -74,7 +74,7 @@ export function TestResultsStateGrid() {
           </div>
         </StateCell>
       ))}
-      <StateCell label="suite, collapsed" note="chevron points right">
+      <StateCell label="suite, collapsed" note="chevron points down; turns when open">
         <div className="w-full">
           <TestSuite name="billing.test.ts" status="passed">
             <TestSuiteName />
@@ -83,6 +83,12 @@ export function TestResultsStateGrid() {
       </StateCell>
       <StateCell label="empty" note="TestResults with no summary draws no header">
         <TestResults className="w-full" />
+      </StateCell>
+      <StateCell label="loading" note="loading, no summary yet: a header-sized skeleton, aria-busy">
+        <TestResults className="w-full" loading />
+      </StateCell>
+      <StateCell label="no tests ran" note="summary.total is 0: says so, with a next step">
+        <TestResults className="w-full" summary={{ passed: 0, failed: 0, skipped: 0, total: 0 }} />
       </StateCell>
     </StateGrid>
   );

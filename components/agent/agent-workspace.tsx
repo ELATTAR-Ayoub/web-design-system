@@ -61,6 +61,19 @@ export type AgentWorkspaceProps = {
   className?: string;
 };
 
+/** Holds the header's leading space for the pinned sidebar toggle while the
+ *  history is closed (or a sheet, on mobile), so the avatar never sits under
+ *  it; with the history open the toggle sits over the sidebar instead. */
+function ToggleReserve() {
+  return (
+    <span
+      aria-hidden
+      data-slot="workspace-toggle-reserve"
+      className="size-8 shrink-0 group-has-[[data-slot=sidebar][data-state=expanded]]/sidebar-wrapper:hidden"
+    />
+  );
+}
+
 export function AgentWorkspace({
   transport,
   avatar,
@@ -205,8 +218,10 @@ export function AgentWorkspace({
 
   const hasHistory = Boolean(conversations);
 
+  // `transform-gpu` makes the frame the containing block of the pinned
+  // sidebar toggle (position: fixed), so it pins to the workspace, not the page.
   const frame = cn(
-    "relative h-full min-h-0 overflow-hidden rounded-2xl bg-background",
+    "relative h-full min-h-0 transform-gpu overflow-hidden rounded-2xl bg-background",
     className,
   );
 
@@ -217,11 +232,7 @@ export function AgentWorkspace({
         state={state}
         name={name}
         title={title}
-        leading={
-          hasHistory ? (
-            <SidebarTrigger size="icon-lg" />
-          ) : undefined
-        }
+        leading={hasHistory ? <ToggleReserve /> : undefined}
         voiceState={shownVoiceState}
         settings={settings}
         showSettings={Boolean(transport.capabilities.settings)}
@@ -287,6 +298,9 @@ export function AgentWorkspace({
       <Sidebar className="absolute h-full" aria-label="Conversations">
         <WorkspaceHistory {...conversations} />
       </Sidebar>
+      {/* The toggle lives in the sidebar's own pinned slot (reel 09): the same
+          spot expanded and collapsed, never inside the header that moves. */}
+      <SidebarTrigger pinned />
       {body}
     </SidebarProvider>
   );

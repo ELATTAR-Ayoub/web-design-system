@@ -26,7 +26,7 @@ export const spec: ComponentDocSpec = {
 <InlineCitation>
   <InlineCitationText>The contract renews on 1 March.</InlineCitationText>
   <InlineCitationCard>
-    <InlineCitationCardTrigger sources={urls} tabIndex={0} />
+    <InlineCitationCardTrigger sources={urls} />
     <InlineCitationCardBody>
       <InlineCitationCarousel>
         <InlineCitationCarouselHeader>
@@ -76,7 +76,7 @@ export const spec: ComponentDocSpec = {
 <InlineCitation>
   <InlineCitationText>Notice is due sixty days ahead.</InlineCitationText>
   <InlineCitationCard>
-    <InlineCitationCardTrigger sources={["https://contracts.example/renewal"]} tabIndex={0} />
+    <InlineCitationCardTrigger sources={["https://contracts.example/renewal"]} />
     <InlineCitationCardBody>
       <div className="space-y-2 p-4">
         <InlineCitationSource title="Renewal terms" url="https://contracts.example/renewal" />
@@ -97,13 +97,13 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: a secondary Badge, ml-1, showing the first source&apos;s hostname. <strong>hover</strong>: the cited text gets
-                a bg-accent highlight (<code className="type-code">group-hover:bg-accent</code> on InlineCitationText) and the card opens at once,
+                <strong>rest</strong>: a secondary Badge (the optical pill, 22px), one step after the text (ms-1), showing the first source&apos;s hostname. <strong>hover</strong>: the badge takes the accent fill, the cited text gets
+                a rounded bg-accent highlight (<code className="type-code">group-hover:bg-accent</code> on InlineCitationText) and the card opens at once,
                 with no open or close delay. <strong>focus-visible</strong>: the same card opens on focus, and the badge shows the system-wide 2px
-                ring. <strong>pressed</strong>: no separate treatment; the badge is not a button. <strong>open</strong>: the card is a HoverCard
+                ring. <strong>pressed</strong>: no separate treatment; the badge is not a button. <strong>open</strong>: the badge holds the accent fill while its card is open; the card is a HoverCard
                 portalled outside the text. With several sources the carousel pages between them; the index reads &quot;1/3&quot; and updates on
-                select. <strong>empty</strong>: an empty sources array shows the badge text &quot;unknown&quot; and an empty card. {" "}
-                <strong>loading</strong>, <strong>success</strong>, <strong>error</strong> and <strong>disabled</strong>: N/A. The citation is
+                select. <strong>disabled</strong>: Previous is disabled on the first source and Next on the last, so an end never silently does nothing. <strong>empty</strong>: an empty sources array shows the badge text &quot;unknown&quot; and an empty card. {" "}
+                <strong>loading</strong>, <strong>success</strong> and <strong>error</strong>: N/A. The citation is
                 static data, there is nothing to wait for, and a source either has a URL or does not. A URL that does not parse is
                 not a failure: the badge shows the string itself instead of a hostname (the workspace also falls back to the source&apos;s domain before it renders).
               </p>
@@ -136,8 +136,8 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "InlineCitation", v: 'span props. Base class: "group inline items-center gap-1"; the group lets the text react to the badge being hovered.' },
-                { k: "InlineCitationText", v: 'span props. Base class: "transition-colors group-hover:bg-accent".' },
+                { k: "InlineCitation", v: 'span props. Base class: "group inline"; the group lets the text react to the badge being hovered.' },
+                { k: "InlineCitationText", v: 'span props. Base class: "rounded-sm transition-colors duration-fast ease-enter group-hover:bg-accent".' },
               ]}
             />
           ),
@@ -149,8 +149,8 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "InlineCitationCard", v: "HoverCard props: open, defaultOpen, onOpenChange. Open and close delays are fixed at 0 and come before your props, so you can override them." },
-                { k: "InlineCitationCardTrigger.sources", v: 'string[], required. Absolute URLs. Shows the first hostname, plus "+n" when there are more; "unknown" when empty. Throws on a first entry that is not a valid URL.' },
-                { k: "InlineCitationCardTrigger…", v: 'Badge props, variant "secondary", with ml-1. It is the HoverCard trigger, rendered asChild.' },
+                { k: "InlineCitationCardTrigger.sources", v: 'string[], required. Absolute URLs. Shows the first hostname, plus "+n" when there are more; "unknown" when empty. A first entry that is not a valid URL shows as itself instead of throwing.' },
+                { k: "InlineCitationCardTrigger…", v: 'Badge props, variant "secondary", ms-1, tabIndex 0 by default; the pill and its padding are the Badge\'s own, with an accent fill on hover and while open. It is the HoverCard trigger, rendered asChild.' },
                 { k: "InlineCitationCardBody", v: 'HoverCardContent props. Base class: "relative w-80 p-0".' },
               ]}
             />
@@ -165,9 +165,9 @@ export const spec: ComponentDocSpec = {
                 { k: "InlineCitationCarousel", v: "Carousel props. Holds the embla API for its children. Base class: w-full." },
                 { k: "InlineCitationCarouselContent", v: "CarouselContent props." },
                 { k: "InlineCitationCarouselItem", v: 'CarouselItem props. Base class: "w-full space-y-2 p-4 pl-8".' },
-                { k: "InlineCitationCarouselHeader", v: 'div props. A secondary bar: "flex items-center justify-between gap-2 rounded-t-md bg-secondary p-2".' },
-                { k: "InlineCitationCarouselIndex", v: 'div props. type-small, muted. Reads "{current}/{count}" unless children is given.' },
-                { k: "InlineCitationCarouselPrev / Next", v: 'Button props, size icon-sm, variant ghost, aria-label "Previous" / "Next". They scroll the carousel; they do not wrap, because embla\'s own loop setting decides.' },
+                { k: "InlineCitationCarouselHeader", v: 'div props. A filled bar: "flex items-center justify-between gap-1 rounded-xl bg-muted p-1.5", concentric with the 8px icon buttons inside (14 − 6 = 8).' },
+                { k: "InlineCitationCarouselIndex", v: 'div props. type-number-sm, muted, inset by optical-inline optical-md so it lines up with the buttons\' optical box. Reads "{current}/{count}" unless children is given.' },
+                { k: "InlineCitationCarouselPrev / Next", v: 'Button props, size icon-sm (a 32px square), variant ghost, aria-label "Previous" / "Next". They scroll the carousel and disable themselves at the ends (read from the embla API); they do not wrap, because embla\'s own loop setting decides.' },
               ]}
             />
           ),
@@ -199,7 +199,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "Keyboard", v: "The badge is focusable by default (tabIndex 0, which a caller can override), so Tab reaches it; the card then opens on focus and closes on blur or Escape." },
+                { k: "Keyboard", v: "The badge is focusable by default (tabIndex 0, which a caller can override), so Tab reaches it; the card then opens on focus and closes on blur or Escape. A disabled Previous or Next leaves the tab order at its end of the carousel." },
                 { k: "Name", v: 'The badge reads its text ("contracts.example +1"), which names the source but not the claim. A screen reader hears it straight after the cited text, which is the order a sighted reader sees.' },
                 { k: "Card content", v: "The card is a popover with no role of its own beyond Radix's hover card, and its content is ordinary text and buttons. Keyboard focus can reach the Previous and Next buttons only if focus moves into the card; the card does not trap or take focus." },
                 { k: "Carousel buttons", v: 'Named "Previous" and "Next", real Buttons.' },
@@ -224,12 +224,12 @@ export const spec: ComponentDocSpec = {
                 gives the title, the address and the passage without leaving the page. In the AgentWorkspace,{" "}
                 <code className="type-code">components/agent/workspace/workspace-reply.tsx</code> rewrites markers like [1] and [2] in a reply into
                 links, and the reply&apos;s markdown renders each one as an InlineCitation whose card holds an InlineCitationSource per source (the
-                carousel header appears only when there is more than one). It also turns the badge into a keyboard stop with{" "}
-                <code className="type-code">tabIndex={"{0}"}</code>.
+                carousel header appears only when there is more than one). It also passes{" "}
+                <code className="type-code">tabIndex={"{0}"}</code> to the badge, which is now the default.
               </p>
               <p className="mt-3">
                 The vendored changes: the trigger drops <code className="type-code">rounded-full</code> because Badge already carries the pill
-                radius; the carousel Previous and Next, which were raw buttons with no target beyond a 16px icon, are now Buttons at icon-sm; the
+                radius; the badge is focusable by default; a URL that does not parse shows as itself instead of throwing; the carousel Previous and Next, which were raw buttons with no target beyond a 16px icon, are now Buttons at icon-sm that disable at the ends; the
                 Source and Quote use the type-nav, type-identifier and type-small roles; and the index syncs its state in a microtask so setState
                 is not called synchronously in an effect.
               </p>

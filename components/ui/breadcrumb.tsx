@@ -10,7 +10,7 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<"nav">) {
     <nav
       aria-label="breadcrumb"
       data-slot="breadcrumb"
-      className={cn(className)}
+      className={className}
       {...props}
     />
   )
@@ -39,6 +39,9 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   )
 }
 
+// A crumb's glyph and label: a raw svg takes the glyph size.
+const CRUMB = "inline-flex items-center gap-1.5 glyph-sm [&>svg]:size-(--icon-size)"
+
 function BreadcrumbLink({
   asChild,
   className,
@@ -51,7 +54,7 @@ function BreadcrumbLink({
   return (
     <Comp
       data-slot="breadcrumb-link"
-      className={cn("inline-flex items-center gap-1.5 rounded-sm glyph-sm outline-none transition-colors duration-fast ease-enter hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-(--icon-size)", className)}
+      className={cn(CRUMB, "rounded-sm outline-none transition-colors duration-fast ease-enter hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", className)}
       {...props}
     />
   )
@@ -64,7 +67,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       role="link"
       aria-disabled="true"
       aria-current="page"
-      className={cn("inline-flex items-center gap-1.5 glyph-sm text-foreground [&>svg]:size-(--icon-size)", className)}
+      className={cn(CRUMB, "text-foreground", className)}
       {...props}
     />
   )

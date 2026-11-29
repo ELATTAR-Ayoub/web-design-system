@@ -12,7 +12,7 @@ export const spec: ComponentDocSpec = {
       kind: "showcase",
       id: "preview",
       title: "Preview",
-      description: "A syntax-highlighted block with a filename and a copy button. Switch the theme and the colours follow.",
+      description: "A syntax-highlighted block on the ink surface, with a filename and a copy button. Code sits on ink in both themes, in greys: keywords and calls brightest, strings and values one step down, comments faintest.",
       label: "CodeBlock",
       render: <CodeBlockPreview />,
       source: `import {
@@ -49,8 +49,9 @@ export const spec: ComponentDocSpec = {
       language: "tsx",
       code: `import { CodeBlock, CodeBlockCopyButton } from "@/components/ai-elements/code-block";
 
-<CodeBlock className="border-0" code={output.code} language="tsx" showLineNumbers>
-  <CodeBlockCopyButton className="absolute top-2 right-2" size="icon-sm" onCopy={() => toast.success("Copied")} />
+<CodeBlock code={output.code} language="tsx" showLineNumbers>
+  {/* Corner placement is layout; the button keeps its own icon-sm size. */}
+  <CodeBlockCopyButton className="absolute top-2 right-2" onCopy={() => toast.success("Copied")} />
 </CodeBlock>`,
     },
     {
@@ -64,7 +65,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: highlighted code in a bordered, rounded block. <strong>hover</strong>, <strong>focus-visible</strong>, <strong>pressed</strong> and <strong>disabled</strong>: inherited from the ghost icon Button of the copy action and from Select for the language trigger; the code area has none. <strong>loading</strong>: the first paint is the raw, uncoloured code (foreground colour, same text), and it recolours when Shiki settles; the block is never blank while waiting. <strong>success</strong>: the copy button swaps to a check for <code className="type-code">timeout</code> ms. <strong>error</strong>: if the clipboard is unavailable or refuses, <code className="type-code">onError</code> is called; if Shiki fails to load a grammar the failure is logged and the block stays on the uncoloured text. An unknown language falls back to plain text. <strong>empty</strong>: an empty string renders one blank line.
+                <strong>rest</strong>: highlighted code on a rounded-xl ink block, no border. <strong>hover</strong>: the copy button takes the ink-icon-button hover (the raised ink fill, glyph to full ink); the language trigger steps to the raised ink fill. <strong>focus-visible</strong>, <strong>pressed</strong> and <strong>disabled</strong>: inherited from the ghost icon Button and from Select; the code area has none. <strong>loading</strong>: the first paint is the raw, uncoloured code (ink foreground, same lines, same footprint) with <code className="type-code">aria-busy</code> on the body, and it recolours in place when Shiki settles; the block is never blank and never jumps. <strong>success</strong>: the copy button swaps to a check in the ink success tone and its name to &quot;Copied&quot; for <code className="type-code">timeout</code> ms. <strong>error</strong>: if the clipboard is unavailable or refuses, the button swaps to a cross in the ink signal tone, its name becomes &quot;Copy failed, try again&quot; and <code className="type-code">onError</code> is called; if Shiki fails to load a grammar the failure is logged and the block stays on the uncoloured text. An unknown language falls back to plain text. <strong>empty</strong>: an empty string renders one blank line.
               </p>
             </Note>
           ),
@@ -91,7 +92,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "One theme", v: 'lib/code-theme.ts builds a single Shiki CSS-variables theme, "elattar-code", with the prefix --shiki-. A token\'s colour is the string var(--shiki-token-keyword) rather than a baked-in hex, so one theme serves light and dark and there is no theme-pair switching.' },
                 { k: "Aliases", v: "styles/tokens.css declares the --shiki-* variables on :root, each pointing at a --code-* role: keyword is --code-keyword, string and link --code-string, comment --code-comment, function --code-function, constant --code-number, punctuation --code-punctuation, parameter --code-variable. Inserted, deleted and changed lines use the success, error and warning inks; the ANSI names match the terminal's mapping." },
-                { k: "The roles", v: "Each --code-* role is an -ink colour (keyword action, string success, function info, number value, type warning, variable error, comment muted, punctuation foreground), so code stays readable in both themes and reads the same as the Prism-highlighted code block in the agent family." },
+                { k: "The roles", v: "Code sits on the ink surface in both themes, in greys: keyword, function and type are --ink-fg; punctuation, string, number and variable are --ink-muted; comment is --ink-faint. No hue carries meaning, so the block reads the same in light and dark and the same as the code block in the agent family." },
                 { k: "Cached results", v: "highlightCode now calls the callback even when the result was already cached. Highlighting settles in a microtask, so it is usually done before the component's effect subscribes; the earlier behaviour returned the cache without calling back, and the block stayed on its uncoloured first paint for good." },
               ]}
             />
@@ -124,8 +125,8 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "CodeBlockContainer language", v: "string, required, plus div props. The bordered rounded shell; content-visibility auto, so off-screen blocks skip layout." },
-                { k: "CodeBlockContent code, language, showLineNumbers?", v: "The scrollable highlighted body, for composing without CodeBlock." },
+                { k: "CodeBlockContainer language", v: "string, required, plus div props. The rounded-xl ink shell (bg-ink, text-ink-foreground, no border); content-visibility auto, so off-screen blocks skip layout." },
+                { k: "CodeBlockContent code, language, showLineNumbers?", v: "The scrollable highlighted body (a pre with p-5), for composing without CodeBlock. aria-busy while the raw text is showing; data-highlighted once coloured." },
               ]}
             />
           ),
@@ -135,10 +136,10 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "CodeBlockHeader", v: "div props; a bordered, muted row, justify-between." },
-                { k: "CodeBlockTitle", v: "div props; groups the filename or the language selector." },
+                { k: "CodeBlockHeader", v: "div props; an optical optical-sm band (type-xsmall, ink-muted, justify-between): the filename clears the side by what it clears the top, and the header's icon buttons sit the same distance from the top and the side." },
+                { k: "CodeBlockTitle", v: "div props; groups the filename or the language selector, with the header's optical gap between them." },
                 { k: "CodeBlockFilename", v: "span props; the identifier type role." },
-                { k: "CodeBlockActions", v: "div props; groups the buttons with a negative margin so the 40px buttons fit the compact row." },
+                { k: "CodeBlockActions", v: "div props; groups the buttons in a row, 4px apart. No negative margins: each button is its own optical square." },
               ]}
             />
           ),
@@ -151,8 +152,8 @@ export const spec: ComponentDocSpec = {
                 { k: "onCopy?", v: "() => void." },
                 { k: "onError?", v: "(error: Error) => void — no Clipboard API or the write failed." },
                 { k: "timeout?", v: "number, default 2000." },
-                { k: "aria-label?", v: 'string — default "Copy code", "Copied" after a copy.' },
-                { k: "…Button props", v: 'A ghost icon Button (40px); children replace the glyph. Copies the code passed to the enclosing CodeBlock.' },
+                { k: "aria-label?", v: 'string — default "Copy code", then "Copied" after a copy or "Copy failed, try again" after a failure. data-status carries idle, copied or failed.' },
+                { k: "…Button props", v: "A ghost Button size=\"icon-sm\" (a 32px square) with ink-icon-button colours; children replace the glyph. Copies the code passed to the enclosing CodeBlock through useCopyToClipboard; the glyph is an IconSwap, itself the button's optical icon." },
               ]}
             />
           ),
@@ -163,7 +164,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "CodeBlockLanguageSelector", v: "Select props (value, onValueChange, …)." },
-                { k: "…Trigger", v: "SelectTrigger props; small, borderless and transparent so it sits in the header." },
+                { k: "…Trigger", v: "SelectTrigger props; the trigger's own size=\"sm\" (its padding untouched), type-xsmall on the ink surface fill with a raised-ink hover." },
                 { k: "…Value, …Content, …Item", v: "SelectValue, SelectContent (align defaults to end) and SelectItem props." },
               ]}
             />
@@ -192,11 +193,11 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "Structure", v: "The code is real text in pre and code, so it is selectable, searchable and read in order. Highlight colours are decoration; nothing depends on them." },
-                { k: "Accessible names", v: 'The copy button is icon-only with an aria-label ("Copy code", then "Copied") and a matching title. The language selector trigger has no visible label of its own — give it an aria-label.' },
+                { k: "Accessible names", v: 'The copy button is icon-only with an aria-label ("Copy code", then "Copied" or "Copy failed, try again"). The language selector trigger has no visible label of its own — give it an aria-label.' },
                 { k: "Keyboard", v: "Tab reaches the copy button and the selector; Enter or Space activates, and the selector follows Radix Select. A long line scrolls inside the block, which is reachable by pointer; there is no tabindex on the scroll area." },
-                { k: "Target size", v: "The copy button is the 40px icon size. The workspace passes icon-sm (32px) for a copy button floating in a block's corner, which RULES allows only beside other small controls." },
-                { k: "Contrast", v: "Token colours are -ink roles, tuned per theme for text contrast on the background." },
-                { k: "Motion and reduced motion", v: "The only motion is the copy glyph swap, which the blanket prefers-reduced-motion rule collapses." },
+                { k: "Target size", v: "The copy button is icon-sm, a 32px square, the toolbar rung RULES allows beside other small controls in a header band. A caller can pass size=\"icon\" (40px) for a lone copy button." },
+                { k: "Contrast", v: "Token colours are the ink greys (--ink-fg, --ink-muted, --ink-faint), tuned for text contrast on the ink surface, which is the same in both themes." },
+                { k: "Motion and reduced motion", v: "The only motion is the copy glyph swap (idle, copied, failed), which the blanket prefers-reduced-motion rule collapses." },
               ]}
             />
           ),
@@ -211,7 +212,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <Note tone="action">
-              Anything an agent shows as code needs highlighting that follows the theme and a way to copy it. The AgentWorkspace uses this component for sandbox code and output tabs, and for file content with line numbers (<code className="type-code">components/agent/workspace/workspace-outputs.tsx</code>, with a corner copy button that toasts), and Tool uses it to print parameters and results as JSON (<code className="type-code">ai-tool</code>). Vendored changes: upstream&apos;s GitHub light and dark theme pair became the one CSS-variables theme described above, so there is no dark-mode override class; the cached-result callback fix; the line-number gutter and the type roles use the system&apos;s code role; the copy glyph swap uses IconSwap with the success tone; and a ref read during render became the sanctioned state-reset pattern.
+              Anything an agent shows as code needs highlighting that follows the theme and a way to copy it. The AgentWorkspace uses this component for sandbox code and output tabs, and for file content with line numbers (<code className="type-code">components/agent/workspace/workspace-outputs.tsx</code>, with a corner copy button that toasts), and Tool uses it to print parameters and results as JSON (<code className="type-code">ai-tool</code>). Vendored changes: upstream&apos;s GitHub light and dark theme pair became the one CSS-variables theme described above, so there is no dark-mode override class; the cached-result callback fix; the line-number gutter and the type roles use the system&apos;s code role; the block sits on the ink surface with grey code roles; the copy button uses the shared useCopyToClipboard hook and an IconSwap (a check in the ink success tone, a cross in the ink signal tone on a failure, so a failed copy shows on the button instead of only reaching onError); and a ref read during render became the sanctioned state-reset pattern.
             </Note>
           ),
         },

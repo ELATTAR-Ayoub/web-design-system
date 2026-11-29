@@ -121,4 +121,32 @@ describe("ToggleGroup", () => {
     const { container } = render(group);
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  // The track and its thumb are the system segmented control, and the size
+  // class sits on the track AND the segments so the radii stay concentric.
+  it("is the segmented control, one optical size on track and segments", () => {
+    const { container } = render(group);
+    const track = container.querySelector('[data-slot="toggle-group"]')!;
+    expect(track.className).toContain("segmented-track");
+    expect(track.className).toContain("optical-sm");
+    expect(container.querySelector(".segmented-thumb")).not.toBeNull();
+    for (const item of screen.getAllByRole("radio")) {
+      expect(item.className).toContain("optical-sm");
+    }
+  });
+
+  // `sm` used to be the default 28 segment with a smaller glyph: a dead size.
+  // It is now the 22 step, xs on 12/16 text.
+  it("sm is the 22 step, distinct from default", () => {
+    render(
+      <ToggleGroup type="single" size="sm" defaultValue="a" aria-label="Density">
+        <ToggleGroupItem value="a">Compact</ToggleGroupItem>
+      </ToggleGroup>,
+    );
+    const item = screen.getByRole("radio", { name: "Compact" });
+    expect(item.className).toContain("optical-xs");
+    expect(item.className).toContain("type-xsmall");
+    expect(item.className).not.toContain("optical-sm");
+    expect(item.className).not.toContain("type-nav");
+  });
 });

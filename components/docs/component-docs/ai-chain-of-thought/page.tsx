@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A header that opens a list of steps. The steps show the three statuses: complete in muted text, active in full text and pending at half strength. One step carries search results as badges.",
+        "A header that opens a list of steps. The steps show the three statuses: complete in muted text, active in full text with its glyph pulsing, and pending in the subtle ink, held back further. One step carries search results as badges.",
       label: "ChainOfThought",
       render: <ChainOfThoughtPreview />,
       source: `import {
@@ -84,10 +84,10 @@ export const spec: ComponentDocSpec = {
                 <strong>rest</strong>: closed by default (<code className="type-code">defaultOpen</code> is false). Only the header shows.{" "}
                 <strong>open</strong>: the steps unfold with anim-expand and the chevron turns 180 degrees. <strong>loading</strong>: a step with
                 status <code className="type-code">&quot;active&quot;</code> is in full foreground and the others are muted; to show work in
-                flight put a Shimmer in the header, as the workspace does. A pending step is half-strength.{" "}
+                flight put a Shimmer in the header, as the workspace does. Its glyph pulses (anim-pulse). A pending step is in the subtle ink.{" "}
                 <strong>success</strong>: status <code className="type-code">&quot;complete&quot;</code>, the default, is muted. Nothing here
                 shows a tick; the status only changes the text colour. <strong>hover</strong>: the header&apos;s text goes from muted to full
-                foreground. <strong>focus-visible</strong>: the system-wide 2px ring on the header button. <strong>pressed</strong>: no separate
+                foreground. <strong>focus-visible</strong>: the system-wide 2px ring on the header button; the row takes the disclosure-row hover fill. <strong>pressed</strong>: no separate
                 treatment. <strong>empty</strong>: ChainOfThoughtContent with no children opens to nothing; the workspace never mounts the chain
                 without steps. <strong>error</strong> and <strong>disabled</strong>: N/A. A failed step is shown by what the step contains (the
                 workspace puts a ToolStepCard with its own error and retry inside), not by a status, and the header always opens.
@@ -144,7 +144,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "children?", v: 'ReactNode, default "Chain of Thought". The label; it sits between the brain icon and the chevron.' },
-                { k: "…CollapsibleTrigger props", v: "Base: a full-width row, type-small, muted, hover:text-foreground, with a 44px hit area from an after: pseudo-element." },
+                { k: "…CollapsibleTrigger props", v: "Base: the shared disclosure-row at optical-sm (28px on one line, rounded-lg), type-small, muted, hover:text-foreground, with the brain glyph and the turning chevron as its optical icons and a 44px hit area from an after: pseudo-element (8px above and below)." },
               ]}
             />
           ),
@@ -155,7 +155,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "…CollapsibleContent props", v: 'Base class: "mt-2 space-y-3 text-popover-foreground outline-none". Opens with anim-expand and closes with anim-collapse.' },
+                { k: "…CollapsibleContent props", v: 'Base class: "mt-2 text-foreground outline-none". Opens with anim-expand and closes with anim-collapse.' },
               ]}
             />
           ),
@@ -168,8 +168,8 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "label", v: "ReactNode, required." },
                 { k: "description?", v: "ReactNode, type-small, muted, under the label." },
-                { k: "status?", v: '"complete" | "active" | "pending", default "complete". complete is muted, active is text-foreground, pending is muted at half strength.' },
-                { k: "icon?", v: "LucideIcon, default DotIcon. Drawn through the system Icon. A thin line below it joins one step to the next." },
+                { k: "status?", v: '"complete" | "active" | "pending", default "complete". complete is text-muted-foreground, active is text-foreground with a pulsing glyph and aria-current="step", pending is text-subtle-foreground.' },
+                { k: "icon?", v: "LucideIcon, default DotIcon. Drawn through the system Icon. The step is an optical-row at sm, so the glyph is centred on the label's first line however far the description wraps, and lines up under the header's glyph. A thin rail below it joins one step to the next." },
                 { k: "children?", v: "ReactNode, shown under the description: search results, an image, a card." },
                 { k: "…div props", v: "Arrives with anim-enter, the system's shared arrival." },
               ]}
@@ -182,10 +182,10 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "ChainOfThoughtSearchResults", v: "div props. A wrapping flex row, gap-2." },
+                { k: "ChainOfThoughtSearchResults", v: "div props. A wrapping flex row of badges, 8px apart." },
                 { k: "ChainOfThoughtSearchResult", v: 'Badge props, variant "secondary". Use asChild to make one a link.' },
                 { k: "ChainOfThoughtImage.caption?", v: "string, type-small, muted, under the image." },
-                { k: "ChainOfThoughtImage children", v: "The image, centred on a bg-muted frame with a rounded-lg radius and a max height of max-h-88 (22rem)." },
+                { k: "ChainOfThoughtImage children", v: "The image, centred on a rounded-xl bg-muted frame with p-3 inside and a max height of max-h-88 (22rem)." },
               ]}
             />
           ),
@@ -204,9 +204,9 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "Role and state", v: "The header is a button whose open state comes from Radix Collapsible (aria-expanded). Header and content each wrap their own Collapsible bound to the same state, so the content is not wired to the button with aria-controls." },
                 { k: "Name", v: 'The header\'s text: "Chain of Thought" by default, or what you pass. Keep it a statement of what happened, as the workspace does ("Worked through 3 steps").' },
-                { k: "Steps", v: "Steps are plain divs, not a list, so a screen reader reads them in order but does not announce a count. Status is shown by colour alone: complete, active and pending are different greys. Put the status in the label text when it matters." },
+                { k: "Steps", v: "Steps are plain divs, not a list, so a screen reader reads them in order but does not announce a count. Status is shown by colour (complete, active and pending are different greys), plus aria-current=\"step\" and a pulsing glyph on the active step. Put the status in the label text when it matters." },
                 { k: "Keyboard", v: "Tab to the header, Enter or Space toggles. Controls inside a step (a link, a retry button) are ordinary tab stops." },
-                { k: "Target size", v: "The header is one line of small text, about 20px. An after: pseudo-element extends its hit area to 44px high without moving the layout." },
+                { k: "Target size", v: "The header is an optical-sm row, 28px tall. An after: pseudo-element extends its hit area by 8px above and below, to 44px, without moving the layout." },
                 { k: "Motion", v: "The steps arrive with anim-enter and the body opens with anim-expand; both are CSS and collapse under the blanket reduced-motion rule in styles/motion.css. The chevron turn is a transition-transform." },
               ]}
             />

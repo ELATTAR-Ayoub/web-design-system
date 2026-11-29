@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
   name: "toggle",
   omitted: {
     responsive:
-      "Every size in toggleVariants (sm/default/lg) is a fixed min-h/min-w pair with no breakpoint variant baked into toggle.tsx — the same control renders identically at 375px and 1920px. Sizing is a prop choice made in code, not a runtime response to viewport width.",
+      "Every size in toggleVariants (sm/default/lg) is one optical step (optical-sm/md/lg: 28/32/40 at 14/20, icon-only comes out square) with no breakpoint variant baked into toggle.tsx — the same control renders identically at 375px and 1920px. Sizing is a prop choice made in code, not a runtime response to viewport width.",
   },
   sections: [
     {
@@ -73,7 +73,7 @@ export function FavouriteToggle() {
       id: "variants",
       title: "Variants",
       description:
-        "default is borderless; outline draws a border so the control reads even before it is pressed on.",
+        "default has no edge until it is pressed; outline draws a 1px inset ring (no border, so the size never changes) so the control reads even before it is pressed on, and the ring turns to the focus ink when on.",
       label: "Variants",
       render: (
         <Row>
@@ -186,7 +186,7 @@ export function FavouriteToggle() {
       blocks: [
         {
           body: (
-            <StateGrid cols={5}>
+            <StateGrid cols={4}>
               <StateCell label="off">
                 <Toggle aria-label="Favourite, off">
                   <Icon icon={Heart} size="sm" tone="inherit" />
@@ -212,6 +212,17 @@ export function FavouriteToggle() {
                   <Icon icon={Heart} size="sm" tone="inherit" />
                 </Toggle>
               </StateCell>
+              <StateCell label="on, with a label" note="pressed · icon and text">
+                <Toggle defaultPressed>
+                  <Icon icon={Heart} size="sm" tone="inherit" />
+                  Saved
+                </Toggle>
+              </StateCell>
+              <StateCell label="on, disabled" note="state still readable at 40%">
+                <Toggle defaultPressed disabled aria-label="Favourite, on, unavailable">
+                  <Icon icon={Heart} size="sm" tone="inherit" />
+                </Toggle>
+              </StateCell>
             </StateGrid>
           ),
         },
@@ -228,11 +239,11 @@ export function FavouriteToggle() {
                 describes a collection or region, not a single control.
               </p>
               <p className="mt-2">
-                The pressed fill is the same muted background used for hover
-                (<Code>data-[state=on]:bg-muted</Code>), which is why an <strong>on</strong>{" "}
-                toggle and a <strong>hovered off</strong> toggle can look identical at rest —
-                rely on the pressed/depressed edge and, where it matters, an adjacent label,
-                rather than colour alone.
+                Pressed is two cues, never a fill alone: the muted fill{" "}
+                (<Code>data-[state=on]:bg-muted</Code>) plus a 1px inset ring and the
+                foreground ink. Hover is only the accent fill, so a <strong>hovered off</strong>{" "}
+                toggle never reads as <strong>on</strong>, in either theme. Where the
+                setting matters, pair the glyph with a label as well.
               </p>
             </Note>
           ),

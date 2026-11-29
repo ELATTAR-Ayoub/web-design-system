@@ -10,7 +10,7 @@ import { meta } from "./meta";
 export const spec: ComponentDocSpec = {
   name: "separator",
   omitted: {
-    responsive: "A one-pixel rule has no responsive behaviour of its own: it inherits whatever the layout around it does, and there is nothing about it that reflows, zooms or mirrors differently.",
+    responsive: "An empty 8px block has no responsive behaviour of its own: it inherits whatever the layout around it does, and there is nothing about it that reflows, zooms or mirrors differently.",
   },
   sections: [
     {
@@ -18,7 +18,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A hairline. It uses the border token, so it holds up on every surface in the ladder without being restyled — doing its actual job both ways it is used: stacking rows apart, and dividing inline figures.",
+        "Space, not a hairline. The reading system draws no rules — groups are made with space — so Separator renders an empty, transparent block: 8px tall across the row (horizontal), or 8px wide and stretched to the row's height (vertical). It does its job both ways it is used: stacking rows apart, and holding inline figures apart.",
       render: (
         <div className="max-w-md">
           <p className="type-small text-muted-foreground">Available balance</p>
@@ -68,7 +68,7 @@ export function BalanceSplit() {
       id: "examples",
       title: "Examples",
       description:
-        "Every hairline in the Preview above is decorative — the layout around it already says where one thing ends. This one is semantic: nothing but the rule itself marks the boundary between the two groups, so it opts out of role=\"none\" with decorative={false}. See Accessibility for when to choose which.",
+        "Every separator in the Preview above is decorative — the layout around it already says where one thing ends. This one is semantic: the two groups would otherwise read as one list to a screen reader, so it opts out of role=\"none\" with decorative={false} — the space is the same, but the boundary is now announced. See Accessibility for when to choose which.",
       label: "Semantic boundary",
       render: (
         <Panel>
@@ -97,8 +97,8 @@ export function BalanceSplit() {
           body: (
             <Meta
               items={[
-                { k: "orientation", v: '"horizontal" | "vertical". Default: "horizontal".' },
-                { k: "decorative", v: "boolean. Default: true. true renders role=\"none\" and announces nothing; false switches it to role=\"separator\" with aria-orientation. See Accessibility." },
+                { k: "orientation", v: '"horizontal" | "vertical". Default: "horizontal". Horizontal is h-2 w-full; vertical is w-2 self-stretch. Both bg-transparent — no line is drawn in either.' },
+                { k: "decorative", v: "boolean. Default: true. true renders role=\"none\" plus aria-hidden and announces nothing; false switches it to role=\"separator\" with aria-orientation. See Accessibility." },
                 { k: "...props", v: "Every other Radix Separator.Root prop, forwarded directly." },
               ]}
             />
@@ -111,7 +111,7 @@ export function BalanceSplit() {
       id: "accessibility",
       title: "Accessibility",
       description:
-        "The interesting section for a component that is otherwise a plain line — whether it exists in the accessibility tree at all is a real decision, made per instance.",
+        "The interesting section for a component that is otherwise empty space — whether it exists in the accessibility tree at all is a real decision, made per instance.",
       blocks: [
         {
           body: (
@@ -119,11 +119,11 @@ export function BalanceSplit() {
               items={[
                 {
                   k: "decorative (default true)",
-                  v: 'role="none": the separator draws a line and announces nothing, because the layout on either side already says where one thing ends. This is correct for most uses — every rule in the Preview above is decorative.',
+                  v: 'role="none" and aria-hidden: the separator takes space and announces nothing, because the layout on either side already says where one thing ends. This is correct for most uses — every separator in the Preview above is decorative.',
                 },
                 {
                   k: "decorative={false}",
-                  v: "Switches to role=\"separator\", with aria-orientation carrying \"horizontal\" or \"vertical\" so assistive tech announces the boundary itself. Reach for this only when the line is the only thing marking the boundary — nothing else in the layout conveys it, as in the Examples specimen above.",
+                  v: "Switches to role=\"separator\", with aria-orientation carrying \"horizontal\" or \"vertical\" so assistive tech announces the boundary itself. Reach for this only when the boundary matters to a listener and nothing else in the markup conveys it (no heading, no separate list or section), as in the Examples specimen above. Visually it is the same empty space either way.",
                 },
                 {
                   k: "When to choose which",

@@ -15,6 +15,8 @@ export function PressKeyboardDemo() {
       variant="outline"
       size="icon-lg"
       aria-label="press, keyboard-driven"
+      // press draws no held look of its own; the host styles [data-pressed].
+      className="data-pressed:bg-accent"
       data-pressed={pressed || undefined}
       onKeyDown={(event) => {
         if (activateKeys.has(event.key)) setPressed(true)

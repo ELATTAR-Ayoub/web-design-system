@@ -63,7 +63,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: closed card, wrench, name, badge, chevron. <strong>hover</strong> and <strong>pressed</strong>: N/A on the card itself — the header trigger adds no hover fill or press feel of its own, so the chevron and the cursor are the only cues. <strong>focus-visible</strong>: the header is a real button and takes the browser focus ring. <strong>loading</strong>: <code className="type-code">input-streaming</code> (Pending) and <code className="type-code">input-available</code> (Running); the Running clock is static, there is no spinner. <strong>success</strong>: <code className="type-code">output-available</code> (Completed, success ink). <strong>error</strong>: <code className="type-code">output-error</code> (error ink) and the result block switches to a destructive tint with <code className="type-code">errorText</code>. <strong>disabled</strong>: N/A as a state of its own — Tool forwards <code className="type-code">disabled</code> to the Radix Collapsible, but the workspace never sets it. <strong>empty</strong>: ToolOutput returns <code className="type-code">null</code> with no output and no errorText, and the workspace leaves ToolInput out when a call has no parameters. Approval states (<code className="type-code">approval-requested</code>, <code className="type-code">approval-responded</code>, <code className="type-code">output-denied</code>) use warning, info and warning ink — never red, because a refusal is a decision, not a fault.
+                <strong>rest</strong>: closed card, wrench, name, badge, chevron. <strong>hover</strong> and <strong>pressed</strong>: the header is a disclosure row (optical-xl, 44 tall) that fills with the accent on hover; the chevron turns half a turn when open. <strong>focus-visible</strong>: the header is a real button with a 2px focus ring. <strong>loading</strong>: <code className="type-code">input-streaming</code> (Pending) and <code className="type-code">input-available</code> (Running); the header is <code className="type-code">aria-busy</code> and the Running badge&rsquo;s status dot pulses. <strong>success</strong>: <code className="type-code">output-available</code> (Completed, success ink). <strong>error</strong>: <code className="type-code">output-error</code> (destructive badge) and the result becomes a destructive Alert, &ldquo;The tool call failed&rdquo;, with <code className="type-code">errorText</code> and the next step; pass <code className="type-code">onRetry</code> and it ends in a Run again button. <strong>disabled</strong>: N/A as a state of its own — Tool forwards <code className="type-code">disabled</code> to the Radix Collapsible, but the workspace never sets it. <strong>empty</strong>: ToolOutput returns <code className="type-code">null</code> with no output and no errorText, and the workspace leaves ToolInput out when a call has no parameters. Approval states (<code className="type-code">approval-requested</code>, <code className="type-code">approval-responded</code>, <code className="type-code">output-denied</code>) use warning, info and warning ink — never red, because a refusal is a decision, not a fault.
               </p>
             </Note>
           ),
@@ -74,7 +74,7 @@ export const spec: ComponentDocSpec = {
       kind: "showcase",
       id: "examples",
       title: "Examples",
-      description: "A failed call, and a static tool part whose name is derived from its type.",
+      description: "A failed call with and without onRetry, and a static tool part whose name is derived from its type.",
       label: "Examples",
       render: <ToolExamples />,
     },
@@ -90,7 +90,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "…Collapsible props", v: "open, defaultOpen, onOpenChange, disabled — all Radix Collapsible props pass through." },
-                { k: "className?", v: 'string — merged after "group not-prose mb-4 w-full rounded-md border".' },
+                { k: "className?", v: 'string — merged after "group not-prose mb-4 w-full rounded-2xl bg-muted" (a filled card, no border).' },
               ]}
             />
           ),
@@ -111,7 +111,7 @@ export const spec: ComponentDocSpec = {
         },
         {
           label: "ToolContent",
-          body: <Meta items={[{ k: "…CollapsibleContent props", v: "Plus className; adds space-y-4 p-4. Height animates with the shared expand/collapse motion." }]} />,
+          body: <Meta items={[{ k: "…CollapsibleContent props", v: "Plus className; adds space-y-4 px-2 pb-2, so the inner blocks are concentric with the card. Height animates with the shared expand/collapse motion." }]} />,
         },
         {
           label: "ToolInput",
@@ -130,7 +130,8 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "output", v: 'ToolPart["output"], required — a React element is rendered as is, an object is printed as JSON, a string goes in a json code block, anything else is wrapped in a div.' },
-                { k: "errorText", v: 'ToolPart["errorText"], required — when present the label reads Error and the block takes the destructive tint.' },
+                { k: "errorText", v: 'ToolPart["errorText"], required — when present the label reads Error and the result is a destructive Alert with the text and the next step.' },
+                { k: "onRetry?", v: "() => void — adds a Run again button (secondary, xs) as the Alert's action, and the next-step line reads \"Run it again, or change the input first.\"" },
                 { k: "className?", v: "string, plus any div props." },
               ]}
             />

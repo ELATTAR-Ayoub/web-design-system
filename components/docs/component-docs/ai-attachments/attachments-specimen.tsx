@@ -31,10 +31,14 @@ export function AttachmentsSpecimen({
   variant = "inline",
   items = SAMPLE_ATTACHMENTS,
   showMediaType = false,
+  loading = false,
+  invalid = false,
 }: {
   variant?: AttachmentVariant;
   items?: AttachmentData[];
   showMediaType?: boolean;
+  loading?: boolean;
+  invalid?: boolean;
 }) {
   const [shown, setShown] = React.useState(items);
 
@@ -54,7 +58,9 @@ export function AttachmentsSpecimen({
       {shown.map((item) => (
         <Attachment
           data={item}
+          invalid={invalid}
           key={item.id}
+          loading={loading}
           onRemove={() => setShown((prev) => prev.filter((p) => p.id !== item.id))}
         >
           <AttachmentPreview />

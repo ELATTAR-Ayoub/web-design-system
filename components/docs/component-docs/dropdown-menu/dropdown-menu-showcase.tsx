@@ -44,7 +44,7 @@ export function DropdownMenuShowcase() {
         <DropdownMenuContent align="start" className="w-64">
           <DropdownMenuLabel>
             <span className="block text-foreground">voidwing</span>
-            <span className="type-small mt-1 flex items-center gap-1.5 text-muted-foreground">
+            <span className="type-small optical-mark optical-xs mt-1 text-muted-foreground">
               <Icon icon={ShieldCheck} size="xs" tone="success" />
               Verified · Rank 24
             </span>
@@ -74,9 +74,11 @@ export function DropdownMenuShowcase() {
                 Preferences
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
-                <DropdownMenuLabel className="flex items-center gap-1.5">
-                  <Icon icon={Palette} size="xs" tone="subtle" />
-                  Appearance
+                <DropdownMenuLabel>
+                  <span className="optical-mark optical-xs">
+                    <Icon icon={Palette} size="xs" tone="subtle" />
+                    Appearance
+                  </span>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuRadioGroup value={appearance} onValueChange={setAppearance}>

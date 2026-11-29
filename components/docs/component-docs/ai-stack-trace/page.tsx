@@ -51,7 +51,7 @@ export const spec: ComponentDocSpec = {
       id: "usage",
       title: "Usage",
       description:
-        "Pass the raw trace text; the component parses it. The first line is read as ErrorType: message (a line that does not look like that is shown whole as the message), and lines starting with at become frames, either at fn (path:line:col) or at path:line:col. A frame inside node_modules, node: or internal/ is marked internal and dimmed. open and onOpenChange control it; defaultOpen starts it open. Without onFilePathClick the file paths are disabled buttons.",
+        "Pass the raw trace text; the component parses it. The first line is read as ErrorType: message (a line that does not look like that is shown whole as the message), and lines starting with at become frames, either at fn (path:line:col) or at path:line:col. A frame inside node_modules, node: or internal/ is marked internal and dimmed. open and onOpenChange control it; defaultOpen starts it open. Without onFilePathClick the file paths are plain text.",
       language: "tsx",
       code: `<StackTrace trace={trace} open={open} onOpenChange={setOpen} onFilePathClick={openInEditor}>
   <StackTraceHeader>
@@ -80,7 +80,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="Every state, classified">
               <p>
-                <strong>rest</strong>: the header with the error glyph, type, message, copy and chevron. <strong>hover</strong>: the header row takes a faint muted fill; a file path takes the action ink on hover. <strong>focus-visible</strong>: the copy button and the file-path buttons take the focus ring; the header itself is not focusable (see Accessibility). <strong>pressed</strong>: the copy Button inherits its press feel; the header has none. <strong>loading</strong>: N/A — a trace is complete text and nothing in it is pending. <strong>success</strong>: the copy button swaps to a check for <code className="type-code">timeout</code> ms. <strong>error</strong>: the component is itself the display of an error — the glyph, type and frames use the error ink; a failed clipboard write calls <code className="type-code">onError</code>. <strong>disabled</strong>: a file-path button is disabled when there is no <code className="type-code">onFilePathClick</code>; the rest is N/A. <strong>empty</strong>: a trace with no frames shows a No stack frames line when opened; an empty string yields no header text.
+                <strong>rest</strong>: an ink card in both themes; the header with the warning glyph, type, message, copy and chevron. <strong>hover</strong>: the header row fills with the raised ink surface; the copy button lifts to the ink foreground on the raised surface (ink-icon-button); a clickable file path lifts to the ink foreground. <strong>focus-visible</strong>: the header (a focusable button-role row) shows an inset focus ring, and the copy button and the file-path buttons take their own. <strong>pressed</strong>: the copy Button inherits its press feel; the header has none. <strong>loading</strong>: N/A — a trace is complete text and nothing in it is pending. <strong>success</strong>: the copy button swaps to a check in the ink success colour, named Copied, for <code className="type-code">timeout</code> ms. <strong>error</strong>: the component is itself the display of an error — the glyph and type use the ink signal colour; a failed clipboard write swaps the copy glyph to an X named &quot;Copy failed, try again&quot; and calls <code className="type-code">onError</code>. <strong>disabled</strong>: N/A — with no <code className="type-code">onFilePathClick</code> a path is plain text, not a dimmed button. <strong>empty</strong>: a trace with no frames shows a No stack frames line when opened; an empty string yields no header text.
               </p>
             </Note>
           ),
@@ -119,9 +119,9 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "StackTraceHeader", v: "CollapsibleTrigger props; the clickable row that toggles the trace. className applies to the row." },
-                { k: "StackTraceError", v: "div props; the error glyph plus its children." },
-                { k: "StackTraceErrorType", v: "span props; defaults to the parsed error type (TypeError), in error ink." },
+                { k: "StackTraceHeader", v: "CollapsibleTrigger props; the row that toggles the trace: the shared disclosure row on ink, disclosure-row optical optical-md, rounded-xl, a focusable div with role=button (it holds the copy button). className applies to the row." },
+                { k: "StackTraceError", v: "div props; an optical-mark row: the warning glyph sits on the first line, and the type and message wrap onto their own line in a narrow header, spaced by the header's optical gap." },
+                { k: "StackTraceErrorType", v: "span props; defaults to the parsed error type (TypeError), in the ink signal colour." },
                 { k: "StackTraceErrorMessage", v: "span props; defaults to the parsed message, truncated to one line." },
               ]}
             />
@@ -134,8 +134,8 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "StackTraceActions", v: 'div props; role="group" and it stops clicks and Enter/Space from reaching the header, so pressing copy does not toggle the trace.' },
                 { k: "StackTraceCopyButton onCopy?, onError?, timeout?", v: "() => void, (error: Error) => void, number (default 2000). Copies the raw trace." },
-                { k: "StackTraceCopyButton aria-label?", v: 'string — default "Copy stack trace", "Copied" after a copy. A ghost icon Button, 40px; children replace the glyph.' },
-                { k: "StackTraceExpandButton", v: "div props; a chevron that turns 180 degrees with the open state. It is an indicator, not a button — the header is the control." },
+                { k: "StackTraceCopyButton aria-label?", v: 'string — default "Copy stack trace", "Copied" after a copy, "Copy failed, try again" after a failure. A ghost icon-sm Button (32px square) with ink-icon-button colours; children replace the glyph swap.' },
+                { k: "StackTraceExpandButton", v: "div props; a muted ink chevron that turns 180 degrees with the open state. It is an indicator, not a button — the header is the control." },
               ]}
             />
           ),
@@ -146,7 +146,7 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "StackTraceContent maxHeight?", v: "number, default 400 (px) — the scroll area's height cap." },
-                { k: "StackTraceContent …CollapsibleContent props", v: "Opens with the shared height animation." },
+                { k: "StackTraceContent …CollapsibleContent props", v: "A rounded-lg well on the raised ink surface, inset 8px from the card (concentric radii), scrolling past maxHeight. Opens with the shared height animation." },
                 { k: "StackTraceFrames showInternalFrames?", v: "boolean, default true — false hides node_modules, node: and internal frames." },
                 { k: "StackTraceFrames …div props", v: "className and the rest." },
               ]}
@@ -159,16 +159,16 @@ export const spec: ComponentDocSpec = {
       kind: "disclosure",
       id: "accessibility",
       title: "Accessibility",
-      description: "Real buttons for copy and paths; the header toggle is pointer-only as vendored.",
+      description: "Real buttons for copy and paths; the header is a focusable button-role row.",
       blocks: [
         {
           body: (
             <Meta
               items={[
-                { k: "Accessible names", v: "Copy stack trace (Copied after) is an icon-only Button with an aria-label. A file path is a button named by its text, path:line:column." },
+                { k: "Accessible names", v: "Copy stack trace (Copied or Copy failed, try again after) is an icon-only Button with an aria-label. With onFilePathClick a file path is a link-variant button named by its text, path:line:column; without it the path is plain text." },
                 { k: "Keyboard", v: "The header is a focusable element with the button role (it holds the copy and expand buttons, so it cannot be a <button>): Tab reaches it, Enter or Space toggles the frames, and it reports aria-expanded. Tab then reaches the copy button and, when onFilePathClick is set, each path; keys pressed on those stay theirs." },
-                { k: "Target size", v: "The header row has a 44px minimum height and is the pointer target; copy is a 40px icon Button. File-path buttons are inline text links." },
-                { k: "Colour", v: "Error type and glyph in the error ink, paths in the foreground, library frames dimmed. Frames are text, so the trace stays readable and selectable." },
+                { k: "Target size", v: "The header is a full-width 32px optical-md row and is the pointer target; copy is a 32px icon-sm Button nested in it. File-path buttons are inline text links." },
+                { k: "Colour", v: "Error type and glyph in the ink signal colour, function names in the ink foreground, paths muted, library frames faint. Frames are text, so the trace stays readable and selectable." },
                 { k: "Motion and reduced motion", v: "The chevron rotates with a transition and the content opens with the shared height animation; the blanket prefers-reduced-motion rule collapses both." },
               ]}
             />
@@ -184,7 +184,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <Note tone="action">
-              A crash has a type, a message and a few frames that matter among many that do not. The AgentWorkspace maps a <code className="type-code">stack-trace</code> tool result to this component in <code className="type-code">ToolOutputView</code> (<code className="type-code">components/agent/workspace/workspace-outputs.tsx</code>): open by default, the copy button toasts, and a Retry button beside it when the host can retry the step; <code className="type-code">tool-output.ts</code> checks that the result carries a trace string. Because it draws the failure itself, the surrounding Tool step stays quiet instead of repeating the error. Vendored changes: the error type dropped its font weight (the type role owns weight) and keeps its error ink; the file-path hover colour became the action ink instead of a fill colour that fails contrast in one theme; the fade animation classes were removed because the content already animates its height.
+              A crash has a type, a message and a few frames that matter among many that do not. The AgentWorkspace maps a <code className="type-code">stack-trace</code> tool result to this component in <code className="type-code">ToolOutputView</code> (<code className="type-code">components/agent/workspace/workspace-outputs.tsx</code>): open by default, the copy button toasts, and a Retry button beside it when the host can retry the step; <code className="type-code">tool-output.ts</code> checks that the result carries a trace string. Because it draws the failure itself, the surrounding Tool step stays quiet instead of repeating the error. Vendored changes: the card is an ink surface in both themes; the header is the shared disclosure row and reachable by keyboard; the type and message wrap under an optical-mark glyph; the error type dropped its font weight (the type role owns weight); the copy goes through the shared useCopyToClipboard hook, so a failure shows on the button; a path with no handler is plain text rather than a disabled button; the fade animation classes were removed because the content already animates its height.
             </Note>
           ),
         },

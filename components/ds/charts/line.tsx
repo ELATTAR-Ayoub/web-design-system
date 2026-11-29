@@ -22,6 +22,7 @@ import {
   MONTHS_DESKTOP,
   MONTHS_DESKTOP_MOBILE,
   PLOT,
+  DATA_LABEL,
 } from "./data";
 import { SeriesToggle } from "./series-toggle";
 import { ChartFigure } from "./source";
@@ -287,7 +288,7 @@ export function LineLabel() {
                 value the type scale already owns. `type-small` (12px, per
                 globals.css's four aliases) reaches the same size through CSS,
                 matching the fix `bar.tsx`'s `BarLabel` already made. */}
-            <LabelList position="top" offset={12} className="fill-foreground type-small" />
+            <LabelList position="top" offset={12} className={DATA_LABEL} />
           </Line>
         </LineChart>
       </ChartContainer>
@@ -319,7 +320,7 @@ export function LineLabelCustom() {
             <LabelList
               position="top"
               offset={12}
-              className="fill-foreground type-small"
+              className={DATA_LABEL}
               dataKey="browser"
               formatter={(value) =>
                 String(BROWSER_CONFIG[value as keyof typeof BROWSER_CONFIG]?.label ?? value)

@@ -56,7 +56,7 @@ export function OpenInExamples() {
 export function OpenInStateGrid() {
   return (
     <StateGrid cols={2}>
-      <StateCell label="rest, hover, focus, pressed" note="trigger is Button outline">
+      <StateCell label="rest, hover, focus, pressed" note="the default trigger: a secondary Button">
         <OpenIn query={QUERY}>
           <OpenInTrigger />
           <OpenInContent>
@@ -67,7 +67,7 @@ export function OpenInStateGrid() {
       <StateCell label="disabled" note="a custom trigger carries disabled">
         <OpenIn query={QUERY}>
           <OpenInTrigger>
-            <Button disabled type="button" variant="outline">
+            <Button disabled type="button" variant="secondary">
               Open in chat
             </Button>
           </OpenInTrigger>

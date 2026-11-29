@@ -13,7 +13,7 @@ export const spec: ComponentDocSpec = {
   omitted: {
     states: "Kbd is pointer-events-none and select-none by construction — a display-only label with one fixed appearance and no hover, focus, pressed, loading or disabled state to show.",
     keyboard: "Kbd documents a key, it does not respond to one: pointer-events-none and the absence of tabindex keep it out of the tab sequence entirely, so there is no keys-and-actions table to write.",
-    responsive: "Kbd is inline-flex w-fit with a min-w-5 floor sized to its own text — it carries no breakpoint or container query, and nothing about its size, wrapping or direction changes across the widths, zoom or RTL this system measures.",
+    responsive: "Kbd is inline-flex w-fit with min-h-5 / min-w-5 floors sized to its own text (glyph-xs sizes a raw svg inside it) — it carries no breakpoint or container query, and nothing about its size, wrapping or direction changes across the widths, zoom or RTL this system measures.",
   },
   sections: [
     {
@@ -21,7 +21,7 @@ export const spec: ComponentDocSpec = {
       id: "preview",
       title: "Preview",
       description:
-        "A keyboard key or shortcut, rendered as a small pill. The product is fully keyboard navigable, so shortcuts are surfaced rather than hidden.",
+        "A keyboard key or shortcut, rendered as a key cap: a filled 20px box (rounded-sm bg-muted, no border, type-xsmall muted ink) — square for a single key, wider for a word — so it sits inside a 16–20px line without raising it. The product is fully keyboard navigable, so shortcuts are surfaced rather than hidden.",
       render: (
         <div className="flex w-full max-w-sm flex-col gap-1 rounded-xl bg-muted p-2">
           {[
@@ -30,7 +30,7 @@ export const spec: ComponentDocSpec = {
             ["Close the palette", ["Esc"]],
             ["Move the selection", ["↑", "↓"]],
           ].map(([label, keys]) => (
-            <div key={label as string} className="flex items-center justify-between px-4 py-3">
+            <div key={label as string} className="optical-row optical-lg justify-between">
               <span className="type-small text-muted-foreground">{label as string}</span>
               <KbdGroup>
                 {(keys as string[]).map((k) => (
@@ -73,7 +73,7 @@ export function SearchShortcut() {
       id: "examples",
       title: "Examples",
       description:
-        "A multi-key combination, a single key, and Kbd sitting legibly inside a Tooltip — its styling flips to a translucent background when it detects a tooltip ancestor via data-[slot=tooltip-content].",
+        "A multi-key combination, a single key, and Kbd sitting legibly inside a Tooltip — its fill flips to the raised ink surface (bg-ink-raised, text-ink-muted) when it detects a tooltip ancestor via in-data-[slot=tooltip-content], so it reads on the dark tooltip.",
       label: "Shortcut hints",
       render: (
         <div className="space-y-4">

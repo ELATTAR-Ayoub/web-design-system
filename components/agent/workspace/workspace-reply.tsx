@@ -134,7 +134,7 @@ import type {
 import { RUN_IN_FLIGHT, toolApproval, toolState, stepChainStatus, type Reply } from "./reply-model";
 import { toolOutput, type ImageStage, type ToolOutput as OutputData } from "./tool-output";
 import { RunInline } from "./run-inline";
-import { MARK_ROW, RECORD_CONFIRMATION } from "./step-status";
+import { RECORD_CONFIRMATION } from "./step-status";
 import {
   CopyGlyph,
   ProducedFiles,
@@ -312,7 +312,7 @@ export function WorkspaceUserMessage({ turn, transport, className }: WorkspaceUs
   const [editing, setEditing] = React.useState(false);
   const [draft, setDraft] = React.useState(turn.text);
   const [saving, setSaving] = React.useState(false);
-  const { copied, copy } = useCopy(turn.text);
+  const { copied, failed, copy } = useCopy(turn.text);
 
   const branching = Boolean(transport.capabilities.branching);
   const canNavigate = branching && Boolean(transport.selectBranch);
@@ -423,7 +423,7 @@ export function WorkspaceUserMessage({ turn, transport, className }: WorkspaceUs
           )}
           <MessageActions>
             <MessageAction label="Copy message" onClick={() => void copy()} tooltip="Copy">
-              <CopyGlyph copied={copied} />
+              <CopyGlyph copied={copied} failed={failed} />
             </MessageAction>
             {canEdit ? (
               <MessageAction label="Edit message" onClick={startEditing} tooltip="Edit">
@@ -531,13 +531,13 @@ function ActionConfirmation({ turn, transport }: { turn: ActionTurn; transport: 
             : `Allow the agent to ${humanise(turn.action)}?`}
         </ConfirmationRequest>
         <ConfirmationAccepted>
-          <span className={MARK_ROW}>
+          <span className="optical-mark">
             <Icon icon={CheckIcon} size="md" tone="success" />
             <span>Approved</span>
           </span>
         </ConfirmationAccepted>
         <ConfirmationRejected>
-          <span className={MARK_ROW}>
+          <span className="optical-mark">
             <Icon icon={XIcon} size="md" tone="error" />
             <span>{approval?.reason ? `Rejected: ${approval.reason}` : "Rejected"}</span>
           </span>
@@ -894,7 +894,7 @@ export function WorkspaceReply({
               )}
               <MessageActions>
                 <MessageAction label="Copy reply" onClick={() => void copy.copy()} tooltip="Copy">
-                  <CopyGlyph copied={copy.copied} />
+                  <CopyGlyph copied={copy.copied} failed={copy.failed} />
                 </MessageAction>
                 {transport.regenerate && transport.capabilities.branching ? (
                   <MessageAction

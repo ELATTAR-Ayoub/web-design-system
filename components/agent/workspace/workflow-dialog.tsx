@@ -6,7 +6,7 @@ import { PencilIcon } from "lucide-react";
 
 import { remVarToPx, useContainerInlineSize } from "@/components/agent/core/use-container-width";
 import type { PlanStep, Run } from "@/components/agent/core/run";
-import { formatDuration, MARK_ROW, STEP_STATUS_LABEL, StepStatusMark } from "@/components/agent/workspace/step-status";
+import { formatDuration, STEP_STATUS_LABEL, StepStatusMark } from "@/components/agent/workspace/step-status";
 import { Canvas } from "@/components/ai-elements/canvas";
 import { Connection } from "@/components/ai-elements/connection";
 import { Controls } from "@/components/ai-elements/controls";
@@ -18,7 +18,6 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 
 export type WorkflowDialogProps = {
   run: Run;
@@ -113,7 +112,7 @@ function StepNode({ data }: FlowNodeProps<StepFlowNode>) {
         )}
       </NodeContent>
       <NodeFooter className="justify-between gap-2">
-        <span className={cn(MARK_ROW, "type-small")}>
+        <span className="optical-mark type-small">
           <StepStatusMark decorative status={step.status} />
           {STEP_STATUS_LABEL[step.status]}
         </span>

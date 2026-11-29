@@ -18,8 +18,8 @@ export function ImagePreview() {
 
 export function ImageStateGrid() {
   return (
-    <StateGrid cols={2}>
-      <StateCell label="rest" note="fixed width, rounded-md">
+    <StateGrid cols={3}>
+      <StateCell label="rest" note="fixed width, rounded-xl">
         <Image
           alt={ALT}
           base64={SAMPLE_IMAGE_BASE64}
@@ -32,6 +32,18 @@ export function ImageStateGrid() {
         <div className="w-24">
           <Image alt={ALT} base64={SAMPLE_IMAGE_BASE64} mediaType="image/svg+xml" uint8Array={EMPTY_BYTES} />
         </div>
+      </StateCell>
+      <StateCell label="loading" note="a square skeleton, role=status, aria-busy">
+        <Image alt={ALT} className="w-40" loading />
+      </StateCell>
+      <StateCell label="error, with retry" note="error + onRetry">
+        <Image alt={ALT} error onRetry={() => {}} />
+      </StateCell>
+      <StateCell label="error, no retry" note="error · the next step is in the words">
+        <Image alt={ALT} error="The prompt was blocked by the content filter" />
+      </StateCell>
+      <StateCell label="empty" note="no base64 and no error · renders nothing">
+        <Image alt={ALT} />
       </StateCell>
     </StateGrid>
   );

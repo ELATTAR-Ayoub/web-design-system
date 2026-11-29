@@ -62,7 +62,7 @@ export function StoppedMarker() {
       id: "variants",
       title: "Variants",
       description:
-        "Three shapes, and the choice is about what the marker is separating: default is a bare row for a container that already frames it, separator draws a rule on both sides for dividing a stream into before and after, and border underlines what follows rather than dividing it.",
+        "Three shapes, and the choice is about what the marker is separating. None draws a line: default is a bare row for a container that already frames it, separator is a centred label with space above and below (py-2) for dividing a stream into before and after, and border is a label set off by the space beneath it (pb-3) to head what follows.",
       label: "variant",
       render: (
         <div className="space-y-6">
@@ -124,7 +124,7 @@ export function StoppedMarker() {
           body: (
             <Meta
               items={[
-                { k: "variant", v: '"default" | "separator" | "border". Default: "default".' },
+                { k: "variant", v: '"default" | "separator" | "border". Default: "default". The row is an optical-mark line with no padding of its own (glyph-md, type-small, muted ink): a raw glyph or MarkerIcon sits on the FIRST line, so a wrapping label never drags it to the middle.' },
                 { k: "asChild", v: "boolean. Default: false. Renders via Radix Slot instead of a <div>." },
                 { k: "...props", v: "Every other native <div> attribute, forwarded directly." },
               ]}
@@ -136,7 +136,7 @@ export function StoppedMarker() {
           body: (
             <Meta
               items={[
-                { k: "MarkerIcon", v: "A <span aria-hidden=\"true\">, always hidden from assistive tech — the icon is decorative and MarkerContent's text carries the meaning." },
+                { k: "MarkerIcon", v: "A <span aria-hidden=\"true\"> carrying optical-marker: sized from --icon-size (16px from the row's glyph-md; a glyph-* class on it resizes it), its svg fills it, and it is centred on the label's first line. Always hidden from assistive tech — the icon is decorative and MarkerContent's text carries the meaning." },
                 { k: "MarkerContent", v: "A <span> that centres its text under the separator variant (via a group-data selector reading the parent's variant) and stays left-aligned under the other two." },
               ]}
             />
@@ -194,7 +194,7 @@ export function StoppedMarker() {
       id: "responsive",
       title: "Responsive",
       description:
-        "Marker is w-full and takes the width of whatever list or stream it sits in — its own reflow is entirely inside MarkerContent and the separator rules, not in the row's overall shape.",
+        "Marker is w-full and takes the width of whatever list or stream it sits in — its own reflow is entirely inside MarkerContent, not in the row's overall shape.",
       blocks: [
         {
           body: (
@@ -206,15 +206,15 @@ export function StoppedMarker() {
                 },
                 {
                   k: "separator variant at any width",
-                  v: "The before:/after: rules are flex-1 with min-w-0, so they stretch or shrink to fill whatever space is left beside the centred label at every viewport, from a 375px column to a 1920px one.",
+                  v: "There are no rules to stretch: the row is justify-center and MarkerContent is flex-none and centred, so the label stays centred in whatever width the stream gives it, from a 375px column to a 1920px one.",
                 },
                 {
                   k: "200% zoom",
-                  v: "min-h-4 is a floor, not a fixed height, so the row grows to fit zoomed text instead of clipping it.",
+                  v: "The row has no fixed height — it is the label's own line box — so it grows to fit zoomed text instead of clipping it, and the marker stays on the first line.",
                 },
                 {
                   k: "RTL",
-                  v: "text-left is a physical value — Marker does not switch to text-right under dir=\"rtl\"; the separator variant's centred label and symmetric rules are unaffected either way, but a default or border-variant Marker in an RTL layout keeps its text flush to the visual left rather than mirroring to the trailing edge.",
+                  v: "text-left is a physical value — Marker does not switch to text-right under dir=\"rtl\"; the separator variant's centred label is unaffected either way, but a default or border-variant Marker in an RTL layout keeps its text flush to the visual left rather than mirroring to the trailing edge.",
                 },
               ]}
             />

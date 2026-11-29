@@ -225,7 +225,7 @@ export const QueueSectionTrigger = ({
 }: QueueSectionTriggerProps) => (
   <CollapsibleTrigger
     className={cn(
-      "group/disclosure optical optical-md flex w-full items-center rounded-lg text-start type-nav text-muted-foreground transition-colors duration-fast ease-enter outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+      "disclosure-row optical optical-md rounded-lg type-nav text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
       className
     )}
     type="button"
@@ -235,7 +235,7 @@ export const QueueSectionTrigger = ({
       {children}
     </span>
     <Icon
-      className="transition-transform duration-normal ease-enter group-data-[state=open]/disclosure:rotate-180"
+      data-disclosure-chevron=""
       icon={ChevronDownIcon}
       tone="inherit"
     />

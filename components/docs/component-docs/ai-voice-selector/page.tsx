@@ -3,7 +3,7 @@ import type { ComponentDocSpec } from "@/components/docs/component-page/types";
 import { Meta, Note, Panel, StateCell, StateGrid } from "@/components/ds/kit";
 
 import { meta } from "./meta";
-import { VoicePreviewStates, VoiceSelectorSpecimen } from "./voice-selector-specimen";
+import { VoiceListLoading, VoicePreviewStates, VoiceSelectorSpecimen } from "./voice-selector-specimen";
 
 export const spec: ComponentDocSpec = {
   name: "ai-voice-selector",
@@ -110,7 +110,7 @@ export const spec: ComponentDocSpec = {
       kind: "disclosure",
       id: "states",
       title: "States",
-      description: "The preview button has idle, playing and loading faces; the picker has rest and empty. The cells render the real components.",
+      description: "The preview button has idle, playing, loading and error faces; the picker has rest, loading and empty. The cells render the real components.",
       blocks: [
         {
           body: (
@@ -118,8 +118,11 @@ export const spec: ComponentDocSpec = {
               <StateCell label="rest" note="closed; the trigger names the current voice">
                 <VoiceSelectorSpecimen />
               </StateCell>
-              <StateCell label="preview: idle, playing, loading" note="play icon, pause icon, spinner (loading also disables it)">
+              <StateCell label="preview: idle, playing, loading, error" note="play, pause, spinner (disabled, aria-busy), alert glyph (aria-invalid)">
                 <VoicePreviewStates />
+              </StateCell>
+              <StateCell label="list loading" note="VoiceSelectorList loading: skeleton rows at the row height">
+                <VoiceListLoading />
               </StateCell>
             </StateGrid>
           ),
@@ -128,7 +131,7 @@ export const spec: ComponentDocSpec = {
           body: (
             <Note tone="action" title="N/A rows">
               <p>
-                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the trigger Button&rsquo;s and the Command row&rsquo;s own (the highlighted row fills with the accent). <strong>empty</strong> is <code>VoiceSelectorEmpty</code>, shown when a search matches nothing (type zzz in the preview). <strong>disabled</strong> is the trigger&rsquo;s own, plus <code>disabled</code> on a row. <strong>success</strong> and <strong>error</strong> do not apply: the list is data the caller already has, and choosing a row closes the dialog without a request. A failed preview is the caller&rsquo;s to show.
+                <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong> are the trigger Button&rsquo;s and the Command row&rsquo;s own (the highlighted row fills with the accent). <strong>empty</strong> is <code>VoiceSelectorEmpty</code>, shown when a search matches nothing (type zzz in the preview); its default text is &ldquo;No voices match. Try another name or accent.&rdquo; <strong>disabled</strong> is the trigger&rsquo;s own, plus <code>disabled</code> on a row. <strong>success</strong> does not apply: choosing a row closes the dialog without a request. <strong>error</strong> applies to the preview only: pass <code>error</code> and the button shows an alert glyph, is named &ldquo;Preview failed. Play to try again&rdquo; and carries <code>aria-invalid</code>.
               </p>
             </Note>
           ),
@@ -164,7 +167,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "title?", v: 'ReactNode — the dialog\'s accessible name, rendered screen-reader-only. Default "Voice Selector".' },
                 { k: "showCloseButton?", v: "boolean — default false. A search dialog has no corner close: it would sit on the search field. Escape and a press outside close it." },
-                { k: "…DialogContent props", v: "Forwarded; no padding, and the children are wrapped in a Command." },
+                { k: "…DialogContent props", v: "Forwarded; p-0, and the children are wrapped in a Command. The title is a screen-reader-only DialogTitle; there is no description." },
                 { k: "VoiceSelectorDialog", v: "The Command dialog (CommandDialog) with its props, for a palette-style picker without a trigger." },
               ]}
             />
@@ -176,9 +179,10 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "VoiceSelectorInput", v: "Command input; padded with py-3.5." },
-                { k: "VoiceSelectorList / Empty / Group / Separator", v: "The base Command list, empty message, group (heading) and separator." },
-                { k: "VoiceSelectorItem", v: "Command item with px-4 py-2. value is the filter text; onSelect(value); disabled is supported." },
+                { k: "VoiceSelectorInput", v: "The Command input at its own size; no height or padding overrides." },
+                { k: "VoiceSelectorList loading?", v: "boolean — while the voices are fetched, three skeleton rows at the target row height replace the children, with aria-busy and a screen-reader \"Loading voices\" status." },
+                { k: "VoiceSelectorList / Empty / Group / Separator", v: "The base Command list, empty message (default \"No voices match. Try another name or accent.\"), group (heading) and separator." },
+                { k: "VoiceSelectorItem", v: "The Command item at its own size; no padding overrides. value is the filter text; onSelect(value); disabled is supported." },
                 { k: "VoiceSelectorShortcut", v: "Right-aligned muted text on a row." },
               ]}
             />
@@ -207,9 +211,10 @@ export const spec: ComponentDocSpec = {
             <Meta
               items={[
                 { k: "playing?", v: 'boolean — shows a pause icon and the name "Pause preview"; otherwise a play icon named "Play preview".' },
-                { k: "loading?", v: "boolean — shows a spinner and disables the button." },
+                { k: "loading?", v: "boolean — shows a spinner in the glyph's place, names it \"Loading preview\", sets aria-busy and disables the button." },
+                { k: "error?", v: "boolean — the preview failed to load or play: an alert glyph, the name \"Preview failed. Play to try again\" and aria-invalid. Loading wins over error." },
                 { k: "onPlay?", v: "() => void — called on press, after onClick. The press does not bubble, so it does not also select the row." },
-                { k: "…button props", v: 'A Button, variant "outline", size "icon-sm", drawn 24px with a hit area extended by 10px on every side.' },
+                { k: "…button props", v: 'A Button, variant "secondary", size "icon-xs": a 28px filled square by the optical rule, nested in the row, with 12px glyphs (glyph-xs) so loading swaps the glyph without moving anything. data-state is idle, playing, loading or error.' },
               ]}
             />
           ),
@@ -225,9 +230,9 @@ export const spec: ComponentDocSpec = {
           body: (
             <Meta
               items={[
-                { k: "Roles and names", v: "The dialog is named by its title; the search input is a combobox over a listbox of options (the Command pattern). The preview button is named \"Play preview\" or \"Pause preview\" to match what a press does. The trigger needs its own name: visible text is enough, an icon-only trigger needs aria-label." },
+                { k: "Roles and names", v: "The dialog is named by its title; the search input is a combobox over a listbox of options (the Command pattern). The preview button is named \"Play preview\", \"Pause preview\", \"Loading preview\" or \"Preview failed. Play to try again\" to match its state. The trigger needs its own name: visible text is enough, an icon-only trigger needs aria-label." },
                 { k: "Keyboard", v: "Enter or Space on the trigger opens the dialog and focuses the search; ArrowUp and ArrowDown move the highlight; Enter selects; Escape closes and returns focus to the trigger. The preview button is a separate Tab stop inside the row." },
-                { k: "Target sizes", v: "The preview button is a nested control: a 24px visual with an after:-inset-2.5 hit area, so the pressable area is 44px square although the control looks small. Rows are the Command item height." },
+                { k: "Target sizes", v: "The preview button is a nested control: a 28px icon-xs square inside the row, smaller than the 40px floor because the row itself is the main target. Rows are the Command item height." },
                 { k: "Motion", v: "The spinner is the only motion besides the dialog's own enter and exit; reduced motion collapses both." },
               ]}
             />
@@ -243,7 +248,7 @@ export const spec: ComponentDocSpec = {
         {
           body: (
             <p className="type-small text-muted-foreground">
-              A voice is chosen by ear and by description, so a plain select is too thin; this gives search, a preview button and the usual attributes. The AgentWorkspace uses it in <code>components/agent/workspace/workspace-settings.tsx</code>, in the Voice section of the settings sheet: the rows are the real voices of the reader&rsquo;s machine from the speech adapter (name, language, on this device or online), so it uses only <code>VoiceSelectorName</code> and <code>VoiceSelectorDescription</code> and no preview button, since the browser gives no sample audio. The vendored change is that the content shows no corner close button (<code>showCloseButton</code> defaults to false): the button sat on top of the search field, and Escape and an outside press close it, as the system&rsquo;s Command dialog does. The preview button also keeps a small 24px visual with a larger hit area, and the row text uses the system&rsquo;s type roles.
+              A voice is chosen by ear and by description, so a plain select is too thin; this gives search, a preview button and the usual attributes. The AgentWorkspace uses it in <code>components/agent/workspace/workspace-settings.tsx</code>, in the Voice section of the settings sheet: the rows are the real voices of the reader&rsquo;s machine from the speech adapter (name, language, on this device or online), so it uses only <code>VoiceSelectorName</code> and <code>VoiceSelectorDescription</code> and no preview button, since the browser gives no sample audio. The vendored change is that the content shows no corner close button (<code>showCloseButton</code> defaults to false): the button sat on top of the search field, and Escape and an outside press close it, as the system&rsquo;s Command dialog does. The preview button is a filled 28px icon-xs Button with loading and error faces, the list has a loading skeleton, the input and rows keep the Command parts&rsquo; own sizes, and the row text uses the system&rsquo;s type roles.
             </p>
           ),
         },

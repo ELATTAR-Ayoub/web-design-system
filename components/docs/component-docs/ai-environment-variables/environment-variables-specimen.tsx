@@ -33,7 +33,7 @@ function Rows() {
           </EnvironmentVariableGroup>
           <EnvironmentVariableGroup>
             <EnvironmentVariableValue />
-            <EnvironmentVariableCopyButton aria-label={`Copy ${variable.name}`} copyFormat="export" />
+            <EnvironmentVariableCopyButton copyFormat="export" />
           </EnvironmentVariableGroup>
         </EnvironmentVariable>
       ))}
@@ -82,7 +82,7 @@ export function EnvironmentVariablesStateGrid() {
           </EnvironmentVariablesHeader>
         </EnvironmentVariables>
       </StateCell>
-      <StateCell label="empty" note="header and no rows">
+      <StateCell label="empty" note="header and the empty row">
         <EnvironmentVariables className="w-full">
           <EnvironmentVariablesHeader>
             <EnvironmentVariablesTitle />

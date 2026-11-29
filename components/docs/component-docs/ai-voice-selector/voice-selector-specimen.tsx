@@ -21,6 +21,7 @@ import {
   VoiceSelectorTrigger,
 } from "@/components/ai-elements/voice-selector";
 import { Button } from "@/components/ui/button";
+import { Command } from "@/components/ui/command";
 
 export const VOICES = [
   { id: "ada", name: "Ada", description: "Warm and clear", accent: "british", age: "30-40", gender: "female" },
@@ -92,6 +93,16 @@ export function VoicePreviewStates() {
       <VoiceSelectorPreview />
       <VoiceSelectorPreview playing />
       <VoiceSelectorPreview loading />
+      <VoiceSelectorPreview error />
     </div>
+  );
+}
+
+/** The list while the voices are still being fetched: skeleton rows at the row height. */
+export function VoiceListLoading() {
+  return (
+    <Command className="w-full max-w-xs rounded-lg">
+      <VoiceSelectorList loading />
+    </Command>
   );
 }

@@ -8,8 +8,6 @@ import {
   ComboboxList,
 } from "@/components/ui/combobox";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { InputGroupAddon } from "@/components/ui/input-group";
-import { Spinner } from "@/components/ui/spinner";
 
 import { SourceMeta } from "@/components/docs/component-page/sections";
 import type { ComponentDocSpec } from "@/components/docs/component-page/types";
@@ -241,6 +239,7 @@ export function SetField() {
               items={[
                 { k: "showTrigger", v: "boolean, default true. Renders the chevron button that opens the list without typing." },
                 { k: "showClear", v: "boolean, default false. Renders a clear (×) button once a value is set; hides the trigger while shown." },
+                { k: "loading", v: "boolean, default false. Options are still arriving: a Spinner takes the trigger's slot in the trailing addon, and the group gets aria-busy and data-loading. Put the wait's words in ComboboxEmpty (role=\"status\") so no match, loading and failure share one footprint." },
               ]}
             />
           ),
@@ -399,18 +398,9 @@ export function SetField() {
                   </ComboboxContent>
                 </Combobox>
               </StateCell>
-              <StateCell label="loading" note="Options in flight · aria-busy">
+              <StateCell label="loading" note="loading · the spinner takes the trigger's slot">
                 <Combobox items={[] as string[]}>
-                  <ComboboxInput
-                    placeholder="Search card sets"
-                    aria-label="Loading"
-                    aria-busy="true"
-                    showTrigger={false}
-                  >
-                    <InputGroupAddon align="inline-end">
-                      <Spinner aria-hidden />
-                    </InputGroupAddon>
-                  </ComboboxInput>
+                  <ComboboxInput placeholder="Search card sets" aria-label="Loading" loading />
                   <ComboboxContent>
                     <ComboboxEmpty role="status">Loading sets…</ComboboxEmpty>
                   </ComboboxContent>
@@ -460,8 +450,9 @@ export function SetField() {
                 for the same reasons as Select: opening the list has no separate
                 held-down look, and choosing an item is its own confirmation.{" "}
                 <strong>loading</strong> and <strong>failed to load</strong> only
-                exist when the options come from a server: the spinner takes the
-                trigger&rsquo;s slot, the input carries{" "}
+                exist when the options come from a server: the{" "}
+                <code className="type-code">loading</code> prop puts a spinner in
+                the trigger&rsquo;s slot and marks the group{" "}
                 <code className="type-code">aria-busy</code>, and the message lives
                 in <code className="type-code">ComboboxEmpty</code> — the slot an
                 empty list already shows, so no match, loading and failure share
@@ -486,7 +477,7 @@ export function SetField() {
                 { k: "Accessible name", v: "Comes from an associated <label htmlFor> (via FieldLabel) or an explicit aria-label on ComboboxInput." },
                 { k: "Icon-only trigger", v: 'ComboboxTrigger and ComboboxClear both default aria-label ("Show options" / "Clear selection") so an icon-only control is never shipped silent.' },
                 { k: "Empty state", v: "ComboboxEmpty is present in the DOM and announced, so a no-results search is not silent to a screen reader." },
-                { k: "Target size", v: "ComboboxItem rows carry min-h-(--size-target-min) (44px) — the owner's call on the parked interactive-row question, recorded in docs/audits/web-component-audit.md; the label stays centred, only the row grows. The trigger and the clear button are nested controls inside a 40px field that must sit level with Input, so they keep their 24px box and reclaim 44 × 44 through ::after (RULES §7) — measured with elementFromPoint, not the box." },
+                { k: "Target size", v: "ComboboxItem rows are the shared menu row, optical-md: 32 tall at 14/20, edge to edge in the panel, so the list as a whole is the pointer target. The trigger and the clear button are nested controls inside a 40px field that must sit level with Input, so they keep their 24px box and reclaim 44 × 44 through ::after (RULES §7) — measured with elementFromPoint, not the box." },
                 { k: "Disabled reason", v: "A disabled ComboboxItem takes disabledReason and surfaces it through components/ui/disabled.tsx: the reason is always attached to the row via aria-describedby (read on focus, whether or not the popover opens) and reachable by click or tap through a small info affordance beside the row — the row itself keeps its own keyboard/roving semantics." },
               ]}
             />

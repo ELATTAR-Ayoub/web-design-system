@@ -91,7 +91,7 @@ export const spec: ComponentDocSpec = {
               </Button>
             </SheetTrigger>
             <SheetContent>
-              <SheetHeader>
+              <SheetHeader icon={<Icon icon={SlidersHorizontal} size="lg" tone="subtle" />}>
                 <SheetTitle>Filter packs</SheetTitle>
                 <SheetDescription>184 packs match your current filters.</SheetDescription>
               </SheetHeader>
@@ -135,7 +135,7 @@ export const spec: ComponentDocSpec = {
     <Button variant="outline">Filters</Button>
   </SheetTrigger>
   <SheetContent>
-    <SheetHeader>
+    <SheetHeader icon={<Icon icon={SlidersHorizontal} size="lg" tone="subtle" />}>
       <SheetTitle>Filter packs</SheetTitle>
       <SheetDescription>184 packs match your current filters.</SheetDescription>
     </SheetHeader>
@@ -361,7 +361,7 @@ export function FilterSheet() {
                 { k: "side", v: "\"top\" · \"right\" · \"bottom\" · \"left\". Default: \"right\"." },
                 {
                   k: "showCloseButton",
-                  v: "boolean. Default: true. Hides the absolutely-positioned ✕ in the top-right corner when false.",
+                  v: "boolean. Default: true. The ✕ is a ghost Button size=\"icon-sm\" (a 32px optical square) pinned top-3 end-3 — the inline end, so it moves to the left under RTL — with a radius concentric to the sheet's corner and a widened ::after hit area. false removes it and the header's end reserve with it.",
                 },
                 {
                   k: "...props",
@@ -378,15 +378,15 @@ export function FilterSheet() {
               items={[
                 {
                   k: "SheetHeader",
-                  v: "React.ComponentProps<\"div\">. Muted, bordered band — the same three-zone banding Dialog uses, shrink-0 so it stays put while the body scrolls.",
+                  v: "React.ComponentProps<\"div\"> plus icon?: ReactNode. A muted band with no border — the same header Dialog uses: an optical-row at optical-lg, title in type-h4, shrink-0 so it stays put while the body scrolls, and pe-14 reserved at the end for the close button when it is shown. icon is a leading glyph (glyph-lg, 20px) centred on the title's first line and set as far from the edge as from the text, however the title wraps — the Preview's Filters sheet passes one.",
                 },
                 {
                   k: "SheetBody",
-                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto — the only zone that scrolls. min-h-0 is load-bearing: a flex child's default min-height: auto refuses to shrink below its content, so flex-1 overflow-y-auto alone still grows the column and pushes the footer off-screen.",
+                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto p-4 — the only zone that scrolls. min-h-0 is load-bearing: a flex child's default min-height: auto refuses to shrink below its content, so flex-1 overflow-y-auto alone still grows the column and pushes the footer off-screen.",
                 },
                 {
                   k: "SheetFooter",
-                  v: "React.ComponentProps<\"div\">. mt-auto flex shrink-0 — muted, bordered band pinned to the bottom.",
+                  v: "React.ComponentProps<\"div\">. A muted optical-band pinned to the bottom (mt-auto shrink-0): the same --py on every side and between its buttons, stacked flex-col. No border; pass buttons at their own sizes, no padding.",
                 },
               ]}
             />
@@ -467,7 +467,7 @@ export function FilterSheet() {
           body: (
             <Meta
               items={[
-                { k: "Below the sm breakpoint (768px)", v: "data-[side=left/right]:w-3/4 — the sheet takes three quarters of the viewport width, so a sliver of the page stays visible behind it." },
+                { k: "Below the sm breakpoint (640px)", v: "data-[side=left/right]:w-3/4 — the sheet takes three quarters of the viewport width, so a sliver of the page stays visible behind it." },
                 { k: "sm and above", v: "Capped at sm:max-w-sm and no longer tied to a fraction of the viewport." },
                 { k: "side=\"top\" / side=\"bottom\"", v: "Always full width (inset-x-0); height is intrinsic to content rather than viewport-relative." },
               ]}

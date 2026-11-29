@@ -170,10 +170,10 @@ export function AdminSplitView() {
                 { k: "rest", v: "Panels at their defaultSize, handle idle." },
                 {
                   k: "hover",
-                  v: "N/A as a drawn style — this component declares no hover: class on the handle. The only pointer feedback on hover comes from the library setting the resize cursor on the separator element.",
+                  v: "The hairline darkens from bg-border to bg-subtle-foreground (hover:bg-subtle-foreground, eased over --duration-fast), and the library sets the resize cursor on the separator.",
                 },
-                { k: "focus-visible", v: "Tab to the handle — ring-1 ring-ring on the separator (see the outline in the preview above when tabbed to)." },
-                { k: "pressed / dragging", v: "Handle is actively resizing its neighbouring panels, live." },
+                { k: "focus-visible", v: "Tab to the handle — a 2px ring-colour outline offset 2px from the separator (focus-visible:outline-2 outline-offset-2 outline-ring)." },
+                { k: "pressed / dragging", v: "While the library marks the separator active (data-separator=\"active\"), the hairline turns the accent, bg-action-ink, and the neighbouring panels resize live." },
                 {
                   k: "loading / success / error / empty",
                   v: "N/A — resizing is a synchronous, local layout change with no request, no completion and no content state of its own.",

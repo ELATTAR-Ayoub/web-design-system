@@ -4,18 +4,21 @@ import * as React from "react"
 import { ContextMenu as ContextMenuPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
-import { Disabled } from "@/components/ui/disabled"
-import { ChevronRightIcon, CheckIcon } from "lucide-react"
+import { CheckIcon } from "lucide-react"
 import { Icon } from "@/components/ui/icon"
 import {
-  MenuLabelText,
-  menuIndicatorClassName,
+  menuCheckableItemClassName,
   menuItemClassName,
   menuItemDestructiveClassName,
+  MenuItemIndicator,
   menuLabelClassName,
+  MenuLabelText,
   menuPanelClassName,
   menuSeparatorClassName,
   menuShortcutClassName,
+  MenuSubChevron,
+  menuSubTriggerClassName,
+  withDisabledReason,
 } from "@/components/ui/dropdown-menu"
 
 function ContextMenu({
@@ -115,19 +118,7 @@ function ContextMenuItem({
       {...props}
     />
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function ContextMenuSubTrigger({
@@ -142,11 +133,11 @@ function ContextMenuSubTrigger({
     <ContextMenuPrimitive.SubTrigger
       data-slot="context-menu-sub-trigger"
       data-inset={inset}
-      className={cn(menuItemClassName, "data-open:bg-accent data-open:text-foreground", className)}
+      className={cn(menuSubTriggerClassName, className)}
       {...props}
     >
       {children}
-      <Icon icon={ChevronRightIcon} className="ms-auto! rtl:rotate-180" />
+      <MenuSubChevron />
     </ContextMenuPrimitive.SubTrigger>
   )
 }
@@ -185,31 +176,19 @@ function ContextMenuCheckboxItem({
       data-slot="context-menu-checkbox-item"
       data-inset={inset}
       disabled={disabled}
-      className={cn(menuItemClassName, "data-[state=checked]:text-foreground", className)}
+      className={cn(menuCheckableItemClassName, className)}
       checked={checked}
       {...props}
     >
       {children}
-      <span data-optical-icon="" className={cn(menuIndicatorClassName, "ms-auto!")}>
+      <MenuItemIndicator>
         <ContextMenuPrimitive.ItemIndicator>
           <Icon icon={CheckIcon} />
         </ContextMenuPrimitive.ItemIndicator>
-      </span>
+      </MenuItemIndicator>
     </ContextMenuPrimitive.CheckboxItem>
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function ContextMenuRadioItem({
@@ -228,30 +207,18 @@ function ContextMenuRadioItem({
       data-slot="context-menu-radio-item"
       data-inset={inset}
       disabled={disabled}
-      className={cn(menuItemClassName, "data-[state=checked]:text-foreground", className)}
+      className={cn(menuCheckableItemClassName, className)}
       {...props}
     >
       {children}
-      <span data-optical-icon="" className={cn(menuIndicatorClassName, "ms-auto!")}>
+      <MenuItemIndicator>
         <ContextMenuPrimitive.ItemIndicator>
           <Icon icon={CheckIcon} />
         </ContextMenuPrimitive.ItemIndicator>
-      </span>
+      </MenuItemIndicator>
     </ContextMenuPrimitive.RadioItem>
   )
-
-  if (!disabledReason) return item
-
-  return (
-    <Disabled
-      disabled={!!disabled}
-      reason={disabledReason}
-      mode="aria"
-      className="w-full"
-    >
-      {item}
-    </Disabled>
-  )
+  return withDisabledReason(item, disabled, disabledReason)
 }
 
 function ContextMenuLabel({

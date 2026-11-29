@@ -123,14 +123,14 @@ export function CompetitionCard() {
       id: "sizes",
       title: "Sizes",
       description:
-        "The size prop switches the --card-spacing custom property that every region's padding and gap read from — default (16px) or sm (12px). There is no third size and no variant axis; a card is one visual chassis.",
+        "The size prop switches the --card-spacing custom property that every region's padding and gap read from — default (20px) or sm (16px). There is no third size and no variant axis; a card is one visual chassis.",
       label: "size",
       render: (
         <div className="grid gap-4 sm:grid-cols-2">
           <Card>
             <CardHeader>
               <CardTitle>Default</CardTitle>
-              <CardDescription>16px spacing.</CardDescription>
+              <CardDescription>20px spacing.</CardDescription>
             </CardHeader>
             <CardContent>
               <p className="type-small text-muted-foreground">size=&quot;default&quot;</p>
@@ -139,7 +139,7 @@ export function CompetitionCard() {
           <Card size="sm">
             <CardHeader>
               <CardTitle>Compact</CardTitle>
-              <CardDescription>12px spacing, smaller title.</CardDescription>
+              <CardDescription>16px spacing, same title role.</CardDescription>
             </CardHeader>
             <CardContent>
               <p className="type-small text-muted-foreground">size=&quot;sm&quot;</p>
@@ -297,7 +297,8 @@ export function CompetitionCard() {
           body: (
             <Meta
               items={[
-                { k: "size", v: '"default" | "sm". Default: "default". Drives the shared --card-spacing custom property every child region reads its padding and gap from.' },
+                { k: "size", v: '"default" | "sm". Default: "default". Drives the shared --card-spacing custom property (20px, or 16px at sm) every child region reads its padding and gap from.' },
+                { k: "Surface", v: "A filled muted surface, rounded-xl, no border and no shadow: space and fill, never lines. A leading or trailing img is clipped to the card's corners." },
                 { k: "...props", v: "Every native <div> attribute, forwarded directly." },
               ]}
             />
@@ -310,7 +311,7 @@ export function CompetitionCard() {
               items={[
                 { k: "CardHeader", v: "A @container grid that reflows to two columns automatically when a CardAction is present, and reserves a second row when a CardDescription is present." },
                 { k: "CardContent", v: "Horizontal padding only, matching --card-spacing." },
-                { k: "CardFooter", v: "A row for the card's primary action, padded to --card-spacing. No rule above it: the gap separates it from the content." },
+                { k: "CardFooter", v: "A flex row (gap-2) for the card's primary action, inset to --card-spacing. No rule above it and no fill of its own: the gap separates it from the content." },
               ]}
             />
           ),
@@ -335,7 +336,7 @@ export function CompetitionCard() {
           body: (
             <Meta
               items={[
-                { k: "CardDescription", v: "Muted, small text beneath the title." },
+                { k: "CardDescription", v: "Muted, small text beneath the title (type-small). CardTitle itself is the type-h5 role at both sizes." },
                 { k: "CardAction", v: "Grid-positioned to the header's top-right (col-start-2 row-span-2) — for a badge, a menu trigger, or a close control that sits beside the title rather than below it." },
               ]}
             />

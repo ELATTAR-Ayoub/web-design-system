@@ -112,7 +112,21 @@ export function MessageStateGrid() {
           </MessageAction>
         </MessageActions>
       </StateCell>
-      <StateCell label="loading" note="isAnimating on MessageResponse">
+      <StateCell label="action loading" note="Button's loading: spinner in the icon slot, the square holds">
+        <MessageActions>
+          <MessageAction label="Preparing audio" loading>
+            <Icon icon={CopyIcon} size="sm" tone="inherit" />
+          </MessageAction>
+        </MessageActions>
+      </StateCell>
+      <StateCell label="waiting" note="isAnimating, no text yet: one Writing line, the first line's footprint">
+        <Message from="assistant">
+          <MessageContent>
+            <MessageResponse isAnimating>{""}</MessageResponse>
+          </MessageContent>
+        </Message>
+      </StateCell>
+      <StateCell label="loading" note="isAnimating on MessageResponse · aria-busy">
         <Message from="assistant">
           <MessageContent>
             <MessageResponse isAnimating>{"Checking the **rate card**"}</MessageResponse>

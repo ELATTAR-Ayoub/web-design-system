@@ -32,7 +32,7 @@ const BANDS = [
   { max: 20, label: "Common only", variant: "outline" },
   { max: 60, label: "Rare and below", variant: "secondary" },
   { max: 90, label: "Epic and below", variant: "action" },
-  { max: 100, label: "Everything", variant: "premium" },
+  { max: 100, label: "Everything", variant: "warning" },
 ];
 const MAX_VALUE = 500;
 
@@ -183,7 +183,10 @@ export function OddsThreshold() {
               <StateCell label="disabled">
                 <Slider defaultValue={[40]} disabled className="w-32" aria-label="Disabled" />
               </StateCell>
-              <StateCell label="pressed" note="Drag a thumb">
+              <StateCell label="hover" note="Point at a thumb — its ring takes the accent">
+                <Slider defaultValue={[40]} className="w-32" aria-label="Hover" />
+              </StateCell>
+              <StateCell label="pressed" note="Drag a thumb — it grows to 110%">
                 <Slider defaultValue={[40]} className="w-32" aria-label="Pressed" />
               </StateCell>
             </StateGrid>
@@ -220,7 +223,7 @@ export function OddsThreshold() {
                 },
                 {
                   k: "Target size",
-                  v: "The thumb is drawn at 20px and reclaims the 44px floor (--size-target-min) with after:-inset-3, per RULES §7. A slider owns its own row, so this 44px target cannot collide with a neighbouring control the way a stacked checkbox row's would.",
+                  v: "The thumb is drawn at 18px (size-4.5) inside a 4px background ring, and after:-inset-3 widens its hit area to 42px — 2px short of the 44px floor (--size-target-min). A slider owns its own row, so the widened target cannot collide with a neighbouring control the way a stacked checkbox row's would.",
                 },
               ]}
             />

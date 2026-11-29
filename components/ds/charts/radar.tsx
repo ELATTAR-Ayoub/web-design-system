@@ -27,6 +27,7 @@ import {
   RADAR_MONTHS,
   RADAR_MONTHS_FILL,
   PLOT,
+  DATA_LABEL,
 } from "./data";
 import { ChartFigure } from "./source";
 
@@ -116,7 +117,7 @@ function RadarLabelCustomTick({ x, y, textAnchor, index }: BaseTickContentProps)
       x={x}
       y={index === 0 ? Number(y) - 10 : y}
       textAnchor={textAnchor}
-      className="fill-foreground type-small"
+      className={DATA_LABEL}
     >
       <tspan>{row.desktop}</tspan>
       <tspan className="fill-muted-foreground">/</tspan>

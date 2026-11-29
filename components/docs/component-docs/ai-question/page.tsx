@@ -87,12 +87,14 @@ export const spec: ComponentDocSpec = {
               <p>
                 <strong>rest</strong>: nothing chosen, the textarea empty, and Submit disabled until there is a choice or non-blank text.{" "}
                 <strong>hover</strong>, <strong>focus-visible</strong> and <strong>pressed</strong>: inherited from Button on options and
-                Submit, and from Textarea on the input. A chosen option switches from the outline to the default variant and carries{" "}
+                Submit, and from Textarea on the input. A chosen option switches from the quiet secondary (on bg-background) to the default variant and carries{" "}
                 <code className="type-code">aria-checked</code>. <strong>disabled</strong>: <code className="type-code">disabled</code> on
-                Question disables every option, the input and Submit, and the submit handler returns early. <strong>loading</strong>:
-                N/A — Question has no pending state of its own; onSubmit may be async but the form does not show it, so the caller swaps in
-                its own sent state (the workspace replaces the form with a summary). <strong>success</strong> and <strong>error</strong>:
-                N/A — the form reports an answer, not an outcome. <strong>empty</strong>: an unanswered form is the rest state; a form
+                Question disables every option, the input and Submit, and the submit handler returns early. <strong>loading</strong>: while
+                an async onSubmit runs the form is <code className="type-code">aria-busy</code> and QuestionSubmit shows Button&rsquo;s{" "}
+                <code className="type-code">loading</code> spinner; a second submit is ignored. <strong>error</strong>: if onSubmit rejects,
+                a destructive Alert under the form says &ldquo;Your answer was not sent&rdquo; with the next step, and the answer is kept so
+                Submit retries it. <strong>success</strong>: N/A on the form — the caller swaps in its own sent state (the workspace
+                replaces the form with a summary). <strong>empty</strong>: an unanswered form is the rest state; a form
                 with no options is just a text question.
               </p>
             </Note>
@@ -144,7 +146,7 @@ export const spec: ComponentDocSpec = {
                 { k: "defaultValue?", v: "QuestionValue, default empty — the initial answer when uncontrolled." },
                 { k: "value?", v: "QuestionValue — controlled answer." },
                 { k: "onValueChange?", v: "(value: QuestionValue) => void — called on every choice and keystroke, controlled or not." },
-                { k: "onSubmit?", v: "(response: QuestionResponse, event) => void | Promise<void> — not called when disabled or unanswered." },
+                { k: "onSubmit?", v: "(response: QuestionResponse, event) => void | Promise<void> — not called when disabled, unanswered or already submitting. While a returned promise is pending the form is aria-busy and Submit shows its spinner; a rejection shows the \"Your answer was not sent\" Alert and keeps the answer for a retry." },
                 { k: "disabled?", v: "boolean, default false — disables the whole form." },
                 { k: "className?", v: "string" },
                 { k: "...props", v: "form props except defaultValue, onSubmit and value." },
@@ -162,7 +164,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "value", v: "string, required — the identity returned in selectedValues, and the label when there are no children." },
                 { k: "children?", v: "ReactNode — the visible label." },
-                { k: "variant?", v: 'Button variant — defaults to "default" when chosen and "outline" otherwise.' },
+                { k: "variant?", v: 'Button variant — defaults to "default" when chosen and "secondary" on bg-background otherwise.' },
                 { k: "disabled?", v: "boolean — in addition to the form's own disabled." },
                 { k: "...props", v: 'Button props except value. role is "radio" or "checkbox"; type is "button".' },
               ]}
@@ -171,7 +173,7 @@ export const spec: ComponentDocSpec = {
         },
         { label: "QuestionInput", body: <Meta items={[{ k: "...props", v: "Textarea props except value and defaultValue (the value is the form's text). min-h-20; disabled follows the form." }]} /> },
         { label: "QuestionActions", body: <Meta items={[{ k: "...props", v: "div props. Right-aligned row." }]} /> },
-        { label: "QuestionSubmit", body: <Meta items={[{ k: "children?", v: 'ReactNode, default "Submit".' }, { k: "...props", v: "Button props. type=\"submit\"; disabled while the form is disabled or has no choice and no non-blank text." }]} /> },
+        { label: "QuestionSubmit", body: <Meta items={[{ k: "children?", v: 'ReactNode, default "Submit".' }, { k: "loading?", v: "boolean — defaults to the form's own submitting state, so an async onSubmit shows without wiring." }, { k: "...props", v: "Button props. type=\"submit\"; disabled while the form is disabled or has no choice and no non-blank text." }]} /> },
       ],
     },
     {
@@ -185,7 +187,7 @@ export const spec: ComponentDocSpec = {
               items={[
                 { k: "Roles and names", v: "A form element. Options are buttons with role radio (single) or checkbox (multiple) and aria-checked; their name is their label text. QuestionOptions is a radiogroup or group and should be given an aria-label. The textarea has no label of its own, so pass aria-label or associate one." },
                 { k: "Keyboard", v: "Tab moves through every option (they are separate tab stops, not a roving radio group), then the input and Submit. Space or Enter on an option toggles it; Enter in the textarea inserts a newline, and Submit is a real submit button. Choosing the selected option in single mode clears it." },
-                { k: "Target size", v: "Options are Button default size with h-auto and wrapping text, 40px minimum, so long labels grow rather than clip. Submit is a default Button." },
+                { k: "Target size", v: "Options are default-size Buttons (40 tall, optical-lg) that keep one line and wrap as a row of chips; Submit is a default Button." },
                 { k: "Motion", v: "None of its own; buttons use their press feel, which the reduced-motion rule neutralises." },
               ]}
             />

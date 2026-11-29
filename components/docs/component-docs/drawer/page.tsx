@@ -252,7 +252,7 @@ const busy = status === "selling";
               items={[
                 {
                   k: "(no side/direction prop on the styled wrapper)",
-                  v: "This component styles only the bottom direction fully by data attribute selectors (data-[vaul-drawer-direction=…]); pass direction to the underlying Drawer root to change it, and vaul reflects it back onto the content as that data attribute.",
+                  v: "Pass direction to the underlying Drawer root; vaul reflects it onto the content as data-vaul-drawer-direction, and the content styles all four from that attribute: bottom and top span the width with max-h-[80vh] and a rounded-2xl leading edge, left and right are w-3/4 (sm:max-w-sm) with the rounded edge facing the page. The surface is bg-popover with shadow-lg and no border; a bottom drawer also gets the grab handle.",
                 },
                 {
                   k: "...props",
@@ -267,12 +267,12 @@ const busy = status === "selling";
           body: (
             <Meta
               items={[
-                { k: "DrawerHeader", v: "React.ComponentProps<\"div\">. Centred text on the bottom/top directions, left-aligned on desktop widths." },
+                { k: "DrawerHeader", v: "React.ComponentProps<\"div\"> & { icon?: React.ReactNode }. The shared panel header: an optical-row optical-lg set in the title's type-h4 metrics, so the title clears the side by what it clears the top. icon is an optional leading glyph centred on the title's first line. Text is centred on the bottom/top directions and start-aligned from md up." },
                 {
                   k: "DrawerBody",
-                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto — the only scrolling zone, and a real DOM child rather than the content root itself, because vaul reads scroll position on that child to decide whether a drag should dismiss the drawer or scroll its content.",
+                  v: "React.ComponentProps<\"div\">. min-h-0 flex-1 overflow-y-auto with p-4 — the only scrolling zone, and a real DOM child rather than the content root itself, because vaul reads scroll position on that child to decide whether a drag should dismiss the drawer or scroll its content.",
                 },
-                { k: "DrawerFooter", v: "React.ComponentProps<\"div\">. mt-auto flex shrink-0, pinned to the bottom." },
+                { k: "DrawerFooter", v: "React.ComponentProps<\"div\">. An optical-band (the same --py on every side and between buttons) stacked flex-col, mt-auto shrink-0 so it stays pinned to the bottom." },
               ]}
             />
           ),
@@ -346,7 +346,7 @@ const busy = status === "selling";
       kind: "disclosure",
       id: "responsive",
       title: "Responsive",
-      description: "The bottom direction — the only one this component's own styles fully cover — is intrinsically mobile-shaped.",
+      description: "The bottom direction — the default — is intrinsically mobile-shaped; the other three are styled from the same direction attribute.",
       blocks: [
         {
           body: (

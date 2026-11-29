@@ -38,12 +38,12 @@ export function TerminalStateGrid() {
       <StateCell label="rest" note="header, output, copy">
         <Terminal className="w-full max-w-sm" output={OUTPUT} />
       </StateCell>
-      <StateCell label="streaming" note="isStreaming adds the caret and TerminalStatus">
+      <StateCell label="streaming" note="isStreaming: caret, spinner and Running, aria-busy">
         <Terminal className="w-full max-w-sm" isStreaming output={`${ESC}[36m$${ESC}[0m npm run build\ncompiling…`}>
           <TerminalHeader>
             <TerminalTitle />
-            <div className="flex items-center gap-1">
-              <TerminalStatus>Running</TerminalStatus>
+            <div className="flex items-center gap-(--pad)">
+              <TerminalStatus />
               <TerminalActions>
                 <TerminalCopyButton />
               </TerminalActions>
@@ -55,7 +55,7 @@ export function TerminalStateGrid() {
       <StateCell label="error" note="a failed command is red ANSI in the output">
         <Terminal className="w-full max-w-sm" output={FAILED} />
       </StateCell>
-      <StateCell label="empty" note="no output yet">
+      <StateCell label="empty" note="an empty string prints No output yet">
         <Terminal className="w-full max-w-sm" output="" />
       </StateCell>
     </StateGrid>

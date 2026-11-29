@@ -27,6 +27,9 @@ export function VerifyCodeSpecimen() {
     setStatus(value === VALID_CODE ? "verified" : "rejected");
   }
 
+  // The destructive ring is per slot; the hidden input carries it for AT.
+  const invalid = status === "rejected" || undefined;
+
   function reset() {
     setStatus("entering");
     setKey((k) => k + 1);
@@ -43,35 +46,36 @@ export function VerifyCodeSpecimen() {
         onComplete={handleComplete}
         disabled={status === "checking" || status === "verified"}
         aria-label="Verification code"
+        aria-invalid={invalid}
       >
         <InputOTPGroup>
-          <InputOTPSlot index={0} />
-          <InputOTPSlot index={1} />
-          <InputOTPSlot index={2} />
+          <InputOTPSlot index={0} aria-invalid={invalid} />
+          <InputOTPSlot index={1} aria-invalid={invalid} />
+          <InputOTPSlot index={2} aria-invalid={invalid} />
         </InputOTPGroup>
         <InputOTPSeparator />
         <InputOTPGroup>
-          <InputOTPSlot index={3} />
-          <InputOTPSlot index={4} />
-          <InputOTPSlot index={5} />
+          <InputOTPSlot index={3} aria-invalid={invalid} />
+          <InputOTPSlot index={4} aria-invalid={invalid} />
+          <InputOTPSlot index={5} aria-invalid={invalid} />
         </InputOTPGroup>
       </InputOTP>
 
       <div className="min-h-6" role="status">
         {status === "checking" && (
-          <p className="type-small flex items-center justify-center gap-2 text-muted-foreground">
-            <Spinner className="size-4" aria-hidden />
+          <p className="type-small optical-mark justify-center text-muted-foreground">
+            <Spinner aria-hidden />
             Checking
           </p>
         )}
         {status === "verified" && (
-          <p className="type-small flex items-center justify-center gap-2 text-success-ink">
+          <p className="type-small optical-mark justify-center text-success-ink">
             <Icon icon={CheckCircle2} size="sm" tone="success" />
             Email verified
           </p>
         )}
         {status === "rejected" && (
-          <p className="type-small flex items-center justify-center gap-2 text-destructive-ink">
+          <p className="type-small optical-mark justify-center text-destructive-ink">
             <Icon icon={XCircle} size="sm" tone="error" />
             That code doesn&rsquo;t match.{" "}
             <Button type="button" variant="link" size="xs" onClick={reset}>

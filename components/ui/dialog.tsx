@@ -39,10 +39,7 @@ function DialogOverlay({
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={cn(
-        "fixed inset-0 isolate z-50 bg-scrim data-open:anim-enter data-closed:anim-exit [--enter-y:0px] [--enter-scale:1]",
-        className
-      )}
+      className={cn(panelOverlayClassName, className)}
       {...props}
     />
   )
@@ -69,10 +66,10 @@ function keepOpenForToasts(
    first line with the same space on every side. The text column resets to the
    panel's 14/20 so anything a caller drops in keeps its own size.
 
-   Footer: one uniform padding, `--py-lg` (10 at 14px). A button's own padding
-   already carries the half-leading its text needs, so the band adds the same
-   amount on every side and a button label clears the side by what it clears
-   the top. It is also the concentric step: a panel corner of radius-2xl (18)
+   Footer: an `optical-band` — `--py-lg` (10 at 14px) on every side and
+   between buttons. A button's own padding already carries the half-leading
+   its text needs, so a button label clears the side by what it clears the
+   top. It is also the concentric step: a panel corner of radius-2xl (18)
    minus 10 is radius-md (8), the outline button's corner.
 
    Close: inset `--spacing(3)` from the corner with radius 2xl − that inset, so
@@ -80,7 +77,14 @@ function keepOpenForToasts(
    header title's first line (14.3 + 28/2 ≈ 12 + 32/2). */
 const panelHeaderClassName = "optical-row optical-lg glyph-lg shrink-0 type-h4"
 const panelHeaderTextClassName = "flex min-w-0 flex-1 flex-col gap-1 type-small"
-const panelFooterClassName = "flex shrink-0 gap-(--py-lg) p-(--py-lg) type-small"
+const panelFooterClassName = "optical-band flex shrink-0 type-small"
+const panelOverlayClassName =
+  "fixed inset-0 isolate z-50 bg-scrim data-open:anim-enter data-closed:anim-exit [--enter-y:0px] [--enter-scale:1]"
+const panelTitleClassName = "type-h4 text-foreground"
+const panelDescriptionClassName =
+  "type-small text-muted-foreground *:[a]:text-action-ink *:[a]:underline *:[a]:underline-offset-[0.2em]"
+// A scrolling body between a sheet's or drawer's header and footer.
+const panelBodyClassName = "min-h-0 flex-1 overflow-y-auto p-4"
 const panelCloseClassName =
   // overflow-visible: Button's overflow-hidden would clip the ::after hit area.
   "absolute end-3 top-3 overflow-visible rounded-[calc(var(--radius-2xl)-(--spacing(3)))] after:absolute after:-inset-1.5"
@@ -233,10 +237,7 @@ function DialogTitle({
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn(
-        "type-h4 text-foreground",
-        className
-      )}
+      className={cn(panelTitleClassName, className)}
       {...props}
     />
   )
@@ -249,10 +250,7 @@ function DialogDescription({
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn(
-        "type-small text-muted-foreground *:[a]:text-action-ink *:[a]:underline *:[a]:underline-offset-[0.2em]",
-        className
-      )}
+      className={cn(panelDescriptionClassName, className)}
       {...props}
     />
   )
@@ -261,8 +259,13 @@ function DialogDescription({
 export {
   PanelClose,
   PanelHeaderBody,
+  keepOpenForToasts,
+  panelBodyClassName,
+  panelDescriptionClassName,
   panelFooterClassName,
   panelHeaderClassName,
+  panelOverlayClassName,
+  panelTitleClassName,
 }
 
 export {

@@ -55,13 +55,13 @@ export const spec: ComponentDocSpec = {
         "Real call sites already in this codebase — no invented example.",
       language: "tsx",
       code: `// components/ds/kit.tsx — IndexCard
-<Link className="group rounded-xl bg-muted p-5 hover:bg-accent ..." href={href}>
+<Link className="group rounded-xl bg-muted p-5 hover:bg-accent focus-visible:ring-2 ..." href={href}>
   <h3>{title}</h3>
-  <Icon className="group-hover:translate-x-0.75 ..." ... />
+  <Icon className="group-hover:translate-x-0.75 group-focus-visible:translate-x-0.75 ..." ... />
 </Link>
 
 // components/ui/button.tsx — outline variant
-"rounded-md border border-border bg-transparent text-foreground hover:bg-accent"`,
+"optical optical-bordered rounded-md border border-border bg-transparent text-foreground hover:bg-accent aria-expanded:bg-accent"`,
     },
     {
       kind: "disclosure",

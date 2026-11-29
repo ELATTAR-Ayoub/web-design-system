@@ -13,6 +13,7 @@ import {
   RotateCcwIcon,
   Volume2Icon,
   SquareIcon,
+  XIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { bundledLanguages, type BundledLanguage } from "shiki";
@@ -21,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import { IconSwap } from "@/components/ui/icon-swap";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 
 import {
   Artifact,
@@ -560,41 +562,27 @@ export function ProducedFiles({ attachments, className }: { attachments: AgentAt
   );
 }
 
+const copiedToast = () => toast.success("Copied to clipboard");
+
+/** Copy `text` with the system's copy states (idle, copied, failed) and toasts. */
 export function useCopy(text: string) {
-  const [copied, setCopied] = React.useState(false);
-  const timer = React.useRef<number>(0);
-  React.useEffect(() => () => window.clearTimeout(timer.current), []);
-  const copy = React.useCallback(async () => {
-    if (await copyText(text)) {
-      setCopied(true);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 2000);
-    }
-  }, [text]);
-  return { copied, copy };
+  const { status, copy } = useCopyToClipboard({ onCopy: copiedToast, onError: copyFailed });
+  const run = React.useCallback(() => copy(text), [copy, text]);
+  return { copied: status === "copied", failed: status === "failed", copy: run };
 }
 
-/** The box an optical control sizes and insets: IconSwap is a wrapper, not an
- *  svg, so it needs `data-optical-icon` to land on the control's icon math. */
-function GlyphSlot({ children }: { children: React.ReactNode }) {
+// IconSwap is itself an optical icon; `glyph-sm` keeps its box at the 14px glyph.
+export function CopyGlyph({ copied, failed = false }: { copied: boolean; failed?: boolean }) {
   return (
-    <span data-optical-icon="" className="glyph-sm inline-grid shrink-0 place-items-center">
-      {children}
-    </span>
-  );
-}
-
-export function CopyGlyph({ copied }: { copied: boolean }) {
-  return (
-    <GlyphSlot>
-      <IconSwap
-        active={copied ? "check" : "copy"}
-        icons={{
-          copy: <Icon icon={CopyIcon} size="sm" tone="inherit" aria-hidden />,
-          check: <Icon icon={CheckIcon} size="sm" tone="success" aria-hidden />,
-        }}
-      />
-    </GlyphSlot>
+    <IconSwap
+      className="glyph-sm"
+      active={failed ? "failed" : copied ? "check" : "copy"}
+      icons={{
+        copy: <Icon icon={CopyIcon} size="sm" tone="inherit" aria-hidden />,
+        check: <Icon icon={CheckIcon} size="sm" tone="success" aria-hidden />,
+        failed: <Icon icon={XIcon} size="sm" tone="error" aria-hidden />,
+      }}
+    />
   );
 }
 
@@ -639,14 +627,13 @@ export function useReadAloud(text: string, speak?: (text: string) => Promise<str
 
 export function ReadAloudGlyph({ active }: { active: boolean }) {
   return (
-    <GlyphSlot>
-      <IconSwap
-        active={active ? "stop" : "play"}
-        icons={{
-          play: <Icon icon={Volume2Icon} size="sm" tone="inherit" aria-hidden />,
-          stop: <Icon icon={SquareIcon} size="sm" tone="inherit" aria-hidden />,
-        }}
-      />
-    </GlyphSlot>
+    <IconSwap
+      className="glyph-sm"
+      active={active ? "stop" : "play"}
+      icons={{
+        play: <Icon icon={Volume2Icon} size="sm" tone="inherit" aria-hidden />,
+        stop: <Icon icon={SquareIcon} size="sm" tone="inherit" aria-hidden />,
+      }}
+    />
   );
 }

@@ -44,8 +44,8 @@ export function RevenueSimulator() {
           state={state}
         />
       </div>
-      <Button onClick={simulateSale} disabled={state === "loading"}>
-        {state === "loading" ? "Selling…" : "Simulate a sale"}
+      <Button onClick={simulateSale} loading={state === "loading"}>
+        Simulate a sale
       </Button>
     </div>
   );

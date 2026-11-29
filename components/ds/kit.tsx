@@ -21,13 +21,6 @@ import { siblings, type DsGroup } from "@/lib/ds/nav";
 const SURFACE = "rounded-xl bg-muted p-1.5";
 const TILE = "rounded-md bg-background";
 
-/** A glyph beside text that may wrap, inside a tile that already has its
- *  padding: the glyph centres on the FIRST line. `optical-row` without the box
- *  (see the `optical-mark` utility request). Put the text's type role on the
- *  row so the glyph reads the right line height. */
-const MARK_ROW =
-  "flex items-start gap-2.5 [&>svg]:my-[calc((var(--lh)-var(--icon-size))/2)]";
-
 export type PageFact = { k: string; v: React.ReactNode };
 
 /** The page header: an optional label, the serif page title (the only serif on
@@ -287,7 +280,7 @@ export function DoDont({
         <p className="type-nav text-foreground">Do</p>
         <ul className="flex flex-col gap-1.5">
           {dos.map((d) => (
-            <li key={d} className={cn(MARK_ROW, "type-small text-muted-foreground")}>
+            <li key={d} className="optical-mark type-small text-muted-foreground">
               <Icon icon={Check} size="sm" tone="success" />
               <span>{d}</span>
             </li>
@@ -298,7 +291,7 @@ export function DoDont({
         <p className="type-nav text-foreground">Don&rsquo;t</p>
         <ul className="flex flex-col gap-1.5">
           {donts.map((d) => (
-            <li key={d} className={cn(MARK_ROW, "type-small text-muted-foreground")}>
+            <li key={d} className="optical-mark type-small text-muted-foreground">
               <Icon icon={X} size="sm" tone="error" />
               <span>{d}</span>
             </li>
@@ -367,7 +360,7 @@ export function IndexCard({
       href={href}
       className="group flex flex-col gap-2 rounded-xl bg-muted p-5 outline-none transition-colors duration-fast ease-enter hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <div className={cn(MARK_ROW, "type-h5 justify-between")}>
+      <div className="optical-mark type-h5 justify-between">
         <h3 className="text-foreground">{title}</h3>
         <Icon
           icon={ArrowRight}

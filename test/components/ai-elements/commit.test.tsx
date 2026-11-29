@@ -105,7 +105,7 @@ describe("Commit", () => {
       .getByText("feat: Add user authentication flow")
       .closest('[data-slot="collapsible-trigger"]') as HTMLElement;
     expect(header.className).not.toMatch(/\bpress\b/);
-    expect(header.className).toMatch(/\bhover:bg-accent\b/);
+    expect(header.className).toMatch(/\bdisclosure-row\b/);
 
     await user.click(header);
     expect(screen.getByText("src/new-file.ts")).toBeInTheDocument();

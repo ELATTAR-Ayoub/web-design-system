@@ -22,6 +22,7 @@ import {
   MONTHS_DESKTOP,
   MONTHS_DESKTOP_MOBILE,
   PLOT,
+  DATA_LABEL,
 } from "./data";
 import { SeriesToggle } from "./series-toggle";
 import { ChartFigure } from "./source";
@@ -174,7 +175,7 @@ export function BarLabel() {
                 value the type scale already owns. `type-small` (12px, per
                 globals.css's four aliases) reaches the same size through CSS,
                 which `<text>` honours, so nothing is typed by hand. */}
-            <LabelList position="top" offset={12} className="fill-foreground type-small" />
+            <LabelList position="top" offset={12} className={DATA_LABEL} />
           </Bar>
         </BarChart>
       </ChartContainer>
@@ -216,7 +217,7 @@ export function BarLabelCustom() {
               dataKey="desktop"
               position="right"
               offset={8}
-              className="fill-foreground type-small"
+              className={DATA_LABEL}
             />
           </Bar>
         </BarChart>

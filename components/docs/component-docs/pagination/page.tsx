@@ -300,12 +300,12 @@ export function PackGridPagination({ page }: { page: number }) {
           body: (
             <Meta
               items={[
-                { k: "isActive", v: "boolean. Marks the current page — sets aria-current internally, and switches the Button variant it renders through from ghost to outline." },
+                { k: "isActive", v: "boolean. Marks the current page — sets aria-current=\"page\" and data-active, and adds a second cue beyond the ghost hover fill: bg-muted, an inset hairline ring and the nav weight, so current never reads as hovered." },
                 {
                   k: "disabled",
                   v: "boolean. There is no page in that direction. Drops href (removing the control from the tab order), keeps role=\"link\" so it stays announced as the pager end, and adds aria-disabled plus tabIndex={-1}. Prefer it to removing the control.",
                 },
-                { k: "size", v: "Pick<ButtonProps, \"size\">. Default: \"icon\" — a square numbered tile; PaginationPrevious/Next override it to \"default\" for their wider text+icon shape." },
+                { k: "size", v: "Pick<ButtonProps, \"size\">. Default: \"icon\" — an optical-lg square (40px) numbered tile; PaginationPrevious/Next use \"default\" (optical-lg, 40px tall) for their chevron+label shape, the chevron a direct optical icon. Pick another Button size rather than passing padding in className." },
                 { k: "...props", v: "Every native <a> attribute (href, onClick, etc.), forwarded directly — except onClick is swallowed when disabled." },
               ]}
             />
@@ -388,8 +388,9 @@ export function PackGridPagination({ page }: { page: number }) {
             <p className="type-small text-muted-foreground">
               <Code>PaginationPrevious</Code> and <Code>PaginationNext</Code> wrap their
               text in <Code>{"<span className=\"hidden sm:block\">"}</Code> — below the{" "}
-              <Code>sm</Code> breakpoint the row shows the chevron icon alone, at the same{" "}
-              <Code>icon</Code>-sized <Code>Button</Code> target, so a narrow pager does
+              <Code>sm</Code> breakpoint the row shows the chevron icon alone, and the
+              optical box makes that a 40px square — the same footprint as a numbered
+              link — so a narrow pager does
               not wrap or truncate its own label. The <Code>aria-label</Code> (&ldquo;Go
               to previous page&rdquo; / &ldquo;Go to next page&rdquo;) is unconditional, so
               the control keeps its accessible name whether or not the visible text is
@@ -399,12 +400,8 @@ export function PackGridPagination({ page }: { page: number }) {
               <Code>PaginationEllipsis</Code>. Measured with no overflow at 375, 768,
               1440 or 1920, and none at 200% text zoom or under RTL — the row itself is
               a plain flex layout, so it mirrors direction the same way any row does.
-              The Previous/Next chevrons themselves are not swapped for RTL: each carries
-              a fixed <Code>data-icon=&quot;inline-start&quot;</Code> /{" "}
-              <Code>&quot;inline-end&quot;</Code> marker in source, but no rule in{" "}
-              <Code>styles/utilities.css</Code> currently reads it to flip the glyph, so
-              the arrow points the same screen direction in both writing modes — a real
-              gap, not a claim that it already mirrors.
+              The Previous/Next chevrons carry <Code>rtl:rotate-180</Code>, so under RTL
+              each arrow points the way its link goes.
             </p>
           ),
         },

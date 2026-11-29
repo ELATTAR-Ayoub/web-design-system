@@ -319,7 +319,7 @@ export function FeaturedPacks({ packs }: { packs: Pack[] }) {
               items={[
                 {
                   k: "(shared)",
-                  v: "React.ComponentProps<typeof Button> — both render a real Button (variant \"outline\", size \"icon-sm\" by default) positioned absolutely, disabled automatically at the corresponding end of the track. Each carries a visually-hidden \"Previous slide\" / \"Next slide\" label.",
+                  v: "React.ComponentProps<typeof Button> — both render a real Button (variant \"secondary\", size \"icon-sm\" by default: a filled 32px circle) positioned absolutely 48px outside the track, disabled automatically at the corresponding end of the track. Each carries a visually-hidden \"Previous slide\" / \"Next slide\" label.",
                 },
               ]}
             />

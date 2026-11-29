@@ -127,12 +127,12 @@ export const spec: ComponentDocSpec = {
               clamp — text does not shrink at narrow widths, it wraps, the same as any
               other block text. <Code>PageContainer width=&quot;prose&quot;</Code> is what caps
               line length; <Code>Prose</Code> itself has no <Code>max-width</Code>, so
-              dropped into a full-bleed container its lines run edge to edge. One real
-              gap: <Code>Prose</Code> adds no <Code>overflow-x-auto</Code> around{" "}
-              <Code>&lt;table&gt;</Code> or <Code>&lt;pre&gt;</Code> children, so a wide
-              table or an unwrapped code block in authored content can overflow a
-              narrow viewport unless the caller wraps it — the Preview specimen above
-              has neither, so it does not surface the gap. Measured on this
+              dropped into a full-bleed container its lines run edge to edge. Wide
+              children scroll inside themselves rather than the page: a prose{" "}
+              <Code>&lt;pre&gt;</Code> is an ink block with <Code>overflow-x: auto</Code>,
+              and a prose <Code>&lt;table&gt;</Code> is <Code>display: block</Code>,{" "}
+              <Code>max-width: 100%</Code> with <Code>overflow-x: auto</Code>{" "}
+              (styles/typeset.css), so authored content needs no wrapper. Measured on this
               documentation page itself: no overflow at 375, 768, 1440 or 1920, none at
               200% text zoom, and none under RTL — headings and paragraphs are plain
               block elements that mirror with the page&rsquo;s own direction.

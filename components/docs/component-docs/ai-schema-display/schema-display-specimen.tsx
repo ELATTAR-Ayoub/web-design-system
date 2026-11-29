@@ -30,7 +30,7 @@ export function SchemaDisplayPreview() {
   return (
     <Panel flush label="SchemaDisplay" note="PATCH with parameters, nested body, response">
       <SchemaDisplay
-        className="rounded-none border-0"
+        className="rounded-none"
         description="Update the status or address of an order."
         method="PATCH"
         parameters={PARAMETERS}
@@ -45,20 +45,20 @@ export function SchemaDisplayPreview() {
 export function SchemaDisplayStateGrid() {
   return (
     <StateGrid cols={3}>
-      <StateCell label="GET" note="success">
+      <StateCell label="GET" note="secondary: a method is not a state">
         <SchemaDisplay className="w-full" method="GET" path="/orders/{orderId}" />
       </StateCell>
-      <StateCell label="POST" note="info">
+      <StateCell label="POST" note="secondary, same as GET">
         <SchemaDisplay className="w-full" method="POST" path="/orders" />
       </StateCell>
-      <StateCell label="PUT" note="warning">
-        <SchemaDisplay className="w-full" method="PUT" path="/orders/{orderId}" />
-      </StateCell>
-      <StateCell label="PATCH" note="warning, same as PUT">
+      <StateCell label="PUT / PATCH" note="secondary as well">
         <SchemaDisplay className="w-full" method="PATCH" path="/orders/{orderId}" />
       </StateCell>
-      <StateCell label="DELETE" note="destructive">
+      <StateCell label="DELETE" note="destructive: the one method that harms">
         <SchemaDisplay className="w-full" method="DELETE" path="/orders/{orderId}" />
+      </StateCell>
+      <StateCell label="loading" note="loading: rows hold their place as skeletons">
+        <SchemaDisplay className="w-full" loading method="GET" path="/orders/{orderId}" />
       </StateCell>
       <StateCell label="empty" note="no parameters or bodies: header only">
         <SchemaDisplay className="w-full" description="Health check." method="GET" path="/health" />
